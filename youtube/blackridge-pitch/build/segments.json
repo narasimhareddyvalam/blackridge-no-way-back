@@ -1,59 +1,47 @@
 {
- "_note": "Where each beat's footage starts: [take, seconds into that take]. A take is a 4K window cut from a Movie Maker run (captures/pitch/takes4k/<name>_<from>_<to>.mp4, its run's start + <from> s). Read from the 4K proxies' frames (2026-11-23).",
+ "_note": "Where each beat's footage starts: [take, seconds into that take]. A take is a 4K window cut from a Movie Maker run at 7b54e72 (captures/pitch/takes4k/<name>_<from>_<to>.mp4, its run's start + <from> s). Read from the runs' proxies' frames (2026-11-24).",
  "B00_0": [
-  "m1_4k_155_225",
-  11.0
+  "m1fix_4k_163_224",
+  3.0
  ],
  "B03_0": [
-  "m1_4k_275_312",
-  14.0
+  "m1fix_4k_284_308",
+  5.0
  ],
  "B06_0": [
-  "m1_4k_95_120",
-  3.5
+  "m1fix_4k_96_116",
+  2.5
  ],
  "B07_0": [
-  "m1_4k_30_80",
+  "m1fix_4k_30_72",
   3.0
  ],
  "B07_1": [
-  "m1_4k_30_80",
+  "m1fix_4k_30_72",
   32.0
  ],
  "B08_0": [
-  "m1_4k_155_225",
-  50.0
+  "m1fix_4k_163_224",
+  42.0
  ],
  "B08_1": [
-  "m1_4k_30_80",
+  "m1fix_4k_30_72",
   35.5
  ],
  "B10_0": [
-  "m1_4k_155_225",
-  31.0
+  "m1fix_4k_163_224",
+  23.0
  ],
  "B11_0": [
-  "m1_4k_235_260",
-  5.0
+  "m1fix_4k_238_258",
+  2.0
  ],
  "B04_0": [
-  "m2load_4k_25_50",
-  5.0
+  "m2loadfix_4k_25_50",
+  3.0
  ],
  "B04_1": [
-  "m2yard_4k_95_130",
-  18.0
- ],
- "B05_0": [
-  "m3gate_4k_0_50",
-  12.0
- ],
- "B05_1": [
-  "m3gate_4k_80_135",
-  17.0
- ],
- "B12_0": [
-  "m3gate_4k_230_300",
-  21.5
+  "m2yardfix_4k_95_130",
+  17.5
  ]
 }

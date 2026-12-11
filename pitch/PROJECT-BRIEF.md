@@ -56,6 +56,8 @@ done: the story still needs improvements.
 
 **Will exist**
 - A current macOS export, measured on power and battery.
-- The author's own play of Missions 2 and 3, and its fixes; story improvements.
+- The author's own play of Missions 2 and 3, and its fixes; story improvements, including
+  why the cargo is wrong, told in the game itself.
+- A more lifelike Lily (her walk) and a realistic family home for the ending.
 - A test report for all three missions that a stranger can rerun.
 - Voices for the story scenes.

@@ -8,15 +8,35 @@ extends Node3D
 ## there and stands facing the way she is told. The node faces its +Z, as the Rocketbox models do.
 
 const MODEL = preload("lily.glb")
-## Her walk clip's ground speed at her height, and how fast she may go to catch up.
-const WALK_CLIP := 0.65
+const HandClasp = preload("res://shared/components/hand_clasp.gd")
+## Her walk clip's ground speed at her height (Ethan's own walk, Mixamo's, carried onto her by
+## `tools/art/convert_rocketbox.py`, #475: about 1.30 m/s at Rocketbox's size, times her 0.782),
+## and how fast she may go to catch up.
+const WALK_CLIP := 1.02
 const CATCH_UP := 1.6
-const SIDE := 0.45
-const BEHIND := 0.3
+## Led, she keeps to her place smoothly (no stop-and-go), and her clip follows her smoothed
+## speed: walking above WALK_ABOVE, standing below STOP_BELOW, so it never flickers between the
+## two and restarts (#475: "lily legs arent even moving").
+const FOLLOW_RATE := 20.0
+const SPEED_SMOOTH := 6.0
+const WALK_ABOVE := 0.3
+const STOP_BELOW := 0.12
+## Out at his left as far as her arm reaches his hand by his hip, half a step behind (#475).
+const SIDE := 0.61
+const BEHIND := 0.15
 const TRAIL_STEP := 0.08
 const ROOM := 0.3
-const HOLD_HEIGHT := 0.86
-const PALM := 0.05
+const HOLD_HEIGHT := 0.70
+## Where a man's hand hangs when he walks a child by it (#475): by his left hip, a little ahead of
+## where the smoothing would leave it, his fingers' middle at 0.70 m (his knuckles near a man's
+## 0.75-0.8 m, his arm nearly straight).
+const GRIP_OUT := 0.22
+const GRIP_BACK := -0.03
+const GRIP_SMOOTH := 20.0
+## How far apart the two palms sit as they hold (hers inside his).
+const PALMS_APART := 0.03
+## From her wrist to the middle of her palm, along her forearm (a five-year-old's hand).
+const PALM := 0.045
 const TURN_RATE := 6.0
 const BLEND := 0.25
 
@@ -25,6 +45,13 @@ var leader: Node3D
 var _destination := Vector3.INF
 var _trail: Array[Vector3] = []
 var _face_to := Vector3.ZERO
+var _grip := Vector3.INF
+var _speed_seen := 0.0
+var _walking := false
+var _wrist_seen := Vector3.ZERO
+var _elbow_seen := Vector3.ZERO
+var _forearm_bone := -1
+var _knuckles: Array[int] = []
 var _model: Node3D
 var _player: AnimationPlayer
 var _skeleton: Skeleton3D
@@ -33,6 +60,7 @@ var _hand_target := Node3D.new()
 var _elbow := Node3D.new()
 var _hand_bone := -1
 var _hand_seen := Vector3.ZERO
+var _clasp: SkeletonModifier3D
 
 
 func _ready() -> void:
@@ -42,6 +70,8 @@ func _ready() -> void:
 	_player = _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_hand_bone = _skeleton.find_bone("Bip01 R Hand")
+	_forearm_bone = _skeleton.find_bone("Bip01 R Forearm")
+	_knuckles = [_skeleton.find_bone("Bip01 R Finger1"), _skeleton.find_bone("Bip01 R Finger4")]
 	for point: Node3D in [_hand_target, _elbow]:
 		point.top_level = true
 		add_child(point)
@@ -56,6 +86,14 @@ func _ready() -> void:
 	_skeleton.add_child(_arm)
 	_arm.set_target_node(0, _arm.get_path_to(_hand_target))
 	_arm.set_pole_node(0, _arm.get_path_to(_elbow))
+	_clasp = HandClasp.new()
+	_clasp.name = "HandClosedOnHis"
+	_clasp.set("hand", "Bip01 R Hand")
+	_clasp.set("fingers", [1, 2, 3, 4].map(func(finger: int) -> Array:
+		return ["Bip01 R Finger%d" % finger, "Bip01 R Finger%d1" % finger,
+			"Bip01 R Finger%d2" % finger]))
+	_clasp.set("thumb", ["Bip01 R Finger01", "Bip01 R Finger02"] as Array[String])
+	_skeleton.add_child(_clasp)
 	_skeleton.skeleton_updated.connect(_remember_hand)
 	_play("Idle")
 
@@ -82,7 +120,13 @@ func hand() -> Vector3:
 
 func _remember_hand() -> void:
 	var pose := _skeleton.global_transform * _skeleton.get_bone_global_pose(_hand_bone)
-	_hand_seen = pose.origin + pose.basis.y.normalized() * PALM
+	_wrist_seen = pose.origin
+	_elbow_seen = (_skeleton.global_transform * _skeleton.get_bone_global_pose(_forearm_bone)).origin
+	var knuckles := Vector3.ZERO
+	for bone in _knuckles:
+		knuckles += (_skeleton.global_transform * _skeleton.get_bone_global_pose(bone)).origin
+	_hand_seen = pose.origin.lerp(knuckles / maxf(_knuckles.size(), 1), 0.5) \
+		if not _knuckles.is_empty() else pose.origin
 
 
 ## Her place: BEHIND along the leader's trail, then out to his left as far as there is room.
@@ -113,12 +157,26 @@ func _slot() -> Vector3:
 	return point + left * out
 
 
-## Where her hand meets the leader's: between them, a little under her shoulder's height.
+## Where her hand meets the leader's: his hand by his left hip (`GRIP_OUT`, `GRIP_BACK`), at
+## HOLD_HEIGHT, smoothed so it never jumps as she quickens or slows (#475).
 func hold_point() -> Vector3:
 	if leader == null:
 		return hand()
-	var middle := global_position.lerp(leader.global_position, 0.5)
-	return Vector3(middle.x, global_position.y + HOLD_HEIGHT, middle.z)
+	return _grip if _grip != Vector3.INF else _grip_wanted()
+
+
+func _grip_wanted() -> Vector3:
+	var ahead := _leader_facing()
+	var left := Vector3.UP.cross(ahead).normalized()
+	return leader.global_position + left * GRIP_OUT - ahead * GRIP_BACK + Vector3.UP * HOLD_HEIGHT
+
+
+func _follow_grip(delta: float) -> void:
+	var wanted := _grip_wanted()
+	if _grip == Vector3.INF or _grip.distance_to(wanted) > 1.0:
+		_grip = wanted
+	else:
+		_grip = _grip.lerp(wanted, 1.0 - exp(-GRIP_SMOOTH * delta))
 
 
 func _physics_process(delta: float) -> void:
@@ -135,7 +193,9 @@ func _physics_process(delta: float) -> void:
 	if target != Vector3.INF:
 		var to := Vector3(target.x - global_position.x, 0.0, target.z - global_position.z)
 		var step := minf(to.length(), CATCH_UP * delta)
-		if to.length() > 0.03:
+		if following:
+			step = minf(to.length() * (1.0 - exp(-FOLLOW_RATE * delta)), CATCH_UP * delta)
+		if to.length() > 0.03 or (following and step > 0.0):
 			global_position += to.normalized() * step
 			speed = step / delta
 			if not following:
@@ -147,8 +207,13 @@ func _physics_process(delta: float) -> void:
 	if facing.length_squared() > 0.0:
 		var wanted := atan2(facing.x, facing.z)
 		rotation.y = lerp_angle(rotation.y, wanted, 1.0 - exp(-TURN_RATE * delta))
-	if speed > 0.15:
-		_play("Walk", clampf(speed / WALK_CLIP, 0.6, 2.4))
+	_speed_seen = lerpf(_speed_seen, speed, 1.0 - exp(-SPEED_SMOOTH * delta))
+	if _walking and _speed_seen < STOP_BELOW:
+		_walking = false
+	elif not _walking and _speed_seen > WALK_ABOVE:
+		_walking = true
+	if _walking:
+		_play("Walk", clampf(_speed_seen / WALK_CLIP, 0.6, 2.4))
 	else:
 		_play("Idle")
 	_hold(delta)
@@ -158,12 +223,19 @@ func _hold(delta: float) -> void:
 	var holding := following and leader != null
 	_arm.influence = move_toward(_arm.influence, 1.0 if holding else 0.0, 4.0 * delta)
 	_arm.active = _arm.influence > 0.0
+	_clasp.set("amount", _arm.influence)
 	if not holding:
 		return
+	_follow_grip(delta)
 	var right := -Vector3.UP.cross(_leader_facing()).normalized()
-	_hand_target.global_position = hold_point() - right * PALM
-	_elbow.global_position = global_position + right * 0.35 + Vector3.UP * 0.55 \
-		- _leader_facing() * 0.25
+	var palm: Vector3 = leader.call("left_palm") if leader.has_method("left_palm") \
+		else hold_point()
+	var forearm := (_wrist_seen - _elbow_seen).normalized() if _elbow_seen != _wrist_seen \
+		else right
+	_hand_target.global_position = palm - right * PALMS_APART - forearm * PALM
+	_clasp.set("toward", palm)
+	_elbow.global_position = global_position + right * 0.3 + Vector3.UP * 0.75 \
+		- _leader_facing() * 0.3
 
 
 func _leader_facing() -> Vector3:

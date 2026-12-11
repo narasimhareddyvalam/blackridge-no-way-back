@@ -35,6 +35,14 @@ What it changes:
 - his crouching down and rising (CrouchIn, CrouchOut, once), to set the seal log on the van's
   rear step and take it up again (#338), keep the clips' own motion: his left foot a step ahead
   and his hips lowered, and back.
+- Lily's walk is Ethan's own, Mixamo's "Walking" (source_assets/mixamo/Walking.fbx, #475: "use
+  the same animation as ethan for lilly walking"), carried onto her Rocketbox skeleton by
+  `bake_mixamo`: each mapped bone of hers is aimed the way its Mixamo bone points, frame by
+  frame (the rigs' rest poses differ: Mixamo's T-pose, Rocketbox's arms down), from its joint to
+  the next joint's; her pelvis turns as his hips turn from their rest, and bobs and sways as
+  his do, scaled to her hips' height; his forward root motion is left out (she walks in place,
+  the game moves her); the cycle's last frame, the same pose as its first, is dropped, so it
+  loops without a held frame.
 """
 
 import math
@@ -55,6 +63,25 @@ MOVING = {"SitDown", "SitIdle-loop", "StandUp", "CrouchIn", "CrouchOut"}
 ## hips 0.19 m on, his left foot a step ahead), and his hips run on without a jump.
 FOLLOWS = {"CrouchOut": "CrouchIn"}
 QUALITY = 90
+MIXAMO_WALK = pathlib.Path("source_assets/mixamo/Walking.fbx")
+## Rocketbox bone: (its Mixamo bone, the Mixamo bone it points to, the Rocketbox bone it points
+## to); None for the pelvis, which turns as the hips do.
+MIXAMO_MAP = {
+    "Bip01 Pelvis": ("Hips", None, None),
+    "Bip01 Spine": ("Spine", "Spine1", "Bip01 Spine1"),
+    "Bip01 Spine1": ("Spine1", "Spine2", "Bip01 Spine2"),
+    "Bip01 Spine2": ("Spine2", "Neck", "Bip01 Neck"),
+    "Bip01 Neck": ("Neck", "Head", "Bip01 Head"),
+}
+for _side, _rb in (("Left", "L"), ("Right", "R")):
+    MIXAMO_MAP.update({
+        f"Bip01 {_rb} Clavicle": (f"{_side}Shoulder", f"{_side}Arm", f"Bip01 {_rb} UpperArm"),
+        f"Bip01 {_rb} UpperArm": (f"{_side}Arm", f"{_side}ForeArm", f"Bip01 {_rb} Forearm"),
+        f"Bip01 {_rb} Forearm": (f"{_side}ForeArm", f"{_side}Hand", f"Bip01 {_rb} Hand"),
+        f"Bip01 {_rb} Thigh": (f"{_side}UpLeg", f"{_side}Leg", f"Bip01 {_rb} Calf"),
+        f"Bip01 {_rb} Calf": (f"{_side}Leg", f"{_side}Foot", f"Bip01 {_rb} Foot"),
+        f"Bip01 {_rb} Foot": (f"{_side}Foot", f"{_side}ToeBase", f"Bip01 {_rb} Toe0"),
+    })
 JOBS = {
     "guard": {
         "character": SOURCE / "Security_Male_01",
@@ -121,7 +148,7 @@ JOBS = {
         "fbx": "Female_Child_01.fbx",
         "prefix": "cf001",
         "clips": [("Idle-loop", CLIPS / "f_idle_breathe_01.max.fbx"),
-                  ("Walk-loop", CLIPS / "f_walk_neutral_01.max.fbx")],
+                  ("Walk-loop", MIXAMO_WALK)],
         "roughness": {"head": 0.5, "body": 0.72},
         "turn": False,
         "height": 1.12,
@@ -218,6 +245,80 @@ def bake(character, clip, name, moving=False, ends=None):
     action.use_frame_range = True
     action.frame_start, action.frame_end = start, end
     return action
+
+
+def bake_mixamo(character, clip, name):
+    """Mixamo's walk on a Rocketbox character (MIXAMO_MAP): each mapped bone aimed as its Mixamo
+    bone points, its pelvis turned and moved as the hips are (in place, scaled)."""
+    action = clip.animation_data.action
+    start, end = (int(round(value)) for value in action.frame_range)
+    end -= 1
+    prefix = next(b.name for b in clip.data.bones if b.name.endswith("Hips"))[:-len("Hips")]
+    src = {b.name[len(prefix):]: b for b in clip.pose.bones}
+    clip_world = clip.matrix_world
+    char_world = character.matrix_world
+    char_turn = char_world.to_quaternion().inverted()
+    rest = {b.name: b.bone.matrix_local for b in character.pose.bones}
+    head = {name_: char_world @ m.translation for name_, m in rest.items()}
+    hips_rest = clip_world @ src["Hips"].bone.matrix_local
+    pelvis_rest = char_world @ rest["Bip01 Pelvis"]
+    scale = pelvis_rest.translation.z / hips_rest.translation.z
+    if character.animation_data is not None:
+        character.animation_data.action = None
+    bones = sorted(character.pose.bones, key=lambda bone: len(bone.parent_recursive))
+    for bone in bones:
+        bone.rotation_mode = "QUATERNION"
+    previous = {}
+    for frame in range(start, end + 1):
+        bpy.context.scene.frame_set(frame)
+        posed = {}
+        for bone in bones:
+            local_rest = bone.bone.matrix_local
+            if bone.parent is None:
+                base = local_rest
+            else:
+                base = posed[bone.parent.name] @ bone.parent.bone.matrix_local.inverted() \
+                    @ local_rest
+            wanted = base
+            mapped = MIXAMO_MAP.get(bone.name)
+            if mapped is not None and mapped[0] in src:
+                rest_turn = (char_world @ local_rest).to_quaternion()
+                source = src[mapped[0]]
+                if mapped[1] is None:
+                    now = (clip_world @ source.matrix).to_quaternion()
+                    was = (clip_world @ source.bone.matrix_local).to_quaternion()
+                    turn = now @ was.inverted() @ rest_turn
+                else:
+                    aim = (clip_world @ src[mapped[1]].head) - (clip_world @ source.head)
+                    rest_aim = head[mapped[2]] - head[bone.name]
+                    turn = rest_aim.rotation_difference(aim) @ rest_turn
+                at = base.translation
+                if bone.parent is None:
+                    moved = (clip_world @ source.head) - hips_rest.translation
+                    world = pelvis_rest.translation + Vector((moved.x * scale, 0.0,
+                                                             moved.z * scale))
+                    at = char_world.inverted() @ world
+                wanted = Matrix.Translation(at) @ (char_turn @ turn).to_matrix().to_4x4()
+            posed[bone.name] = wanted
+            location, rotation, _ = (base.inverted() @ wanted).decompose()
+            last = previous.get(bone.name)
+            if last is not None and last.dot(rotation) < 0.0:
+                rotation.negate()
+            previous[bone.name] = rotation.copy()
+            bone.rotation_quaternion = rotation
+            bone.keyframe_insert("rotation_quaternion", frame=frame, group=bone.name)
+            if bone.parent is None:
+                bone.location = location
+                bone.keyframe_insert("location", frame=frame, group=bone.name)
+    baked = character.animation_data.action
+    baked.name = name
+    baked.use_fake_user = True
+    baked.use_frame_range = True
+    baked.frame_start, baked.frame_end = start, end
+    speed = 1.767 / (31.0 / 30.0) * scale
+    print(f"  {name} from Mixamo's Walking: frames {start}-{end}, scale {scale:.3f}, "
+          f"ground speed at her size about {speed:.2f} m/s before her height scaling")
+    return baked
 
 
 def world_bone(armature, name):
@@ -364,7 +465,10 @@ def convert(job):
         source_action = clip.animation_data.action
         for action in [a for a in bpy.data.actions if a is not source_action and a not in baked]:
             bpy.data.actions.remove(action)
-        baked.append(bake(character, clip, name, moving, ends))
+        if path == MIXAMO_WALK:
+            baked.append(bake_mixamo(character, clip, name))
+        else:
+            baked.append(bake(character, clip, name, moving, ends))
         for item in clip_objects:
             bpy.data.objects.remove(item, do_unlink=True)
         bpy.data.actions.remove(source_action)

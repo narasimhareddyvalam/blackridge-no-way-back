@@ -12,7 +12,7 @@
   "take": "m1_4k_275_312",
   "take_sha256": "4d2f032fb6789c478f4220ee0b33dd8ead5aa99e57bede2658f0d6a9be477c6b",
   "start_s": 14.0,
-  "length_s": 12.38,
+  "length_s": 15.2,
   "beat_id": "B03",
   "media": 0,
   "staged": "blackridge-pitch/B03_0.mp4"
@@ -21,7 +21,7 @@
   "take": "m2load_4k_25_50",
   "take_sha256": "776112dbf6f93b10d562b93ae8ec35fb976ae588e899f4a60e383e379c32a159",
   "start_s": 5.0,
-  "length_s": 12.15,
+  "length_s": 17.27,
   "beat_id": "B04",
   "media": 0,
   "staged": "blackridge-pitch/B04_0.mp4"
@@ -30,7 +30,7 @@
   "take": "m2yard_4k_95_130",
   "take_sha256": "4d6e64b04adfe7d1d2a49da9fd6c0ffc48931483319e81e165c89a8719448127",
   "start_s": 18.0,
-  "length_s": 4.42,
+  "length_s": 7.24,
   "beat_id": "B04",
   "media": 1,
   "staged": "blackridge-pitch/B04_1.mp4"
@@ -39,7 +39,7 @@
   "take": "m3gate_4k_0_50",
   "take_sha256": "d1a667f9961b7c8447a72ad9c82e7f7e81517d5b375bfc96d116cdf0ff095e8a",
   "start_s": 12.0,
-  "length_s": 12.72,
+  "length_s": 16.22,
   "beat_id": "B05",
   "media": 0,
   "staged": "blackridge-pitch/B05_0.mp4"
@@ -48,7 +48,7 @@
   "take": "m3gate_4k_80_135",
   "take_sha256": "8adb226b185c19cbefe7abacc320f2d21a52a94bc41ddae506e6e4838dbc9eb0",
   "start_s": 17.0,
-  "length_s": 7.750000000000001,
+  "length_s": 2.1500000000000004,
   "beat_id": "B05",
   "media": 1,
   "staged": "blackridge-pitch/B05_1.mp4"

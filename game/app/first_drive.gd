@@ -69,6 +69,9 @@ const TITLE_FADE_IN := 0.8
 const DAY := 86400
 const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep",
 	"Oct", "Nov", "Dec"]
+## The lessons about the van: never shown while he is on foot (#475: "W / S Accelerate / brake"
+## stayed up as he walked Lily out).
+const VAN_LESSONS: Array[String] = ["drive", "high_beams", "wipers", "look", "recover"]
 
 @onready var van: CharacterBody3D = $FreightVan
 @onready var route: Node = $DrivingTrial
@@ -173,6 +176,7 @@ func _ready() -> void:
 	run.stand_ethan.connect(_stand_ethan)
 	run.seat_ethan.connect(_seat_ethan)
 	run.hangar_lost.connect(_lost_in_hangar)
+	run.lily_taken.connect(_lily_taken)
 	run.ending_started.connect(_ending_begins)
 	run.game_finished.connect(_game_finished)
 	(world.transfer_shed.get("pallet_jack") as Node).set("driver", driver)
@@ -731,6 +735,14 @@ func _lost_in_hangar(heard: bool) -> void:
 		else "You went down. Back at the gate.")
 
 
+## Lily's hand taken in the office (Mission 3's step 7): the screen fades and they are at the
+## service gate, the gate scene beginning (#475, "Cut to the gate").
+func _lily_taken() -> void:
+	await hud.fade(1.0, CAUGHT_FADE).set_pause_mode(Tween.TWEEN_PAUSE_STOP).finished
+	run.call("arrive_at_gate")
+	hud.fade(0.0, CAUGHT_FADE * 1.5).set_pause_mode(Tween.TWEEN_PAUSE_STOP)
+
+
 ## The game's ending begins (Mission 3's step 8): play stops; the cutscenes and the epilogue run.
 func _ending_begins() -> void:
 	_ending = true
@@ -1056,6 +1068,8 @@ func _hint(delta: float) -> String:
 			return "E  Get in the van"
 		if driver.global_position.distance_to(_walk_from) > WALK_LESSON:
 			_lessons.learn("walk")
+		if _lessons.showing() in VAN_LESSONS:
+			return ""
 		_lessons.offer("walk")
 		return _lessons.tick(delta)
 	_lessons.learn("walk")

@@ -8,8 +8,8 @@
   "game": "Blackridge: No Way Back",
   "game_project": "game/",
   "game_revisions": {
-   "all_footage": "61cf104",
-   "note": "game/ unchanged since 61cf104; the 4K takes were recorded 2026-11-23 from develop",
+   "all_footage": "7b54e72",
+   "note": "the 4K takes were re-recorded 2026-11-24 at 7b54e72 (the tree fix and Maya's gate lines, #469-#470); game/ unchanged since",
    "brief": "8096e4c"
   },
   "engine_godot": "4.7.2 stable, Forward+ (Metal), macOS",
@@ -43,7 +43,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Blackridge: No Way Back",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture",
       "source": "",
       "layout": "grid",
       "media": [
@@ -188,14 +188,14 @@
    "role_note": "Act one through the framework: footage, then the card lands in Exists with its commit.",
    "voice": "am_onyx",
    "engine": "kokoro",
-   "narration_text": "Act one, Night Freight. Ethan drives home through the rain, and his sister calls. Then, on the descent, a man in the headlights. He believes nobody saw. The game gives him one word: drive. That exists, at the commit on screen.",
+   "narration_text": "Act one, Night Freight. Ethan drives freight through Blackridge. On a rainy night, after a call from his sister Maya, a man steps into his headlights. Ethan brakes too late, panics, and drives away, telling himself nobody saw. That guilt drives the rest of the story.",
    "shot": {
     "type": "GRAPHIC",
     "remotion": {
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Act one: Night Freight",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture",
       "source": "",
       "layout": "grid",
       "media": [
@@ -212,9 +212,9 @@
       "cards": [
        {
         "label": "Exists",
-        "text": "Mission 1, playable to its end · 61cf104",
+        "text": "Mission 1, playable to its end · 7b54e72",
         "tone": "pass",
-        "at": "exists",
+        "at": "panics",
         "mono": true
        }
       ],
@@ -239,7 +239,15 @@
       "event": "card 'Exists · Mission 1 · 5ff34f1' lands"
      }
     ]
-   }
+   },
+   "revisions": [
+    {
+     "date": "2026-11-24",
+     "by": "the author's notes (#469), drafts approved (#470)",
+     "was": "Act one, Night Freight. Ethan drives home through the rain, and his sister calls. Then, on the descent, a man in the headlights. He believes nobody saw. The game gives him one word: drive. That exists, at the commit on screen.",
+     "why": "one clear summary per mission: what happens, and why"
+    }
+   ]
   },
   {
    "beat_id": "B04",
@@ -247,14 +255,14 @@
    "role_note": "Act two: the loading as a real procedure, then the turn.",
    "voice": "am_onyx",
    "engine": "kokoro",
-   "narration_text": "Act two, The Wrong Cargo. Watch him at bay nine: he jacks the pallet in by hand and sets it on the lift, a real job done properly. Then a container yard, a different van, and cargo he should never have carried.",
+   "narration_text": "Act two, The Wrong Cargo. Needing money, Ethan takes a better-paid route from a new dispatcher. The loads are sealed, and he is told never to open them. He loads one at bay nine, then swaps into a dark van at a fenced yard. Without knowing it, he is moving contraband for a crime network, and its guards come for him.",
    "shot": {
     "type": "GRAPHIC",
     "remotion": {
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Act two: The Wrong Cargo",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 2 at 61cf104, from its film player's load and yard parts · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 2 at 7b54e72, from its film player's load and yard parts · 3840×2160 Movie Maker capture",
       "source": "",
       "layout": "grid",
       "media": [
@@ -271,7 +279,7 @@
         "kind": "video",
         "src": "clips/m2_05_container_yard_dark_van.mp4",
         "startFrom": 25.0,
-        "at": "container yard",
+        "at": "dark van",
         "row": 1,
         "aspect": 1.6,
         "caption": "the container yard: the dark van"
@@ -280,9 +288,9 @@
       "cards": [
        {
         "label": "Exists",
-        "text": "Mission 2, playable to its end · 61cf104",
+        "text": "Mission 2, playable to its end · 7b54e72",
         "tone": "pass",
-        "at": "never",
+        "at": "guards come",
         "mono": true
        }
       ],
@@ -314,6 +322,12 @@
      "by": "Claude Code, overnight under #467 (a draft for the author's review)",
      "was": "Act two, The Wrong Cargo. Watch him back onto bay nine, roll the pallet in and strap it by hand, a real job done properly. Then a container yard, a different van, and cargo he should never have carried.",
      "why": "the 4K shot (Mission 2's load part) shows the pallet jacked onto the lift, not the backing onto bay 9 or the strapping; 'Watch him' must describe what is on screen"
+    },
+    {
+     "date": "2026-11-24",
+     "by": "the author's notes (#469), drafts approved (#470)",
+     "was": "Act two, The Wrong Cargo. Watch him at bay nine: he jacks the pallet in by hand and sets it on the lift, a real job done properly. Then a container yard, a different van, and cargo he should never have carried.",
+     "why": "one clear summary per mission: what happens, and why"
     }
    ]
   },
@@ -323,15 +337,15 @@
    "role_note": "Act three, and what recording it found.",
    "voice": "am_onyx",
    "engine": "kokoro",
-   "narration_text": "Act three, Last Run. Maya hands him a rifle at the service gate. One fight at a hangar, and her daughter Lily walks out with him. It plays to the cut to black. Recording it found three bugs. They are fixed, two with a failing test first.",
+   "narration_text": "Act three, Last Run. The jobs were Maya's doing: she is married to Adrian Vale, who runs the network and holds her daughter, Lily. Maya refuses to trade her brother for her child. At the airfield she gives Ethan Adrian's own rifle, because his men know her face, and Ethan brings Lily out.",
    "shot": {
     "type": "GRAPHIC",
     "remotion": {
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Act three: Last Run",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 3 at 61cf104, from its service-gate checkpoint · 3840×2160 Movie Maker capture",
-      "source": "fixes 61cf104",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 3 at 7b54e72, from its service-gate checkpoint · 3840×2160 Movie Maker capture",
+      "source": "",
       "layout": "grid",
       "media": [
        {
@@ -347,7 +361,7 @@
         "kind": "video",
         "src": "clips/m3_10_lily.mp4",
         "startFrom": 0.0,
-        "at": "Lily",
+        "at": "and Ethan brings",
         "row": 1,
         "aspect": 1.6,
         "caption": "the hangar's office: Lily"
@@ -356,17 +370,10 @@
       "cards": [
        {
         "label": "Exists",
-        "text": "Mission 3, playable to the title · 61cf104",
+        "text": "Mission 3, playable to the title · 7b54e72",
         "tone": "pass",
-        "at": "cut to black",
+        "at": "brings Lily out",
         "mono": true
-       },
-       {
-        "label": "Found and fixed · 61cf104",
-        "text": "read-only scene lines · a missing meta · an SUV re-driving its route",
-        "tone": "fail",
-        "at": "three bugs",
-        "mono": false
        }
       ],
       "rows": [],
@@ -390,7 +397,15 @@
       "event": "card: the three bugs and 61cf104"
      }
     ]
-   }
+   },
+   "revisions": [
+    {
+     "date": "2026-11-24",
+     "by": "the author's notes (#469), drafts approved (#470)",
+     "was": "Act three, Last Run. Maya hands him a rifle at the service gate. One fight at a hangar, and her daughter Lily walks out with him. It plays to the cut to black. Recording it found three bugs. They are fixed, two with a failing test first.",
+     "why": "one clear summary per mission: what happens, and why"
+    }
+   ]
   },
   {
    "beat_id": "B06",
@@ -405,7 +420,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "What makes it different",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture · the comparables are the author's own play",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture · the comparables are the author's own play",
       "source": "PROJECT-BRIEF.md §2-§4",
       "layout": "grid",
       "media": [
@@ -482,7 +497,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Who opens it, and the first minute",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture",
       "source": "builds/macos (2026-11-01)",
       "layout": "grid",
       "media": [
@@ -565,7 +580,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "What it proves: the craft",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture",
       "source": "tags a5, a6, a7 · git show a6:CHANGE-BRIEF.md §1",
       "layout": "grid",
       "media": [
@@ -717,7 +732,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "What could sink it",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture · frame times from PERFORMANCE.md (MacBook Air M4, game window 1280×800)",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture · frame times from PERFORMANCE.md (MacBook Air M4, game window 1280×800)",
       "source": "PERFORMANCE.md 'Not yet verified' · HANDOFF.md",
       "layout": "grid",
       "media": [
@@ -794,7 +809,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "In, out, first",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 61cf104 · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 1 at 7b54e72 · 3840×2160 Movie Maker capture",
       "source": "docs/GAME_DESIGN.md · PROJECT-BRIEF.md §7",
       "layout": "grid",
       "media": [
@@ -871,7 +886,7 @@
      "pattern": "GodotEngineEvidence",
      "props": {
       "title": "Why this project",
-      "label": "real captured play · automated player (scripted input), not a person · Mission 3 at 61cf104, from its service-gate checkpoint · 3840×2160 Movie Maker capture",
+      "label": "real captured play · automated player (scripted input), not a person · Mission 3 at 7b54e72, from its service-gate checkpoint · 3840×2160 Movie Maker capture",
       "source": "the author's answer (#455)",
       "layout": "grid",
       "media": [
@@ -919,7 +934,7 @@
    "role_note": "Closing block 1: the recap. Bare sentences; the card numbers them.",
    "voice": "am_onyx",
    "engine": "kokoro",
-   "narration_text": "Let me recap. Exists: three missions you can play to the end, recorded by my automated player, and the tagged work behind them. Will: a measured macOS export, my own playtest and its fixes, a report anyone can rerun, and voices. And honestly, the game is not done yet. The story still needs some improvements.",
+   "narration_text": "Let me recap. Exists: three missions you can play to the end, recorded by my automated player, and the tagged work behind them. Will: a measured macOS export, my own playtest and its fixes, a more lifelike Lily and family home, a report anyone can rerun, and voices. And honestly, the game is not done yet. The story still needs some improvements.",
    "shot": {
     "type": "GRAPHIC",
     "remotion": {
@@ -930,7 +945,7 @@
       "artifactLines": [
        "Exists: Missions 1-3 playable to the end, recorded by scripted input.",
        "Exists: shaders a5, particles a6, animation a7, 94 tests.",
-       "Will: a measured macOS export; the author's playtest and its fixes.",
+       "Will: a measured macOS export; my playtest; a lifelike Lily and home.",
        "Not done yet: the story still needs some improvements."
       ]
      }
@@ -954,7 +969,15 @@
      }
     ]
    },
-   "lead_silence_s": 0.5
+   "lead_silence_s": 0.5,
+   "revisions": [
+    {
+     "date": "2026-11-24",
+     "by": "the author's notes (#469), approved (#470)",
+     "was": "Let me recap. Exists: three missions you can play to the end, recorded by my automated player, and the tagged work behind them. Will: a measured macOS export, my own playtest and its fixes, a report anyone can rerun, and voices. And honestly, the game is not done yet. The story still needs some improvements.",
+     "why": "Lily's walk and the epilogue's home are wills"
+    }
+   ]
   },
   {
    "beat_id": "B14",

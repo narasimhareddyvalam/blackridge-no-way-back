@@ -3,9 +3,8 @@ extends SceneTree
 ## Act V: "Ethan reaches Lily and ensures she is moved to safety. Adrian confronts Ethan ... Adrian
 ## attacks or draws a weapon; Ethan kills him while defending himself and protecting Lily"; N04's
 ## draft: Lily out to Maya first). On Last Run's stage 4 save Lily waits in the hangar's office;
-## FIND LILY. E by her takes her hand: TAKE LILY TO MAYA. She walks at his left side, her hand in
-## his, and he walks at her pace (no running). At Maya by the service gate, Lily goes to her, and
-## Adrian comes through the gate: a scene, his lines and theirs; he draws; Ethan fires once. No
+## FIND LILY. E by her takes her hand: TAKE LILY TO MAYA. The screen fades and they are by the
+## service gate (#475); Lily goes to Maya, and Adrian comes through the gate: a scene, his lines and theirs; he draws; Ethan fires once. No
 ## gore: black, then his pistol on the wet ground. After it the story goes home (step 8).
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=4\n"
@@ -94,35 +93,22 @@ func _check_hand(lily: Node3D) -> void:
 		+ "(%s); %s") % [offered, lily.get("following"), _objective()])
 
 
-## R3: walking out with her, sprint held: he keeps to her pace; she keeps at his left side, her
-## hand in his.
+## R3: her hand taken, the scene cuts (the author's "Cut to the gate", #475, replacing the walk
+## out by the hand): the screen goes black and they are at the service gate, Lily by him, the gate
+## scene begun.
 func _check_lead(lily: Node3D) -> void:
-	var door: Vector3 = _field.get("office_door")
-	_app.call("_stand_ethan", door + Vector3(0.0, 0.0, -4.0), door + Vector3(0.0, 0.0, -10.0))
-	await _frames(5)
-	lily.global_position = _driver.global_position + Vector3(-0.45, 0.0, 0.45)
-	lily.call("lead", _driver)
-	await _frames(20)
-	_driver.call("look_toward", Vector3.FORWARD)
-	Input.action_press("accelerate")
-	Input.action_press("sprint")
-	var fastest := 0.0
-	var widest := 0.0
-	var hands := 0.0
-	var start := _driver.global_position
-	for frame in range(240):
+	var black := false
+	var waited := 0.0
+	while waited < 5.0 and String(_run_mission.get("story")) != "gate_scene":
 		await physics_frame
-		if frame > 60:
-			fastest = maxf(fastest, Vector2(_driver.velocity.x, _driver.velocity.z).length())
-			widest = maxf(widest, _flat(lily.global_position, _driver.global_position))
-			hands = maxf(hands, (lily.call("hand") as Vector3).distance_to(_driver.call(
-				"left_hand") as Vector3))
-	Input.action_release("sprint")
-	Input.action_release("accelerate")
-	var moved := _flat(_driver.global_position, start)
-	_check(moved > 2.0 and fastest < 1.25 and widest < 1.2 and hands < 0.15, ("R3: led out (%.1f "
-		+ "m), sprint held he walks at her pace (%.2f m/s), she at his side (%.2f m), her hand in "
-		+ "his (%.2f m apart)") % [moved, fastest, widest, hands])
+		waited += 1.0 / 60.0
+		black = black or (_hud.get("_fade") as CanvasItem).modulate.a >= 0.99
+	var gate: Vector3 = _field.get("service_gate")
+	var near_gate := _flat(_driver.global_position, gate) < 4.0
+	var by_him := _flat(lily.global_position, _driver.global_position) < 1.5
+	_check(black and near_gate and by_him and String(_run_mission.get("story")) == "gate_scene",
+		("R3: the cut: black (%s), at the gate (%.1f m), Lily by him (%s), the gate scene (%s)")
+		% [black, _flat(_driver.global_position, gate), by_him, _run_mission.get("story")])
 
 
 ## R4: at Maya, Lily goes to her and Adrian comes: his scene; he draws; Ethan fires once; black;
@@ -131,7 +117,6 @@ func _check_scene(lily: Node3D) -> void:
 	var maya := _run_mission.get("maya") as Node3D
 	var gun := (_run_mission.get("encounter") as Node).get("handgun") as Node
 	var shots_before: int = gun.get("shots")
-	_app.call("_stand_ethan", maya.global_position + Vector3(1.0, 0.0, -3.5), maya.global_position)
 	var waited := 0.0
 	var played := false
 	var adrian_seen := false

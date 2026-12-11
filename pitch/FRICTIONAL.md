@@ -107,6 +107,27 @@ the author's prompts are logged verbatim in `docs/AUTHOR_PROMPTS_AND_DECISIONS.m
 
 ## 2026-11-24
 
+- **Trees in the road, seen by the author.** Watching the film, the author saw a tree in the middle
+  of the road at 1:21 and 2:27 (#469). No trunk stood on the asphalt by the road's own map; two
+  things put trees there. One of `young_firs.glb`'s models is built 6.3 m off its origin, so that
+  fir was drawn 6 m from its trunk collider, sometimes on the road, where the van drove through
+  it. And firs with 3 m boughs stood 2.6-3 m past the verge, hanging over the lane at windshield
+  height. A headless probe could not see them (Godot's dummy renderer keeps no multimesh data), so
+  the test replays the forest's own scatter. Fixed in `7b54e72`, test first; 72 trees left out,
+  every other collider unchanged; Mission 1 re-recorded.
+- **"Why would Maya give him a gun?"** The author found the handover not believable (#469); the
+  story never said where Ethan's weapon comes from (C68 left it open). The author chose to keep it
+  and have the scene say why (#469): it is Adrian's, from his car, and she cannot go in because his
+  men know her face. Her old line also gave the wrong count ("Fifteen" for a 30-round magazine).
+- **The story was not told.** The author: the story is not convincing, and why the cargo is
+  wrong is never said (#469). Each act's beat is now a summary of its mission: what happens and
+  why; the drafts were approved (#470).
+- **Record only what the film needs.** The author asked why whole missions were recorded (#469).
+  Movie Maker records from the game's start, and the player must drive to each moment, so a run
+  can begin only at the start or a checkpoint. Mission 1 is recorded from the title to 308 s (the
+  call it shows comes before its first checkpoint); Mission 3 from its gate checkpoint. Mission 3
+  is recorded again in full from there, not only Maya's lines, because the walkthrough check binds
+  every capture to one game build.
 - **The author watched the film.** Notes (#469): a tree in the middle of the road at 1:21 and
   2:27; the story not told convincingly, with no summary of each mission and no reason the cargo
   is "wrong"; Lily's walk not realistic; Maya handing Ethan a gun not believable; the epilogue's

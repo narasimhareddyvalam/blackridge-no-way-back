@@ -8,6 +8,7 @@ const AnkleWatch = preload("res://features/characters/driver/ankle_watch.gd")
 const HandleClear = preload("res://features/characters/driver/handle_clear.gd")
 const Stance = preload("res://features/characters/driver/stance.gd")
 const HandGrip = preload("res://features/characters/driver/hand_grip.gd")
+const HandClasp = preload("res://shared/components/hand_clasp.gd")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const RifleCarry = preload("res://features/characters/driver/rifle_carry.gd")
 const SHOCK = preload("res://animations/ethan_shock.tres")
@@ -42,6 +43,8 @@ const ARRIVE := 0.06
 const STUCK_SECONDS := 1.0
 const FACE_SECONDS := 0.25
 const GRIP_REACH := 0.17
+## From his wrist to the middle of his palm (a man's palm about 10 cm long).
+const PALM_MIDDLE := 0.09
 const STEP_HEIGHT := 0.3
 const STEP_PROBE := 0.1
 const STEP_REACH := 0.35
@@ -158,6 +161,10 @@ var _grip := TwoBoneIK3D.new()
 var _grip_target := Node3D.new()
 var _grip_pole := Node3D.new()
 var _grip_seen := Vector3.ZERO
+var _clasp: SkeletonModifier3D
+var _shoulder_seen := Vector3.ZERO
+var _palm_seen := Vector3.ZERO
+var _shoulder := -1
 var _hand := -1
 var _step_top := INF
 var _step_time: float = 0.0
@@ -321,6 +328,12 @@ func grip(at: Vector3, elbow: Vector3, amount: float) -> void:
 	_grip.active = amount > 0.0
 
 
+## His left hand closed round the hand at `toward` (Lily's, #475), by `amount`.
+func clasp(toward: Vector3, amount: float) -> void:
+	_clasp.set("toward", toward)
+	_clasp.set("amount", clampf(amount, 0.0, 1.0))
+
+
 func grip_point() -> Vector3:
 	return _grip_seen
 
@@ -328,6 +341,8 @@ func grip_point() -> Vector3:
 func _remember_grip() -> void:
 	var hand := _skeleton.global_transform * _skeleton.get_bone_global_pose(_hand)
 	_grip_seen = hand.origin + hand.basis.y.normalized() * GRIP_REACH
+	_palm_seen = hand.origin + hand.basis.y.normalized() * PALM_MIDDLE
+	_shoulder_seen = (_skeleton.global_transform * _skeleton.get_bone_global_pose(_shoulder)).origin
 	for index in range(_wrists.size()):
 		var wrist := _skeleton.global_transform * _skeleton.get_bone_global_pose(_wrists[index])
 		var knuckle := _skeleton.global_transform * _skeleton.get_bone_global_pose(_knuckles[index])
@@ -348,9 +363,19 @@ func _grip_hand() -> void:
 	_grip.set_end_bone_length(0, GRIP_REACH / _skeleton.global_basis.get_scale().y)
 	_grip.active = false
 	_skeleton.add_child(_grip)
+	_clasp = HandClasp.new()
+	_clasp.name = "LeftHandClasp"
+	_clasp.set("hand", "mixamorig_LeftHand")
+	_clasp.set("fingers", ["Index", "Middle", "Ring", "Pinky"].map(func(finger: String) -> Array:
+		return [1, 2, 3].map(func(joint: int) -> String:
+			return "mixamorig_LeftHand%s%d" % [finger, joint])))
+	_clasp.set("thumb", ["mixamorig_LeftHandThumb2", "mixamorig_LeftHandThumb3"] as Array[String])
+	_clasp.set("curl", [deg_to_rad(65.0), deg_to_rad(80.0), deg_to_rad(55.0)] as Array[float])
+	_skeleton.add_child(_clasp)
 	_grip.set_target_node(0, _grip.get_path_to(_grip_target))
 	_grip.set_pole_node(0, _grip.get_path_to(_grip_pole))
 	_hand = _skeleton.find_bone("mixamorig_LeftHand")
+	_shoulder = _skeleton.find_bone("mixamorig_LeftArm")
 	_skeleton.skeleton_updated.connect(_remember_grip)
 
 
@@ -1004,6 +1029,16 @@ func set_aiming(on: bool, gun: Node = null) -> void:
 ## Where his left palm is, in the world (the hand he leads Lily by).
 func left_hand() -> Vector3:
 	return _grip_seen
+
+
+## The middle of his left palm, in the world, as last drawn: where a hand he holds lies (#475).
+func left_palm() -> Vector3:
+	return _palm_seen
+
+
+## Where his left shoulder joint is, in the world, as last drawn (his arm hangs from it, #475).
+func left_shoulder() -> Vector3:
+	return _shoulder_seen
 
 
 ## Seated in the van's driver's seat for the shock after the hit (C67): his model shown (his body

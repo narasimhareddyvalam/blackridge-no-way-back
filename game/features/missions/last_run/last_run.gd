@@ -26,6 +26,9 @@ signal call_now(lines: Array)
 ## Down in the hangar's encounter, or the van heard on the airfield (step 6): the app fades and
 ## calls `retry_hangar`.
 signal hangar_lost(heard: bool)
+## Her hand taken in the office (step 7): the app fades to black and calls `arrive_at_gate`; they
+## are not walked out on screen (the author's "Cut to the gate", #475).
+signal lily_taken
 ## The ending (step 8): begun (the app stops play), and over (the app goes to the title screen).
 signal ending_started
 signal game_finished
@@ -43,15 +46,17 @@ const POLICE_FROM := Vector3(0.0, 0.0, 42.0)
 const POLICE_STOP := Vector3(0.0, 0.0, 20.0)
 const POLICE_SPEED := 4.5
 const FLASH := 0.22
-## Step 7: where Lily waits in the office, how near E takes her hand, where Maya receives her,
-## and the scene at the service gate: Ethan between Maya and the gate, Adrian from the airfield.
+## Step 7: where Lily waits in the office, how near E takes her hand, and the scene at the
+## service gate: Ethan between Maya and the gate, Adrian from the airfield.
 const LILY_IN_OFFICE := Vector3(-1.2, 0.0, 0.6)
 const TAKE_WITHIN := 1.6
-const AT_MAYA := 4.5
 const ETHAN_AT_GATE := Vector3(0.5, 0.0, 1.5)
 const ADRIAN_FROM := Vector3(0.0, 0.0, -18.0)
 const ADRIAN_AT := Vector3(0.0, 0.0, -5.5)
-const LEAD_PACE := 1.1
+## How long he holds her hand in the office before the cut, and where she stands at the gate: a
+## little from his side toward her mother.
+const TAKE_HOLD := 1.0
+const LILY_BY_ETHAN := 0.6
 ## Maya at the service gate (step 6): where she stands from the gate, and her handover (its
 ## words a draft, #359): the office, the three men, Adrian's pistol, the van left outside.
 const MAYA_AT_GATE := Vector3(-4.5, 0.0, 5.0)
@@ -147,6 +152,7 @@ var encounter: Node
 var lily: Node3D
 var adrian: Node3D
 var _scene_clock := 0.0
+var _take_clock := 0.0
 ## The ending (step 8): the police lights, the epilogue, and where it stands ("", "reunion",
 ## "epilogue", "done").
 var police: Node3D
@@ -268,7 +274,9 @@ func _ensure_family() -> void:
 	adrian.call("reset")
 	if driver != null:
 		driver.set("lead_pace", 0.0)
+		driver.set("held", false)
 		driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
+		driver.call("clasp", Vector3.ZERO, 0.0)
 
 
 ## Maya by her car just outside the service gate (step 6), facing the way he comes.
@@ -288,7 +296,21 @@ func _ethan_elbow() -> Vector3:
 	var yaw: float = driver.call("facing_yaw")
 	var ahead := Vector3(sin(yaw), 0.0, cos(yaw))
 	var left := Vector3.UP.cross(ahead).normalized()
-	return driver.global_position + left * 0.45 + Vector3.UP * 1.0 - ahead * 0.25
+	return driver.global_position + left * 0.28 + Vector3.UP * 1.05 - ahead * 0.3
+
+
+## Under the black after her hand is taken (step 7): Lily beside Ethan's place by the service
+## gate, a little toward her mother; then the gate scene.
+func arrive_at_gate() -> void:
+	if story != "led_out":
+		return
+	var gate: Vector3 = airfield.get("service_gate")
+	var ethan_at := _on_ground(gate + ETHAN_AT_GATE)
+	var toward := maya.global_position - ethan_at
+	toward.y = 0.0
+	lily.global_position = _on_ground(ethan_at + toward.normalized() * LILY_BY_ETHAN)
+	lily.rotation.y = atan2(toward.x, toward.z)
+	_gate_scene()
 
 
 ## At Maya with Lily (step 7): Lily goes to her; Adrian comes through the gate; the scene.
@@ -297,6 +319,7 @@ func _gate_scene() -> void:
 	var gate: Vector3 = airfield.get("service_gate")
 	driver.set("lead_pace", 0.0)
 	driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
+	driver.call("clasp", Vector3.ZERO, 0.0)
 	var maya_at := maya.global_position
 	var ethan_at := _on_ground(gate + ETHAN_AT_GATE)
 	var adrian_at := _on_ground(gate + ADRIAN_AT)
@@ -617,12 +640,13 @@ func _story(delta: float) -> void:
 			if bool(convoy.get("inside")):
 				story = "service"
 				_maya_at_gate()
-		"lead":
+		"lead", "led_out":
 			driver.call("grip", lily.call("hold_point"), _ethan_elbow(), 1.0)
-			if bool(driver.get("active")) and _flat_to(driver.global_position,
-					maya.global_position) < AT_MAYA and _flat_to(lily.global_position,
-					driver.global_position) < 2.0:
-				_gate_scene()
+			driver.call("clasp", lily.call("hand"), 1.0)
+			_take_clock += delta
+			if story == "lead" and _take_clock >= TAKE_HOLD:
+				story = "led_out"
+				lily_taken.emit()
 		"gate_scene":
 			_run_gate_scene(delta)
 		"home":
@@ -768,7 +792,8 @@ func do_foot_action(at: Vector3) -> String:
 	if foot_action(at) == "Take Lily's hand":
 		story = "lead"
 		lily.call("lead", driver)
-		driver.set("lead_pace", LEAD_PACE)
+		driver.set("held", true)
+		_take_clock = 0.0
 		_update_objective()
 		return ""
 	if foot_action(at) != "Talk to Maya":
@@ -841,7 +866,7 @@ func _update_objective() -> void:
 	if stage == 4:
 		title = "FIND LILY"
 		detail = "In the office at the back of the hangar."
-		if story == "lead":
+		if story in ["lead", "led_out"]:
 			title = "TAKE LILY TO MAYA"
 			detail = "Back out to the service gate, her hand in yours."
 		elif story in ["gate_scene", "home"]:
