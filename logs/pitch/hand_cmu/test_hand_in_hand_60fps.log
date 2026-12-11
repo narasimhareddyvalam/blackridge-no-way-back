@@ -1,0 +1,57 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DIAG his elbow 104 at 1.00 s
+DIAG lily anim Walk at 0.15 speed 1.03 playing true; moved 0.658
+DIAG his elbow 104 at 1.07 s
+DIAG his elbow 103 at 1.08 s
+DIAG his elbow 102 at 1.10 s
+DIAG his elbow 102 at 1.12 s
+DIAG his elbow 101 at 1.13 s
+DIAG his elbow 101 at 1.15 s
+DIAG his elbow 101 at 1.17 s
+DIAG his elbow 100 at 1.18 s
+DIAG lily anim Walk at 0.51 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.86 speed 1.02 playing true; moved 0.658
+DIAG his elbow 98 at 1.75 s
+DIAG his elbow 95 at 1.77 s
+DIAG his elbow 91 at 1.78 s
+DIAG his elbow 89 at 1.80 s
+DIAG his elbow 87 at 1.82 s
+DIAG his elbow 83 at 1.83 s
+DIAG his elbow 80 at 1.85 s
+DIAG his elbow 78 at 1.87 s
+DIAG his elbow 75 at 1.88 s
+DIAG his elbow 73 at 1.90 s
+DIAG his elbow 72 at 1.92 s
+DIAG his elbow 70 at 1.93 s
+DIAG his elbow 69 at 1.95 s
+DIAG his elbow 68 at 1.97 s
+DIAG his elbow 67 at 1.98 s
+DIAG his elbow 67 at 2.00 s
+DIAG lily anim Walk at 0.22 speed 1.02 playing true; moved 0.658
+DIAG his index tip to: her knuckles 0.094, her wrist 0.145, her palm point 0.122; her index tip to his palm 0.026, his knuckle 0.037; palms 0.038
+DIAG his index bend 145 deg (hand-knuckle-middle), clasp amount 1.0, toward (973.3719, 0.969105, -109.8695), modifiers ["Ch33_Belt", "Ch33_Body", "Ch33_Eyelashes", "Ch33_Hair", "Ch33_Pants", "Ch33_Shirt", "Ch33_Shoes", "Ch33_Suit", "Ch33_Tie", "FeetOnOwnSides", "BackClearOfHandle", "LeftHandGrip", "LeftHandClasp", "HandsOnHandle", "FingersRoundHandle", "LeftHandOnDoor", "RightHandOnDoor", "AnklesAsWalked", "FeetOnSteps", "SolesLevel", "LeftHandIK"]
+DIAG his elbow 65 at 2.02 s
+DIAG his elbow 65 at 2.07 s
+DIAG lily anim Walk at 0.58 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.94 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.30 speed 1.02 playing true; moved 0.658
+DIAG ethan at (973.8, -0.119155, -111.0814): shoulder (-0.193542, 1.327442, -0.001503) elbow (-0.239441, 1.179273, 0.223518) hand (-0.304565, 1.016015, 0.110649) tip (-0.391602, 0.965161, -0.030006) palm (-0.351501, 0.963748, 0.054413) target (-0.33551, 0.879606, 0.014038)
+DIAG ethan grip influence 1.00 active true; lily at (-0.609924, 0.0, 0.246597): shoulder (-0.532593, 0.845798, 0.24855) elbow (-0.367981, 0.868552, 0.270142) hand (-0.373962, 0.936122, 0.124115) palm (-0.370361, 0.943951, 0.101433) target (-0.373962, 0.936121, 0.124115)
+DIAG lily anim Walk at 0.66 speed 1.02 playing true; moved 0.658
+DIAG his index tip to: her knuckles 0.100, her wrist 0.150, her palm point 0.128; her index tip to his palm 0.019, his knuckle 0.048; palms 0.048
+DIAG lily anim Walk at 0.02 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.38 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.74 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.10 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.46 speed 1.02 playing true; moved 0.658
+FAIL: H1 the palms meet: at most 0.079 m apart
+FAIL: H2 his arm hangs: elbow at least 65 deg, 96 on average
+FAIL: H3 her arm reaches out: raised 68-143 deg, elbow at least 58
+FAIL: H4 no jump: the grip moves at most 0.042 m a frame
+FAIL: H5 the grip at a man's hand: 0.92-1.12 m up
+FAIL: H6 the hands closed: fingertips at most 0.153 m from the other palm (his 0.153, hers 0.079)
+PASS: H7 the walking keys on foot: no 'Accelerate' in the hint
+PASS: H8 her legs walk: Walk on 242 of 242 frames, 4.33 s of its cycle played, 0 restarts
+HAND IN HAND RESULT: 2/8 passed; 6 failed
+ERROR: 7 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

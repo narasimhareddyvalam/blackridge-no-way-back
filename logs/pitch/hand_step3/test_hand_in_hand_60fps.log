@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DIAG ethan at (973.8, -0.119155, -111.0814): shoulder (-0.193542, 1.327442, -0.001503) elbow (-0.239136, 1.11024, 0.157982) hand (-0.24115, 0.904187, 0.123741) tip (-0.210205, 0.781651, 0.062233) palm (-0.282166, 0.749791, 0.06562) target (-0.219971, 0.738029, 0.094666)
+DIAG ethan grip influence 1.00 active true; lily at (-0.679993, 0.0, 0.232574): shoulder (-0.591125, 0.872991, 0.152184) elbow (-0.432312, 0.821151, 0.164406) hand (-0.306091, 0.795757, 0.067726) palm (-0.313721, 0.748405, 0.081841) target (-0.30603, 0.795757, 0.067726)
+FAIL: H1 the palms meet: at most 0.051 m apart
+FAIL: H2 his arm hangs: elbow at least 118 deg, 142 on average
+PASS: H3 her arm reaches out: raised 71-77 deg, elbow at least 131
+PASS: H4 no jump: the grip moves at most 0.013 m a frame
+PASS: H5 the grip at a man's hand: 0.73-0.76 m up
+FAIL: H6 the hands closed: fingertips at most 0.121 m from the other palm
+PASS: H7 the walking keys on foot: no 'Accelerate' in the hint
+HAND IN HAND RESULT: 4/7 passed; 3 failed
+WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 7 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

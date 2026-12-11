@@ -1,0 +1,56 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DIAG his elbow 177 at 1.00 s
+DIAG lily anim Walk at 0.15 speed 1.03 playing true; moved 0.658
+DIAG his elbow 177 at 1.03 s
+DIAG his elbow 177 at 1.10 s
+DIAG his elbow 169 at 1.12 s
+DIAG his elbow 163 at 1.13 s
+DIAG his elbow 159 at 1.15 s
+DIAG his elbow 155 at 1.17 s
+DIAG his elbow 152 at 1.18 s
+DIAG his elbow 150 at 1.20 s
+DIAG his elbow 148 at 1.22 s
+DIAG his elbow 146 at 1.23 s
+DIAG his elbow 145 at 1.25 s
+DIAG his elbow 144 at 1.27 s
+DIAG his elbow 143 at 1.28 s
+DIAG his elbow 143 at 1.30 s
+DIAG lily anim Walk at 0.51 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.86 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.22 speed 1.02 playing true; moved 0.658
+DIAG his index tip to: her knuckles 0.119, her wrist 0.166, her palm point 0.188; her index tip to his palm 0.063, his knuckle 0.083; palms 0.104
+DIAG his index bend 130 deg (hand-knuckle-middle), clasp amount 1.0, toward (973.4868, 0.619638, -109.8496), modifiers ["Ch33_Belt", "Ch33_Body", "Ch33_Eyelashes", "Ch33_Hair", "Ch33_Pants", "Ch33_Shirt", "Ch33_Shoes", "Ch33_Suit", "Ch33_Tie", "FeetOnOwnSides", "BackClearOfHandle", "LeftHandGrip", "LeftHandClasp", "HandsOnHandle", "FingersRoundHandle", "LeftHandOnDoor", "RightHandOnDoor", "AnklesAsWalked", "FeetOnSteps", "SolesLevel", "LeftHandIK"]
+DIAG his elbow 142 at 2.02 s
+DIAG his elbow 141 at 2.05 s
+DIAG his elbow 136 at 2.07 s
+DIAG his elbow 135 at 2.13 s
+DIAG his elbow 135 at 2.15 s
+DIAG lily anim Walk at 0.58 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.94 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.30 speed 1.02 playing true; moved 0.658
+DIAG ethan at (973.8, -0.119155, -111.0814): shoulder (-0.193542, 1.327442, -0.001503) elbow (-0.224487, 1.071918, 0.090378) hand (-0.234619, 0.865592, 0.059357) tip (-0.204834, 0.778622, -0.040894) palm (-0.258118, 0.784468, 0.028275) target (-0.219971, 0.698029, 0.034668)
+DIAG ethan grip influence 1.00 active true; lily at (-0.609924, 0.0, 0.246597): shoulder (-0.532593, 0.845798, 0.24855) elbow (-0.373047, 0.7952, 0.240723) hand (-0.308533, 0.786478, 0.09346) palm (-0.32019, 0.738955, 0.103722) target (-0.308533, 0.786477, 0.09346)
+DIAG lily anim Walk at 0.66 speed 1.02 playing true; moved 0.658
+DIAG his index tip to: her knuckles 0.122, her wrist 0.170, her palm point 0.182; her index tip to his palm 0.058, his knuckle 0.076; palms 0.102
+DIAG lily anim Walk at 0.02 speed 1.02 playing true; moved 0.658
+DIAG his elbow 134 at 3.75 s
+DIAG his elbow 131 at 3.78 s
+DIAG lily anim Walk at 0.38 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.74 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.10 speed 1.02 playing true; moved 0.658
+DIAG lily anim Walk at 0.46 speed 1.02 playing true; moved 0.658
+FAIL: H1 the palms meet: at most 0.121 m apart
+FAIL: H2 his arm hangs: elbow at least 131 deg, 162 on average
+FAIL: H3 her arm reaches out: raised 64-81 deg, elbow at least 100
+PASS: H4 no jump: the grip moves at most 0.012 m a frame
+PASS: H5 the grip at a man's hand: 0.75-0.79 m up
+FAIL: H6 the hands closed: fingertips at most 0.198 m from the other palm (his 0.198, hers 0.071)
+PASS: H7 the walking keys on foot: no 'Accelerate' in the hint
+PASS: H8 her legs walk: Walk on 242 of 242 frames, 4.33 s of its cycle played, 0 restarts
+HAND IN HAND RESULT: 4/8 passed; 4 failed
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

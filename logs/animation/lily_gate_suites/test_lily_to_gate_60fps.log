@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: G1 her hand taken: the hold reached in 0.5 s true; before the black he moved 0.00 m, she 1.30 m
+PASS: G2 the screen black before they are at the gate
+PASS: G3 at the gate in 1.52 s: Ethan 0.00 m from his place, Lily 0.60 m from him
+PASS: G4 the screen clear by Maya's first line
+PASS: H7 the walking keys on foot: no 'Accelerate' in the hint
+PASS: H8 her legs walk: Walk on 185 of the 186 frames she moved, 0 restarts
+LILY TO GATE RESULT: 6/6 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

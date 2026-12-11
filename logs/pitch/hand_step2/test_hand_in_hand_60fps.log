@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DIAG ethan at (973.8, -0.119155, -111.0814): shoulder (-0.193542, 1.327442, -0.001503) elbow (-0.218506, 1.157659, 0.211205) hand (-0.231689, 0.958597, 0.149277) tip (-0.21344, 0.845704, 0.067551) palm (-0.285217, 0.814495, 0.076691) target (-0.219971, 0.798029, 0.094666)
+DIAG ethan grip influence 1.00 active true; lily at (-0.73999, 0.0, 0.235847): shoulder (-0.651428, 0.873473, 0.156784) elbow (-0.487427, 0.868138, 0.122986) hand (-0.329773, 0.863011, 0.0905) palm (-0.336609, 0.813915, 0.097038) target (-0.308289, 0.862311, 0.086075)
+FAIL: H1 the palms meet: at most 0.092 m apart
+FAIL: H2 his arm hangs: elbow at least 99 deg, 116 on average
+PASS: H3 her arm reaches out: raised 83-90 deg, elbow at least 180
+PASS: H4 no jump: the grip moves at most 0.013 m a frame
+PASS: H5 the grip at a man's hand: 0.79-0.82 m up
+FAIL: H6 the hands closed: fingertips at most 0.162 m from the other palm
+PASS: H7 the walking keys on foot: no 'Accelerate' in the hint
+HAND IN HAND RESULT: 4/7 passed; 3 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
