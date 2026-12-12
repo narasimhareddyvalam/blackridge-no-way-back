@@ -425,9 +425,14 @@ rejected, and what is still unresolved._
 
 ## 2026-12-12 — My own notes
 
-_For the author to write in your own words:_
-- _what you expected the guards to do, and what you saw;_
-- _writing the objectives and exercises: what was hard;_
-- _what you accepted, changed or rejected from Claude Code;_
-- _the tryout, once it happens;_
-- _what is still unresolved._
+*AI-assisted wording based on my recorded decisions and project logs.*
+
+I decided to go with a behaviour tree and suspicion meter because I wanted the guards in my game to behave more realistically. Instead of the guards immediately detecting the player, I wanted them to notice the player slowly, investigate the area and go back to patrolling if they couldn't find him. I also wanted to improve the guards without changing how the existing missions work.
+
+For the learning objectives and exercises, the goal was to keep everything simple and beginner friendly. I went with four exercises covering the behaviour tree, suspicion meter, walking actions and behaviour priority. Each exercise has a check to see if the learner implemented it correctly. I decided to keep the exercises in order instead of having separate folders for each exercise.
+
+One important change was testing the suspicion meter at different physics tick rates instead of just changing the FPS. Changing the FPS does not necessarily change how often the physics code runs, so testing at 30 and 60 physics ticks makes more sense.
+
+I accepted Claude's recommendation to use a behaviour tree with a suspicion meter. Claude helped with the implementation, tests and teaching projects. The test results show that all 2844 checks passed and the guards are within the performance budget. I also wanted to make sure none of the existing game features were broken.
+
+I still need to play both missions with the debug view enabled and check how the guards behave during actual gameplay. I also need to go through the tutorial from a fresh clone and have someone else try an exercise. These checks will help me see if the tutorial is easy to follow and if anything needs to be changed.
