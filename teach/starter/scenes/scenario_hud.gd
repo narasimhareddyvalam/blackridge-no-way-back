@@ -10,7 +10,7 @@ var _label: Label
 
 func _ready() -> void:
 	_label = Label.new()
-	_label.position = Vector2(16.0, 12.0)
+	_label.position = Vector2(16.0, 40.0)
 	_label.add_theme_font_size_override("font_size", 20)
 	add_child(_label)
 

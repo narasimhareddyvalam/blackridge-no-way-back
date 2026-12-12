@@ -1,27 +1,30 @@
 extends Node3D
 ## The guards' debug view (Assignment 9, CHANGE-BRIEF.md §4.1, R16 and R17): F3 (`ai_debug`) shows
-## and hides it; it starts hidden. Over each guard it shows, drawn through walls:
+## and hides it; it starts hidden. Over each guard, on screen, a panel pinned above his head (the
+## same size at any distance, hidden while he is behind the camera) shows:
 ## - his name and branch;
 ## - his suspicion meter as a bar;
 ## - his tree's top branches, and the children of the one he is in, each coloured by what it
-##   answered on this tick: green SUCCESS, red FAILURE, yellow RUNNING, grey not reached;
-## - his sight cone on the ground, red while he sees Ethan;
-## - a marker where he last saw or heard Ethan, or where he is going to look.
+##   answered on this tick: green SUCCESS, red FAILURE, yellow RUNNING, grey not reached.
+## In the world, drawn through walls: his sight cone on the ground, red while he sees Ethan, and a
+## marker where he last saw or heard Ethan, or where he is going to look.
 ## It only reads the guards (their `tree`, `board`, `meter`, `state` and points) and writes
 ## nothing they read, so the game decides the same with it on or off. Hidden, it does no work.
 
 const STATUS_COLOURS := [Color(0.35, 0.95, 0.45), Color(1.0, 0.35, 0.3), Color(1.0, 0.85, 0.25)]
 const NOT_REACHED := Color(0.6, 0.6, 0.6)
-const ROW := 0.16
-const ABOVE := 2.15
+const ABOVE := 2.1
 const ARC := 16
+const FONT := 15
+const PANEL := Color(0.06, 0.07, 0.09, 0.78)
 
 ## Returns the guards to draw (the app's: the escape's and the hangar's, when they exist).
 var guards_source: Callable
 var shown := false
 var _lines: MeshInstance3D
 var _mesh := ImmediateMesh.new()
-var _labels: Dictionary = {}
+var _screen: CanvasLayer
+var _panels: Dictionary = {}
 
 
 func _ready() -> void:
@@ -36,6 +39,10 @@ func _ready() -> void:
 	_lines.material_override = paint
 	_lines.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_lines)
+	_screen = CanvasLayer.new()
+	_screen.name = "Panels"
+	_screen.layer = 20
+	add_child(_screen)
 	_show(false)
 
 
@@ -48,12 +55,12 @@ func _unhandled_input(event: InputEvent) -> void:
 func _show(on: bool) -> void:
 	shown = on
 	visible = on
+	_screen.visible = on
 	set_process(on)
 	if not on:
 		_mesh.clear_surfaces()
-		for rows: Array in _labels.values():
-			for label: Label3D in rows:
-				label.visible = false
+		for panel: Control in _panels.values():
+			panel.visible = false
 
 
 func _process(_delta: float) -> void:
@@ -75,10 +82,9 @@ func _process(_delta: float) -> void:
 		_mesh.surface_add_vertex(Vector3.ZERO)
 		_mesh.surface_add_vertex(Vector3.ZERO)
 	_mesh.surface_end()
-	for id: int in _labels.keys():
+	for id: int in _panels.keys():
 		if not drawn.has(id):
-			for label: Label3D in _labels[id]:
-				label.visible = false
+			(_panels[id] as Control).visible = false
 
 
 func _draw_cone(guard: Node3D) -> void:
@@ -127,14 +133,15 @@ func _line(a: Vector3, b: Vector3, colour: Color) -> void:
 	_mesh.surface_add_vertex(b)
 
 
-## The text over his head: name and branch, the meter, then the tree's rows.
+## The panel over his head: name and branch, the meter, then the tree's rows, each coloured by
+## its answer; pinned to where his head is on screen, hidden while he is behind the camera.
 func _write_rows(guard: Node3D) -> void:
 	var tree: Object = guard.get("tree")
 	var board: Dictionary = guard.get("board")
 	var now := int(board.get("tick", 0))
 	var meter_value := float((guard.get("meter") as Object).get("value"))
 	var rows: Array = [[("%s: %s" % [guard.name, guard.get("state")]).to_upper(), Color.WHITE],
-		[_bar(meter_value), Color.WHITE.lerp(Color(1.0, 0.25, 0.2), meter_value)]]
+		[_bar(meter_value), Color.WHITE.lerp(Color(1.0, 0.35, 0.3), meter_value)]]
 	var children: Array = tree.get("children")
 	var winner := int(tree.get("winner"))
 	for index in range(children.size()):
@@ -143,15 +150,32 @@ func _write_rows(guard: Node3D) -> void:
 		if index == winner:
 			for child: Object in branch.get("children"):
 				rows.append([_row(child, now, 1), _colour(child, now)])
-	var labels := _labels_for(guard, rows.size())
-	for index in range(labels.size()):
-		var label := labels[index] as Label3D
+	var panel := _panel_for(guard)
+	var box := panel.get_child(0) as VBoxContainer
+	while box.get_child_count() < rows.size():
+		var label := Label.new()
+		label.add_theme_font_size_override("font_size", FONT)
+		label.add_theme_constant_override("outline_size", 4)
+		label.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
+		box.add_child(label)
+	for index in range(box.get_child_count()):
+		var label := box.get_child(index) as Label
 		label.visible = index < rows.size()
 		if label.visible:
 			label.text = String(rows[index][0])
-			label.modulate = rows[index][1]
-			label.global_position = guard.global_position + Vector3.UP * (ABOVE + ROW
-				* (rows.size() - 1 - index))
+			label.add_theme_color_override("font_color", rows[index][1])
+	var camera := get_viewport().get_camera_3d()
+	var head := guard.global_position + Vector3.UP * ABOVE
+	if camera == null or camera.is_position_behind(head):
+		panel.visible = false
+		return
+	panel.visible = true
+	panel.reset_size()
+	var anchor := camera.unproject_position(head)
+	var area := get_viewport().get_visible_rect().size
+	var at := anchor - Vector2(panel.size.x / 2.0, panel.size.y + 8.0)
+	panel.position = Vector2(clampf(at.x, 4.0, maxf(4.0, area.x - panel.size.x - 4.0)),
+		clampf(at.y, 4.0, maxf(4.0, area.y - panel.size.y - 4.0)))
 
 
 func _row(node: Object, now: int, depth: int) -> String:
@@ -172,20 +196,19 @@ func _bar(value: float) -> String:
 	return "suspicion %s%s %.2f" % ["█".repeat(filled), "░".repeat(10 - filled), value]
 
 
-func _labels_for(guard: Node3D, count: int) -> Array:
+func _panel_for(guard: Node3D) -> PanelContainer:
 	var id := guard.get_instance_id()
-	var rows: Array = _labels.get(id, [])
-	while rows.size() < count:
-		var label := Label3D.new()
-		label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
-		label.no_depth_test = true
-		label.fixed_size = true
-		label.pixel_size = 0.0009
-		label.font_size = 22
-		label.outline_size = 6
-		label.render_priority = 11
-		label.outline_render_priority = 10
-		add_child(label)
-		rows.append(label)
-	_labels[id] = rows
-	return rows
+	if _panels.has(id):
+		return _panels[id]
+	var panel := PanelContainer.new()
+	var back := StyleBoxFlat.new()
+	back.bg_color = PANEL
+	back.set_corner_radius_all(4)
+	back.set_content_margin_all(6)
+	panel.add_theme_stylebox_override("panel", back)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 0)
+	panel.add_child(box)
+	_screen.add_child(panel)
+	_panels[id] = panel
+	return panel

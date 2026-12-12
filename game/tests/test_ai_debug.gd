@@ -1,8 +1,8 @@
 extends SceneTree
 ## Assignment 9, rule R16 (CHANGE-BRIEF.md §4.1): the guards' debug view. `ai_debug` is F3; the
-## view starts hidden; a real F3 key event shows it and another hides it. Shown, over each guard it
-## writes his branch, his meter, and his tree's top branches with what each answered on this tick,
-## and draws his cone. On Mission 2's escape (stage 3), Ethan out of the van by E. What a headless
+## view starts hidden; a real F3 key event shows it and another hides it. Shown, a panel over each
+## guard writes his branch, his meter, and his tree's top branches with what each answered on this
+## tick, and his cone is drawn. On Mission 2's escape (stage 3), Ethan out of the van by E. What a headless
 ## run cannot show, whether the view is readable and shows the decision the tests assert, is the
 ## author's check in play (TEST-REPORT.md, HUMAN CHECK).
 
@@ -41,9 +41,9 @@ func _run() -> void:
 	var shown := view.visible and bool(view.get("shown"))
 	var guards: Array = ((_app.get("cargo") as Node).get("escape") as Node).get("guards")
 	var texts: Array = []
-	for child in view.get_children():
-		if child is Label3D and (child as Label3D).visible:
-			texts.append((child as Label3D).text)
+	for label: Label in view.find_children("*", "Label", true, false):
+		if label.is_visible_in_tree():
+			texts.append(label.text)
 	var every := true
 	for guard: Node3D in guards:
 		var header := ("%s: %s" % [guard.name, guard.get("state")]).to_upper()
