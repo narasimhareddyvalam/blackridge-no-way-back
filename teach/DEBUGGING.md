@@ -199,3 +199,17 @@ same ideas from the other side.
   the guard notices, every finished Sequence shows each step it ticked as SUCCESS. On the old
   code it failed: "in 18 finished Sequences, … (false)" (`logs/ai/step_reset_fix/before/`).
   Resetting state and remembering what happened are two jobs; mixing them hid the truth.
+
+### 18. Two panels in one place
+
+- **Symptom:** just out of the van, the F3 panel's text read doubled: "PATROLGUARD2: PATROLATROL",
+  "0.00 0.00".
+- **What showed it:** the film's second 4K take of Mission 2 (2026-12-12). Two guards were within
+  30 m and almost in line with the camera, so their panels were pinned to nearly the same point on
+  screen, one over the other.
+- **Why:** entry 16's fix hid far guards' panels, but two near guards can still line up.
+- **Fix:** the nearest guard's panel keeps its place; each farther one moves beside it (or above
+  it, at the screen's edge). `test_ai_debug.gd` now checks that no two panels overlap. On the old
+  view it failed: "no panel covers another (false; 2 panels shown at once)"
+  (`logs/ai/step_panel_overlap/before/`). Fixing one case of a problem is not fixing the problem:
+  ask what else puts two things in the same place.

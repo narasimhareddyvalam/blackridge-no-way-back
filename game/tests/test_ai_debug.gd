@@ -2,9 +2,9 @@ extends SceneTree
 ## Assignment 9, rule R16 (CHANGE-BRIEF.md §4.1): the guards' debug view. `ai_debug` is F3; the
 ## view starts hidden; a real F3 key event shows it and another hides it. Shown, a panel over each
 ## guard writes his branch, his meter, and his tree's top branches with what each answered on this
-## tick, and his cone is drawn. On Mission 2's escape (stage 3), Ethan out of the van by E. What a headless
-## run cannot show, whether the view is readable and shows the decision the tests assert, is the
-## author's check in play (TEST-REPORT.md, HUMAN CHECK).
+## tick, and his cone is drawn; no panel covers another. On Mission 2's escape (stage 3), Ethan out
+## of the van by E. What a headless run cannot show, whether the view is readable and shows the
+## decision the tests assert, is the author's check in play (TEST-REPORT.md, HUMAN CHECK).
 
 const ESCAPE_SAVE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 
@@ -54,6 +54,14 @@ func _run() -> void:
 			and camera.global_position.distance_to(head) <= 30.0
 		near_count += 1 if near else 0
 		every = every and texts.has(header) == near
+	var boxes: Array[Rect2] = []
+	for panel: Control in view.find_children("*", "PanelContainer", true, false):
+		if panel.is_visible_in_tree():
+			boxes.append(panel.get_global_rect())
+	var apart := true
+	for i in range(boxes.size()):
+		for j in range(i + 1, boxes.size()):
+			apart = apart and not boxes[i].intersects(boxes[j])
 	var rows := texts.any(func(t: String) -> bool: return t.begins_with("Patrol") and (t
 		.ends_with("RUNNING") or t.ends_with("SUCCESS")))
 	var lines := view.get_node("Lines") as MeshInstance3D
@@ -63,6 +71,8 @@ func _run() -> void:
 	var hidden_again := not view.visible and not bool(view.get("shown"))
 	_check(hidden_at_start and shown and hidden_again, ("R16: the view starts hidden (%s); F3 "
 		+ "shows it (%s); F3 again hides it (%s)") % [hidden_at_start, shown, hidden_again])
+	_check(apart and boxes.size() >= 2, ("R16: no panel covers another (%s; %d panels shown "
+		+ "at once)") % [apart, boxes.size()])
 	_check(every and near_count > 0 and rows and drawn, ("R16: shown, a panel with his name and "
 		+ "branch over each guard within 30 m of the camera, and none over those farther (%s; %d "
 		+ "of %d near), his tree's branches with their answers (%s), and the cones drawn (%s)")

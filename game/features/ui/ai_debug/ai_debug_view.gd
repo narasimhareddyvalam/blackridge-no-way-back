@@ -1,7 +1,8 @@
 extends Node3D
 ## The guards' debug view (Assignment 9, CHANGE-BRIEF.md §4.1, R16 and R17): F3 (`ai_debug`) shows
 ## and hides it; it starts hidden. Over each guard, on screen, a panel pinned above his head (the
-## same size at any distance, hidden while he is behind the camera) shows:
+## same size at any distance, hidden while he is behind the camera, moved aside rather than
+## covering another guard's panel) shows:
 ## - his name and branch;
 ## - his suspicion meter as a bar;
 ## - his tree's top branches, and the children of the one he is in, each coloured by what it
@@ -20,6 +21,8 @@ const PANEL := Color(0.06, 0.07, 0.09, 0.78)
 ## Panels show for guards this near the camera; farther ones keep only their cone, so
 ## panels of guards far behind each other never stack.
 const PANEL_RANGE := 30.0
+## The space kept between two panels that would otherwise cover each other.
+const GAP := 8.0
 
 ## Returns the guards to draw (the app's: the escape's and the hangar's, when they exist).
 var guards_source: Callable
@@ -28,6 +31,7 @@ var _lines: MeshInstance3D
 var _mesh := ImmediateMesh.new()
 var _screen: CanvasLayer
 var _panels: Dictionary = {}
+var _open: Array = []
 
 
 func _ready() -> void:
@@ -70,6 +74,7 @@ func _process(_delta: float) -> void:
 	_mesh.clear_surfaces()
 	var guards: Array = guards_source.call() if guards_source.is_valid() else []
 	var drawn := {}
+	_open.clear()
 	_mesh.surface_begin(Mesh.PRIMITIVE_LINES)
 	var any := false
 	for guard: Node3D in guards:
@@ -88,6 +93,41 @@ func _process(_delta: float) -> void:
 	for id: int in _panels.keys():
 		if not drawn.has(id):
 			(_panels[id] as Control).visible = false
+	_separate_panels()
+
+
+## Two guards in line with the camera put their panels in the same place. The nearest guard's
+## panel keeps its place; each farther one moves beside (or else above) any it would cover.
+func _separate_panels() -> void:
+	_open.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	var area := get_viewport().get_visible_rect().size
+	var placed: Array[Rect2] = []
+	for entry: Array in _open:
+		var panel := entry[1] as Control
+		var rect := Rect2(panel.position, panel.size)
+		for attempt in range(placed.size() * 4):
+			var hit := -1
+			for index in range(placed.size()):
+				if placed[index].grow(GAP / 2.0).intersects(rect):
+					hit = index
+					break
+			if hit < 0:
+				break
+			rect.position = _beside(rect, placed[hit], area)
+		placed.append(rect)
+		panel.position = rect.position
+
+
+func _beside(rect: Rect2, other: Rect2, area: Vector2) -> Vector2:
+	var right := Vector2(other.end.x + GAP, rect.position.y)
+	var left := Vector2(other.position.x - rect.size.x - GAP, rect.position.y)
+	var fits_right := right.x + rect.size.x <= area.x - 4.0
+	var fits_left := left.x >= 4.0
+	if fits_right and (not fits_left or rect.get_center().x >= other.get_center().x):
+		return right
+	if fits_left:
+		return left
+	return Vector2(rect.position.x, maxf(4.0, other.position.y - rect.size.y - GAP))
 
 
 func _draw_cone(guard: Node3D) -> void:
@@ -180,6 +220,7 @@ func _write_rows(guard: Node3D) -> void:
 	var at := anchor - Vector2(panel.size.x / 2.0, panel.size.y + 8.0)
 	panel.position = Vector2(clampf(at.x, 4.0, maxf(4.0, area.x - panel.size.x - 4.0)),
 		clampf(at.y, 4.0, maxf(4.0, area.y - panel.size.y - 4.0)))
+	_open.append([camera.global_position.distance_to(head), panel])
 
 
 func _row(node: Object, now: int, depth: int) -> String:

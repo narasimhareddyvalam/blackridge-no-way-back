@@ -337,3 +337,8 @@ building the film the author approved; `teach/DEBUGGING.md` entry 16).**
 - **The test:** `test_ai_debug.gd` checks exactly that: a panel over every near guard, none over
   a far one, the rows and the cones. R17 (the view changes no decision) is unchanged:
   `test_ai_determinism.gd` 6/6.
+
+**2026-12-12, R16 again, from the film's second 4K takes (Claude Code's decision; `teach/DEBUGGING.md`
+entry 18).** Two near guards in line with the camera put their panels in the same place, and the
+text read doubled. R16 adds: no panel covers another; the nearest guard's panel keeps its place
+and a farther one moves beside it. `test_ai_debug.gd` checks it (failed on the old view, 4/4 now).

@@ -34,10 +34,10 @@ were in Assignment 7's baseline too, so they are not new.
 | R2, R3 | `test_ai_meter.gd` | 8/8 | full after 1.000 s at 10 m and 0.717 s at 3 m (rule 0.714), at 60 and at 30 physics ticks a second; running ×1.5 (0.300 in 0.2 s); drains in 2.0 s |
 | R4 | `test_ai_priority.gd` | 2/2 | Alert on the tick Ethan, walking in by keys, is first seen; Attack on the tick the meter reaches 0.5 |
 | R5, R17 | `test_ai_determinism.gd` | 6/6 | 480 (Mission 2) and 300 (Mission 3) ticks identical across two runs and a third with the debug view on |
-| R6-R10, R7 | `test_ai_stealth.gd` | 8/8 | Notice on the first tick, standing, turning; Investigate within one tick, to the last-seen point; a look from -62° to 58° for 4.02 s; back at his post; walking behind him: nothing; running: heard on the tick; no catch |
+| R6-R10, R7, R16 | `test_ai_stealth.gd` | 9/9 (`8fdba0a`) | Notice on the first tick, standing, turning; while he notices, every finished Sequence shows each step it ticked as SUCCESS (added after the film's frames showed otherwise; failed on the old `reset()`, `logs/ai/step_reset_fix/before/`); Investigate within one tick, to the last-seen point; a look from -62° to 58° for 4.02 s; back at his post; walking behind him: nothing; running: heard on the tick; no catch |
 | R7 (the catch, unchanged) | `test_escape.gd` | 13/13 | E4, E5, E6, E14 as before |
 | R11-R15 | `test_hangar.gd` 9/9, `test_ai_combat.gd` 4/4 | 13/13 | a heard shot: run to the muzzle, search 5.03 s turning 230°, back on the round; down stays down; every state word one of five |
-| R16 | `test_ai_debug.gd` | 3/3 | F3 bound; hidden at start; a real F3 key event shows it, another hides it; each guard's header, branch rows and cone |
+| R16 | `test_ai_debug.gd` | 4/4 | F3 bound; hidden at start; a real F3 key event shows it, another hides it; each guard's header, branch rows and cone; no panel covers another (added after the film's frames showed two in one place; failed on the old view, `logs/ai/step_panel_overlap/before/`) |
 | F4-F6 (structure) | `test_ai_structure.gd` | 6/6 | the AI's scripts emit only `fired_at`, never drive Ethan; the view writes nothing; no Godot 3 names; no global random calls |
 
 Red first: the new tests failed on the stand-in guards on an assertion ("no meter", "no
