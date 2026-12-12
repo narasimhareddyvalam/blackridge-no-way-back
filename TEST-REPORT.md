@@ -6,8 +6,9 @@ project's saving checks.
 
 # Assignment 9 — Teach one game-AI technique: a guard's behaviour tree (2026-12-12)
 
-**Source revision:** the build and its runs: `40c1af1` (game) and `f418b26` (teach/). The tag
-`a9` will name the final commit. **Godot:** 4.7.2.stable.official.ed1daf0bf. **Renderer:** the
+**Source revision:** the build and its runs: `40c1af1` (game) and `f418b26` (teach/); the final
+runs after the film's three debug-view fixes: `849bcea` (game and teach/, the revision the film
+shows). The tag `a9` will name the final commit. **Godot:** 4.7.2.stable.official.ed1daf0bf. **Renderer:** the
 game, Forward+ (desktop default; `game/project.godot`); `teach/`, GL Compatibility. **Machine:**
 MacBook Air M4, macOS 27.2.1. **All machine runs:** headless, through `scripts/run-test.sh`,
 which fails on a SCRIPT ERROR, a SHADER ERROR, a failed resource load, or a change to the real
