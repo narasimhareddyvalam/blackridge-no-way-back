@@ -1,221 +1,341 @@
-# SCRIPT (draft for the author's approval): "Blackridge: Teaching a Guard to Decide"
+# SCRIPT (draft 2, for the author's approval): "How Does a Guard Decide?"
 
-**Status:** draft by Claude Code, 2026-12-12. **Nothing is captured or rendered until the author
-approves this script** (the author, 2026-12-11).
+**Status:** draft 2 by Claude Code, 2026-12-12, rewritten to the author's direction: "make it as
+a simple video, clean to understand. rich in knowledge, deep in knowledge. explain it to like
+beginners but make sure its cool to understand, and visually, appealing, interesting for users
+and also super engaging". **Nothing is captured or rendered until the author approves this
+script** (the author, 2026-12-11).
 
-**Workflow:** Brutalist `godot-waikthrough` (the toolkit's spelling) with the `walker` modifier;
-narrator Liam (local Kokoro voice, as in Assignments 7 and 8); 4K landscape. The `show-tell`
-skill the handout suggests for Explain is not in the toolkit checkout. Explain uses the toolkit's
-`ai-explainer` drawn beats instead, unless the course's version arrives.
+## How it looks and sounds
 
-**Length:** about 11 minutes, within the 15-minute limit. Explain about 2.5 min; Show about 5 min
-(the longest); Try about 2.5 min; the close about 1.5 min.
+**One idea per scene.** Every scene shows one picture or one piece of gameplay, never both
+crowded together. Sentences are short.
 
-**Captures (windowed Movie Maker runs, only with the author's OK, one batch):**
-- Mission 2's escape and Mission 3's hangar, F3 on, driven by scripted key input. Each is
-  labelled on screen "scripted-input capture", not a human playtest.
-- The terminal running the checks. These are real runs; their text is shown as captured.
+**One colour code, used everywhere.** The same three colours mean the same thing in every
+drawing, every code highlight and the game's own debug view (F3), so the viewer learns them once:
+- 🟢 **green** = SUCCESS ("done, it worked");
+- 🔴 **red** = FAILURE ("done, it didn't");
+- 🟡 **yellow** = RUNNING ("still on it").
 
-Code shown on screen is read from the files at the shown revision, never retyped.
+**The look:**
+- The game's own night palette: blue-grey rain and warm sodium lamps.
+- The drawn scenes are clean, flat diagrams on that dark background, built up piece by piece as
+  Liam speaks.
+- No stock footage and no invented gameplay. Every game shot is a real capture.
+
+**Engagement devices:**
+- A stealth question opens the film and comes back at the end.
+- Three **"Pause and guess"** moments: a question, 2 seconds of silence with a countdown ring,
+  then the answer.
+- One **"Bug we actually hit"** segment: a real failure from DEBUGGING.md and the lesson it
+  teaches.
+- Every idea is shown first in a drawing, then in the real game, then in one highlighted line of
+  real code.
+
+**Workflow:** Brutalist `godot-waikthrough` (the toolkit's spelling), `walker` mode; Liam's
+local Kokoro voice; 4K landscape.
+
+**Captures:** windowed Movie Maker runs, one batch, only with the author's OK. The game shots are
+driven by scripted key input and labelled "scripted-input capture" in a corner. The terminal shots
+are real runs.
+
+**Length:** about 11 minutes:
+- Hook and opening: about 1 minute.
+- Explain: about 3 minutes.
+- Show: about 4 minutes (the longest).
+- Try: about 2 minutes.
+- Close: about 1 minute.
 
 ---
 
-## B00: the ask (walker opening)
+## OPENING
 
-*On screen:* the Claude composer with this prompt, labelled "illustrative reconstruction, not a
-transcript":
+### B00: the ask (walker)
 
-> Please use Walker to convert my game design document about Blackridge: No Way Back, a rainy-night
-> crime thriller you play from a delivery van, into a playable Godot project. The guards in
-> Mission 2's warehouse escape and Mission 3's airfield fight should decide for themselves:
-> patrol, notice, search, chase, attack.
+*On screen:* the Claude composer, labelled "illustrative reconstruction, not a transcript":
 
-**Liam:** "This is what was asked for. And this film is about one piece of the answer: how a
-guard decides."
+> Please use Walker to convert my game design document about Blackridge: No Way Back, a
+> rainy-night crime thriller you play from a delivery van, into a playable Godot project. The
+> guards in the warehouse escape and the airfield fight should decide for themselves.
 
-## B01: what was built
+**Liam:** "Here's a request. This film is about the hardest five words in it: decide for
+themselves."
 
-*On screen:* the plain summary card.
+### B01: the hook
 
-**Liam:** "Here's what exists. Six guards in two missions, each one run by a behaviour tree
-written from scratch and fed by a suspicion meter. Press F3 and you see what each guard is
-thinking. And there's a teaching kit: a starter project, a solution, and four exercises whose
-checks fail until you get them right. What it doesn't have: the guards walk in straight lines.
-There's no pathfinding yet."
+*On screen:* real gameplay, rain, Mission 2. A guard's torch sweeps a container yard. Ethan
+slips behind a trailer (the game has no crouch; he only walks and runs). The guard stops and turns his head.
 
-## EXPLAIN
+**Liam:** "This guard has no script. Nobody told him to stop right there. So how did he decide?
+By the end of this video you'll know exactly. You'll know how to build one yourself, and you'll
+have fixed one."
 
-### B02: the problem
+*On screen:* the title card: **How Does a Guard Decide?**
 
-*On screen (drawn):* a guard, a player, a question mark.
+### B02: what was built (walker summary)
 
-**Liam:** "A guard the player doesn't control has to choose, many times a second: keep walking,
-turn and look, go check, or shoot. One long list of if-statements turns into a tangle the moment
-you add a behaviour."
+*On screen:* a clean card with four lines, appearing one by one.
 
-### B03: a tree that answers
+**Liam:** "Here's what's real:
+- six guards in two missions, each with a brain called a behaviour tree, written from scratch;
+- a suspicion meter feeding it;
+- a key, F3, that shows what every guard is thinking;
+- a small practice project with four exercises.
 
-*On screen (drawn):* a root, with ticks pulsing down.
+And one honest limit: they still walk in straight lines. There's no pathfinding yet."
 
-**Liam:** "A behaviour tree asks the same question every tick, from the top. Every node answers
-one of three words. Success: done, it worked. Failure: done, it didn't. Running: not done yet,
-ask me again next tick. That third answer is the whole trick. It lets an action take time."
+## EXPLAIN (beginner-first)
 
-### B04: Selector and Sequence
+### B03: why not just if-statements?
 
-*On screen (drawn):* a Selector with Notice above Patrol; a Sequence of walk, wait, next point.
+*On screen (drawn):* five behaviour boxes (Patrol, Look, Search, Chase, Attack). Arrows appear
+between every pair until the screen is a tangle; the count ticks up to 20.
 
-**Liam:** "Two kinds of branch do the deciding. A Sequence means 'and then': walk to the point,
-and then wait, and then pick the next one. It stops at the first child that doesn't succeed. A
-Selector means 'or', in priority order: notice the player, or else patrol. It stops at the first
-child that doesn't fail. So the order of a Selector's children is their priority."
+**Liam:** "Most of us start with if-statements, or a state machine: boxes with arrows between
+them. With five behaviours you can need twenty arrows, and every new behaviour means rewiring
+the rest. That's the tangle a behaviour tree avoids."
 
-### B05: where games use it
+### B04: the heartbeat
 
-*On screen:* the citation card. Damián Isla, "Handling Complexity in the Halo 2 AI", GDC 2005.
+*On screen (drawn):* a pulse line, beating 60 times; each beat lights the top of a tree.
 
-**Liam:** "This isn't new. At GDC in 2005, Damián Isla described how Halo 2's AI was organised:
-a hierarchy of behaviours he called a behaviour DAG, about fifty of them. It's the example usually
-cited for behaviour trees in games. That's his description of his game. Ours is much smaller."
+**Liam:** "A behaviour tree runs on a heartbeat. Sixty times a second, the game asks the guard
+one question, starting at the top of his tree: what do you do right now? We call each heartbeat
+a tick."
 
-### B06: the suspicion meter
+### B05: three answers
 
-*On screen (drawn):* a bar filling while the guard sees, draining when he doesn't.
+*On screen (drawn):* three tiles in the colour code, each with an everyday example.
+- 🟢 SUCCESS: "I opened the door."
+- 🔴 FAILURE: "It's locked."
+- 🟡 RUNNING: "Still walking to it."
 
-**Liam:** "Seen or not seen is too blunt. So each guard has a meter from zero to one. In sight,
-it rises: one second to fill at ten metres, faster when you're close or running. Out of sight, it
-drains. The tree reads the meter. A glimpse makes him look. A long look gets you caught."
+**Liam:** "Every part of the tree answers with one of three words. Success: done, it worked.
+Failure: done, it didn't. And the clever one, Running: not done yet, ask me again next tick.
+Running is what lets an action take time. Walking ten metres takes hundreds of ticks."
 
-### B07: the learner and the objectives
+### B06: Sequence, a checklist
 
-*On screen:* the four objectives, word for word from the brief.
+*On screen (drawn):* a checklist: walk to the point → wait → next point. Ticks walk down it; the
+first item stays yellow for a while, then turns green, and the next lights up.
 
-**Liam:** "The teaching kit is for someone who has finished this course's first seven
-assignments and has never written game AI. Afterwards they can do four things." *(He reads the
-four objectives as the author wrote them.)*
+**Liam:** "A Sequence is a checklist: do this, and then this, and then this. It stops at the first
+item that isn't finished. If an item is still running, the Sequence comes back to that same item
+next tick. It doesn't start the list over."
 
-## SHOW
+### B07: Selector, plan A or plan B
 
-### B08: Mission 2, noticed
+*On screen (drawn):* a priority list: 1. Notice the player. 2. Patrol. A tick enters at the
+top: Notice is red, so it falls to Patrol, which is yellow.
 
-*On screen:* the escape, F3 on (scripted-input capture). Ethan steps into a patrol guard's cone.
-The Notice row turns green, the meter bar rises, the cone turns red.
+**Liam:** "A Selector is a priority list: plan A, or else plan B. It tries the first; if that
+fails, it tries the next. It stops at the first one that doesn't fail."
 
-**Liam:** "Mission 2. The debug view is on. Watch the cone. The moment he steps into it, the top
-branch, Notice, answers success. The guard stops and turns, on that same tick. That's priority in
-action."
+### B08: ⏸ Pause and guess #1
 
-### B09: Mission 2, investigate and search
+*On screen:* the same Selector, but now the player is in view. A countdown ring runs for 2 s.
 
-*On screen:* Ethan slips behind cover. Investigate goes yellow (RUNNING). The guard walks to the
-marker, looks left and right, then returns to his round.
+**Liam:** "The player walks into view. Which plan runs? … Plan A, Notice. Because the tree starts
+from the top every tick, a higher plan takes over the same tick it becomes true. Order is
+priority. Swap them, and the guard walks right past you."
 
-**Liam:** "He's gone, but the meter passed a third, so Investigate takes over. Walk there, running.
-Look left and right for four seconds, running. Then forget it and go back to the round. Every
-yellow row is an action that isn't done yet."
+### B09: the suspicion meter
 
-### B10: Mission 2, heard
+*On screen (drawn):* a bar under a guard icon. It fills while he sees the player, faster when the
+player is close or running, and drains when he doesn't.
 
-*On screen:* Ethan runs behind a guard. The meter jumps; the guard turns toward the sound.
+**Liam:** "Seen or not seen is too blunt. Real guards squint first. So each guard has a meter
+from zero to one:
+- 10 metres away, it takes one second to fill;
+- closer or running, it fills faster;
+- out of sight, it drains.
 
-**Liam:** "Running near a guard makes noise, even out of sight. Walking doesn't."
+A glimpse makes him curious. A long look gets you caught."
 
-### B11: Mission 3, alert to attack
+### B10: where real games do this
 
-*On screen:* the hangar, F3 on. One of Adrian's men glimpses Ethan: Alert, then Attack at half a
-meter.
+*On screen:* a citation card: Damián Isla, "Handling Complexity in the Halo 2 AI", GDC 2005.
 
-**Liam:** "Mission 3, the armed men. Same tree code, different branches. A glimpse is Alert: stop
-and face him. At half a meter he's sure, and Attack wins, because it sits above Alert in the
-Selector."
+**Liam:** "This isn't just a student trick. In 2005, Damián Isla of Bungie described how Halo 2's
+enemies were organised: a hierarchy of about fifty behaviours, which he called a behaviour DAG.
+It's the example usually cited for behaviour trees in games. That's his description of his game;
+ours is a small cousin."
 
-### B12: Mission 3, a shot heard
+### B11: who this is for
 
-*On screen:* a shot from out of sight; Chase goes yellow; the man runs, searches, returns.
+*On screen:* the four objectives, word for word from the brief, ticking in one by one.
 
-**Liam:** "A shot carries across the whole airfield. He runs to where he heard it, searches for
-five seconds, then walks his round again."
+**Liam:** "The practice kit is for anyone who knows a little Godot but has never written game AI.
+By the end, you can do four things." *(He reads the author's four objectives.)*
 
-### B13: the key lines, and what they do
+## SHOW (the real game, F3 on)
 
-*On screen:* `selector.gd`'s loop beside the B08 moment; `sequence.gd`'s RUNNING return beside
-the walk in B09; `suspicion_meter.gd`'s `value + rate * delta` beside the filling bar.
+### B12: meet the guard's mind
 
-**Liam:** "Three lines carry most of it. The Selector returns at the first child that doesn't fail.
-That's why noticing beats patrolling. The Sequence returns RUNNING without moving on. That's why
-he finishes walking before he waits. And the meter multiplies by delta, seconds, not ticks. That's
-why it fills in one second at sixty ticks or thirty."
+*On screen:* Mission 2, F3 pressed. The debug view appears over a guard: his tree rows, the
+meter bar, the sight cone on the ground. Callouts point to each part.
 
-### B14: the evidence
+**Liam:** "Press F3, and every guard shows his mind:
+- the tree, with each row coloured by its answer on this tick;
+- his suspicion meter;
+- his sight cone on the ground.
 
-*On screen:* the test report's lines: 2,844 of 2,844; the pins; the budget table.
+Same colours as before: green, red, yellow."
 
-**Liam:** "Before changing anything, the old guards' timing was recorded. Afterwards the pins
-caught three drifts of a tick or two, which were fixed in the code, not the tests. Every earlier
-test still passes. The cost is about three hundredths of a millisecond per guard per frame,
-against a budget of a tenth."
+### B13: noticed
 
-## TRY
+*On screen:* Ethan steps into the cone. The Notice row flips to green; the cone turns red; the
+meter rises; the guard stops and turns. A slow-motion replay of the moment of the flip.
 
-### B15: the starter
+**Liam:** "Watch the top row. The tick Ethan enters the cone, Notice goes green, and Patrol below
+it isn't even asked any more; it greys out. The guard stops and turns on that same tick."
 
-*On screen:* `teach/starter` open in Godot; the guard creeps (one step, a wait, one step).
+### B14: lost him: investigate
 
-**Liam:** "Your turn, in the starter. This is Exercise 3. The guard's walk action says it's done
-after one step, so the Sequence moves on and he waits after every step."
+*On screen:* Ethan ducks behind a container. The rows: Investigate turns yellow; "Walk there"
+yellow; a marker on the ground where he was last seen. Then "Look left and right" yellow, the
+guard sweeping, then back to Patrol.
 
-### B16: the check fails, and teaches
+**Liam:** "Now he's lost him. But the meter is past a third, so the next plan down, Investigate,
+takes over:
+- walk to the last place he saw Ethan: still running, yellow;
+- look left and right for four seconds;
+- forget it, and walk back to his round."
 
-*On screen:* the terminal: `GODOT_PROJECT=teach/starter scripts/run-test.sh check_walk.gd 60`
-and its real FAIL line: "He stopped 9.98 m short of it… Hint: Check if the action is returning
+### B15: ⏸ Pause and guess #2
+
+*On screen:* Ethan sprints behind a guard who is facing away. Countdown ring.
+
+**Liam:** "He's behind the guard and out of sight. Does the guard know? … He does. Running feet
+can be heard within six metres. Walking can't. Sneak, don't sprint."
+
+### B16: the fight: same brain, new branches
+
+*On screen:* Mission 3's airfield, F3 on. An armed man: Alert (yellow), then Attack (green) once
+the meter passes half. A shot out of sight: Chase turns yellow; he runs, searches, returns.
+
+**Liam:** "Mission 3. Armed men, the same tree code, different branches. A glimpse is Alert:
+stop and face him. At half the meter he's sure, and Attack wins, because it sits above Alert. A
+shot he can't see sends him running to the sound, to search for five seconds."
+
+### B17: three lines that do the work
+
+*On screen:* split screen, real code on the left (one line highlighted at a time), the matching
+moment on the right.
+
+| Line | Moment it causes |
+| :-- | :-- |
+| the Selector's `return` at the first child that doesn't fail (`selector.gd`) | B13's instant stop |
+| the Sequence's `return RUNNING` (`sequence.gd`) | B14's walk that finishes before the look |
+| `value + rate(distance, speed) * delta` (`suspicion_meter.gd`) | B09's bar filling in one second |
+
+**Liam:** "Three lines carry the whole idea:
+- the Selector returns at the first plan that doesn't fail; that's priority;
+- the Sequence returns Running without moving on; that's patience;
+- the meter multiplies by delta, the length of this tick in seconds; that's fairness, at any
+  speed."
+
+### B18: 🐞 a bug we actually hit
+
+*On screen (drawn):* two meters side by side. "Per tick" and "times delta" fill together at 60
+ticks a second, then split at 30: one fills in 1 second, the other takes 2. A small label:
+"--fixed-fps 30: physics still 60 Hz".
+
+**Liam:** "Here's a real one. If you add a little to the meter every tick, it looks perfect at
+sixty ticks a second. Run the game at thirty, and the guard takes twice as long to spot you. And
+here's the deeper trap: telling Godot to render at thirty frames doesn't change the physics. It
+still ticks sixty times. So a lazy test passes the bug. The author caught that before the test
+was written, and the check now changes the physics rate itself."
+
+### B19: trust, but check
+
+*On screen:* three quick cards:
+- **"Before"**: the pins, recording the old guards' timing.
+- **"After"**: 2,844 of 2,844 checks passing.
+- **"Cost"**: a bar of a 16.7 ms frame, with a sliver showing a guard's 0.03 ms.
+
+**Liam:** "Before touching the old guards, every move they made was recorded. After the switch,
+that record caught three tiny timing slips, one or two ticks each, fixed in the code. All 2,844
+older checks still pass. And the cost? About three hundredths of a millisecond per guard per
+frame. A frame has sixteen point seven."
+
+## TRY (your turn)
+
+### B20: the broken guard
+
+*On screen:* the starter project in Godot; the guard creeps: one step, a pause, one step.
+
+**Liam:** "Your turn. Open the starter. This guard is broken in a way you now understand: he
+takes one step, then waits. Why?"
+
+### B21: ⏸ Pause and guess #3
+
+*On screen:* the starter's `walk_to_point.gd`, the `return SUCCESS` line glowing. Countdown ring.
+
+**Liam:** "The walk says it's done after one step, so the checklist moves on to wait. … It
+should say Running until he gets there."
+
+### B22: the check fails, and teaches
+
+*On screen:* the terminal: `GODOT_PROJECT=teach/starter scripts/run-test.sh check_walk.gd 60`,
+and its real FAIL line: "He stopped 9.98 m short of it … Hint: Check if the action is returning
 SUCCESS before reaching the point."
 
-**Liam:** "The check plays the scene and watches. It tells you what the guard did, nine point
-nine eight metres short, and gives you a hint."
+**Liam:** "The check plays the scene and watches the guard. It doesn't just say wrong; it says
+what he did, nine point nine eight metres short, and gives a hint."
 
-### B17: the fix, the pass
+### B23: the fix, the pass
 
-*On screen:* `walk_to_point.gd`: answer RUNNING until arrived, then SUCCESS. The check rerun:
-PASS on both lines.
+*On screen:* the fix typed in (Running until arrived, then Success). Rerun: two green PASS lines.
+The guard walks the whole way, waits, and walks on.
 
-**Liam:** "Running while he's on his way, success when he's there. Run it again. He reaches the
-point, waits, and walks on."
+**Liam:** "Running while he's on his way, Success when he's there. Run it again. Green. That
+feeling is the whole point."
 
-### B18: a challenge
+### B24: a challenge
 
-*On screen:* the starter's tree with a blank third branch.
+*On screen:* the starter's tree with an empty third slot, glowing.
 
-**Liam:** "Then try one beyond the exercises: give the starter's guard the game's Investigate
-branch. Where in the Selector does it belong, and why?"
+**Liam:** "Ready for more? Give the starter's guard the game's Investigate plan. Where in the
+priority list does it belong, and why? The kit is in the repository, under teach."
 
 ## CLOSE
 
-### B19: what the checks prove, and what they don't
+### B25: what the checks prove, and what they don't
 
-**Liam:** "A passing check proves your code makes the guard behave the way the check measures.
-It doesn't prove you understood why. Only a real person trying it shows that." *(The tryout line
-is filled from teach/REPORT.md: who tried it, or "There was no tryout, so how well this teaches
-is predicted.")* "Next step: pathfinding, so the guards stop walking in straight lines. The
-author chose the technique and wrote the objectives and exercises. Claude Code wrote the code,
-the tests and the checks. Shown: revision `<game revision>`."
+*On screen:* two columns, "A check proves" / "A check can't prove".
 
-### B20: Verdict
+**Liam:** "A passing check proves your code makes the guard behave the way it measures. It can't
+prove you understood why. Only a real person trying it shows that." *(The tryout line, from
+teach/REPORT.md: who tried it, or "There was no tryout yet, so how well this teaches is
+predicted.")*
+
+### B26: who did what, and what's next
+
+*On screen:* a credits-style card.
+
+**Liam:** "The author chose the technique and wrote the objectives and the four exercises.
+Claude Code wrote the code, the tests and the checks. Next: pathfinding, so the guards stop
+walking in straight lines. Revision shown: `<game revision>`."
+
+### B27: Verdict
 
 *On screen:* two columns.
-- **Working, observed in tests:** the tree in both missions; the meter; F3; the checks.
-- **Untested or open:** how it feels in play; the tryout; pathfinding.
+- **Working, shown in tests:** the tree in both missions, the meter, F3, the four checks.
+- **Not yet shown:** how it feels in play; the tryout; pathfinding.
 
-### B21: Your Turn
+### B28: Your Turn
 
-*On screen:* a Walker prompt.
+*On screen:* a Walker prompt, read aloud:
 
 > Add an Investigate branch to the starter's guard: when his suspicion is at least 0.3 and he
 > loses sight of the player, he walks to where he last saw her, looks around for four seconds,
-> and returns. Write a check that fails before you add it.
+> and goes back. Write a check that fails before you add it.
 
-**Liam:** reads it and invites the viewer to try it from the repository.
+**Liam:** "Back to where we started: you now know how this guard decided to stop. Go build one
+that decides something new."
 
-### B22: the regular outro
+### B29: the regular outro
 
 `ClaudeTitleOutro`: the exact title, then `@NikBearBrown`. Liam reads the title, then "At Nik Bear
 Brown". No music.
