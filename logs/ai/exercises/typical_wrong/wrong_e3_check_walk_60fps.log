@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 3 (O3): walking until he gets there (RUNNING, then SUCCESS).
+FAIL: E3a: in 12 s the guard never set off from point A toward B. He stands at A, where he already is: 'Walk to the point' never said it was done there, so the Sequence never reached 'Wait at the point' and 'Next point'. Hint: Check if the action is returning SUCCESS before reaching the point.
+CHECK_WALK RESULT: 0/1 passed; 1 failed

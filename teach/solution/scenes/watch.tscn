@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://actors/guard.gd" id="1_guard"]
+[ext_resource type="Script" path="res://actors/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://debug/debug_view.gd" id="3_debug"]
+[ext_resource type="Script" path="res://scenes/scenario_hud.gd" id="4_hud"]
+
+[sub_resource type="BoxShape3D" id="floor_shape"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="floor_mesh"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="StandardMaterial3D" id="floor_paint"]
+albedo_color = Color(0.34, 0.35, 0.33, 1)
+
+[node name="Watch" type="Node3D"]
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.643, -0.766, 0, 0.766, 0.643, 0, 10, 0)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, -0.94, 0, 0.94, 0.342, 0, 22, 8)
+current = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("floor_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Floor"]
+mesh = SubResource("floor_mesh")
+surface_material_override/0 = SubResource("floor_paint")
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 10)
+script = ExtResource("2_player")
+
+[node name="Guard" type="Node3D" parent="."]
+script = ExtResource("1_guard")
+player_path = NodePath("../Player")
+
+[node name="DebugView" type="Node3D" parent="."]
+script = ExtResource("3_debug")
+guard_paths = Array[NodePath]([NodePath("../Guard")])
+
+[node name="Hud" type="CanvasLayer" parent="."]
+script = ExtResource("4_hud")
+guard_path = NodePath("../Guard")

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 4 (O4): the order of the branches is their priority.
+FAIL: E4: on the tick the guard first sees the player (true) he should be in Notice, not take a patrol step, and turn toward her. He was in 'patrol', stepped 0.025 m, turned toward her: false. Hint: Check if patrolling has higher priority than noticing the player.
+CHECK_PRIORITY RESULT: 0/1 passed; 1 failed
