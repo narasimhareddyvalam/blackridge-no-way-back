@@ -361,3 +361,73 @@ AI-assisted wording based on the recorded work, added at the author's request.
 
 _For the author to write: what you tried, expected and saw, what you accepted, changed or
 rejected, and what is still unresolved._
+
+## Assignment 9
+
+## 2026-12-11 – 2026-12-12 — The guards' behaviour tree and the teaching package (recorded by Claude Code, facts only)
+
+- **Tried / expected:**
+  - **The choice:** the author asked for the assignment done to every requirement, by best
+    practice. Shown ten options, the author chose "behaviour tree with suspicion meter" for the
+    guards D6 had set aside for this assignment.
+  - **The plan:** Claude Code expected the tree to drop into both guard types without changing
+    any earlier test, and predicted one re-pin (the escape-route bot).
+  - **Clean start:** the author's unfinished Lily work was stashed first, so the work starts from
+    `a8` (`stash@{0}`, `f7565f2`).
+- **What happened:**
+  - **The brief:** the author wrote the objectives and the four exercise designs (§3, §6). The
+    brief was committed before any code (`e7577cc`).
+  - **The author's catch:** the author noticed that `--fixed-fps 30` would not catch a meter that
+    counts ticks. A probe showed physics stays at 60 ticks a second. E2's check, and the game's
+    meter test, vary `Engine.physics_ticks_per_second` instead.
+  - **The pins:** recorded before the change (`87bbd6f`). After the switch they caught three
+    tick-sized drifts that nobody predicted (the patrol, the first shot, a reported state). The
+    code was fixed to the old timing, not the pins (`6eed267`).
+  - **The predicted re-pin** was not needed.
+  - **Results:** all 2844 checks pass after the change; every earlier count is unchanged
+    (`39afdd4`). Cost: 0.013-0.030 ms per man a frame against a 0.1 ms budget (`40c1af1`).
+  - **The teaching projects** (`f418b26`): every check fails on the starter on an assertion and
+    passes on the solution.
+- **Checked or changed in response:**
+  - **Tests that were wrong before they were right**, each fixed in the test, not in the rule
+    (`teach/DEBUGGING.md` entries 9-14):
+    - an "arrived" distance that differed between test and code;
+    - an angle measured across its wrap;
+    - a sound measured from the wrong point;
+    - runs that did not start alike;
+    - parse errors;
+    - over-broad structure checks;
+    - a starter check that failed only by a degree;
+    - a misleading "Finish Exercise 1 first".
+  - **A false claim:** the cost script first said every man looked at Ethan. Its states showed
+    the 3 posted men did not, and the claim was corrected.
+  - **The fresh-clone rehearsal** found that `godot` is not on the PATH. The commands now use
+    `"${GODOT:-godot}"`.
+- **Learned / still unresolved:**
+  - **Still open:** the author's play of both missions with F3; the author's walkthrough of the
+    tutorial; a real person's tryout; the tutorial's prose; the film (its script first); the tag
+    and the push.
+  - **The course's module material** on behaviour trees and the "show-tell" skill were not in
+    the checkout. The Brutalist skill is spelled `godot-waikthrough` there.
+- **Human vs AI:**
+  - **The author's:**
+    - the technique choice;
+    - the objectives and exercise designs, and their hints;
+    - choice A;
+    - the `delta` insight;
+    - the CLAUDE.md review;
+    - the rule that the film's script is approved before any video;
+    - "dont add therse in author prompts docs" (so this assignment's prompts are not in the
+      prompt log).
+  - **Claude Code's:** everything else, labelled in the commits and in SOURCES.md.
+- **Trace:** `e7577cc`, `74ebc2e`, `08efd03`, `87bbd6f`, `6eed267`, `5fcba94`, `4050b34`,
+  `d4603bf`, `40c1af1`, `39afdd4`, `f418b26`; logs under `logs/ai/`.
+
+## 2026-12-12 — My own notes
+
+_For the author to write in your own words:_
+- _what you expected the guards to do, and what you saw;_
+- _writing the objectives and exercises: what was hard;_
+- _what you accepted, changed or rejected from Claude Code;_
+- _the tryout, once it happens;_
+- _what is still unresolved._

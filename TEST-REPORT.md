@@ -1,7 +1,100 @@
 # TEST-REPORT
 
-Assignment 7 comes first. Assignment 6's report follows with its text unchanged (its graded copy
-is at tag `a6`), then Assignment 5's (tag `a5`), and then the final project's saving checks.
+Assignment 9 comes first. Assignment 7's report follows with its text unchanged (its graded copy
+is at tag `a7`), then Assignment 6's (tag `a6`), Assignment 5's (tag `a5`), and the final
+project's saving checks.
+
+# Assignment 9 — Teach one game-AI technique: a guard's behaviour tree (2026-12-12)
+
+**Source revision:** the build and its runs: `40c1af1` (game) and `f418b26` (teach/). The tag
+`a9` will name the final commit. **Godot:** 4.7.2.stable.official.ed1daf0bf. **Renderer:** the
+game, Forward+ (desktop default; `game/project.godot`); `teach/`, GL Compatibility. **Machine:**
+MacBook Air M4, macOS 27.2.1. **All machine runs:** headless, through `scripts/run-test.sh`,
+which fails on a SCRIPT ERROR, a SHADER ERROR, a failed resource load, or a change to the real
+save folder. No test calls a guard's tree or decision function directly; Ethan acts by key
+presses (`Input.parse_input_event`, `Input.action_press`) and is placed only where a rule is
+about what a guard perceives, labelled so in each test.
+
+## Baseline: every earlier test, before and after
+
+| | Revision | Runs | Checks | Exit | Log |
+| :-- | :-- | :-- | :-- | :-- | :-- |
+| Before | `f7565f2` (before any Assignment 9 change) | 100 (all `game/tests/test_*.gd` and the 2 `tools/tests` suites at 60 fps; night dimming also at 30 and 144) + the art check | 2800/2800 in 99 counted suites; behaviour 0 failures; art 0 failures | all 0 | `logs/ai/baseline/SUMMARY.txt` |
+| After | `40c1af1` | the same 100 + the 8 `test_ai_*.gd` | 2844/2844 in 107 counted suites; every earlier suite's count identical to the baseline's | all 0 | `logs/ai/after/SUMMARY.txt` |
+
+Two earlier logs carry an `ERROR:` line that is not the engine's leak report: `test_compound`
+(a string formatting error) and `test_save_rules` (a config parse error on a damaged file). Both
+were in Assignment 7's baseline too, so they are not new.
+
+## Technique behaviour (the rules of CHANGE-BRIEF.md §4.1), at `--fixed-fps 60`
+
+| Rule(s) | Test | Result | What it showed |
+| :-- | :-- | :-- | :-- |
+| R1 (and the stand-ins' behaviour kept) | `test_ai_pins.gd`, recorded before the change (`87bbd6f`) | 7/7 | Mission 2's rounds (60 s) and the gate guard's scan; Mission 3's rounds (30 s); seen at 9 m: alert tick 1, attack tick 31 (32 before), first shot 73 (74), 4 shots in 5 s; a heard shot: chase, then attack |
+| R2, R3 | `test_ai_meter.gd` | 8/8 | full after 1.000 s at 10 m and 0.717 s at 3 m (rule 0.714), at 60 and at 30 physics ticks a second; running ×1.5 (0.300 in 0.2 s); drains in 2.0 s |
+| R4 | `test_ai_priority.gd` | 2/2 | Alert on the tick Ethan, walking in by keys, is first seen; Attack on the tick the meter reaches 0.5 |
+| R5, R17 | `test_ai_determinism.gd` | 6/6 | 480 (Mission 2) and 300 (Mission 3) ticks identical across two runs and a third with the debug view on |
+| R6-R10, R7 | `test_ai_stealth.gd` | 8/8 | Notice on the first tick, standing, turning; Investigate within one tick, to the last-seen point; a look from -62° to 58° for 4.02 s; back at his post; walking behind him: nothing; running: heard on the tick; no catch |
+| R7 (the catch, unchanged) | `test_escape.gd` | 13/13 | E4, E5, E6, E14 as before |
+| R11-R15 | `test_hangar.gd` 9/9, `test_ai_combat.gd` 4/4 | 13/13 | a heard shot: run to the muzzle, search 5.03 s turning 230°, back on the round; down stays down; every state word one of five |
+| R16 | `test_ai_debug.gd` | 3/3 | F3 bound; hidden at start; a real F3 key event shows it, another hides it; each guard's header, branch rows and cone |
+| F4-F6 (structure) | `test_ai_structure.gd` | 6/6 | the AI's scripts emit only `fired_at`, never drive Ethan; the view writes nothing; no Godot 3 names; no global random calls |
+
+Red first: the new tests failed on the stand-in guards on an assertion ("no meter", "no
+board", "no tree"; `logs/ai/step6a_red/`, `logs/ai/step6b_red/`).
+
+**The predicted re-pin, `test_escape_route.gd` (§4.5), was not needed:** it passed 1/1 as
+before.
+
+## Mutations (made on purpose, then put back)
+
+| Mutation | Fails | Log |
+| :-- | :-- | :-- |
+| A pin's value changed (P3 attack tick 32 → 40) | `test_ai_pins` 6/7 | `logs/ai/pins/mutation/` |
+| The meter counting 1/60 a tick, not `delta` (F2) | `test_ai_meter` 4/8: passes at 60, fails at 30 ticks a second | `logs/ai/step6a_mutation/` |
+| A man's hits from the global `randf()` (F6) | `test_ai_determinism` R5 and R17, at tick 72 | `logs/ai/step6c_mutation_f6/` |
+| The debug view drawing from a guard's generator (F3) | `test_ai_determinism` R17 only, at tick 138 | `logs/ai/step6c_mutation_f3/` |
+| A guard setting the player's velocity (F4) | `test_ai_structure` T2 | `logs/ai/step6d_mutation/` |
+
+## Price (CHANGE-BRIEF.md §4.4)
+
+`bash logs/ai/cost/run_cost.sh`: `cost_ai.gd` in three fresh processes, an empty-scene baseline,
+60 warm-up and 300 timed frames per case at `--fixed-fps 60`, the debug view off.
+
+| | Run 1 | Run 2 | Run 3 |
+| :-- | --: | --: | --: |
+| Empty scene (baseline) | 0.0023 ms | 0.0024 ms | 0.0027 ms |
+| Per man per frame, 3 men | 0.0300 ms | 0.0247 ms | 0.0132 ms |
+| Per man per frame, 24 men (11 attacking) | 0.0275 ms | 0.0291 ms | 0.0258 ms |
+| One man's own step, timed directly | 0.0076/0.0073/0.0072 ms | 0.0076/0.0073/0.0072 ms | 0.0075/0.0071/0.0071 ms |
+
+Budget: 0.1 ms per man per frame. Within it in every run. The per-man figure includes his
+animation; the direct step does not. With 3 men the difference is near the frame's own spread.
+
+## Exercise checks (CHANGE-BRIEF.md §6)
+
+| Check | Solution | Starter (untouched) | Starter, earlier exercises solved (own assertion) |
+| :-- | :-- | :-- | :-- |
+| `check_tree.gd` (E1) | PASS 3/3, exit 0 | FAIL 0/3, exit 1: "He walked 0.00 m in 20 s" | (first exercise) |
+| `check_meter.gd` (E2) | PASS 4/4, exit 0 | FAIL 0/4, exit 1: "It read 0.00 after 3.00 s" | FAIL: "It read 0.00 after 3.00 s" |
+| `check_walk.gd` (E3) | PASS 2/2, exit 0 | FAIL 0/1, exit 1: "Finish Exercise 1 first" | FAIL: "He stopped 9.98 m short of it" |
+| `check_priority.gd` (E4) | PASS 1/1, exit 0 | FAIL 0/1, exit 1: "Finish Exercise 1 first" | FAIL: "He was in 'patrol'" |
+
+Every starter failure is on an assertion: there are 0 SCRIPT ERROR lines in the starter logs.
+Logs are in `logs/ai/exercises/solution/`, `starter/`, `starter_with_earlier_solved/`, and in
+`typical_wrong/` for the three wrong answers in DEBUGGING.md entries 2, 3 and 5. A fresh clone
+of `f418b26` gave the same eight results.
+
+## HUMAN CHECKS (the author): not yet done
+
+| Check | Status |
+| :-- | :-- |
+| Debug visualization: F3 in play, in both missions; does it show the decision the tests assert? | **open** |
+| In play: both missions, several times; does each guard do his job, and do the boundaries hold (movement, collision, input, the missions' rules)? | **open** |
+| Fresh-clone walkthrough: follow `teach/TUTORIAL.md` exactly from a fresh clone; where it breaks, and what changed | **open** (Claude Code's technical rehearsal: the import command needed `"${GODOT:-godot}"`; fixed) |
+| Tryout: who, when, which exercise, where stuck, their words, the tutorial change | **open** |
+| Inspect-and-revise cycle driven by an observation | **open**: Claude Code's own cycles are in DEBUGGING.md (entries 8-14), but the handout asks for one driven by the learner's or the author's observation |
+
 
 # Assignment 7 — Animation (2026-11-22)
 

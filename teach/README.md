@@ -21,8 +21,9 @@ There are no third-party assets: every shape is a Godot primitive (boxes and cap
 | 3. Walking until there | `actors/walk_to_point.gd` | `tests/check_walk.gd` |
 | 4. The branches' order | `actors/guard_brain.gd` | `tests/check_priority.gd` |
 
-Run a check from the repository's root (it needs Godot 4.7.2 on your `PATH` as `godot`, or the
-`GODOT` variable pointing at it):
+Run a check from the repository's root. It needs Godot 4.7.2: as `godot` on your `PATH`, or the
+`GODOT` variable pointing at it (on a Mac, `export GODOT=/Applications/Godot.app/Contents/MacOS/Godot`;
+`scripts/run-test.sh` also finds that path by itself):
 
 ```sh
 GODOT_PROJECT=teach/starter scripts/run-test.sh check_tree.gd 60
@@ -39,8 +40,8 @@ GODOT_PROJECT=teach/solution scripts/run-test.sh check_tree.gd 60
 A fresh clone has no `.godot/` cache. Import each project once first, so Godot sets it up:
 
 ```sh
-godot --headless --path teach/starter --import
-godot --headless --path teach/solution --import
+"${GODOT:-godot}" --headless --path teach/starter --import
+"${GODOT:-godot}" --headless --path teach/solution --import
 ```
 
 ## Playing it

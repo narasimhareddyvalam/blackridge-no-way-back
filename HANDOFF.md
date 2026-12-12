@@ -4365,3 +4365,47 @@ has the engine's "resources still in use at exit" line, as at the Assignment 5 b
   - the EnterVan improvement and its observation-driven revision (#417);
   - CLAUDE.md corrections and FRICTIONAL notes;
   - a VS Code window reload, to clear the three stale `a7-` repository entries.
+
+## 2026-12-12 — Assignment 9 built: the guards' behaviour tree and teach/ (Claude Code)
+
+**Files changed:**
+- **The tree core and meter:** `game/shared/ai/behaviour_tree/` (bt_node, selector, sequence,
+  condition, action, wait) and `game/shared/ai/suspicion_meter.gd`.
+- **The guards:** `game/features/characters/syndicate_man/armed_guard.gd` and
+  `game/features/characters/patrol_guard/patrol_guard.gd`, both decided by the tree;
+  `game/features/missions/the_wrong_cargo/escape.gd` reads the guards' meters.
+- **The debug view:** `game/features/ui/ai_debug/ai_debug_view.gd`, built by
+  `game/app/first_drive.gd`; `game/project.godot` gains `ai_debug` on F3.
+- **Tests:** `game/tests/test_ai_{pins,meter,priority,stealth,combat,debug,determinism,structure}.gd`
+  and `game/tests/cost_ai.gd`.
+- **Tooling:** `scripts/run-test.sh` gains `GODOT_PROJECT`; `tools/teach/solve_up_to.sh`.
+- **teach/:** `teach/` (starter, solution, README, LICENSE, DEBUGGING, a REPORT draft, a
+  TUTORIAL scaffold with the author's prose still to write).
+- **Documents:** CHANGE-BRIEF.md, CLAUDE.md, TEST-REPORT.md, README.md, SOURCES.md,
+  FRICTIONAL.md, `.gitignore`.
+
+**Commands and real results** (all from the repository root):
+- `bash logs/ai/baseline/run_suites.sh <scratch>` at `f7565f2`: 2800/2800, every exit 0.
+- `bash logs/ai/after/run_suites.sh <scratch>` at `40c1af1`: 2844/2844, every exit 0; every
+  earlier count unchanged.
+- `bash logs/ai/cost/run_cost.sh`: within the 0.1 ms budget in all three runs.
+- `GODOT_PROJECT=teach/{solution,starter} scripts/run-test.sh check_{tree,meter,walk,priority}.gd 60`:
+  solution all PASS, starter all FAIL on an assertion, with 0 script errors
+  (`logs/ai/exercises/`).
+
+**What the next run may rely on:**
+- The pins (`test_ai_pins.gd`) hold the stand-ins' timing.
+- The meter test runs at 60 and 30 physics ticks a second.
+- The determinism test catches global random calls and a view that changes decisions.
+- `teach/*/tests/` are identical in both projects. Keep them so.
+- Never put an exercise's solution in `teach/starter/`.
+- The Lily work waits in `stash@{0}` until `a9` is tagged.
+
+**Unverified (human checks, all open):**
+- the debug view in play;
+- both missions in play;
+- the author's walkthrough of the tutorial from a fresh clone;
+- the tryout;
+- the tutorial's prose;
+- the film (its script first);
+- the tag, the push and Canvas.
