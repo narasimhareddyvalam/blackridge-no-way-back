@@ -106,8 +106,8 @@ the exercise designs (§6) are the author's.
 with the course's Brutalist godot-walkthrough workflow from the script the author approved
 (`youtube/claude-liam-blackridge-ai-walkthrough/SCRIPT.md`). Footage: scripted input on the real
 game and on teach/, recorded from `849bcea`. File `claude-liam-blackridge-ai-walkthrough.mp4`,
-SHA-256 `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d`; the link follows the
-author's upload. The film is not in GitHub; how it was built and checked:
+SHA-256 `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d`, on OneDrive:
+[watch the film](https://northeastern-my.sharepoint.com/:v:/g/personal/valam_n_northeastern_edu/IQCOZQOkAvxOQYW7yONodddoAWVkTAp8CFj7spWVRk6lMx8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=US5o73). The film is not in GitHub; how it was built and checked:
 `youtube/claude-liam-blackridge-ai-walkthrough/BUILD-LOG.md` and `_qc/VISUAL-QC.md`.
 
 ## Assignment 7 — Animation
