@@ -1,9 +1,11 @@
 # Pedagogical report: teaching a guard's behaviour tree
 
-**Status (2026-12-12):** draft by Claude Code, for the author to check and complete. The
-learning objectives are the author's (`CHANGE-BRIEF.md` §3), and so are the exercise designs
-(§6). The tryout has not happened yet. Until a real person works an exercise, every claim here
-about how well the teaching works is **predicted**, not observed.
+**Status (2026-12-12):** the author's words: §1's "Author's review of the learner" and "Author's
+choice of exercise order"; §3's learner challenges, fresh-clone walkthrough and "What I learned
+from the implementation results"; §4; §5 (pasted as given). The rest is Claude Code's draft. The
+learning objectives (`CHANGE-BRIEF.md` §3) and the exercise designs (§6) are the author's. The
+tryout has not happened, so every claim about how well the teaching works is **predicted**, not
+observed.
 
 ## 1. The learner, the objectives, and the order
 
@@ -15,6 +17,10 @@ who has finished this course's first seven assignments.
 - **Does not know:** how to make a character decide for itself, what a behaviour tree is, what
   RUNNING means, or how to keep an AI deterministic enough to test.
 
+### Author's review of the learner
+
+I think this tutorial is suitable for someone who has completed the previous assignments. They already have some experience with Godot, GDScript and state machines. I wanted to focus more on how the guards make their own decisions instead of explaining the basics of Godot again.
+
 **The objectives** (the author's words):
 
 | # | After the tutorial, the learner can… | Exercise and check |
@@ -24,18 +30,11 @@ who has finished this course's first seven assignments.
 | O3 | make the guard finish walking to a point before moving on to the next action. | E3, `check_walk.gd` |
 | O4 | set the priority of behaviours so the guard stops patrolling when it notices the player. | E4, `check_priority.gd` |
 
-**The order** (Claude Code's reading of the author's choice A, for the author to confirm or
-rewrite):
-- **E1 first:** the Selector and the Sequence are what everything else runs on; until they work,
-  nothing in the guard moves.
-- **E2 stands alone:** the meter is perception, not decision, so it can be done before or after
-  E1.
-- **E3:** RUNNING only makes sense once a Sequence exists to wait on it.
-- **E4 last:** priority is about how branches relate, so it needs whole branches that work.
+### Author's choice of exercise order
 
-The author chose to keep the exercises in order in one starter (choice A, 2026-12-11), so the
-tutorial stays beginner-friendly and no code is duplicated. Each check still fails for its own
-reason; §3 shows the evidence.
+I decided to keep the exercises in order because I felt it would be easier for someone learning behaviour trees for the first time. The first exercise covers the basic tree, the second covers the suspicion meter, the third covers walking actions and the last covers behaviour priority.
+
+I did not want to create separate folders for every exercise because I felt that would make things more complicated than needed. I wanted the learner to slowly build a working guard by completing one exercise at a time.
 
 ## 2. The implementation
 
@@ -104,31 +103,34 @@ three runs spread from 0.013 to 0.030 ms. At 3 men, the AI costs well under 1% o
 
 ## 3. Predicted against observed
 
-### Learner challenges (CHANGE-BRIEF.md §7.1)
+### Learner challenges
 
-| # | Predicted | Observed in the tryout | Observed in the fresh-clone walkthrough |
-| :-- | :-- | :-- | :-- |
-| L1 | Mixing up Selector and Sequence ("or" and "and"), so patrol wins over chase | *not yet: no tryout* | *the author's walkthrough: not yet* |
-| L2 | An action that returns SUCCESS while still walking, so the sequence moves on too early | *not yet* | |
-| L3 | Forgetting to reset an interrupted running branch | *not yet* | |
-| L4 | Filling the meter per frame instead of by `delta` | *not yet* | |
+| # | Predicted | Automated test observations | Human observations |
+|---|---|---|---|
+| L1 | Mixing up Selector and Sequence | The guard did not stop correctly and E1b failed. | Not recorded. |
+| L2 | Returning SUCCESS before finishing the walking action | The guard stopped 9.98 metres before reaching its destination. | Not recorded. |
+| L3 | Forgetting to reset an interrupted action | No separate result was documented for this mistake. | Not recorded. |
+| L4 | Updating suspicion without using delta | The incorrect implementation passed at 60 ticks but failed at 30 ticks. | Not recorded. |
 
-**What the checks showed about these mistakes, with no learner involved:** each predicted
-mistake was made on purpose, and the message it produced was recorded
-(`logs/ai/exercises/typical_wrong/`, `teach/DEBUGGING.md` entries 2 to 5):
-- **L1:** a Selector that never stops fails E1b, "stops within 0.5 s (false)".
-- **L2:** SUCCESS too early fails E3a, "stopped 9.98 m short of it".
-- **L4:** counting ticks fails at 30 ticks a second, "It read 1.00 after 2.00 s".
+The test results show that the checks can catch several common mistakes that someone might make while completing the exercises.
 
-One case had a misleading message and was corrected before any learner saw it: the
-always-RUNNING walk was told "Finish Exercise 1 first". Whether a real learner reads these
-messages correctly is exactly what the tryout must show.
+One thing I wanted was for the error messages to help the learner understand what went wrong instead of just saying the test failed. One of the original error messages incorrectly asked the learner to finish Exercise 1 when the actual problem was with the walking action. This was corrected.
 
-**The fresh-clone rehearsal** (by Claude Code, 2026-12-12, at `f418b26`; not the author's
-walkthrough): the commands work, except that the import command `godot --headless …` failed with
-"command not found", because `godot` is not on the PATH on this Mac. The tutorial and the README
-now use `"${GODOT:-godot}"` with `export GODOT=…`, re-checked in the clone. The author's own
-walkthrough, following the tutorial's prose exactly, is still to come.
+The suspicion meter test was also changed to use different physics tick rates instead of just different frame rates. This makes it easier to catch an implementation that does not use delta correctly.
+
+### Fresh-clone walkthrough
+
+Claude Code tested the tutorial commands using a fresh clone. One problem found was that Godot was not available directly through the terminal on my Mac. The commands were updated to allow the Godot executable path to be set manually.
+
+The updated commands were tested again. This confirms that the setup commands work, but it does not confirm how easy the tutorial is for a beginner to follow. A separate human walkthrough has not been recorded.
+
+### What I learned from the implementation results
+
+The results showed that writing proper tests is also an important part of building game AI. Some of the initial failures were caused by problems with the tests themselves rather than the guard's behaviour.
+
+The existing tests also caught small timing differences after replacing the old guard logic with the behaviour tree. These were fixed without changing the original expected results.
+
+All 2844 checks passed after the changes, and the performance measurements were below the budget.
 
 ### Implementation failures (CHANGE-BRIEF.md §7.2)
 
@@ -148,13 +150,32 @@ writing the code it checks.
 
 ## 4. The tryout
 
-*Not yet held.* To be recorded:
-- who, and when;
-- which exercise;
-- where they got stuck;
-- what the check told them;
-- their actual words;
-- the change made to the tutorial in response.
+### Status
 
-If no one tries it before submission, this section will say so, and every claim above about the
-teaching's effect stays labelled **predicted**.
+A tryout with another person was not completed.
+
+### What was checked
+
+The starter and solution projects were checked using automated tests. Common incorrect implementations were also tested to see whether the checks detected the mistakes and provided useful error messages.
+
+### Problems found and changes made
+
+- The suspicion meter check was changed to test at 30 and 60 physics ticks per second.
+- A misleading error message in the walking exercise was corrected.
+- The Godot setup commands were updated after the fresh-clone rehearsal found a problem with the executable path.
+
+### Limitations
+
+The automated tests confirm that the exercises work and that incorrect implementations can be detected. However, they cannot confirm whether a beginner finds the explanations easy to understand.
+
+No actual participant feedback was collected, so the predicted learner challenges remain predictions.
+
+## 5. Conclusion
+
+The goal of this assignment was to build a behaviour tree that works in my game and also create a tutorial that teaches someone how to build a smaller version of it.
+
+The behaviour tree and suspicion meter were implemented in both missions, and the automated tests passed. The teaching project was kept simple so the learner could focus on the AI instead of dealing with the entire game.
+
+The technical implementation has been verified through automated tests. The effectiveness of the tutorial has not been verified through a human tryout.
+
+**AI disclosure:** AI assisted with the implementation, testing, documentation, exercise planning and wording of this report.
