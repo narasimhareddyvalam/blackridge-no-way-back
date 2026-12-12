@@ -160,3 +160,26 @@ same ideas from the other side.
   allowed". At 14°, the starter would have passed a check about stopping.
 - **Fix:** E1b also requires that he was walking before he saw her. A check must fail on the
   starter because the thing it tests is missing, not by a degree.
+
+### 15. A grey screen: the camera looked at the sky
+
+- **Symptom:** the patrol scene showed only its text, on grey.
+- **What showed it:** the first frame captured for the film (2026-12-12). Every headless check had
+  passed: a headless run draws nothing, so no check could see it.
+- **Why:** the scenes' camera and sun were written as `Transform3D(1, 0, 0, 0, 0.342, -0.94, 0,
+  0.94, 0.342, …)`. In a `.tscn` file the basis is written row by row, so this tilts the camera
+  70° up, not down.
+- **Fix:** the opposite sign, `0, 0.342, 0.94, 0, -0.94, 0.342`. Then look at a real frame. Only
+  your eyes, or a captured frame, can check what a scene looks like (`768358f`).
+
+### 16. The debug view's rows piled on top of each other
+
+- **Symptom:** over a guard, the F3 rows overlapped into an unreadable block, and a far guard's
+  rows covered a near guard's.
+- **What showed it:** the film's 4K frames of Mission 2 (2026-12-12). `test_ai_debug.gd` passed:
+  it checks that the rows exist, not that a person can read them.
+- **Why:** each row was a 3D label 0.16 m above the last. Seen from above, or from 15 m away, 0.16
+  m is only a few pixels. Two guards in a line put their labels in the same place on screen.
+- **Fix:** the rows became one panel on screen, pinned above the guard's head, the same size at
+  any distance. Panels show only for guards within 30 m of the camera. A check that something is
+  there is not a check that it can be seen.

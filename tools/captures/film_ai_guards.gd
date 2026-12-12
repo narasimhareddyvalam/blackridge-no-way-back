@@ -11,6 +11,11 @@ extends SceneTree
 ##          The guard walks back toward him, sees him near the end of his sight (Notice), and
 ##          Ethan backs away out of his sight and through the cut. The guard walks to where he
 ##          saw him, looks left and right, and goes back to his round (Investigate, Patrol).
+##   -- m2h Mission 2's escape (stage 3): out of the van, round to the trailers (as m2); once the
+##          guard by the cut walks past east, north of him, Ethan sprints after him from behind,
+##          out of his sight (running is heard only within 6 m):
+##          the guard hears him, turns to look (Investigate), sees him (Notice), and Ethan is
+##          caught: the escape fades and starts again, Ethan back in the van (failure, recovery).
 ##   -- m3  Mission 3 (stage 3, the service gate): out, to Maya, her rifle (E), then on foot toward
 ##          the hangar; the men notice him (Alert), are sure (Attack) and fight; shots are heard.
 ##          Ethan fires back only at a man already after him (chasing or attacking), so each man's
@@ -35,6 +40,7 @@ const TO_THE_POST: Array[Vector3] = [Vector3(157.0, 0.0, 138.4), Vector3(145.0, 
 const CUT_LINE_Z := 139.9
 const OUT_X := 137.0
 const SIGHT := 15.0
+const VIEW_ASIDE := deg_to_rad(18.0)
 
 var kit: Kit
 var app: Node3D
@@ -60,7 +66,7 @@ func _run() -> void:
 	var shot := args[0] if not args.is_empty() else "m2"
 	var progress := OS.get_user_data_dir().path_join("film_ai_guards.cfg")
 	var file := FileAccess.open(progress, FileAccess.WRITE)
-	file.store_string(ESCAPE_SAVE if shot == "m2" else HANGAR_SAVE)
+	file.store_string(ESCAPE_SAVE if shot.begins_with("m2") else HANGAR_SAVE)
 	file.close()
 	app = (load("res://app/first_drive.tscn") as PackedScene).instantiate() as Node3D
 	app.get_node("DrivingTrial").checkpoint_path = progress
@@ -79,6 +85,8 @@ func _run() -> void:
 	_log("debug view shown: %s" % view.get("shown"))
 	if shot == "m2":
 		await _mission_two()
+	elif shot == "m2h":
+		await _mission_two_heard()
 	else:
 		await _mission_three()
 	_log("RESULT %s" % ("ok" if _ok else "FAILED"))
@@ -169,6 +177,56 @@ func _mission_two() -> void:
 		await physics_frame
 
 
+## Mission 2: heard running behind a guard, seen, caught, and the escape starts again.
+func _mission_two_heard() -> void:
+	var escape := (app.get("cargo") as Node).get("escape") as Node
+	var guard := (escape.get("guards") as Array)[1] as Node3D
+	_input_log("E (out of the van)")
+	await kit.get_out()
+	_input_log("W held, Shift held: round the back of the east warehouse")
+	if not await kit.walk_keys(ROUND.duplicate(), true):
+		_fail("did not reach the trailers")
+		return
+	var passing := await kit.until(func() -> bool: return guard.global_position.x > 157.0 and (
+		guard.call("facing") as Vector3).x > 0.7, 150.0)
+	_log("the guard by the cut walks past east, north of him (%s), at %s, %.1f m off" % [passing,
+		guard.global_position, _distance(guard)])
+	_input_log("Shift + W held: sprinting after him from behind, out of his sight (running is "
+		+ "heard only within 6 m)")
+	_hold("sprint", true)
+	var sprinted := 0.0
+	var heard := false
+	while sprinted < 8.0 and not heard:
+		kit.turn_view(_flat_to(guard), 0.2)
+		_hold("accelerate", true)
+		await physics_frame
+		sprinted += 1.0 / Engine.physics_ticks_per_second
+		heard = String(guard.get("state")) != "patrol"
+	_hold("sprint", false)
+	_hold("accelerate", false)
+	_log("HEARD: %s at %.1f m; state %s, meter %.2f" % [heard, _distance(guard),
+		guard.get("state"), float(guard.get("sight"))])
+	var before := int(escape.get("caught_count"))
+	var last := String(guard.get("state"))
+	var waited := 0.0
+	while int(escape.get("caught_count")) == before and waited < 10.0:
+		kit.turn_view(_flat_to(guard), 0.1)
+		await physics_frame
+		waited += 1.0 / Engine.physics_ticks_per_second
+		var now := String(guard.get("state"))
+		if now != last:
+			_log("guard: %s -> %s, %.1f m off, meter %.2f" % [last, now, _distance(guard),
+				float(guard.get("sight"))])
+			last = now
+	var caught := int(escape.get("caught_count")) > before
+	_log("CAUGHT: %s" % caught)
+	var back := await kit.until(func() -> bool: return bool(kit.van.get("occupied")), 12.0)
+	_log("the escape starts again, Ethan in the van: %s" % back)
+	await kit.seconds(2.0)
+	if not (heard and caught and back):
+		_fail("not heard, caught and reset (%s, %s, %s)" % [heard, caught, back])
+
+
 ## Mission 3: the rifle from Maya, then toward the hangar; the men decide.
 func _mission_three() -> void:
 	var run := app.get("run") as Node
@@ -220,9 +278,11 @@ func _hold(action: String, on: bool) -> void:
 		Input.action_release(action)
 
 
+## The view's direction to keep `guard` in frame: toward him, turned VIEW_ASIDE to one side, so
+## Ethan's own back does not stand between the camera and him.
 func _flat_to(guard: Node3D) -> Vector3:
 	var to := guard.global_position - kit.driver.global_position
-	return Vector3(to.x, 0.0, to.z).normalized()
+	return Vector3(to.x, 0.0, to.z).normalized().rotated(Vector3.UP, VIEW_ASIDE)
 
 
 func _distance(guard: Node3D) -> float:

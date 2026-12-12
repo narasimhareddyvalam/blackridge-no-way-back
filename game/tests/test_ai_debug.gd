@@ -44,10 +44,16 @@ func _run() -> void:
 	for label: Label in view.find_children("*", "Label", true, false):
 		if label.is_visible_in_tree():
 			texts.append(label.text)
+	var camera := (_app.get_viewport() as Viewport).get_camera_3d()
 	var every := true
+	var near_count := 0
 	for guard: Node3D in guards:
 		var header := ("%s: %s" % [guard.name, guard.get("state")]).to_upper()
-		every = every and texts.has(header)
+		var head := guard.global_position + Vector3.UP * 2.1
+		var near := camera != null and not camera.is_position_behind(head) \
+			and camera.global_position.distance_to(head) <= 30.0
+		near_count += 1 if near else 0
+		every = every and texts.has(header) == near
 	var rows := texts.any(func(t: String) -> bool: return t.begins_with("Patrol") and (t
 		.ends_with("RUNNING") or t.ends_with("SUCCESS")))
 	var lines := view.get_node("Lines") as MeshInstance3D
@@ -57,9 +63,10 @@ func _run() -> void:
 	var hidden_again := not view.visible and not bool(view.get("shown"))
 	_check(hidden_at_start and shown and hidden_again, ("R16: the view starts hidden (%s); F3 "
 		+ "shows it (%s); F3 again hides it (%s)") % [hidden_at_start, shown, hidden_again])
-	_check(every and rows and drawn, ("R16: shown, over each of the %d guards his name and branch "
-		+ "(%s), his tree's branches with their answers (%s), and his cone drawn (%s)")
-		% [guards.size(), every, rows, drawn])
+	_check(every and near_count > 0 and rows and drawn, ("R16: shown, a panel with his name and "
+		+ "branch over each guard within 30 m of the camera, and none over those farther (%s; %d "
+		+ "of %d near), his tree's branches with their answers (%s), and the cones drawn (%s)")
+		% [every, near_count, guards.size(), rows, drawn])
 	_finish()
 
 

@@ -327,4 +327,13 @@ captured or rendered** (the author, 2026-12-11). Windowed captures only with the
 
 ## Revisions
 
-(None yet.)
+**2026-12-12, R16 (the debug view), from the film's 4K frames (Claude Code's decision while
+building the film the author approved; `teach/DEBUGGING.md` entry 16).**
+- **What the frames showed:** the rows over a guard were 3D labels and overlapped at a distance,
+  and a far guard's rows covered a near guard's.
+- **R16 now reads:** over each guard within 30 m of the camera, a panel on screen pinned above
+  his head shows his name and branch, his meter and his tree's rows coloured by this tick's
+  answers; guards farther away show only their cone and marker.
+- **The test:** `test_ai_debug.gd` checks exactly that: a panel over every near guard, none over
+  a far one, the rows and the cones. R17 (the view changes no decision) is unchanged:
+  `test_ai_determinism.gd` 6/6.

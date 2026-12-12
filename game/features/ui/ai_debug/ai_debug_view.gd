@@ -17,6 +17,9 @@ const ABOVE := 2.1
 const ARC := 16
 const FONT := 15
 const PANEL := Color(0.06, 0.07, 0.09, 0.78)
+## Panels show for guards this near the camera; farther ones keep only their cone, so
+## panels of guards far behind each other never stack.
+const PANEL_RANGE := 30.0
 
 ## Returns the guards to draw (the app's: the escape's and the hangar's, when they exist).
 var guards_source: Callable
@@ -166,7 +169,8 @@ func _write_rows(guard: Node3D) -> void:
 			label.add_theme_color_override("font_color", rows[index][1])
 	var camera := get_viewport().get_camera_3d()
 	var head := guard.global_position + Vector3.UP * ABOVE
-	if camera == null or camera.is_position_behind(head):
+	if camera == null or camera.is_position_behind(head) \
+			or camera.global_position.distance_to(head) > PANEL_RANGE:
 		panel.visible = false
 		return
 	panel.visible = true
