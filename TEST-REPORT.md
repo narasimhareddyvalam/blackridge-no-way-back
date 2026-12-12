@@ -95,7 +95,8 @@ of `f418b26` gave the same eight results.
 | In play: both missions, several times; does each guard do his job, and do the boundaries hold (movement, collision, input, the missions' rules)? | **open** |
 | Fresh-clone walkthrough: follow `teach/TUTORIAL.md` exactly from a fresh clone; where it breaks, and what changed | **open** (Claude Code's technical rehearsal: the import command needed `"${GODOT:-godot}"`; fixed) |
 | Tryout: who, when, which exercise, where stuck, their words, the tutorial change | **open** |
-| Inspect-and-revise cycle driven by an observation | **open**: Claude Code's own cycles are in DEBUGGING.md (entries 8-14), but the handout asks for one driven by the learner's or the author's observation |
+| Inspect-and-revise cycle driven by an observation | **done (observed by Claude Code, from the film's 4K frames, 2026-12-12)**: the debug view showed wrong decisions three times: Notice SUCCESS over FAILURE steps, two panels in one place, a down man still "attacking". Each was fixed at its source with a test that failed first (`8fdba0a`, `105f199`, `849bcea`; `teach/DEBUGGING.md` 17-19). A cycle from the author's own play or the tryout is still to add |
+| The final film, watched (the handout: "watch the final export") | **done**: the author watched the final export on 2026-12-12: "everything looks good" |
 
 
 # Assignment 7 — Animation (2026-11-22)
