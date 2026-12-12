@@ -87,17 +87,26 @@ Logs are in `logs/ai/exercises/solution/`, `starter/`, `starter_with_earlier_sol
 `typical_wrong/` for the three wrong answers in DEBUGGING.md entries 2, 3 and 5. A fresh clone
 of `f418b26` gave the same eight results.
 
-## HUMAN CHECKS (the author): not yet done
+## HUMAN CHECKS — Assignment 9
 
-| Check | Status |
+| Check | Status and observations |
 | :-- | :-- |
-| Debug visualization: F3 in play, in both missions; does it show the decision the tests assert? | **open** |
-| In play: both missions, several times; does each guard do his job, and do the boundaries hold (movement, collision, input, the missions' rules)? | **open** |
-| Fresh-clone walkthrough: follow `teach/TUTORIAL.md` exactly from a fresh clone; where it breaks, and what changed | **open** (Claude Code's technical rehearsal: the import command needed `"${GODOT:-godot}"`; fixed) |
-| Tryout: who, when, which exercise, where stuck, their words, the tutorial change | **open** |
-| Inspect-and-revise cycle driven by an observation | **done (observed by Claude Code, from the film's 4K frames, 2026-12-12)**: the debug view showed wrong decisions three times: Notice SUCCESS over FAILURE steps, two panels in one place, a down man still "attacking". Each was fixed at its source with a test that failed first (`8fdba0a`, `105f199`, `849bcea`; `teach/DEBUGGING.md` 17-19). A cycle from the author's own play or the tryout is still to add |
-| The final film, watched (the handout: "watch the final export") | **done**: the author watched the final export on 2026-12-12: "everything looks good" |
+| Debug visualization | The F3 debug view was verified through automated tests and film captures. The suspicion meter, behaviour tree, sight cone and guard states are displayed. Three visual issues were found and fixed. Personal gameplay verification is not recorded. |
+| Gameplay in both missions | The automated tests confirm that the guards patrol, notice, investigate, search and return to their routes as expected. All 2847 checks passed, including the existing game tests. Separate manual gameplay verification is not recorded. |
+| Fresh-clone walkthrough | Claude Code tested the project from a fresh clone. There was an issue with the Godot executable path, which was fixed by updating the commands. The updated commands were tested again successfully. An independent author walkthrough is not recorded. |
+| Tryout | No external participant feedback was collected. The starter and solution were verified through automated checks, including common wrong answers and their error messages. |
+| Inspect-and-revise cycle | Three issues were found while reviewing the film captures: incorrect behaviour tree statuses, overlapping debug panels and incorrect statuses for a downed guard. All three issues were fixed and additional tests were added to prevent them from happening again. |
+| Final film | Completed on 2026-12-12. I watched the final export and was happy with how everything looked. |
 
+### Final results
+
+The final version passed all 2847 automated checks without breaking the existing test expectations. The guard AI also stayed within the performance budget, even when tested with 24 guards.
+
+All four exercise checks pass on the solution and fail on the starter as expected. The failures produce assertion messages instead of script errors.
+
+The technical results are verified through automated testing and film captures. The independent human walkthrough, manual gameplay checks and external learner tryout remain unverified.
+
+**AI disclosure:** Claude Code assisted with implementation, testing and technical verification. AI also assisted with organising and wording this report.
 
 # Assignment 7 — Animation (2026-11-22)
 
