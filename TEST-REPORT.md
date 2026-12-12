@@ -21,6 +21,7 @@ about what a guard perceives, labelled so in each test.
 | :-- | :-- | :-- | :-- | :-- | :-- |
 | Before | `f7565f2` (before any Assignment 9 change) | 100 (all `game/tests/test_*.gd` and the 2 `tools/tests` suites at 60 fps; night dimming also at 30 and 144) + the art check | 2800/2800 in 99 counted suites; behaviour 0 failures; art 0 failures | all 0 | `logs/ai/baseline/SUMMARY.txt` |
 | After | `40c1af1` | the same 100 + the 8 `test_ai_*.gd` | 2844/2844 in 107 counted suites; every earlier suite's count identical to the baseline's | all 0 | `logs/ai/after/SUMMARY.txt` |
+| Final (after the film's three debug-view fixes) | `849bcea` | the same | 2847/2847; the only changes from After are the three new checks (stealth 9, debug 4, combat 5); art check 0 failures | all 0 | `logs/ai/final/SUMMARY.txt` |
 
 Two earlier logs carry an `ERROR:` line that is not the engine's leak report: `test_compound`
 (a string formatting error) and `test_save_rules` (a config parse error on a damaged file). Both

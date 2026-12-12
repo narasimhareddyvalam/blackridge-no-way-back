@@ -1,0 +1,83 @@
+[
+ {
+  "take": "ai_m2",
+  "take_sha256": "1e6bc8258f1adc6683738f974f1825c1106167b0c1e789c1afb4b7eacc8d4fef",
+  "start_s": 61.5,
+  "length_s": 14.47,
+  "beat_id": "B02",
+  "media": 0,
+  "staged": "blackridge-ai/B02_0.mp4"
+ },
+ {
+  "take": "ai_m2",
+  "take_sha256": "1e6bc8258f1adc6683738f974f1825c1106167b0c1e789c1afb4b7eacc8d4fef",
+  "start_s": 58.5,
+  "length_s": 14.75,
+  "beat_id": "B12",
+  "media": 0,
+  "staged": "blackridge-ai/B12_0.mp4"
+ },
+ {
+  "take": "ai_m2",
+  "take_sha256": "1e6bc8258f1adc6683738f974f1825c1106167b0c1e789c1afb4b7eacc8d4fef",
+  "start_s": 66.3,
+  "length_s": 13.83,
+  "beat_id": "B13",
+  "media": 0,
+  "staged": "blackridge-ai/B13_0.mp4"
+ },
+ {
+  "take": "ai_m2",
+  "take_sha256": "1e6bc8258f1adc6683738f974f1825c1106167b0c1e789c1afb4b7eacc8d4fef",
+  "start_s": 73.0,
+  "length_s": 14.49,
+  "beat_id": "B14",
+  "media": 0,
+  "staged": "blackridge-ai/B14_0.mp4"
+ },
+ {
+  "take": "ai_m2h",
+  "take_sha256": "4414d5b3f11457c06305148e3b4e940debe4aa4bf8da0b8de9f4cfd2b9f76ebe",
+  "start_s": 88.6,
+  "length_s": 14.56,
+  "beat_id": "B15",
+  "media": 0,
+  "staged": "blackridge-ai/B15_0.mp4"
+ },
+ {
+  "take": "ai_m3",
+  "take_sha256": "9f3a484b94e7d10e095b9907bd6f5f73c386195b6353973e06718f9da28e425b",
+  "start_s": 39.65,
+  "length_s": 14.45,
+  "beat_id": "B16",
+  "media": 0,
+  "staged": "blackridge-ai/B16_0.mp4"
+ },
+ {
+  "take": "ai_m3",
+  "take_sha256": "9f3a484b94e7d10e095b9907bd6f5f73c386195b6353973e06718f9da28e425b",
+  "start_s": 39.75,
+  "length_s": 17.31,
+  "beat_id": "B18",
+  "media": 0,
+  "staged": "blackridge-ai/B18_0.mp4"
+ },
+ {
+  "take": "ai_teach_solution",
+  "take_sha256": "e95441680b78d012db0bc33377bc1fc49d9ab81cb50cfd473c21c047691c1cd5",
+  "start_s": 3.0,
+  "length_s": 11.55,
+  "beat_id": "B20",
+  "media": 0,
+  "staged": "blackridge-ai/B20_0.mp4"
+ },
+ {
+  "take": "ai_teach_starter_e3",
+  "take_sha256": "fd314ea8552a5af856428f736c5c0f7fa26063f9c653b41fc2405e6e0d284cde",
+  "start_s": 1.0,
+  "length_s": 13.79,
+  "beat_id": "B24",
+  "media": 0,
+  "staged": "blackridge-ai/B24_0.mp4"
+ }
+]

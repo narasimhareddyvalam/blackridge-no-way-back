@@ -1,0 +1,2269 @@
+{
+  "metadata": {
+    "title": "How Does a Guard Decide?",
+    "slug": "claude-liam-blackridge-ai-walkthrough",
+    "kind": "godot-waikthrough",
+    "modifier": "walker",
+    "assignment": "Assignment 9, Teach One Game-AI Technique: Explain, Show, Try",
+    "game": "Blackridge: No Way Back",
+    "game_project": "game/",
+    "brand": "claude-liam",
+    "channel": "@NikBearBrown",
+    "folderLabel": "@NikBearBrown",
+    "greeting": "Namaste, Liam",
+    "greeting_note": "hello lexicon: Namaste (Hindi), as in the author's earlier films",
+    "persona": "Liam (in for Bear)",
+    "presenter": "Liam (in for Bear)",
+    "in_for_bear": true,
+    "audience": "beginners: people who know a little Godot and have never written game AI",
+    "register": "Teardown, beginner-first (the author: simple, deep, visually clean, engaging)",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "aspect_ratio": "16:9",
+    "fit": "contain",
+    "fps": 30,
+    "captions": false,
+    "script": "SCRIPT.md draft 2, approved by the author 2026-12-12 ('proceed. approved.'); adapted to the toolkit's laws where they conflict (BUILD-LOG.md)",
+    "footage": "4K takes recorded for this film by Movie Maker (3840x2160, 30 fps, scripted input through the real controls) in captures/ai/takes4k/ (ignored by git); cut at real speed, never retimed",
+    "build": {
+      "at": "2026-12-12T18:01:24",
+      "cut": "master",
+      "filled": 33,
+      "of": 33,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "COLD OPEN LAW + walker bookend 1: the composer, a reconstructed Walker prompt (labelled), answered.",
+      "narration_text": "Namaste. This is Liam, in for Bear. This is Blackridge: No Way Back, a crime thriller you play from a delivery van on a rainy night. The prompt on screen is a reconstruction; the real work began from the author's brief. Today, one question: how does a guard decide what to do?",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to convert my game design document about Blackridge: No Way Back, a rainy-night crime thriller you play from a delivery van, into a playable Godot project. The guards in the warehouse escape and the airfield fight should decide for themselves.",
+            "topic": "RECONSTRUCTED PROMPT · BLACKRIDGE",
+            "segment": "How Does a Guard Decide?",
+            "greeting": "Namaste, Liam",
+            "runningText": "reading the brief…",
+            "output": [
+              "A behaviour tree, written from scratch.",
+              "Six guards, two missions, F3 to see them think.",
+              "Four exercises that fail until you get them right."
+            ],
+            "folderLabel": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-12T19:49:35.203923+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Namaste",
+            "event": "the composer types the reconstructed Walker prompt"
+          },
+          {
+            "at": "reconstruction",
+            "event": "running line, then three result lines"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 14.91,
+      "render_duration_s": 14.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "EXECUTIVE-SUMMARY LAW, walker bookend 2: the hesitant writer. The misconception 'follow a script' is corrected to 'decide for themselves', the claim the body proves.",
+      "narration_text": "The guards decide for themselves. Six guards in two missions, and every tick, a fresh choice made by a behaviour tree. Here is how that works, and how you can build one.",
+      "lead_silence_s": 0.8,
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The guards follow a script.\nSix guards, two missions,\nevery tick a fresh choice,\nmade by a behaviour tree.",
+            "triggerWords": "follow a script",
+            "replacementWords": "decide for themselves",
+            "fontSize": 80,
+            "mistakeRate": 2,
+            "hesitateWithin": 2,
+            "hesitateBetween": 8,
+            "charMs": 30,
+            "seed": "claude-liam-blackridge-ai-walkthrough",
+            "contextTitle": "How Does a Guard Decide?"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-12T19:50:35.451537+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": 0.8,
+            "event": "the writer types 'The guards follow a script.'"
+          },
+          {
+            "at": "decide",
+            "event": "deletes 'follow a script', types 'decide for themselves'"
+          }
+        ]
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Hesitant-writer bookend (EXECUTIVE-SUMMARY LAW): the overview is typed token by token."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 10.443,
+      "audio_notes": "lead 0.8 s baked with ffmpeg; 9.64 s -> 10.44 s",
+      "render_duration_s": 10.466666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B02",
+      "act": "HOOK",
+      "role_note": "The hook on real gameplay: a guard's round, F3 on; he sees Ethan and stops.",
+      "narration_text": "Mission Two, at night, in the rain. This guard is walking his round. Nobody wrote a line saying stop here. Watch the panel over his head. The moment he sees Ethan, he stops and turns. By the end of this video, you'll know exactly why, and you'll have fixed a guard yourself.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "A guard with no script",
+            "label": "Mission 2 · scripted-input capture (not a human playtest) · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B02_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "the guard by the cut, on his round",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the top line of the panel: his branch",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "His branch",
+                "text": "Patrol, then Notice",
+                "at": 8.27
+              }
+            ],
+            "durationSeconds": 13.9667,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m2.mp4 +61.5 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B02.mp4",
+            "at": "2026-12-12T22:03:16Z",
+            "how": "build/render_chunked.py, 45-frame runs, 420 frames"
+          }
+        },
+        "show": [
+          {
+            "at": 0,
+            "event": "the guard walks toward the camera with his panel"
+          },
+          {
+            "at": "stops",
+            "event": "his panel flips to NOTICE"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B02_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B02.mp3",
+      "actual_duration_s": 13.97,
+      "render_duration_s": 14.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B02.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B03",
+      "act": "FRAMEWORK",
+      "role_note": "Why not if-statements or a state machine: the arrows multiply.",
+      "narration_text": "Most of us start with if-statements, or a state machine: boxes with arrows between them. With five behaviours, you may need twenty arrows, and every new behaviour means rewiring the rest. A behaviour tree swaps the tangle for one priority list. Ask the most urgent thing first.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "tangle",
+            "spark": "The tangle.",
+            "items": [
+              {
+                "label": "Attack"
+              },
+              {
+                "label": "Alert"
+              },
+              {
+                "label": "Chase"
+              },
+              {
+                "label": "Search"
+              },
+              {
+                "label": "Patrol"
+              }
+            ],
+            "labels": {
+              "counter": "arrows a state machine may need",
+              "treeLabel": "a behaviour tree: one priority list"
+            },
+            "cues": {
+              "arrows": 2.73,
+              "arrowsDone": 6.07,
+              "tree": 11.47
+            },
+            "durationSeconds": 14.8,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B03.mp4",
+            "at": "2026-12-12T20:13:32.748869+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "boxes",
+            "event": "arrows draw between every pair; the counter climbs to 20"
+          },
+          {
+            "at": "priority",
+            "event": "the same five as one numbered list"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B03.mp3",
+      "actual_duration_s": 14.81,
+      "render_duration_s": 14.833333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B03.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B04",
+      "act": "FRAMEWORK",
+      "role_note": "The tick: the tree is asked again and again.",
+      "narration_text": "A behaviour tree runs on a heartbeat. Sixty times a second, the game asks the guard one question, starting at the top of his tree: what do you do right now? Each heartbeat is called a tick. The guard doesn't remember a plan; he re-decides every tick.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "heartbeat",
+            "spark": "Asked every tick.",
+            "numbers": {
+              "perSecond": 60,
+              "slow": 1.2
+            },
+            "labels": {
+              "rate": "60 ticks a second (shown slowed)",
+              "question": "What do you do right now?"
+            },
+            "durationSeconds": 13.1,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B04.mp4",
+            "at": "2026-12-12T22:40:39.419621+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "heartbeat",
+            "event": "a pulse line beats; each beat lights the tree's root; the tick counter climbs"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B04.mp3",
+      "actual_duration_s": 13.1,
+      "render_duration_s": 13.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B04.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B05",
+      "act": "FRAMEWORK",
+      "role_note": "The three answers.",
+      "narration_text": "Every part of the tree answers with one of three words. Success: done, it worked. Failure: done, it didn't. And the clever one, Running: not done yet, ask me again next tick. Running is what lets an action take time. Walking ten metres takes hundreds of ticks.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "answers",
+            "spark": "Three answers.",
+            "items": [
+              {
+                "label": "I opened the door.",
+                "detail": "done, it worked",
+                "status": "success",
+                "at": 2.57
+              },
+              {
+                "label": "It's locked.",
+                "detail": "done, it didn't",
+                "status": "failure",
+                "at": 4.03
+              },
+              {
+                "label": "Still walking to it.",
+                "detail": "not done yet: ask me again next tick",
+                "status": "running",
+                "at": 5.97
+              }
+            ],
+            "durationSeconds": 13.4667,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B05.mp4",
+            "at": "2026-12-12T20:14:44.057182+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Success",
+            "event": "the green card"
+          },
+          {
+            "at": "Failure",
+            "event": "the red card"
+          },
+          {
+            "at": "Running",
+            "event": "the gold card"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B05.mp3",
+      "actual_duration_s": 13.48,
+      "render_duration_s": 13.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B05.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B06",
+      "act": "FRAMEWORK",
+      "role_note": "Sequence: a checklist that waits on RUNNING.",
+      "narration_text": "Two kinds of branch do the deciding. A Sequence is a checklist: walk to the point, and then wait, and then pick the next point. It stops at the first item that isn't finished. If an item is still running, the Sequence comes back to that same item next tick, instead of starting over.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "sequence",
+            "spark": "And then.",
+            "labels": {
+              "kind": "Sequence: a checklist"
+            },
+            "items": [
+              {
+                "label": "Walk to the point",
+                "at": 2.87,
+                "until": 13.73
+              },
+              {
+                "label": "Wait",
+                "at": 13.73
+              },
+              {
+                "label": "Next point"
+              }
+            ],
+            "durationSeconds": 14.7667,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B06.mp4",
+            "at": "2026-12-12T20:26:19.577717+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "checklist:",
+            "event": "step 1 RUNNING, held while the narration explains stopping and coming back"
+          },
+          {
+            "at": "over.",
+            "event": "step 1 SUCCESS, step 2 RUNNING"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B06.mp3",
+      "actual_duration_s": 14.76,
+      "render_duration_s": 14.766666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B06.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B07",
+      "act": "FRAMEWORK",
+      "role_note": "Selector: priority, falling through failures.",
+      "narration_text": "A Selector is a priority list: plan A, or else plan B. Every tick it starts at the top. Notice the player? No, that fails, so it falls through to Patrol, which is running. It stops at the first plan that doesn't fail.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "selector",
+            "spark": "Or else.",
+            "labels": {
+              "kind": "Selector: plan A, or else plan B"
+            },
+            "items": [
+              {
+                "label": "Notice",
+                "detail": "he sees the player"
+              },
+              {
+                "label": "Patrol"
+              }
+            ],
+            "cues": {
+              "enter": 4.33
+            },
+            "durationSeconds": 11.9333,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B07.mp4",
+            "at": "2026-12-12T19:53:46.130002+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "top",
+            "event": "the tick arrow enters at Notice (FAILURE) and falls to Patrol (RUNNING)"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B07.mp3",
+      "actual_duration_s": 11.93,
+      "render_duration_s": 11.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B07.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B08",
+      "act": "PAUSE AND GUESS",
+      "role_note": "Pause and guess #1: which plan runs when the player walks into view?",
+      "narration_text": "Now the player walks into view. Which plan runs? Plan A, Notice. Because the tree starts from the top every tick, a higher plan takes over on the same tick it becomes true. Order is priority. Swap them, and the guard walks right past you.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "selector",
+            "spark": "Order is priority.",
+            "labels": {
+              "kind": "Selector: the player walks into view"
+            },
+            "items": [
+              {
+                "label": "Notice",
+                "detail": "takes over on the same tick"
+              },
+              {
+                "label": "Patrol"
+              }
+            ],
+            "cues": {
+              "enter": 0.2,
+              "swap": 2.67
+            },
+            "guess": {
+              "question": "Which plan runs?",
+              "at": 1.13,
+              "seconds": 2,
+              "answer": "Notice: the top one that doesn't fail."
+            },
+            "durationSeconds": 12.6,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B08.mp4",
+            "at": "2026-12-12T20:16:06.692615+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "view",
+            "event": "PAUSE AND GUESS card, a 2 s ring"
+          },
+          {
+            "at": "Notice",
+            "event": "Notice succeeds; Patrol greys out"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B08.mp3",
+      "actual_duration_s": 12.61,
+      "render_duration_s": 12.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B08.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B09",
+      "act": "FRAMEWORK",
+      "role_note": "The suspicion meter: perception as a number.",
+      "narration_text": "Seen or not seen is too blunt. Real guards squint first. So each guard has a suspicion meter from zero to one. Ten metres away, in plain sight, it fills in one second. Closer, or running, it fills faster. Out of sight, it drains. A glimpse makes him curious; a long look gets you caught.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "meter",
+            "spark": "Suspicion.",
+            "numbers": {
+              "hideAt": 1,
+              "end": 3,
+              "fillSeconds": 1,
+              "drainPerSecond": 0.5,
+              "pace": 0.7
+            },
+            "labels": {
+              "seen": "in sight at 10 m",
+              "hidden": "out of sight"
+            },
+            "cues": {
+              "start": 6.0
+            },
+            "items": [
+              {
+                "label": "10 m away: full in 1 s",
+                "at": 6.0
+              },
+              {
+                "label": "closer or running: faster",
+                "at": 9.07
+              },
+              {
+                "label": "out of sight: drains",
+                "at": 11.67
+              }
+            ],
+            "durationSeconds": 15.7667,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B09.mp4",
+            "at": "2026-12-12T20:16:56.071628+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Ten",
+            "event": "the curve rises to 1 in one second"
+          },
+          {
+            "at": "drains",
+            "event": "it falls to 0 over two seconds"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B09.mp3",
+      "actual_duration_s": 15.77,
+      "render_duration_s": 15.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B09.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B10",
+      "act": "SOURCE",
+      "role_note": "NO-SOURCE-NO-VERDICT: where games use it, cited, and how far the claim goes.",
+      "narration_text": "This isn't just a student trick. In 2005, Damián Isla of Bungie described how Halo 2's enemies were organised: a hierarchy of about fifty behaviours, which he called a behaviour DAG. It's the example usually cited for behaviour trees in games. That's his description of his game. Ours is a small cousin.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "list",
+            "spark": "A real game.",
+            "items": [
+              {
+                "label": "Damián Isla, “Handling Complexity in the Halo 2 AI”, GDC 2005",
+                "detail": "Talk",
+                "at": 1.6
+              },
+              {
+                "label": "Halo 2's AI: a hierarchy of about 50 behaviours, a “behavior DAG”",
+                "detail": "Said",
+                "at": 6.63
+              },
+              {
+                "label": "Ours: two to four branches a guard, built for one fight and one escape",
+                "detail": "Ours",
+                "at": 15.77
+              }
+            ],
+            "source": "gamedeveloper.com: GDC 2005 Proceeding, Handling Complexity in the Halo 2 AI (11 March 2005); checked 2026-12-12",
+            "numbers": {
+              "dotsLeft": 50,
+              "dotsRight": 4
+            },
+            "labels": {
+              "dotsLeft": "Halo 2 (Isla): about 50 behaviours",
+              "dotsRight": "our armed man: 4 branches"
+            },
+            "cues": {
+              "dots": 7.77
+            },
+            "durationSeconds": 17.6333,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B10.mp4",
+            "at": "2026-12-12T22:31:28.107443+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "2005",
+            "event": "the citation"
+          },
+          {
+            "at": "fifty",
+            "event": "50 dots, then our 4"
+          },
+          {
+            "at": "Ours",
+            "event": "ours, smaller"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B10.mp3",
+      "actual_duration_s": 17.64,
+      "render_duration_s": 17.666666666666668,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B10.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B11",
+      "act": "OBJECTIVES",
+      "role_note": "The learner and the author's four objectives, verbatim.",
+      "narration_text": "The practice kit is for anyone who knows a little Godot but has never written game AI. After the tutorial, you can make a tree from selectors and sequences; make the guard's meter rise and fall with what he sees; make him finish walking before he moves on; and set the priority so he stops patrolling when he notices you.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "list",
+            "spark": "Four objectives.",
+            "items": [
+              {
+                "label": "make a behaviour tree using selector, sequence and the three return statuses.",
+                "detail": "O1",
+                "at": 6.1
+              },
+              {
+                "label": "make the guard notice the player and increase or decrease the suspicion meter based on what the guard sees.",
+                "detail": "O2",
+                "at": 8.57
+              },
+              {
+                "label": "make the guard finish walking to a point before moving on to the next action.",
+                "detail": "O3",
+                "at": 11.13
+              },
+              {
+                "label": "set the priority of behaviours so the guard stops patrolling when it notices the player.",
+                "detail": "O4",
+                "at": 13.3
+              }
+            ],
+            "source": "After the tutorial, the learner can… (the author's objectives, CHANGE-BRIEF.md §3)",
+            "labels": {
+              "stem": "After the tutorial, the learner can…"
+            },
+            "durationSeconds": 16.6667,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B11.mp4",
+            "at": "2026-12-12T22:32:15.696207+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "tree",
+            "event": "O1"
+          },
+          {
+            "at": "meter",
+            "event": "O2"
+          },
+          {
+            "at": "finish",
+            "event": "O3"
+          },
+          {
+            "at": "priority",
+            "event": "O4"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B11.mp3",
+      "actual_duration_s": 16.68,
+      "render_duration_s": 16.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B11.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B12",
+      "act": "SHOW",
+      "role_note": "The F3 panel, part by part, on real gameplay.",
+      "narration_text": "Back in the game. Press F3, and every guard shows his mind. The panel over his head lists his tree, each row coloured by its answer on this tick. Under his name, the suspicion meter. On the ground, his sight cone. Same colours as before: green, red, gold.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "F3: the guard's mind",
+            "label": "Mission 2 · scripted-input capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B12_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "the guard by the cut, on his round",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the panel above his head",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "The panel",
+                "text": "his tree, each row coloured by its answer",
+                "at": 3.67
+              },
+              {
+                "label": "The meter",
+                "text": "suspicion, 0 to 1",
+                "at": 8.5
+              },
+              {
+                "label": "The cone",
+                "text": "where he can see",
+                "at": 10.27
+              }
+            ],
+            "durationSeconds": 14.2667,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m2.mp4 +58.5 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B12.mp4",
+            "at": "2026-12-12T22:05:52Z",
+            "how": "build/render_chunked.py, 45-frame runs, 429 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "panel",
+            "event": "card: the panel"
+          },
+          {
+            "at": "meter",
+            "event": "card: the meter"
+          },
+          {
+            "at": "cone",
+            "event": "card: the cone"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B12_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B12.mp3",
+      "actual_duration_s": 14.25,
+      "render_duration_s": 14.266666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B12.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B13",
+      "act": "SHOW",
+      "role_note": "Noticed: Notice wins on the tick he sees Ethan.",
+      "narration_text": "Watch the top row. The tick Ethan steps into the cone, Notice turns green, and Patrol below it isn't even asked any more. The guard stops and turns, on that same tick. His meter starts to climb, so Ethan backs away, out of the guard's sight.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "Noticed",
+            "label": "Mission 2 · scripted-input capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B13_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "he sees Ethan at the edge of his sight",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the top row: Notice",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Notice",
+                "text": "SUCCESS: stop and turn",
+                "tone": "pass",
+                "at": 3.4
+              },
+              {
+                "label": "Patrol",
+                "text": "not asked this tick",
+                "at": 5.27
+              },
+              {
+                "label": "The meter",
+                "text": "climbing",
+                "at": 9.97
+              }
+            ],
+            "durationSeconds": 13.3333,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m2.mp4 +66.3 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B13.mp4",
+            "at": "2026-12-12T22:08:20Z",
+            "how": "build/render_chunked.py, 45-frame runs, 400 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "green",
+            "event": "NOTICE green in his panel"
+          },
+          {
+            "at": "backs",
+            "event": "Ethan backs away"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B13_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B13.mp3",
+      "actual_duration_s": 13.33,
+      "render_duration_s": 13.333333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B13.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B14",
+      "act": "SHOW",
+      "role_note": "Investigate, look around, back to the round.",
+      "narration_text": "He's lost him, but the meter passed a third, so the next plan down takes over: Investigate. Walk to the last place he saw Ethan, running. Look left and right for four seconds. Then forget it, and walk back to his round. Every gold row is an action that isn't done yet.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "Lost him: investigate",
+            "label": "Mission 2 · scripted-input capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B14_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "the guard walks to where he saw Ethan",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the gold rows: actions not done yet",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Investigate",
+                "text": "walk there: RUNNING",
+                "at": 4.63
+              },
+              {
+                "label": "Look left and right",
+                "text": "four seconds: RUNNING",
+                "at": 6.87
+              },
+              {
+                "label": "Patrol",
+                "text": "back to his round",
+                "at": 9.67
+              }
+            ],
+            "durationSeconds": 14.0,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m2.mp4 +73 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B14.mp4",
+            "at": "2026-12-12T22:11:05Z",
+            "how": "build/render_chunked.py, 45-frame runs, 420 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "Walk",
+            "event": "he walks to the marker"
+          },
+          {
+            "at": "Look",
+            "event": "he looks around"
+          },
+          {
+            "at": "back",
+            "event": "back on his round"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B14_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B14.mp3",
+      "actual_duration_s": 13.99,
+      "render_duration_s": 14.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B14.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B15",
+      "act": "PAUSE AND GUESS",
+      "role_note": "Pause and guess #2: hearing, on real footage (Mission 2, scripted input); also the genuine failure and recovery: caught, the escape starts again.",
+      "narration_text": "Pause and guess. Ethan sprints after a guard, from behind, out of his sight. Does the guard know? He does. Running feet are heard within six metres. The guard turns to investigate, sees Ethan, and Ethan is caught. The escape fades and starts again. Sneak, don't sprint.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "Heard: sneak, don't sprint",
+            "label": "Mission 2 · scripted-input capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B15_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "Ethan sprints after the guard by the cut",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the guard's branch as Ethan runs",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Pause and guess",
+                "text": "Out of his sight: does he know?",
+                "tone": "accent",
+                "at": 0.7
+              },
+              {
+                "label": "Heard",
+                "text": "running, within 6 m: Investigate",
+                "tone": "pass",
+                "at": 4.97
+              },
+              {
+                "label": "Caught",
+                "text": "the escape starts again",
+                "tone": "fail",
+                "at": 9.87
+              }
+            ],
+            "durationSeconds": 14.0667,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m2h.mp4 +88.6 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B15.mp4",
+            "at": "2026-12-12T22:13:37Z",
+            "how": "build/render_chunked.py, 45-frame runs, 423 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "sprints",
+            "event": "Ethan sprints after him"
+          },
+          {
+            "at": "Running",
+            "event": "INVESTIGATE in his panel; he turns"
+          },
+          {
+            "at": "caught.",
+            "event": "caught; the screen fades; Ethan back in the van"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B15_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B15.mp3",
+      "actual_duration_s": 14.06,
+      "render_duration_s": 14.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B15.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B16",
+      "act": "SHOW",
+      "role_note": "Mission 3: same tree code, new branches: Alert, then Attack, then the fight.",
+      "narration_text": "Mission Three. Armed men, the same tree code, different branches. A glimpse is Alert: stop and face him. Once the meter passes half, he's sure, and Attack wins, because it sits above Alert. Ethan only fires back at a man who is already after him.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "The fight: Alert, then Attack",
+            "label": "Mission 3 · scripted-input capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B16_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "one of Adrian's men on the apron",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the top line of the man's panel",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Alert",
+                "text": "a glimpse: stop and face him",
+                "at": 4.07
+              },
+              {
+                "label": "Attack",
+                "text": "sure: sits above Alert",
+                "tone": "accent",
+                "at": 7.97
+              }
+            ],
+            "durationSeconds": 13.9333,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_m3.mp4 +39.65 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B16.mp4",
+            "at": "2026-12-12T22:16:21Z",
+            "how": "build/render_chunked.py, 45-frame runs, 418 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "Alert",
+            "event": "ALERT in his panel"
+          },
+          {
+            "at": "Attack",
+            "event": "ATTACK"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B16_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B16.mp3",
+      "actual_duration_s": 13.95,
+      "render_duration_s": 13.966666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B16.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B17",
+      "act": "CODE",
+      "role_note": "Key line 1: the Selector returns at the first child that doesn't fail.",
+      "narration_text": "Three lines carry the whole idea. First, the Selector. It ticks each child from the top, and the moment a child doesn't fail, it returns. That return is priority. Anything below it isn't even asked this tick.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Key line 1: the Selector",
+            "project": "Blackridge: No Way Back",
+            "path": "game/shared/ai/behaviour_tree/selector.gd",
+            "source": "game/shared/ai/behaviour_tree/selector.gd · Claude Code, directed by the author · verbatim",
+            "notes": [
+              {
+                "label": "Returns at",
+                "value": "the first child that is not FAILURE"
+              },
+              {
+                "label": "So",
+                "value": "order is priority"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.2,
+                "line": 15,
+                "label": "tick each child"
+              },
+              {
+                "at": 6.33,
+                "line": 21,
+                "label": "return"
+              }
+            ],
+            "durationSeconds": 11.4,
+            "code": "func _run(actor: Object, board: Dictionary) -> int:\n\tfor index in range(children.size()):\n\t\tvar result: int = children[index].tick(actor, board)\n\t\tif result != FAILURE:\n\t\t\tif _running != -1 and _running != index:\n\t\t\t\tchildren[_running].reset()\n\t\t\t_running = index if result == RUNNING else -1\n\t\t\twinner = index\n\t\t\treturn result",
+            "startLine": 13,
+            "codeFontSize": 27
+          },
+          "rendered": {
+            "out": "media/B17.mp4",
+            "at": "2026-12-12T20:19:38.969842+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "ticks",
+            "event": "the tick line highlights"
+          },
+          {
+            "at": "returns.",
+            "event": "the return line highlights"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B17.mp3",
+      "actual_duration_s": 11.41,
+      "render_duration_s": 11.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B17.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B18",
+      "act": "RESULT",
+      "role_note": "Result of B17: in the game, Alert gives way to Attack on the tick the meter reaches 0.5 (B16's take, replayed and labelled so), beside the priority test's real output.",
+      "narration_text": "Here's that return in action, replayed from the fight. The man glimpses Ethan: Alert. The tick his meter reaches a half, Attack takes over, because it sits higher. The priority test checks exactly this, by real key presses: Alert on the very tick he first sees Ethan, Attack on the tick the meter reaches a half.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "Priority, on the tick",
+            "label": "Mission 3 · B16's take, replayed · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B18_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "Alert, then Attack (replay)",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "the branch on the tick his meter passes 0.5",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "test_ai_priority.gd",
+                "text": "PASS: on the tick he first sees Ethan, his branch is Alert",
+                "tone": "pass",
+                "mono": true,
+                "at": 12.07
+              },
+              {
+                "label": "test_ai_priority.gd",
+                "text": "PASS: on the tick his meter reaches 0.5, his branch is Attack",
+                "tone": "pass",
+                "mono": true,
+                "at": 14.3
+              }
+            ],
+            "source": "takes4k/ai_m3.mp4 +39.75 s · logs/ai/after/test_ai_priority_60fps.log (2/2)",
+            "durationSeconds": 16.8,
+            "handle": "@NikBearBrown",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B18.mp4",
+            "at": "2026-12-12T22:27:23Z",
+            "how": "build/render_chunked.py, 45-frame runs, 504 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "Alert.",
+            "event": "ALERT in his panel (replay)"
+          },
+          {
+            "at": "takes",
+            "event": "ATTACK"
+          },
+          {
+            "at": "priority",
+            "event": "the test's two PASS lines"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B18_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B18.mp3",
+      "actual_duration_s": 16.81,
+      "render_duration_s": 16.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B18.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B19",
+      "act": "CODE",
+      "role_note": "Key line 2: the Sequence returns RUNNING without moving on.",
+      "narration_text": "Second, the Sequence. When a child says running, the Sequence returns running too, and remembers where it was. Next tick it resumes that same child. That's patience: the walk gets to finish before the wait begins.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Key line 2: the Sequence",
+            "project": "Blackridge: No Way Back",
+            "path": "game/shared/ai/behaviour_tree/sequence.gd",
+            "source": "game/shared/ai/behaviour_tree/sequence.gd · Claude Code, directed by the author · verbatim",
+            "notes": [
+              {
+                "label": "RUNNING",
+                "value": "return now, resume next tick"
+              },
+              {
+                "label": "_current",
+                "value": "where it was"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.9,
+                "line": 14,
+                "label": "return RUNNING"
+              },
+              {
+                "at": 4.2,
+                "line": 18,
+                "label": "_current += 1"
+              }
+            ],
+            "durationSeconds": 11.9333,
+            "code": "func _run(actor: Object, board: Dictionary) -> int:\n\twhile _current < children.size():\n\t\tvar result: int = children[_current].tick(actor, board)\n\t\tif result == RUNNING:\n\t\t\treturn RUNNING\n\t\tif result == FAILURE:\n\t\t\t_restart()\n\t\t\treturn FAILURE\n\t\t_current += 1\n\t_restart()\n\treturn SUCCESS",
+            "startLine": 10,
+            "codeFontSize": 27
+          },
+          "rendered": {
+            "out": "media/B19.mp4",
+            "at": "2026-12-12T20:00:01.537545+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "running,",
+            "event": "the RUNNING return highlights"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B19.mp3",
+      "actual_duration_s": 11.93,
+      "render_duration_s": 11.933333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B19.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B20",
+      "act": "RESULT",
+      "role_note": "Result of B19: the teaching project's guard walks all the way, waits, walks on (the solution).",
+      "narration_text": "And here it is in the practice project. The walk stays running until the guard reaches the point. Only then does Wait start, for one second, and then the next point. Watch the panel: one gold row at a time.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "Patience: walk, then wait",
+            "label": "teach/solution · engine capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B20_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "teach/solution, scenes/patrol.tscn",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "one gold row at a time",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Walk to the point",
+                "text": "RUNNING until he arrives",
+                "at": 2.47
+              },
+              {
+                "label": "Wait at the point",
+                "text": "then one second",
+                "at": 5.47
+              }
+            ],
+            "durationSeconds": 11.0667,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_teach_solution.mp4 +3 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B20.mp4",
+            "at": "2026-12-12T22:21:10Z",
+            "how": "build/render_chunked.py, 45-frame runs, 333 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "running",
+            "event": "the guard walks the whole way"
+          },
+          {
+            "at": "Wait",
+            "event": "Wait turns gold"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B20_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B20.mp3",
+      "actual_duration_s": 11.05,
+      "render_duration_s": 11.066666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B20.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B21",
+      "act": "CODE",
+      "role_note": "Key line 3: the meter multiplies by delta.",
+      "narration_text": "Third, the meter. Each tick it adds the fill rate times delta. Delta is the length of this tick, in seconds. So the meter fills in one second whether the game runs sixty ticks a second or thirty. That's fairness, at any speed.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "Key line 3: the meter",
+            "project": "Blackridge: No Way Back",
+            "path": "game/shared/ai/suspicion_meter.gd",
+            "source": "game/shared/ai/suspicion_meter.gd · Claude Code, directed by the author · verbatim",
+            "notes": [
+              {
+                "label": "delta",
+                "value": "this tick's length, in seconds"
+              },
+              {
+                "label": "So",
+                "value": "1 s to fill at 60 or 30 ticks"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.27,
+                "line": 21,
+                "label": "rate × delta"
+              },
+              {
+                "at": 10.57,
+                "line": 23,
+                "label": "drain × delta"
+              }
+            ],
+            "durationSeconds": 12.5333,
+            "code": "## One tick: `seen` with nothing solid between, `distance` flat metres, `speed` his ground speed.\nfunc update(seen: bool, distance: float, speed: float, delta: float) -> void:\n\tif seen:\n\t\tvalue = minf(1.0, value + rate(distance, speed) * delta)\n\telse:\n\t\tvalue = maxf(0.0, value - DRAIN * delta)",
+            "startLine": 18,
+            "codeFontSize": 27
+          },
+          "rendered": {
+            "out": "media/B21.mp4",
+            "at": "2026-12-12T22:55:05.452956+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "adds",
+            "event": "the delta line highlights"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B21.mp3",
+      "actual_duration_s": 12.52,
+      "render_duration_s": 12.533333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B21.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B22",
+      "act": "FALSIFIABILITY",
+      "role_note": "Result of B21 and the bug we actually hit: per tick looks right at 60 and fails at 30; --fixed-fps does not change the physics rate (the author's catch).",
+      "narration_text": "Here's a real bug. Add a little every tick instead, and it looks perfect at sixty. Run physics at thirty, and the guard takes twice as long to spot you. The deeper trap: rendering at thirty frames doesn't change the physics. It still ticks sixty times. The author caught that, so the check changes the physics rate itself.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "tickrate",
+            "spark": "A bug we hit.",
+            "labels": {
+              "good": "value + rate × delta",
+              "bad": "value + rate / 60",
+              "trap": "--fixed-fps 30 → physics still 60 ticks a second (probed 2026-12-11); the checks set Engine.physics_ticks_per_second = 30"
+            },
+            "cues": {
+              "start": 1.07,
+              "split": 5.17,
+              "trap": 8.3
+            },
+            "source": "the same mistake made on purpose: passes at 60, fails 4 of 4 at 30 (logs/ai/step6a_mutation/)",
+            "durationSeconds": 16.6667,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B22.mp4",
+            "at": "2026-12-12T20:20:38.001756+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Add",
+            "event": "both meters fill together at 60"
+          },
+          {
+            "at": "thirty,",
+            "event": "at 30 the per-tick meter takes 2 s"
+          },
+          {
+            "at": "trap",
+            "event": "the trap card"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B22.mp3",
+      "actual_duration_s": 16.68,
+      "render_duration_s": 16.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B22.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B23",
+      "act": "EVIDENCE",
+      "role_note": "Trust, but check: pins before, every test after, the price.",
+      "narration_text": "Before touching the old guards, every move they made was recorded. After the switch, that record caught three timing slips of a tick or two, fixed in the code. All two thousand eight hundred and forty-four checks pass. And the cost? About three hundredths of a millisecond per guard per frame, out of sixteen point seven.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "cost",
+            "spark": "Trust, but check.",
+            "numbers": {
+              "frameMs": 16.7,
+              "aiMs": 0.03
+            },
+            "labels": {
+              "frame": "one frame at 60 fps: 16.7 ms",
+              "ai": "one guard's thinking: about 0.03 ms (0.013-0.030, three runs)"
+            },
+            "cues": {
+              "bar": 10.93,
+              "zoom": 11.9
+            },
+            "items": [
+              {
+                "label": "7/7",
+                "detail": "pins recorded before the change",
+                "status": "success",
+                "at": 2.33
+              },
+              {
+                "label": "2844/2844",
+                "detail": "every check, after",
+                "status": "success",
+                "at": 7.97
+              }
+            ],
+            "source": "logs/ai/pins/, logs/ai/after/SUMMARY.txt, logs/ai/cost/SUMMARY.txt",
+            "durationSeconds": 16.1333,
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B23.mp4",
+            "at": "2026-12-12T20:21:30.172324+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "recorded.",
+            "event": "7/7"
+          },
+          {
+            "at": "All",
+            "event": "2844/2844"
+          },
+          {
+            "at": "cost?",
+            "event": "the frame bar and its sliver"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B23.mp3",
+      "actual_duration_s": 16.13,
+      "render_duration_s": 16.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B23.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B24",
+      "act": "TRY",
+      "role_note": "The broken guard in the starter (Exercise 3's bug) and pause and guess #3.",
+      "narration_text": "Your turn. In the starter project, this guard is broken in a way you now understand. He takes one step, then waits a whole second, then one more step. Pause and guess: why? The walk says it's done after one step, so the checklist moves straight on to Wait.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "A broken guard",
+            "label": "teach/starter, Exercises 1-2 solved · engine capture · F3 on",
+            "media": [
+              {
+                "kind": "video",
+                "src": "blackridge-ai/B24_0.mp4",
+                "aspect": 1.7777777777777777,
+                "caption": "teach/starter: one step, then a wait",
+                "at": 0.0,
+                "startFrom": 0.0
+              }
+            ],
+            "cards": [
+              {
+                "label": "Watch",
+                "text": "Wait at the point, after every step",
+                "tone": "neutral",
+                "at": 0.0
+              },
+              {
+                "label": "Pause and guess",
+                "text": "Why does he wait after one step?",
+                "tone": "accent",
+                "at": 7.63
+              },
+              {
+                "label": "The answer",
+                "text": "the walk said SUCCESS after one step",
+                "tone": "fail",
+                "at": 9.67
+              }
+            ],
+            "durationSeconds": 13.3,
+            "handle": "@NikBearBrown",
+            "source": "takes4k/ai_teach_starter_e3.mp4 +1 s",
+            "layout": "media"
+          },
+          "rendered": {
+            "out": "media/B24.mp4",
+            "at": "2026-12-12T22:23:09Z",
+            "how": "build/render_chunked.py, 45-frame runs, 399 frames"
+          }
+        },
+        "show": [
+          {
+            "at": "step,",
+            "event": "the guard creeps"
+          },
+          {
+            "at": "Pause",
+            "event": "the question card"
+          },
+          {
+            "at": "done",
+            "event": "the answer card"
+          }
+        ],
+        "evidence_media": [
+          "blackridge-ai/B24_0.mp4"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B24.mp3",
+      "actual_duration_s": 13.29,
+      "render_duration_s": 13.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B24.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B25",
+      "act": "TRY",
+      "role_note": "The check fails and teaches: its real output.",
+      "narration_text": "Run the check. It plays the scene and watches the guard. It doesn't just say wrong. It says what he did: he stopped nine point nine eight metres short of the point. And it gives a hint: check if the action is returning success before reaching the point.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotEngineEvidence",
+          "props": {
+            "title": "The check fails, and teaches",
+            "label": "real output · GODOT_PROJECT=<starter, Exercises 1-2 solved> scripts/run-test.sh check_walk.gd 60",
+            "layout": "document",
+            "documentLabel": "logs/ai/exercises/starter_with_earlier_solved/starter_e3_check_walk_60fps.log",
+            "excerpt": "FAIL: E3a: the first time the guard stops to wait, he should be at point B. He stopped 9.98 m short of it (0.2 m allowed). Hint: Check if the action is returning SUCCESS before reaching the point.\nFAIL: E3b: after waiting at B, he should walk on toward the next point within 3 s. He moved 0.03 m (0.3 m needed). Hint: Check if the action is returning SUCCESS before reaching the point.\nCHECK_WALK RESULT: 0/2 passed; 2 failed",
+            "cards": [
+              {
+                "label": "What he did",
+                "text": "stopped 9.98 m short",
+                "tone": "fail",
+                "at": 5.6
+              },
+              {
+                "label": "The hint",
+                "text": "SUCCESS before reaching the point?",
+                "at": 8.4
+              }
+            ],
+            "durationSeconds": 12.4667,
+            "handle": "@NikBearBrown",
+            "source": ""
+          },
+          "rendered": {
+            "out": "media/B25.mp4",
+            "at": "2026-12-12T20:03:30.130065+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "check.",
+            "event": "the real FAIL lines"
+          },
+          {
+            "at": "nine",
+            "event": "card"
+          },
+          {
+            "at": "hint",
+            "event": "card"
+          }
+        ],
+        "evidence_media": []
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B25.mp3",
+      "actual_duration_s": 12.48,
+      "render_duration_s": 12.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B25.mp4",
+        "filled_by": "remotion:GodotEngineEvidence",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B26",
+      "act": "TRY",
+      "role_note": "The fix, then the pass: the solution's code and its real PASS output.",
+      "narration_text": "The fix is two lines. If he has arrived, return success. Otherwise return running. Run the check again, and both lines pass: he reaches the point, waits, and walks on. That moment, red to green, is the whole point of the kit.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDevWorkbench",
+          "props": {
+            "mode": "code",
+            "title": "The fix: running until there",
+            "project": "teach/solution",
+            "path": "teach/solution/actors/walk_to_point.gd",
+            "source": "teach/solution/actors/walk_to_point.gd · then: GODOT_PROJECT=teach/solution scripts/run-test.sh check_walk.gd 60 → PASS 2/2 (logs/ai/exercises/solution/)",
+            "notes": [
+              {
+                "label": "Arrived",
+                "value": "SUCCESS"
+              },
+              {
+                "label": "Not yet",
+                "value": "RUNNING"
+              },
+              {
+                "label": "The check",
+                "value": "PASS: E3a, E3b (2/2)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.6,
+                "line": 15,
+                "label": "SUCCESS"
+              },
+              {
+                "at": 3.37,
+                "line": 16,
+                "label": "RUNNING"
+              }
+            ],
+            "durationSeconds": 12.6,
+            "code": "func _run(actor: Object, board: Dictionary) -> int:\n\tvar arrived: bool = actor.call(\"step_toward\", actor.call(\"current_point\"),\n\t\tfloat(board[\"delta\"]))\n\tif arrived:\n\t\treturn SUCCESS\n\treturn RUNNING",
+            "startLine": 11,
+            "codeFontSize": 27
+          },
+          "rendered": {
+            "out": "media/B26.mp4",
+            "at": "2026-12-12T20:04:14.928745+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "arrived,",
+            "event": "the SUCCESS line"
+          },
+          {
+            "at": "Otherwise",
+            "event": "the RUNNING line"
+          },
+          {
+            "at": "both",
+            "event": "PASS 2/2 note"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B26.mp3",
+      "actual_duration_s": 12.61,
+      "render_duration_s": 12.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B26.mp4",
+        "filled_by": "remotion:GodotDevWorkbench",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B27",
+      "act": "CHALLENGE",
+      "role_note": "A challenge the viewer can attempt from the repository.",
+      "narration_text": "Ready for more? Give the starter's guard the game's Investigate plan: when his meter is past a third and he loses sight of you, he walks to where he last saw you, looks around, and goes back. Where in the priority list does it belong, and why? The kit is in the repository, under teach.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "list",
+            "spark": "A challenge.",
+            "items": [
+              {
+                "label": "Notice",
+                "detail": "1",
+                "at": 2.1
+              },
+              {
+                "label": "Investigate: where does it go, and why?",
+                "detail": "?",
+                "at": 10.93
+              },
+              {
+                "label": "Patrol",
+                "detail": "2",
+                "at": 2.1
+              }
+            ],
+            "source": "teach/README.md · teach/TUTORIAL.md §7 · the game's version: game/features/characters/patrol_guard/patrol_guard.gd",
+            "durationSeconds": 14.9333,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B27.mp4",
+            "at": "2026-12-12T22:32:55.129386+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Investigate",
+            "event": "the list"
+          },
+          {
+            "at": "belong",
+            "event": "the open slot"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B27.mp3",
+      "actual_duration_s": 14.95,
+      "render_duration_s": 14.966666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B27.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B28",
+      "act": "LIMITS",
+      "role_note": "What the checks prove and don't; the tryout status.",
+      "narration_text": "Be honest about what a check proves. It proves your code makes the guard behave the way it measures. It can't prove you understood why. Only a real person trying it shows that. No one has tried the kit yet, so how well it teaches is still a prediction.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "columns",
+            "spark": "What a check proves.",
+            "columns": [
+              {
+                "title": "A check proves",
+                "lines": [
+                  {
+                    "text": "the guard behaves the way it measures",
+                    "at": 0.97
+                  },
+                  {
+                    "text": "on a pinned clock, with real key presses",
+                    "at": 0.97
+                  }
+                ]
+              },
+              {
+                "title": "A check can't prove",
+                "lines": [
+                  {
+                    "text": "that you understood why",
+                    "at": 5.37
+                  },
+                  {
+                    "text": "no tryout yet: how well it teaches is predicted",
+                    "at": 6.6
+                  }
+                ]
+              }
+            ],
+            "durationSeconds": 13.2,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B28.mp4",
+            "at": "2026-12-12T20:23:02.400334+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "proves",
+            "event": "left column"
+          },
+          {
+            "at": "understood",
+            "event": "right column"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B28.mp3",
+      "actual_duration_s": 13.21,
+      "render_duration_s": 13.233333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B28.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B29",
+      "act": "CREDITS",
+      "role_note": "Contributions, next step, the revision shown.",
+      "narration_text": "Who did what. The author chose the technique, wrote the four objectives and exercises, and caught the tick-rate trap. Claude Code wrote the code, the tests and the checks. Next step: pathfinding, so the guards stop walking in straight lines. The revision shown is on screen.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BehaviourTreeLesson",
+          "props": {
+            "mode": "list",
+            "spark": "Who did what.",
+            "items": [
+              {
+                "label": "The author: the technique, the objectives, the exercises, the tick-rate catch",
+                "detail": "Human",
+                "at": 0.77
+              },
+              {
+                "label": "Claude Code: the code, the tests, the checks, this film's build",
+                "detail": "AI",
+                "at": 5.67
+              },
+              {
+                "label": "Next: pathfinding (no more straight lines)",
+                "detail": "Next",
+                "at": 8.53
+              },
+              {
+                "label": "game and teach/ at 849bcea; footage recorded 2026-12-12",
+                "detail": "Shown",
+                "at": 12.43
+              }
+            ],
+            "durationSeconds": 14.5333,
+            "handle": "@NikBearBrown",
+            "cues": {}
+          },
+          "rendered": {
+            "out": "media/B29.mp4",
+            "at": "2026-12-12T22:33:35.417044+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "author",
+            "event": "the author's line"
+          },
+          {
+            "at": "Claude",
+            "event": "Claude Code's"
+          },
+          {
+            "at": "revision",
+            "event": "the revision"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B29.mp3",
+      "actual_duration_s": 14.53,
+      "render_duration_s": 14.533333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B29.mp4",
+        "filled_by": "remotion:BehaviourTreeLesson",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B30",
+      "act": "VERDICT",
+      "role_note": "Walker bookend: verdict separates observed, untested, open.",
+      "narration_text": "Let's recap with Claude. Working, and shown in tests: the tree in both missions, the meter, the F3 view, four checks that fail until you're right. Not shown yet: how it feels in play to a human, and pathfinding. Judgement on fun stays human.",
+      "lead_silence_s": 0.5,
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "How Does a Guard Decide?",
+            "artifactLines": [
+              "Working, in tests: the tree in both missions, the meter, F3, four checks.",
+              "Shown in play: scripted-input captures, labelled so.",
+              "Not shown yet: how it feels to a human player; pathfinding.",
+              "Human judgement: whether it is fun, and how well it teaches."
+            ]
+          },
+          "rendered": {
+            "out": "media/B30.mp4",
+            "at": "2026-12-12T20:08:23.989721+00:00"
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Locked ClaudeVerdictArtifact bookend."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B30.mp3",
+      "actual_duration_s": 13.3,
+      "audio_notes": "lead 0.5 s baked with ffmpeg; 12.80 s -> 13.30 s",
+      "render_duration_s": 13.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B30.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B31",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW + walker Your Turn: read aloud verbatim, discussed.",
+      "narration_text": "Your turn. Paste this into Claude. Please use Walker to help me add an Investigate branch to the starter's guard: when his suspicion is at least 0.3 and he loses sight of the player, he walks to where he last saw her, looks around for four seconds, and goes back. Write a check that fails before you add it. It makes the test come first. Judge the answer on one thing: does the check fail for the right reason before the branch exists? You now know how this guard decided to stop. Go build one that decides something new.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to help me add an Investigate branch to the starter's guard: when his suspicion is at least 0.3 and he loses sight of the player, he walks to where he last saw her, looks around for four seconds, and goes back. Write a check that fails before you add it.",
+            "topic": "YOUR TURN · BLACKRIDGE",
+            "segment": "How Does a Guard Decide?",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B31.mp4",
+            "at": "2026-12-12T20:10:27.295080+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B31.mp3",
+      "actual_duration_s": 27.83,
+      "render_duration_s": 27.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B31.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-12T18:01:24"
+      }
+    },
+    {
+      "beat_id": "B32",
+      "act": "OUTRO",
+      "kind": "outro_voice",
+      "tail_silence_s": 1.0,
+      "role_note": "OUTRO-LOCK: exact title, hardcoded handle, slug-seeded mascot, spoken title + handle, 1.0 s silent tail.",
+      "narration_text": "How Does a Guard Decide? At Nik Bear Brown.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "How Does a Guard Decide?",
+            "slug": "claude-liam-blackridge-ai-walkthrough"
+          },
+          "rendered": {
+            "out": "media/B32.mp4",
+            "at": "2026-12-12T20:10:58.158091+00:00"
+          }
+        }
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B32.mp3",
+      "actual_duration_s": 4.243,
+      "audio_notes": "tail 1.0 s baked with ffmpeg; 3.24 s -> 4.24 s",
+      "render_duration_s": 4.266666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B32.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-12T18:01:24"
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+# Film media stays out of Git: MP4/MP3 files go to the course media storage.
+# Their SHA-256 hashes are recorded in coverage.json and BUILD-LOG.md.
+mp3/*.mp3
+media/
+exports/
+capture/*.mp4
+*.mp4
+*.mov
+*.avi
+_qc/frames/
+_qc/pilot/
+_qc/final/
+.remotion-*/
+clips/
+*.wav
+build/final_export.log

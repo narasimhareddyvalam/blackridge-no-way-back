@@ -102,7 +102,13 @@ the exercise designs (§6) are the author's.
 - The tryout has not happened yet, so every claim about how well the teaching works is
   predicted (`teach/REPORT.md`).
 
-**Film:** *to come* (Explain → Show → Try; its script needs the author's approval first).
+**Film:** "How Does a Guard Decide?" (4K, 7 min 43 s), Explain → Show → Try, made by Claude Code
+with the course's Brutalist godot-walkthrough workflow from the script the author approved
+(`youtube/claude-liam-blackridge-ai-walkthrough/SCRIPT.md`). Footage: scripted input on the real
+game and on teach/, recorded from `849bcea`. File `claude-liam-blackridge-ai-walkthrough.mp4`,
+SHA-256 `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d`; the link follows the
+author's upload. The film is not in GitHub; how it was built and checked:
+`youtube/claude-liam-blackridge-ai-walkthrough/BUILD-LOG.md` and `_qc/VISUAL-QC.md`.
 
 ## Assignment 7 — Animation
 

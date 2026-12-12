@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: PIN4: after the hit (true) the van stops and holds 4.00 s (HOLD_SECONDS 4.0) before the objective reads DRIVE.; in the hold it read 'RETURN TO THE DEPOT'
+PASS: PIN4: throughout the hold Ethan stays in the van, his body inactive, and E does nothing (true, pressed true)
+PASS: PIN4: at DRIVE. the checkpoint is saved where the van stands (true)
+SHOCK PINS RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

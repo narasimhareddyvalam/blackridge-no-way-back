@@ -1,0 +1,5 @@
+test_ai_pins 0
+test_ai_combat 0
+test_ai_structure 0
+test_ai_meter 0
+test_ai_priority 0

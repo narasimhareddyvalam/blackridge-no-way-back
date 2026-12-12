@@ -4366,6 +4366,52 @@ has the engine's "resources still in use at exit" line, as at the Assignment 5 b
   - CLAUDE.md corrections and FRICTIONAL notes;
   - a VS Code window reload, to clear the three stale `a7-` repository entries.
 
+## 2026-12-12 — Assignment 9's film built, and three debug-view fixes it found (Claude Code)
+
+**Files changed:**
+- **Game (each with a test that failed first):** `game/shared/ai/behaviour_tree/bt_node.gd` and
+  both `teach/*/bt/bt_node.gd` (`reset()` keeps the last answer; `8fdba0a`);
+  `game/features/ui/ai_debug/ai_debug_view.gd` (panels never cover each other, `105f199`; a
+  stopped tree shows no answers, `849bcea`); tests `test_ai_stealth.gd` (9 checks),
+  `test_ai_debug.gd` (4), `test_ai_combat.gd` (5).
+- **Documents:** CHANGE-BRIEF.md (dated R16 revisions), `teach/DEBUGGING.md` entries 17-19,
+  TEST-REPORT.md, README.md (film), SUBMISSION.md (Assignment 9's fields; the A7 one is at `a7`).
+- **The film's reel:** `youtube/claude-liam-blackridge-ai-walkthrough/` (documents, sheet,
+  `build/`, `capture/logs/`, `coverage.json`); capture player `tools/captures/film_ai_guards.gd`
+  (longer holds after the hearing restart and the fight).
+- **Toolkit checkout (`~/Desktop/brutalist.art`, not committed there):** `BehaviourTreeLesson.tsx`
+  (sequence mode follows the Sequence's rule; heartbeat tree full size, its line in ink; list
+  labels in ink).
+
+**Commands and real results:**
+- `LOG_DIR=logs/ai/step_down_rows scripts/run-test.sh <test>.gd 60 [timeout]` at `849bcea`:
+  combat 5/5, structure 6/6, determinism 6/6, debug 4/4, stealth 9/9, pins 7/7, priority 2/2,
+  escape 13/13, hangar 9/9. Earlier at `8fdba0a`: meter 8/8, escape route 1/1, ambush 5/5; teach
+  solution 4/4 PASS, starter 4/4 FAIL on assertions (`logs/ai/step_reset_fix/`).
+- Takes: `bash youtube/claude-liam-blackridge-ai-walkthrough/capture/scripts/run_captures.sh
+  <scratch> m2 m2h m3 teach`: five 3840×2160 takes, every player RESULT ok.
+- `./art godot-waikthrough --check <reel>`: PASS (13 features, 15 intervals, 5 captures).
+- `./art final <reel> --height 2160 --fps 30 --out <reel>/exports/landscape`: GATE T PASS; Gate V
+  (`runtime/qc/final_frame_check.py`) 66 frames, 0 BLOCKER, 0 MAJOR; loudness PASS −24.62 LUFS,
+  −2.95 dBTP; sharpness PASS (median 475.6). Master 463.2 s, 171,505,333 bytes, SHA-256
+  `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d` (not in Git).
+- `bash logs/ai/final/run_suites.sh <scratch>` at `849bcea`: 2847/2847 in 106 runs, every exit 0;
+  the only changes from `logs/ai/after/` (2844, `40c1af1`) are the three new checks;
+  `python3 tools/tests/check_first_drive_art.py`: 0 failures.
+
+**What the next run may rely on:**
+- A node's `status` is its last answer and `last_tick` when it gave it; `reset()` changes neither.
+- The debug view shows answers only while a guard's tree is ticked (two physics frames).
+- The capture players and the takes' cut points (`build/segments.json`) are deterministic: the
+  same guard ticks on every re-record.
+
+**Unverified (open):**
+- Whether the 16:9 capture crops the game's 16:10 (1280×800) canvas (objective text touches the
+  bottom edge in every game take); needs a windowed probe.
+- Everything a person must do: watch the film; play both missions with F3; the tutorial's prose;
+  the tryout; the fresh-clone walkthrough; the FRICTIONAL notes; upload the film and add its
+  link; push `develop`, tag `a9`, the zip, Canvas.
+
 ## 2026-12-12 — Assignment 9 built: the guards' behaviour tree and teach/ (Claude Code)
 
 **Files changed:**

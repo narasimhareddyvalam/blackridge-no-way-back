@@ -1,0 +1,39 @@
+{
+ "_note": "Where each footage beat's cut starts: [take, seconds into the take]. Takes are 4K Movie Maker runs (captures/ai/takes4k/<take>.mp4), all recorded from 849bcea; times are each take's own clock (physics tick / 60). Chosen from the takes' FILM log lines and their frames so the moment lands on the words that name it (mp3/words.json), 2026-12-12.",
+ "B02_0": [
+  "ai_m2",
+  61.5
+ ],
+ "B12_0": [
+  "ai_m2",
+  58.5
+ ],
+ "B13_0": [
+  "ai_m2",
+  66.3
+ ],
+ "B14_0": [
+  "ai_m2",
+  73.0
+ ],
+ "B15_0": [
+  "ai_m2h",
+  88.6
+ ],
+ "B16_0": [
+  "ai_m3",
+  39.65
+ ],
+ "B18_0": [
+  "ai_m3",
+  39.75
+ ],
+ "B20_0": [
+  "ai_teach_solution",
+  3.0
+ ],
+ "B24_0": [
+  "ai_teach_starter_e3",
+  1.0
+ ]
+}

@@ -222,7 +222,7 @@ func _mission_two_heard() -> void:
 	_log("CAUGHT: %s" % caught)
 	var back := await kit.until(func() -> bool: return bool(kit.van.get("occupied")), 12.0)
 	_log("the escape starts again, Ethan in the van: %s" % back)
-	await kit.seconds(2.0)
+	await kit.seconds(9.0)
 	if not (heard and caught and back):
 		_fail("not heard, caught and reset (%s, %s, %s)" % [heard, caught, back])
 
@@ -261,6 +261,11 @@ func _mission_three() -> void:
 		return bool(fight.call())
 	await kit.walk_keys([Vector3(990.0, 0.0, -88.0), Vector3(989.0, 0.0, -110.0),
 		Vector3(987.0, 0.0, -131.0)] as Array[Vector3], false, fight_and_watch, 16.0)
+	var held := 0.0
+	while held < 8.0:
+		fight_and_watch.call()
+		await physics_frame
+		held += 1.0 / Engine.physics_ticks_per_second
 	Input.action_release("aim")
 	_log("states seen: %s; health %.0f" % [states, float(encounter.get("health"))])
 	if not (states.has("alert") and states.has("attack")):
