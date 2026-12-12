@@ -32,7 +32,6 @@ func tick(actor: Object, board: Dictionary) -> int:
 
 
 func reset() -> void:
-	status = FAILURE
 	_reset()
 	for child in children:
 		child.reset()

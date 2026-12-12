@@ -183,3 +183,19 @@ same ideas from the other side.
 - **Fix:** the rows became one panel on screen, pinned above the guard's head, the same size at
   any distance. Panels show only for guards within 30 m of the camera. A check that something is
   there is not a check that it can be seen.
+
+### 17. The panel said "Notice SUCCESS" over "Sees him? FAILURE"
+
+- **Symptom:** in the debug view, while a guard noticed Ethan, his Notice row read SUCCESS but
+  the two steps under it read FAILURE. A Sequence succeeds only if every step does, so the panel
+  contradicted itself.
+- **What showed it:** the film's second 4K take of Mission 2 (2026-12-12). Every test passed:
+  the guard did the right thing; only what the view showed was wrong.
+- **Why:** when a Sequence finishes, it resets its steps so the next tick starts from the first.
+  `reset()` also set each step's remembered answer to FAILURE, which overwrote the SUCCESS it
+  had given a moment earlier, on the same tick. The view reads those remembered answers.
+- **Fix:** `reset()` puts a node back to the start but keeps its last answer; the tick it gave
+  it already tells the view whether it is current. `test_ai_stealth.gd` now checks that, while
+  the guard notices, every finished Sequence shows each step it ticked as SUCCESS. On the old
+  code it failed: "in 18 finished Sequences, … (false)" (`logs/ai/step_reset_fix/before/`).
+  Resetting state and remembering what happened are two jobs; mixing them hid the truth.

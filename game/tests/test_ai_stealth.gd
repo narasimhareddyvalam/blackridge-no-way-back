@@ -4,7 +4,9 @@ extends SceneTree
 ## out by E. One guard is posted, standing, at the open spot test_escape.gd's E4 uses (215, 120),
 ## facing west, through his own `setup` (the escape's own way of posting a guard). Then:
 ## S1 (R6): Ethan, off to the side outside the guard's cone, walks into it by key presses; on the
-##   first tick the guard sees him, he is in Notice, does not move, and turns toward Ethan.
+##   first tick the guard sees him, he is in Notice, does not move, and turns toward Ethan. While
+##   he notices, the answers the debug view shows agree: a Sequence that answered SUCCESS on a
+##   tick shows every child it ticked as SUCCESS too (R16).
 ## S2 (R8): after a good look (the meter past 0.3, short of the 1.0 that catches), Ethan is placed
 ##   out of sight (labelled: a placement, as test_escape.gd places him): within one tick the
 ##   guard is in Investigate, and he walks to where he last saw Ethan.
@@ -17,6 +19,8 @@ const ESCAPE_SAVE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\
 const POST := Vector3(215.0, 0.02, 120.0)
 const WEST := PI / 2.0
 const AWAY := Vector3(240.0, 0.02, 120.0)
+const BT = preload("res://shared/ai/behaviour_tree/bt_node.gd")
+const Sequence = preload("res://shared/ai/behaviour_tree/sequence.gd")
 
 var _checks := 0
 var _failures := 0
@@ -82,9 +86,14 @@ func _check_notice() -> Vector3:
 	Input.action_release("accelerate")
 	var seen_at := _driver.global_position
 	var still := true
+	var agree := true
+	var completed := 0
 	for tick in range(18):
 		await physics_frame
 		still = still and _flat(_guard.global_position, POST) < 0.01
+		var now := int((_guard.get("board") as Dictionary).get("tick", 0))
+		completed += _completed_sequences(_guard.get("tree") as Object, now)
+		agree = agree and _answers_agree(_guard.get("tree") as Object, now)
 	var meter := float(_guard.get("sight"))
 	var toward := atan2(-(seen_at.x - POST.x), -(seen_at.z - POST.z))
 	var turned := absf(angle_difference(float(_guard.get("rotation").y), toward)) \
@@ -95,7 +104,30 @@ func _check_notice() -> Vector3:
 		% [unseen_before, first, state_then, still, turned])
 	_check(meter >= 0.3 and meter < 1.0, ("S1: after 0.3 s more in sight the meter is %.2f "
 		+ "(past 0.3, short of 1.0)") % meter)
+	_check(completed > 0 and agree, ("R16: while he notices, the answers the debug view shows "
+		+ "agree: in %d finished Sequences, every child ticked shows SUCCESS (%s)")
+		% [completed, agree])
 	return seen_at
+
+
+func _completed_sequences(node: Object, now: int) -> int:
+	var count := 1 if node is Sequence and int(node.get("last_tick")) == now \
+		and int(node.get("status")) == BT.SUCCESS else 0
+	for child: Object in node.get("children"):
+		count += _completed_sequences(child, now)
+	return count
+
+
+func _answers_agree(node: Object, now: int) -> bool:
+	var finished := node is Sequence and int(node.get("last_tick")) == now \
+		and int(node.get("status")) == BT.SUCCESS
+	for child: Object in node.get("children"):
+		if finished and int(child.get("last_tick")) == now \
+				and int(child.get("status")) != BT.SUCCESS:
+			return false
+		if not _answers_agree(child, now):
+			return false
+	return true
 
 
 ## S2 and S3: placed out of sight; he goes to look, looks about, and goes back.
