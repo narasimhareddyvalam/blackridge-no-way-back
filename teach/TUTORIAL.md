@@ -1,14 +1,8 @@
 # Teaching a guard to decide: a behaviour tree in Godot 4
 
-<!--
-SCAFFOLD, 2026-12-12. Claude Code laid out the sections the handout asks for, the exact commands,
-and the diagrams (CHANGE-BRIEF.md §3, §6; recorded in SOURCES.md). Every explanation is the
-author's to write, in their own words: each "✍️" block marks one. Agents never write or edit those
-blocks (CLAUDE.md, Ownership). Delete this comment and each ✍️ line once the block is written.
-Restructure freely: the sections only make sure nothing the handout requires is missing.
--->
+### Who this is for
 
-**Who this is for:** ✍️ *(the learner, in your words: CHANGE-BRIEF.md §2)*
+This tutorial is for someone who has completed the previous seven assignments and has some basic knowledge of Godot and GDScript. You don't need to know anything about behaviour trees before starting this tutorial.
 
 **What you will be able to do afterwards** (the objectives, as written in CHANGE-BRIEF.md §3):
 
@@ -39,19 +33,35 @@ From the repository's root, import both projects once:
 
 Open `teach/starter/` in Godot and press F5. W A S D walk, Shift runs, F3 shows the guard's tree.
 
-✍️ *What the learner should notice the first time they play the starter (the guard stands still,
-F3 shows his tree but nothing in it lights up), and why.*
+### Starter observation
+
+When you first run the starter project, you will notice that the guard just stands there and does nothing. If you press F3, you can see the behaviour tree, but none of the behaviours are active. This is because we haven't implemented the logic that tells the guard what to do yet. We will slowly build this through the next four exercises.
 
 ## 1. The idea: a tree that decides
 
-✍️ *The theory, at your learner's level: what problem a behaviour tree solves for a character the
-player does not control; ticks; the three answers (SUCCESS, FAILURE, RUNNING); Conditions and
-Actions; Sequence ("and then") and Selector ("or", priority). How it differs from Assignment 7's
-state machine.*
+A behaviour tree is basically a way to help a character decide what to do without the player controlling it. For example, our guard needs to decide if he should continue patrolling or stop and look at the player.
 
-✍️ *Where games use it, with a source. Damián Isla's GDC 2005 talk, "Handling Complexity in the
-Halo 2 AI", describes Halo 2's AI as a hierarchical structure he calls a "behavior DAG" (see
-SOURCES.md). Say what the source says, not more.*
+The tree gets updated every physics tick. Each node in the tree can return one of three statuses:
+
+- SUCCESS: the task is completed successfully.
+- FAILURE: the task failed or the condition was not met.
+- RUNNING: the task is still happening.
+
+A Condition checks if something is true, like whether the guard can see the player. An Action actually makes the guard do something, like walking or turning towards the player.
+
+A Sequence is like saying "do this and then do this." It moves to the next child only when the current child returns SUCCESS.
+
+A Selector is like saying "try this, or try something else." It moves to the next child if the current child returns FAILURE.
+
+In Assignment 7, we used a state machine to manage different states. With a behaviour tree, we can break down the decisions into smaller parts and reuse them in different behaviours.
+
+### Where games use it
+
+One example of a similar approach is Halo 2. In his GDC 2005 talk, "Handling Complexity in the Halo 2 AI," Damián Isla explains how Halo 2 uses a hierarchical structure called a behavior DAG to organise its AI behaviours.
+
+I found this interesting because instead of putting all the decisions in one place, behaviours can be organised into smaller parts.
+
+Source: Damián Isla, Handling Complexity in the Halo 2 AI, GDC 2005.
 
 The guard in this project:
 
@@ -83,14 +93,25 @@ sequenceDiagram
     S-->>G: RUNNING; winner = Patrol
 ```
 
-✍️ *Walk the learner through this diagram in words.*
+### Explaining the diagram
+
+In the diagram above, the guard first checks if he can see the player. If he cannot see the player, the Notice branch returns FAILURE.
+
+The Selector then moves to the Patrol branch. The guard starts walking towards the patrol point and returns RUNNING because he hasn't reached the point yet.
+
+The tree gets checked again on the next physics tick. This allows the guard to change what he is doing if the situation changes.
 
 ## 2. Exercise 1: the Selector and the Sequence (objective 1)
 
 **You edit:** `teach/starter/bt/selector.gd` and `teach/starter/bt/sequence.gd` (`_run`).
 
-✍️ *What to write and why, without giving the code away. What the learner should see in play and
-in the debug view once it works.*
+In this exercise, we are going to make the basic behaviour tree work.
+
+Start with the Selector. Think about when it should move to the next child and when it should stop checking the other children.
+
+Then do the same for the Sequence. The main difference is that the Sequence needs its children to complete successfully before moving to the next one.
+
+Once this works, the guard should be able to choose a behaviour. Press F3 to see which branches are being checked and which behaviour is currently active.
 
 **Run the check:**
 
@@ -98,15 +119,19 @@ in the debug view once it works.*
 GODOT_PROJECT=teach/starter scripts/run-test.sh check_tree.gd 60
 ```
 
-✍️ *What the failure looks like on the untouched starter, and how to read it. (The real output is
-in `logs/ai/exercises/starter/starter_check_tree_60fps.log`.)*
+### Understanding the failing check
+
+When you run the check before completing the exercise, you will see a message saying:
+
+`He walked 0.00 m in 20 s`
+
+This means the guard did not move at all during the test. This is expected because the Selector and Sequence are not implemented yet.
+
+After completing the exercise, run the same check again to see if your implementation works.
 
 ## 3. Exercise 2: the suspicion meter (objective 2)
 
 **You edit:** `teach/starter/ai/suspicion_meter.gd` (`update`).
-
-✍️ *Why a meter instead of "seen / not seen"; why `delta`; the rule (1.0 a second at 10 m, faster
-near or running, draining at 0.5 a second).*
 
 ```mermaid
 xychart-beta
@@ -116,21 +141,39 @@ xychart-beta
     line [0, 0.5, 1, 0.75, 0.5, 0.25, 0]
 ```
 
+I wanted the guard to slowly notice the player instead of immediately detecting him. This is why we are using a suspicion meter instead of just checking if the player is visible or not.
+
+The meter goes from 0 to 1. When the player is visible at 10 metres, it increases by 1 every second. It increases faster when the player is closer or running. When the guard loses sight of the player, it decreases by 0.5 every second.
+
+We need to use delta because we want the meter to depend on how much time has passed, not how many times the function was called.
+
+The graph above shows how the meter increases while the player is visible and slowly decreases when the player is hidden.
+
 **Run the check:**
 
 ```sh
 GODOT_PROJECT=teach/starter scripts/run-test.sh check_meter.gd 60
 ```
 
-✍️ *Why the check runs at 60 and at 30 physics ticks a second (your own observation: `--fixed-fps`
-does not change the physics rate; DEBUGGING.md, entry 3).*
+### Why we test at different physics tick rates
+
+One thing I noticed while working on this was that changing the FPS does not necessarily change the physics tick rate in Godot.
+
+If we increase the meter by a fixed amount every tick, it might work correctly at 60 physics ticks but take twice as long at 30 physics ticks.
+
+This is why the check tests both 30 and 60 physics ticks per second. If we use delta correctly, the meter should take about the same amount of time to fill at both rates.
 
 ## 4. Exercise 3: walking until he gets there (objective 3)
 
 **You edit:** `teach/starter/actors/walk_to_point.gd` (`_run`).
 
-✍️ *RUNNING, in your words: what it tells the Sequence, and what goes wrong with SUCCESS too early
-or never.*
+Walking to a point takes time. The guard cannot reach the point in just one physics tick.
+
+While the guard is still walking, the action should return RUNNING. This tells the Sequence to wait instead of moving to the next action.
+
+If we return SUCCESS too early, the guard will move on to the next action before reaching the point. If we keep returning RUNNING even after reaching the point, the guard will never move on to the next action.
+
+Think about how you can check if the guard has reached the point before deciding which status to return.
 
 **Run the check** (do Exercise 1 first):
 
@@ -142,7 +185,13 @@ GODOT_PROJECT=teach/starter scripts/run-test.sh check_walk.gd 60
 
 **You edit:** `teach/starter/actors/guard_brain.gd` (`build`).
 
-✍️ *Why order is priority in a Selector; what happens with Patrol first.*
+The order of the children in a Selector is important because it decides which behaviour gets priority.
+
+If we put Patrol first, the guard might keep walking even when the player is standing in front of him. This happens because Patrol returns RUNNING and the Selector doesn't check the next behaviour.
+
+We want noticing the player to be more important than patrolling. Think about how you can change the order of the branches to make this happen.
+
+Once it works, the guard should stop patrolling when he notices the player.
 
 **Run the check** (do Exercise 1 first):
 
@@ -152,10 +201,15 @@ GODOT_PROJECT=teach/starter scripts/run-test.sh check_priority.gd 60
 
 ## 6. The same tree in the game
 
-✍️ *Connect the exercises to Blackridge: Mission 2's patrol guards
-(`game/features/characters/patrol_guard/patrol_guard.gd`: Notice, Investigate, Patrol) and
-Mission 3's armed men (`game/features/characters/syndicate_man/armed_guard.gd`: Attack, Alert,
-Chase, Patrol), both built on `game/shared/ai/behaviour_tree/`. Press F3 in the game to see them.*
+The guard we built in this tutorial is a smaller version of the guards in my game, Blackridge.
+
+In Mission 2, the guards have three main behaviours: Notice, Investigate and Patrol. They can notice the player, investigate where they last saw him and go back to patrolling.
+
+In Mission 3, the guards are armed and have four main behaviours: Attack, Alert, Chase and Patrol.
+
+Both missions use the same behaviour tree components from `game/shared/ai/behaviour_tree/`. The main difference is the behaviours we add to the tree and the order we put them in.
+
+You can press F3 while playing either mission to see how the guards are making their decisions.
 
 ```mermaid
 flowchart TD
@@ -167,10 +221,15 @@ flowchart TD
 
 ## 7. Challenge
 
-✍️ *A challenge beyond the exercises, in your words. A suggestion to accept or replace: add an
-"Investigate" branch to the starter's guard, as Mission 2's guards have. When the meter is at
-0.3 or more and he loses sight of the player, he walks to where he last saw her, looks left and
-right for 4 s, and goes back to his round. Where should it sit in the Selector, and why?*
+Now that you have a working guard, try adding another behaviour called Investigate.
+
+When the suspicion meter is at least 0.3 and the guard loses sight of the player, make him walk to the last position where he saw the player. Once he reaches that position, make him look left and right for 4 seconds. If he cannot find the player, he should go back to patrolling.
+
+You can reuse some of the things we already built in the previous exercises.
+
+Think about where you should place Investigate in the Selector. Should it have more priority than Patrol? What should happen if the guard sees the player again while investigating?
+
+Try using F3 to check if your new behaviour is working as expected.
 
 ## 8. When something goes wrong
 

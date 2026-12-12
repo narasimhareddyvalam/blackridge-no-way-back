@@ -56,9 +56,15 @@ Each was found and checked to exist on 2026-12-12. Quote only what they say.
   section, and this record. It chose E1's measurable scenario and E2's tick-rate method, at
   the author's request. Both are labelled in the brief.
 - **`teach/TUTORIAL.md`:** Claude Code laid out its sections, the exact commands and the Mermaid
-  diagrams (2026-12-12). Every explanation in it is the author's to write. Any edit Claude
-  suggests for the author's prose, if adopted, is recorded here.
-- **Tutorial edits suggested by Claude and adopted:** none yet.
+  diagrams (2026-12-12). Every explanation in it is the author's, written by the author and
+  pasted as given (2026-12-12). Any edit Claude suggests for the author's prose, if adopted, is
+  recorded here.
+- **Tutorial edits suggested by Claude and adopted:**
+  - §7, the challenge: the scaffold suggested an "Investigate" branch (walk to the last-seen point
+    at 0.3 or more, look left and right for 4 s, go back); the author kept the idea and wrote it in
+    their own words.
+  - §3, placement only: the author's Exercise 2 text says "the graph above", so it sits after the
+    meter graph rather than where the scaffold's ✍️ line was. No word changed.
 
 
 # Assignment 7 — Animation (2026-11-22)
