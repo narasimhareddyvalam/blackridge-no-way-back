@@ -342,3 +342,7 @@ building the film the author approved; `teach/DEBUGGING.md` entry 16).**
 entry 18).** Two near guards in line with the camera put their panels in the same place, and the
 text read doubled. R16 adds: no panel covers another; the nearest guard's panel keeps its place
 and a farther one moves beside it. `test_ai_debug.gd` checks it (failed on the old view, 4/4 now).
+The same takes showed a man who was down with his panel still reading "Attack RUNNING": his tree
+had stopped, so its last answers looked current. R16 adds: once a guard's tree stops running, his
+rows show no answers. `test_ai_combat.gd` checks it with F3 shown (failed on the old view, 5/5
+now; `teach/DEBUGGING.md` entry 19).

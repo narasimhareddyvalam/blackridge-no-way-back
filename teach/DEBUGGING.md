@@ -213,3 +213,18 @@ same ideas from the other side.
   view it failed: "no panel covers another (false; 2 panels shown at once)"
   (`logs/ai/step_panel_overlap/before/`). Fixing one case of a problem is not fixing the problem:
   ask what else puts two things in the same place.
+
+### 19. A man who is down, still "attacking"
+
+- **Symptom:** a man of Mission 3 lay down, his panel's header said DOWN, and his rows still said
+  "Attack RUNNING, Shoot RUNNING".
+- **What showed it:** the film's 4K Mission 3 take (2026-12-12). The headless check: with F3
+  shown, the down man's rows read "Chase RUNNING, Run there and search RUNNING"
+  (`logs/ai/step_down_rows/before/`).
+- **Why:** a row shows an answer when the node's tick matches the guard's tick. Once a man is down
+  his tree is never ticked again, so neither number changes, and his last answers still matched:
+  they looked like this tick's.
+- **Fix:** the view notes when each guard's tick last changed; if it has not changed for two
+  physics frames, his tree is not running and no row shows an answer. A first try used -1 for
+  "not running", which a node never ticked also carries, so "Give up" showed FAILURE: "no answer"
+  must be a value no node can hold. `test_ai_combat.gd` now checks the down man's panel.

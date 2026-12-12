@@ -6,7 +6,8 @@ extends Node3D
 ## - his name and branch;
 ## - his suspicion meter as a bar;
 ## - his tree's top branches, and the children of the one he is in, each coloured by what it
-##   answered on this tick: green SUCCESS, red FAILURE, yellow RUNNING, grey not reached.
+##   answered on this tick: green SUCCESS, red FAILURE, yellow RUNNING, grey not reached (all
+##   grey once his tree stops running).
 ## In the world, drawn through walls: his sight cone on the ground, red while he sees Ethan, and a
 ## marker where he last saw or heard Ethan, or where he is going to look.
 ## It only reads the guards (their `tree`, `board`, `meter`, `state` and points) and writes
@@ -32,6 +33,7 @@ var _mesh := ImmediateMesh.new()
 var _screen: CanvasLayer
 var _panels: Dictionary = {}
 var _open: Array = []
+var _ticked: Dictionary = {}
 
 
 func _ready() -> void:
@@ -181,7 +183,7 @@ func _line(a: Vector3, b: Vector3, colour: Color) -> void:
 func _write_rows(guard: Node3D) -> void:
 	var tree: Object = guard.get("tree")
 	var board: Dictionary = guard.get("board")
-	var now := int(board.get("tick", 0))
+	var now := _live_tick_of(guard, int(board.get("tick", 0)))
 	var meter_value := float((guard.get("meter") as Object).get("value"))
 	var rows: Array = [[("%s: %s" % [guard.name, guard.get("state")]).to_upper(), Color.WHITE],
 		[_bar(meter_value), Color.WHITE.lerp(Color(1.0, 0.35, 0.3), meter_value)]]
@@ -223,15 +225,26 @@ func _write_rows(guard: Node3D) -> void:
 	_open.append([camera.global_position.distance_to(head), panel])
 
 
+## His tree's tick, while it is still being ticked; -1 once it stops (a man who is down), so no
+## row shows an answer left over from his last tick as if it were this tick's.
+func _live_tick_of(guard: Node3D, tick: int) -> int:
+	var frame := Engine.get_physics_frames()
+	var mark: Array = _ticked.get(guard.get_instance_id(), [-1, frame])
+	if int(mark[0]) != tick:
+		mark = [tick, frame]
+		_ticked[guard.get_instance_id()] = mark
+	return tick if frame - int(mark[1]) <= 2 else -1
+
+
 func _row(node: Object, now: int, depth: int) -> String:
 	var said := "—"
-	if int(node.get("last_tick")) == now:
+	if now >= 0 and int(node.get("last_tick")) == now:
 		said = ["SUCCESS", "FAILURE", "RUNNING"][int(node.get("status"))]
 	return "%s%s  %s" % ["    ".repeat(depth), node.get("label"), said]
 
 
 func _colour(node: Object, now: int) -> Color:
-	if int(node.get("last_tick")) != now:
+	if now < 0 or int(node.get("last_tick")) != now:
 		return NOT_REACHED
 	return STATUS_COLOURS[int(node.get("status"))]
 

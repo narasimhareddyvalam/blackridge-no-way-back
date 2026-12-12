@@ -7,7 +7,9 @@ extends SceneTree
 ##   handgun.gd's `fired` reports it), searches there for 5 s, standing and turning, gives up and
 ##   walks his round again.
 ## C2 (R14): two rounds into a man 8 m off put him down; down, with Ethan in plain sight 8 m off
-##   for 2 s, he stays down, still, and fires nothing: the tree no longer runs for him.
+##   for 2 s, he stays down, still, and fires nothing: the tree no longer runs for him. With the
+##   debug view shown (a real F3 key event), his panel says DOWN and shows no row answering on
+##   this tick (R16: a tree that no longer runs has no answers to show).
 ## C3 (R15): every `state` any man reports, tick by tick through C1 and C2, is one of patrol,
 ##   alert, chase, attack, down (hangar_encounter.gd's `on_them` reads these words).
 
@@ -116,14 +118,49 @@ func _check_down(encounter: Node) -> void:
 	var at := man.global_position
 	var shots := int(man.get("shots_fired"))
 	var stayed := true
+	await _key(KEY_F3)
 	for tick in range(120):
 		_place_ethan(at + toward * 8.0, at)
 		await _watch(1)
 		stayed = stayed and String(man.get("state")) == "down" \
 			and _flat(man.global_position, at) < 0.001
+	var rows := _panel_rows(String(man.name))
+	await _key(KEY_F3)
+	var quiet := rows.size() > 2
+	for index in range(2, rows.size()):
+		quiet = quiet and String(rows[index]).ends_with("—")
+	_check(quiet, ("R16: his panel says DOWN and no row answers on this tick (%s): %s")
+		% [quiet, " | ".join(rows)])
 	_check(down and stayed and int(man.get("shots_fired")) == shots, ("R14: two rounds put him "
 		+ "down (%s); in plain sight 8 m off for 2 s he stays down and still (%s) and fires "
 		+ "nothing (%d shots)") % [down, stayed, int(man.get("shots_fired")) - shots])
+
+
+## The visible rows of the debug panel headed by this man's name, top to bottom.
+func _panel_rows(man_name: String) -> PackedStringArray:
+	var view := _app.get("ai_debug") as Node
+	for panel: Control in view.find_children("*", "PanelContainer", true, false):
+		var texts := PackedStringArray()
+		for label: Label in panel.find_children("*", "Label", true, false):
+			if label.visible:
+				texts.append(label.text)
+		if panel.is_visible_in_tree() and texts.size() > 0 \
+				and texts[0] == ("%s: down" % man_name).to_upper():
+			return texts
+	return PackedStringArray()
+
+
+func _key(code: Key) -> void:
+	var event := InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventKey.new()
+	event.physical_keycode = code
+	event.pressed = false
+	Input.parse_input_event(event)
+	await process_frame
 
 
 ## Frames, watching every man's state word on each.
