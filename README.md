@@ -1,11 +1,100 @@
 # Blackridge: No Way Back
 
-A compact, narrative-driven 3D open-world crime game built with Godot 4 and
-GDScript, scoped for a solo developer using a MacBook Air M1. The design targets
-one playable district, three connected missions, third-person exploration, and
-first-person cockpit driving over an approximately twelve-week university project.
+**A narrative-driven 3D crime thriller built solo in Godot 4: rainy nights, cockpit driving, and guards that decide for themselves.**
 
-## Current status
+<p align="center">
+  <img src="captures/audit/ending/a4/19_the_title.png" width="49%" alt="Title card" />
+  <img src="captures/audit/ending/a4/02_maya.png" width="49%" alt="Cutscene: Maya in the rain" />
+</p>
+<p align="center">
+  <img src="captures/trees/driver.png" width="32%" alt="Night drive from the cockpit" />
+  <img src="captures/audit/ending/a4/04_police_lights.png" width="32%" alt="Cutscene: police lights on the wet road" />
+  <img src="captures/tail_lamps/3_braking_now.png" width="32%" alt="The van braking in the rain" />
+</p>
+
+## The game
+
+After a fatal night-time accident he believes nobody witnessed, delivery driver **Ethan Cole** is drawn into increasingly dangerous freight jobs in the rain-worn town of Blackridge. He slowly finds out that his sister Maya has been steering him toward a crime boss who is holding her young daughter hostage.
+
+| Mission | What you do |
+|---|---|
+| **1 · Night Freight** | Learn to drive the van from the cockpit, run the night route, the collision |
+| **2 · The Wrong Cargo** | Collect a sealed load, notice what's wrong, escape the warehouse guards |
+| **3 · Last Run** | The docks betrayal, the airfield, rescuing Lily, the armed guards in the hangar |
+
+Story cutscenes, an epilogue and a final stinger tie the missions together.
+
+## Highlights
+
+**Game AI**
+- A **behaviour tree written from scratch** in GDScript (Selector, Sequence, Condition, Action, Wait), fed by a **suspicion meter**
+- Patrol guards notice, investigate and return to patrol, with sight and hearing. Armed guards alert, chase and attack.
+- **Press F3** in Missions 2 or 3 to see each guard's active branch, node results, suspicion meter and sight cone
+- About **0.03 ms per guard per frame**, against a 0.1 ms budget
+
+**Graphics and effects**
+- Forward+ renderer with MetalFX upscaling on Apple Silicon
+- Hand-written shaders: night dashboard dimming and a textured foggy windshield
+- GPU particles: wiper spray, roof water spill, rain in lamp light and exhaust vapour
+- Low-beam headlights on wet roads, wipers clearing windshield rain, a dense pine forest
+
+**Driving and characters**
+- A drivable van with a full cockpit: gauges, indicators, wipers, windows, horn and lights
+- Third-person movement on foot, getting in and out of the van, and an aim, shoot and reload encounter
+- Mixamo animations, including entering the van and reloading a rifle
+
+**Engineering**
+- **2,800+ automated headless checks** ([TEST-REPORT.md](TEST-REPORT.md)), with frame-time tracking ([PERFORMANCE.md](PERFORMANCE.md))
+- Full game design and story documents, a design decision log and a dated development record
+- Each course milestone is tagged (`a5`, `a6`, `a7`, `a8`, `a9`)
+- Built with Claude Code as an AI pair programmer, with the author deciding design and behaviour ([SOURCES.md](SOURCES.md))
+
+## Play it
+
+1. Install **[Godot 4.7.2 stable](https://godotengine.org/download)** (the standard edition; .NET isn't needed)
+2. In Godot's Project Manager, choose **Import** and select `game/project.godot`
+3. Press **F5**. The opening menu lists all controls.
+
+Or from a terminal on macOS:
+
+```sh
+/Applications/Godot.app/Contents/MacOS/Godot --path game
+```
+
+**Main controls:** W / S accelerate and brake · A / D steer · E get in or out · L headlights · V wipers · mouse to look · Esc pause · F3 guards' debug view
+
+**Run the tests** from the repository root, for example:
+
+```sh
+scripts/run-test.sh test_ai_stealth.gd 60
+```
+
+Developed and measured on a MacBook Air M4 (16 GB) with macOS. More detail is in [Development setup](#development-setup).
+
+## What's where
+
+| Path | What it is |
+|---|---|
+| [`game/`](game/) | The Godot project: scenes, scripts, shaders, effects, missions and tests (`game/tests/`) |
+| [`teach/`](teach/README.md) | A standalone teaching package on the guards' behaviour tree: starter and solution projects, exercises and a tutorial |
+| [`docs/`](docs/) | Game design, story, architecture, design decisions, validation and playtest guides |
+| [`scripts/`](scripts/), [`tools/`](tools/) | The test runner and development tools |
+| [`captures/`](captures/), [`evidence/`](evidence/), [`logs/`](logs/) | Screenshots, visual evidence and test logs behind each change |
+| [`pitch/`](pitch/), [`youtube/`](youtube/) | The pitch material and the AI walkthrough film's script and build notes |
+| [`ROADMAP.md`](ROADMAP.md) | The plan to finish the game |
+| [`fractional.md`](fractional.md) | Dated development record: requests, approvals, problems and fixes |
+| [`SUBMISSION.md`](SUBMISSION.md), [`HANDOFF.md`](HANDOFF.md), [`CHANGE-BRIEF.md`](CHANGE-BRIEF.md), [`FRICTIONAL.md`](FRICTIONAL.md), [`TUNING.md`](TUNING.md), [`LANGUAGE-NOTES.md`](LANGUAGE-NOTES.md) | Course assignment records: the latest submission, handoffs, design briefs, change log and tuning notes |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Instructions for AI coding assistants working in this repo |
+
+Start with [`docs/GAME_STORY.md`](docs/GAME_STORY.md) and [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) for the story and design.
+
+---
+
+# Course and development notes
+
+The sections below are the original per-assignment records, kept as they were written. The early status notes reflect the plan as of 2026-10-30.
+
+## Early project status (2026-10-30)
 
 **Final-project plan (2026-10-30).** [ROADMAP.md](ROADMAP.md) is the plan to finish the
 game by 2026-12-20 for Assignment 10. It covers:
