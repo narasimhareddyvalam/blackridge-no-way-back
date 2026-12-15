@@ -59,14 +59,17 @@ const GATE_POSE_BACK := 14.0
 const INSIDE_GATE := 4.0
 const TALK_WITHIN := 2.6
 const AT_OFFICE := 1.6
+## Why she hands it over, and his count, the author's call (#469, #470): Adrian's men know her face.
 const MAYA_GUN: Array = [
 	[0.5, "MAYA", "You came.", 1.6],
 	[2.4, "ETHAN", "Where is she?", 1.6],
 	[4.3, "MAYA", "The office, at the back of the hangar. Three of his men outside it.", 3.2],
-	[7.8, "MAYA", "Here. It's Adrian's. It was in the car.", 2.6],
-	[10.7, "ETHAN", "I drive vans, Maya.", 2.0],
-	[13.0, "MAYA", "Then only if they make you. Fifteen in it, and one spare.", 3.0],
-	[16.3, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
+	[7.8, "MAYA", "Take this. It's Adrian's rifle. I took it from his car when I left him.", 3.4],
+	[11.5, "ETHAN", "Why not you?", 1.4],
+	[13.2, "MAYA", "They know my face. One look at me and they'd move her.", 2.8],
+	[16.3, "ETHAN", "I drive vans, Maya.", 1.8],
+	[18.4, "MAYA", "Then only if they make you. Thirty in it, and one spare.", 3.0],
+	[21.7, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
 ]
 ## Where the tail begins (step 5): the coastal road at the east road's end.
 const JUNCTION := Vector3(726.0, 0.0, 151.7)
@@ -219,7 +222,7 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	_ensure_convoy()
 	_ensure_encounter()
 	_ensure_family()
-	_lines.clear()
+	_drop_lines()
 	_shown = ""
 	_update_objective()
 
@@ -350,7 +353,7 @@ func _run_gate_scene(delta: float) -> void:
 		driver.call("set_aiming", false)
 	if _scene_started and not bool(cutscene_playing.call()):
 		lines_cleared.emit()
-		_lines.clear()
+		_drop_lines()
 		story = "home"
 		_update_objective()
 
@@ -467,9 +470,15 @@ func _talk(delta: float) -> bool:
 	if _line_next >= _lines.size() and _line_clock > float(last[0]) + float(last[3]):
 		lines_cleared.emit()
 		_maya_play("Idle")
-		_lines.clear()
+		_drop_lines()
 		return true
 	return false
+
+
+## A scene's lines let go: a new empty list, as the scripts (`story_scenes.gd`) are constants and
+## read-only.
+func _drop_lines() -> void:
+	_lines = []
 
 
 ## Maya and her car at the depot (`at_depot`), or out of sight.
@@ -541,7 +550,7 @@ func _run_lines(delta: float) -> bool:
 			_maya_play("Idle")
 	if _scene_started and not bool(cutscene_playing.call()):
 		lines_cleared.emit()
-		_lines.clear()
+		_drop_lines()
 		seat_ethan.emit()
 		return true
 	return false

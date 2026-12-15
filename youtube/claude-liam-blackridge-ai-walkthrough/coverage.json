@@ -1,0 +1,286 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "Blackridge: No Way Back",
+  "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+  "build_id_is": "SHA-256 of `git ls-tree -r 849bcea game teach`",
+  "revision": "849bcea"
+ },
+ "observations_by": "Claude Code's reading of the takes' frames and FILM log lines, 2026-12-12 (not the author's observation)",
+ "scope": "Assignment 9's technique: the guards' behaviour tree and suspicion meter in Missions 2 and 3, the F3 debug view, and the teaching projects' patrol scene. Earlier systems (driving, missions' rules, effects) are outside this film's inventory.",
+ "captures": {
+  "ai_m2": {
+   "path": "capture/ai_m2.mp4",
+   "sha256": "1e6bc8258f1adc6683738f974f1825c1106167b0c1e789c1afb4b7eacc8d4fef",
+   "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+   "method": "scripted-input",
+   "input_log": "capture/logs/ai_m2.log",
+   "player": "tools/captures/film_ai_guards.gd -- m2 (Mission 2's escape from its stage 3 checkpoint)",
+   "recorded": "2026-12-12, Godot 4.7.2 Movie Maker, 3840x2160, 30 fps, scripted input through the real controls (film_kit.gd)"
+  },
+  "ai_m2h": {
+   "path": "capture/ai_m2h.mp4",
+   "sha256": "4414d5b3f11457c06305148e3b4e940debe4aa4bf8da0b8de9f4cfd2b9f76ebe",
+   "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+   "method": "scripted-input",
+   "input_log": "capture/logs/ai_m2h.log",
+   "player": "tools/captures/film_ai_guards.gd -- m2h (the same checkpoint; the hearing shot)",
+   "recorded": "2026-12-12, Godot 4.7.2 Movie Maker, 3840x2160, 30 fps, scripted input through the real controls (film_kit.gd)"
+  },
+  "ai_m3": {
+   "path": "capture/ai_m3.mp4",
+   "sha256": "9f3a484b94e7d10e095b9907bd6f5f73c386195b6353973e06718f9da28e425b",
+   "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+   "method": "scripted-input",
+   "input_log": "capture/logs/ai_m3.log",
+   "player": "tools/captures/film_ai_guards.gd -- m3 (Last Run's stage 3 checkpoint at the service gate)",
+   "recorded": "2026-12-12, Godot 4.7.2 Movie Maker, 3840x2160, 30 fps, scripted input through the real controls (film_kit.gd)"
+  },
+  "ai_teach_solution": {
+   "path": "capture/ai_teach_solution.mp4",
+   "sha256": "e95441680b78d012db0bc33377bc1fc49d9ab81cb50cfd473c21c047691c1cd5",
+   "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+   "method": "scripted-input",
+   "input_log": "capture/logs/ai_teach_solution.log",
+   "player": "tools/captures/film_teach.gd on teach/solution (scenes/patrol.tscn)",
+   "recorded": "2026-12-12, Godot 4.7.2 Movie Maker, 3840x2160, 30 fps, no keys pressed but F3; the guard decides alone"
+  },
+  "ai_teach_starter_e3": {
+   "path": "capture/ai_teach_starter_e3.mp4",
+   "sha256": "fd314ea8552a5af856428f736c5c0f7fa26063f9c653b41fc2405e6e0d284cde",
+   "build_id": "ddeb52eb8cd28537ce313725f491f6ee5e68e0fbd69f8be292ef7c83269b68df",
+   "method": "scripted-input",
+   "input_log": "capture/logs/ai_teach_starter_e3.log",
+   "player": "tools/captures/film_teach.gd on teach/starter with Exercises 1-2 solved (tools/teach/solve_up_to.sh 3)",
+   "recorded": "2026-12-12, Godot 4.7.2 Movie Maker, 3840x2160, 30 fps, no keys pressed but F3; Exercise 3's bug as the starter ships it"
+  }
+ },
+ "features": [
+  {
+   "id": "patrol-round",
+   "rule": "R1",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2",
+     "beat_id": "B12",
+     "start_s": 58.5,
+     "action_s": 62.0,
+     "end_s": 68.5,
+     "observation": "Mission 2, the trailers at night: a guard walks his round toward Ethan; his panel reads PATROL, Patrol RUNNING, Walk his round RUNNING, suspicion 0.00.",
+     "riff": "Nobody is near him, so the top plans fail and Patrol runs."
+    }
+   ]
+  },
+  {
+   "id": "debug-view-f3",
+   "rule": "R16",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2",
+     "beat_id": "B12",
+     "start_s": 58.5,
+     "action_s": 62.0,
+     "end_s": 72.0,
+     "observation": "The F3 view: a panel pinned over the guard's head with his name and branch, a suspicion bar and his tree's rows coloured by this tick's answers; his sight cone drawn on the ground.",
+     "riff": "Press F3 and every guard shows his mind."
+    }
+   ]
+  },
+  {
+   "id": "notice-on-the-tick",
+   "rule": "R4, R6",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2",
+     "beat_id": "B13",
+     "start_s": 66.3,
+     "action_s": 68.95,
+     "end_s": 72.0,
+     "observation": "The tick Ethan is first seen (15.0 m, log tick 4137): the header turns NOTICE, Notice SUCCESS over Sees him? SUCCESS and Stop and face him SUCCESS; Patrol below is not reached; the guard stops and turns.",
+     "riff": "Notice turns green and Patrol isn't even asked."
+    },
+    {
+     "capture": "ai_m2",
+     "beat_id": "B02",
+     "start_s": 61.5,
+     "action_s": 68.95,
+     "end_s": 75.0,
+     "observation": "The same moment as the film's hook: the guard walking his round stops and turns when he sees Ethan.",
+     "riff": "Nobody wrote a line saying stop here."
+    }
+   ]
+  },
+  {
+   "id": "suspicion-meter",
+   "rule": "R2, R3",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2",
+     "beat_id": "B13",
+     "start_s": 66.3,
+     "action_s": 69.3,
+     "end_s": 74.7,
+     "observation": "While Ethan is in sight the panel's suspicion bar climbs (0.35 when he backs away); out of sight it drains to 0.00 (log tick 4480).",
+     "riff": "A glimpse and a long look lead to different branches."
+    }
+   ]
+  },
+  {
+   "id": "investigate-search-return",
+   "rule": "R8, R9",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2",
+     "beat_id": "B14",
+     "start_s": 73.0,
+     "action_s": 79.9,
+     "end_s": 87.0,
+     "observation": "Investigate RUNNING: Walk there RUNNING to the last-seen point, then Look left and right RUNNING for 4 s, then the header returns to PATROL with Walk his round RUNNING (log tick 5022).",
+     "riff": "Lost him: walk there, look around, forget it."
+    }
+   ]
+  },
+  {
+   "id": "hearing",
+   "rule": "R10",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2h",
+     "beat_id": "B15",
+     "start_s": 90.0,
+     "action_s": 98.32,
+     "end_s": 99.0,
+     "observation": "Ethan sprints after the guard from behind, out of his sight; at 5.9 m he is heard (log tick 5899): the header turns INVESTIGATE, the guard turns, sees him and the header turns NOTICE.",
+     "riff": "Running feet are heard within six metres."
+    }
+   ]
+  },
+  {
+   "id": "caught-and-restart",
+   "rule": "R7",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m2h",
+     "beat_id": "B15",
+     "start_s": 98.32,
+     "action_s": 99.48,
+     "end_s": 103.0,
+     "observation": "The meter full at close range: Ethan is caught (log tick 5969); the escape fades and starts again with Ethan in the van (tick 6000).",
+     "riff": "Sneak, don't sprint."
+    }
+   ]
+  },
+  {
+   "id": "alert",
+   "rule": "R11",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m3",
+     "beat_id": "B16",
+     "start_s": 39.65,
+     "action_s": 43.75,
+     "end_s": 44.2,
+     "observation": "Mission 3, the apron: one of Adrian's men glimpses Ethan; his panel reads ALERT, Alert SUCCESS, A glimpse, not sure yet? SUCCESS, Stop and face him SUCCESS (log tick 2625).",
+     "riff": "A glimpse is Alert."
+    }
+   ]
+  },
+  {
+   "id": "chase",
+   "rule": "R13",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m3",
+     "beat_id": "B16",
+     "start_s": 43.75,
+     "action_s": 44.25,
+     "end_s": 45.9,
+     "observation": "Ethan out of his clear view: CHASE, Run there and search RUNNING, the meter still rising (log tick 2655).",
+     "riff": "Seen but not sure where: he runs to the last known point."
+    }
+   ]
+  },
+  {
+   "id": "attack",
+   "rule": "R12",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m3",
+     "beat_id": "B16",
+     "start_s": 44.25,
+     "action_s": 46.0,
+     "end_s": 47.8,
+     "observation": "The meter full and Ethan in range: ATTACK, Attack RUNNING, Shoot RUNNING (log tick 2760).",
+     "riff": "Attack sits above Alert."
+    },
+    {
+     "capture": "ai_m3",
+     "beat_id": "B18",
+     "start_s": 39.75,
+     "action_s": 46.0,
+     "end_s": 47.8,
+     "observation": "The same fight replayed (labelled so): Alert, then Attack on the tick his meter is sure.",
+     "riff": "The tick the meter passes a half, Attack takes over."
+    }
+   ]
+  },
+  {
+   "id": "down",
+   "rule": "R14",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_m3",
+     "beat_id": "B16",
+     "start_s": 46.0,
+     "action_s": 47.87,
+     "end_s": 52.0,
+     "observation": "Ethan fires back at the man already attacking him; he falls; his panel reads DOWN with no row answering, his tree no longer runs (log tick 2872).",
+     "riff": "Ethan only fires back at a man who is already after him."
+    }
+   ]
+  },
+  {
+   "id": "teach-walk-running",
+   "rule": "O3 (solution)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_teach_solution",
+     "beat_id": "B20",
+     "start_s": 3.0,
+     "action_s": 8.1,
+     "end_s": 14.5,
+     "observation": "The practice project: Walk to the point RUNNING until the guard reaches B (9.92 m, log tick 488), then Wait at the point RUNNING for 1 s, then he walks back.",
+     "riff": "One gold row at a time."
+    }
+   ]
+  },
+  {
+   "id": "teach-e3-bug",
+   "rule": "E3 (starter)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "ai_teach_starter_e3",
+     "beat_id": "B24",
+     "start_s": 1.0,
+     "action_s": 2.0,
+     "end_s": 14.8,
+     "observation": "The starter with Exercise 3's bug: the walk answers SUCCESS after one step, so Wait runs a second after every step; 0.20 m in 16 s (log).",
+     "riff": "The walk says it's done after one step."
+    }
+   ]
+  }
+ ]
+}

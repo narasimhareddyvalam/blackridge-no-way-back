@@ -1,8 +1,72 @@
 # SOURCES
 
-Assignment 7's work comes first, then Mission 2's (the final project's Phase 2), then
-Assignment 6, whose graded copy is at tag `a6`. Assignment 5's record follows with its text
-unchanged; its graded copy is at tag `a5`.
+Assignment 9's work comes first, then Assignment 7's (tag `a7`), then Mission 2's (the final
+project's Phase 2), then Assignment 6, whose graded copy is at tag `a6`. Assignment 5's record
+follows with its text unchanged; its graded copy is at tag `a5`.
+
+# Assignment 9 — Teach one game-AI technique (2026-12-11 onward)
+
+## Code and assets
+
+- **The behaviour tree, the suspicion meter, the guards' trees, the debug view, the tests and the
+  cost script:** written for this project by Claude Code (Anthropic's Claude, through Claude
+  Code), reviewed and directed by the author. No third-party code. The behaviour tree's node
+  types follow the standard Selector/Sequence/Condition/Action design described in the sources
+  below; no code was copied from them.
+- **`teach/starter/` and `teach/solution/`:** the same code, cut down. The scenes use Godot
+  primitives only (boxes and capsules); there are no downloaded assets, so everything in `teach/`
+  can be shared with a learner. Licence: MIT, `teach/LICENSE`.
+- **The guards' models in the game** are unchanged: qsardor57913's security guard and
+  bumstrum's "guard" (CC BY 4.0), as recorded below and in
+  `game/features/characters/ATTRIBUTION.md`.
+
+## Sources cited in the tutorial, the report and the film
+
+Each was found and checked to exist on 2026-12-12. Quote only what they say.
+
+- Damián Isla, "Handling Complexity in the *Halo 2* AI", GDC 2005 proceedings, published on
+  Gamasutra (now Game Developer), 11 March 2005:
+  https://www.gamedeveloper.com/programming/gdc-2005-proceeding-handling-complexity-in-the-i-halo-2-i-ai
+  It describes Halo 2's AI as a hierarchical structure he calls a "behavior DAG", with about 50
+  behaviours. It is the case usually cited for behaviour trees in games; the film and the
+  tutorial say "a behavior DAG", as he does, and do not claim more about how Halo 2 works.
+- Alex J. Champandard and Philip Dunstan, "The Behavior Tree Starter Kit", chapter 6 of
+  *Game AI Pro* (ed. Steve Rabin, CRC Press, 2013), free at
+  https://www.gameaipro.com/GameAIPro/GameAIPro_Chapter06_The_Behavior_Tree_Starter_Kit.pdf .
+  It builds a behaviour tree up from the simplest version, and discusses how often to update one.
+- Michele Colledanchise and Petter Ögren, *Behavior Trees in Robotics and AI: An Introduction*
+  (CRC Press, 2018), arXiv:1709.00084, https://arxiv.org/abs/1709.00084 . It defines the node
+  types formally and relates behaviour trees to state machines.
+
+## Human and AI contributions
+
+- **The author:**
+  - chose the technique from ten options: "go with your recommendation, behaviour tree with
+    suspicion meter";
+  - wrote the learning objectives (`CHANGE-BRIEF.md` §3) and the four exercise designs with
+    their hints (§6);
+  - chose to keep the exercises in order in one starter (choice A);
+  - pointed out that physics ticks stay at 60 Hz whatever the frame rate, so E2's check must
+    really catch a wrong use of `delta`;
+  - reviewed CLAUDE.md ("no changes");
+  - asked for the film's script to be approved before any video.
+- **Claude Code:** drafted the rest of the brief (rules, boundaries, evidence split, budget,
+  predictions), wrote all the code, the tests and pins, the cost script, the teaching projects
+  and their checks, `teach/DEBUGGING.md`, the draft of `teach/REPORT.md`, `TEST-REPORT.md`'s
+  section, and this record. It chose E1's measurable scenario and E2's tick-rate method, at
+  the author's request. Both are labelled in the brief.
+- **`teach/TUTORIAL.md`:** Claude Code laid out its sections, the exact commands and the Mermaid
+  diagrams (2026-12-12). The explanations are the author's, pasted as given (2026-12-12); the
+  author discloses that AI helped with their wording (SUBMISSION.md, "Summary of my work").
+  Claude Code did not write or edit them in this repository. Any edit Claude suggests for the
+  author's prose, if adopted, is recorded here.
+- **Tutorial edits suggested by Claude and adopted:**
+  - §7, the challenge: the scaffold suggested an "Investigate" branch (walk to the last-seen point
+    at 0.3 or more, look left and right for 4 s, go back); the author kept the idea and wrote it in
+    their own words.
+  - §3, placement only: the author's Exercise 2 text says "the graph above", so it sits after the
+    meter graph rather than where the scaffold's ✍️ line was. No word changed.
+
 
 # Assignment 7 — Animation (2026-11-22)
 

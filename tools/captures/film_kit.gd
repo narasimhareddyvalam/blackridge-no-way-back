@@ -14,6 +14,8 @@ var hud: CanvasLayer
 var road: PackedVector3Array
 var _last_index := 0
 const LANE := 1.5
+## How many samples either side of the loop's seam count as standing on it.
+const SEAM := 15
 
 
 func _init(scene_tree: SceneTree, game: Node3D) -> void:
@@ -115,8 +117,12 @@ func steer_for(aim: Vector3, speed: float) -> void:
 
 ## Drives the loop road from where the van is, forward, until its nearest sample reaches `to`
 ## (or `limit` seconds pass, or the van is left); slows for bends from `cruise` to `slowest`.
+## A van standing on the loop's seam (its last samples meet its first) drives on from the
+## first: forward from there is the loop's start, not its end (Mission 1's van parks there).
 func drive_road(to: int, cruise: float, slowest: float = 4.5, limit: float = 600.0) -> bool:
 	_last_index = nearest_anywhere(van.global_position)
+	if _last_index >= to and _last_index >= road.size() - SEAM:
+		_last_index = nearest(van.global_position, 0, SEAM)
 	var waited := 0.0
 	var mark := van.global_position
 	var since := 0.0
@@ -380,8 +386,7 @@ func fight_men(men: Array, reach: float = 32.0, between: float = 0.45) -> bool:
 	var head_point := best.global_position + Vector3.UP * 1.62
 	driver.call("aim_toward", head_point)
 	_next_shot -= 1.0 / Engine.physics_ticks_per_second
-	if _next_shot <= 0.0 and float((driver.get("_aim_arms") as Node).get("influence")
-			if driver.get("_aim_arms") != null else 0.0) > 0.9:
+	if _next_shot <= 0.0 and _ready_to_fire():
 		_next_shot = between
 		var event := InputEventAction.new()
 		event.action = "fire"
@@ -392,3 +397,13 @@ func fight_men(men: Array, reach: float = 32.0, between: float = 0.45) -> bool:
 		up.pressed = false
 		Input.parse_input_event(up)
 	return true
+
+
+## Whether a round would leave the gun now: the rifle (Mission 3 since the rifle revision) up on
+## its aim, or the pistol's arms settled on the target.
+func _ready_to_fire() -> bool:
+	var rifle := driver.get("_rifle") as Node
+	if rifle != null and bool(rifle.call("armed")):
+		return bool(driver.call("can_fire"))
+	var arms := driver.get("_aim_arms") as Node
+	return arms != null and float(arms.get("influence")) > 0.9

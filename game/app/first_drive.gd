@@ -14,6 +14,7 @@ const LastRun = preload("res://features/missions/last_run/last_run.gd")
 const DriveLessons = preload("res://features/ui/driving_hud/drive_lessons.gd")
 const SaveFile = preload("res://shared/save/save_file.gd")
 const Presentation = preload("res://features/vehicles/freight_van/van_presentation.gd")
+const AiDebug = preload("res://features/ui/ai_debug/ai_debug_view.gd")
 const PROGRESS_PATH := "user://progress.cfg"
 const SETTINGS_PATH := "user://settings.cfg"
 const SHEET_RANGE := 1.6
@@ -106,6 +107,8 @@ var _odometer: float = 0.0
 var _stuck_for: float = 0.0
 var _call_done: bool = false
 var _mission: Node
+## The guards' debug view (Assignment 9; F3).
+var ai_debug: Node3D
 
 
 func _ready() -> void:
@@ -115,6 +118,10 @@ func _ready() -> void:
 	driver = Driver.new()
 	driver.name = "Driver"
 	add_child(driver)
+	ai_debug = AiDebug.new()
+	ai_debug.name = "AiDebug"
+	ai_debug.guards_source = _all_guards
+	add_child(ai_debug)
 	var exit_shape := CapsuleShape3D.new()
 	exit_shape.radius = 0.35
 	exit_shape.height = 1.8
@@ -1005,6 +1012,18 @@ func _aim_marker() -> void:
 	var on_foot: bool = not van.occupied and driver.active
 	var from: Vector3 = driver.global_position if on_foot else van.global_position
 	hud.set_target(_objective_point(on_foot), from, get_viewport().get_camera_3d(), on_foot)
+
+
+## Every guard the missions have built: the escape's and the hangar's (for the debug view).
+func _all_guards() -> Array:
+	var all: Array = []
+	var escape := cargo.get("escape") as Node if cargo != null else null
+	if escape != null:
+		all.append_array(escape.get("guards"))
+	var encounter := run.get("encounter") as Node if run != null else null
+	if encounter != null:
+		all.append_array(encounter.get("guards"))
+	return all
 
 
 ## Over each guard seeing Ethan in the escape, how near he is to being caught (#358).

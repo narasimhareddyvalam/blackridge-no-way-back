@@ -1,0 +1,31 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+INPUT     91  Enter (continue from the checkpoint)
+INPUT    183  F3 (the guards' debug view)
+FILM    187  debug view shown: true
+INPUT    187  E (out of the van)
+INPUT    398  W held, Shift held: round the back of the east warehouse
+FILM   5784  the guard by the cut walks past east, north of him (true), at (157.0101, 0.02, 139.5), 14.3 m off
+INPUT   5784  Shift + W held: sprinting after him from behind, out of his sight (running is heard only within 6 m)
+FILM   5899  HEARD: true at 5.9 m; state investigate, meter 0.30
+FILM   5918  guard: investigate -> notice, 5.9 m off, meter 0.17
+FILM   5969  CAUGHT: true
+FILM   6000  the escape starts again, Ethan in the van: true
+FILM   6541  RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/c3cf5fa6-3bb1-4ff1-a46d-7516305452c6/scratchpad/cap/ai_m2h.ogv
+3271 frames at 30 FPS (movie length: 00:01:49:01), recorded in 00:11:57 (15% of real-time speed).
+CPU render time: 14.71 seconds (average: 4.50 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 142.99 seconds (average: 43.72 ms/frame)
+--------------------------------------------------------------------------------

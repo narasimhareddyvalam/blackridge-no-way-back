@@ -1,0 +1,8 @@
+solution check_tree 0
+solution check_meter 0
+solution check_walk 0
+solution check_priority 0
+starter check_tree 1
+starter check_meter 1
+starter check_walk 1
+starter check_priority 1

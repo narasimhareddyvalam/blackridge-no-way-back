@@ -1,23 +1,38 @@
 extends Node3D
 ## One of Adrian's men at the airfield (Mission 3's step 6, docs/PHASE_BRIEF.md, 2026-11-22,
-## #359-#360; GAME_DESIGN §8's one guard archetype, "patrol/alert/chase/attack"): a stand-in, as
-## the compound's patrols are (D6), whose behaviour Assignment 9 replaces, not his places. The
-## model is bumstrum's "guard" (CC BY 4.0, `syndicate_man.glb`) with Ethan's own Mixamo walk, run
-## and idle, and Mixamo's fall when he is put down.
+## #359-#360; GAME_DESIGN §8's one guard archetype, "patrol/alert/chase/attack"). The model is
+## bumstrum's "guard" (CC BY 4.0, `syndicate_man.glb`) with Ethan's own Mixamo walk, run and idle,
+## and Mixamo's fall when he is put down.
 ##
-## patrol: he walks his `route` at a patrol's pace, waiting at each end. alert: he has caught
-## sight of Ethan and stops, turning to him, for NOTICE seconds. chase: he runs to where Ethan was
-## last seen or heard, and searches there a while before he walks back. attack: Ethan in sight and
-## in range, he stands, both hands on his pistol, and fires every FIRE_EVERY seconds, hitting more
-## often the nearer Ethan is and the stiller he stands. He sees SIGHT metres ahead, HALF_ANGLE
-## either side, where nothing solid stands between (`sees`); he hears a shot within HEARING. A
-## round to the body takes BODY of his health, to the head all of it (`shot`); at nothing he falls
-## and lies there (`down`), and no round stops at him again. The node faces its -Z.
+## What he does is decided by a behaviour tree (Assignment 9, CHANGE-BRIEF.md §1, rules R11-R15),
+## fed by his suspicion meter (R2, R3). Every physics tick he perceives (`sees`), fills in his
+## board, updates the meter, then ticks the tree; the first branch that does not fail is what he
+## does, and names his `state`:
+##   attack: Ethan in sight and in range, and he is sure (the meter at ATTACK_AT, or a shot heard,
+##     or a hit): he stands, both hands on his pistol, and fires every FIRE_EVERY seconds, hitting
+##     more often the nearer Ethan is and the stiller he stands; out of sight for LOST_AFTER, or
+##     too far, he stops;
+##   alert: a glimpse, not sure yet: he stops and turns to Ethan;
+##   chase: he knows where Ethan was (seen or heard): he runs there, searches SEARCH seconds, and
+##     gives up;
+##   patrol: he waits WAIT seconds at each point of his `route` and walks to the next.
+## He sees SIGHT metres ahead, HALF_ANGLE either side, where nothing solid stands between
+## (`sees`); he hears a shot within HEARING. A round to the body takes BODY of his health, to the
+## head all of it (`shot`); at nothing he falls and lies there (`down`), the tree no longer runs,
+## and no round stops at him again. The node faces its -Z. The tree only decides what he does:
+## the mission (`hangar_encounter.gd`) decides what his shots do to Ethan.
 
 signal fired_at(hit: bool, from: Vector3)
 
 const MODEL = preload("syndicate_man.glb")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
+const BT = preload("res://shared/ai/behaviour_tree/bt_node.gd")
+const Selector = preload("res://shared/ai/behaviour_tree/selector.gd")
+const Sequence = preload("res://shared/ai/behaviour_tree/sequence.gd")
+const Condition = preload("res://shared/ai/behaviour_tree/condition.gd")
+const Action = preload("res://shared/ai/behaviour_tree/action.gd")
+const Wait = preload("res://shared/ai/behaviour_tree/wait.gd")
+const Meter = preload("res://shared/ai/suspicion_meter.gd")
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 ## The layer a round stops at him on (`handgun.gd`'s STOPS).
 const TARGETS := 16
@@ -31,7 +46,6 @@ const SIGHT := 25.0
 const HALF_ANGLE := deg_to_rad(60.0)
 ## A pistol shot carries over the whole airfield, as it does outdoors.
 const HEARING := 150.0
-const NOTICE := 0.5
 const WALK_SPEED := 1.4
 const RUN_SPEED := 3.6
 const WALK_CLIP := 1.738
@@ -44,6 +58,10 @@ const SEARCH := 5.0
 const TURN_RATE := deg_to_rad(240.0)
 const BLEND := 0.2
 const WAIT := 2.5
+## How sure he must be before he shoots (0.5 s of sight at 10 m, as the stand-in's notice was).
+const ATTACK_AT := 0.5
+## The tree's top branches, in priority order, by the `state` each names.
+const BRANCHES := ["attack", "alert", "chase", "patrol"]
 
 var model_path := MODEL.resource_path
 var start := Transform3D.IDENTITY
@@ -55,9 +73,14 @@ var target: Node3D
 var target_active: Callable
 var last_known := Vector3.INF
 var shots_fired := 0
+## His behaviour tree, the meter that feeds it, and his board for this tick (CHANGE-BRIEF.md §1).
+var tree: Selector
+var meter := Meter.new()
+var board := {}
+## Sure there is a shooter (a shot heard, a hit, or the meter at ATTACK_AT): he shoots on sight.
+var hostile := false
 var _leg := 0
 var _step := 1
-var _wait := 0.0
 var _timer := 0.0
 var _unseen := 0.0
 var _yaw := 0.0
@@ -69,6 +92,10 @@ var _sound: AudioStreamPlayer3D
 var _flash: OmniLight3D
 var _flash_left := 0.0
 var _rng := RandomNumberGenerator.new()
+var _patrol_wait: Wait
+var _searched := 0.0
+## Whether he has brought his pistol up yet in this attack (the first tick of it he only aims).
+var _drawn := false
 
 
 func _ready() -> void:
@@ -105,6 +132,33 @@ func _ready() -> void:
 	_flash.light_energy = 0.0
 	_flash.omni_range = 4.0
 	add_child(_flash)
+	_build_tree()
+
+
+## The tree, top branch first: the first that does not fail is what he does this tick.
+func _build_tree() -> void:
+	_patrol_wait = Wait.new("Wait at the point", WAIT)
+	tree = Selector.new("Adrian's man", [
+		Sequence.new("Attack", [
+			Condition.new("Sure, in sight and in range?", _can_attack),
+			Action.new("Shoot", _shoot, func() -> void: _drawn = false),
+		]),
+		Sequence.new("Alert", [
+			Condition.new("A glimpse, not sure yet?", _glimpsed),
+			Action.new("Stop and face him", _face),
+		]),
+		Sequence.new("Chase", [
+			Condition.new("Knows where he was?", _knows_where),
+			Action.new("Run there and search", _hunt, func() -> void: _searched = 0.0),
+			Action.new("Give up", _give_up),
+		]),
+		Sequence.new("Patrol", [
+			Action.new("Stand still", _stand),
+			_patrol_wait,
+			Action.new("Walk to the point", _walk),
+			Action.new("Next point", _next_point),
+		]),
+	])
 
 
 ## Where he starts and the points he walks between.
@@ -121,13 +175,18 @@ func reset() -> void:
 	health = HEALTH
 	state = "patrol"
 	last_known = Vector3.INF
+	hostile = false
 	_leg = 0
 	_step = 1
-	_wait = WAIT
-	_timer = 0.0
+	_timer = FIRST_SHOT
+	_drawn = false
 	_unseen = 0.0
+	_searched = 0.0
 	shots_fired = 0
 	_rng.seed = hash(String(name))
+	meter.reset()
+	board = {"tick": 0, "delta": 0.0, "seen": false}
+	tree.reset()
 	_aim.set("wanted", 0.0)
 	_aim.set("influence", 0.0)
 	(_body.get_child(0) as CollisionShape3D).set_deferred("disabled", false)
@@ -162,8 +221,10 @@ func shot(point: Vector3, from: Vector3) -> void:
 		_fall()
 		return
 	last_known = target.global_position if target != null else from
+	hostile = true
 	state = "attack" if _can_shoot() else "chase"
 	_timer = FIRST_SHOT
+	_drawn = true
 
 
 ## A shot heard from `at`.
@@ -173,8 +234,9 @@ func heard(at: Vector3) -> void:
 	if Vector2(at.x - global_position.x, at.z - global_position.z).length() > HEARING:
 		return
 	last_known = at
+	hostile = true
 	state = "chase"
-	_timer = 0.0
+	_searched = 0.0
 
 
 func _fall() -> void:
@@ -200,25 +262,16 @@ func _physics_process(delta: float) -> void:
 		_unseen = 0.0
 	else:
 		_unseen += delta
-	match state:
-		"patrol":
-			_patrol(delta)
-			if seen:
-				state = "alert"
-				_timer = NOTICE
-		"alert":
-			_play("Idle")
-			_turn_toward(last_known, delta)
-			_timer -= delta
-			if not seen:
-				state = "chase"
-			elif _timer <= 0.0:
-				state = "attack" if _can_shoot() else "chase"
-				_timer = FIRST_SHOT
-		"chase":
-			_chase(delta, seen)
-		"attack":
-			_attack(delta, seen)
+	var distance := _flat_to(target.global_position) if target != null else INF
+	meter.update(seen, distance, _target_speed(), delta)
+	if seen and meter.value >= ATTACK_AT:
+		hostile = true
+	board["tick"] = int(board.get("tick", 0)) + 1
+	board["delta"] = delta
+	board["seen"] = seen
+	board["distance"] = distance
+	tree.tick(self, board)
+	state = BRANCHES[tree.winner] if tree.winner >= 0 else "patrol"
 	_aim.set("wanted", 1.0 if state == "attack" else 0.0)
 	if state == "attack" and target != null:
 		var to := target.global_position + Vector3.UP * 1.2 - (global_position
@@ -237,62 +290,101 @@ func _can_shoot() -> bool:
 		and _sees_target()
 
 
-func _patrol(delta: float) -> void:
-	if route.is_empty():
-		_play("Idle")
-		return
-	if _wait > 0.0:
-		_wait -= delta
-		_play("Idle")
-		return
-	var point := route[_leg]
-	if _flat_to(point) < 0.3:
-		_wait = WAIT
-		if _leg + _step < 0 or _leg + _step >= route.size():
-			_step = -_step
-		_leg += _step
-		return
-	_move_toward(point, WALK_SPEED, delta)
-	_play("Walk", WALK_SPEED / WALK_CLIP)
+func _target_speed() -> float:
+	if target is CharacterBody3D:
+		var moving := (target as CharacterBody3D).velocity
+		return Vector2(moving.x, moving.z).length()
+	return 0.0
 
 
-func _chase(delta: float, seen: bool) -> void:
-	if seen and _can_shoot():
-		state = "attack"
+## Attack's condition: already shooting, he keeps on while Ethan is near enough and not lost for
+## LOST_AFTER; otherwise he starts only when sure, Ethan in sight and within FIRE_RANGE.
+func _can_attack(_actor: Object, now: Dictionary) -> bool:
+	if target == null:
+		return false
+	var distance := float(now["distance"])
+	if state == "attack":
+		return (bool(now["seen"]) or _unseen <= LOST_AFTER) and distance <= FIRE_RANGE + 3.0
+	return hostile and bool(now["seen"]) and distance <= FIRE_RANGE
+
+
+func _shoot(_actor: Object, now: Dictionary) -> int:
+	var delta := float(now["delta"])
+	_play("Idle")
+	_turn_toward(target.global_position, delta)
+	if not _drawn:
+		_drawn = true
 		_timer = FIRST_SHOT
-		return
-	if last_known == Vector3.INF:
-		state = "patrol"
-		return
+		return BT.RUNNING
+	_timer -= delta
+	if _timer <= 0.0 and bool(now["seen"]):
+		_timer = FIRE_EVERY
+		_fire()
+	return BT.RUNNING
+
+
+func _glimpsed(_actor: Object, now: Dictionary) -> bool:
+	return bool(now["seen"]) and not hostile
+
+
+func _face(_actor: Object, now: Dictionary) -> int:
+	_play("Idle")
+	_turn_toward(last_known, float(now["delta"]))
+	return BT.SUCCESS
+
+
+func _knows_where(_actor: Object, _now: Dictionary) -> bool:
+	return last_known != Vector3.INF
+
+
+## Runs to where Ethan was seen or heard, then turns slowly on the spot for SEARCH seconds.
+func _hunt(_actor: Object, now: Dictionary) -> int:
+	var delta := float(now["delta"])
 	if _flat_to(last_known) > 1.0:
 		_move_toward(last_known, RUN_SPEED, delta)
 		_play("Run", RUN_SPEED / RUN_CLIP)
-		_timer = 0.0
-		return
+		_searched = 0.0
+		return BT.RUNNING
 	_play("Idle")
-	_timer += delta
+	_searched += delta
 	_yaw += delta * 0.8
 	rotation.y = _yaw
-	if _timer > SEARCH:
-		last_known = Vector3.INF
-		state = "patrol"
-		_leg = 0
-		_step = 1
+	return BT.SUCCESS if _searched > SEARCH else BT.RUNNING
 
 
-func _attack(delta: float, seen: bool) -> void:
+## Back to his round from its first point, at once: he has stood long enough searching.
+func _give_up(_actor: Object, _now: Dictionary) -> int:
+	last_known = Vector3.INF
+	hostile = false
+	meter.reset()
+	_leg = 0
+	_step = 1
+	_patrol_wait.finish()
+	return BT.SUCCESS
+
+
+func _stand(_actor: Object, _now: Dictionary) -> int:
 	_play("Idle")
-	if not seen and _unseen > LOST_AFTER:
-		state = "chase"
-		return
-	if target == null or _flat_to(target.global_position) > FIRE_RANGE + 3.0:
-		state = "chase"
-		return
-	_turn_toward(target.global_position, delta)
-	_timer -= delta
-	if _timer <= 0.0 and seen:
-		_timer = FIRE_EVERY
-		_fire()
+	return BT.SUCCESS
+
+
+func _walk(_actor: Object, now: Dictionary) -> int:
+	if route.is_empty():
+		_play("Idle")
+		return BT.RUNNING
+	var point := route[_leg]
+	if _flat_to(point) < 0.3:
+		return BT.SUCCESS
+	_move_toward(point, WALK_SPEED, float(now["delta"]))
+	_play("Walk", WALK_SPEED / WALK_CLIP)
+	return BT.RUNNING
+
+
+func _next_point(_actor: Object, _now: Dictionary) -> int:
+	if _leg + _step < 0 or _leg + _step >= route.size():
+		_step = -_step
+	_leg += _step
+	return BT.SUCCESS
 
 
 ## One round at Ethan: the nearer and stiller he is, the likelier it hits.

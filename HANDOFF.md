@@ -1,5 +1,39 @@
 # HANDOFF.md
 
+**This run (2026-11-23/24, #450-#467: Assignment 8, the pitch film, built overnight under #467):**
+- **Built:** the film `youtube/blackridge-pitch/exports/landscape/blackridge-pitch.mp4` (not in
+  Git): 3840×2160, 30 fps, 218.5 s, 317,949,575 bytes, SHA-256
+  `96123b97bb4b4b4cdca4bc263ca305562bae491e98a99f97d75669a4ab23c800`; hard-linked as
+  `~/Desktop/Blackridge-Pitch-4K.mp4` for upload. `pitch/`: `README.md`, `PROJECT-BRIEF.md`,
+  `beat_sheet.json`, `SOURCES.md`, `FRICTIONAL.md`, `BUILD-PROMPT.md`, `CHECKS.md`. The reel
+  `youtube/blackridge-pitch/` (sheet, `build/` scripts, `coverage.json`, `capture/logs/`,
+  FACTCHECK, PROMPTS, SCRIPT, SHOTLIST, TYPECHECK, `_qc/`). `tools/captures/film_missions.gd`
+  gained `-- 3 gate` (Last Run from its stage 3 save). Toolkit checkout (not committed there):
+  `GodotEngineEvidence.tsx` `handle` prop; new local `remotion.config.ts` (frame cache 600 MB).
+- **Footage:** ten 4K windows in `captures/pitch/takes4k/` (ignored), from Mission 1 (title on,
+  10,200 frames), Mission 2's `load` and `yard` parts, Mission 3 from its service-gate save; every
+  frame counted; each run's `.ogv` deleted after its windows were checked. The old 1280×800 clips
+  (`captures/pitch/clips/`, 873 MB) deleted after all three 4K sets were checked (#465).
+- **Results (exact):** `./art godot-waikthrough --check`: PASS (14 implemented, 3 planned, 10
+  captures). `./art final ... --height 2160 --fps 30`: GATE T PASS, Gate V 32 frames 0 BLOCKER
+  0 MAJOR. Loudness PASS -24.70 LUFS, tp -2.94 dBTP. Sharpness PASS, median LV 607.5. Visual QC
+  of 48 master frames: 0 BLOCKER, 0 MAJOR (`_qc/VISUAL-QC.md`). `test_save_rules.gd` 29/29
+  (2026-11-23 20:33).
+- **Claude Code's choices overnight, for the author's review:** B04's sentence reworded to what
+  its shot shows (the pallet onto the lift); B07's "My export predates the missions" corrected to
+  "My only export is from before missions two and three" (Mission 1 is older than the export);
+  the brief's §5 and "Exists today" lines made exact; B15's disclosure split into two lines and
+  declared sparse by design; Mission 2 and 3 footage from parts and the gate checkpoint (labelled).
+- **Not done (the author's):** watch the film; push `develop`; tag `a8`; upload the film and add
+  its link to `pitch/README.md`; the Canvas zip
+  (`~/Desktop/Valam_Narasimha_CSYE7270_FinalProjectPitch.zip`, `pitch/` only) and submission.
+- **Found, not fixed:** Mission 3's reunion logs "Target and up vectors are colinear" 13,818
+  times (`story_scenes.gd:223`); the rifle (jeandiz, CC BY) missing from the in-game Credits;
+  Security_Female_01 missing from `characters/ATTRIBUTION.md` and `SOURCES.md`;
+  `sessions/session-1.jsonl` committed outside `pitch/` (`ea88542`).
+- **Unverified:** a person playing any of it (all footage is scripted input); the B13 verdict's
+  lines come in on the component's own stagger, not their spoken cues.
+
 **This run (2026-11-22, #359-#360: Mission 3's step 8; Mission 3 playable to its end):**
 - **Built:** see `docs/PHASE_BRIEF.md`, "Revision 2026-11-22 (Mission 3's step 8 built ...)".
   Files: `game/features/missions/last_run/epilogue.gd` (new), `art/house/` and `art/ATTRIBUTION.md`
@@ -4331,3 +4365,93 @@ has the engine's "resources still in use at exit" line, as at the Assignment 5 b
   - the EnterVan improvement and its observation-driven revision (#417);
   - CLAUDE.md corrections and FRICTIONAL notes;
   - a VS Code window reload, to clear the three stale `a7-` repository entries.
+
+## 2026-12-12 — Assignment 9's film built, and three debug-view fixes it found (Claude Code)
+
+**Files changed:**
+- **Game (each with a test that failed first):** `game/shared/ai/behaviour_tree/bt_node.gd` and
+  both `teach/*/bt/bt_node.gd` (`reset()` keeps the last answer; `8fdba0a`);
+  `game/features/ui/ai_debug/ai_debug_view.gd` (panels never cover each other, `105f199`; a
+  stopped tree shows no answers, `849bcea`); tests `test_ai_stealth.gd` (9 checks),
+  `test_ai_debug.gd` (4), `test_ai_combat.gd` (5).
+- **Documents:** CHANGE-BRIEF.md (dated R16 revisions), `teach/DEBUGGING.md` entries 17-19,
+  TEST-REPORT.md, README.md (film), SUBMISSION.md (Assignment 9's fields; the A7 one is at `a7`).
+- **The film's reel:** `youtube/claude-liam-blackridge-ai-walkthrough/` (documents, sheet,
+  `build/`, `capture/logs/`, `coverage.json`); capture player `tools/captures/film_ai_guards.gd`
+  (longer holds after the hearing restart and the fight).
+- **Toolkit checkout (`~/Desktop/brutalist.art`, not committed there):** `BehaviourTreeLesson.tsx`
+  (sequence mode follows the Sequence's rule; heartbeat tree full size, its line in ink; list
+  labels in ink).
+
+**Commands and real results:**
+- `LOG_DIR=logs/ai/step_down_rows scripts/run-test.sh <test>.gd 60 [timeout]` at `849bcea`:
+  combat 5/5, structure 6/6, determinism 6/6, debug 4/4, stealth 9/9, pins 7/7, priority 2/2,
+  escape 13/13, hangar 9/9. Earlier at `8fdba0a`: meter 8/8, escape route 1/1, ambush 5/5; teach
+  solution 4/4 PASS, starter 4/4 FAIL on assertions (`logs/ai/step_reset_fix/`).
+- Takes: `bash youtube/claude-liam-blackridge-ai-walkthrough/capture/scripts/run_captures.sh
+  <scratch> m2 m2h m3 teach`: five 3840×2160 takes, every player RESULT ok.
+- `./art godot-waikthrough --check <reel>`: PASS (13 features, 15 intervals, 5 captures).
+- `./art final <reel> --height 2160 --fps 30 --out <reel>/exports/landscape`: GATE T PASS; Gate V
+  (`runtime/qc/final_frame_check.py`) 66 frames, 0 BLOCKER, 0 MAJOR; loudness PASS −24.62 LUFS,
+  −2.95 dBTP; sharpness PASS (median 475.6). Master 463.2 s, 171,505,333 bytes, SHA-256
+  `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d` (not in Git).
+- `bash logs/ai/final/run_suites.sh <scratch>` at `849bcea`: 2847/2847 in 106 runs, every exit 0;
+  the only changes from `logs/ai/after/` (2844, `40c1af1`) are the three new checks;
+  `python3 tools/tests/check_first_drive_art.py`: 0 failures.
+
+**What the next run may rely on:**
+- A node's `status` is its last answer and `last_tick` when it gave it; `reset()` changes neither.
+- The debug view shows answers only while a guard's tree is ticked (two physics frames).
+- The capture players and the takes' cut points (`build/segments.json`) are deterministic: the
+  same guard ticks on every re-record.
+
+**Unverified (open):**
+- Whether the 16:9 capture crops the game's 16:10 (1280×800) canvas (objective text touches the
+  bottom edge in every game take); needs a windowed probe.
+- Everything a person must do: watch the film; play both missions with F3; the tutorial's prose;
+  the tryout; the fresh-clone walkthrough; the FRICTIONAL notes; upload the film and add its
+  link; push `develop`, tag `a9`, the zip, Canvas.
+
+## 2026-12-12 — Assignment 9 built: the guards' behaviour tree and teach/ (Claude Code)
+
+**Files changed:**
+- **The tree core and meter:** `game/shared/ai/behaviour_tree/` (bt_node, selector, sequence,
+  condition, action, wait) and `game/shared/ai/suspicion_meter.gd`.
+- **The guards:** `game/features/characters/syndicate_man/armed_guard.gd` and
+  `game/features/characters/patrol_guard/patrol_guard.gd`, both decided by the tree;
+  `game/features/missions/the_wrong_cargo/escape.gd` reads the guards' meters.
+- **The debug view:** `game/features/ui/ai_debug/ai_debug_view.gd`, built by
+  `game/app/first_drive.gd`; `game/project.godot` gains `ai_debug` on F3.
+- **Tests:** `game/tests/test_ai_{pins,meter,priority,stealth,combat,debug,determinism,structure}.gd`
+  and `game/tests/cost_ai.gd`.
+- **Tooling:** `scripts/run-test.sh` gains `GODOT_PROJECT`; `tools/teach/solve_up_to.sh`.
+- **teach/:** `teach/` (starter, solution, README, LICENSE, DEBUGGING, a REPORT draft, a
+  TUTORIAL scaffold with the author's prose still to write).
+- **Documents:** CHANGE-BRIEF.md, CLAUDE.md, TEST-REPORT.md, README.md, SOURCES.md,
+  FRICTIONAL.md, `.gitignore`.
+
+**Commands and real results** (all from the repository root):
+- `bash logs/ai/baseline/run_suites.sh <scratch>` at `f7565f2`: 2800/2800, every exit 0.
+- `bash logs/ai/after/run_suites.sh <scratch>` at `40c1af1`: 2844/2844, every exit 0; every
+  earlier count unchanged.
+- `bash logs/ai/cost/run_cost.sh`: within the 0.1 ms budget in all three runs.
+- `GODOT_PROJECT=teach/{solution,starter} scripts/run-test.sh check_{tree,meter,walk,priority}.gd 60`:
+  solution all PASS, starter all FAIL on an assertion, with 0 script errors
+  (`logs/ai/exercises/`).
+
+**What the next run may rely on:**
+- The pins (`test_ai_pins.gd`) hold the stand-ins' timing.
+- The meter test runs at 60 and 30 physics ticks a second.
+- The determinism test catches global random calls and a view that changes decisions.
+- `teach/*/tests/` are identical in both projects. Keep them so.
+- Never put an exercise's solution in `teach/starter/`.
+- The Lily work waits in `stash@{0}` until `a9` is tagged.
+
+**Unverified (human checks, all open):**
+- the debug view in play;
+- both missions in play;
+- the author's walkthrough of the tutorial from a fresh clone;
+- the tryout;
+- the tutorial's prose;
+- the film (its script first);
+- the tag, the push and Canvas.

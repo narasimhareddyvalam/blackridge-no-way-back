@@ -1,0 +1,39 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3840×2160 @ 30 FPS...
+WARNING: Current available space on disk is low (8.24 GiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+     at: begin (servers/movie_writer/movie_writer.cpp:117)
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+INPUT     91  Enter (continue from the checkpoint)
+INPUT    183  F3 (the guards' debug view)
+FILM    187  debug view shown: true
+INPUT    187  E (out of the van)
+INPUT    398  W held, Shift held: round the back of the east warehouse
+FILM   2588  at the trailers; caught 0
+FILM   2588  the guard by the cut walks back west (true), at (196.5058, 0.02, 137.9375)
+INPUT   2588  W held: along to the cut's line
+INPUT   3441  view turned east, toward the guard's round
+FILM   3486  waiting at (145.4837, 0.000821, 139.804) for the guard to walk back
+FILM   4137  NOTICED at 15.0 m; state notice
+FILM   4157  meter 0.35: backing away (S), the view on the guard
+INPUT   4157  S held: backing away, the view on the guard; A or D to keep to the cut's line
+FILM   4159  guard: notice -> investigate, 15.0 m off, meter 0.36
+FILM   4480  out (true) at (136.9982, 0.000787, 139.9697); caught 0; guard investigate, meter 0.00
+FILM   5022  guard: investigate -> patrol at (145.9514, 0.02, 139.8188)
+FILM   5709  guard back on his round: patrol, at (160.3231, 0.02, 139.497)
+FILM   5799  RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/c3cf5fa6-3bb1-4ff1-a46d-7516305452c6/scratchpad/cap/ai_m2.ogv
+2900 frames at 30 FPS (movie length: 00:01:36:20), recorded in 00:11:07 (14% of real-time speed).
+CPU render time: 13.37 seconds (average: 4.61 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 138.12 seconds (average: 47.63 ms/frame)
+--------------------------------------------------------------------------------

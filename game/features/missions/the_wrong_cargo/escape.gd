@@ -4,11 +4,13 @@ extends Node
 ## of the east warehouse's man door toward the van, a third stands inside the gate; why they turn
 ## on Ethan stays unsaid (S1). Staying in the van, he is caught when the first reaches the cab.
 ## Out of it, the guards walk their rounds: one along the north strip east of the gate, one along
-## the west warehouse's front by the cut, the third at the gate looking side to side. A guard who
-## sees him for CATCH_AFTER without a break, or comes within NEAR, catches him: `caught`, and the
-## app puts all back as at the escape's start (`reset`). WARN_AFTER after he is out, a text from
+## the west warehouse's front by the cut, the third at the gate looking side to side. Each guard
+## decides what he does himself (a behaviour tree fed by his suspicion meter, Assignment 9); the
+## escape decides only when Ethan is caught: a guard's meter full (CATCH_AFTER, 1.0 s of sight at
+## 10 m), or a guard within NEAR: `caught`, and the app puts all back as at the escape's start
+## (`reset`). WARN_AFTER after he is out, a text from
 ## an unknown number (secretly Maya, S3; its words a draft) tells him of the cut.
-## The guards are stand-ins (D6): Assignment 9 replaces their behaviour, not their places.
+## Assignment 9 replaced the guards' behaviour, not their places (D6).
 
 signal caught
 signal warning(sender: String, words: String)
@@ -16,8 +18,6 @@ signal warning(sender: String, words: String)
 const PatrolGuard = preload("res://features/characters/patrol_guard/patrol_guard.gd")
 const CATCH_AFTER := 1.0
 const NEAR := 1.5
-const FORGET_RATE := 0.5
-const CHEST := 1.2
 const IN_VAN_CATCH := 1.0
 const WARN_AFTER := 4.0
 const SENDER := "UNKNOWN NUMBER"
@@ -65,6 +65,7 @@ func _ready() -> void:
 		points.assign(plan["route"])
 		guard.setup(Transform3D(Basis(Vector3.UP, plan["yaw"]), plan["at"]), points,
 			plan["wait"], plan["look"])
+		guard.target_active = _exposed
 		guards.append(guard)
 
 
@@ -83,7 +84,16 @@ func reset() -> void:
 	_catching = false
 
 
+## Whether Ethan is out where the guards can see him: on foot, inside the compound.
+func _exposed() -> bool:
+	return driver != null and vehicle != null and bool(driver.get("active")) \
+		and not bool(vehicle.get("occupied")) and not outside
+
+
 func _physics_process(delta: float) -> void:
+	for guard in guards:
+		if guard.get("target") != driver:
+			guard.set("target", driver)
 	if _catching or vehicle == null or driver == null:
 		return
 	if bool(vehicle.get("occupied")):
@@ -104,19 +114,13 @@ func _physics_process(delta: float) -> void:
 		warned = true
 		warnings_sent += 1
 		warning.emit(SENDER, WARNING)
-	var chest := driver.global_position + Vector3.UP * CHEST
-	var exclude: Array[RID] = [driver.get_rid()]
 	for guard in guards:
 		var apart := Vector2(guard.global_position.x - driver.global_position.x,
 			guard.global_position.z - driver.global_position.z).length()
 		if apart <= NEAR:
 			_catch()
 			return
-		var seen := bool(guard.call("sees", chest, exclude))
-		var held: float = guard.get("sight")
-		held = held + delta if seen else maxf(held - delta * FORGET_RATE, 0.0)
-		guard.set("sight", held)
-		if held >= CATCH_AFTER - 0.0001:
+		if float(guard.get("sight")) >= CATCH_AFTER - 0.0001:
 			_catch()
 			return
 

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R16: the action ai_debug is on F3 (true)
+PASS: R16: the view starts hidden (true); F3 shows it (true); F3 again hides it (true)
+PASS: R16: shown, over each of the 3 guards his name and branch (true), his tree's branches with their answers (true), and his cone drawn (true)
+AI DEBUG RESULT: 3/3 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

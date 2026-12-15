@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 3 (O3): walking until he gets there (RUNNING, then SUCCESS).
+FAIL: E3a: the first time the guard stops to wait, he should be at point B. He stopped 9.98 m short of it (0.2 m allowed). Hint: Check if the action is returning SUCCESS before reaching the point.
+FAIL: E3b: after waiting at B, he should walk on toward the next point within 3 s. He moved 0.03 m (0.3 m needed). Hint: Check if the action is returning SUCCESS before reaching the point.
+CHECK_WALK RESULT: 0/2 passed; 2 failed

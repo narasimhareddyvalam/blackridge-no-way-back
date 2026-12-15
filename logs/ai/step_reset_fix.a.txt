@@ -1,0 +1,3 @@
+test_ai_stealth 0
+test_ai_debug 0
+test_ai_determinism 0

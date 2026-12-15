@@ -55,6 +55,61 @@ The chronological [development record](fractional.md) tracks requests, approvals
 problems, solutions, and actual checks. Git history starts at the 2026-10-28
 baseline commit `e81ec92`.
 
+## Assignment 9 — Teach one game-AI technique: the guards' behaviour tree
+
+**Starting point:** tag `a8` (`0a1c50e`). **Engine:** Godot 4.7.2 stable. **Renderer:** the game,
+Forward+ (desktop default); the teaching projects, GL Compatibility. **Repository name:**
+`blackridge-no-way-back`, not `walker-…`: games changed before Assignment 4 (FRICTIONAL.md,
+2026-10-28). Designed in [CHANGE-BRIEF.md](CHANGE-BRIEF.md); the learning objectives (§3) and
+the exercise designs (§6) are the author's.
+
+**What it added:**
+- **A behaviour tree, written from scratch** (`game/shared/ai/behaviour_tree/`: Selector,
+  Sequence, Condition, Action, Wait), fed by a **suspicion meter** (`game/shared/ai/suspicion_meter.gd`).
+  It now decides for the guards in two missions:
+  - **Mission 2's escape:** three unarmed patrol guards (Notice, Investigate, Patrol). A guard
+    who glimpses Ethan stops and turns to him. If Ethan slips away, the guard goes to where he
+    was last seen, looks about for 4 s and returns to his round. Running near him gets heard.
+  - **Mission 3's hangar:** Adrian's three armed men (Attack, Alert, Chase, Patrol).
+- **The guards' debug view: press F3** (the `ai_debug` action) in either mission. Over each guard
+  it shows the branch he is in, each node's answer this tick (green SUCCESS, red FAILURE, yellow
+  RUNNING), his suspicion meter, his sight cone, and where he last saw or heard Ethan.
+- **Tests:** eight `game/tests/test_ai_*.gd` (44 checks), pins recorded before the change, and
+  `game/tests/cost_ai.gd`. Results are in [TEST-REPORT.md](TEST-REPORT.md).
+- **The teaching package, [`teach/`](teach/README.md):** standalone starter and solution
+  projects, four exercises whose checks fail on the starter and pass on the solution, the
+  tutorial, the debugging guide and the report.
+
+**Run it:**
+- Open `game/` in Godot 4.7.2 and press F5. Mission 2's guards are in its escape; Mission 3's
+  men are on the airfield.
+- The exercises: [`teach/README.md`](teach/README.md).
+- The tests, from the repository's root:
+
+  ```sh
+  LOG_DIR=logs/ai/check scripts/run-test.sh test_ai_stealth.gd 60
+  GODOT_PROJECT=teach/solution scripts/run-test.sh check_tree.gd 60
+  ```
+
+**Controls added:** F3 toggles the guards' debug view. Every other control is unchanged.
+
+**Known limitations:**
+- The guards walk in straight lines with no collision and no pathfinding.
+- A guard's sight is one ray to Ethan's chest.
+- The price is measured headless, so it is the CPU's share only.
+- Whether the debug view reads well, and whether the guards feel right in play, are the author's
+  checks, still open.
+- The tryout has not happened yet, so every claim about how well the teaching works is
+  predicted (`teach/REPORT.md`).
+
+**Film:** "How Does a Guard Decide?" (4K, 7 min 43 s), Explain → Show → Try, made by Claude Code
+with the course's Brutalist godot-walkthrough workflow from the script the author approved
+(`youtube/claude-liam-blackridge-ai-walkthrough/SCRIPT.md`). Footage: scripted input on the real
+game and on teach/, recorded from `849bcea`. File `claude-liam-blackridge-ai-walkthrough.mp4`,
+SHA-256 `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d`, on OneDrive:
+[watch the film](https://northeastern-my.sharepoint.com/:v:/g/personal/valam_n_northeastern_edu/IQCOZQOkAvxOQYW7yONodddoAWVkTAp8CFj7spWVRk6lMx8?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=US5o73). The film is not in GitHub; how it was built and checked:
+`youtube/claude-liam-blackridge-ai-walkthrough/BUILD-LOG.md` and `_qc/VISUAL-QC.md`.
+
 ## Assignment 7 — Animation
 
 Four clips, designed in [CHANGE-BRIEF.md](CHANGE-BRIEF.md) and its dated revisions. Each lives

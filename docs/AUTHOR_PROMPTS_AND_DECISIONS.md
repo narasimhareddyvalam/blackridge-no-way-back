@@ -5762,6 +5762,262 @@ tag `a5`. Pictures the author approved or rejected are filed in
      - **Done:** a pull request `develop` → `main` with the records written after PR #2 (prompt log
        and HANDOFF only), merged with a merge commit at the author's word.
 
+447. **What's next?**
+     - **Prompt** (verbatim): "whats next"
+     - **Answered:** from `ROADMAP.md` and the open items: the next course assignment when its handout
+       arrives; the author's playtest of Missions 2 and 3; the EnterVan improvement (#417); the
+       Dec 3 milestone (M1 polished, clean-clone rehearsal); the one priced GPU run (#296); then
+       Assignment 10 by 2026-12-20.
+
+448. **Videos of Missions 2 and 3; the university cluster?**
+     - **Prompt** (verbatim): "i need videos of mission 2 and mission 3. also northeastern gives us
+       cluster access, should we use that?? can we play our game with cluster gpu?"
+     - **Answered:** the cluster is not for playing (headless batch nodes; remote desktops too slow;
+       the game is built for macOS and Metal); offline renders there possible but uncertain to set
+       up; the M4 renders these films when its screen stays awake. Claude Code also owned a mistake:
+       the 65 screenshots it restored in the clean-up (#410-#411) were the ones the author had asked
+       to delete (#361).
+     - **Asked:** the author chose "Part by part (Recommended)": each mission recorded in parts from
+       checkpoint saves, joined into one video per mission with labelled joins; and "Keep them" for
+       the screenshots.
+
+     - **Dry runs (headless):** both automated players are broken in today's game. Mission 2's
+       never completes the stop at the shed's gate ("STOP AT THE GATE" stays). Mission 3's drives
+       into the landslide that closes the valley road east of the depot (at road sample 1326, by
+       design since Phase 1: "The way to the depot is over the hill"); its routes were written
+       while the author was away (#359) and never completed a run.
+
+449. **Go ahead with the videos; the long drives cut**
+     - **Asked:** the author chose "Yes, work through it (Recommended)" and "Cut them
+       (Recommended)": the first drive over the hill shown in full, later repeats cut with a
+       labelled card.
+
+450. **No bugs; caffeine; Assignment 8 with the videos**
+     - **Prompt** (verbatim, with the Assignment 8 handout pasted: the final project pitch, a 2-4
+       minute Brutalist film, `pitch/` and tag `a8`): "make sure there are no bugs though. also
+       turn on caffeine mode till you are done by then. also i got an idea, why cant we finish an
+       assignment? - [the handout] . can we use those videos for brutalist?"
+     - **Done:** `caffeinate -dims` started, on until the work is done. Answered: yes, the mission
+       videos are real captured play and can show what exists, labelled as scripted-input captures
+       with their revision; the seven answers are the author's.
+     - **Asked:** target role: "i want to be game developer"; comparables the author has played:
+       "GTA V, Euro Truck Simulator 2"; the pitch in the Blackridge repository, `pitch/`, tag `a8`
+       ("Blackridge repo (Recommended)"); why this project: "Mostly learning".
+
+451. **The missions in full**
+     - **Prompt** (verbatim): "make sure the mission 2 and mission 3 you are giivng me fully, so that
+       i can test and make sure it works accurately."
+     - **Taken as:** each mission recorded whole and uncut (this replaces #449's cut drives).
+     - **Found and fixed in the game, each with a failing test first:** the harbour flats' seam at
+       x 657 stopped the van driving east (`23cc4cf`, `test_flats_seam.gd`); Mission 3's hidden
+       convoy SUVs were solid on the coastal road and stopped a van escaping south (`007d62c`,
+       `test_hidden_suv.gd`). Everything else was the automated players' own routes and timing
+       (`ccefdc1`, `f40781b`, `b7ece7e`).
+
+452. **Tell me when the videos are done**
+     - **Prompts** (verbatim): "tell me when the videos are done" (three times); "alright whats
+       happening"; "how lon".
+     - **Answered:** several hours at least; recording takes as long as each mission plays, and
+       needs a window open on the Mac, asked for first.
+
+453. **Recording now**
+     - **Asked:** the author chose "Yes, I'll plug in (Recommended)": Mission 2, then Mission 3,
+       recorded uncut in a Movie Maker window; and "Yes, delete the raw .avi (Recommended)": each
+       temporary .avi in the session's scratch folder deleted once its .mp4 is made and checked.
+
+454. **The videos to watch; OneDrive; Assignment 8 now**
+     - **Prompts** (verbatim): "what happened? whats the problem"; "dont start any videos for now.
+       do we have mission 1,2,3 that i can watch?"; "where can i watch these three missions?";
+       "can i upload the videos to one drive and delete them on my desktop to free up space?";
+       "no its fine old one is fine. after uploading to one drive can i delete that folder? i want
+       to watch them there and free up space so i can work on other things."; "can we do and finish
+       the assignment 8 now?"
+     - **Answered:** the disk had filled during Mission 2's re-record; the three videos are in
+       `~/Desktop/Blackridge missions/` (Mission 2 the first recording, at `b7ece7e`, the bench
+       untextured; the re-record with the bench fixed was made and checked, and the author kept
+       the old one). The folder may be deleted once OneDrive holds all three at full size;
+       Assignment 8 will need them again.
+     - **Asked:** the author chose "Yes, delete them (Recommended)": the seven scratch-folder
+       video leftovers deleted (about 11 GB; the Desktop videos untouched); and "Yes, start step 2
+       (Recommended)": `pitch/PROJECT-BRIEF.md` drafted for the author's review.
+
+455. **The clips first; every skill new**
+     - **Prompts** (verbatim): "i uploaded the videos" (with a screenshot of OneDrive's
+       "Blackridge Missions": the three videos at 444 MB, 1.10 GB, 2.21 GB, private); "cut the clips
+       first, then i'll delete"; "tell me when the clips are done"; "all new to me, i'm mostly
+       learning".
+     - **Done:** 30 clips cut from the three videos into `captures/pitch/clips/` (900 MB, ignored by
+       git), each decoded and its middle frame checked; the author told the Desktop folder may go.
+       The brief's §8 now says every skill in §6 was new to the author.
+
+456. **The brief accepted**
+     - **Asked:** the author chose "Accept, commit, start step 3 (Recommended)": Claude Code's
+       draft lines in `pitch/PROJECT-BRIEF.md` become the author's answers (their marks removed),
+       the brief and this log are committed on `develop`, and step 3, `pitch/beat_sheet.json`,
+       is written for the author's review.
+
+457. **A director's pitch, by Brutalist's rules**
+     - **Prompt** (verbatim, answering whether to approve the script and start step 4): "make sure
+       we are following all best practices, explain our game like a creative movie director. make
+       sure we follow all brutalist best praactices and rules"
+     - **Done:** Brutalist's rules read (`CLAUDE.md`, `DESIGN-PRINCIPLES.md`, `godot-waikthrough`,
+       `riff`, `ai-explainer`'s laws, `your-turn`, `nopunt`'s teaching arc); the beat sheet
+       rewritten in a director's register: cold open on the image, the hesitant-writer summary,
+       a framework beat (exists and will), the three acts as worked examples, the comparables, the
+       reader and first minute, the craft and the habits (a real test run for the film), the risk
+       as its own beat, scope, why, verdict, a "Your turn" prompt with its rubric, the title.
+       Kept from the handout over the toolkit: no instructor persona, handle or locked outro; no
+       reconstructed Claude prompt; the 1280×800 footage labelled. Not yet committed.
+
+458. **Who played it; the game not done**
+     - **Prompt** (verbatim): "change driven by script not by a person to driven by gamer
+       himself(something like that). also end the video the game is still not done, the story
+       needs little improvements."
+     - **Answered:** the footage was played by scripted input, so calling it a person's play would
+       break the handout's honesty rule; asked, the author chose "Softer honest wording
+       (Recommended)": "Every shot is real gameplay, played through the game's own controls by an
+       automated player I set up to test every mission." The on-screen label still says scripted
+       input, not a person.
+     - **Done:** the recap ends "And honestly, the game is not done yet. The story still needs some
+       improvements."; the title card reads "Still in progress".
+
+459. **Step 4 begins**
+     - **Prompt** (verbatim): "yes, commit it and start step 4"
+     - **Done:** the beat sheet committed (`172bc68`); the reel folder `youtube/blackridge-pitch/`
+       made (Brutalist's rule: videos travel with their book); the narration voiced by Kokoro
+       `am_onyx`, 16 beats, 214.8 s measured.
+
+460. **Re-record at 4K**
+     - **Asked:** Brutalist's walkthrough check needs native 3840×2160 16:9 captures and the
+       mission videos are 1280×800; the author chose "Re-record at 4K" over keeping them and
+       reporting the check's failure.
+     - **Found:** `project.godot`'s `window_width_override=1280` wins over `--resolution`; a
+       temporary `game/override.cfg` (removed after each run; `project.godot` untouched) gives a
+       true 3840×2160 movie. Raw 4K AVI would need about 28 MB a second, so the movie is Theora
+       `.ogv`; at its default quality the studio card's frames showed green block damage that
+       the 1280×800 recording does not have and the game does not draw; tested next at top quality.
+
+461. **The Desktop videos**
+     - **Prompt** (verbatim): "because we are rerecording at 4k, can i delete the vides on
+       desktop?"
+     - **Answered:** yes: OneDrive holds all three, and the 30 clips in `captures/pitch/clips/`
+       stay as the fallback.
+
+462. **Space, and every requirement**
+     - **Prompts** (verbatim): "tell me when the recordings are done"; "do we have space for it";
+       "make sure we will satisft all assignment requirements"
+     - **Answered:** 11 GB free; Missions 2 and 3 keep only the stretches the film uses, the rest
+       of each raw take deleted once those are checked. The handout checked line by line.
+     - **Done:** the brief tightened to one page (903 to about 600 words, the accepted answers
+       unchanged), with Q5's "playing within a minute without reading anything" (the opening's
+       E to skip, the on-screen key prompts) and Q6's agent scope (`CLAUDE.md`: never
+       `game/shaders/`); the film's agent card names that scope; the closing card says the
+       narration is an AI voice reading the author's approved script.
+     - **For the author:** where the film is stored (the course media storage); approval to push
+       `develop` and the `a8` tag; `sessions/session-1.jsonl`, a committed session transcript
+       (`ea88542`), outside `pitch/`.
+
+463. **Is the van stuck?**
+     - **Prompt** (verbatim, with a screenshot of the 4K Movie Maker window at frame 4916: the van
+       off the road in the trees, 0 km/h, "Recover the van to the last checkpoint"): "is the van
+       stuck?"
+     - **Found:** yes, from the start: parked on the loop's seam, its nearest sample read 1499,
+       past the 1032 it was sent to, so the kit's `drive_road` ended at once; the same headless,
+       so not the 4K. The run stopped, its take deleted, `override.cfg` removed.
+     - **Done:** `05163d9`, the kit's seam fix; headless dry runs of all three missions as before;
+       Mission 1's 4K recording restarted.
+
+464. **Space**
+     - **Prompt** (verbatim): "did you delete the old ones? because we are close on space"
+     - **Answered:** the stuck take (1.26 GB) and the test movies were deleted; 9.8 GB free.
+
+465. **The old clips after the 4K**
+     - **Prompt** (verbatim): "sure make sure the 4k one is done and is working before deleting
+       the old 1280x800 clips"
+     - **Taken as:** `captures/pitch/clips/` (873 MB) deleted only after all three 4K takes are
+       converted and checked.
+
+466. **How long**
+     - **Prompt** (verbatim): "how long"
+     - **Answered:** Mission 1's 4K take at 8,709 of 10,200 frames at 22:13; about 11 minutes to
+       record and 15-20 to convert; 3.7 GB free, tight.
+
+467. **Overnight**
+     - **Prompt** (verbatim): "alright i am going to sleep, make sure you finish the video for me
+       the whole night, get it ready to submit tomorrow for my assigment"
+     - **Prompt** (verbatim): "is that okay"
+     - **Taken as:** Claude Code works through the night without asking at each step: the 4K
+       takes, the film's render and gates, and the `pitch/` files, each choice a draft for the
+       author's review in the morning. Not done without the author: pushing `develop`, tagging
+       `a8`, uploading the film, submitting on Canvas, deleting anything outside Claude Code's
+       own scratch and the approved `captures/pitch/clips/`.
+
+468. **The video done?**
+     - **Prompt** (verbatim): "the video is done?"
+     - **Answered:** yes: `~/Desktop/Blackridge-Pitch-4K.mp4`, 3 min 38 s, 3840×2160, every gate
+       passed (`1600fbc`, not pushed); left for the author: watch it, the B04/B07 corrections,
+       push, tag `a8`, upload, submit.
+
+469. **The film's notes: trees on the road, the story, Lily's walk, Maya's gun, the epilogue**
+     - **Prompt** (verbatim, with a screenshot of the epilogue's house): "in the video 1:21, theres a
+       tree in the middle of the road. fix it. also the story isnt convinced nicely. make sure you
+       give brief summary of each mission in the video. the way lily is walking isnt realistic. also
+       why is maya giving gun? thats not real as well. wrong cargo? why wrong cargo etc, isnt real.
+       make it clear. also 2:27 theres a tree on the road in the middle of the road. also, these
+       [Image #22] - looks so fake, so already avaialable assets and make it look super realisitic"
+
+     - **Answered:** the trees are not on the asphalt: firs 6-6.5 m from the road's centre (2.6-3 m
+       past the verge), their 3.4 m crowns reaching over the lane at windshield height; Maya giving
+       the rifle is Claude Code's draft (C68 left it open); the film never says why the cargo is
+       wrong. Asked the deadline and the gun.
+     - **Answers:** "Today, by tonight"; "Maya brings Adrian's gun" (keep the handover, the scene
+       explains it).
+     - **Proposed:** trunks at least 5 m past the verge (removed without reshuffling the forest);
+       Maya's new gate lines (why she gives it: Adrian's men know her face; "Thirty in it", the
+       rifle's magazine, not "Fifteen"); one summary per mission in the film; the recap adds "a
+       more lifelike Lily and family home" as a will; re-record Mission 1 and Mission 3 from the
+       gate; Lily's walk and a realistic home after submission.
+
+470. **The plan approved**
+     - **Answer:** "Approve all, start (Recommended)".
+
+471. **Record only what is needed; Brutalist's rules; tell me when it is done**
+     - **Prompts** (verbatim): "why cant you record only scenes that are necessary for us?? why
+       should you record entire mission 1 and 3?"; "also for the video, make sure we are following
+       all brutalist rules"; "tell me when the video is done"
+     - **Answered:** a run can start only at the game's start or a checkpoint, and is played to
+       each moment; Mission 1 from the title to 308 s (its call is before the first checkpoint),
+       Mission 3 from the gate checkpoint; then, because the walkthrough check binds every capture
+       to one build, Mission 3 in full from the gate and both Mission 2 parts again at `7b54e72`.
+
+472. **The old takes deleted**
+     - **Asked:** the disk at 955 MB free (other programs' memory pushing swap to disk), Mission 1's
+       recording needing about 1.3 GB more: delete last night's 4K takes (2.2 GB), which show the
+       tree bug?
+     - **Answer:** "Yes, delete old takes (Recommended)". Deleted, with their links in the reel's
+       `capture/`, and the compiler's regenerable `clips/` (509 MB); 3.5 GB free. The first film
+       (`~/Desktop/Blackridge-Pitch-4K.mp4`) untouched.
+
+473. **How long; the laptop slept**
+     - **Prompts** (verbatim): "how long until the video is done?"; "my laptop went to sleep sorry,
+       turn on caffeine mode till our video is done"; "everything is happening?? or they are
+       stopped because my laptop went to sleep? check"; "i emptied trash and the old pitch video"
+     - **Done:** `caffeinate -dims` on until the video is done. Mission 1's 4K run had finished
+       (9,240 frames, 4.1 GB at 10:39); its cut failed twice when the disk filled (swap while the
+       Mac slept and other programs ran), the raw take kept each time; the queued Mission 3 and 2
+       runs stopped before they started. After the author emptied the Trash and deleted the old
+       film from the Desktop (a hard link: its two other links, in the reel, deleted too, as the
+       author meant the old film gone): 4.8 GB free; Mission 1 cut again, then Mission 3 and 2.
+
+474. **Only the two shots**
+     - **Prompts** (verbatim): "whats the problem?"; "cant you just run those two shots and do it?
+       instead of doing everything in the mission?"
+     - **Answered:** the whole Mission 3 run from the gate ran the Mac out of memory with the
+       author's other apps open (swap filled the disk; the run stopped at 43 s, Maya's gate scene
+       kept from it). Done: `tools/captures/film_pitch_shots.gd` films the two shots alone from
+       Last Run's stage 4 save, set up as `capture_rescue.gd` and `capture_ending.gd` set them up:
+       Lily (25 s) and the ending (80 s); then Mission 2's two parts.
+
 ## Waiting for the author
 
 - The GPU price of the rain rebuild (#354): skipped for now at the author's word, to be run
