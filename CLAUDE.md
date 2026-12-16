@@ -132,7 +132,7 @@ Its logs go under `logs/a10/`.
   - volumetric fog stays off, and AgX at exposure 1.3 (`industrial_loop.gd:206-207`) stays; the
     dawn drive of Mission 4 waits for the author's OK;
   - `project.godot` changes only as approved: `ai_debug` (F3), and with the rework B
-    (`switch_view`) and Left Ctrl (`crouch`); no autoloads or other new controls without the
+    (`switch_view`) and C held (`crouch`, C78); no autoloads or other new controls without the
     author's OK;
   - earlier evidence in `logs/*.log`, `logs/particles/`, `logs/animation/`, `evidence/captures/`,
     `captures/` and `logs/ai/` is never overwritten; the rework writes under `logs/a10/`.

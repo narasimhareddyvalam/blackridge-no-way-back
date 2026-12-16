@@ -114,9 +114,9 @@ const AWAY_POSE := Transform3D(Basis.IDENTITY, Vector3(726.0, 0.1, 60.0))
 ## The attacker's phone (step 3; its words a draft, #359): his thread with "M", whose number is
 ## the one saved in Ethan's own phone as Maya.
 const PHONE := "A PHONE, NOT YOURS. ITS SCREEN STILL ON.\n\nM  (360) 555-0148\n\n" \
-	+ "M  23:52  BR 048 takes the waterfront job. Berth 2, 01:40. He'll come alone.\n" \
-	+ "   23:55  He trusts the dispatcher?\n" \
-	+ "M  23:58  He trusts me.\n\n" \
+	+ "M  23:36  BR 048 takes the waterfront job. Berth 2, 01:40. He'll come alone.\n" \
+	+ "   23:39  He trusts the dispatcher?\n" \
+	+ "M  23:42  He trusts me.\n\n" \
 	+ "(360) 555-0148: the number saved in your phone as MAYA."
 const PHONE_NOTE := "That's Maya's number."
 const STOPPED := 0.4

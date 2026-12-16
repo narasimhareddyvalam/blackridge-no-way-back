@@ -1,14 +1,15 @@
 extends SceneTree
-## Rework Plan C, Part 1, task 2 (spec §9.2, §9.3; docs/superpowers/plans/2026-12-16-rework-c1-set-pieces.md):
-## crouch (Left Ctrl, held; C75, C77) and strength. On Mission 2's stage 3 save, its patrols begun
-## as the Assignment 9 tests begin them, Ethan out of the van, the escape's catching and its guards
-## held (the catch rules are test_escape.gd's):
-## S1 holding Ctrl crouches him: slower than 0.6 of his walk, his capsule 1.3 m, his eyes under
+## Rework Plan C, Part 1, task 2 (spec §9.2, §9.3;
+## docs/superpowers/plans/2026-12-16-rework-c1-set-pieces.md): crouch (C held, C78; Left Ctrl
+## before) and strength. On Mission 2's stage 3 save, its patrols begun as the Assignment 9 tests
+## begin them, Ethan out of the van, the escape's catching and its guards held (the catch rules
+## are test_escape.gd's):
+## S1 holding C crouches him: slower than 0.6 of his walk, his capsule 1.3 m, his eyes under
 ##   1.2 m.
 ## S2 a guard 10 m away sees a standing Ethan over a 1.1 m crate, but not a crouched one.
 ## S3 sprinting drains his strength below 10 within 6 s, after which he can't sprint; it refills
 ##   when he stops.
-## S4 Ctrl let go under a low roof, he stays crouched until there is room, then stands.
+## S4 C let go under a low roof, he stays crouched until there is room, then stands.
 
 const ESCAPE_SAVE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 const POST := Vector3(215.0, 0.02, 120.0)
@@ -54,7 +55,7 @@ func _check_crouch() -> void:
 	Input.action_release("crouch")
 	await _frames(20)
 	_check(crouched and walked > 1.4 and crept < 0.6 * walked and is_equal_approx(capsule, 1.3)
-		and eye < 1.2, ("S1: Ctrl held, he crouches (%s): %.2f m in a second against %.2f m "
+		and eye < 1.2, ("S1: C held, he crouches (%s): %.2f m in a second against %.2f m "
 		+ "walking, his capsule %.2f m, his eyes at %.2f m") % [crouched, crept, walked, capsule,
 		eye])
 

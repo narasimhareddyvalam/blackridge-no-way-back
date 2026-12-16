@@ -160,7 +160,7 @@ var stooping: bool = false:
 			return
 		stooping = value
 		_fit_capsule()
-## Crouched (C75, C77: Left Ctrl held, on foot, not in a clip): slower, his capsule and eyes as when
+## Crouched (C78: C held, on foot, not in a clip): slower, his capsule and eyes as when
 ## he stoops, his knees bent, no sprint; let go under something low, he stays down until there is
 ## room to stand.
 var crouched: bool = false:
@@ -973,7 +973,7 @@ func _fit_capsule() -> void:
 	_collision.position.y = capsule.height / 2.0
 
 
-## Ctrl held on foot, out of any clip, he crouches; let go, he stands once there is room.
+## C held on foot, out of any clip, he crouches; let go, he stands once there is room.
 func _update_crouch() -> void:
 	if active and not riding and not _scripted and not pushing and not handling \
 			and Input.is_action_pressed("crouch"):

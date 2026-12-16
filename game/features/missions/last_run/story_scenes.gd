@@ -26,12 +26,15 @@ const RECONCILIATION_LINES: Array = [
 	[5.2, "MAYA", "I thought about saying yes. I need you to know that.", 3.4],
 	[9.0, "ETHAN", "I heard.", 1.6],
 	[11.0, "ETHAN", "I heard you say no, too.", 2.4],
-	[13.8, "ETHAN", "I forgive you. But I can't just trust you like I did.", 3.6],
-	[17.8, "MAYA", "I know.", 1.6],
-	[19.8, "MAYA", "He knows I turned. He's taking Lily tonight. A private plane, from the "
+	[13.8, "ETHAN", "Then why 'He trusts me'? That was your number.", 3.0],
+	[17.2, "MAYA", "He stood over me while I typed it. If I didn't, Lily would pay. So I "
+		+ "sent you in. And I cut the lights.", 5.0],
+	[22.6, "ETHAN", "I forgive you. But I can't just trust you like I did.", 3.6],
+	[26.6, "MAYA", "I know.", 1.6],
+	[28.6, "MAYA", "He knows I turned. He's taking Lily tonight. A private plane, from the "
 		+ "airfield.", 4.0],
-	[24.4, "ETHAN", "Then we bring her home.", 2.4],
-	[27.2, "MAYA", "Bring her home. And come home yourself.", 3.0],
+	[33.2, "ETHAN", "Then we bring her home.", 2.4],
+	[36.0, "MAYA", "Bring her home. And come home yourself.", 3.0],
 ]
 ## At the service gate (step 7): Adrian comes through it behind Ethan, Lily already with Maya; at
 ## RAISE_AT Ethan raises the rifle on him, and the scene hands over to the standoff, played (spec
@@ -77,13 +80,12 @@ const REUNION_LINES: Array = [
 	[17.6, "ETHAN", "When they get here, I'm telling them everything. The hill road too.", 3.6],
 	[21.8, "MAYA", "Then I'll be right there with you.", 2.6],
 ]
-const STATEMENT := ["HE TOLD THEM EVERYTHING", "THAT NIGHT. THE HILL ROAD INCLUDED."]
 const LATER := ["SIX MONTHS LATER", "BLACKRIDGE"]
 ## The recording and the records on Maya's phone (step 4; N03's draft).
 ## Maya's second phone (C74): her voice memo of the ultimatum (C69's lines kept), the warnings she
 ## sent from it in Mission 2, the wharf's lighting log from the night at berth 2, and Lily's video.
 ## Its records are drafts for the author (C03).
-const RECORDING := "MAYA'S PHONE  ·  VOICE MEMO  ·  19 NOV 23:14  ·  1:52\n\n" \
+const RECORDING := "MAYA'S PHONE  ·  VOICE MEMO  ·  21 NOV 23:14  ·  1:52\n\n" \
 	+ "ADRIAN: Bring him to berth 2. One more run. Lily comes home after.\n" \
 	+ "MAYA: You said she'd come home last time.\n" \
 	+ "ADRIAN: This time it's him or her. Choose.\n" \
@@ -164,17 +166,17 @@ static func reconciliation(maya_at: Vector3, ethan_at: Vector3, valley: Vector3)
 			"exposure": 1.5, "gamma": 0.72, "from": _look(maya_at.lerp(ethan_at, 0.5) - side * 9.0
 			+ Vector3.UP * 2.5, valley), "to": _look(maya_at.lerp(ethan_at, 0.5) - side * 8.0
 			+ Vector3.UP * 2.2, maya_at.lerp(ethan_at, 0.5) + Vector3.UP)},
-		{"name": "reconciliation_maya", "seconds": 9.0, "fov": Vector2(28.0, 26.0),
+		{"name": "reconciliation_maya", "seconds": 12.0, "fov": Vector2(28.0, 26.0),
 			"exposure": 1.3, "gamma": 0.8, "lights": [{"at": face_m + across * 0.9 - side * 0.6,
 			"colour": KEY, "energy": 0.9, "range": 3.0}],
 			"from": _look(face_e + across * 0.6 - side * 0.4, face_m),
 			"to": _look(face_e + across * 0.5 - side * 0.35, face_m)},
-		{"name": "reconciliation_ethan", "seconds": 8.0, "fov": Vector2(28.0, 26.0),
+		{"name": "reconciliation_ethan", "seconds": 11.0, "fov": Vector2(28.0, 26.0),
 			"exposure": 1.3, "gamma": 0.8, "lights": [{"at": face_e - across * 0.9 + side * 0.6,
 			"colour": KEY, "energy": 0.9, "range": 3.0}],
 			"from": _look(face_m - across * 0.6 + side * 0.4, face_e),
 			"to": _look(face_m - across * 0.5 + side * 0.35, face_e)},
-		{"name": "reconciliation_two", "seconds": 11.0, "fov": Vector2(36.0, 34.0),
+		{"name": "reconciliation_two", "seconds": 13.0, "fov": Vector2(36.0, 34.0),
 			"exposure": 1.4, "gamma": 0.76, "from": _look(maya_at.lerp(ethan_at, 0.5) + side * 5.0
 			+ Vector3.UP * 1.5, maya_at.lerp(ethan_at, 0.5) + Vector3.UP * 1.4),
 			"to": _look(maya_at.lerp(ethan_at, 0.5) + side * 6.5 + Vector3.UP * 2.2, valley)},
@@ -265,9 +267,6 @@ static func reunion(maya_at: Vector3, ethan_at: Vector3, police_from: Vector3) -
 			"gamma": 0.74, "from": _look(maya_at - across * 3.0 + side * 2.0 + Vector3.UP * 1.6,
 			police_from.lerp(maya_at, 0.5) + Vector3.UP * 1.0), "to": _look(maya_at - across * 2.8
 			+ side * 1.9 + Vector3.UP * 1.6, police_from.lerp(maya_at, 0.6) + Vector3.UP * 1.0)},
-		{"name": "reunion_statement", "seconds": 5.5, "black": true, "card": STATEMENT,
-			"from": _look(maya_at + Vector3.UP * 4.0, maya_at), "to": _look(maya_at + Vector3.UP
-			* 4.0, maya_at)},
 		{"name": "reunion_beat", "seconds": 1.0, "black": true, "from": _look(maya_at
 			+ Vector3.UP * 4.0, maya_at), "to": _look(maya_at + Vector3.UP * 4.0, maya_at)},
 		{"name": "reunion_later", "seconds": 4.5, "black": true, "card": LATER,

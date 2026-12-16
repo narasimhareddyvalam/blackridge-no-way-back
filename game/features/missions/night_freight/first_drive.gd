@@ -56,7 +56,7 @@ const MAYA_CALL: Array = [
 	["MAYA", "Maybe. I'll let you know."],
 	["ETHAN", "Lock your door tonight."],
 	["MAYA", "I'm twenty-five."],
-	["ETHAN", "Lock it anyway."],
+	["ETHAN", "Lock it anyway, little sister."],
 	["MAYA", "Drive safe, okay?"],
 ]
 const MIN_STEP_SPEED := 4.5
