@@ -72,6 +72,11 @@ const SHOCK_LOOK_DROP := 0.46
 ## The dash's glow on his face and hands in the shot (instrument lights at night, cool and dim),
 ## in the van's space, in front of him at the instruments' height.
 const SHOCK_GLOW := Vector3(-0.45, 1.42, -1.25)
+## Mission 1's end after the hit (spec §6.1 step 8; C78): held in bay 2, wide on the van in the
+## rain from its front left, then close through the cracked windshield on Ethan at the wheel.
+const BAY_WIDE_FROM := Vector3(-6.5, 3.2, -9.0)
+const BAY_WIDE_TO := Vector3(-5.6, 2.8, -8.0)
+const BAY_SECONDS := Vector2(4.0, 5.5)
 const REACH_DOOR := 0.3
 const IMPACT_SPEED := 9.0
 const ENDING_HOLD := 9.0
@@ -514,6 +519,22 @@ func _wheel_rim(wheel: MeshInstance3D, eye: Vector3) -> Array[Vector3]:
 	return rim
 
 
+## Held in bay 2 after the hit: the van in the rain, then Ethan at the wheel through the cracked
+## glass, the shock's own framing held longer and still, as he doesn't get out.
+func _bay_two_shots() -> Array:
+	var eye := _cab_eye()
+	var at := eye + Vector3.DOWN * SHOCK_LOOK_DROP
+	var middle := van.to_global(Vector3(0.0, 1.4, 0.0))
+	return [{"name": "bay_two", "seconds": BAY_SECONDS.x, "fov": Vector2(40.0, 38.0),
+			"exposure": 1.3, "gamma": 0.8, "from": _shock_view(van.to_global(BAY_WIDE_FROM), middle),
+			"to": _shock_view(van.to_global(BAY_WIDE_TO), middle)},
+		{"name": "frozen", "seconds": BAY_SECONDS.y, "fov": Vector2(35.0, 33.0),
+			"from": _shock_view(van.to_global(SHOCK_FROM), at),
+			"to": _shock_view(van.to_global(SHOCK_TO), at),
+			"lights": [{"colour": Color(0.62, 0.74, 1.0), "energy": 1.4, "range": 1.4,
+				"at": van.to_global(SHOCK_GLOW)}]}]
+
+
 func _shock_view(eye: Vector3, at: Vector3) -> Transform3D:
 	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
@@ -556,7 +577,11 @@ func _drive_completed() -> void:
 	_audio.cool_down()
 	if route.fleeing:
 		_audio.breathe()
-	await get_tree().create_timer(ENDING_HOLD, false).timeout
+	if _mission == route and route.fleeing:
+		cutscene.call("play", _bay_two_shots(), hud, driver, van.get_camera())
+		await cutscene.finished
+	else:
+		await get_tree().create_timer(ENDING_HOLD, false).timeout
 	if token != _ending_token:
 		return
 	await hud.fade(1.0, ENDING_FADE).finished
