@@ -67,25 +67,22 @@ const END_STOP := 12.0
 const STOPPED := 0.5
 ## His van taken back in the container yard's bay (step 6), where stage 4 resumes.
 const IN_THE_BAY := Transform3D(Basis.IDENTITY, Vector3(95.0, 0.1, 138.0))
-## The inspection (step 3; S4 decided by Claude Code at the author's word, #358; its words a draft):
-## the bill of lading that came with the load, the dock's scale ticket stapled to it.
-const BILL := "BILL OF LADING - STRAIGHT, NOT NEGOTIABLE\nNo. 7731-046\n\n" \
-	+ "SHIPPER ......... HALVERN MACHINE WORKS\n" \
-	+ "                  (a correction label; at its edge,\n" \
-	+ "                   the print beneath: VALE FREIGHT LT)\n" \
-	+ "CONSIGNEE ....... EAST WAREHOUSE, DOOR 3\n" \
-	+ "CARRIER ......... BLACKRIDGE FREIGHT, VAN BR 048\n\n" \
-	+ "1 PALLET, SHRINK-WRAPPED: MACHINE PARTS\n" \
-	+ "DECLARED WEIGHT . 410 KG\nSEAL ............ %s\n\n" \
-	+ "DO NOT OPEN. DO NOT INSPECT CONTENTS.\n\n" \
-	+ "STAPLED: DOCK 9 SCALE TICKET\nGROSS ON FORKS .. 1,180 KG"
-const BILL_NOTE := "410 kg on the bill. The dock's scale said 1,180. And the van sits low on " \
-	+ "its springs."
+## The father at the seal (C72): the dock hand's lines over his round, as subtitles. Their words are
+## drafts for the author (C03); neither he nor his son is named.
+const FATHER_LINES: Array = [
+	["DOCK HAND", "Sorry. Long night. My head's not here."],
+	["DOCK HAND", "My son hasn't come home since Thursday. Won't answer his phone."],
+	["DOCK HAND", "Police say give it a few days. A few days for what?"],
+	["DOCK HAND", "You drive the hill road?"],
+	["ETHAN", "No."],
+	["DOCK HAND", "He takes the night bus down from up there. If you ever see him..."],
+	["DOCK HAND", "Seal log. Sign by the number."],
+]
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
 const SEAL_CHECK := "BOLT SEAL CHECK\n\nBolt ............ %s\nCap ............. %s\n" \
 	+ "Run sheet ....... %s\n\nViewed, verified, tugged and twisted:\nthe same number, whole " \
-	+ "and tight."
+	+ "and tight.\n\nSEAL LOG, BAY 9\nVan ............. BR 048\nDriver .........."
 
 var vehicle: CharacterBody3D
 var stage: int = 0
@@ -113,7 +110,6 @@ var _shown := ""
 var _title := ""
 var _seal_checked := false
 ## Whether the bill of lading has been read (step 3); false only once the seal is checked live.
-var _bill_read := true
 var _hand_when_shut := false
 
 
@@ -138,7 +134,6 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle.call("unload")
 	(vehicle.get_node("VanPresentation") as Node).call("set_paint", Color.WHITE)
 	_seal_checked = stage >= 1
-	_bill_read = true
 	opening_pending = stage == 0 and bool(config.get_value("cargo", "opening", false))
 	call_pending = false
 	_completed = false
@@ -181,7 +176,7 @@ func wants_interact() -> bool:
 		if bool(yard.call("vehicle_at_stop")) and bool(yard.call("gate_shut")) \
 				and not bool(yard.call("keying")):
 			return true
-		return not _bill_read and bool(vehicle.get("occupied"))
+		return false
 	return active and stage == 0 and shed != null and shed.vehicle_at_window() \
 		and not shed.barrier_open() and not shed.checking()
 
@@ -189,11 +184,6 @@ func wants_interact() -> bool:
 func interact() -> String:
 	if absf(float(vehicle.get("speed"))) > 0.3:
 		return "Stop at the line first."
-	if stage == 1 and not _bill_read and not bool(yard.call("vehicle_at_stop")):
-		_bill_read = true
-		paper_shown.emit(BILL % str(vehicle.get("seal_number")))
-		_update_objective()
-		return BILL_NOTE
 	if stage == 1:
 		yard.call("key_in")
 		_update_objective()
@@ -209,8 +199,6 @@ func interact() -> String:
 
 ## What E does at a gate from the driver's seat, for the key prompt (#358).
 func interact_label() -> String:
-	if stage == 1 and not _bill_read and yard != null and not bool(yard.call("vehicle_at_stop")):
-		return "Read the bill of lading"
 	return "Key in the gate code" if stage == 1 else "Hand over the run sheet"
 
 
@@ -382,10 +370,10 @@ func _take_dark_van() -> void:
 	_update_objective()
 
 
-## Ethan's check of the seal (H5): the numbers side by side, then "loaded" saves stage 1 (H6).
+## Ethan's check of the seal (H5): the numbers side by side and the seal log, which he signs in
+## front of the dock hand (C72); then "loaded" saves stage 1 (H6).
 func _check_seal() -> void:
 	_seal_checked = true
-	_bill_read = false
 	var number := str(vehicle.get("seal_number"))
 	seal_checked.emit(SEAL_CHECK % [number, number, SEAL_NUMBER])
 	stage = 1
@@ -679,9 +667,6 @@ func _update_objective() -> void:
 		var words := _to_the_yard()
 		title = words[0]
 		detail = words[1]
-		if not _bill_read:
-			title = "READ THE BILL OF LADING"
-			detail = "In the cab: the paperwork that came with the load."
 	if stage == 2 and compound != null:
 		var words := _to_the_compound()
 		title = words[0]
@@ -742,3 +727,8 @@ func _update_objective() -> void:
 	if title + detail != _shown:
 		_shown = title + detail
 		objective_changed.emit(title, detail)
+
+
+## The dock hand's lines at the seal (C72), for the app to play over the seal's scene.
+func father_lines() -> Array:
+	return FATHER_LINES

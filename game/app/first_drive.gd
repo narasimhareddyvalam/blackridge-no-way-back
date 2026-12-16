@@ -7,6 +7,7 @@ const Mission = preload("res://features/missions/night_freight/first_drive.gd")
 const WrongCargo = preload("res://features/missions/the_wrong_cargo/the_wrong_cargo.gd")
 const SealCutscene = preload("res://features/missions/the_wrong_cargo/seal_cutscene.gd")
 const CutsceneDirector = preload("res://features/cinematics/cutscene_director.gd")
+const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Opening = preload("res://features/missions/night_freight/opening_cutscene.gd")
 const Escape = preload("res://features/missions/the_wrong_cargo/escape.gd")
 const CargoOpening = preload("res://features/missions/the_wrong_cargo/opening_cutscene.gd")
@@ -118,6 +119,8 @@ var ai_debug: Node3D
 var view_mode: String = "third"
 var _view_held: float = -1.0
 var _hit_cut_left: float = 0.0
+var _lines_token: int = 0
+var _sealing_seen: bool = false
 
 
 func _ready() -> void:
@@ -158,7 +161,7 @@ func _ready() -> void:
 	cargo.name = "TheWrongCargo"
 	add_child(cargo)
 	cargo.objective_changed.connect(_route_objective)
-	cargo.seal_checked.connect(_show_seal_check)
+	cargo.seal_checked.connect(_show_seal_log)
 	cargo.paper_shown.connect(_show_seal_check)
 	cargo.checkpoint_reached.connect(route.save_progress)
 	cargo.escape_caught.connect(_caught_escaping)
@@ -572,6 +575,49 @@ func _sign_run_sheet() -> void:
 
 ## Mission 2's seal check (step 2e-3): the bolt's, the cap's and the run sheet's numbers side by
 ## side on a sheet, put away with E or after a while, as the run sheet is.
+## The seal check and the seal log (C72): shown, then signed "E. Cole" as the run sheet is, in front
+## of the dock hand.
+func _show_seal_log(words: String) -> void:
+	_sheet_token += 1
+	var token := _sheet_token
+	_document_at = driver.global_position
+	hud.show_document(words)
+	await get_tree().create_timer(SIGN_DELAY, false).timeout
+	if token != _sheet_token:
+		return
+	hud.sign_document(Mission.RUN_SHEET_SIGNATURE)
+	await get_tree().create_timer(SHEET_HOLD, false).timeout
+	if token == _sheet_token:
+		_close_run_sheet()
+
+
+## Lines as subtitles one after another, each held as a phone call's line is (phone_call.gd),
+## until they end or `token` is overtaken (the scene skipped or over).
+func _play_lines(lines: Array, token: int) -> void:
+	for line: Array in lines:
+		if token != _lines_token:
+			return
+		var words := String(line[1])
+		hud.show_subtitle(String(line[0]), words)
+		await get_tree().create_timer(PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER
+			* words.length(), false).timeout
+	if token == _lines_token:
+		hud.clear_subtitle()
+
+
+## The father's lines over the seal's scene (C72): begun as it begins, cleared as it ends or is
+## skipped.
+func _follow_seal_scene() -> void:
+	var sealing := seal_cutscene != null and bool(seal_cutscene.get("playing"))
+	if sealing == _sealing_seen:
+		return
+	_sealing_seen = sealing
+	_lines_token += 1
+	hud.clear_subtitle()
+	if sealing and _mission == cargo:
+		_play_lines(cargo.call("father_lines"), _lines_token)
+
+
 func _show_seal_check(words: String) -> void:
 	_sheet_token += 1
 	var token := _sheet_token
@@ -1022,6 +1068,7 @@ func _on_ground(point: Vector3) -> Vector3:
 func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
+	_follow_seal_scene()
 	if _hit_cut_left > 0.0:
 		_hit_cut_left -= delta
 		if _hit_cut_left <= 0.0 and van.view == "third" and van.occupied \
