@@ -78,7 +78,7 @@ func _run() -> void:
 	var eyebrow := (hud.get("_eyebrow") as Label).text
 	var objective := (hud.get("_objective") as Label).text
 	var off := Vector2(van.global_position.x - DEPOT.x, van.global_position.z - DEPOT.z).length()
-	_check(named == "Last Run · The freight depot" and eyebrow == "LAST RUN"
+	_check(named == "Dead Freight · The freight depot" and eyebrow == "DEAD FREIGHT"
 		and objective == "DRIVE TO THE WATERFRONT" and bool(van.get("occupied")) and off < 0.5,
 		("L2: Continue names it (%s) and starts Mission 3 at the depot (%.2f m off), headed %s, "
 		+ "the objective %s") % [named, off, eyebrow, objective])
