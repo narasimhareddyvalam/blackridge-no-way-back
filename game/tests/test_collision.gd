@@ -529,7 +529,7 @@ func _check_depot() -> void:
 	_check(not (_hud.get("_heading") as Control).visible and _objective() == "",
 		"No objective and no \"DRIVE COMPLETE\" on screen")
 	var waited := 3.0
-	while not paused and waited < 25.0:
+	while not paused and waited < 75.0:
 		await physics_frame
 		waited += 1.0 / 60.0
 	var menu: Control = _hud.get("menu")
@@ -540,8 +540,8 @@ func _check_depot() -> void:
 		and String(menu.call("screen")) == "title" and focus != null
 		and focus.name == "Continue" and place is Label
 		and (place as Label).text == "The Wrong Cargo · The freight depot",
-		"After %.0f s the screen fades to black and returns to the title, which now offers to "
-		% waited + "continue into Mission 2, The Wrong Cargo")
+		"After %.0f s (the held shot in bay 2, the black, the cleanup at the crossing) the title "
+		% waited + "returns, which now offers to continue into Mission 2, The Wrong Cargo")
 
 
 func _bend(bones: Dictionary, upper: String, lower: String, axis: Vector3) -> float:
