@@ -42,6 +42,9 @@ const FADE_IN := 0.5
 const IGNITION_DELAY := 0.6
 ## A press and release of B closer than this is a tap, which switches the view (C75).
 const VIEW_TAP := 0.3
+## In third person, how long the hit is seen through the windshield before the camera behind
+## the van comes back, unless the shock's shot (C67) takes the view first (design §6.1).
+const HIT_CUT := 2.0
 const EXIT_FROM := 2.6
 const EXIT_SPOT := Vector3(-1.88, 0.0, -0.5)
 const SEAT_FLOOR := Vector3(-0.45, 0.0, -0.5)
@@ -114,6 +117,7 @@ var ai_debug: Node3D
 ## The view the player chose (C75): "third", the default, or "first", on foot and in the van.
 var view_mode: String = "third"
 var _view_held: float = -1.0
+var _hit_cut_left: float = 0.0
 
 
 func _ready() -> void:
@@ -411,6 +415,9 @@ func _struck(speed: float) -> void:
 	presentation.jolt(strength)
 	presentation.watch_head(route.pedestrian.head_body(), strength)
 	presentation.look_target_node = route.pedestrian.hips_body()
+	if van.view == "third":
+		(van.get_cockpit_camera() as Camera3D).make_current()
+		_hit_cut_left = HIT_CUT
 
 
 ## Ethan's shock after the hit (C67, Assignment 7's fourth clip): as the van comes to rest, a shot
@@ -1015,6 +1022,11 @@ func _on_ground(point: Vector3) -> Vector3:
 func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
+	if _hit_cut_left > 0.0:
+		_hit_cut_left -= delta
+		if _hit_cut_left <= 0.0 and van.view == "third" and van.occupied \
+				and not bool(cutscene.get("playing")):
+			(van.get_camera() as Camera3D).make_current()
 	hud.set_drive_readout(van.occupied and view_mode == "third" and not _on_title
 		and not (cutscene != null and bool(cutscene.get("playing"))), absf(van.actual_speed) * 3.6,
 		van.gear)
