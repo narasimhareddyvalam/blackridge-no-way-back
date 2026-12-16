@@ -1,5 +1,78 @@
 # HANDOFF.md
 
+**Continued 2026-12-16, day (the author: "keep going, do the set pieces next"; building under
+C77): Plan B's review fixed, and Plan C part 1 built** (`docs/superpowers/plans/2026-12-16-rework-c1-set-pieces.md`):
+- **Plan B's final review** (a fresh reviewer on B1 and B2): 1 critical, 7 important, 6 minor. The
+  critical and important ones are fixed, each with a test that failed first (78ccc0e, 744e205):
+  - C1: Mission 2 couldn't be finished in play: the sealed van couldn't open its doors at the
+    warehouse. Now, as at a real consignee, the driver cuts the seal at the door: CUT THE SEAL (E),
+    then OPEN THE REAR DOORS (`test_seal_cut.gd` 4/4). **A story step the design didn't name: the
+    author's to confirm or change.**
+  - I1: the escape's catch rules no longer switch off for good after a step through the fence
+    (`test_escape.gd` E15).
+  - I2: R during the escape is the escape's retry (on foot in the drivers' room, the keys on the
+    board, the gate shut), not a drivable van (`test_recover_escape.gd` 2/2).
+  - I3-I5: Mission 2's end flags, Last Run's ending and the app's lines clear on the game's own
+    reload (`test_session_reload.gd` 3/3).
+  - I6: the van no longer stands on Adrian's mark at the gate (Plan C task 1).
+  - I7: Maya turns to her car when she stops, and Ethan's draft line reads "Get back to the car.
+    Don't let her look." (Lily is already in it, C74). **A draft for the author.**
+  - The 6 minors are in the B ledgers (`.superpowers/sdd/2026-12-16-rework-b*/progress.md`).
+- **Plan C part 1, built (each task tested first, re-pins in their own commits):**
+  - **The standoff, played** (744e205): the gate scene ends with Ethan's rifle on Adrian; HOLD
+    YOUR FIRE; no round fires until Adrian draws ("She's my daughter."); then time slows to 0.3
+    for 1.2 game seconds, the game's one slow motion (normal again on a hit, a loss, a retry, a
+    reload, leaving and while paused). A hit in 1.4 s: his fall under a beat of black, 5 s seen
+    from far off, home. Too slow: he fires first, a fade, the standoff again. After an on-foot
+    cutscene, play now returns to Ethan's own camera (it gave the van's).
+  - **Crouch and strength** (a5e0fe9): Left Ctrl held (the approved `crouch` action, added to
+    `game/project.godot`): slower, shorter, eyes low, knees bent, no sprint; stays down under a low
+    roof. Strength drains sprinting and refills resting; winded at 10 until 40. Guards look for his
+    chest at 0.8 m crouched, so a 1.1 m crate hides him.
+  - **Takedowns and the meters** (f5ba715): behind an unaware armed man, E "Take him down" (35
+    strength, knocked out, a 1 s close shot). HEALTH, STEALTH and STRENGTH show right of the map on
+    foot near guards.
+  - **Dead Freight's ambush, the designed fight** (4815b7c): a 6 s box-in cutscene (its beats now
+    happen even when skipped); GET TO COVER, unarmed; the floodlights die one by one with their
+    rain, and the men see 10 m in the dark; TAKE ONE DOWN gives him the gun he keeps; FIGHT YOUR WAY
+    OUT; CHECK HIS PHONE on the leader; GET OUT through the gate saves stage 1. Maya no longer hands
+    him a gun; her gate lines keep where Lily is and why she stays out (drafts).
+- **Results:**
+  - new tests: standoff 4/4, crouch and strength 4/4, takedown 4/4, wharf fight 7/7, seal cut 4/4,
+    recover in the escape 2/2, session reload 3/3;
+  - re-pins (own commits): test_rescue, test_ending, test_getaway G1, test_loading_bay L5,
+    test_hangar H3, test_maya_gun_lines (G2 and G3 retired, G5 added); test_ambush retired (the
+    wharf fight replaces it);
+  - **every suite: 131 runs at 43e7487, all exit 0 with 0 failures, the art check 0 failures
+    (`logs/a10/sets/suites/SUMMARY.txt`).**
+  - Commands, from the repository root: `bash logs/a10/sets/suites/run_suites.sh <scratch>` (every
+    suite, three workers); one test: `LOG_DIR=logs/a10/sets scripts/run-test.sh <test>.gd 60 400`.
+- **Plan C part 1's final review:** a fresh reviewer was running when this was written; its
+  findings and their fixes follow below when they land.
+- **The next run may rely on:**
+  - one gun: the hangar encounter's Handgun, shared by the wharf's encounter
+    (`hangar_encounter.gd build_at`);
+  - `run.fight()` for whichever fight runs;
+  - `driver.crouched`, `strength`, `chest_height()`, `take_down()`;
+  - `armed_guard.can_be_taken_down()`, `taken_down()`, `sight_reach`;
+  - `waterfront.put_out()`, `light_all()`; `lamp_rain.set_dark()`;
+  - `hud.show_meters()`, `meters()`.
+- **Unverified (headless draws nothing; the author's look and play):**
+  - the crouch's look: a 0.35 m knee bend on the legs' IK, with no crouch clip;
+  - the takedown's look: PushStop as the strike;
+  - the far shot of Adrian's fall;
+  - the wharf fight's balance: whether he survives to the dark;
+  - the men carry pistols, though the spec says rifles;
+  - the crouch key set to the left Ctrl only.
+  - If the Godot editor is open, reload the project: `project.godot` gained `crouch`.
+- **The author's to decide:**
+  - who cuts the seal at the warehouse (C1);
+  - Ethan's and Maya's changed draft lines;
+  - the deliverables, the son's name, the Mixamo clips, Blender with the MCP add-on.
+- **Next:** Plan C part 2 (Mission 2's office block escape), C3 (SUVs that chase and shoot), C4
+  (Mission 4's intercept and train), Plan D (cinematic cutscenes), Plan E (life, dawn, the epilogue
+  drive), the GPU regression.
+
 **Continued 2026-12-16, 00:15-00:47 (the author: "keep going, finish missions 3 and 4"; stopped at
 8% battery, never plugged in): Plan B part 2 built** (`docs/superpowers/plans/2026-12-16-rework-b2-missions-three-four.md`):
 - **Two missions from Last Run's code:** Dead Freight, then Last Run (`mission_name()`; the save id
