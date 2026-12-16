@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: C1: the shots ["far", "boots", "through_glass", "doors", "camera", "phone", "rise"], the van and two men by the man on the road (true), "BR zero four eight." (true), the camera's light on (true) then out (true), the man gone after (true)
+PASS: C2: then the title screen
+PASS: C3: skipped, the title screen (true), the staging freed (true), the man on the road gone
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+ERROR: Condition "p_elem->_root" is true.
+   at: add (./core/templates/self_list.h:46)
+PASS: C4: Continue into Mission 2 doesn't play it again (true); the shelter's camera is lit (true)
+CLEANUP RESULT: 4/4 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -10,6 +10,7 @@ const CutsceneDirector = preload("res://features/cinematics/cutscene_director.gd
 const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Opening = preload("res://features/missions/night_freight/opening_cutscene.gd")
 const Escape = preload("res://features/missions/the_wrong_cargo/escape.gd")
+const CrossingCleanup = preload("res://features/missions/night_freight/crossing_cleanup.gd")
 const CargoOpening = preload("res://features/missions/the_wrong_cargo/opening_cutscene.gd")
 const FreightOpening = preload("res://features/missions/last_run/opening_cutscene.gd")
 const LastRun = preload("res://features/missions/last_run/last_run.gd")
@@ -519,6 +520,31 @@ func _wheel_rim(wheel: MeshInstance3D, eye: Vector3) -> Array[Vector3]:
 	return rim
 
 
+## Meanwhile at the crossing (spec §6.1, §7.3; C72): staged by the man on the road and played up
+## from the black; played through or skipped, the man is gone and the staging freed, and the
+## shelter's camera records again for the days after.
+func _play_cleanup() -> void:
+	var cleanup := CrossingCleanup.new()
+	cleanup.name = "CrossingCleanup"
+	add_child(cleanup)
+	cleanup.call("stage", world.get("road"), world.get("crossing"), route.get("pedestrian"), van)
+	cleanup.connect("spoke", func(speaker: String, words: String) -> void:
+		hud.show_subtitle(speaker, words))
+	cleanup.connect("quiet", hud.clear_subtitle)
+	_audio.restore()
+	cutscene.call("play", cleanup.call("shots"), hud, driver, van.get_camera())
+	cleanup.call("follow")
+	hud.fade(0.0, 0.6)
+	await cutscene.finished
+	hud.fade(1.0, 0.01)
+	hud.clear_subtitle()
+	var lying := route.get("pedestrian") as Node3D
+	if is_instance_valid(lying):
+		lying.visible = false
+	cleanup.queue_free()
+	(world.get("crossing") as Node).call("camera_light", true)
+
+
 ## Held in bay 2 after the hit: the van in the rain, then Ethan at the wheel through the cracked
 ## glass, the shock's own framing held longer and still, as he doesn't get out.
 func _bay_two_shots() -> Array:
@@ -577,7 +603,8 @@ func _drive_completed() -> void:
 	_audio.cool_down()
 	if route.fleeing:
 		_audio.breathe()
-	if _mission == route and route.fleeing:
+	var after_the_hit: bool = _mission == route and route.fleeing
+	if after_the_hit:
 		cutscene.call("play", _bay_two_shots(), hud, driver, van.get_camera())
 		await cutscene.finished
 	else:
@@ -592,6 +619,11 @@ func _drive_completed() -> void:
 	await get_tree().physics_frame
 	if token != _ending_token:
 		return
+	if after_the_hit:
+		await _play_cleanup()
+		await get_tree().physics_frame
+		if token != _ending_token:
+			return
 	_back_to_title()
 	hud.reveal(TITLE_FADE_IN)
 

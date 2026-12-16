@@ -1,0 +1,4 @@
+test_cleanup.gd:60:0
+test_cargo_opening.gd:60:0
+test_riding.gd:60:0
+first_drive_integration.gd:60:0

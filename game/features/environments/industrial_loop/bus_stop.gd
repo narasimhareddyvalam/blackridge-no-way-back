@@ -8,6 +8,11 @@ const LENGTH := 3.0
 const SHELTER_BACK := 5
 const SHELTER := Vector3(3.2, 2.35, 1.6)
 const SETBACK := 1.3
+## The shelter's solar camera (spec §9.4; its footage of the hit is Mission 3's video): on an arm
+## off the roof's road-side corner, its red light blinking while it records (CAMERA_BLINK on, then
+## the same off); the crossing's cleanup puts it out (`camera_light`).
+const CAMERA_AT := Vector3(1.75, 2.55, 0.85)
+const CAMERA_BLINK := 0.8
 const GLASS_HEIGHT := 1.75
 const KERB_OUT := 0.35
 const PATH_WIDTH := 1.3
@@ -25,6 +30,11 @@ var kerb := Vector3.ZERO
 var clearings: Array[Rect2] = []
 
 var _steel := StandardMaterial3D.new()
+var _camera: Node3D
+var _led: MeshInstance3D
+var _led_light: OmniLight3D
+var _camera_on := true
+var _blink := 0.0
 var _glass := StandardMaterial3D.new()
 
 
@@ -97,7 +107,61 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	var bin := (load(BIN) as PackedScene).instantiate() as Node3D
 	bin.position = Vector3(length * 0.5 + 0.45, 0.07, depth * 0.5 + 0.1)
 	shelter.add_child(bin)
+	_build_camera(shelter)
 	clearings.append(_rect_around(at, 5.0))
+
+
+func _build_camera(shelter: Node3D) -> void:
+	_camera = Node3D.new()
+	_camera.name = "SolarCamera"
+	_camera.position = CAMERA_AT
+	shelter.add_child(_camera)
+	var housing := Build.material(Color("3a3f44"), 0.5)
+	Build.box(_camera, Vector3(0.0, -0.12, -0.18), Vector3(0.04, 0.04, 0.4), _steel)
+	Build.box(_camera, Vector3.ZERO, Vector3(0.12, 0.11, 0.22), housing)
+	Build.box(_camera, Vector3(0.0, 0.0, 0.12), Vector3(0.07, 0.07, 0.03), Build.material(
+		Color("0d0f11"), 0.2))
+	var panel := Build.box(_camera, Vector3(0.0, 0.16, -0.12), Vector3(0.36, 0.015, 0.26),
+		Build.material(Color("16233a"), 0.25))
+	panel.rotation.x = -0.45
+	_led = Build.box(_camera, Vector3(0.04, 0.045, 0.111), Vector3(0.012, 0.012, 0.006),
+		Build.luminous(Color(1.0, 0.08, 0.05), 4.0))
+	_led_light = OmniLight3D.new()
+	_led_light.light_color = Color(1.0, 0.1, 0.06)
+	_led_light.light_energy = 0.35
+	_led_light.omni_range = 0.5
+	_led_light.position = Vector3(0.04, 0.045, 0.16)
+	_camera.add_child(_led_light)
+
+
+## The camera recording (its light blinking) or put out.
+func camera_light(on: bool) -> void:
+	_camera_on = on
+	_blink = 0.0
+	_show_led(on)
+
+
+func camera_lit() -> bool:
+	return _camera_on
+
+
+func camera_point() -> Vector3:
+	return _camera.global_position if _camera != null else Vector3.INF
+
+
+func _show_led(on: bool) -> void:
+	if _led != null:
+		_led.visible = on
+		_led_light.visible = on
+
+
+func _process(delta: float) -> void:
+	if not _camera_on or _led == null:
+		return
+	_blink += delta
+	if _blink >= CAMERA_BLINK * 2.0:
+		_blink = 0.0
+	_show_led(_blink < CAMERA_BLINK)
 
 
 func _bench(shelter: Node3D, length: float, depth: float) -> void:
