@@ -14,6 +14,9 @@ const HEADLIGHT_AT := Vector3(0.72, 0.86, -2.78)
 const TAIL_AT := Vector3(0.78, 1.0, 2.84)
 const HEADLIGHT_ENERGY := 6.0
 const HEADLIGHT_REACH := 45.0
+## High beams (a chase): their reach and strength.
+const HIGH_REACH := 90.0
+const HIGH_ENERGY := 9.0
 const TURN_RATE := 1.6
 ## The lenses: each one's middle (x mirrored), size, and turn about y (mirrored).
 const HEAD_LENS := Vector3(0.77, 1.07, -2.555)
@@ -26,6 +29,7 @@ const HEAD_WHITE := Color(1.0, 0.95, 0.86)
 
 var model_path := MODEL.resource_path
 var lights_on := false
+var high_beams := false
 var speed := 0.0
 var route: Array[Vector3] = []
 var _leg := 0
@@ -108,7 +112,7 @@ func _lens(named: String, at: Vector3, size: Vector3, turn: float, glass: Materi
 func set_lights(on: bool) -> void:
 	lights_on = on
 	for beam in _headlights:
-		beam.light_energy = HEADLIGHT_ENERGY if on else 0.0
+		beam.light_energy = (HIGH_ENERGY if high_beams else HEADLIGHT_ENERGY) if on else 0.0
 		beam.visible = on
 	for tail in _tails:
 		tail.light_energy = 0.6 if on else 0.0
@@ -118,6 +122,15 @@ func set_lights(on: bool) -> void:
 	_head_glass.emission_enabled = on
 	_head_glass.emission = HEAD_WHITE
 	_head_glass.emission_energy_multiplier = 6.0
+
+
+## Its headlights on high beam (a chase's, lighting far up the road) or back on low.
+func set_high(on: bool) -> void:
+	high_beams = on
+	for beam in _headlights:
+		beam.spot_range = HIGH_REACH if on else HEADLIGHT_REACH
+		beam.rotation.x = deg_to_rad(-1.0 if on else -4.0)
+		beam.light_energy = (HIGH_ENERGY if on else HEADLIGHT_ENERGY) if lights_on else 0.0
 
 
 ## Drives `points` at `metres_per_second`, from where it stands.
