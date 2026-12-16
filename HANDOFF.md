@@ -1,5 +1,100 @@
 # HANDOFF.md
 
+**Continued 2026-12-16, afternoon and evening (the author's C78 answers; building under C77): the
+story fixes, the crouch key, and Plan D part 1** (`docs/superpowers/plans/2026-12-16-rework-d1-key-cutscenes.md`):
+- **The author's story fixes** (efe719c, 57647f6; the lines are drafts, C03):
+  - At the viewpoint Ethan throws "He trusts me" at Maya. She answers that Adrian stood over her
+    while she typed it, so Lily wouldn't pay, and that she cut the lights.
+  - Her memo is dated 21 NOV, after the rifles night.
+  - The leader's M texts are at 23:36-23:42, off the hit's 23:52 and the gate text's 23:58.
+  - "Lock it anyway, little sister." is said in Mission 1's call.
+  - The card HE TOLD THEM EVERYTHING is cut.
+- **Crouch is C held** (C78): on macOS Godot turns Ctrl+left-click into a right-click, so a
+  crouched Ethan couldn't fire. `crouch` is now the physical C key in `game/project.godot`; in the
+  van, C stays the right indicator. **If the Godot editor is open, reload the project.**
+- **Plan D part 1, built** (each task tested first; re-pins in their own commits):
+  - **Maya's voice memo, played** (3b30201, 314cc36): E (FIND WHAT'S BUZZING) shows her phone with
+    the memo PLAYING. Its lines play as subtitles: Adrian (the first time he is heard), "A long
+    silence.", her "No.". Then the rest of her phone, and Ethan's "...Maya." (a draft). The notice
+    that explained it is gone. `test_memo.gd` 4/4.
+  - **Mission 1's end, held on Ethan** (e547a1c, 49286ec): after the hit, parked in bay 2: wide on
+    the van in the rain (4 s), then Ethan frozen at the wheel through the cracked windshield (5.5 s
+    still, then a 3 s fade to black within the shot). The quiet ending keeps its hold.
+    `test_bay_two_end.gd` 3/3.
+  - **Meanwhile at the crossing** (fcf2e1f, d4c55cc): after the black, the dark van turns back up
+    the hill road. Two of Adrian's men cover the man on the road with a tarp, and the van's doors
+    close on him (the body never shown). The bus shelter's new solar camera's red LED goes out. A
+    phone lights a man's jaw: "BR zero four eight." (a draft). The van drives off, the camera rises
+    over the empty road, then the title. Skippable. `test_cleanup.gd` 5/5.
+- **Bugs found on the way, each fixed with a test that failed first:**
+  - Going to the title from a cutscene's end (an idle frame) let the title's pause switch the
+    physics off with moving bodies still queued for their callbacks. The first physics step after
+    Continue then printed 6 engine errors (`self_list.h:46`). The ending now goes to the title on a
+    physics frame, as the old ending did (`test_cleanup.gd` C5). The pause menu, opened by a key,
+    might do the same while bodies move; no test shows it (unverified).
+  - The bay shot handed play back before its fade, so the HUD showed during the fade to black. A
+    shot's new `out` (the cutscene director) fades it to black itself, and the HUD's new `cover()`
+    keeps it black as the cutscene ends.
+  - The camera's red LED was an OmniLight3D 13 m from the crossing, so the crossing was no longer
+    the dark stretch it is built as (`test_crossing.gd`). Now the LED glows and lights nothing.
+  - Re-pinned for the design: `test_collision.gd` waits 75 s for the title after Mission 1; the
+    cleanup comes first.
+- **The playthrough bot** now leaves out what a black screen hides, and marks any line that first
+  shows on a black screen (there are none). Its transcript at 6dc4663:
+  `logs/a10/cuts/playthrough/playthrough.md`, a new game to the title after the ending, the three
+  new scenes in it.
+- **Plan D part 1's final review** (a fresh reviewer with 8 live probes): 1 critical, 4 important,
+  6 minor. Fixed with tests that failed first (7876a40, c51206a):
+  - **Critical:** choosing Main menu from the pause menu during a cutscene left the cutscene
+    playing over the title and into the next session, lost Mission 2's opening for good, and
+    after the cleanup left a black screen. Going to the title now stops any cutscene
+    (`test_quit_mid_cutscene.gd` 3/3).
+  - **Critical (re-graded):** every cutscene's subtitle lay under the film's letterbox bar, so no
+    line spoken in any cutscene could be read. Subtitles now have their own layer above the bars
+    (`test_cleanup.gd` C6).
+  - The memo's page closed after 6 s, and E then got Ethan out of the van. The page now stays
+    while the memo plays, and E skips it (`test_memo.gd` 6/6).
+  - The dark van drove off backwards at up to 36 m/s. It now pulls away forwards (C7).
+  - The cleanup's staging now stands on the road (C8):
+    - the van is pitched with the grade;
+    - the men stand on the ground (standing, not the seated Sit);
+    - the tarp covers the body;
+    - the doors shot has no man in front of its camera;
+    - every jump in place falls on a cut.
+  - The 6 minors and every ruling are in the D ledger
+    (`.superpowers/sdd/2026-12-16-rework-d1-key-cutscenes/progress.md`).
+- **Results:** every suite after the fix pass, at c51206a: 139 runs, all exit 0 with 0 failures,
+  the art check 0 failures (`logs/a10/cuts/review/suites/SUMMARY.txt`). The playthrough at
+  c51206a reached the title screen, with no line on a black screen
+  (`logs/a10/cuts/playthrough/playthrough.md`). Commands, from the repository root: `bash
+  logs/a10/cuts/review/suites/run_suites.sh <scratch>` (every suite); one test:
+  `LOG_DIR=logs/a10/cuts scripts/run-test.sh <test>.gd 60 600`.
+- **Found, not fixed, for the author's look:** the armed men's model (`syndicate_man.glb`, used by
+  Missions 3 and 4's armed guards and the cleanup's two men) may float. Working out the skinned
+  mesh vertex by vertex, as the renderer draws it, puts its boots about 0.62 m above the ground
+  and makes it about 1.16 m tall, in its rest pose too. The same sum puts the man on the road's
+  sneakers and the patrol guard's soles at 0.00 m. One windowed look would confirm it. The fix
+  would be in the model's import (scale and offset), or one offset where the model is placed;
+  every armed-guard test would need checking.
+- **The next run may rely on:**
+  - `crossing.camera_light(on)`, `camera_lit()`, `camera_point()` (`bus_stop.gd`);
+  - `CrossingCleanup` (`stage()`, `shots()`, `follow()`; signals `spoke`, `quiet`);
+  - a cutscene shot's `out` (seconds faded to black at its end) and `hud.cover()`;
+  - `Scenes.MEMO_PLAYING`, `MEMO_LINES`, `MEMO_REACTION`, `PHONE_REST`; `run.skip_memo()`.
+- **Unverified (a headless run draws nothing; the author's look):**
+  - the cleanup's framing: the men's Sit clip as their crouch, the tarp a flat sheet, the camera's
+    look;
+  - the bay shot's framing;
+  - how the memo's subtitles read.
+  - New scripts have no `.uid` sidecars yet: `head_hider.gd`, Last Run's `opening_cutscene.gd`,
+    `chase_camera.gd`, `crossing_cleanup.gd`. The editor writes them; commit them as cc725e5 did.
+- **The author's to decide:** the draft lines (Maya's answer at the viewpoint, "...Maya.", "BR zero
+  four eight.", "A long silence."); whether the freeze on Dec 18 applies (spec §12: the
+  deliverables).
+- **Next:** C3, Mission 2's chase (`docs/superpowers/plans/2026-12-16-rework-c3-the-chase.md`,
+  written, not yet built). Then Mission 4's SUV (C3 part 3b), C2, C4, Plan E, and the GPU
+  regression.
+
 **Continued 2026-12-16, day (the author: "keep going, do the set pieces next"; building under
 C77): Plan B's review fixed, and Plan C part 1 built** (`docs/superpowers/plans/2026-12-16-rework-c1-set-pieces.md`):
 - **Plan B's final review** (a fresh reviewer on B1 and B2): 1 critical, 7 important, 6 minor. The
