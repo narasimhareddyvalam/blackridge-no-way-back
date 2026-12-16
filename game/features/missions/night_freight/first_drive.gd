@@ -40,7 +40,7 @@ const CALL_AT := 91
 const CALL_SEARCH := Vector2i(0, 300)
 const RUN_SHEET := "BLACKRIDGE FREIGHT DEPOT\nRUN SHEET - NIGHT\n\n" \
 	+ "Driver ......... E. COLE\nVan ............ BR 048\n" \
-	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 14 pallets, sawn timber\n" \
+	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 2 pallets, sawn timber\n" \
 	+ "Deliver to ..... Freight depot, bay 2\nRoute .......... Over the pass\n" \
 	+ "                 (valley road closed)\n\nSigned ........."
 const RUN_SHEET_SIGNATURE := "E. Cole"

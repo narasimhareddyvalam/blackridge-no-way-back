@@ -6,7 +6,7 @@ const NEAR_DOOR := Vector3(-3.4, 0.0, 0.6)
 const WALK_FACING := Vector3(1.0, 0.0, -0.37)
 const RUN_SHEET := "BLACKRIDGE FREIGHT DEPOT\nRUN SHEET - NIGHT\n\n" \
 	+ "Driver ......... E. COLE\nVan ............ BR 048\n" \
-	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 14 pallets, sawn timber\n" \
+	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 2 pallets, sawn timber\n" \
 	+ "Deliver to ..... Freight depot, bay 2\nRoute .......... Over the pass\n" \
 	+ "                 (valley road closed)\n\nSigned ........."
 const OFFICE_TEXTURES := {
