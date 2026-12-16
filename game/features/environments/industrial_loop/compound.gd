@@ -128,6 +128,7 @@ var _sliding: Node3D
 var _motor: AudioStreamPlayer3D
 var _gate_open := 0.0
 var _gate_target := 0.0
+var _letting_out := false
 var _check_left := -1.0
 var _window_down := false
 var _front := Vector3(0.0, 0.0, -2.5)
@@ -266,6 +267,7 @@ func watch(van: CharacterBody3D) -> void:
 func reset() -> void:
 	_gate_open = 0.0
 	_gate_target = 0.0
+	_letting_out = false
 	_check_left = -1.0
 	_window_down = false
 	_place_gate()
@@ -341,6 +343,13 @@ func vehicle_through() -> bool:
 
 
 ## Ethan hands the guard the run sheet through his window: she checks it, then opens the gate.
+## The gate opened from inside for a van to leave (C73: someone opens it for Ethan); it shuts once
+## the van is out past it.
+func let_out() -> void:
+	_letting_out = true
+	_gate_target = GATE_WIDE
+
+
 func hand_run_sheet() -> bool:
 	if checking() or _gate_target > 0.0:
 		return false
@@ -359,7 +368,10 @@ func _physics_process(delta: float) -> void:
 			_check_left = -1.0
 			_gate_target = GATE_WIDE
 			run_sheet_checked.emit()
-	elif _gate_target > 0.0 and gate_open() and _behind_the_gate():
+	elif _letting_out and gate_open() and _out_past_the_gate():
+		_letting_out = false
+		_gate_target = 0.0
+	elif not _letting_out and _gate_target > 0.0 and gate_open() and _behind_the_gate():
 		_gate_target = 0.0
 	var moving := not is_equal_approx(_gate_open, _gate_target)
 	_gate_open = move_toward(_gate_open, _gate_target, GATE_SPEED * delta)
@@ -391,6 +403,12 @@ func _gaze() -> Vector3:
 			return driver_eye.global_position
 		return vehicle.to_global(Vector3(-0.5, 1.6, -1.0))
 	return (booth.get("screen") as Node3D).global_position
+
+
+func _out_past_the_gate() -> bool:
+	if not is_instance_valid(vehicle):
+		return true
+	return minf(vehicle.to_global(_front).z, vehicle.to_global(_rear).z) > GATE_Z + CLEAR_BEHIND
 
 
 func _behind_the_gate() -> bool:

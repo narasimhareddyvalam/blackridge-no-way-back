@@ -53,6 +53,9 @@ var outside := false
 var _out_for := 0.0
 var _in_van_for := 0.0
 var _catching := false
+## Whether a guard reaching the van with Ethan still in it catches him (the first escape's trap);
+## the rework's escape starts with him out of it (C73), so the mission turns it off.
+var in_van_catch := true
 
 
 func _ready() -> void:
@@ -97,6 +100,8 @@ func _physics_process(delta: float) -> void:
 	if _catching or vehicle == null or driver == null:
 		return
 	if bool(vehicle.get("occupied")):
+		if not in_van_catch:
+			return
 		var lead := guards[0]
 		_in_van_for = _in_van_for + delta if bool(lead.get("arrived_first")) else 0.0
 		if _in_van_for >= IN_VAN_CATCH:

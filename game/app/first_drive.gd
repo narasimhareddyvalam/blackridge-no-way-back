@@ -162,6 +162,9 @@ func _ready() -> void:
 	add_child(cargo)
 	cargo.objective_changed.connect(_route_objective)
 	cargo.seal_checked.connect(_show_seal_log)
+	cargo.lines_due.connect(func(lines: Array) -> void:
+		_lines_token += 1
+		_play_lines(lines, _lines_token))
 	cargo.paper_shown.connect(_show_seal_check)
 	cargo.checkpoint_reached.connect(route.save_progress)
 	cargo.escape_caught.connect(_caught_escaping)
@@ -756,6 +759,13 @@ func _caught_escaping() -> void:
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	hud.clear_text_message()
+	var room: Vector3 = cargo.call("retry_on_foot")
+	if room != Vector3.INF:
+		cargo.recover()
+		_stand_ethan(room, cargo.KEY_BOARD)
+		hud.fade(0.0, CAUGHT_FADE * 1.5)
+		hud.notify("Caught. Try again: the keys are still on the board.")
+		return
 	_enter_van()
 	van.start_engine()
 	cargo.recover()
@@ -921,7 +931,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not said.is_empty():
 				hud.notify(said)
 		elif driver.global_position.distance_to(van.global_position) < BOARD_RANGE:
-			if _needs_sheet():
+			if _mission == cargo and bool(cargo.call("keys_away")):
+				hud.notify("Your keys are on the board in the office.")
+			elif _needs_sheet():
 				hud.notify("Sign the run sheet at the office first.")
 			else:
 				_board_van()

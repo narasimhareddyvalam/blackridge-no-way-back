@@ -9,6 +9,8 @@ signal checkpoint_reached(config: ConfigFile)
 signal escape_caught
 ## A text on Ethan's phone (the escape's anonymous warning, S3).
 signal text_received(sender: String, words: String)
+## Lines to play as subtitles (C73: the caption at the drivers' room's window).
+signal lines_due(lines: Array)
 ## The mission's end (step 7): stopped where the hill road begins.
 signal drive_completed
 
@@ -17,10 +19,11 @@ const LastRun = preload("res://features/missions/last_run/last_run.gd")
 
 const MISSION := "the_wrong_cargo"
 const NAME := "The Wrong Cargo"
-const PLACES: Array[String] = ["The freight depot", "The transfer shed", "The container yard",
-	"The warehouse compound", "Your van, taken back"]
-const NEXT: Array[String] = ["The transfer shed", "The container yard", "The warehouse compound",
-	"The hill road", "The hill road"]
+## The checkpoints' places, reached and next, by stage (C73: no container yard; stage 2 unused).
+const PLACES: Array[String] = ["The freight depot", "The transfer shed", "The transfer shed",
+	"The warehouse compound", "Out of the compound"]
+const NEXT: Array[String] = ["The transfer shed", "The warehouse compound",
+	"The warehouse compound", "Out of the compound", "The hill road"]
 const START := Transform3D(Basis(Vector3.UP, PI), Vector3(-28.0, 0.1, 93.0))
 const TITLE_EYE := Vector3(3.2, 1.0, -9.5)
 const TITLE_LOOK := Vector3(1.3, 1.3, 0.7)
@@ -97,6 +100,26 @@ const SHELTER_NEAR := 12.0
 const POSTER := "MISSING\n\nHAVE YOU SEEN HIM?\n\nLast seen Thursday night\nnear the bus shelter " \
 	+ "on the Hill Road.\n\nHe takes the night bus home.\nHe is someone's son.\n\nPlease call " \
 	+ "(360) 555-0172\n- his father"
+## Door 3, on foot (C73), a stand-in for the office block (Plan C): the dock office's hatch beside
+## door 3, where drivers hand in their keys; the drivers' room, through the west warehouse's man
+## door, where he waits; the key board in the office, through the east warehouse's man door, which
+## the patrols come out of. The caption stands in for Plan D's cutscene at the window. Words are
+## drafts for the author (C03).
+const KEY_HATCH := Vector3(245.0, 0.1, 132.6)
+const DRIVERS_ROOM := Vector3(135.6, 0.1, 124.7)
+const KEY_BOARD := Vector3(234.6, 0.1, 132.7)
+const KEY_NEAR := 1.8
+const ROOM_NEAR := 2.5
+const WAIT_SECONDS := 6.0
+const CAPTION_SECONDS := 4.0
+const CAPTION: Array = [["", "Through the glass: your pallet opened. Rifles in the timber. A man "
+	+ "looks up at you."]]
+const WARNING_SENDER := "UNKNOWN NUMBER"
+const WARNING := "They saw you. Get out. Your keys are on the board in the office."
+const GATE_TEXT := "Gate's opening. Go."
+## Out of the compound's gate on its driveway, facing the valley road: stage 4's place.
+const OUTSIDE := Transform3D(Basis(Vector3.UP, PI), Vector3(198.75, 0.1, 160.0))
+const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
 const SEAL_CHECK := "BOLT SEAL CHECK\n\nBolt ............ %s\nCap ............. %s\n" \
@@ -133,6 +156,13 @@ var _radio_played := false
 var shelter := Vector3.INF
 var _dark := false
 var poster_read := false
+## Door 3 on foot (C73): his keys handed in, the warning sent, his keys taken back; the gate's text.
+var keys_handed_in := false
+var keys_taken := false
+var _texted := false
+var _room_for := 0.0
+var _caption_left := -1.0
+var _gate_texted := false
 ## Whether the bill of lading has been read (step 3); false only once the seal is checked live.
 var _hand_when_shut := false
 
@@ -153,7 +183,9 @@ static func start_progress() -> ConfigFile:
 func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle = van
 	stage = config.get_value("cargo", "stage")
-	recovery_pose = [START, LOADED_AT, DARK_VAN, AT_DOOR_THREE, IN_THE_BAY][stage]
+	if stage == 2:
+		stage = 1
+	recovery_pose = [START, LOADED_AT, LOADED_AT, AT_DOOR_THREE, OUTSIDE][stage]
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
 	(vehicle.get_node("VanPresentation") as Node).call("set_paint", Color.WHITE)
@@ -173,21 +205,15 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	if shed != null:
 		shed.reset()
 		shed.watch(vehicle)
-		if stage == 1:
+		if stage >= 1:
 			shed.call("restore_loaded", vehicle, SEAL_NUMBER)
-		elif stage == 4 and yard != null:
-			yard.call("restore_unswapped", vehicle, func() -> void:
-				shed.call("restore_loaded", vehicle, SEAL_NUMBER), AT_DOOR_THREE)
-		elif stage >= 2 and yard != null:
-			yard.call("restore_swapped", vehicle, func() -> void:
-				shed.call("restore_loaded", vehicle, SEAL_NUMBER))
+	if escape != null:
+		escape.queue_free()
+		escape = null
+	_reset_door_three()
 	if stage == 3:
 		vehicle.recover(recovery_pose)
 		restore_place()
-		_begin_escape()
-	elif escape != null:
-		escape.queue_free()
-		escape = null
 	_shown = ""
 	_update_objective()
 
@@ -195,14 +221,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 func wants_interact() -> bool:
 	if active and stage == 4 and _dark and not poster_read:
 		return _at_shelter()
-	if active and stage == 2 and compound != null:
+	if active and (stage == 1 or stage == 2) and compound != null:
 		return bool(compound.call("vehicle_at_window")) and bool(compound.call("gate_shut")) \
 			and not bool(compound.call("checking"))
-	if active and stage == 1 and yard != null:
-		if bool(yard.call("vehicle_at_stop")) and bool(yard.call("gate_shut")) \
-				and not bool(yard.call("keying")):
-			return true
-		return false
 	return active and stage == 0 and shed != null and shed.vehicle_at_window() \
 		and not shed.barrier_open() and not shed.checking()
 
@@ -215,11 +236,7 @@ func interact() -> String:
 		return ""
 	if absf(float(vehicle.get("speed"))) > 0.3:
 		return "Stop at the line first."
-	if stage == 1:
-		yard.call("key_in")
-		_update_objective()
-		return "You key in the gate code from the run sheet."
-	if stage == 2:
+	if stage == 1 or stage == 2:
 		compound.call("hand_run_sheet")
 		_update_objective()
 		return "You hand the guard the run sheet."
@@ -232,7 +249,7 @@ func interact() -> String:
 func interact_label() -> String:
 	if stage == 4:
 		return "Look at the poster"
-	return "Key in the gate code" if stage == 1 else "Hand over the run sheet"
+	return "Hand over the run sheet"
 
 
 ## Where the objective shown sends him, for its marker and the map's pin (#358): the booth's
@@ -260,29 +277,23 @@ func objective_target() -> Vector3:
 			return jack.global_position + Vector3.UP * 1.0
 		"RAISE THE LIFT", "LOWER THE LIFT":
 			return shed.get_node("Building/DockLift9").call("pendant")
-		"DRIVE TO THE CONTAINER YARD", "STOP AT THE GATE" when stage == 1:
-			var keypad := yard.find_child("Keypad", true, false) as Node3D
-			return keypad.global_position if keypad != null else Vector3.INF
-		"PARK IN THE MARKED BAY":
-			return Vector3(95.0, 0.6, 138.0)
-		"TAKE THE DARK VAN":
-			return DARK_VAN * Vector3(-1.1, 1.2, -1.3)
-		"REACH THE CUT IN THE FENCE":
-			return CUT
-		"DRIVE OUT", "PULL OVER":
-			return road_end + Vector3.UP * 1.5
+		"HAND IN YOUR KEYS":
+			return KEY_HATCH + Vector3.UP * 1.2
+		"WAIT IN THE DRIVERS' ROOM":
+			return DRIVERS_ROOM + Vector3.UP * 1.2
+		"TAKE YOUR KEYS":
+			return KEY_BOARD + Vector3.UP * 1.2
 		"GET BACK TO YOUR VAN":
-			var pad := yard.find_child("Keypad", true, false) as Node3D
-			return pad.global_position if pad != null else Vector3.INF
-		"TAKE YOUR VAN BACK":
-			var left := yard.call("left_van") as Node3D
-			return left.global_transform * Vector3(-1.1, 1.2, -1.3) if left != null \
-				else Vector3.INF
+			return vehicle.to_global(Vector3(-1.1, 1.2, -1.3))
+		"DRIVE OUT":
+			return Vector3(compound.GATE_X, 1.5, compound.GATE_Z)
+		"LOSE THEM", "GO DARK":
+			return VIEWPOINT + Vector3.UP * 1.5
+		"PULL OVER AT THE BUS STOP", "LOOK AT THE POSTER":
+			return shelter + Vector3.UP * 1.5 if shelter != Vector3.INF else Vector3.INF
 		"DRIVE TO THE WAREHOUSE COMPOUND", "STOP AT THE BOOTH":
 			return (compound.get("booth") as Node3D).call("opening_centre")
-	if _title == "DRIVE IN" and stage == 1:
-		return Vector3(95.0, 0.6, 138.0)
-	if _title.begins_with("BACK ONTO DOOR") or (_title == "DRIVE IN" and stage == 2):
+	if _title.begins_with("BACK ONTO DOOR") or (_title == "DRIVE IN" and stage <= 2):
 		var judge := compound.get("judge") as Node
 		return Vector3(float(judge.get("centre_x")), 1.2, float(judge.get("bumpers_z")))
 	return Vector3.INF
@@ -293,16 +304,11 @@ func objective_target() -> Vector3:
 func foot_action(at: Vector3) -> String:
 	if not active or vehicle == null or bool(vehicle.get("occupied")):
 		return ""
-	if stage == 3 and yard != null and escape != null and bool(escape.get("outside")):
-		if bool(yard.call("at_left_door", at)):
-			return "Take your van back"
-		if bool(yard.call("at_keypad", at)) and bool(yard.call("gate_shut")) \
-				and not bool(yard.call("keying")):
-			return "Key in the gate code"
-		return ""
-	if stage == 1 and yard != null and bool(yard.call("at_dark_door", at)):
-		return "Take the dark van" if bool(yard.call("in_bay")) \
-			else "Leave your van in the marked bay first"
+	if stage == 3:
+		if not keys_handed_in and at.distance_to(KEY_HATCH) < KEY_NEAR:
+			return "Hand in your keys"
+		if _texted and not keys_taken and at.distance_to(KEY_BOARD) < KEY_NEAR:
+			return "Take your keys"
 	var jack := _jack()
 	if jack != null and bool(jack.get("held")):
 		return jack.call("action", at)
@@ -378,29 +384,15 @@ func do_foot_action(at: Vector3) -> String:
 		"Check the seal":
 			_check_seal()
 			return "View, verify, tug, twist: the seal is whole and its number matches."
-		"Leave your van in the marked bay first":
-			return action
-		"Take the dark van":
-			_take_dark_van()
-			return "The dark van is open, its key on the visor."
-		"Key in the gate code":
-			yard.call("key_in", true)
-			return "You key in the gate code from the run sheet."
-		"Take your van back":
-			_take_van_back()
-			return "Your van, the load still sealed in it. Its key is where you left it."
+		"Hand in your keys":
+			keys_handed_in = true
+			_update_objective()
+			return "You hand your keys in through the hatch, as drivers do."
+		"Take your keys":
+			keys_taken = true
+			_update_objective()
+			return "Your keys, on the board by the door."
 	return ""
-
-
-## The swap (step 4): his van and its load left in the bay, the dark van his; stage 2 saved.
-func _take_dark_van() -> void:
-	yard.call("swap", vehicle)
-	stage = 2
-	recovery_pose = DARK_VAN
-	var config := start_progress()
-	config.set_value("cargo", "stage", stage)
-	checkpoint_reached.emit(config)
-	_update_objective()
 
 
 ## Ethan's check of the seal (H5): the numbers side by side and the seal log, which he signs in
@@ -478,29 +470,6 @@ func _sealing() -> Array[String]:
 	return ["CLOSE THE REAR DOORS", "Get out and press E at the back of the van."]
 
 
-## The objective from the seal to the swap (step 4; its words a draft for the author, S3).
-func _to_the_yard() -> Array[String]:
-	var occupied := bool(vehicle.get("occupied"))
-	if bool(yard.call("vehicle_through")):
-		if not bool(yard.call("in_bay")):
-			return ["PARK IN THE MARKED BAY",
-				"On the left of the lane, nose in toward the back fence."]
-		if occupied:
-			return ["LEAVE THE VAN", "Get out (E). The load stays sealed in it."]
-		return ["TAKE THE DARK VAN",
-			"The charcoal van across the lane, nose to the gate: E at its driver's door."]
-	if bool(yard.call("keying")) or (not bool(yard.call("gate_shut"))
-			and not bool(yard.call("gate_open"))):
-		return ["WAIT FOR THE GATE", "The gate is sliding open."]
-	if bool(yard.call("gate_open")):
-		return ["DRIVE IN", "The gate is open."]
-	if bool(yard.call("vehicle_near")):
-		return ["STOP AT THE GATE",
-			"Stop at the line by the keypad, then press E to key in the code from the run sheet."]
-	return ["DRIVE TO THE CONTAINER YARD",
-		"Back down the spur, then east on the valley road; the yard's gate is on the left."]
-
-
 ## At a gate, how to bring Ethan's window level with the guard's (#348): `gap` his eye's distance
 ## to the booth's opening along the lane, positive before it, negative past it.
 func _to_window(gap: float, in_reach: bool = true) -> String:
@@ -513,10 +482,8 @@ func _to_window(gap: float, in_reach: bool = true) -> String:
 	return "Back up level with the guard's window, then press E to hand the guard the run sheet."
 
 
-## The objective from the swap to the loading bay (step 5; its words drafts for the author, S3).
+## The objective from the seal to the loading bay (step 5; C73: no swap; drafts for the author, S3).
 func _to_the_compound() -> Array[String]:
-	if yard != null and bool(yard.call("exiting")) and not bool(yard.call("gate_open")):
-		return ["WAIT FOR THE GATE", "The yard's gate is sliding open."]
 	if bool(compound.call("vehicle_through")):
 		var judge := compound.get("judge") as Node
 		var verdict := String(judge.get("verdict"))
@@ -541,14 +508,14 @@ func _to_the_compound() -> Array[String]:
 		return ["STOP AT THE BOOTH", _to_window(float(compound.call("window_gap")),
 			bool(compound.call("window_in_reach")))]
 	return ["DRIVE TO THE WAREHOUSE COMPOUND",
-		"Out of the yard and east on the valley road; the compound's gate is on the left."]
+		"Out of the shed's yard and east on the valley road; the compound's gate is on the left."]
 
 
 ## Docked at door 3 (step 5): the guards' recognition is the escape's start (step 6, S1), so
 ## stage 3 is saved here.
 func _judged() -> void:
 	var judge := compound.get("judge") as Node
-	if not active or stage != 2 or String(judge.get("verdict")) != "docked":
+	if not active or (stage != 1 and stage != 2) or String(judge.get("verdict")) != "docked":
 		_update_objective()
 		return
 	stage = 3
@@ -556,11 +523,12 @@ func _judged() -> void:
 	var config := start_progress()
 	config.set_value("cargo", "stage", stage)
 	checkpoint_reached.emit(config)
-	_begin_escape()
+	_reset_door_three()
 	_update_objective()
 
 
-## The escape begins (step 6), or begins again: the guards at their starts, the warning unsent.
+## The escape begins (step 6), or begins again: the guards at their starts. The warning is the
+## mission's (C73), so the escape's own is held; Ethan is out of the van, so the van is not a trap.
 func _begin_escape() -> void:
 	if escape == null:
 		escape = Escape.new()
@@ -573,6 +541,8 @@ func _begin_escape() -> void:
 	escape.set("driver", driver)
 	escape.set("area", PackedVector2Array(compound.OUTLINE))
 	escape.call("reset")
+	escape.set("warned", true)
+	escape.set("in_van_catch", false)
 
 
 ## The opening played (step 8): the save no longer asks for it, and Maya's call is to come.
@@ -639,44 +609,81 @@ func _check_end() -> void:
 	drive_completed.emit()
 
 
-func _in_yard(at: Vector3) -> bool:
-	return Rect2(64.0, 132.0, 72.0, 26.0).has_point(Vector2(at.x, at.z))
-
-
-## His van taken back (step 6): the swap undone in the yard, the dark van left at door 3, the
-## escape over, stage 4 saved.
-func _take_van_back() -> void:
-	yard.call("unswap", vehicle, AT_DOOR_THREE)
+## Out of the compound's gate with his keys back (C73): the escape over, stage 4 saved.
+func _drive_out() -> void:
 	if escape != null:
 		escape.queue_free()
 		escape = null
 	stage = 4
-	recovery_pose = IN_THE_BAY
+	recovery_pose = OUTSIDE
 	var config := start_progress()
 	config.set_value("cargo", "stage", stage)
 	checkpoint_reached.emit(config)
 	_update_objective()
 
 
-## The escape's objective (step 6; its words drafts for the author, S3).
-func _escaping() -> Array[String]:
-	if bool(escape.get("outside")):
-		if bool(yard.call("keying")) or (not bool(yard.call("gate_open"))
-				and not bool(yard.call("gate_shut"))):
-			return ["WAIT FOR THE GATE", "The gate is sliding open."]
-		if bool(yard.call("gate_open")) or _in_yard(driver.global_position):
-			return ["TAKE YOUR VAN BACK", "Your van is in the marked bay, the load still sealed "
-				+ "in it: E at its driver's door."]
-		return ["GET BACK TO YOUR VAN", "Round to the container yard's gate by the valley road: "
-			+ "key in the code from the run sheet."]
-	if bool(vehicle.get("occupied")):
-		return ["GET OUT AND RUN",
-			"They have come for the van. Get out before they reach the cab."]
-	if bool(escape.get("warned")):
-		return ["REACH THE CUT IN THE FENCE", "West, where the fence steps round the container "
-			+ "yard. Keep something solid between you and the torches."]
-	return ["GET PAST THE PATROLS",
-		"Stay out of the guards' sight: keep trailers, stacks and walls between you and them."]
+## Door 3's objectives on foot (C73; their words drafts for the author, S3).
+func _door_three() -> Array[String]:
+	var occupied := bool(vehicle.get("occupied"))
+	if not keys_handed_in:
+		if occupied:
+			return ["HAND IN YOUR KEYS",
+				"Get out (E) and take them to the dock office's hatch beside door 3."]
+		return ["HAND IN YOUR KEYS", "At the dock office's hatch beside door 3, as drivers do: E."]
+	if not _texted:
+		return ["WAIT IN THE DRIVERS' ROOM", "Through the door at the west warehouse's corner."]
+	if not keys_taken:
+		return ["TAKE YOUR KEYS", "The board in the office, through the east warehouse's door. "
+			+ "Keep the trailers between you and the torches."]
+	if not occupied:
+		return ["GET BACK TO YOUR VAN", "Door 3."]
+	return ["DRIVE OUT", "The gate's opening."]
+
+
+## Door 3 as he first finds it (C73): keys in his pocket, no warning, no patrols.
+func _reset_door_three() -> void:
+	keys_handed_in = false
+	keys_taken = false
+	_texted = false
+	_room_for = 0.0
+	_caption_left = -1.0
+	_gate_texted = false
+
+
+## Door 3 as time passes (C73): the wait in the drivers' room, the caption, the warning and the
+## patrols; with his keys back in the van, the gate opens; out of it, stage 4.
+func _follow_door_three(delta: float) -> void:
+	if keys_handed_in and not _texted and _caption_left < 0.0 and driver != null \
+			and driver.global_position.distance_to(DRIVERS_ROOM) < ROOM_NEAR:
+		_room_for += delta
+		if _room_for >= WAIT_SECONDS:
+			_caption_left = CAPTION_SECONDS
+			lines_due.emit(CAPTION)
+	if _caption_left >= 0.0 and not _texted:
+		_caption_left -= delta
+		if _caption_left < 0.0:
+			_texted = true
+			text_received.emit(WARNING_SENDER, WARNING)
+			_begin_escape()
+			_update_objective()
+	if keys_taken and bool(vehicle.get("occupied")):
+		if not _gate_texted:
+			_gate_texted = true
+			text_received.emit(WARNING_SENDER, GATE_TEXT)
+			compound.call("let_out")
+		if vehicle.global_position.z > compound.GATE_Z + OUT_PAST:
+			_drive_out()
+
+
+## His keys are in the office (C73): the van can't be driven until he takes them back.
+func keys_away() -> bool:
+	return active and stage == 3 and keys_handed_in and not keys_taken
+
+
+## Where a caught Ethan starts again (C73): the drivers' room once the patrols hunt, else nowhere
+## (the app puts him in the van).
+func retry_on_foot() -> Vector3:
+	return DRIVERS_ROOM if active and stage == 3 and _texted else Vector3.INF
 
 
 ## What a reload puts back that recovering the van does not: docked at door 3, its rear doors
@@ -695,8 +702,18 @@ func _behind_the_van(at: Vector3) -> bool:
 func recover() -> void:
 	vehicle.recover(recovery_pose)
 	restore_place()
-	if stage == 3 and escape != null:
+	if stage != 3:
+		return
+	if escape != null:
 		escape.call("reset")
+	if _texted:
+		keys_taken = false
+		_gate_texted = false
+		if escape != null:
+			escape.set("warned", true)
+			escape.set("in_van_catch", false)
+	else:
+		_reset_door_three()
 
 
 func place_reached() -> String:
@@ -707,11 +724,13 @@ func place_next() -> String:
 	return NEXT[stage]
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if _hand_when_shut and not bool(vehicle.call("rear_doors_busy")):
 		_hand_when_shut = false
 		if not bool(vehicle.get("rear_doors_open")):
 			shed.call("call_dock_hand", vehicle, SEAL_NUMBER)
+	if active and stage == 3:
+		_follow_door_three(delta)
 	if active and stage <= 4:
 		_update_objective()
 	if active and stage == 4:
@@ -721,16 +740,12 @@ func _physics_process(_delta: float) -> void:
 func _update_objective() -> void:
 	var title := ""
 	var detail := "Next: %s." % NEXT[stage].to_lower()
-	if stage == 1 and yard != null:
-		var words := _to_the_yard()
-		title = words[0]
-		detail = words[1]
-	if stage == 2 and compound != null:
+	if (stage == 1 or stage == 2) and compound != null:
 		var words := _to_the_compound()
 		title = words[0]
 		detail = words[1]
-	if stage == 3 and escape != null:
-		var words := _escaping()
+	if stage == 3:
+		var words := _door_three()
 		title = words[0]
 		detail = words[1]
 	if stage == 4:
