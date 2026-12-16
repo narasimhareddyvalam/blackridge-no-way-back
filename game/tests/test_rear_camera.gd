@@ -58,6 +58,7 @@ func _run() -> void:
 	await process_frame
 	await _key(KEY_ENTER)
 	await _seconds(1.0)
+	_app.call("set_view", "first")
 	_van.call("recover", Transform3D(Basis(Vector3.UP, PI), COURT))
 	await _seconds(1.0)
 	await _shift()

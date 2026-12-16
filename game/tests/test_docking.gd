@@ -69,6 +69,7 @@ func _run() -> void:
 	await process_frame
 	await _key(KEY_ENTER)
 	await _seconds(1.0)
+	_app.call("set_view", "first")
 	_bay = _app.get_node("IndustrialLoop").get("transfer_shed").get("bay_nine")
 	await _place(START_GAP, 0.0)
 	await _key(KEY_Q)

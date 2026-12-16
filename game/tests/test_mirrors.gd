@@ -40,6 +40,7 @@ func _run() -> void:
 	_presentation = _van.get_node("VanPresentation")
 	await process_frame
 	_app.call("_resume")
+	_app.call("set_view", "first")
 	await _ticks(5)
 	_check_fit()
 	await _check_layers()

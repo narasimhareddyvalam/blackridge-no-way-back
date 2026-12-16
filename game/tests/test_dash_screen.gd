@@ -45,6 +45,7 @@ func _run() -> void:
 	_road = _app.get_node("IndustrialLoop").get("road")
 	await process_frame
 	_app.call("_resume")
+	_app.call("set_view", "first")
 	_nav = _presentation.get("navigation")
 	await _seconds(0.5)
 	_check_fit()

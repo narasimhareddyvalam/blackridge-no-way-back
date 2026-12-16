@@ -486,7 +486,7 @@ func _check_continue() -> void:
 	var music := (_app.get("_audio").get("_music") as AudioStreamPlayer).playing
 	var off := Vector2(_van.global_position.x - pose.origin.x,
 		_van.global_position.z - pose.origin.z).length()
-	_check(bool(_van.get("occupied")) and not driver.visible and _objective() == "DRIVE."
+	_check(bool(_van.get("occupied")) and bool(driver.get("riding")) and _objective() == "DRIVE."
 		and not music and off < 0.05,
 		"Continuing the drive after the hit starts in the van at that checkpoint, held on the "
 		+ "brake (%.2f m from it after 1 s): DRIVE., and no music" % off)

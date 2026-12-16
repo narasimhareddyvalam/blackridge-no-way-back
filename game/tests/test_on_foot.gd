@@ -411,7 +411,7 @@ func _check_boarding() -> void:
 		% lamp_lit)
 	_check(guide_hidden, "The guide to the van hides while he gets in")
 	await process_frame
-	_check(_van.occupied and not _driver.visible
+	_check(_van.occupied and bool(_driver.get("riding"))
 		and root.get_viewport().get_camera_3d() == _van.call("get_camera"),
 		"After the cut the player sits in the driver's seat (%.1f s)" % waited)
 	_check(is_zero_approx(float(_van.driver_door)) and is_zero_approx(door.rotation.y),

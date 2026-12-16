@@ -153,9 +153,10 @@ func _boarding() -> void:
 	check("T7 E by the van boards him playing EnterVan (clips while boarding %s)" % [clips.keys()],
 		boarded and clips.has("EnterVan"))
 	await _frames(5)
-	check("T8 boarding over: seated, Ethan hidden, inactive (%s, %s, %s)" % [
-		_van.get("occupied"), _driver.visible, _driver.get("active")],
-		bool(_van.get("occupied")) and not _driver.visible and not bool(_driver.get("active")))
+	check("T8 boarding over: seated at the wheel, inactive (%s, %s, %s)" % [
+		_van.get("occupied"), _driver.get("riding"), _driver.get("active")],
+		bool(_van.get("occupied")) and bool(_driver.get("riding"))
+		and not bool(_driver.get("active")))
 
 
 func _clip() -> String:
