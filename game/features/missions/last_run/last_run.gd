@@ -777,7 +777,7 @@ func wants_interact() -> bool:
 		return absf(float(vehicle.get("speed"))) < STOPPED and not bool(airfield.call(
 			"service_open")) and Vector2(vehicle.global_position.x - gate.x,
 			vehicle.global_position.z - gate.z).length() < AT_SERVICE
-	return _title in ["CHECK THE PHONE", "LISTEN TO THE RECORDING"] \
+	return _title in ["CHECK THE PHONE", "FIND WHAT'S BUZZING"] \
 		and absf(float(vehicle.get("speed"))) < STOPPED
 
 
@@ -785,8 +785,8 @@ func interact_label() -> String:
 	match _title:
 		"CHECK THE PHONE":
 			return "Check the phone"
-		"LISTEN TO THE RECORDING":
-			return "Listen to the recording"
+		"FIND WHAT'S BUZZING":
+			return "Find what's buzzing"
 		"THE SERVICE GATE":
 			return "Key in Maya's code"
 	return ""
@@ -804,7 +804,7 @@ func interact() -> String:
 		checkpoint_reached.emit(reached)
 		_update_objective()
 		return "Two, four, one, seven. The gate rolls aside."
-	if _title == "LISTEN TO THE RECORDING":
+	if _title == "FIND WHAT'S BUZZING":
 		paper_shown.emit(Scenes.RECORDING)
 		story = "viewpoint"
 		_stand_maya(viewpoint_meeting, true)
@@ -917,8 +917,8 @@ func _update_objective() -> void:
 				title = "MAYA"
 				detail = ""
 			"recording":
-				title = "LISTEN TO THE RECORDING"
-				detail = "Maya's phone, on the passenger seat where she left it."
+				title = "FIND WHAT'S BUZZING"
+				detail = "Under the passenger seat, where she leaned in at the depot: E."
 			"viewpoint", "reconciliation":
 				title = "MEET MAYA AT THE VIEWPOINT"
 				detail = "Up the hill road to the viewpoint, where she asked to meet."

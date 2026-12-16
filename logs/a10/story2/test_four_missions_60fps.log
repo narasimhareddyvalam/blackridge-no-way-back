@@ -4,7 +4,7 @@ PASS: M1: Mission 3's start plays Dead Freight's opening (THE NEXT NIGHT | BLACK
 PASS: M2: past the confrontation, the heading reads LAST RUN (LAST RUN)
 PASS: M3: the confrontation's cards name Last Run after TWO DAYS LATER (["TWO DAYS LATER BLACKRIDGE", "LAST RUN MISSION FOUR"])
 FOUR MISSIONS RESULT: 3/3 passed; 0 failed
-WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
