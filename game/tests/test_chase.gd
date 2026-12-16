@@ -2,8 +2,8 @@ extends SceneTree
 ## Rework Plan C, Part 3, task 3 (spec §6.2 steps 15-17, §9.2, §9.3): Mission 2's chase. On
 ## Mission 2's stage 3 save, his keys taken, Ethan in the van and the van out of the gate
 ## (stage 4):
-## X1 two SUVs come out of the compound behind it, lit, high beams on; LOSE THEM: "West on the
-##    valley road to the Hill Road, and up the switchbacks."; HEALTH shows, the other meters don't.
+## X1 two SUVs on the valley road behind it, lit, high beams on; LOSE THEM: "West on the valley
+##    road to the Hill Road, and up the switchbacks."; HEALTH shows, the other meters don't.
 ## X2 a shot through the cab's glass costs 20 health and the HUD shows it; a shot into the body
 ##    costs none; both leave holes.
 ## X3 at 0 health, a fade, then the van at the gate with health 100, its holes cleared, two SUVs
@@ -16,6 +16,15 @@ extends SceneTree
 ##    and fires, and GO DARK stays.
 ## X6 the title and Continue at stage 4 leave no SUV behind and start one chase from the gate.
 ## X7 with the poster read, the chase's SUVs are gone.
+## (Plan C part 3's final review:)
+## X5 also: stopped dark in the road's middle at the viewpoint, the SUV stops behind without
+##    touching him and finds him, GO DARK staying; the GO DARK marker stands on the lay-by's edge.
+## X8 driven out of the gate in the lane a van really uses (x 201), then west: both SUVs chase it
+##    west, not lost, not spun out before the gas station.
+## X9 holes on the van before the title are gone after Continue (and a windshield hit stars it
+##    again), and after a New game.
+## X10 on Continue at stage 4 no SUV stands in the yard behind the shut gate.
+## X11 the lead's real shots from alongside star the windshield.
 ## The shots and placements here go through the mission's own pursuers (their aim and driving are
 ## test_pursuer.gd's).
 
@@ -67,7 +76,11 @@ func _run() -> void:
 	await _x4()
 	await _x5()
 	await _x6()
+	await _x10()
 	await _x7()
+	await _x8()
+	await _x11()
+	await _x9()
 	_finish()
 
 
@@ -171,17 +184,28 @@ func _x4() -> void:
 func _x5() -> void:
 	var dark := await _at_viewpoint(false)
 	var lit := await _at_viewpoint(true)
-	_check(dark[0] and dark[1] and lit[0] and lit[1], ("X5: stopped dark at the viewpoint the SUV "
-		+ "passed on high beams (%s) and PULL OVER followed (%s); lit, it stopped behind and "
-		+ "fired (%s), GO DARK staying (%s)") % [dark[0], dark[1], lit[0], lit[1]])
+	var middle := await _at_viewpoint(false, 0.0)
+	var marker: Vector3 = _cargo.call("objective_target")
+	var points: PackedVector3Array = _road.points
+	var down := Basis.looking_at(points[403] - points[405], Vector3.UP)
+	var layby := points[404] - down.x * 4.0
+	var on_edge := Vector2(marker.x - layby.x, marker.z - layby.z).length() < 1.5
+	_check(dark[0] and dark[1] and lit[0] and lit[1] and middle[0] and middle[1] and on_edge, (
+		"X5: stopped dark on the viewpoint's lay-by the SUV passed on high beams (%s) and PULL "
+		+ "OVER followed (%s); lit, it stopped behind and fired (%s), GO DARK staying (%s); dark "
+		+ "in the road's middle it stopped short and found him (%s), GO DARK staying (%s); the "
+		+ "marker on the lay-by (%s)") % [dark[0], dark[1], lit[0], lit[1], middle[0], middle[1],
+		on_edge])
 
 
-## The van stopped at the viewpoint (on its widened bend's outer edge), lights `lit`, the chase's
-## second SUV 80 m back up the road coming down, the first out; [passed or fired, the objective].
-func _at_viewpoint(lit: bool) -> Array:
+## The van stopped at the viewpoint, `side` m right of the road's middle (its lay-by's outer edge
+## by default), lights `lit`, the chase's second SUV 80 m back up the road coming down, the first
+## out; [passed (dark on the lay-by) or stopped short and fired (lit, or in the road), the
+## objective right].
+func _at_viewpoint(lit: bool, side: float = -4.0) -> Array:
 	_cargo.call("retry_chase")
 	await _frames(5)
-	_rail_side = -4.0
+	_rail_side = side
 	_set_rail(404.0, -1, 0.0, lit)
 	var lead: Node = _chasers()[0]
 	var tail: Node = _chasers()[1]
@@ -195,15 +219,18 @@ func _at_viewpoint(lit: bool) -> Array:
 		fired[0] = true)
 	var passed := false
 	var high := false
+	var least := INF
 	var time := 0.0
 	while time < 20.0 and is_instance_valid(tail):
+		var suv := tail.get("suv") as Node3D
 		passed = passed or float(tail.get("distance")) < 404.0 * SPACING - 10.0
-		high = high or bool((tail.get("suv") as Node3D).get("high_beams"))
+		high = high or bool(suv.get("high_beams"))
+		least = minf(least, suv.global_position.distance_to(_van.global_position) - 2.85 - 3.01)
 		await physics_frame
 		time += 1.0 / 60.0
 	_rail_side = LANE
-	if lit:
-		return [fired[0] and not passed, _objective() == "GO DARK"]
+	if lit or side > -3.0:
+		return [fired[0] and not passed and least >= 1.0, _objective() == "GO DARK"]
 	return [passed and high, _objective() == "PULL OVER AT THE BUS STOP"]
 
 
@@ -241,7 +268,13 @@ func _x7() -> void:
 	_check(count == 0 and _chasers().is_empty(), "X7: with the poster read, %d SUVs left" % count)
 
 
-func _out_of_the_gate() -> void:
+func _out_of_the_gate(out_at: Transform3D = OUTSIDE) -> void:
+	if _app != null:
+		_rail = -1.0
+		physics_frame.disconnect(_tick)
+		_app.queue_free()
+		await process_frame
+		await process_frame
 	var file := FileAccess.open(_scratch, FileAccess.WRITE)
 	file.store_string(STAGE_THREE)
 	file.close()
@@ -262,7 +295,7 @@ func _out_of_the_gate() -> void:
 	_cargo.set("_texted", true)
 	_app.call("_enter_van")
 	_van.set("held", true)
-	_van.call("recover", OUTSIDE)
+	_van.call("recover", out_at)
 	await _until(func() -> bool: return int(_cargo.get("stage")) == 4, 6.0)
 
 
@@ -356,3 +389,82 @@ func _finish() -> void:
 		if FileAccess.file_exists(_scratch + suffix):
 			DirAccess.remove_absolute(_scratch + suffix)
 	quit(1 if _failures > 0 else 0)
+
+func _x8() -> void:
+	await _out_of_the_gate(Transform3D(Basis(Vector3.UP, PI), Vector3(201.0, 0.1, 152.5)))
+	_set_rail(1259.0, -1, 14.0, true)
+	await _seconds(10.0)
+	var west := _chasers().size() == 2
+	for chaser in _chasers():
+		west = west and not bool(chaser.get("lost")) and not bool(chaser.get("out")) \
+			and (chaser.get("suv") as Node3D).global_position.distance_to(
+			_van.global_position) < 40.0
+	_check(west and _objective() == "LOSE THEM", ("X8: out of the gate at x 201, then west: both "
+		+ "SUVs within 40 m, chasing, neither lost nor spun out (%s); %s") % [west, _objective()])
+
+
+func _x9() -> void:
+	var look := _van.get_node("VanPresentation")
+	_cargo.call("retry_chase")
+	await _frames(5)
+	_rail = -1.0
+	var glass := look.get("_windshield") as Node3D
+	look.call("add_hole", _van.global_transform * Vector3(-1.0, 1.0, 1.0),
+		_van.global_basis * Vector3(-1.0, 0.0, 0.0), false)
+	look.call("add_hole", glass.global_position, -_van.global_basis.z, true)
+	var before := int(look.call("holes"))
+	_app.call("_back_to_title")
+	await _frames(5)
+	_app.call("_begin")
+	await _frames(5)
+	var after_continue := int(look.call("holes"))
+	look.call("add_hole", glass.global_position, -_van.global_basis.z, true)
+	var starred_again := float((look.call("crack_state") as Dictionary).get("amount", 0.0)) > 0.0
+	look.call("add_hole", _van.global_transform * Vector3(-1.0, 1.0, 1.0),
+		_van.global_basis * Vector3(-1.0, 0.0, 0.0), false)
+	_app.call("_back_to_title")
+	await _frames(5)
+	_app.call("_new_drive")
+	await _seconds(1.0)
+	var after_new := int(look.call("holes"))
+	_check(before >= 1 and after_continue == 0 and starred_again and after_new == 0, ("X9: holes "
+		+ "%d before the title, %d after Continue, a windshield hit stars it again (%s); %d after "
+		+ "a New game") % [before, after_continue, starred_again, after_new])
+
+
+func _x10() -> void:
+	_cargo.call("retry_chase")
+	await _frames(5)
+	_rail = -1.0
+	_app.call("_back_to_title")
+	await _frames(5)
+	_app.call("_begin")
+	var inside := 0
+	var time := 0.0
+	while time < 4.0:
+		for chaser in _chasers():
+			var at := (chaser.get("suv") as Node3D).global_position
+			if at.z < 147.0 and absf(at.x - 200.0) < 30.0:
+				inside += 1
+		await physics_frame
+		time += 1.0 / 60.0
+	_check(inside == 0, "X10: on Continue, no SUV in the yard behind the gate (%d frames)" % [
+		inside])
+
+
+func _x11() -> void:
+	var look := _van.get_node("VanPresentation")
+	_cargo.call("retry_chase")
+	await _frames(5)
+	look.call("clear_holes")
+	_top_up = true
+	_set_rail(1258.0, -1, 14.0, true)
+	var starred := false
+	var time := 0.0
+	while time < 24.0 and not starred:
+		starred = float((look.call("crack_state") as Dictionary).get("amount", 0.0)) > 0.0
+		await physics_frame
+		time += 1.0 / 60.0
+	_top_up = false
+	_rail = -1.0
+	_check(starred, "X11: the lead's shots from alongside starred the windshield (%s)" % starred)

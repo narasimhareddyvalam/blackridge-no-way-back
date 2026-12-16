@@ -5,7 +5,8 @@ extends SceneTree
 ## set behind it:
 ## P1 after 10 s at 15 m/s west, the SUV is on the road (within its half width of the middle, its
 ##    height within 0.3 m of the road's) and behind the van by its gap ± 6 m; the van stopped, it
-##    stops behind, never nearer than 4 m.
+##    stops behind, never nearer than 1 m bumper to bumper (Plan C part 3's review: 4 m centre to
+##    centre let the bodies overlap).
 ## P2 through a hairpin a low-grip SUV falls back (its gap grows by more than 15 m) while a
 ##    high-grip one keeps within 10 m of its gap.
 ## P3 lit, 40 m ahead, it sees the van; dark and moving, 40 m ahead, it doesn't, but within 20 m
@@ -19,6 +20,17 @@ extends SceneTree
 ##    middle by more than its half width; `out`, and it fires no more.
 ## P6 set up at the compound's gate (off the road), it reaches the road at the driveway's mouth
 ##    within 6 s and follows from there.
+## (Plan C part 3's final review:)
+## P7 a van stopped dark in its lane, unseen until near, it stops 1 m or more short of; a van
+##    backing towards it, it backs off, never within 1 m.
+## P8 the van, lit, turning round and driving back past it, it turns round within 4 s and follows,
+##    not lost; a spin-out set at a sample it never crosses doesn't happen.
+## P9 the van, lit, stopping dark in plain sight in its lane: it isn't lost, and stops 1 m or more
+##    short of it.
+## P10 two of them after one van keep 1 m or more apart, and the second sees the van past the
+##    first.
+## P11 pulling alongside it keeps 0.3 m or more clear of the van's side; where the road has no
+##    room beside the van, it doesn't.
 
 const PURSUER := "res://features/vehicles/scripted_suv/pursuer.gd"
 const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
@@ -55,7 +67,7 @@ func _check(condition: bool, description: String) -> void:
 func _run() -> void:
 	create_timer(600.0, true, false, true).timeout.connect(_timeout)
 	if not ResourceLoader.exists(PURSUER):
-		for label in ["P1", "P2", "P3", "P4", "P5", "P6"]:
+		for label in ["P1", "P2", "P3", "P4", "P5", "P6", "P7", "P8", "P9", "P10", "P11"]:
 			_check(false, "%s: there is no pursuer (%s)" % [label, PURSUER])
 		_finish()
 		return
@@ -66,6 +78,11 @@ func _run() -> void:
 	await _p4()
 	await _p5()
 	await _p6()
+	await _p7()
+	await _p8()
+	await _p9()
+	await _p10()
+	await _p11()
 	_finish()
 
 
@@ -80,13 +97,13 @@ func _p1() -> void:
 	var nearest := INF
 	var time := 0.0
 	while time < 4.0:
-		nearest = minf(nearest, suv.global_position.distance_to(_van.global_position))
+		nearest = minf(nearest, _bumper(suv))
 		await physics_frame
 		time += 1.0 / 60.0
-	_check(on_road.is_empty() and absf(gap - 16.0) <= 6.0 and nearest >= 4.0, ("P1: after 10 s "
+	_check(on_road.is_empty() and absf(gap - 16.0) <= 6.0 and nearest >= 1.0, ("P1: after 10 s "
 		+ "west the SUV is on the road (%s), %.1f m behind (gap 16 ± 6); the van stopped, it "
-		+ "comes no nearer than %.1f m") % [on_road if not on_road.is_empty() else "yes", gap,
-		nearest])
+		+ "comes no nearer than %.1f m bumper to bumper") % [on_road if not on_road.is_empty()
+		else "yes", gap, nearest])
 	await _clear()
 
 
@@ -398,3 +415,133 @@ func _timeout() -> void:
 func _finish() -> void:
 	print("PURSUER RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks, _failures])
 	quit(1 if _failures > 0 else 0)
+
+func _p7() -> void:
+	_set_rail(1180.0, -1, 0.0, false)
+	var chaser := _add(_road_transform(1230.0, -1), 16.0, 6.0, 71)
+	var suv := chaser.get("suv") as Node3D
+	var still := INF
+	var time := 0.0
+	while time < 14.0:
+		still = minf(still, _bumper(suv))
+		await physics_frame
+		time += 1.0 / 60.0
+	_van.set("headlights_on", true)
+	_rail_speed = -3.0
+	var backing := INF
+	time = 0.0
+	while time < 5.0:
+		backing = minf(backing, _bumper(suv))
+		await physics_frame
+		time += 1.0 / 60.0
+	_check(still >= 1.0 and backing >= 1.0, ("P7: a van stopped dark in its lane: at least %.1f m "
+		+ "bumper to bumper; the van backing towards it: at least %.1f m") % [still, backing])
+	await _clear()
+
+
+func _p8() -> void:
+	_set_rail(1200.0, -1, 12.0, true)
+	var chaser := _add(_road_transform(1212.0, -1), 16.0, 6.0, 81)
+	chaser.call("spin_out_at", 1150)
+	var suv := chaser.get("suv") as Node3D
+	await _seconds(4.0)
+	_set_rail(_rail, 1, 12.0, true)
+	var start := float(chaser.get("distance"))
+	var turned := -1.0
+	var time := 0.0
+	while time < 12.0:
+		if turned < 0.0 and float(chaser.get("distance")) > start + 2.0:
+			turned = time
+		await physics_frame
+		time += 1.0 / 60.0
+	var gap := _gap(suv)
+	_check(turned >= 0.0 and turned <= 4.0 + 4.0 and not bool(chaser.get("lost"))
+		and not bool(chaser.get("out")) and gap < 40.0, ("P8: the van turned round past it: it "
+		+ "turned and followed after %.1f s, lost (%s), spun out (%s), %.0f m behind") % [turned,
+		chaser.get("lost"), chaser.get("out"), gap])
+	await _clear()
+
+
+func _p9() -> void:
+	_set_rail(1200.0, -1, 12.0, true)
+	var chaser := _add(_road_transform(1212.0, -1), 16.0, 6.0, 91)
+	var suv := chaser.get("suv") as Node3D
+	await _seconds(4.0)
+	_rail_speed = 0.0
+	_van.set("headlights_on", false)
+	var least := INF
+	var time := 0.0
+	while time < 10.0:
+		least = minf(least, _bumper(suv))
+		await physics_frame
+		time += 1.0 / 60.0
+	_check(not bool(chaser.get("lost")) and least >= 1.0, ("P9: lit, then stopped dark in plain "
+		+ "sight: lost (%s), at least %.1f m bumper to bumper") % [chaser.get("lost"), least])
+	await _clear()
+
+
+func _p10() -> void:
+	_set_rail(1240.0, -1, 14.0, true)
+	var lead := _add(_road_transform(1250.0, -1), 12.0, 8.0, 101)
+	var tail := _add(_road_transform(1258.0, -1), 12.0, 8.0, 102)
+	if lead.has_method("ignore"):
+		lead.call("ignore", tail.get("suv"))
+		tail.call("ignore", lead.get("suv"))
+	var front := lead.get("suv") as Node3D
+	var back := tail.get("suv") as Node3D
+	var least := INF
+	var seen := 0
+	var frames := 0
+	var time := 0.0
+	while time < 15.0:
+		least = minf(least, front.global_position.distance_to(back.global_position) - 5.7)
+		frames += 1
+		seen += 1 if bool(tail.call("sees")) else 0
+		await physics_frame
+		time += 1.0 / 60.0
+	var share := float(seen) / maxf(frames, 1.0)
+	_check(least >= 1.0 and share >= 0.95, ("P10: two after one van: at least %.1f m apart "
+		+ "bumper to bumper; the second sees the van %.0f%% of the time") % [least, share * 100.0])
+	await _clear()
+
+
+func _p11() -> void:
+	_set_rail(1240.0, -1, 14.0, true)
+	var beside := _add(_road_transform(1252.0, -1), 16.0, 8.0, 111)
+	beside.set("pulls_alongside", true)
+	var suv := beside.get("suv") as Node3D
+	var clear := INF
+	var went := false
+	var time := 0.0
+	while time < 16.0:
+		var local := _van.global_transform.affine_inverse() * suv.global_position
+		if absf(local.z) < 3.01 + 2.85:
+			clear = minf(clear, absf(local.x) - 2.02)
+		went = went or bool(beside.get("_alongside"))
+		await physics_frame
+		time += 1.0 / 60.0
+	await _clear()
+	_rail_side = 0.0
+	_set_rail(1240.0, -1, 14.0, true)
+	var tight := _add(_road_transform(1252.0, -1), 16.0, 8.0, 112)
+	tight.set("pulls_alongside", true)
+	var tight_suv := tight.get("suv") as Node3D
+	var tight_clear := INF
+	time = 0.0
+	while time < 14.0:
+		var local := _van.global_transform.affine_inverse() * tight_suv.global_position
+		if absf(local.z) < 3.01 + 2.85:
+			tight_clear = minf(tight_clear, absf(local.x) - 2.02)
+		await physics_frame
+		time += 1.0 / 60.0
+	_rail_side = LANE
+	_check(went and clear >= 0.3 and tight_clear >= 0.3, ("P11: alongside (%s) at least %.2f m "
+		+ "clear of the van's side; with the van in the road's middle at least %.2f m") % [went,
+		clear, tight_clear])
+	await _clear()
+
+
+## How far apart the SUV's front and the van's nearer end are (m): their centres' distance less
+## the SUV's half length (2.85) and the van's box behind its middle (3.01).
+func _bumper(suv: Node3D) -> float:
+	return suv.global_position.distance_to(_van.global_position) - 2.85 - 3.01

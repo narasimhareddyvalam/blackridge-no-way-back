@@ -121,15 +121,15 @@ const WARNING := "They saw you. Get out. Your keys are on the board in the offic
 const GATE_TEXT := "Gate's opening. Go."
 ## Out of the compound's gate on its driveway, facing the valley road: stage 4's place.
 const OUTSIDE := Transform3D(Basis(Vector3.UP, PI), Vector3(198.75, 0.1, 160.0))
-## The chase (spec §6.2 step 16, §9.2; rework Plan C part 3): the two SUVs' starts in the yard
-## behind the gate, their gaps and grips (the second can't hold the hairpins) and seeds; the road
-## sample where the first spins out (the gas station); his health and what a shot through the
-## cab's glass costs (as the hangar's); how long a lost SUV drives on before it's taken away.
+## The chase (spec §6.2 step 16, §9.2; rework Plan C part 3): the two SUVs' starts, waiting on the
+## valley road just east of the compound's driveway (road samples; they never cross the gate),
+## their gaps and grips (the second can't hold the hairpins) and seeds; the road sample where the
+## first spins out (the gas station); his health and what a shot through the cab's glass costs (as
+## the hangar's); how long a lost SUV drives on before it's taken away; the viewpoint's lay-by,
+## its road sample and how far its outer edge lies off the road's middle.
 const Pursuer = preload("res://features/vehicles/scripted_suv/pursuer.gd")
 const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
-const CHASE_STARTS: Array[Transform3D] = [
-	Transform3D(Basis(Vector3.UP, PI), Vector3(200.0, 0.1, 138.0)),
-	Transform3D(Basis(Vector3.UP, PI), Vector3(200.0, 0.1, 130.0))]
+const CHASE_SAMPLES := Vector2i(1266, 1276)
 const CHASE_GAPS := Vector2(16.0, 28.0)
 const CHASE_GRIPS := Vector2(8.0, 3.0)
 const CHASE_SEEDS := Vector2i(4801, 4802)
@@ -137,6 +137,8 @@ const SPIN_SAMPLE := 1168
 const HEALTH := 100.0
 const GLASS_DAMAGE := 20.0
 const GONE_AFTER := 12.0
+const LAYBY_SAMPLE := 404
+const LAYBY_OFF := 4.0
 const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
@@ -249,6 +251,7 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	_shown = ""
 	chase_health = HEALTH
 	_down = false
+	(vehicle.get_node("VanPresentation") as Node).call("clear_holes")
 	_end_chase()
 	if stage == 4:
 		_start_chase()
@@ -325,7 +328,7 @@ func objective_target() -> Vector3:
 		"DRIVE OUT":
 			return Vector3(compound.GATE_X, 1.5, compound.GATE_Z)
 		"LOSE THEM", "GO DARK":
-			return VIEWPOINT + Vector3.UP * 1.5
+			return _layby() + Vector3.UP * 1.5
 		"PULL OVER AT THE BUS STOP", "LOOK AT THE POSTER":
 			return shelter + Vector3.UP * 1.5 if shelter != Vector3.INF else Vector3.INF
 		"DRIVE TO THE WAREHOUSE COMPOUND", "STOP AT THE BOOTH":
@@ -628,7 +631,7 @@ func _losing_them() -> Array[String]:
 			return ["LOOK AT THE POSTER", "Press E."]
 		return ["PULL OVER AT THE BUS STOP", "Over the pass and down to the crossing's shelter."]
 	if vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR:
-		return ["GO DARK", "Pull into the viewpoint and switch your lights off (L)."]
+		return ["GO DARK", "Pull off onto the viewpoint's lay-by and switch your lights off (L)."]
 	return ["LOSE THEM", "West on the valley road to the Hill Road, and up the switchbacks."]
 
 
@@ -904,12 +907,31 @@ func _start_chase() -> void:
 		var chaser := Pursuer.new()
 		chaser.name = "Pursuer%d" % (index + 1)
 		add_child(chaser)
-		chaser.call("setup", suv, road, vehicle, CHASE_STARTS[index], CHASE_GAPS[index],
-			CHASE_GRIPS[index], CHASE_SEEDS[index])
+		chaser.call("setup", suv, road, vehicle, _waiting_at(CHASE_SAMPLES[index]),
+			CHASE_GAPS[index], CHASE_GRIPS[index], CHASE_SEEDS[index])
 		chaser.connect("fired", _hit)
 		pursuers.append(chaser)
 	pursuers[0].set("pulls_alongside", true)
 	pursuers[0].call("spin_out_at", SPIN_SAMPLE)
+	pursuers[0].call("ignore", pursuers[1].get("suv"))
+	pursuers[1].call("ignore", pursuers[0].get("suv"))
+
+
+## A chasing SUV waiting on the valley road at road sample `index`, facing west, in its lane.
+func _waiting_at(index: int) -> Transform3D:
+	var points: PackedVector3Array = road.points
+	var basis := Basis.looking_at(points[index - 1] - points[index + 1], Vector3.UP)
+	return Transform3D(basis, points[index] + basis.x * 1.4)
+
+
+## The viewpoint's lay-by: its outer edge off the road's middle (where a van pulled off is out of
+## a passing SUV's lane), or the viewpoint itself without the road.
+func _layby() -> Vector3:
+	if road == null:
+		return VIEWPOINT
+	var points: PackedVector3Array = road.points
+	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
+	return points[LAYBY_SAMPLE] - down.x * LAYBY_OFF
 
 
 func _end_chase() -> void:

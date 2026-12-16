@@ -845,6 +845,7 @@ func _restart() -> void:
 	_cancel_boarding()
 	var presentation := van.get_node("VanPresentation")
 	presentation.clear_crack()
+	van.get_node("VanPresentation").call("clear_holes")
 	presentation.look_target_node = null
 	_lines_token += 1
 	hud.clear_subtitle()

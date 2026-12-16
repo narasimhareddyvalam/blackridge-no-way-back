@@ -2,40 +2,60 @@ extends Node
 ## A chasing SUV's driver (spec §9.2, the SUVs' pursuit; rework Plan C part 3), the one writer of
 ## its SUV's place. It drives the SUV along the ghat road (its points, with their height) as the
 ## oncoming van drives its own: a distance along the road, a lane, a speed capped on bends by its
-## grip, so a low-grip SUV can't hold a hairpin. It follows the van's place on the road whichever
-## way the van goes, holding its gap behind; with `pulls_alongside` it closes up beside the cab on
-## a straight to shoot through the glass, then drops back.
+## grip, so a low-grip SUV can't hold a hairpin. It follows the van along the road whichever way
+## the van goes, turning round when the van has gone back past it, and holds its gap behind; with
+## `pulls_alongside` it closes up beside the cab on a straight where the road has room, clear of
+## the van's side, to shoot through the glass, then drops back. Bumper to bumper it keeps BUMPER
+## from the van and from the other SUVs it's told of, braking on its stopping distance, and backs
+## off a van that backs towards it.
 ## It sees the van, never through cover: lit, within SIGHT_LIT (and its headlights' glow round a
-## bend within SIGHT_GLOW); dark and moving, within SIGHT_DARK; dark and stopped, only beside it.
-## While it can't see the van it drives on, expecting it ahead; passing the van's place by
-## LOST_PAST without seeing it, it has lost the van (once) and drives on. In sight and in range its
-## man fires from the window: a flash, a shot, and a hit on the van's body or the cab's glass,
-## reported (the mission owns health and its marks).
-## Started off the road (the compound's gate), it first drives straight onto it. A spin-out sends
-## it off the road past a set sample, stopped.
+## bend within SIGHT_GLOW); dark and moving, within SIGHT_DARK; dark and stopped, only beside it;
+## and any van standing in its own lane within BEAM_REACH, lit by its own lights. It remembers
+## where it last saw the van for MEMORY seconds, and for as long as it's near where it saw the van
+## stop, so switching off in plain sight doesn't lose them. Not knowing where the van is, it drives
+## on, expecting it ahead; passing the van's place by LOST_PAST without knowing it, it has lost the
+## van (once) and drives on. In sight and in range its man fires from the window: a flash, a shot,
+## and a hit on the van's body or the cab's glass, reported (the mission owns health and marks).
+## Started off the road, it first drives straight onto it. A spin-out sends it off the road where
+## it crosses a set sample, stopped.
 
 signal fired(at: Vector3, normal: Vector3, glass: bool)
 signal lost_van
 
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 const SPACING := 2.0
-## Its top speed, pull and braking (m/s, m/s²); how far ahead it reads a bend.
+## Its top speed, pull, braking and backing (m/s, m/s²); how far ahead it reads a bend.
 const CRUISE := 30.0
 const ACCEL := 5.0
-const BRAKE := 10.0
+const BRAKE := 9.0
+const REVERSE := 3.0
 const LOOK_AHEAD := 24.0
 ## Its lane off the road's middle (right of its way), and how fast it changes lanes.
 const LANE := 1.4
 const LANE_RATE := 3.0
-## Never nearer the van in its lane than this; how hard it closes on its place.
-const NEAREST := 4.0
+## The bodies (m): its half length and width (a 2015 Suburban's); the van's box ahead of and behind
+## its middle, and its half width; nearer than PASSING side to side they can't pass (it's in its
+## lane); the gap it keeps bumper to bumper; how hard it closes on its place.
+const HALF_LENGTH := 2.85
+const HALF_WIDTH := 1.02
+const VAN_FRONT := 2.52
+const VAN_REAR := 3.01
+const VAN_HALF_WIDTH := 1.0
+const PASSING := 2.25
+const BUMPER := 2.0
 const CLOSE_RATE := 0.8
-## What it sees (m), and what counts as moving (m/s).
+## What it sees (m), what counts as moving (m/s), how long it remembers (s) and how near the place
+## it saw the van stop it keeps remembering it (m).
 const SIGHT_LIT := 80.0
 const SIGHT_GLOW := 30.0
 const SIGHT_DARK := 25.0
 const SIGHT_STOPPED := 4.0
+const BEAM_REACH := 30.0
 const MOVING := 1.0
+const MEMORY := 4.0
+const REMEMBER_REACH := 40.0
+## The van behind it, known and going the other way, this long (s): it turns round.
+const TURN_AFTER := 1.5
 const LOST_PAST := 20.0
 ## Further than this from the road sample found near its last, the van has jumped.
 const JUMPED := 25.0
@@ -45,11 +65,16 @@ const FIRE_RANGE := 35.0
 const FIRE_EVERY := Vector2(0.9, 1.6)
 const MISS := 0.35
 const WINDOW := Vector3(0.95, 1.45, -0.6)
-## Pulling alongside: only on a straight (a bend cap above STRAIGHT), for ALONGSIDE_FOR seconds,
-## then back behind for at least BACK_FOR.
+## Pulling alongside: only on a straight (a bend cap above STRAIGHT), for ALONGSIDE_FOR seconds
+## level with the cab (given up after ALONGSIDE_MAX), then back behind for at least BACK_FOR;
+## ALONGSIDE_CLEAR between the bodies' sides, closing on the cab at no more than
+## ALONGSIDE_CLOSING (m/s) faster than the van; back in its lane only once clear behind the van.
 const STRAIGHT := 18.0
-const ALONGSIDE_FOR := 5.0
+const ALONGSIDE_FOR := 4.0
+const ALONGSIDE_MAX := 12.0
 const BACK_FOR := 5.0
+const ALONGSIDE_CLEAR := 0.35
+const ALONGSIDE_CLOSING := 4.0
 ## Driving onto the road; the spin-out (seconds, turns, metres slid off its lane).
 const JOIN_SPEED := 9.0
 const SPIN_SECONDS := 2.0
@@ -71,6 +96,7 @@ var _dir := -1
 var _lane := LANE
 var _fire_in := 1.0
 var _spin_at := -1
+var _spin_side := 0.0
 var _spin_t := -1.0
 var _spin_yaw := 0.0
 var _spin_speed := 0.0
@@ -79,10 +105,18 @@ var _joining := false
 var _join_to := Vector3.ZERO
 var _van_index := 0
 var _van_at := 0.0
+var _van_was_at := INF
+var _van_flow := 0.0
 var _van_last := Vector3.INF
 var _van_speed := 0.0
+var _seen_ago := INF
+var _seen_at := 0.0
+var _seen_spot := Vector3.INF
+var _behind_for := 0.0
 var _alongside := false
 var _phase := 0.0
+var _level_for := 0.0
+var _others: Array[Node3D] = []
 var _flash: OmniLight3D
 var _sound: AudioStreamPlayer3D
 var _skip: Array[RID] = []
@@ -127,26 +161,41 @@ func setup(chaser: Node3D, ghat_road: RefCounted, van: Node3D, start: Transform3
 		suv.call("set_high", true)
 
 
-## Past road sample `index` (on its way), it spins out and stops off the road.
+## Another chasing SUV (`body`): its sight looks past it, and it keeps clear of it on the road.
+func ignore(body: Node3D) -> void:
+	if body == null or body == suv:
+		return
+	_others.append(body)
+	if body is CollisionObject3D:
+		_skip.append((body as CollisionObject3D).get_rid())
+
+
+## Where it crosses road sample `index`, it spins out and stops off the road.
 func spin_out_at(index: int) -> void:
 	_spin_at = index
+	_spin_side = signf(distance - index * SPACING)
+	if is_zero_approx(_spin_side):
+		_spin_side = float(-_dir)
 
 
-## Whether it sees the van now: within the reach its lights and motion allow, nothing between.
+## Whether it sees the van now: its lights' glow round a bend, a van in its own lane in its beams,
+## or within the reach its lights and motion allow; nothing between.
 func sees() -> bool:
 	if not is_instance_valid(target) or not is_instance_valid(suv):
 		return false
 	var eye := suv.global_transform * WINDOW
 	var aim := target.global_position + Vector3.UP * 1.3
-	var reach := SIGHT_LIT
-	var lit := bool(target.get("headlights_on"))
-	if not lit:
-		reach = SIGHT_DARK if _van_speed > MOVING else SIGHT_STOPPED
 	var far := eye.distance_to(aim)
-	if far > reach:
-		return false
+	var lit := bool(target.get("headlights_on"))
 	if lit and far <= SIGHT_GLOW:
 		return true
+	var ahead := (_van_at - distance) * _dir
+	var in_beams := ahead > 0.0 and ahead < BEAM_REACH + HALF_LENGTH and _in_its_lane()
+	var reach := SIGHT_LIT
+	if not lit:
+		reach = SIGHT_DARK if _van_speed > MOVING else SIGHT_STOPPED
+	if far > reach and not in_beams:
+		return false
 	var query := PhysicsRayQueryParameters3D.create(eye, aim, 1, _skip)
 	return suv.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
@@ -165,15 +214,23 @@ func _physics_process(delta: float) -> void:
 	if _joining:
 		_join(delta)
 		return
-	if _spin_at >= 0 and (distance - _spin_at * SPACING) * _dir >= 0.0:
+	if _spin_at >= 0 and signf(distance - _spin_at * SPACING) != _spin_side:
 		_spin_t = 0.0
 		_spin_yaw = suv.global_rotation.y
-		_spin_speed = speed
+		_spin_speed = maxf(speed, 8.0)
 		_spin_lane = _lane
 		return
 	var seen := sees()
-	_follow(delta, seen)
-	if not seen and not lost and (distance - (_van_at + LOST_PAST * _dir)) * _dir >= 0.0:
+	if seen:
+		_seen_ago = 0.0
+		_seen_at = _van_at
+		_seen_spot = target.global_position
+	else:
+		_seen_ago += delta
+	var known := seen or _remembers()
+	_turn_round(delta, known)
+	_follow(delta, seen, known)
+	if not known and not lost and (distance - (_van_at + LOST_PAST * _dir)) * _dir >= 0.0:
 		lost = true
 		lost_van.emit()
 	if seen and not lost:
@@ -187,41 +244,136 @@ func _physics_process(delta: float) -> void:
 	suv.call("place", _on_road(distance, _lane))
 
 
-## Its speed toward its place behind the van (or beside its cab), capped on bends and kept off
-## the van's back; then the lane it wants.
-func _follow(delta: float, seen: bool) -> void:
+## Whether it still knows where the van is though it can't see it: for MEMORY seconds after it
+## last did, and while the van stands where it was last seen with this SUV near that place.
+func _remembers() -> bool:
+	if lost or _seen_spot == Vector3.INF:
+		return false
+	if _seen_ago < MEMORY:
+		return true
+	return target.global_position.distance_to(_seen_spot) < 3.0 \
+		and absf(distance - _seen_at) < REMEMBER_REACH
+
+
+## Turning round when the van, known, has been behind it going the other way for a moment.
+func _turn_round(delta: float, known: bool) -> void:
+	var behind := (_van_at - distance) * _dir < -HALF_LENGTH
+	if known and behind and _van_flow * _dir < -MOVING:
+		_behind_for += delta
+		if _behind_for >= TURN_AFTER:
+			_dir = -_dir
+			speed = 0.0
+			_behind_for = 0.0
+			_alongside = false
+			_lane = LANE
+	else:
+		_behind_for = 0.0
+
+
+## Its speed toward its place behind the van (or beside its cab), capped on bends, by its stopping
+## distance to the van or another SUV in its lane, and by what's behind it when it backs off; then
+## the lane it wants.
+func _follow(delta: float, seen: bool, known: bool) -> void:
 	_phase += delta
+	var beside := _alongside_lane()
 	if pulls_alongside and seen and not lost:
-		var straight := _bend_speed() >= STRAIGHT
-		if _alongside and (not straight or _phase >= ALONGSIDE_FOR):
+		var straight := _bend_speed() >= STRAIGHT and beside != INF
+		if _alongside and absf(_van_at + 1.2 * _dir - distance) < 1.5:
+			_level_for += delta
+		if _alongside and (not straight or _level_for >= ALONGSIDE_FOR
+				or _phase >= ALONGSIDE_MAX):
 			_alongside = false
 			_phase = 0.0
 		elif not _alongside and straight and _phase >= BACK_FOR \
 				and absf(_van_at - distance) < gap + 10.0:
 			_alongside = true
 			_phase = 0.0
+			_level_for = 0.0
 	elif _alongside:
 		_alongside = false
 		_phase = 0.0
 	var wanted := CRUISE
-	if seen and not lost:
+	if known and not lost:
 		var goal := _van_at + (1.2 if _alongside else -gap) * _dir
-		wanted = clampf(_van_speed + (goal - distance) * _dir * CLOSE_RATE, 0.0, CRUISE)
+		var closing := (goal - distance) * _dir * CLOSE_RATE
+		if _alongside:
+			closing = clampf(closing, -ALONGSIDE_CLOSING, ALONGSIDE_CLOSING)
+		wanted = clampf(_van_flow * _dir + closing, -REVERSE, CRUISE)
 	wanted = minf(wanted, _bend_speed())
-	var ahead := (_van_at - distance) * _dir
-	if not lost and ahead > 0.0 and ahead < NEAREST + 3.0 and _in_its_lane():
-		wanted = minf(wanted, maxf(0.0, (ahead - NEAREST) * 2.0))
+	var room_ahead := INF
+	var room_behind := INF
+	var van_ahead := (_van_at - distance) * _dir
+	if not lost and _in_its_lane():
+		var faces_same := _van_faces_my_way()
+		if van_ahead > 0.0:
+			room_ahead = van_ahead - HALF_LENGTH - (VAN_REAR if faces_same else VAN_FRONT)
+		else:
+			room_behind = -van_ahead - HALF_LENGTH - (VAN_FRONT if faces_same else VAN_REAR)
+	for other in _others:
+		if not is_instance_valid(other) or not other.is_inside_tree():
+			continue
+		var near := _nearest_index(other.global_position, int(distance / SPACING))
+		var at := _along(other.global_position, near)
+		if absf(_lateral(other.global_position, near) - _lane * _dir) >= PASSING:
+			continue
+		var apart := (at - distance) * _dir
+		if apart > 0.0:
+			room_ahead = minf(room_ahead, apart - HALF_LENGTH * 2.0)
+		else:
+			room_behind = minf(room_behind, -apart - HALF_LENGTH * 2.0)
+	wanted = minf(wanted, _stopping(room_ahead))
+	if room_ahead < BUMPER:
+		wanted = minf(wanted, -minf(REVERSE, (BUMPER - room_ahead) * 2.0))
+	wanted = maxf(wanted, -minf(_stopping(room_behind), REVERSE))
 	speed = move_toward(speed, wanted, (ACCEL if wanted > speed else BRAKE) * delta)
 	distance += speed * _dir * delta
-	_lane = move_toward(_lane, -LANE if _alongside else LANE, LANE_RATE * delta)
+	var lane_goal := beside if _alongside and beside != INF else LANE
+	if not _alongside and not _clear_behind():
+		lane_goal = _lane
+	_lane = move_toward(_lane, lane_goal, LANE_RATE * delta)
 
 
-## Whether the van stands across its lane (so it would run into it).
+## Whether it's far enough behind the van to come back into its lane (or the van is far off).
+func _clear_behind() -> bool:
+	var van_ahead := (_van_at - distance) * _dir
+	return van_ahead > HALF_LENGTH + VAN_REAR + 0.5 or absf(van_ahead) > 30.0
+
+
+## The speed it can still stop from in `room` metres short of BUMPER (any speed with nothing
+## there).
+func _stopping(room: float) -> float:
+	if room == INF:
+		return INF
+	return sqrt(2.0 * BRAKE * maxf(room - BUMPER, 0.0))
+
+
+## Its lane beside the van's left side, clear by ALONGSIDE_CLEAR (metres right of the road's middle
+## by its way), or INF where the road has no room for it there.
+func _alongside_lane() -> float:
+	var van_side := _lateral(target.global_position, _van_index) * _dir
+	var lane := van_side - (VAN_HALF_WIDTH + HALF_WIDTH + ALONGSIDE_CLEAR)
+	var edge := -_half_width(distance) + HALF_WIDTH - 0.15
+	return lane if lane >= edge else INF
+
+
+## Whether the van stands across its lane (it couldn't pass it).
 func _in_its_lane() -> bool:
-	var middle := _point_at(_van_at)
+	return absf(_lateral(target.global_position, _van_index) - _lane * _dir) < PASSING
+
+
+## Whether the van faces the way it drives.
+func _van_faces_my_way() -> bool:
 	var ahead := (_point_at(_van_at + 2.0) - _point_at(_van_at - 2.0)).normalized() * _dir
-	var right := ahead.cross(Vector3.UP).normalized()
-	return absf((target.global_position - middle).dot(right) - _lane) < 2.6
+	return (-target.global_basis.z).dot(ahead) >= 0.0
+
+
+## How far `at` (nearest road sample `near`) is right of the road's middle, by the road's own way
+## (up its samples).
+func _lateral(at: Vector3, near: int) -> float:
+	var along := _along(at, near)
+	var middle := _point_at(along)
+	var ahead := (_point_at(along + 2.0) - _point_at(along - 2.0)).normalized()
+	return (at - middle).dot(ahead.cross(Vector3.UP).normalized())
 
 
 func _shoot() -> void:
@@ -260,10 +412,12 @@ func _join(delta: float) -> void:
 	var to := _join_to - at
 	if to.length() < 0.6:
 		_joining = false
+		if absf(_van_flow) > MOVING:
+			_dir = 1 if _van_flow > 0.0 else -1
 		suv.call("place", _on_road(distance, _lane))
 		return
 	var van := target.global_position - at
-	if Vector2(van.x, van.z).length() < NEAREST + 4.0 and van.dot(to) > 0.0:
+	if Vector2(van.x, van.z).length() < HALF_LENGTH + VAN_REAR + BUMPER and van.dot(to) > 0.0:
 		speed = 0.0
 		return
 	var step := to.normalized() * minf(to.length(), JOIN_SPEED * delta)
@@ -292,8 +446,8 @@ func _spin(delta: float) -> void:
 		speed = 0.0
 
 
-## Where the van is on the road, searched near where it was, or along the whole road when it has
-## jumped (a retry, a recovery, a save loaded).
+## Where the van is on the road and how fast it moves along it, searched near where it was, or
+## along the whole road when it has jumped (a retry, a recovery, a save loaded).
 func _track_van(delta: float) -> void:
 	var at := target.global_position
 	_van_index = _nearest_index(at, _van_index)
@@ -301,10 +455,14 @@ func _track_van(delta: float) -> void:
 	if Vector2(points[_van_index].x - at.x, points[_van_index].z - at.z).length() > JUMPED:
 		_van_index = _nearest_index(at, -1)
 		_van_last = Vector3.INF
+		_van_was_at = INF
 	_van_at = _along(at, _van_index)
 	if _van_last != Vector3.INF:
 		_van_speed = lerpf(_van_speed, at.distance_to(_van_last) / maxf(delta, 0.0001), 0.25)
+	if _van_was_at != INF:
+		_van_flow = lerpf(_van_flow, (_van_at - _van_was_at) / maxf(delta, 0.0001), 0.25)
 	_van_last = at
+	_van_was_at = _van_at
 
 
 func _bend_speed() -> float:

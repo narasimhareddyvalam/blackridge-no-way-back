@@ -1520,17 +1520,20 @@ func clear_crack() -> void:
 	_head_watch = -1.0
 	_crack = 0.0
 	_crack_target = 0.0
+	_starred = false
 	_glass.set_shader_parameter("crack_amount", 0.0)
 
 
-## A bullet's hole where it hit, `at`, facing out along `normal`: on the windshield the first stars
-## the glass (its crack); after that, and on other glass, a frosted star; on the body, a hole with
+## A bullet's hole where it hit, `at`, facing out along `normal`: the first shot through the cab's
+## glass stars the windshield (its crack, at its nearest point: the bullet's way out); a shot on
+## glass leaves a frosted star there (not where the windshield's star is); on the body, a hole with
 ## the steel bright round it. The marks ride with the van.
 func add_hole(at: Vector3, normal: Vector3, glass: bool) -> void:
-	if glass and not _starred and _hits_windshield(at):
+	if glass and not _starred:
 		_starred = true
 		crack_at(at, STAR)
-		return
+		if _hits_windshield(at):
+			return
 	var mark := MeshInstance3D.new()
 	var quad := QuadMesh.new()
 	var size := FROST_SIZE if glass else HOLE_SIZE
