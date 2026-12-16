@@ -1,6 +1,8 @@
 extends SceneTree
 ## Mission 2's step 4 (docs/PHASE_BRIEF.md, "the container yard and the swap"; the author's
-## choices, #311-#312), on Mission 2's stage 1 save (loaded and sealed), by real key presses where
+## choices, #311-#312), re-pinned for the rework: the swap is gone (C73), and with it the gate by
+## the keypad, the dark van and the reload at stage 2; the yard stays as a place in the world (its
+## fence, its stacks, its solid ground), checked here. On Mission 2's stage 1 save, by real key presses where
 ## the player acts: the yard fenced round but at its gate; ISO 668 containers stacked squarely, no
 ## stack over three high, the lane 16 m wide and nothing in the van's way; the gate shut until E
 ## at the keypad from the stop line, Ethan's window down and a beep a key, then sliding open and
@@ -68,9 +70,6 @@ func _run() -> void:
 	_check_fence()
 	_check_stacks()
 	await _check_solid()
-	await _check_gate()
-	await _check_swap()
-	await _check_reload()
 	_finish()
 
 
