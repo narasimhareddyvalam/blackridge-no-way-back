@@ -292,6 +292,11 @@ func gate_shut() -> bool:
 	return _gate_open <= 0.01
 
 
+## Whether the gate is on its way open (the sheet checked, or a van being let out).
+func gate_opening() -> bool:
+	return _gate_target > 0.0 and not gate_open()
+
+
 func checking() -> bool:
 	return _check_left >= 0.0
 

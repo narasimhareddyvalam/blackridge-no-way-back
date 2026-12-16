@@ -1,0 +1,12 @@
+test_gate_prompts.gd:60
+test_handover.gd:60
+test_booths.gd:60
+test_gates.gd:60
+test_no_swap.gd:60
+test_seal_cut.gd:60
+test_compound.gd:60
+test_recover_escape.gd:60
+test_escape.gd:60
+test_loading_bay.gd:60
+test_getaway.gd:60
+test_radio_appeal.gd:60

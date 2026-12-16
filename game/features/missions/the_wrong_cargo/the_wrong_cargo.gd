@@ -228,9 +228,9 @@ func wants_interact() -> bool:
 		return _at_shelter()
 	if active and (stage == 1 or stage == 2) and compound != null:
 		return bool(compound.call("vehicle_at_window")) and bool(compound.call("gate_shut")) \
-			and not bool(compound.call("checking"))
+			and not bool(compound.call("checking")) and not bool(compound.call("gate_opening"))
 	return active and stage == 0 and shed != null and shed.vehicle_at_window() \
-		and not shed.barrier_open() and not shed.checking()
+		and not shed.barrier_open() and not shed.checking() and not shed.barrier_rising()
 
 
 func interact() -> String:
@@ -516,7 +516,7 @@ func _to_the_compound() -> Array[String]:
 		return ["WAIT AT THE GATE", "The guard is checking the run sheet."]
 	if bool(compound.call("gate_open")):
 		return ["DRIVE IN", "The guard says door %d, the east warehouse." % compound.DOOR]
-	if not bool(compound.call("gate_shut")):
+	if not bool(compound.call("gate_shut")) or bool(compound.call("gate_opening")):
 		return ["WAIT FOR THE GATE", "The gate is sliding open."]
 	if bool(compound.call("vehicle_near")):
 		return ["STOP AT THE BOOTH", _to_window(float(compound.call("window_gap")),
