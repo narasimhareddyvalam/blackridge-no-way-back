@@ -5,6 +5,7 @@ const PushGait = preload("res://features/characters/driver/push_gait.gd")
 const StairSteps = preload("res://features/characters/driver/stair_steps.gd")
 const FeetFlat = preload("res://features/characters/driver/feet_flat.gd")
 const AnkleWatch = preload("res://features/characters/driver/ankle_watch.gd")
+const HeadHider = preload("head_hider.gd")
 const HandleClear = preload("res://features/characters/driver/handle_clear.gd")
 const Stance = preload("res://features/characters/driver/stance.gd")
 const HandGrip = preload("res://features/characters/driver/hand_grip.gd")
@@ -69,6 +70,13 @@ const BOOM_IN := 7.0
 const CAMERA_WALLS := 8
 const LOOK_AHEAD := 0.6
 const ARM_MARGIN := 0.2
+## First person on foot (C75): the camera at his eyes, on his look pivot (EYE high) a little up
+## and forward, so it is at his face; its lens; and how far each view may look down and up.
+const EYE_CAMERA := Vector3(0.0, 0.1, -0.12)
+const EYE_FOV := 75.0
+const EYE_NEAR := 0.03
+const FIRST_PITCH := Vector2(-1.3, 1.2)
+const THIRD_PITCH := Vector2(-0.5, 0.6)
 const KNEE_AHEAD := 1.0
 const KNEE_UP := 0.5
 const STILL := 0.12
@@ -137,6 +145,8 @@ var stooping: bool = false:
 var view: String = "third"
 var _pivot: Node3D
 var _camera: Camera3D
+var _eye_camera: Camera3D
+var _head_hider: Node
 var _arm: SpringArm3D
 var _passing: Array[RID] = []
 var _model: Node3D
@@ -261,6 +271,16 @@ func _ready() -> void:
 	_camera.fov = 70
 	_camera.position = Vector3(0.0, 0.0, ARM_LENGTH)
 	_boom.add_child(_camera)
+	_eye_camera = Camera3D.new()
+	_eye_camera.name = "EyeCamera"
+	_eye_camera.fov = EYE_FOV
+	_eye_camera.near = EYE_NEAR
+	_eye_camera.position = EYE_CAMERA
+	_pivot.add_child(_eye_camera)
+	_head_hider = HeadHider.new()
+	_head_hider.name = "HeadFromHisEyes"
+	_head_hider.set("eye_camera", _eye_camera)
+	_skeleton.add_child(_head_hider)
 	set_active(false)
 
 
@@ -304,8 +324,15 @@ func set_active(value: bool) -> void:
 ## The view on foot (C75), made current at once while he is the one in play.
 func set_view(mode: String) -> void:
 	view = mode
+	var limits := pitch_limits()
+	_pivot.rotation.x = clampf(_pivot.rotation.x, limits.x, limits.y)
 	if active:
 		get_camera().make_current()
+
+
+## How far his view may look down and up (radians): farther from his own eyes than from behind.
+func pitch_limits() -> Vector2:
+	return FIRST_PITCH if view == "first" else THIRD_PITCH
 
 
 func face(direction: Vector3) -> void:
@@ -699,9 +726,15 @@ func _physics_process(delta: float) -> void:
 			1.0 - exp(-delta * TURN_RATE * 2.0))
 		if not with_rifle and _aim_arms != null:
 			_aim_arms.set("pitch", _pivot.rotation.x + ARM_TILT)
+	elif view == "first" and _route.is_empty():
+		_model.rotation.y = lerp_angle(_model.rotation.y, _pivot.rotation.y + PI,
+			1.0 - exp(-delta * TURN_RATE * 2.0))
 	elif moving:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(direction.x, direction.z),
 			1.0 - exp(-delta * TURN_RATE))
+		if view == "first":
+			_pivot.rotation.y = lerp_angle(_pivot.rotation.y, atan2(-direction.x, -direction.z),
+				1.0 - exp(-delta * TURN_RATE))
 	if climbing and moving and _player.current_animation != _steps.clip():
 		_player.play(_steps.clip(), BLEND)
 		var start := _steps.entry if _steps.entry >= 0.0 else _steps.start_frame(direction)
@@ -988,12 +1021,15 @@ func _play(clip: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if active and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var limits := pitch_limits()
 		_pivot.rotation.y -= event.relative.x * 0.002
-		_pivot.rotation.x = clampf(_pivot.rotation.x - event.relative.y * 0.002, -0.5, 0.6)
+		_pivot.rotation.x = clampf(_pivot.rotation.x - event.relative.y * 0.002, limits.x,
+			limits.y)
 
 
+## The camera of his view on foot (C75): at his eyes in first person, else behind him on its arm.
 func get_camera() -> Camera3D:
-	return _camera
+	return _eye_camera if view == "first" else _camera
 
 
 ## His weapon up to aim, or down (Mission 3's step 6); `gun` is the gun he carries. With the rifle
