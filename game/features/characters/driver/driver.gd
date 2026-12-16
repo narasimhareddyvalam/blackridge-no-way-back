@@ -1230,10 +1230,14 @@ func muzzle() -> Vector3:
 	return _aim_arms.call("muzzle")
 
 
-## His camera turned so the middle of the screen (the crosshair) lies on `point`.
+## His camera turned so the middle of the screen (the crosshair) lies on `point`: the camera of
+## his view (C75), the one behind him tilted on its arm, the one at his eyes not.
 func aim_toward(point: Vector3) -> void:
+	var eyes := get_camera()
+	var tilt := 0.0 if eyes == _eye_camera else ARM_TILT
+	var limits := pitch_limits()
 	for attempt in range(4):
-		var to := point - _camera.global_position
+		var to := point - eyes.global_position
 		_pivot.rotation.y = atan2(-to.x, -to.z)
-		_pivot.rotation.x = clampf(atan2(to.y, Vector2(to.x, to.z).length()) - ARM_TILT, -0.5,
-			0.6)
+		_pivot.rotation.x = clampf(atan2(to.y, Vector2(to.x, to.z).length()) - tilt, limits.x,
+			limits.y)

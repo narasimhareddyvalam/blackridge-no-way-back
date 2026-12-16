@@ -33,10 +33,10 @@ const RECONCILIATION_LINES: Array = [
 	[24.4, "ETHAN", "Then we bring her home.", 2.4],
 	[27.2, "MAYA", "Bring her home. And come home yourself.", 3.0],
 ]
-## At the service gate (step 7): Adrian comes through it behind Ethan, Lily already with Maya. He
-## draws at DRAW_AT and Ethan fires at SHOT_AT; the black shot hides the fall; after it only his
-## pistol on the wet ground, fallen ahead of him, and his shoes behind it are seen. Every word a draft (#359); nothing in them says how
-## Adrian learned of the hit (N02 stays open).
+## At the service gate (step 7): Adrian comes through it behind Ethan, Lily already with Maya; at
+## RAISE_AT Ethan raises the rifle on him, and the scene hands over to the standoff, played (spec
+## §6.4, task 12). Every word a draft (#359); nothing in them says how Adrian learned of the hit
+## (N02 stays open).
 const GATE_LINES: Array = [
 	[1.0, "MAYA", "Ethan.", 1.4],
 	[2.9, "ADRIAN", "Maya.", 1.4],
@@ -46,17 +46,22 @@ const GATE_LINES: Array = [
 	[17.0, "MAYA", "Lily. Look at me. Only at me.", 2.8],
 	[20.2, "ETHAN", "It's over, Adrian. Let them go home.", 2.8],
 	[23.4, "ETHAN", "Keep your hands where I can see them.", 2.4],
-	[27.0, "ADRIAN", "She's my daughter.", 1.0],
-	[28.1, "ETHAN", "Don't!", 0.6],
-	[31.5, "MAYA", "Ethan...", 1.6],
 ]
-const ADRIAN_TALKS: Array = [[2.9, 4.3], [7.0, 13.0], [27.0, 27.4]]
+const ADRIAN_TALKS: Array = [[2.9, 4.3], [7.0, 13.0]]
 const FAMILY_LEAVES_AT := 17.0
 const FAMILY_RETREAT := Vector3(0.0, 0.0, 6.0)
-const DRAW_AT := 27.4
-const AIM_AT := 27.5
-const SHOT_AT := 28.3
-const FALL_AT := 29.0
+const RAISE_AT := 23.4
+## The standoff's words, by its own clock from when play comes back (he draws at the mission's
+## STANDOFF_DRAW_AFTER): his last words, the tell, then Ethan's shout as he draws.
+const STANDOFF_LINES: Array = [
+	[2.8, "ADRIAN", "She's my daughter.", 1.0],
+	[4.0, "ETHAN", "Don't!", 0.6],
+]
+const STANDOFF_TALKS: Array = [[2.8, 3.8]]
+## Adrian down (`adrian_falls`): Maya's one word over the far shot.
+const FALL_LINES: Array = [
+	[2.4, "MAYA", "Ethan...", 1.6],
+]
 ## After it (step 8; GAME_STORY's "Resolution"): Maya and Lily together, Ethan and Maya speak
 ## openly about the past, his sacrifices a bond and a burden, and he means to tell the police all of
 ## it, the collision included, as police lights come up the freight track. Then two cards: N05's
@@ -176,7 +181,7 @@ static func reconciliation(maya_at: Vector3, ethan_at: Vector3, valley: Vector3)
 	]
 
 
-## The confrontation at the service gate (about 33 s): Adrian walks from `adrian_from` to
+## The confrontation at the service gate (29.5 s): Adrian walks from `adrian_from` to
 ## `adrian_at`, Ethan at `ethan_at` between him and Maya at `maya_at` with Lily.
 static func gate_confrontation(maya_at: Vector3, ethan_at: Vector3, adrian_at: Vector3,
 		adrian_from: Vector3) -> Array:
@@ -211,19 +216,25 @@ static func gate_confrontation(maya_at: Vector3, ethan_at: Vector3, adrian_at: V
 			+ Vector3.UP * 1.15 - side * 0.3), "to": _look(maya_at + FAMILY_RETREAT
 			+ toward * 3.5 - side * 1.5 + Vector3.UP * 1.3,
 			maya_at + FAMILY_RETREAT + Vector3.UP * 1.15 - side * 0.3)},
-		{"name": "gate_draw", "seconds": 2.0, "fov": Vector2(46.0, 44.0), "exposure": 1.4,
-			"gamma": 0.76, "from": _look(middle - side * 2.5 - toward * 7.5 + Vector3.UP * 1.8,
-			middle + Vector3.UP * 1.2), "to": _look(middle - side * 2.3 - toward * 7.2
-			+ Vector3.UP * 1.75, middle + Vector3.UP * 1.2)},
-		{"name": "gate_black", "seconds": 1.5, "black": true, "from": _look(middle - side * 2.3
-			- toward * 7.2 + Vector3.UP * 1.75, middle + Vector3.UP * 1.2), "to": _look(middle
-			- side * 2.3 - toward * 7.2 + Vector3.UP * 1.75, middle + Vector3.UP * 1.2)},
-		{"name": "gate_after", "seconds": 8.5, "fov": Vector2(28.0, 26.0), "exposure": 1.35,
-			"gamma": 0.78, "lights": [{"at": adrian_at - toward * 0.9 - side * 0.6 + Vector3.UP
-			* 0.7, "colour": KEY, "energy": 0.9, "range": 2.2}], "from": _look(adrian_at - toward * 1.9 - side * 0.8 + Vector3.UP
-			* 1.15, adrian_at - toward * 0.3 - side * 0.3), "to": _look(adrian_at
-			- toward * 1.75 - side * 0.75 + Vector3.UP * 1.1, adrian_at - toward * 0.3
-			- side * 0.3)},
+		{"name": "gate_cover", "seconds": 2.5, "fov": Vector2(44.0, 44.0), "exposure": 1.4,
+			"gamma": 0.76, "from": _look(middle - side * 2.5 - toward * 5.0 + Vector3.UP * 1.6,
+			middle + Vector3.UP * 1.3), "to": "player"},
+	]
+
+
+## Adrian down (spec §6.4: "Adrian falls, seen from far off. Rain."): a beat of black under which
+## he falls, then 5 s held wide and high from outside the gate, the rain between.
+static func adrian_falls(adrian_at: Vector3, ethan_at: Vector3) -> Array:
+	var toward := Vector3(adrian_at.x - ethan_at.x, 0.0, adrian_at.z - ethan_at.z).normalized()
+	var side := toward.cross(Vector3.UP)
+	var middle := ethan_at.lerp(adrian_at, 0.5)
+	var far := middle - toward * 18.0 - side * 1.5 + Vector3.UP * 5.0
+	return [
+		{"name": "fall_black", "seconds": 0.6, "black": true, "from": _look(far, middle),
+			"to": _look(far, middle)},
+		{"name": "fall_far", "seconds": 5.0, "fov": Vector2(34.0, 30.0), "exposure": 1.4,
+			"gamma": 0.76, "from": _look(far, adrian_at + Vector3.UP * 0.3),
+			"to": _look(far + toward * 1.0 - Vector3.UP * 0.4, adrian_at + Vector3.UP * 0.2)},
 	]
 
 

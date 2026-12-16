@@ -6,10 +6,13 @@ extends Node3D
 ## own, in his hand pointing at him), and, shot, lies on his back where he stood, the pistol fallen
 ## ahead of his feet, where his arm pointed (`fall`; no gore: the scene shows only the pistol and
 ## his shoes).
+## In the standoff (spec §6.4, task 12) he can be hit (`shot`, on a body like Adrian's men's, which
+## the mission reads as `hit`) and he fires (`fire_at`: the flash and the report from his pistol).
 ## The node faces its +Z, as the Rocketbox models do.
 
 const MODEL = preload("adrian.glb")
 const PISTOL = preload("res://features/weapons/pistol/pistol.glb")
+const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const WALK_SPEED := 1.25
 const SHOULDER := Vector3(-0.19, 1.45, 0.0)
@@ -17,9 +20,15 @@ const REACH := 0.58
 const DRAW_SECONDS := 0.45
 const BLEND := 0.3
 const LYING := 0.11
+## What a round stops at on him: the layer of Adrian's men (`ArmedGuard.TARGETS`).
+const TARGETS := 16
+const FLASH_SECONDS := 0.05
 
 var drawn := false
 var down := false
+## A round has struck him (the mission downs him under its black); his own rounds fired.
+var hit := false
+var shots := 0
 var _model: Node3D
 var _player: AnimationPlayer
 var _skeleton: Skeleton3D
@@ -30,6 +39,10 @@ var _pistol: Node3D
 var _to := Vector3.INF
 var _aim_at := Vector3.INF
 var _raise := 0.0
+var _body: AnimatableBody3D
+var _flash: OmniLight3D
+var _flash_left := 0.0
+var _sound: AudioStreamPlayer3D
 
 
 func _ready() -> void:
@@ -61,6 +74,29 @@ func _ready() -> void:
 	var turn := Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP)
 	gun.transform = Transform3D(turn, -(turn * AimArms.GRIP_IN_MODEL))
 	_pistol.visible = false
+	_body = AnimatableBody3D.new()
+	_body.name = "Hit"
+	_body.sync_to_physics = false
+	_body.collision_layer = 0
+	_body.collision_mask = 0
+	_body.set_meta("guard", self)
+	add_child(_body)
+	var capsule := CapsuleShape3D.new()
+	capsule.radius = 0.28
+	capsule.height = 1.8
+	var shape := CollisionShape3D.new()
+	shape.shape = capsule
+	shape.position = Vector3(0.0, 0.9, 0.0)
+	_body.add_child(shape)
+	_flash = OmniLight3D.new()
+	_flash.light_color = Color(1.0, 0.78, 0.45)
+	_flash.light_energy = 0.0
+	_flash.omni_range = 4.0
+	add_child(_flash)
+	_sound = AudioStreamPlayer3D.new()
+	_sound.stream = SHOT
+	_sound.unit_size = 30.0
+	add_child(_sound)
 	reset()
 
 
@@ -74,6 +110,9 @@ func place(at: Vector3, face: Vector3) -> void:
 func reset() -> void:
 	drawn = false
 	down = false
+	hit = false
+	_flash_left = 0.0
+	_flash.light_energy = 0.0
 	_to = Vector3.INF
 	_aim_at = Vector3.INF
 	_raise = 0.0
@@ -119,6 +158,26 @@ func fall() -> void:
 		+ Vector3.UP * 0.02)
 
 
+## A round from `from` stopped at him at `point`: struck, if he is up and in sight.
+func shot(_point: Vector3, _from: Vector3) -> void:
+	if visible and not down:
+		hit = true
+
+
+## His round at `point`: the flash and the report from the pistol's muzzle.
+func fire_at(point: Vector3) -> void:
+	if not drawn or down:
+		return
+	_face(point)
+	shots += 1
+	var muzzle := _pistol.global_position
+	_flash.global_position = muzzle
+	_flash.light_energy = 3.0
+	_flash_left = FLASH_SECONDS
+	_sound.global_position = muzzle
+	_sound.play()
+
+
 func _face(point: Vector3) -> void:
 	var to := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
 	if to.length() > 0.01:
@@ -126,6 +185,11 @@ func _face(point: Vector3) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_body.collision_layer = TARGETS if visible and not down else 0
+	if _flash_left > 0.0:
+		_flash_left -= delta
+		if _flash_left <= 0.0:
+			_flash.light_energy = 0.0
 	if down:
 		return
 	if _to != Vector3.INF:

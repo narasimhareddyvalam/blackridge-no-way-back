@@ -28,6 +28,9 @@ signal lines_due(lines: Array)
 ## Down in the hangar's encounter, or the van heard on the airfield (step 6): the app fades and
 ## calls `retry_hangar`.
 signal hangar_lost(heard: bool)
+## Too slow in the standoff (spec §6.4, task 12): Adrian fired first; the app fades and calls
+## `retry_standoff`.
+signal standoff_lost
 ## The ending (step 8): begun (the app stops play), and over (the app goes to the title screen).
 signal ending_started
 signal game_finished
@@ -55,9 +58,19 @@ const ETHAN_AT_GATE := Vector3(0.5, 0.0, 1.5)
 const ADRIAN_FROM := Vector3(0.0, 0.0, -18.0)
 const ADRIAN_AT := Vector3(0.0, 0.0, -5.5)
 const LEAD_PACE := 1.1
+## The standoff (spec §6.4, task 12; §7: the game's one slow motion): game seconds from play coming
+## back to Adrian's draw; the time scale from the draw, and for how many game seconds; and how
+## long from the draw until he fires. Claude Code's numbers (spec §15).
+const STANDOFF_DRAW_AFTER := 4.0
+const SLOW_SCALE := 0.3
+const SLOW_FOR := 1.2
+const REACT_FOR := 1.4
 ## Maya at the service gate (step 6): where she stands from the gate, and her handover (its
 ## words a draft, #359): the office, the three men, Adrian's pistol, the van left outside.
 const MAYA_AT_GATE := Vector3(-4.5, 0.0, 5.0)
+## Where the van stands for the gate scene: just out of the gate, nose out, right of Maya's car,
+## clear of the line between Ethan and Adrian (the standoff's line of fire).
+const VAN_AT_GATE := Vector3(6.0, 0.0, 5.0)
 const GATE_POSE_BACK := 14.0
 const INSIDE_GATE := 4.0
 const TALK_WITHIN := 2.6
@@ -179,7 +192,11 @@ var vehicle: CharacterBody3D
 var stage: int = 0
 var recovery_pose := START
 var fleeing: bool = false
-var active: bool = false
+var active: bool = false:
+	set(value):
+		active = value
+		if not value and _slowed:
+			_set_slow(false)
 var driver: Node3D
 ## The waterfront's terminal (step 3); the app gives it.
 var waterfront: Node3D
@@ -214,7 +231,6 @@ var epilogue: Node
 var _ending_phase := ""
 var _reunion_duration := 0.0
 var _police_lights: Array[OmniLight3D] = []
-var _scene_events := 0
 var _lines: Array = []
 var _line_clock := 0.0
 var _line_next := 0
@@ -232,6 +248,16 @@ var _wheel_clock := -1.0
 var _wheel_lines_sent := false
 var _called := false
 var _gun_down := false
+## The standoff (spec §6.4, task 12): where Ethan and Adrian stand at the gate, its clock, the slow
+## time left, the time left before Adrian fires, and how often it has been begun again.
+var standoff_retries := 0
+var _ethan_at := Vector3.ZERO
+var _adrian_at := Vector3.ZERO
+var _standoff_clock := 0.0
+var _slow_left := 0.0
+var _react_left := -1.0
+var _standoff_over := false
+var _slowed := false
 
 var _shown := ""
 var _title := ""
@@ -259,6 +285,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	_call_left = -1.0
 	_called = false
 	_gun_down = false
+	standoff_retries = 0
+	_standoff_over = false
+	_set_slow(false)
 	opening_pending = stage == 0 and bool(config.get_value("run", "opening", false))
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
@@ -372,6 +401,8 @@ func _ethan_elbow() -> Vector3:
 func _gate_scene() -> void:
 	story = "gate_scene"
 	var gate: Vector3 = airfield.get("service_gate")
+	vehicle.recover(Transform3D(Basis(Vector3.UP, PI), _on_ground(gate + VAN_AT_GATE)
+		+ Vector3.UP * 0.1))
 	driver.set("lead_pace", 0.0)
 	driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
 	var maya_at := maya.global_position
@@ -381,6 +412,8 @@ func _gate_scene() -> void:
 	_lily_destination = _on_ground(_family_destination + Vector3(0.7, 0.0, 0.3))
 	var adrian_at := _on_ground(gate + ADRIAN_AT)
 	var adrian_from := _on_ground(gate + ADRIAN_FROM)
+	_ethan_at = ethan_at
+	_adrian_at = adrian_at
 	var beside := (ethan_at - maya_at)
 	beside.y = 0.0
 	if lily.visible:
@@ -395,14 +428,13 @@ func _gate_scene() -> void:
 	_line_clock = 0.0
 	_line_next = 0
 	_scene_clock = 0.0
-	_scene_events = 0
 	_scene_started = false
 	play_cutscene.call(Scenes.gate_confrontation(maya_at, ethan_at, adrian_at, adrian_from))
 	_update_objective()
 
 
-## The gate scene's clock: its lines, Adrian's talk, his draw, Ethan's aim and shot, the fall
-## under the black; at its end the story goes home (step 8).
+## The gate scene's clock: its lines, Adrian's talk, Ethan's rifle raised on him at RAISE_AT; at
+## its end, played or skipped, the standoff (spec §6.4, task 12).
 func _run_gate_scene(delta: float) -> void:
 	_scene_clock += delta
 	_scene_started = _scene_started or bool(cutscene_playing.call())
@@ -412,27 +444,97 @@ func _run_gate_scene(delta: float) -> void:
 	var talking := false
 	for span: Array in Scenes.ADRIAN_TALKS:
 		talking = talking or (_scene_clock >= float(span[0]) and _scene_clock < float(span[1]))
-	if not bool(adrian.get("drawn")) and not bool(adrian.get("down")):
+	adrian.call("talk", talking)
+	if _scene_clock >= Scenes.RAISE_AT:
+		driver.call("set_aiming", true, encounter.get("handgun"))
+		driver.call("aim_toward", _adrian_chest())
+	if _scene_started and not bool(cutscene_playing.call()):
+		_begin_standoff()
+
+
+## The standoff (spec §6.4, task 12): Maya away by her car with Lily in it, Adrian standing where he
+## stopped, Ethan's rifle on him, play back; no round is fired until Adrian draws.
+func _begin_standoff() -> void:
+	story = "standoff"
+	_drop_lines()
+	lines_cleared.emit()
+	maya.global_position = _family_destination
+	_maya_play("Idle")
+	adrian.visible = true
+	adrian.call("place", _adrian_at, driver.global_position)
+	_standoff_clock = 0.0
+	_react_left = -1.0
+	_standoff_over = false
+	_set_slow(false)
+	_lines = Scenes.STANDOFF_LINES
+	_line_clock = 0.0
+	_line_next = 0
+	encounter.call("stand_off", true)
+	driver.call("aim_toward", _adrian_chest())
+	_update_objective()
+
+
+## The standoff's clock: Adrian's last words; his draw, time slowed and the fire unlocked; struck
+## in the window, he goes down; else he fires first.
+func _run_standoff(delta: float) -> void:
+	if _standoff_over:
+		return
+	_standoff_clock += delta
+	if not _lines.is_empty():
+		_talk(delta)
+	if bool(adrian.get("hit")):
+		_adrian_down()
+		return
+	if not bool(adrian.get("drawn")):
+		var talking := false
+		for span: Array in Scenes.STANDOFF_TALKS:
+			talking = talking or (_standoff_clock >= float(span[0])
+				and _standoff_clock < float(span[1]))
 		adrian.call("talk", talking)
-	var chest := adrian.global_position + Vector3.UP * 1.3
-	if _scene_events == 0 and _scene_clock >= Scenes.DRAW_AT:
-		_scene_events = 1
-		adrian.call("draw_at", driver.global_position + Vector3.UP * 1.4)
-	if _scene_events == 1 and _scene_clock >= Scenes.AIM_AT:
-		_scene_events = 2
-		driver.call("set_aiming", true)
-		driver.call("aim_toward", chest)
-	if _scene_events >= 2 and _scene_events < 4:
-		driver.call("aim_toward", chest)
-	if _scene_events == 2 and _scene_clock >= Scenes.SHOT_AT:
-		_scene_events = 3
-		var gun := encounter.get("handgun") as Node
-		var skip: Array[RID] = [driver.get_rid()]
-		gun.call("pull", driver.call("muzzle"), chest, skip)
-	if _scene_events == 3 and _scene_clock >= Scenes.FALL_AT:
-		_scene_events = 4
-		adrian.call("fall")
-		driver.call("set_aiming", false)
+		if _standoff_clock >= STANDOFF_DRAW_AFTER:
+			adrian.call("draw_at", _ethan_chest())
+			encounter.set("fire_locked", false)
+			_react_left = REACT_FOR
+			_slow_left = SLOW_FOR
+			_set_slow(true)
+		return
+	_slow_left -= delta
+	if _slowed and _slow_left <= 0.0:
+		_set_slow(false)
+	_react_left -= delta
+	if _react_left <= 0.0:
+		_standoff_over = true
+		_set_slow(false)
+		adrian.call("fire_at", _ethan_chest())
+		driver.call("flinch")
+		encounter.call("stand_off", false)
+		standoff_lost.emit()
+
+
+## Struck in the window: time normal again, his fall under a beat of black, then seen from far off
+## with the rain between (`Scenes.adrian_falls`).
+func _adrian_down() -> void:
+	_standoff_over = true
+	_set_slow(false)
+	encounter.call("stand_off", false)
+	_drop_lines()
+	lines_cleared.emit()
+	story = "fallen"
+	_scene_started = false
+	_lines = Scenes.FALL_LINES
+	_line_clock = 0.0
+	_line_next = 0
+	play_cutscene.call(Scenes.adrian_falls(adrian.global_position, _ethan_at))
+	adrian.call("fall")
+	_update_objective()
+
+
+## After the fall's shots, played or skipped: Maya and Lily together, and the story goes home
+## (step 8).
+func _run_fallen(delta: float) -> void:
+	_scene_started = _scene_started or bool(cutscene_playing.call())
+	if not _lines.is_empty():
+		_talk(delta)
 	if _scene_started and not bool(cutscene_playing.call()):
 		maya.global_position = _family_destination
 		lily.global_position = _lily_destination
@@ -443,6 +545,44 @@ func _run_gate_scene(delta: float) -> void:
 		_drop_lines()
 		story = "home"
 		_update_objective()
+
+
+## Begun again after Adrian fired first (the app's fade): the rifle full, Ethan where he stood at
+## the gate, Adrian standing, and no cutscene.
+func retry_standoff() -> void:
+	standoff_retries += 1
+	(encounter.get("handgun") as Node).call("refill")
+	stand_ethan.emit(_ethan_at, _adrian_at)
+	_begin_standoff()
+
+
+func _adrian_chest() -> Vector3:
+	return adrian.global_position + Vector3.UP * 1.3
+
+
+func _ethan_chest() -> Vector3:
+	return driver.global_position + Vector3.UP * 1.4
+
+
+## The game's one slow motion (spec §7): Engine.time_scale, this mission's alone; normal whenever
+## the standoff ends, begins again or is left, and while the game is paused.
+func _set_slow(on: bool) -> void:
+	_slowed = on
+	if not on:
+		_slow_left = 0.0
+	Engine.time_scale = SLOW_SCALE if on and is_inside_tree() and not get_tree().paused else 1.0
+
+
+func _notification(what: int) -> void:
+	if not _slowed:
+		return
+	if what == NOTIFICATION_PAUSED:
+		Engine.time_scale = 1.0
+	elif what == NOTIFICATION_UNPAUSED:
+		Engine.time_scale = SLOW_SCALE
+	elif what == NOTIFICATION_EXIT_TREE:
+		_slowed = false
+		Engine.time_scale = 1.0
 
 
 func _retreat_family(delta: float) -> void:
@@ -732,6 +872,10 @@ func _story(delta: float) -> void:
 			_out_with_lily(delta)
 		"gate_scene":
 			_run_gate_scene(delta)
+		"standoff":
+			_run_standoff(delta)
+		"fallen":
+			_run_fallen(delta)
 		"home":
 			_run_ending(delta)
 		"gun":
@@ -1005,7 +1149,10 @@ func _update_objective() -> void:
 			var words := _ending_steps()
 			title = words[0]
 			detail = words[1]
-		elif story == "gate_scene":
+		elif story == "standoff":
+			title = "HOLD YOUR FIRE"
+			detail = "Keep Adrian covered. Fire only if he draws."
+		elif story in ["gate_scene", "fallen"]:
 			title = ""
 			detail = ""
 	if stage == 0 and station_step != "drive":

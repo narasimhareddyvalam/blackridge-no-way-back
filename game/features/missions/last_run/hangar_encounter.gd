@@ -8,6 +8,8 @@ extends Node
 ## round that hits takes DAMAGE of Ethan's HEALTH; at nothing he is down (`down_and_out`), and the
 ## app begins it again at the service gate (`reset`). The van driven onto the airfield past the
 ## gate, they hear it (`heard_van`). Words and choices are Claude Code's (#359), drafts.
+## At the service gate, the standoff (spec §6.4, task 12; `stand_off`): his rifle held up without
+## the right mouse, left mouse firing, and no round fired while `fire_locked` (until Adrian draws).
 
 signal down_and_out
 signal heard_van
@@ -28,6 +30,8 @@ var running := false
 var airfield: Node3D
 var driver: CharacterBody3D
 var vehicle: CharacterBody3D
+var standing_off := false
+var fire_locked := false
 var _out := false
 
 
@@ -107,6 +111,13 @@ func stand_down() -> void:
 		guard.visible = String(guard.get("state")) == "down"
 
 
+## The standoff at the service gate begun (its fire locked) or over.
+func stand_off(on: bool) -> void:
+	standing_off = on
+	fire_locked = on
+	_aim(on and armed_on_foot())
+
+
 ## Maya's pistol in his hands.
 func arm() -> void:
 	handgun.armed = true
@@ -117,6 +128,8 @@ func arm() -> void:
 func reset() -> void:
 	health = HEALTH
 	_out = false
+	standing_off = false
+	fire_locked = false
 	handgun.call("refill")
 	for guard in guards:
 		guard.call("reset")
@@ -145,7 +158,7 @@ func on_them() -> bool:
 
 
 func armed_on_foot() -> bool:
-	return running and bool(handgun.armed) and _ethan_out()
+	return (running or standing_off) and bool(handgun.armed) and _ethan_out()
 
 
 func _ethan_out() -> bool:
@@ -168,9 +181,11 @@ func _aim(on: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if not running and not standing_off:
+		return
+	_aim(armed_on_foot() and (standing_off or Input.is_action_pressed("aim")))
 	if not running:
 		return
-	_aim(armed_on_foot() and Input.is_action_pressed("aim"))
 	if vehicle != null and bool(vehicle.get("occupied")) and not _out:
 		var gate: Vector3 = airfield.get("service_gate")
 		if bool(airfield.call("inside", vehicle.global_position)) \
@@ -187,8 +202,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if bool(driver.call("can_reload")):
 			handgun.call("reload")
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("fire") and Input.is_action_pressed("aim"):
-		if bool(driver.call("can_fire")):
+	elif event.is_action_pressed("fire") and (standing_off or Input.is_action_pressed("aim")):
+		if not fire_locked and bool(driver.call("can_fire")):
 			_fire()
 		get_viewport().set_input_as_handled()
 

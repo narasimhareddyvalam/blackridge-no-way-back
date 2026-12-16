@@ -201,6 +201,7 @@ func _ready() -> void:
 	run.stand_ethan.connect(_stand_ethan)
 	run.seat_ethan.connect(_seat_ethan)
 	run.hangar_lost.connect(_lost_in_hangar)
+	run.standoff_lost.connect(_lost_standoff)
 	run.ending_started.connect(_ending_begins)
 	run.game_finished.connect(_game_finished)
 	(world.transfer_shed.get("pallet_jack") as Node).set("driver", driver)
@@ -223,7 +224,7 @@ func _ready() -> void:
 	cutscene.name = "CutsceneDirector"
 	add_child(cutscene)
 	run.play_cutscene = func(shots: Array) -> void:
-		cutscene.call("play", shots, hud, driver, van.get_camera())
+		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
 	cutscene.connect("finished", _opening_done)
 	route.configure(van)
@@ -832,6 +833,20 @@ func _lost_in_hangar(heard: bool) -> void:
 	hud.fade(0.0, CAUGHT_FADE * 1.5)
 	hud.notify("They heard the van. Leave it outside the gate." if heard
 		else "You went down. Back at the gate.")
+
+
+## Too slow in the standoff (spec §6.4, task 12): Adrian fired first; the screen fades and the
+## standoff begins again, the gate scene not played twice.
+func _lost_standoff() -> void:
+	await hud.fade(1.0, CAUGHT_FADE).finished
+	run.call("retry_standoff")
+	hud.fade(0.0, CAUGHT_FADE * 1.5)
+	hud.notify("He fired first. Fire the moment he draws.")
+
+
+## The camera play returns to after a mission's cutscene: Ethan's own on foot, else the van's.
+func _play_camera() -> Camera3D:
+	return driver.get_camera() if bool(driver.get("active")) else van.get_camera()
 
 
 ## The game's ending begins (Mission 3's step 8): play stops; the cutscenes and the epilogue run.

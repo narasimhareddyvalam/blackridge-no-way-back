@@ -1,0 +1,9 @@
+test_standoff.gd:60
+test_ending.gd:60
+test_rescue.gd:60
+test_lily_rescue.gd:60
+test_ending_call.gd:60
+test_scene_lines.gd:60
+test_hangar.gd:60
+test_ai_pins.gd:60
+test_ai_combat.gd:60
