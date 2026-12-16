@@ -1,5 +1,10 @@
 # First-drive validation — October 18, 2026
 
+For the December 13, 2026 animation and story pass, see
+[REALISM_REVIEW.md](REALISM_REVIEW.md#validation): 377/377 selected assertions,
+the 5/5 rescue skip variant, rendered checks, and explicit import/log limitations.
+The historical first-drive results below are retained.
+
 ## Current result
 
 The approved steering, audio-loop, and checkpoint-feedback fixes are implemented.

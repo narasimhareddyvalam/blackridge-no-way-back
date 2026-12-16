@@ -115,18 +115,26 @@ func _on_foot() -> void:
 	await _press("interact")
 	await _until_on_foot()
 	check("T4 on foot with no input: Idle (%s)" % _clip(), _clip() == "Idle")
+	var start := _driver.global_position
+	_driver.call("look_toward", -_van.global_basis.z)
 	_hold("accelerate", true)
 	await _frames(40)
 	var walking := _clip()
+	var walked := _driver.global_position.distance_to(start)
+	var run_start := _driver.global_position
 	_hold("sprint", true)
 	await _frames(40)
 	var running := _clip()
+	var ran := _driver.global_position.distance_to(run_start)
 	_hold("sprint", false)
 	_hold("accelerate", false)
 	await _frames(40)
-	check("T5 a move key walks (%s), with sprint runs (%s)" % [walking, running],
-		walking == "Walk" and running == "Run")
+	check("T5 clear path: walking %s (%.2f m), running %s (%.2f m)" % [
+		walking, walked, running, ran],
+		walking == "Walk" and running == "Run" and walked > 0.5 and ran > 1.5)
 	check("T6 released, he stands: Idle (%s)" % _clip(), _clip() == "Idle")
+	_driver.global_position = start
+	_driver.velocity = Vector3.ZERO
 
 
 func _boarding() -> void:

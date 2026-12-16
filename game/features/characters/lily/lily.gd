@@ -23,6 +23,7 @@ const BLEND := 0.25
 var following := false
 var leader: Node3D
 var _destination := Vector3.INF
+var _destination_pace := CATCH_UP
 var _trail: Array[Vector3] = []
 var _face_to := Vector3.ZERO
 var _model: Node3D
@@ -69,10 +70,11 @@ func lead(by: Node3D) -> void:
 
 
 ## To `at`, then standing facing `face`; her hand let go.
-func go_to(at: Vector3, face: Vector3) -> void:
+func go_to(at: Vector3, face: Vector3, pace: float = CATCH_UP) -> void:
 	following = false
 	_destination = at
 	_face_to = face
+	_destination_pace = clampf(pace, 0.0, CATCH_UP)
 
 
 ## Where her palm is, in the world, as last drawn (after her arm's IK).
@@ -134,7 +136,8 @@ func _physics_process(delta: float) -> void:
 	var speed := 0.0
 	if target != Vector3.INF:
 		var to := Vector3(target.x - global_position.x, 0.0, target.z - global_position.z)
-		var step := minf(to.length(), CATCH_UP * delta)
+		var pace := CATCH_UP if following else _destination_pace
+		var step := minf(to.length(), pace * delta)
 		if to.length() > 0.03:
 			global_position += to.normalized() * step
 			speed = step / delta

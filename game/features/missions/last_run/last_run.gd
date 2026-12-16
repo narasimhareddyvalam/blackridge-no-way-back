@@ -147,11 +147,15 @@ var encounter: Node
 var lily: Node3D
 var adrian: Node3D
 var _scene_clock := 0.0
+var _family_leaving := false
+var _family_destination := Vector3.ZERO
+var _lily_destination := Vector3.ZERO
 ## The ending (step 8): the police lights, the epilogue, and where it stands ("", "reunion",
 ## "epilogue", "done").
 var police: Node3D
 var epilogue: Node
 var _ending_phase := ""
+var _reunion_duration := 0.0
 var _police_lights: Array[OmniLight3D] = []
 var _scene_events := 0
 var _lines: Array = []
@@ -299,6 +303,9 @@ func _gate_scene() -> void:
 	driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
 	var maya_at := maya.global_position
 	var ethan_at := _on_ground(gate + ETHAN_AT_GATE)
+	_family_leaving = false
+	_family_destination = _on_ground(maya_at + Scenes.FAMILY_RETREAT)
+	_lily_destination = _on_ground(_family_destination + Vector3(0.7, 0.0, 0.3))
 	var adrian_at := _on_ground(gate + ADRIAN_AT)
 	var adrian_from := _on_ground(gate + ADRIAN_FROM)
 	var beside := (ethan_at - maya_at)
@@ -327,6 +334,7 @@ func _run_gate_scene(delta: float) -> void:
 	_scene_started = _scene_started or bool(cutscene_playing.call())
 	if not _lines.is_empty():
 		_talk(delta)
+	_retreat_family(delta)
 	var talking := false
 	for span: Array in Scenes.ADRIAN_TALKS:
 		talking = talking or (_scene_clock >= float(span[0]) and _scene_clock < float(span[1]))
@@ -352,10 +360,33 @@ func _run_gate_scene(delta: float) -> void:
 		adrian.call("fall")
 		driver.call("set_aiming", false)
 	if _scene_started and not bool(cutscene_playing.call()):
+		maya.global_position = _family_destination
+		lily.global_position = _lily_destination
+		lily.call("go_to", _lily_destination, _family_destination)
+		_maya_play("Idle")
 		lines_cleared.emit()
 		_drop_lines()
 		story = "home"
 		_update_objective()
+
+
+func _retreat_family(delta: float) -> void:
+	if _scene_clock < Scenes.FAMILY_LEAVES_AT:
+		return
+	if not _family_leaving:
+		_family_leaving = true
+		lily.call("go_to", _lily_destination, _family_destination, LEAD_PACE)
+	var to := _family_destination - maya.global_position
+	var moving := to.length() > 0.03
+	if moving:
+		maya.global_position = maya.global_position.move_toward(_family_destination,
+			LEAD_PACE * delta)
+	else:
+		to = lily.global_position - maya.global_position
+	if Vector2(to.x, to.z).length_squared() > 0.0001:
+		maya.rotation.y = lerp_angle(maya.rotation.y, atan2(to.x, to.z),
+			1.0 - exp(-6.0 * delta))
+	_maya_play("Walk" if moving else "Idle")
 
 
 ## The reunion (step 8): Ethan walks to Maya and Lily, they speak, police lights come up the
@@ -369,7 +400,7 @@ func _run_ending(delta: float) -> void:
 		if not _lines.is_empty():
 			_talk(delta)
 		_move_police(delta)
-		if _scene_clock >= _reunion_seconds() - 0.15:
+		if _scene_clock >= _reunion_duration - 0.15:
 			_start_epilogue()
 	elif _ending_phase == "epilogue" and not bool(cutscene_playing.call()):
 		driver.set("held", true)
@@ -392,14 +423,11 @@ func _start_reunion() -> void:
 	_lines = Scenes.REUNION_LINES
 	_line_clock = 0.0
 	_line_next = 0
-	play_cutscene.call(Scenes.reunion(maya_at, ethan_at, police_from))
-
-
-func _reunion_seconds() -> float:
-	var total := 0.0
-	for shot: Dictionary in Scenes.reunion(Vector3.ZERO, Vector3.FORWARD, Vector3.BACK):
-		total += float(shot["seconds"])
-	return total
+	var shots := Scenes.reunion(maya_at, ethan_at, police_from)
+	_reunion_duration = 0.0
+	for shot: Dictionary in shots:
+		_reunion_duration += float(shot["seconds"])
+	play_cutscene.call(shots)
 
 
 ## Two lights, blue and red, on a bar a patrol car's height up, flashing in turn.

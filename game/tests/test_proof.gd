@@ -58,7 +58,8 @@ func _run() -> void:
 		maya != null and maya.visible])
 	var heard := await _play_scene(meet, "confrontation")
 	_check(heard.contains("Adrian Vale") and heard.contains("Lily") and heard.contains("five")
-		and heard.to_lower().contains("routed") and not heard.contains("NO WAY BACK"),
+		and heard.contains("The jobs. The routes. They came through me.")
+		and not heard.contains("NO WAY BACK"),
 		"P2: stopped by her, the confrontation: her routing, Adrian Vale, Lily, five (%s)" % heard)
 	_check(_objective() == "LISTEN TO THE RECORDING" and (_hud.get("_hint") as Label).text
 		== "E  Listen to the recording", "P3a: days later, in the cab, LISTEN TO THE RECORDING (%s)"

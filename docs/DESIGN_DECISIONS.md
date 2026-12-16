@@ -81,6 +81,8 @@ first implementation session. They are not implementation assumptions.
 | C66 | November 14-15, 2026: #287's two requests (Ethan's legs; the docking, the reverse camera and the lift), then "fix the things first i flagged" (#288) and "All six in order (Recommended)" (#289). | **The reversing camera and docking:** the camera on the roof's rear edge, where a Daily's sits in its third brake light, tilted 45° down so the bumper shows; the guides worked out on the ground every frame and drawn where the camera sees them, two lines the van's width apart, red to 0.5 m, yellow to 1 m, green to 3 m, hidden behind what stands there; one stopping distance, the red stop line 0.10 m behind the bumper, the bay docking within it as measured at its two bumpers; the hold, the sill, the lift's plate and a loaded pallet following the van's body as it settles. **Ethan's legs:** off the stair's flight walking across it the stair lets his feet go to his walk; his feet aim where he goes and take treads in turn only along the flight; the climb plays only going up; the swinging foot rises only as much as clears the steps; his hips between his feet; each foot kept on its own side of his hips' middle line. **Claude Code's calls:** 0.10 m (the plate's 4 in on the floor at 3° from square), 45° and the camera's place, the guides' bands and marks, the clearances and timings of the swing, 0.045 m to each side, and the knee limits of the tests (68° down, as this stair is steeper than those studied). |
 | C67 | November 22, 2026: asked how Ethan's shock after the hit should play, given GAME_STORY's "He stops, stares into the rain, and panics", C29 ("Ethan cannot get out afterwards") and #355 (no body in the cab view), the author chose "Seen through windshield (Recommended)" (#380), and "sounds good, proceed" to it as a short cutscene (#382-#383). | **Ethan's shock after the hit is seen from outside the van:** during the hold after the hit, a short shot (about 3 s) from off the van's front left corner looks in through the cracked windshield at Ethan in the driver's seat, his hands clamping the wheel, his head dropping, then his stare out into the rain; then the cab view and "DRIVE." at the same moment as before. He never gets out (C29 stands), and the cab view stays bodiless (#355). E, Enter or Space skips it; it plays once and never on continuing from the hit's checkpoint (C38). Its keys are ours (Assignment 7, `CHANGE-BRIEF.md`). |
 | C68 | November 22, 2026: shown Mixamo's "Pistol Idle" and "Pistol aim" on Ethan with the pistol in his hand, the author said "it looks more like hes holding a rifle not pistol." (#393); offered pistol clips that read as a pistol, a switch to a rifle, or no reload, the author chose "switch to rifle". | **Ethan's weapon in Mission 3 becomes a rifle** in place of the pistol, held and reloaded with Mixamo motion capture (Assignment 7). This departs from GAME_DESIGN §8 ("Combat: one handgun"), which stays as written; the departure is the author's. Still open, for the author: which rifle (its model and licence), its magazine and reload numbers, and how Maya comes to hand it over. Adrian's men keep their pistols. |
+| C69 | December 13, 2026: in this Codex session, the author chose “Apply the five dialogue revisions” after reviewing the concrete proposal in REALISM_REVIEW.md. | Apply the five listed confrontation/reconciliation line changes. They retain Maya's admission, Lily's age, Maya's hesitation and refusal, Ethan's forgiveness, and the distinction between forgiveness and trust. The original treatment and the final cinematic's dialogue remain unchanged. |
+| C70 | December 13, 2026: in this Codex session, the author chose “Have Maya lead Lily away before Adrian draws.” | Maya leads Lily away from the gate confrontation before the weapon is drawn. Implementation stages them six metres farther down the existing approach beside Maya's car, walking at 1.1 m/s, and shows their departure before the draw. Ethan's existing instruction to take Lily to the car moves before their departure; the draw and subsequent shot move four seconds later. These distances, pace and shot timing are implementation choices, not new backstory. Adrian still initiates the armed confrontation and Ethan acts in self-defense. |
 
 The ending's established staging and dialogue remain as written in
 [the final cinematic](GAME_STORY.md#final-cinematic--someone-is-watching),
@@ -89,7 +91,7 @@ this game; that mystery is not a question to answer during implementation.
 
 ## Open narrative questions
 
-All entries below are **open**. They come from the story's existing
+N01, N02, N03 and N05 remain **open**. N04 is partly resolved by C70. They come from the story's existing
 [narrative questions](GAME_STORY.md#narrative-questions-to-resolve-during-scripting).
 No answers are selected by this repository setup.
 
@@ -98,7 +100,7 @@ No answers are selected by this repository setup.
 | N01 | Who is the pedestrian, and how does their death affect the later investigation? | Preserve the victim's significance and Ethan's responsibility. |
 | N02 | How do Adrian's people credibly discover Ethan's vulnerability? | Ethan initially believes the collision was unseen; no immediate footage or blackmail message. |
 | N03 | How does Maya safely record or preserve the ultimatum, and how does Ethan authenticate it? | Concrete evidence must establish her refusal and resistance before forgiveness. |
-| N04 | Where is Lily kept safe during the airfield confrontation, and who gets her out? | Rescue staging must protect Lily and remain consistent with Adrian's self-defense confrontation. |
+| N04 | Partly resolved December 13, 2026 (C70): Maya leads Lily away before Adrian draws. The earlier hangar-office holding location remains an implementation draft. | Show the departure before the draw; preserve Ethan's self-defense confrontation. No new captor, hiding-place backstory or rescue character is introduced. |
 | N05 | How are the investigation and legal consequences acknowledged? | Ethan cooperates and admits fleeing; the reunion does not automatically absolve him. |
 
 Do not fill these gaps with example dialogue, placeholder backstory, or a
@@ -127,7 +129,7 @@ Do not silently turn an open entry into canon. Edit the primary documents only
 when explicitly requested, preserving the distinction between original source
 content and later author-approved amendments.
 
-There are no approved answers to N01 through N05 yet. The implementation
-clarifications above do not add missions, endings, characters, or answers to
-those narrative questions. See [fractional.md](../fractional.md) for the dated
+N01, N02, N03 and N05 have no approved answers yet; C70 records the approved part
+of N04. These clarifications add no missions, endings or characters.
+See [fractional.md](../fractional.md) for the dated
 request/approval history and [VALIDATION.md](VALIDATION.md) for current evidence.

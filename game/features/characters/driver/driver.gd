@@ -663,6 +663,7 @@ func _physics_process(delta: float) -> void:
 			_steps.pace_weight(global_position))
 	velocity.x = direction.x * pace
 	velocity.z = direction.z * pace
+	var motion_start := Vector2(global_position.x, global_position.z)
 	var before := global_position.y
 	var grounded := is_on_floor()
 	if _step_top < INF:
@@ -675,6 +676,10 @@ func _physics_process(delta: float) -> void:
 			_step_up(Vector3(velocity.x, 0.0, velocity.z))
 	move_and_slide()
 	_hold_step(delta)
+	var travelled := Vector2(global_position.x, global_position.z) - motion_start
+	var ground_speed := travelled.length() / maxf(delta, 0.0001)
+	if not climbing:
+		moving = ground_speed > STILL
 	if grounded and is_on_floor() and not climbing and get_floor_normal().y > 0.99 \
 			and global_position.y - before < -SNAP_DOWN:
 		_glide -= global_position.y - before
@@ -695,7 +700,7 @@ func _physics_process(delta: float) -> void:
 		if start >= 0.0:
 			_player.seek(start / StairSteps.FPS, false)
 	elif with_rifle and not climbing:
-		var legs: Array = _rifle.call("legs", direction, moving, pace, pace > WALK_SPEED)
+		var legs: Array = _rifle.call("legs", direction, moving, ground_speed, pace > WALK_SPEED)
 		_play(legs[0])
 	else:
 		_play(("Run" if pace > WALK_SPEED and not climbing else _steps.clip() if climbing
@@ -705,7 +710,8 @@ func _physics_process(delta: float) -> void:
 		_player.speed_scale = float(_rifle.get("legs_speed"))
 	else:
 		_player.speed_scale = lerpf(1.0, _steps.rate(), _steps.influence) if climbing \
-			and moving else (pace / WALK_SPEED if lead_pace > 0.0 and moving else 1.0)
+			and moving else (ground_speed / (RUN_SPEED if pace > WALK_SPEED else WALK_SPEED)
+			if moving else 1.0)
 	_glide_steps(delta)
 	_place_feet(direction, moving, delta)
 

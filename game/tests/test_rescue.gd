@@ -129,20 +129,44 @@ func _check_lead(lily: Node3D) -> void:
 ## after it Adrian is down, Lily with Maya, and the story goes home.
 func _check_scene(lily: Node3D) -> void:
 	var maya := _run_mission.get("maya") as Node3D
+	var family_start := maya.global_position
+	var away_before_draw := false
+	var pause_checked := false
+	var premature_shot := false
 	var gun := (_run_mission.get("encounter") as Node).get("handgun") as Node
 	var shots_before: int = gun.get("shots")
 	_app.call("_stand_ethan", maya.global_position + Vector3(1.0, 0.0, -3.5), maya.global_position)
+	if "--skip-retreat" in OS.get_cmdline_user_args():
+		await _check_skip(lily, maya, family_start)
+		return
 	var waited := 0.0
 	var played := false
 	var adrian_seen := false
 	var drew := false
 	var black := false
-	while waited < 60.0:
+	while waited < 90.0:
 		await physics_frame
 		waited += 1.0 / 60.0
 		var cutscene := _app.get("cutscene") as Node
 		played = played or bool(cutscene.get("playing"))
 		var adrian := _run_mission.get("adrian") as Node3D
+		var scene_clock := float(_run_mission.get("_scene_clock"))
+		if not pause_checked and scene_clock >= 20.0:
+			await _press("pause")
+			var maya_before := maya.global_position
+			var lily_before := lily.global_position
+			await _frames(20)
+			_check(paused and maya.global_position.is_equal_approx(maya_before)
+				and lily.global_position.is_equal_approx(lily_before),
+				"R5: pausing the retreat freezes both Maya and Lily")
+			await _press("pause")
+			pause_checked = true
+		if adrian != null and bool(adrian.get("drawn")) and not drew:
+			away_before_draw = _flat(maya.global_position, family_start) > 5.5 \
+				and _flat(lily.global_position, family_start) > 5.5 \
+				and _flat(lily.global_position, maya.global_position) < 1.2
+		if adrian != null and not bool(adrian.get("drawn")) and not bool(adrian.get("down")):
+			premature_shot = premature_shot or int(gun.get("shots")) > shots_before
 		adrian_seen = adrian_seen or (adrian != null and adrian.visible)
 		drew = drew or (adrian != null and bool(adrian.get("drawn"))
 			and float(adrian.get("_raise")) > 0.95)
@@ -153,6 +177,8 @@ func _check_scene(lily: Node3D) -> void:
 	await _frames(10)
 	var adrian := _run_mission.get("adrian") as Node3D
 	var with_maya := _flat(lily.global_position, maya.global_position) < 1.6
+	_check(away_before_draw and not premature_shot,
+		"R6: Maya and Lily reach the retreat together before Adrian draws; Ethan waits")
 	_check(played and adrian_seen and drew and black and adrian != null and bool(adrian.get("down"))
 		and int(gun.get("shots")) == shots_before + 1 and with_maya
 		and String(_run_mission.get("story")) == "home", ("R4: at Maya the scene plays (%s), "
@@ -160,6 +186,25 @@ func _check_scene(lily: Node3D) -> void:
 		+ "Maya (%s), home (%s)") % [played, adrian_seen, drew, int(gun.get("shots"))
 		- shots_before, black, adrian.get("down") if adrian != null else false, with_maya,
 		_run_mission.get("story")])
+
+
+func _check_skip(lily: Node3D, maya: Node3D, start: Vector3) -> void:
+	var waited := 0.0
+	while waited < 90.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+		if String(_run_mission.get("story")) == "gate_scene" \
+				and float(_run_mission.get("_scene_clock")) >= 20.0:
+			break
+	_check(String(_run_mission.get("story")) == "gate_scene",
+		"Skip fixture reaches the family's departure")
+	await _press("interact")
+	await _frames(10)
+	_check(String(_run_mission.get("story")) == "home"
+		and _flat(maya.global_position, start) > 5.5
+		and _flat(lily.global_position, start) > 5.5
+		and _flat(lily.global_position, maya.global_position) < 1.2,
+		"Skipping during departure restores both family members together at the retreat")
 
 
 func _flat(a: Vector3, b: Vector3) -> float:

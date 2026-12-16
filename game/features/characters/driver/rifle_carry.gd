@@ -168,6 +168,9 @@ func update(delta: float, moving: bool) -> void:
 				_go("reload")
 			elif not want_aim and state == "aim":
 				_go("lower")
+		"raise", "lower", "hit":
+			if reloading:
+				_go("reload")
 		"reload":
 			if not reloading:
 				_go("aim" if want_aim else "ready")
@@ -253,7 +256,7 @@ func _go(next: String) -> void:
 
 ## While he moves, the gaits carry the rifle and the upper body rests; it comes back when he stops.
 func _show_upper(moving: bool) -> void:
-	var resting := moving and state in ["ready", "aim", "fire", "raise", "lower"]
+	var resting := moving and state in ["ready", "aim"]
 	if resting and upper.is_playing():
 		upper.stop()
 	elif not resting and not upper.is_playing() and state not in ["none", "slung"]:

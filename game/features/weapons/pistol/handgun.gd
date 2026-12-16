@@ -48,8 +48,7 @@ func _ready() -> void:
 	_flash.light_color = Color(1.0, 0.78, 0.45)
 	_flash.light_energy = 0.0
 	_flash.omni_range = 4.0
-	model.add_child(_flash)
-	_flash.position = Vector3(0.0, 0.03, -0.1)
+	add_child(_flash)
 	_sound = AudioStreamPlayer3D.new()
 	_sound.stream = SHOT
 	_sound.unit_size = 30.0
@@ -64,6 +63,9 @@ func refill() -> void:
 	reloading = false
 	_reload_left = 0.0
 	_cooldown = 0.0
+	_flash_left = 0.0
+	if _flash != null:
+		_flash.light_energy = 0.0
 
 
 ## Starts a reload, if there is room in the magazine and a round spare.
@@ -88,8 +90,9 @@ func pull(from: Vector3, toward: Vector3, exclude: Array[RID]) -> Dictionary:
 	shots += 1
 	_cooldown = BETWEEN
 	_flash_left = FLASH_SECONDS
+	_flash.global_position = from
 	_flash.light_energy = 3.0
-	_sound.global_position = model.global_position
+	_sound.global_position = from
 	_sound.play()
 	fired.emit(from)
 	var query := PhysicsRayQueryParameters3D.create(from, from + (toward - from).normalized()

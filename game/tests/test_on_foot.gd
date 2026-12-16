@@ -327,6 +327,8 @@ func _check_walking() -> void:
 ## Walking and running, each foot stays on its own side, its ankle at least OWN_SIDE from his hips'
 ## middle line, as a man's heels pass 0.08-0.12 m apart (#287): never crossing over.
 func _check_stance() -> void:
+	var start := _driver.global_position
+	var look := (_driver.get("_pivot") as Node3D).rotation
 	var skeleton := _driver.get_node("Ethan").find_children("*", "Skeleton3D", true,
 		false)[0] as Skeleton3D
 	var least := {}
@@ -346,18 +348,26 @@ func _check_stance() -> void:
 		least[way] = minf(least.get(way, INF), side)
 	skeleton.skeleton_updated.connect(watch)
 	for way: String in ["Walk", "Run"]:
+		_driver.global_position = _app.call("_on_ground", _van.to_global(NEAR_DOOR))
+		_driver.velocity = Vector3.ZERO
+		_driver.call("look_toward", -_van.global_basis.z)
+		var move_start := _driver.global_position
 		Input.action_press("accelerate")
 		if way == "Run":
 			Input.action_press("sprint")
 		await _seconds(0.3)
 		skeleton.set_meta("stance_watch", true)
 		await _seconds(STANCE_SECONDS)
+		_check(_driver.global_position.distance_to(move_start) > 0.5,
+			"Stance fixture actually moves through the %s clip" % way)
 		skeleton.set_meta("stance_watch", false)
 		Input.action_release("sprint")
 		Input.action_release("accelerate")
 		await _seconds(0.5)
-		_driver.call("look_toward", -_flat(_driver.global_basis.z))
 	skeleton.skeleton_updated.disconnect(watch)
+	_driver.global_position = start
+	_driver.velocity = Vector3.ZERO
+	(_driver.get("_pivot") as Node3D).rotation = look
 	_check(least.size() == 2 and least.values().min() >= OWN_SIDE,
 		("Walking and running each foot stays on its own side, its ankle at least %.2f m from "
 		+ "his hips' middle line (%s)") % [OWN_SIDE, str(least)])
