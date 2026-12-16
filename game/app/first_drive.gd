@@ -349,6 +349,11 @@ func _reset_session() -> void:
 	_stuck_for = 0.0
 	_lessons.reset()
 	hud.set_cinematic(false)
+	if cutscene != null:
+		cutscene.call("stop")
+	var staging := get_node_or_null("CrossingCleanup")
+	if staging != null:
+		staging.queue_free()
 	_lines_token += 1
 	hud.clear_subtitle()
 	hud.clear_text_message()
@@ -524,6 +529,7 @@ func _wheel_rim(wheel: MeshInstance3D, eye: Vector3) -> Array[Vector3]:
 ## from the black; played through or skipped, the man is gone and the staging freed, and the
 ## shelter's camera records again for the days after.
 func _play_cleanup() -> void:
+	var token := _ending_token
 	var cleanup := CrossingCleanup.new()
 	cleanup.name = "CrossingCleanup"
 	add_child(cleanup)
@@ -536,13 +542,16 @@ func _play_cleanup() -> void:
 	cleanup.call("follow")
 	hud.fade(0.0, 0.6)
 	await cutscene.finished
-	hud.fade(1.0, 0.01)
+	if is_instance_valid(cleanup):
+		cleanup.queue_free()
+	(world.get("crossing") as Node).call("camera_light", true)
+	if token != _ending_token:
+		return
+	hud.cover()
 	hud.clear_subtitle()
 	var lying := route.get("pedestrian") as Node3D
 	if is_instance_valid(lying):
 		lying.visible = false
-	cleanup.queue_free()
-	(world.get("crossing") as Node).call("camera_light", true)
 
 
 ## Held in bay 2 after the hit: the van in the rain, then Ethan at the wheel through the cracked
@@ -722,8 +731,14 @@ func _show_seal_check(words: String) -> void:
 	_document_at = driver.global_position
 	hud.show_document(words)
 	await get_tree().create_timer(SHEET_HOLD, false).timeout
-	if token == _sheet_token:
+	if token == _sheet_token and not _memo_playing():
 		_close_run_sheet()
+
+
+## Maya's memo playing over her phone (Last Run): its page stays until the rest of her phone
+## replaces it, and E skips it.
+func _memo_playing() -> bool:
+	return _mission == run and String(run.get("story")) == "memo"
 
 
 func _needs_sheet() -> bool:
@@ -1032,8 +1047,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif van.occupied and route.phone_call.can_answer():
 			route.phone_call.answer()
 	elif event.is_action_pressed("interact") and not _boarding:
-		if van.occupied and hud.document_visible() and _mission == run \
-				and String(run.get("story")) == "memo":
+		if van.occupied and _memo_playing():
 			_lines_token += 1
 			hud.clear_subtitle()
 			run.call("skip_memo")

@@ -7,6 +7,10 @@ extends SceneTree
 ## M2 a pause holds its lines; the title screen and Continue drop them.
 ## M3 after the lines the phone shows what she sent, the lighting log and Lily's video, and Ethan
 ##    says it; MEET MAYA AT THE VIEWPOINT. E during the memo skips to the same.
+## (Plan D part 1's final review:)
+## M4 the memo's page stays on, PLAYING, past the 6 s a page usually holds (its first 10 s), and E
+##    then skips it with Ethan still in the van.
+## M5 and that late skip goes on to the rest of her phone and Ethan's line, as M3.
 
 const STAGE_ONE := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=1\n"
 
@@ -84,6 +88,23 @@ func _run_checks() -> void:
 	_check(held == before and not before.is_empty() and stale.is_empty(), ("M2: a pause holds the "
 		+ "memo's line (\"%s\" -> \"%s\"); after the title and Continue none plays on (\"%s\")") % [
 		before, held, stale])
+	await _start()
+	await _press("interact")
+	var shown := true
+	time = 0.0
+	while time < 10.0:
+		shown = shown and bool(_hud.call("document_visible")) \
+			and String(_hud.call("document_text")).contains("PLAYING")
+		await physics_frame
+		time += 1.0 / 60.0
+	await _press("interact")
+	await _frames(60)
+	var seated := bool(_van.get("occupied"))
+	var skipped := String(_hud.call("document_text")).contains("SENT FROM THIS PHONE")
+	_check(shown and seated and skipped, ("M4: the memo's page stays on, PLAYING, through its first "
+		+ "10 s (%s); E then skips it at once (%s), Ethan still in the van a second later (%s)") % [
+		shown, skipped, seated])
+	await _check_after("M5 (E at 10 s)", true)
 	_finish()
 
 

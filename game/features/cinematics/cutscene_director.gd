@@ -217,7 +217,19 @@ func skip() -> void:
 		_finish(true)
 
 
+## Ends a playing cutscene at once, as a reset does (the title, a new game): play's camera, the
+## HUD and his keys come back, and `finished` is not emitted, so nothing waiting on it acts.
+func stop() -> void:
+	if playing:
+		_restore()
+
+
 func _finish(skipped: bool) -> void:
+	_restore()
+	finished.emit(skipped)
+
+
+func _restore() -> void:
 	playing = false
 	set_process(false)
 	_clear_lights()
@@ -231,7 +243,6 @@ func _finish(skipped: bool) -> void:
 		_hud.call("set_cinematic", false)
 	if is_instance_valid(_driver):
 		_driver.set("held", false)
-	finished.emit(skipped)
 
 
 func _clear_lights() -> void:
