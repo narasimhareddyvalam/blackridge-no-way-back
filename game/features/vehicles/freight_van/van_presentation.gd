@@ -482,6 +482,7 @@ func _camera() -> void:
 	chase_camera.near = 0.05
 	chase_camera.far = driving_camera.far
 	chase_camera.attributes = CameraAttributesPractical.new()
+	chase_camera.cull_mask = 0xFFFFF & ~MIRROR_LAYER
 	chase_camera.set("vehicle", vehicle)
 	add_child(chase_camera)
 
