@@ -59,13 +59,19 @@ func _run() -> void:
 	_finish()
 
 
-## Lily driven to the service gate (C74: no hand-holding): the gate scene plays to its end; then the ending's call (T) and the
-## gun put down (E), which the reunion now waits for (C74).
+## Lily driven to the service gate (C74: no hand-holding): the gate scene plays to its end; the
+## standoff (spec §6.4, task 12): one round once Adrian's pistol is up; then the ending's call (T)
+## and the gun put down (E), which the reunion now waits for (C74).
 func _to_the_gate_scene() -> void:
 	var lily := _run_mission.get("lily") as Node3D
 	await _to_the_gate_by_van(lily)
 	var waited := 0.0
-	while String(_run_mission.get("story")) != "home" and waited < 80.0:
+	while String(_run_mission.get("story")) != "standoff" and waited < 80.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	await _win_the_standoff()
+	waited = 0.0
+	while String(_run_mission.get("story")) != "home" and waited < 30.0:
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _frames(5)
@@ -75,6 +81,18 @@ func _to_the_gate_scene() -> void:
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _press("interact")
+
+
+func _win_the_standoff() -> void:
+	var adrian := _run_mission.get("adrian") as Node3D
+	var waited := 0.0
+	while not (bool(adrian.get("drawn")) and float(adrian.get("_raise")) > 0.95) \
+			and waited < 15.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	_driver.call("aim_toward", adrian.global_position + Vector3.UP * 1.3)
+	await _frames(1)
+	await _press("fire")
 
 
 ## E1: after it, the reunion: their words, police lights coming, the statement card, SIX MONTHS

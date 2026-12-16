@@ -5,8 +5,9 @@ extends SceneTree
 ## draft: Lily out to Maya first), re-pinned for the rework (C74: no hand-holding; R2 and R3, her
 ## hand and the lead, retired): on Last Run's stage 4 save Lily waits in the hangar's office; he
 ## kneels by her, drives her to the service gate, where she is already in Maya's car, and
-## Adrian comes through the gate: a scene, his lines and theirs; he draws; Ethan fires once. No
-## gore: black, then his pistol on the wet ground. After it the story goes home (step 8).
+## Adrian comes through the gate: a scene, his lines and theirs; then the standoff, played (spec
+## §6.4, task 12, re-pinned for it): he draws; Ethan fires once. No gore: black, then his fall seen
+## from far off. After it the story goes home (step 8).
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=4\n"
 
@@ -96,9 +97,7 @@ func _check_scene(lily: Node3D) -> void:
 	var waited := 0.0
 	var played := false
 	var adrian_seen := false
-	var drew := false
-	var black := false
-	while waited < 90.0:
+	while waited < 90.0 and String(_run_mission.get("story")) == "gate_scene":
 		await physics_frame
 		waited += 1.0 / 60.0
 		var cutscene := _app.get("cutscene") as Node
@@ -115,30 +114,40 @@ func _check_scene(lily: Node3D) -> void:
 				"R5: pausing the retreat freezes both Maya and Lily")
 			await _press("pause")
 			pause_checked = true
-		if adrian != null and bool(adrian.get("drawn")) and not drew:
-			away_before_draw = _flat(maya.global_position, family_start) > 5.5 \
-				and not lily.visible
-		if adrian != null and not bool(adrian.get("drawn")) and not bool(adrian.get("down")):
-			premature_shot = premature_shot or int(gun.get("shots")) > shots_before
+		premature_shot = premature_shot or int(gun.get("shots")) > shots_before
 		adrian_seen = adrian_seen or (adrian != null and adrian.visible)
-		drew = drew or (adrian != null and bool(adrian.get("drawn"))
-			and float(adrian.get("_raise")) > 0.95)
+	var adrian := _run_mission.get("adrian") as Node3D
+	var standoff := String(_run_mission.get("story")) == "standoff"
+	waited = 0.0
+	while waited < 15.0 and standoff and not (bool(adrian.get("drawn"))
+			and float(adrian.get("_raise")) > 0.95):
+		premature_shot = premature_shot or int(gun.get("shots")) > shots_before
+		await physics_frame
+		waited += 1.0 / 60.0
+	var drew := bool(adrian.get("drawn"))
+	away_before_draw = _flat(maya.global_position, family_start) > 5.5 and not lily.visible
+	_driver.call("aim_toward", adrian.global_position + Vector3.UP * 1.3)
+	await _frames(1)
+	await _press("fire")
+	var black := false
+	waited = 0.0
+	while waited < 20.0 and String(_run_mission.get("story")) != "home":
+		var cutscene := _app.get("cutscene") as Node
 		var film := cutscene.get("film") as Node
 		black = black or (bool(cutscene.get("playing")) and (film.get("_black") as Control).visible)
-		if played and not bool(cutscene.get("playing")):
-			break
+		await physics_frame
+		waited += 1.0 / 60.0
 	await _frames(10)
-	var adrian := _run_mission.get("adrian") as Node3D
 	var with_maya := _flat(lily.global_position, maya.global_position) < 1.6
 	_check(away_before_draw and not premature_shot,
 		"R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, "
 		+ "no walk); Ethan waits")
-	_check(played and adrian_seen and drew and black and adrian != null and bool(adrian.get("down"))
+	_check(played and adrian_seen and standoff and drew and black and bool(adrian.get("down"))
 		and int(gun.get("shots")) == shots_before + 1 and with_maya
 		and String(_run_mission.get("story")) == "home", ("R4: at Maya the scene plays (%s), "
-		+ "Adrian comes (%s), draws (%s), one shot (%d), black (%s), he is down (%s), Lily with "
-		+ "Maya (%s), home (%s)") % [played, adrian_seen, drew, int(gun.get("shots"))
-		- shots_before, black, adrian.get("down") if adrian != null else false, with_maya,
+		+ "Adrian comes (%s), the standoff (%s), he draws (%s), Ethan's one round (%d), black (%s), "
+		+ "he is down (%s), Lily with Maya (%s), home (%s)") % [played, adrian_seen, standoff, drew,
+		int(gun.get("shots")) - shots_before, black, adrian.get("down"), with_maya,
 		_run_mission.get("story")])
 
 
@@ -154,11 +163,9 @@ func _check_skip(lily: Node3D, maya: Node3D, start: Vector3) -> void:
 		"Skip fixture reaches the family's departure")
 	await _press("interact")
 	await _frames(10)
-	_check(String(_run_mission.get("story")) == "home"
-		and _flat(maya.global_position, start) > 5.5
-		and _flat(lily.global_position, start) > 5.5
-		and _flat(lily.global_position, maya.global_position) < 1.2,
-		"Skipping during departure restores both family members together at the retreat")
+	_check(String(_run_mission.get("story")) == "standoff"
+		and _flat(maya.global_position, start) > 5.5 and not lily.visible,
+		"Skipping during departure: the standoff, Maya at the retreat, Lily in her car")
 
 
 func _flat(a: Vector3, b: Vector3) -> float:
