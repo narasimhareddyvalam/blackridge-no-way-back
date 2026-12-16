@@ -59,17 +59,11 @@ func _run() -> void:
 	_finish()
 
 
-## Lily's hand taken, at Maya: the gate scene plays to its end; then the ending's call (T) and the
+## Lily driven to the service gate (C74: no hand-holding): the gate scene plays to its end; then the ending's call (T) and the
 ## gun put down (E), which the reunion now waits for (C74).
 func _to_the_gate_scene() -> void:
 	var lily := _run_mission.get("lily") as Node3D
-	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
-	await _frames(20)
-	await _press("interact")
-	var maya := _run_mission.get("maya") as Node3D
-	_app.call("_stand_ethan", maya.global_position + Vector3(1.0, 0.0, -3.5), maya.global_position)
-	await _frames(2)
-	lily.global_position = _driver.global_position + Vector3(-0.45, 0.0, 0.3)
+	await _to_the_gate_by_van(lily)
 	var waited := 0.0
 	while String(_run_mission.get("story")) != "home" and waited < 80.0:
 		await physics_frame
@@ -194,3 +188,24 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+
+## The way to the gate since the rework (C74): kneel by Lily at the office door; then, at the wheel
+## with her aboard, drive to the service gate and stop there, and the gate scene begins.
+func _to_the_gate_by_van(lily: Node3D) -> void:
+	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
+	await _frames(20)
+	await _press("interact")
+	var van := _app.get_node("FreightVan") as CharacterBody3D
+	var waited := 0.0
+	while not van.occupied and waited < 15.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	var gate: Vector3 = (_run_mission.get("airfield") as Node).get("service_gate")
+	van.call("recover", Transform3D(Basis.IDENTITY, gate + Vector3(0.0, 0.1, -6.0)))
+	Input.action_press("handbrake")
+	waited = 0.0
+	while String(_run_mission.get("story")) != "gate_scene" and waited < 10.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	Input.action_release("handbrake")

@@ -2,9 +2,9 @@ extends SceneTree
 ## Mission 3's step 7: Lily and Adrian (docs/PHASE_BRIEF.md, 2026-11-22, #359-#360; GAME_STORY's
 ## Act V: "Ethan reaches Lily and ensures she is moved to safety. Adrian confronts Ethan ... Adrian
 ## attacks or draws a weapon; Ethan kills him while defending himself and protecting Lily"; N04's
-## draft: Lily out to Maya first). On Last Run's stage 4 save Lily waits in the hangar's office;
-## FIND LILY. E by her takes her hand: TAKE LILY TO MAYA. She walks at his left side, her hand in
-## his, and he walks at her pace (no running). At Maya by the service gate, Lily goes to her, and
+## draft: Lily out to Maya first), re-pinned for the rework (C74: no hand-holding; R2 and R3, her
+## hand and the lead, retired): on Last Run's stage 4 save Lily waits in the hangar's office; he
+## kneels by her, drives her to the service gate, where she is already in Maya's car, and
 ## Adrian comes through the gate: a scene, his lines and theirs; he draws; Ethan fires once. No
 ## gore: black, then his pistol on the wet ground. After it the story goes home (step 8).
 
@@ -57,8 +57,6 @@ func _run() -> void:
 		_finish()
 		return
 	_check_office(lily)
-	await _check_hand(lily)
-	await _check_lead(lily)
 	await _check_scene(lily)
 	_finish()
 
@@ -83,50 +81,6 @@ func _check_office(lily: Node3D) -> void:
 
 
 ## R2: by her, E takes her hand: she follows; TAKE LILY TO MAYA.
-func _check_hand(lily: Node3D) -> void:
-	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
-	await _frames(30)
-	var offered := (_hud.get("_hint") as Label).text
-	await _press("interact")
-	await _frames(10)
-	_check(offered == "E  Take Lily's hand" and bool(lily.get("following"))
-		and _objective() == "TAKE LILY TO MAYA", ("R2: by her (%s) E takes her hand: she follows "
-		+ "(%s); %s") % [offered, lily.get("following"), _objective()])
-
-
-## R3: walking out with her, sprint held: he keeps to her pace; she keeps at his left side, her
-## hand in his.
-func _check_lead(lily: Node3D) -> void:
-	var door: Vector3 = _field.get("office_door")
-	_app.call("_stand_ethan", door + Vector3(0.0, 0.0, -4.0), door + Vector3(0.0, 0.0, -10.0))
-	await _frames(5)
-	lily.global_position = _driver.global_position + Vector3(-0.45, 0.0, 0.45)
-	lily.call("lead", _driver)
-	await _frames(20)
-	_driver.call("look_toward", Vector3.FORWARD)
-	Input.action_press("accelerate")
-	Input.action_press("sprint")
-	var fastest := 0.0
-	var widest := 0.0
-	var hands := 0.0
-	var start := _driver.global_position
-	for frame in range(240):
-		await physics_frame
-		if frame > 60:
-			fastest = maxf(fastest, Vector2(_driver.velocity.x, _driver.velocity.z).length())
-			widest = maxf(widest, _flat(lily.global_position, _driver.global_position))
-			hands = maxf(hands, (lily.call("hand") as Vector3).distance_to(_driver.call(
-				"left_hand") as Vector3))
-	Input.action_release("sprint")
-	Input.action_release("accelerate")
-	var moved := _flat(_driver.global_position, start)
-	_check(moved > 2.0 and fastest < 1.25 and widest < 1.2 and hands < 0.15, ("R3: led out (%.1f "
-		+ "m), sprint held he walks at her pace (%.2f m/s), she at his side (%.2f m), her hand in "
-		+ "his (%.2f m apart)") % [moved, fastest, widest, hands])
-
-
-## R4: at Maya, Lily goes to her and Adrian comes: his scene; he draws; Ethan fires once; black;
-## after it Adrian is down, Lily with Maya, and the story goes home.
 func _check_scene(lily: Node3D) -> void:
 	var maya := _run_mission.get("maya") as Node3D
 	var family_start := maya.global_position
@@ -135,7 +89,7 @@ func _check_scene(lily: Node3D) -> void:
 	var premature_shot := false
 	var gun := (_run_mission.get("encounter") as Node).get("handgun") as Node
 	var shots_before: int = gun.get("shots")
-	_app.call("_stand_ethan", maya.global_position + Vector3(1.0, 0.0, -3.5), maya.global_position)
+	await _to_the_gate_by_van(lily)
 	if "--skip-retreat" in OS.get_cmdline_user_args():
 		await _check_skip(lily, maya, family_start)
 		return
@@ -163,8 +117,7 @@ func _check_scene(lily: Node3D) -> void:
 			pause_checked = true
 		if adrian != null and bool(adrian.get("drawn")) and not drew:
 			away_before_draw = _flat(maya.global_position, family_start) > 5.5 \
-				and _flat(lily.global_position, family_start) > 5.5 \
-				and _flat(lily.global_position, maya.global_position) < 1.2
+				and not lily.visible
 		if adrian != null and not bool(adrian.get("drawn")) and not bool(adrian.get("down")):
 			premature_shot = premature_shot or int(gun.get("shots")) > shots_before
 		adrian_seen = adrian_seen or (adrian != null and adrian.visible)
@@ -178,7 +131,8 @@ func _check_scene(lily: Node3D) -> void:
 	var adrian := _run_mission.get("adrian") as Node3D
 	var with_maya := _flat(lily.global_position, maya.global_position) < 1.6
 	_check(away_before_draw and not premature_shot,
-		"R6: Maya and Lily reach the retreat together before Adrian draws; Ethan waits")
+		"R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, "
+		+ "no walk); Ethan waits")
 	_check(played and adrian_seen and drew and black and adrian != null and bool(adrian.get("down"))
 		and int(gun.get("shots")) == shots_before + 1 and with_maya
 		and String(_run_mission.get("story")) == "home", ("R4: at Maya the scene plays (%s), "
@@ -244,3 +198,24 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+
+## The way to the gate since the rework (C74): kneel by Lily at the office door; then, at the wheel
+## with her aboard, drive to the service gate and stop there, and the gate scene begins.
+func _to_the_gate_by_van(lily: Node3D) -> void:
+	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
+	await _frames(20)
+	await _press("interact")
+	var van := _app.get_node("FreightVan") as CharacterBody3D
+	var waited := 0.0
+	while not van.occupied and waited < 15.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	var gate: Vector3 = (_run_mission.get("airfield") as Node).get("service_gate")
+	van.call("recover", Transform3D(Basis.IDENTITY, gate + Vector3(0.0, 0.1, -6.0)))
+	Input.action_press("handbrake")
+	waited = 0.0
+	while String(_run_mission.get("story")) != "gate_scene" and waited < 10.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	Input.action_release("handbrake")
