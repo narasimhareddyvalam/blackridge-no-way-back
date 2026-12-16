@@ -7,8 +7,9 @@ extends SceneTree
 ##   and costs 35 strength.
 ## K2 with strength under 35 (20, refilling as he stands), none is offered.
 ## K3 from the front, or once the man is half sure (his meter at 0.3 or more), none is offered.
-## K4 the meters show health, stealth (100 less the most sure man's share of being sure enough to
-##   shoot) and strength while the men are near, and hide in the van.
+## K4 the meters show health, stealth (how close the man nearest to it is to opening fire, full when
+##   they do: spec §9.3; re-pinned, the bar ran the other way) and strength while the men are near,
+##   and hide in the van.
 
 const STAGE_THREE := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=3\n"
 const BEHIND := 1.0
@@ -97,8 +98,8 @@ func _check_meters() -> void:
 	var share := minf(1.0, float((guard.get("meter") as Object).get("value"))
 		/ float(guard.get("ATTACK_AT")))
 	var health := float((_app.get("run") as Node).get("encounter").get("health"))
-	var near := shown.x > 0.0 and is_equal_approx(shown.x, health) and shown.y < 100.0 \
-		and absf(shown.y - 100.0 * (1.0 - share)) < 3.0 and absf(shown.z - _amount("strength")) < 1.0
+	var near := shown.x > 0.0 and is_equal_approx(shown.x, health) and shown.y > 0.0 \
+		and absf(shown.y - 100.0 * share) < 3.0 and absf(shown.z - _amount("strength")) < 1.0
 	_app.call("_enter_van")
 	await _frames(15)
 	var in_van := _meters()
