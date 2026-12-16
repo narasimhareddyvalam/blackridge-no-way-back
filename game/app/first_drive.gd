@@ -885,8 +885,13 @@ func _game_finished() -> void:
 
 ## Whether Ethan stands armed on the airfield (Mission 3's step 6): R reloads there.
 func _armed_on_foot() -> bool:
-	return _mission == run and run.encounter != null and bool(run.encounter.call(
-		"armed_on_foot"))
+	var fight := _fight()
+	return fight != null and bool(fight.call("armed_on_foot"))
+
+
+## The fight Ethan is in, in Last Run: the wharf's while it runs, else the hangar's.
+func _fight() -> Node:
+	return run.call("fight") as Node if _mission == run else null
 
 
 ## His pistol's rounds, his health and the crosshair while he is armed on foot.
@@ -894,8 +899,8 @@ func _show_combat() -> void:
 	if not _armed_on_foot():
 		hud.hide_combat()
 		return
-	var gun: Node = run.encounter.get("handgun")
-	hud.show_combat(int(gun.get("magazine")), int(gun.get("reserve")), float(run.encounter.get(
+	var gun: Node = _fight().get("handgun")
+	hud.show_combat(int(gun.get("magazine")), int(gun.get("reserve")), float(_fight().get(
 		"health")), bool(driver.get("aiming")), bool(gun.get("reloading")))
 
 
@@ -908,7 +913,7 @@ func _caught_in_ambush() -> void:
 	van.start_engine()
 	run.call("retry_ambush")
 	hud.fade(0.0, CAUGHT_FADE * 1.5)
-	hud.notify("They boxed you in at the gate.")
+	hud.notify("They got you. Out of the van, and into the dark.")
 
 
 func _toggle_vsync() -> void:
@@ -1213,6 +1218,9 @@ func _all_guards() -> Array:
 	var encounter := run.get("encounter") as Node if run != null else null
 	if encounter != null:
 		all.append_array(encounter.get("guards"))
+	var ambush := run.get("ambush") as Node if run != null else null
+	if ambush != null and ambush.get("fight") != null:
+		all.append_array((ambush.get("fight") as Node).get("guards"))
 	return all
 
 
@@ -1361,8 +1369,9 @@ func _show_meters() -> void:
 			most = maxf(most, _suspicion_share(guard))
 	driver.set("watched", most > 0.0)
 	var health := 100.0
-	if _mission == run and run.encounter != null and bool(run.encounter.get("running")):
-		health = float(run.encounter.get("health"))
+	var fight := _fight()
+	if fight != null and bool(fight.get("running")):
+		health = float(fight.get("health"))
 	hud.show_meters(health, 100.0 * (1.0 - most), float(driver.get("strength")))
 
 

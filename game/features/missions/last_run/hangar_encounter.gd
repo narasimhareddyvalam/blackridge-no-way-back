@@ -10,6 +10,8 @@ extends Node
 ## gate, they hear it (`heard_van`). Words and choices are Claude Code's (#359), drafts.
 ## At the service gate, the standoff (spec §6.4, task 12; `stand_off`): his rifle held up without
 ## the right mouse, left mouse firing, and no round fired while `fire_locked` (until Adrian draws).
+## Dead Freight's wharf has an encounter of its own, built from posts (`build_at`), sharing this
+## one's gun: the rifle Ethan takes there is the one he keeps (spec §6.3).
 
 signal down_and_out
 signal heard_van
@@ -32,18 +34,13 @@ var driver: CharacterBody3D
 var vehicle: CharacterBody3D
 var standing_off := false
 var fire_locked := false
+## Whether the van driven in past the gate is heard (the airfield's; not the wharf's).
+var hears_van := true
 var _out := false
 
 
 ## Its men at their posts and the handgun, on `airfield`.
 func build(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D) -> void:
-	airfield = field
-	driver = ethan
-	vehicle = van
-	handgun = Handgun.new()
-	handgun.name = "Handgun"
-	add_child(handgun)
-	handgun.fired.connect(_shot_fired)
 	var hangar: Vector3 = field.get("hangar_at")
 	var size: Vector3 = field.get("hangar_size")
 	var apron: Rect2 = field.get("apron")
@@ -58,6 +55,23 @@ func build(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D) -> void:
 		[Vector3(east + 5.0, 0.0, front + 8.0), [Vector3(east + 5.0, 0.0, front + 6.0),
 			Vector3(east + 5.0, 0.0, hangar.z + size.z / 2.0 - 3.0)]],
 	]
+	build_at(field, ethan, van, posts)
+
+
+## Its men at `posts` (each [where he stands, the points he walks]) on `field`'s ground, and Ethan's
+## gun: `gun` if given (shared, not owned), else its own.
+func build_at(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D, posts: Array,
+		gun: Node3D = null) -> void:
+	airfield = field
+	driver = ethan
+	vehicle = van
+	if gun != null:
+		handgun = gun
+	else:
+		handgun = Handgun.new()
+		handgun.name = "Handgun"
+		add_child(handgun)
+	handgun.fired.connect(_shot_fired)
 	for index in range(posts.size()):
 		var guard := Guard.new()
 		guard.name = "AdriansMan%d" % (index + 1)
@@ -157,6 +171,11 @@ func on_them() -> bool:
 	return false
 
 
+## Whether any of its men is still on his feet.
+func any_up() -> bool:
+	return guards.any(func(guard: Node3D) -> bool: return String(guard.get("state")) != "down")
+
+
 func armed_on_foot() -> bool:
 	return (running or standing_off) and bool(handgun.armed) and _ethan_out()
 
@@ -171,6 +190,8 @@ func _fired_at(hit: bool, _from: Vector3) -> void:
 
 
 func _shot_fired(at: Vector3) -> void:
+	if not running:
+		return
 	for guard in guards:
 		guard.call("heard", at)
 
@@ -184,7 +205,7 @@ func _physics_process(_delta: float) -> void:
 	if not running and not standing_off:
 		return
 	_aim(armed_on_foot() and (standing_off or Input.is_action_pressed("aim")))
-	if not running:
+	if not running or not hears_van:
 		return
 	if vehicle != null and bool(vehicle.get("occupied")) and not _out:
 		var gate: Vector3 = airfield.get("service_gate")

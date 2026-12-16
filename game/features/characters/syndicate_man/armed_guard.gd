@@ -90,6 +90,9 @@ var board := {}
 ## Sure there is a shooter (a shot heard, a hit, or the meter at ATTACK_AT): he shoots on sight.
 var hostile := false
 var knocked_out := false
+## How far he sees: SIGHT, less in the dark (the mission's to set: Dead Freight's wharf, its
+## floodlights out).
+var sight_reach := SIGHT
 var _leg := 0
 var _step := 1
 var _timer := 0.0
@@ -195,6 +198,7 @@ func reset() -> void:
 	_searched = 0.0
 	shots_fired = 0
 	knocked_out = false
+	sight_reach = SIGHT
 	_rng.seed = hash(String(name))
 	meter.reset()
 	board = {"tick": 0, "delta": 0.0, "seen": false}
@@ -216,7 +220,7 @@ func sees(point: Vector3) -> bool:
 	var eye := global_position + Vector3.UP * EYE
 	var to := point - eye
 	var flat := Vector3(to.x, 0.0, to.z)
-	if flat.length() > SIGHT or flat.length() < 0.01:
+	if flat.length() > sight_reach or flat.length() < 0.01:
 		return false
 	if facing().angle_to(flat.normalized()) > HALF_ANGLE:
 		return false

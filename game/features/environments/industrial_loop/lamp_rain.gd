@@ -3,7 +3,9 @@ extends Node3D
 ## the active camera is within RANGE of it, the MOST_ACTIVE nearest at most. A volume starts
 ## already falling (its emitter restarts, so its preprocess fills it), stops emitting when the
 ## camera leaves, and hides once its last drops and their splashes are gone. It reads the camera
-## and never writes game state; the rain's look lives in game/effects/lamp_rain_*.tscn.
+## and never writes game state; the rain's look lives in game/effects/lamp_rain_*.tscn. A volume
+## whose light is out (`set_dark`, Dead Freight's floodlights) stops as if the camera had left
+## and stays off until it is lit again.
 
 const POST = preload("res://effects/lamp_rain_post.tscn")
 const STREET = preload("res://effects/lamp_rain_street.tscn")
@@ -23,6 +25,7 @@ var activations: int = 0
 
 var _active: Array[bool] = []
 var _drain: Array[float] = []
+var _dark: Array[bool] = []
 
 
 func add_volume(scene: PackedScene, place: Transform3D) -> Node3D:
@@ -34,7 +37,19 @@ func add_volume(scene: PackedScene, place: Transform3D) -> Node3D:
 	volumes.append(volume)
 	_active.append(false)
 	_drain.append(0.0)
+	_dark.append(false)
 	return volume
+
+
+func set_dark(volume: Node3D, dark: bool) -> void:
+	var index := volumes.find(volume)
+	if index >= 0:
+		_dark[index] = dark
+
+
+func is_dark(volume: Node3D) -> bool:
+	var index := volumes.find(volume)
+	return index >= 0 and _dark[index]
 
 
 func is_active(index: int) -> bool:
@@ -94,7 +109,7 @@ func _nearest(camera: Camera3D) -> Array[int]:
 	for volume in volumes:
 		distances.append(camera.global_position.distance_to(volume.global_position))
 	for index in range(volumes.size()):
-		if distances[index] < RANGE:
+		if distances[index] < RANGE and not _dark[index]:
 			found.append(index)
 	found.sort_custom(func(a: int, b: int) -> bool: return distances[a] < distances[b])
 	return found.slice(0, MOST_ACTIVE)

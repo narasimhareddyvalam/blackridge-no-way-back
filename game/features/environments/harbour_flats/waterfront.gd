@@ -53,6 +53,10 @@ var crane: Node3D
 ## Where the crane's base stands on the apron.
 var crane_base := CRANE_AT
 var masts: Array[Node3D] = []
+## The masts' floodlights, MAST_FLOODS to a mast in order, and each mast's rain in its light.
+var floods: Array[SpotLight3D] = []
+var mast_rain: Array[Node3D] = []
+var _rain: Node
 var bollards: Array[Node3D] = []
 var fenders: Array[Node3D] = []
 var terminal := TERMINAL
@@ -254,6 +258,7 @@ func _masts(metal: Material, rain: Node) -> void:
 			var heading := TAU * turn / MAST_FLOODS + index
 			var aim := Vector3(cos(heading), 0.0, sin(heading)) * 16.0
 			light.look_at(mast.global_position + aim, Vector3.UP)
+			floods.append(light)
 		var shape := BoxShape3D.new()
 		shape.size = Vector3(0.8, 3.0, 0.8)
 		var collision := CollisionShape3D.new()
@@ -261,8 +266,44 @@ func _masts(metal: Material, rain: Node) -> void:
 		collision.position = at + Vector3.UP * 1.5
 		_body.add_child(collision)
 		masts.append(mast)
-		rain.call("add_volume", rain.get_script().get_script_constant_map()["FLOOD_HIGH"],
-			Transform3D(Basis.IDENTITY, at + Vector3(0.0, RAIN_FROM, 0.0)))
+		_rain = rain
+		mast_rain.append(rain.call("add_volume", rain.get_script().get_script_constant_map()[
+			"FLOOD_HIGH"], Transform3D(Basis.IDENTITY, at + Vector3(0.0, RAIN_FROM, 0.0))))
+
+
+## Dead Freight's ambush (spec §6.3: every floodlight dies, one by one): flood `index` out; a
+## mast's rain goes dark with its last flood.
+func put_out(index: int) -> void:
+	floods[index].visible = false
+	var mast := int(index / float(MAST_FLOODS))
+	for turn in range(MAST_FLOODS):
+		if floods[mast * MAST_FLOODS + turn].visible:
+			return
+	if _rain != null:
+		_rain.call("set_dark", mast_rain[mast], true)
+
+
+## Every floodlight on again, the rain falling in them.
+func light_all() -> void:
+	for flood in floods:
+		flood.visible = true
+	if _rain != null:
+		for volume in mast_rain:
+			_rain.call("set_dark", volume, false)
+
+
+func flood_count() -> int:
+	return floods.size()
+
+
+func lit_floods() -> int:
+	return floods.filter(func(flood: SpotLight3D) -> bool: return flood.visible).size()
+
+
+## Whether any mast's rain still falls in its light.
+func rain_lit() -> bool:
+	return _rain != null and mast_rain.any(func(volume: Node3D) -> bool:
+		return not bool(_rain.call("is_dark", volume)))
 
 
 ## Cast-iron mooring bollards along the quay's edge every BOLLARD_EVERY, and rubber cylinder

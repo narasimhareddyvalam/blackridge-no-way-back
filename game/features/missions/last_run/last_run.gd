@@ -75,17 +75,16 @@ const GATE_POSE_BACK := 14.0
 const INSIDE_GATE := 4.0
 const TALK_WITHIN := 2.6
 const AT_OFFICE := 1.6
-## Why she hands it over, and his count, the author's call (#469, #470): Adrian's men know her face.
-const MAYA_GUN: Array = [
+## At the service gate (spec §6.4): where Lily is, and why Maya doesn't go in herself (the author's
+## call, #469, #470: Adrian's men know her face). The rifle is his own since the wharf (spec §6.3:
+## Maya no longer gives him a gun). Drafts (C03).
+const GATE_TALK: Array = [
 	[0.5, "MAYA", "You came.", 1.6],
 	[2.4, "ETHAN", "Where is she?", 1.6],
 	[4.3, "MAYA", "The office, at the back of the hangar. Three of his men outside it.", 3.2],
-	[7.8, "MAYA", "Take this. It's Adrian's rifle. I took it from his car when I left him.", 3.4],
-	[11.5, "ETHAN", "Why not you?", 1.4],
-	[13.2, "MAYA", "They know my face. One look at me and they'd move her.", 2.8],
-	[16.3, "ETHAN", "I drive vans, Maya.", 1.8],
-	[18.4, "MAYA", "Then only if they make you. Thirty in it, and one spare.", 3.0],
-	[21.7, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
+	[7.8, "ETHAN", "Why not you?", 1.4],
+	[9.5, "MAYA", "They know my face. One look at me and they'd move her.", 2.8],
+	[12.6, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
 ]
 ## Where the tail begins (step 5): the coastal road at the east road's end.
 const JUNCTION := Vector3(726.0, 0.0, 151.7)
@@ -120,7 +119,6 @@ const PHONE := "A PHONE, NOT YOURS. ITS SCREEN STILL ON.\n\nM  (360) 555-0148\n\
 	+ "M  23:58  He trusts me.\n\n" \
 	+ "(360) 555-0148: the number saved in your phone as MAYA."
 const PHONE_NOTE := "That's Maya's number."
-const AWAY := 150.0
 const STOPPED := 0.4
 
 const MISSION := "last_run"
@@ -299,20 +297,6 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
 	(vehicle.get_node("VanPresentation") as Node).call("set_paint", Color.WHITE)
-	if stage == 0 and waterfront != null:
-		if ambush == null:
-			ambush = Ambush.new()
-			ambush.name = "Ambush"
-			add_child(ambush)
-			ambush.connect("caught", func() -> void: ambush_caught.emit())
-		ambush.set("vehicle", vehicle)
-		ambush.set("berth", waterfront.get("berth"))
-		ambush.set("play_cutscene", play_cutscene)
-		ambush.set("cutscene_playing", cutscene_playing)
-		ambush.call("reset")
-	elif ambush != null:
-		ambush.queue_free()
-		ambush = null
 	_place_maya(stage == 1)
 	story = "depot" if stage == 1 else ""
 	if stage == 2:
@@ -334,10 +318,53 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 		_maya_at_gate()
 	_ensure_convoy()
 	_ensure_encounter()
+	_ensure_ambush()
 	_ensure_family()
 	_drop_lines()
 	_shown = ""
 	_update_objective()
+
+
+## The ambush at berth 2 (Dead Freight's fight), at stage 0, sharing the hangar encounter's gun.
+func _ensure_ambush() -> void:
+	if stage == 0 and waterfront != null and encounter != null:
+		if ambush == null:
+			ambush = Ambush.new()
+			ambush.name = "Ambush"
+			add_child(ambush)
+			ambush.connect("caught", func() -> void: ambush_caught.emit())
+			ambush.connect("escaped_now", _away_from_wharf)
+		ambush.set("play_cutscene", play_cutscene)
+		ambush.set("cutscene_playing", cutscene_playing)
+		ambush.call("setup", vehicle, driver, waterfront, encounter.get("handgun"))
+		ambush.call("reset")
+	elif ambush != null:
+		ambush.queue_free()
+		ambush = null
+
+
+## Out through the wharf's gate with the leader's phone read (Dead Freight's end, spec §6.3):
+## stage 1, the depot next.
+func _away_from_wharf() -> void:
+	stage = 1
+	story = "depot"
+	recovery_pose = AWAY_POSE
+	_stand_maya(DEPOT_MEETING, true)
+	ambush.queue_free()
+	ambush = null
+	var config := start_progress()
+	config.set_value("run", "stage", stage)
+	checkpoint_reached.emit(config)
+	_update_objective()
+
+
+## The fight Ethan is in: the wharf's while it runs, else the hangar's (the app's aim, fire and
+## meters read it).
+func fight() -> Node:
+	if ambush != null and ambush.get("fight") != null \
+			and bool((ambush.get("fight") as Node).get("running")):
+		return ambush.get("fight")
+	return encounter
 
 
 func recover() -> void:
@@ -354,7 +381,7 @@ func _ensure_encounter() -> void:
 		encounter.connect("heard_van", func() -> void: hangar_lost.emit(true))
 	if encounter != null:
 		encounter.call("reset")
-		encounter.get("handgun").set("armed", stage >= 4)
+		encounter.get("handgun").set("armed", stage >= 1)
 		encounter.call("set_running", stage == 3)
 
 
@@ -887,10 +914,9 @@ func _story(delta: float) -> void:
 			_run_fallen(delta)
 		"home":
 			_run_ending(delta)
-		"gun":
+		"talk":
 			if _talk(delta):
 				story = "hangar"
-				encounter.call("arm")
 		"hangar":
 			var door: Vector3 = airfield.get("office_door")
 			if bool(driver.get("active")) and Vector2(driver.global_position.x - door.x,
@@ -954,7 +980,11 @@ func objective_target() -> Vector3:
 		return depot_meeting + Vector3.UP * 1.5
 	if _title == "MEET MAYA AT THE VIEWPOINT":
 		return viewpoint_meeting + Vector3.UP * 1.5
-	if _title == "GET OUT OF THE TERMINAL":
+	if _title == "GET TO COVER":
+		return Ambush.COVER_AT + Vector3.UP * 1.5
+	if _title == "CHECK HIS PHONE" and ambush != null:
+		return (ambush.get("leader") as Node3D).global_position + Vector3.UP * 0.6
+	if _title == "GET OUT":
 		return (waterfront.get("gate") as Vector3) + Vector3.UP * 1.5
 	if _title == "PARK AT BERTH 2":
 		return (waterfront.get("berth") as Vector3) + Vector3.UP * 1.2
@@ -970,14 +1000,11 @@ func wants_interact() -> bool:
 		return absf(float(vehicle.get("speed"))) < STOPPED and not bool(airfield.call(
 			"service_open")) and Vector2(vehicle.global_position.x - gate.x,
 			vehicle.global_position.z - gate.z).length() < AT_SERVICE
-	return _title in ["CHECK THE PHONE", "FIND WHAT'S BUZZING"] \
-		and absf(float(vehicle.get("speed"))) < STOPPED
+	return _title == "FIND WHAT'S BUZZING" and absf(float(vehicle.get("speed"))) < STOPPED
 
 
 func interact_label() -> String:
 	match _title:
-		"CHECK THE PHONE":
-			return "Check the phone"
 		"FIND WHAT'S BUZZING":
 			return "Find what's buzzing"
 		"THE SERVICE GATE":
@@ -991,6 +1018,7 @@ func interact() -> String:
 		story = "maya"
 		stage = 3
 		if encounter != null:
+			encounter.call("arm")
 			encounter.call("set_running", true)
 		var reached := start_progress()
 		reached.set_value("run", "stage", stage)
@@ -1004,27 +1032,15 @@ func interact() -> String:
 		text_received.emit("MAYA", Scenes.MAYA_TEXT)
 		_update_objective()
 		return Scenes.RECORDING_NOTE
-	if _title != "CHECK THE PHONE":
-		return ""
-	paper_shown.emit(PHONE)
-	stage = 1
-	story = "depot"
-	recovery_pose = AWAY_POSE
-	_stand_maya(DEPOT_MEETING, true)
-	if ambush != null:
-		ambush.queue_free()
-		ambush = null
-	var config := start_progress()
-	config.set_value("run", "stage", stage)
-	checkpoint_reached.emit(config)
-	_update_objective()
-	return PHONE_NOTE
+	return ""
 
 
 ## What Ethan on foot at `at` can do with E, or "", and doing it.
 func foot_action(at: Vector3) -> String:
 	if story == "home" and _called and not _gun_down and _ending_phase == "":
 		return "Put the gun down"
+	if ambush != null and bool(ambush.call("near_leader", at)):
+		return "Check his phone"
 	if stage == 0 and station_step != "drive":
 		var spot := {"fill": PUMP_AT, "pay": COUNTER_AT, "call": PAYPHONE_AT}.get(station_step,
 			Vector3.INF) as Vector3
@@ -1043,6 +1059,11 @@ func foot_action(at: Vector3) -> String:
 
 func do_foot_action(at: Vector3) -> String:
 	match foot_action(at):
+		"Check his phone":
+			ambush.call("read_phone")
+			paper_shown.emit(PHONE)
+			_update_objective()
+			return PHONE_NOTE
 		"Put the gun down":
 			_gun_down = true
 			if bool(driver.call("rifle_out")):
@@ -1079,10 +1100,10 @@ func do_foot_action(at: Vector3) -> String:
 		return ""
 	if foot_action(at) != "Talk to Maya":
 		return ""
-	story = "gun"
+	story = "talk"
 	var look := at - maya.global_position
 	maya.rotation.y = atan2(look.x, look.z)
-	_lines = MAYA_GUN
+	_lines = GATE_TALK
 	_line_clock = 0.0
 	_line_next = 0
 	return ""
@@ -1095,6 +1116,28 @@ func _physics_process(delta: float) -> void:
 		_update_objective()
 
 
+## Dead Freight's fight, step by step (spec §6.3, tasks 7-11; drafts for the author, C03): its
+## objective for the ambush's `phase`, or [] before and after it.
+func _wharf_fight_words(phase: String) -> Array:
+	match phase:
+		"scene":
+			return ["", ""]
+		"cover", "caught":
+			return ["GET TO COVER", "They have guns and the van is boxed in. Get out, and behind "
+				+ "the crane's base."]
+		"takedown":
+			return ["TAKE ONE DOWN", "In the dark, get behind one of them and press E. Take his "
+				+ "gun."]
+		"fight":
+			return ["FIGHT YOUR WAY OUT", "Their leader has the phone that brought you here. "
+				+ "Right mouse aims, left mouse fires, R reloads."]
+		"phone":
+			return ["CHECK HIS PHONE", "On the leader, where he fell."]
+		"out":
+			return ["GET OUT", "Back in the van, and out through the gate."]
+	return []
+
+
 func _update_objective() -> void:
 	var title := "DRIVE TO THE WATERFRONT"
 	var detail := "The dispatcher's last run: east to the end of the valley road, then on to the " \
@@ -1103,16 +1146,11 @@ func _update_objective() -> void:
 			vehicle.global_position)):
 		title = "PARK AT BERTH 2"
 		detail = "The pickup: berth 2, at the quay's edge past the stacks."
-	if ambush != null and String(ambush.get("phase")) in ["scene", "escape", "retry", "caught"]:
-		title = "GET OUT OF THE TERMINAL"
-		detail = "They are closing the gate with a car. Get out through it before they do."
-	elif ambush != null and String(ambush.get("phase")) == "away":
-		var gate: Vector3 = waterfront.get("gate")
-		var away := Vector2(vehicle.global_position.x - gate.x,
-			vehicle.global_position.z - gate.z).length()
-		title = "GET AWAY" if away < AWAY else "CHECK THE PHONE"
-		detail = "Away from the waterfront, along the coastal road." if away < AWAY \
-			else "Pull over and look at the phone that fell into the cab."
+	if ambush != null:
+		var fight_words := _wharf_fight_words(String(ambush.get("phase")))
+		if not fight_words.is_empty():
+			title = fight_words[0]
+			detail = fight_words[1]
 	if stage == 1:
 		title = "DRIVE TO THE DEPOT"
 		detail = "Back west to the freight depot. Maya is waiting there, by her car."

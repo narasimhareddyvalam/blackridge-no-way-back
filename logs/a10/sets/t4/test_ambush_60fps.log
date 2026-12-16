@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Trying to assign value of type 'Nil' to a variable of type 'Array'.
+          at: _check_trap (res://tests/test_ambush.gd:84)
+          GDScript backtrace (most recent call first):
+              [0] _check_trap (res://tests/test_ambush.gd:84)
+FAIL: A2a: after it, GET OUT OF THE TERMINAL ()
+SCRIPT ERROR: Invalid call. Nonexistent function 'gate_blocked (via call)' in base 'Node (ambush.gd)'.
+          at: _check_caught (res://tests/test_ambush.gd:113)
+          GDScript backtrace (most recent call first):
+              [0] _check_caught (res://tests/test_ambush.gd:113)
+FAIL: A3: through the gate before the SUV, he gets away (false), GET AWAY (GET TO COVER)
+FAIL: A4: away, CHECK THE PHONE (GET TO COVER, ESC  Pause and all controls); E shows the messages from M, Maya's number (); stage 0 saved
+AMBUSH RESULT: 0/3 passed; 3 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
