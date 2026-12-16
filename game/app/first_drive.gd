@@ -192,6 +192,9 @@ func _ready() -> void:
 			route.phone_call.start("MAYA", lines))
 	run.ambush_caught.connect(_caught_in_ambush)
 	run.paper_shown.connect(_show_seal_check)
+	run.lines_due.connect(func(lines: Array) -> void:
+		_lines_token += 1
+		_play_lines(lines, _lines_token))
 	run.line_spoken.connect(hud.show_subtitle)
 	run.lines_cleared.connect(hud.clear_subtitle)
 	run.text_received.connect(hud.show_text_message)

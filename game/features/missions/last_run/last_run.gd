@@ -23,6 +23,8 @@ signal text_received(sender: String, words: String)
 signal convoy_spotted(lost: bool)
 ## Maya's call with the convoy's timing (step 5): the app starts it on Mission 1's phone.
 signal call_now(lines: Array)
+## Lines to play as subtitles (C74: the father on the payphone's line).
+signal lines_due(lines: Array)
 ## Down in the hangar's encounter, or the van heard on the airfield (step 6): the app fades and
 ## calls `retry_hangar`.
 signal hangar_lost(heard: bool)
@@ -31,6 +33,7 @@ signal ending_started
 signal game_finished
 
 const Ambush = preload("ambush.gd")
+const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Scenes = preload("story_scenes.gd")
 const Convoy = preload("convoy.gd")
 const Encounter = preload("hangar_encounter.gd")
@@ -112,11 +115,40 @@ const NAME := "Last Run"
 ## Mission 3 (C71): Last Run's code plays as two missions; this one until the confrontation at the
 ## depot has played.
 const DEAD_FREIGHT := "Dead Freight"
-const PLACES: Array[String] = ["The freight depot", "Away from the waterfront", "The viewpoint",
+const PLACES: Array[String] = ["The gas station", "Away from the waterfront", "The viewpoint",
 	"The airfield gate", "The hangar"]
 const NEXT: Array[String] = ["The waterfront", "The viewpoint", "The airfield", "The hangar",
 	"Home"]
 const START := Transform3D(Basis(Vector3.UP, PI), Vector3(-28.0, 0.1, 93.0))
+## Dead Freight's opening at the 24-hour gas station (C74; `town_station.gd`): the van in the lane
+## between the islands, facing east; the pump by its driver's door; the store's door, where he
+## pays; the payphone on the sidewalk. Words are drafts for the author (C03); neither the son nor
+## the father is named.
+const STATION_START := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(15.0, 0.1, 181.0))
+const PUMP_AT := Vector3(17.4, 0.1, 179.95)
+const COUNTER_AT := Vector3(4.5, 0.25, 188.3)
+const PAYPHONE_AT := Vector3(-1.2, 0.25, 187.85)
+const SPOT_NEAR := 1.8
+const DISPATCHER := "NORTHLINE DISPATCH · K. MARSH"
+const DISPATCH_TEXT := "Talk to the police and this goes with you. One last pickup: berth 2, " \
+	+ "01:40. Do it and it disappears."
+const VIDEO := "VIDEO  ·  0:14\n\nA bus shelter's camera, Thursday, 23:52. Rain.\n\nA van comes " \
+	+ "down the hill road, lights full on.\nA man steps onto the crossing.\nThe van: BR 048.\n\n" \
+	+ "It does not stop."
+const FATHER_ON_THE_LINE: Array = [
+	["", "The phone rings four times."],
+	["FATHER", "Hello?"],
+	["FATHER", "...Is that you?"],
+	["FATHER", "Hello? Please. Say something."],
+	["", "You can't. You put the receiver back."],
+]
+const MAYA_PLEASE: Array = [
+	["MAYA", "Ethan? Where are you?"],
+	["ETHAN", "Getting gas."],
+	["MAYA", "Whatever they want, do it. Please."],
+	["ETHAN", "Maya. What do you know?"],
+	["MAYA", "Just do it. Please."],
+]
 const TITLE_EYE := Vector3(3.2, 1.0, -9.5)
 const TITLE_LOOK := Vector3(1.3, 1.3, 0.7)
 const TITLE_FOV := 32.0
@@ -167,6 +199,10 @@ var _line_next := 0
 var _scene_started := false
 ## Its opening still to play: set only in the save Mission 2's end leaves.
 var opening_pending := false
+## Dead Freight's steps at the gas station before the drive (C74): "fill", "pay", "call",
+## "listening", then "drive".
+var station_step := "drive"
+var _listen_left := -1.0
 
 var _shown := ""
 var _title := ""
@@ -188,7 +224,9 @@ static func start_progress() -> ConfigFile:
 func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle = van
 	stage = config.get_value("run", "stage")
-	recovery_pose = AWAY_POSE if stage == 1 else START
+	recovery_pose = AWAY_POSE if stage == 1 else STATION_START
+	station_step = "fill" if stage == 0 else "drive"
+	_listen_left = -1.0
 	opening_pending = stage == 0 and bool(config.get_value("run", "opening", false))
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
@@ -703,6 +741,12 @@ func place_next() -> String:
 func objective_target() -> Vector3:
 	if waterfront == null:
 		return Vector3.INF
+	if _title == "FILL UP":
+		return PUMP_AT + Vector3.UP * 1.2
+	if _title == "PAY INSIDE":
+		return COUNTER_AT + Vector3.UP * 1.2
+	if _title == "CALL THE NUMBER ON THE POSTER":
+		return PAYPHONE_AT + Vector3.UP * 1.2
 	if _title == "INTERCEPT THE CONVOY":
 		return JUNCTION + Vector3.UP * 1.5
 	if _title == "THE SERVICE GATE" and airfield != null:
@@ -786,6 +830,13 @@ func interact() -> String:
 
 ## What Ethan on foot at `at` can do with E, or "", and doing it.
 func foot_action(at: Vector3) -> String:
+	if stage == 0 and station_step != "drive":
+		var spot := {"fill": PUMP_AT, "pay": COUNTER_AT, "call": PAYPHONE_AT}.get(station_step,
+			Vector3.INF) as Vector3
+		if spot != Vector3.INF and at.distance_to(spot) < SPOT_NEAR:
+			return {"fill": "Fill up", "pay": "Pay inside",
+				"call": "Call the number on the poster"}[station_step]
+		return ""
 	if story == "lily" and lily != null and lily.visible and Vector2(at.x
 			- lily.global_position.x, at.z - lily.global_position.z).length() < TAKE_WITHIN:
 		return "Take Lily's hand"
@@ -796,6 +847,26 @@ func foot_action(at: Vector3) -> String:
 
 
 func do_foot_action(at: Vector3) -> String:
+	match foot_action(at):
+		"Fill up":
+			station_step = "pay"
+			_update_objective()
+			return "You fill the tank. The pump clicks off."
+		"Pay inside":
+			station_step = "call"
+			text_received.emit(DISPATCHER, DISPATCH_TEXT)
+			paper_shown.emit(VIDEO)
+			_update_objective()
+			return ""
+		"Call the number on the poster":
+			station_step = "listening"
+			_listen_left = 0.0
+			for line: Array in FATHER_ON_THE_LINE:
+				_listen_left += PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER * String(line[1]) \
+					.length()
+			lines_due.emit(FATHER_ON_THE_LINE)
+			_update_objective()
+			return ""
 	if foot_action(at) == "Take Lily's hand":
 		story = "lead"
 		lily.call("lead", driver)
@@ -815,6 +886,7 @@ func do_foot_action(at: Vector3) -> String:
 
 func _physics_process(delta: float) -> void:
 	if active:
+		_follow_station(delta)
 		_story(delta)
 		_update_objective()
 
@@ -878,6 +950,10 @@ func _update_objective() -> void:
 		elif story in ["gate_scene", "home"]:
 			title = ""
 			detail = ""
+	if stage == 0 and station_step != "drive":
+		var words := _at_the_station()
+		title = words[0]
+		detail = words[1]
 	_title = title
 	if title + detail != _shown:
 		_shown = title + detail
@@ -896,3 +972,26 @@ func mission_name() -> String:
 func opening_played() -> void:
 	opening_pending = false
 	checkpoint_reached.emit(start_progress())
+
+
+## Dead Freight's objectives at the gas station (C74; drafts for the author).
+func _at_the_station() -> Array[String]:
+	match station_step:
+		"fill":
+			return ["FILL UP", "The pump beside the van: get out and press E."]
+		"pay":
+			return ["PAY INSIDE", "The store across the forecourt: E at its door."]
+		"call":
+			return ["CALL THE NUMBER ON THE POSTER", "The payphone on the sidewalk by the store."]
+	return ["", ""]
+
+
+## After the father's line ends, Maya calls and the drive begins (C74).
+func _follow_station(delta: float) -> void:
+	if station_step != "listening":
+		return
+	_listen_left -= delta
+	if _listen_left <= 0.0:
+		station_step = "drive"
+		call_now.emit(MAYA_PLEASE)
+		_update_objective()
