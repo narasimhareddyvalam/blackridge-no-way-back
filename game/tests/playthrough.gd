@@ -27,6 +27,7 @@ const STUCK_AFTER := 120.0
 const PROMPTS := ["E ", "T "]
 
 var _app: Node3D
+var _chase_placed := false
 var _van: CharacterBody3D
 var _driver: CharacterBody3D
 var _hud: CanvasLayer
@@ -196,8 +197,11 @@ func _step() -> void:
 			while bool(_van.get("headlights_on")) and presses < 4:
 				await _press("headlights")
 				presses += 1
-			_note("BOT: switches the lights off (L, %d presses)" % presses)
-			_chase_past()
+			if presses > 0:
+				_note("BOT: switches the lights off (L, %d presses)" % presses)
+			if not _chase_placed:
+				_chase_placed = true
+				_chase_past()
 			await _wait(4.0)
 		"PULL OVER AT THE BUS STOP":
 			var road: RefCounted = _world.get("road")
