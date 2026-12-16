@@ -9,6 +9,9 @@ extends SceneTree
 ## A2 out of the van, the floodlights go off one by one, the masts' rain with them; the men see less
 ##    in the dark; TAKE ONE DOWN.
 ## A3 a takedown from behind gives him the man's gun, full; FIGHT YOUR WAY OUT.
+## A8 with the man's gun, aimed and fired as a player does (aim held, fire pressed), his rounds put
+##    the leader down; one of the hangar's men, placed within hearing (they share only the gun),
+##    stays calm, for his encounter isn't running (Plan C part 1's final review, Important 4).
 ## A4 the leader down, CHECK HIS PHONE: E on him reads the "M" thread, Maya's number; GET OUT.
 ## A5 in the van and out through the gate, the fight is over and stage 1 is saved.
 ## The men are held still while Ethan is placed (labelled placements; how they see and decide is
@@ -76,6 +79,7 @@ func _run_checks() -> void:
 	await _check_stay_in_van(ambush, fight, director)
 	await _check_lights_die(fight)
 	await _check_takedown(fight, gun)
+	await _check_fire(ambush, gun)
 	await _check_phone(ambush)
 	await _check_out()
 	_finish()
@@ -144,11 +148,39 @@ func _check_takedown(fight: Node, gun: Node) -> void:
 	await _frames(90)
 
 
+func _check_fire(ambush: Node, gun: Node) -> void:
+	var leader := ambush.get("leader") as Node3D
+	await _stand(leader.global_position - leader.global_basis.z * 6.0, leader.global_position)
+	var rounds := int(gun.get("magazine"))
+	var hangar := _run.get("encounter") as Node
+	var listener := (hangar.get("guards") as Array)[0] as Node3D
+	var home := listener.global_transform
+	listener.global_position = _driver.global_position + Vector3(15.0, 0.0, 0.0)
+	Input.action_press("aim")
+	await _until(func() -> bool: return bool(_driver.call("can_fire")), 4.0)
+	for attempt in range(4):
+		if String(leader.get("state")) == "down":
+			break
+		_driver.call("aim_toward", leader.global_position + Vector3.UP * 1.2)
+		await _frames(2)
+		await _press("fire")
+		await _frames(20)
+	Input.action_release("aim")
+	await _frames(5)
+	var calm := not bool(listener.get("hostile")) and String(listener.get("state")) == "patrol"
+	listener.global_transform = home
+	_check(String(leader.get("state")) == "down" and int(gun.get("magazine")) < rounds
+		and _phase() == "phone" and calm, ("A8: aimed and fired, %d of his rounds put the leader "
+		+ "down (%s), CHECK HIS PHONE next (%s); the hangar's man within hearing calm (%s)") % [rounds
+		- int(gun.get("magazine")), leader.get("state"), _phase(), calm])
+
+
 func _check_phone(ambush: Node) -> void:
 	var leader := ambush.get("leader") as Node3D
-	await _stand(leader.global_position + leader.global_basis.z, leader.global_position)
-	await _press("interact")
-	await _frames(100)
+	if String(leader.get("state")) != "down":
+		await _stand(leader.global_position + leader.global_basis.z, leader.global_position)
+		await _press("interact")
+		await _frames(100)
 	var asked := _objective()
 	await _stand(leader.global_position + Vector3(0.9, 0.0, 0.0), leader.global_position)
 	var offered := String(_app.call("_foot_task"))

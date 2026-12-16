@@ -685,7 +685,8 @@ func _build_meters(root: Control) -> void:
 	_meters.visible = false
 
 
-## His health, stealth (how unseen he is) and strength, each 0..100, on foot in danger.
+## His health, stealth (how close a guard is to spotting him; full, they open fire) and strength,
+## each 0..100, on foot in danger.
 func show_meters(health: float, stealth: float, strength: float) -> void:
 	_meter_values = Vector3(health, stealth, strength)
 	for index in range(_meter_fills.size()):

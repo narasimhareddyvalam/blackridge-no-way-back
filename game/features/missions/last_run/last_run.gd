@@ -198,6 +198,10 @@ var active: bool = false:
 		active = value
 		if not value and _slowed:
 			_set_slow(false)
+		if not value and encounter != null:
+			encounter.call("set_running", false)
+			encounter.call("stand_off", false)
+			(encounter.get("handgun") as Node).set("armed", false)
 var driver: Node3D
 ## The waterfront's terminal (step 3); the app gives it.
 var waterfront: Node3D

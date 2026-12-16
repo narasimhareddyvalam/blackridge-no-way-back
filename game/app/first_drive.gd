@@ -1356,7 +1356,8 @@ func _suspicion_share(guard: Node3D) -> float:
 
 
 ## Health, stealth and strength on foot while guards are about (spec §9.3), never in the van:
-## stealth is 100 less the share of the guard nearest to acting among those who see him.
+## stealth is how close the guard nearest to acting, among those who see him, is to it (full:
+## they open fire).
 func _show_meters() -> void:
 	var guards := _guards_about() if driver.active and not van.occupied and not _ending else []
 	if guards.is_empty():
@@ -1372,7 +1373,7 @@ func _show_meters() -> void:
 	var fight := _fight()
 	if fight != null and bool(fight.get("running")):
 		health = float(fight.get("health"))
-	hud.show_meters(health, 100.0 * (1.0 - most), float(driver.get("strength")))
+	hud.show_meters(health, 100.0 * most, float(driver.get("strength")))
 
 
 func _teach_driving(delta: float) -> void:
