@@ -8,6 +8,8 @@ extends SceneTree
 const AT_THE_END := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=4\n"
 const BROKEN := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=40\n"
 const DEPOT := Vector3(-28.0, 0.1, 93.0)
+## Dead Freight starts at the gas station's pumps (C74).
+const STATION := Vector3(15.0, 0.1, 181.0)
 
 var _checks: int = 0
 var _failures: int = 0
@@ -77,10 +79,10 @@ func _run() -> void:
 	var hud := _app.get("hud") as CanvasLayer
 	var eyebrow := (hud.get("_eyebrow") as Label).text
 	var objective := (hud.get("_objective") as Label).text
-	var off := Vector2(van.global_position.x - DEPOT.x, van.global_position.z - DEPOT.z).length()
-	_check(named == "Dead Freight · The freight depot" and eyebrow == "DEAD FREIGHT"
-		and objective == "DRIVE TO THE WATERFRONT" and bool(van.get("occupied")) and off < 0.5,
-		("L2: Continue names it (%s) and starts Mission 3 at the depot (%.2f m off), headed %s, "
+	var off := Vector2(van.global_position.x - STATION.x, van.global_position.z - STATION.z).length()
+	_check(named == "Dead Freight · The gas station" and eyebrow == "DEAD FREIGHT"
+		and objective == "FILL UP" and bool(van.get("occupied")) and off < 0.5,
+		("L2: Continue names it (%s) and starts Mission 3 at the gas station's pumps (%.2f m off), headed %s, "
 		+ "the objective %s") % [named, off, eyebrow, objective])
 	await _free()
 	file = FileAccess.open(_scratch, FileAccess.WRITE)

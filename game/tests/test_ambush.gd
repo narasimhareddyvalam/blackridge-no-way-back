@@ -46,6 +46,7 @@ func _run() -> void:
 	await process_frame
 	_hud = _app.get("hud") as CanvasLayer
 	_app.call("_begin")
+	(_app.get("run") as Node).set("station_step", "drive")
 	await _frames(10)
 	_van = _app.get_node("FreightVan") as CharacterBody3D
 	_run_mission = _app.get("run") as Node

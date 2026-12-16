@@ -181,6 +181,7 @@ func _check_berth(front: Node3D) -> void:
 
 func _check_objective(front: Node3D) -> void:
 	_app.call("_begin")
+	(_app.get("run") as Node).set("station_step", "drive")
 	for frame in range(20):
 		await physics_frame
 	var hud := _app.get("hud") as CanvasLayer
