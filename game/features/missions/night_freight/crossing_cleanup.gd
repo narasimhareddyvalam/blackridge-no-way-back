@@ -1,12 +1,15 @@
 extends Node3D
 ## Meanwhile at the crossing (spec §6.1, §7.3; C72; rework Plan D part 1, task 3): after Mission 1
 ## ends in bay 2, the scene the player sees and Ethan doesn't. The dark van that passed him turns
-## back up the hill road; two of Adrian's men step out, crouch by the man on the road and cover
-## him; the van's back doors close on him, the body never shown; the shelter camera's red light
-## blinks, then goes out; by the van a phone lights a man's jaw: "BR zero four eight."; the van
-## drives off and the camera rises over the empty road. Built when Mission 1 ends and freed after,
-## it moves its van and plays its men's clips (their one writer) by its own clock, which runs with
-## the shots. Words are drafts (C03).
+## back up the hill road; two of Adrian's men walk to the man on the road and cover him; the van's
+## back doors take him, the body never shown; the shelter camera's red light blinks, then goes
+## out; by the van a phone lights a man's jaw: "BR zero four eight."; the van drives off up the
+## road and the camera rises over the empty crossing. Built when Mission 1 ends and freed after, it
+## moves its van and plays its men's clips (their one writer) by its own clock, which runs with the
+## shots. Everything stands on the road (the van pitched with its grade, the men on the ground),
+## and every jump in place (a man appearing, or set somewhere new) falls on a cut, under its dip.
+## The men stand where the spec has them crouch: their model has no crouch clip (the author's).
+## Words are drafts (C03).
 
 signal spoke(speaker: String, words: String)
 signal quiet
@@ -14,25 +17,35 @@ signal quiet
 const OncomingVan = preload("res://features/vehicles/oncoming_van/oncoming_van.gd")
 const MAN = preload("res://features/characters/syndicate_man/syndicate_man.glb")
 ## Road points below the crossing where the van turns back; how far short of the man it stops; its
-## lane off the road's middle; and when (from the scene's start) it stops.
-const FROM_BELOW := 60
+## lane off the road's middle; the road points past its stop it drives off along; and its pull
+## away (m/s²).
+const FROM_BELOW := 40
 const STOP_SHORT := 5.0
 const LANE := 1.3
-const STOPS_AT := 10.0
-## The shots, each [name, seconds] (spec §7.3, about 45 s).
+const FORWARD := 40
+const LEAVE_ACCEL := 2.5
+const SPACING := 2.0
+## The shots, each [name, seconds] (spec §7.3, about 45 s), cut at 7, 13, 21, 26, 31 and 38 s.
 const SHOTS: Array = [["far", 7.0], ["boots", 6.0], ["through_glass", 8.0], ["doors", 5.0],
 	["camera", 5.0], ["phone", 7.0], ["rise", 7.0]]
-## Moments, seconds from the scene's start: the men step out; they crouch; the tarp; the doors
-## close on him; the camera's light goes out; the words; the van drives off.
-const OUT_AT := 10.6
-const CROUCH_AT := 13.5
-const TARP_AT := 16.0
+## Moments, seconds from the scene's start: the van stops and the men are out (the cut to
+## "boots"); the tarp is on him (the cut to "through_glass"); the doors take him (the cut to
+## "doors"); the camera's light goes out (in "camera"); the phone (the cut to "phone"); the words;
+## the van drives off (the cut to "rise").
+const STOPS_AT := 7.0
+const OUT_AT := 7.0
+const TARP_AT := 13.0
 const TAKEN_AT := 21.0
 const LIGHT_OUT_AT := 29.0
+const PHONE_AT := 31.0
 const WORDS_AT := 33.0
 const QUIET_AT := 36.0
 const LEAVES_AT := 38.0
 const WORDS: Array[String] = ["MAN", "BR zero four eight."]
+## The men's walk, how far either side of him they stand, and the tarp's margin past his limbs.
+const WALK_SPEED := 1.4
+const BESIDE := 0.75
+const TARP_MARGIN := 0.3
 
 var van: Node3D
 var men: Array[Node3D] = []
@@ -42,9 +55,13 @@ var crossing: Node3D
 var body: Node3D
 var _road: RefCounted
 var _path: Array[Transform3D] = []
+var _stop_at := 0
 var _clock := -1.0
 var _beat := 0
 var _players: Array[AnimationPlayer] = []
+var _spots: Array[Vector3] = []
+var _walking: Array[bool] = []
+var _skip: Array[RID] = []
 
 
 ## Staged at `at` (the crossing) by `down` (the man on the road), the van's model from the oncoming
@@ -56,40 +73,43 @@ func stage(road: RefCounted, at: Node3D, down: Node3D, player_van: Node3D) -> vo
 	var points: PackedVector3Array = road.points
 	var lying := _lying_at()
 	var index := int(crossing.get("index"))
-	var from := maxi(index - FROM_BELOW, 0)
+	var from := maxi(index - FROM_BELOW, 1)
 	var stop := index
 	for step in range(index, from, -1):
 		if points[step].distance_to(lying) >= STOP_SHORT:
 			stop = step
 			break
-	for step in range(from, stop + 1):
-		var basis := Basis(Vector3.UP, road.call("heading_at", step))
-		_path.append(Transform3D(basis, points[step] + basis.x * LANE + Vector3.UP * 0.02))
+	var last := mini(stop + FORWARD, points.size() - 2)
+	for step in range(from, last + 1):
+		_path.append(_on_road(points, step))
+	_stop_at = stop - from
 	van = OncomingVan.new()
 	van.name = "DarkVan"
 	add_child(van)
 	van.call("configure", road, player_van, index, 0)
 	van.set_physics_process(false)
 	van.global_transform = _path[0]
+	_skip.append((van as CollisionObject3D).get_rid())
+	for part: CollisionObject3D in van.find_children("*", "CollisionObject3D", true, false):
+		_skip.append(part.get_rid())
 	for index_man in range(2):
 		var man := MAN.instantiate() as Node3D
 		man.name = "AdriansMan%d" % (index_man + 1)
 		add_child(man)
 		man.visible = false
 		var player := man.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+		player.play("Idle")
 		_players.append(player)
 		men.append(man)
+		_walking.append(false)
+		_spots.append(Vector3.ZERO)
 	tarp = MeshInstance3D.new()
-	var sheet := BoxMesh.new()
-	sheet.size = Vector3(1.0, 0.04, 2.0)
-	tarp.mesh = sheet
+	tarp.mesh = BoxMesh.new()
 	var cloth := StandardMaterial3D.new()
 	cloth.albedo_color = Color("1f2a36")
 	cloth.roughness = 0.6
 	tarp.material_override = cloth
 	add_child(tarp)
-	tarp.global_position = lying + Vector3.UP * 0.12
-	tarp.rotation.y = _path[-1].basis.get_euler().y
 	tarp.visible = false
 	glow = OmniLight3D.new()
 	glow.light_color = Color(0.7, 0.82, 1.0)
@@ -104,7 +124,7 @@ func shots() -> Array:
 	var ahead: Vector3 = crossing.get("forward")
 	var across: Vector3 = crossing.get("right")
 	var lying := _lying_at()
-	var stop := _path[-1]
+	var stop := _stop()
 	var shelter := crossing.get_node("Shelter") as Node3D
 	var lens: Vector3 = crossing.call("camera_point")
 	var door := stop * Vector3(-1.4, 0.0, -1.2)
@@ -114,7 +134,7 @@ func shots() -> Array:
 	var far_down: Vector3 = _path[0].origin
 	var low := stop * Vector3(-2.4, 0.35, -4.2)
 	var glass := shelter.to_global(Vector3(0.4, 1.35, -1.15))
-	var doors := stop * Vector3(0.9, 1.25, 4.4)
+	var doors := stop * Vector3(0.0, 1.4, 7.0)
 	var rise := centre + across * 9.0 + Vector3.UP * 3.0
 	return [
 		{"name": "far", "seconds": float(SHOTS[0][1]), "fov": Vector2(22.0, 20.0),
@@ -157,34 +177,42 @@ func _process(delta: float) -> void:
 	_drive()
 	if _beat == 0 and _clock >= OUT_AT:
 		_beat = 1
-		var stop := _path[-1]
-		_place_man(0, stop * Vector3(-1.3, 0.0, -0.6), "Walk")
-		_place_man(1, stop * Vector3(1.3, 0.0, -0.6), "Walk")
-	if _beat >= 1 and _beat < 2:
-		_walk_to_him(delta)
-	if _beat == 1 and _clock >= CROUCH_AT:
-		_beat = 2
+		var stop := _stop()
 		var lying := _lying_at()
-		var side := _path[-1].basis.x
-		_place_man(0, lying + side * 0.75, "Sit")
-		_place_man(1, lying - side * 0.75, "Sit")
-	if _beat == 2 and _clock >= TARP_AT:
+		var side := stop.basis.x
+		_spots[0] = lying - side * BESIDE
+		_spots[1] = lying + side * BESIDE
+		_place_man(0, stop * Vector3(-1.3, 0.0, -0.6), "Walk", _spots[0])
+		_place_man(1, stop * Vector3(-1.3, 0.0, 0.4), "Walk", _spots[1])
+		_walking[0] = true
+		_walking[1] = true
+	if _beat == 1:
+		_walk(delta)
+	if _beat == 1 and _clock >= TARP_AT:
+		_beat = 2
+		_walking[0] = false
+		_walking[1] = false
+		for index in range(2):
+			_place_man(index, _spots[index], "Idle", _lying_at())
+		_cover()
+	if _beat == 2 and _clock >= TAKEN_AT:
 		_beat = 3
-		tarp.visible = true
-	if _beat == 3 and _clock >= TAKEN_AT:
-		_beat = 4
 		tarp.visible = false
 		if is_instance_valid(body):
 			body.visible = false
-		var stop := _path[-1]
-		_place_man(0, stop * Vector3(-0.6, 0.0, 3.6), "Idle")
-		_place_man(1, stop * Vector3(0.6, 0.0, 3.6), "Idle")
-	if _beat == 4 and _clock >= LIGHT_OUT_AT:
-		_beat = 5
+		var stop := _stop()
+		_place_man(0, stop * Vector3(-0.85, 0.0, 3.3), "Idle", stop.origin)
+		_place_man(1, stop * Vector3(0.85, 0.0, 3.3), "Idle", stop.origin)
+	if _beat == 3 and _clock >= LIGHT_OUT_AT:
+		_beat = 4
 		crossing.call("camera_light", false)
+	if _beat == 4 and _clock >= PHONE_AT:
+		_beat = 5
+		var stop := _stop()
 		men[0].visible = false
-		_place_man(1, _path[-1] * Vector3(-1.4, 0.0, -1.2), "Idle")
-		glow.global_position = _path[-1] * Vector3(-1.15, 1.5, -1.2)
+		var door := stop * Vector3(-1.4, 0.0, -1.2)
+		_place_man(1, door, "Idle", door + (door - stop.origin))
+		glow.global_position = stop * Vector3(-1.15, 1.5, -1.2)
 		glow.light_energy = 1.2
 	if _beat == 5 and _clock >= WORDS_AT:
 		_beat = 6
@@ -198,41 +226,117 @@ func _process(delta: float) -> void:
 		glow.light_energy = 0.0
 
 
-## The van up the road to its stop, easing in; from LEAVES_AT off again the way it came.
+## The van up the road to its stop, easing in; from LEAVES_AT on along the road past it, pulling
+## away forwards.
 func _drive() -> void:
-	var share := 0.0
+	var at := float(_stop_at)
 	if _clock < STOPS_AT:
 		var t := clampf(_clock / STOPS_AT, 0.0, 1.0)
-		share = 1.0 - (1.0 - t) * (1.0 - t)
-	elif _clock < LEAVES_AT:
-		share = 1.0
-	else:
-		var t := clampf((_clock - LEAVES_AT) / 6.0, 0.0, 1.0)
-		share = 1.0 - t * t
-	var at := share * (_path.size() - 1)
+		at = (1.0 - (1.0 - t) * (1.0 - t)) * _stop_at
+	elif _clock >= LEAVES_AT:
+		var away := _clock - LEAVES_AT
+		at = minf(_stop_at + 0.5 * LEAVE_ACCEL * away * away / SPACING, _path.size() - 1.0)
 	var low := clampi(floori(at), 0, _path.size() - 1)
 	var high := clampi(low + 1, 0, _path.size() - 1)
 	van.global_transform = _path[low].interpolate_with(_path[high], at - low)
 
 
-func _place_man(index: int, at: Vector3, clip: String) -> void:
+## Each man walking on the ground to his place beside him, facing where he goes.
+func _walk(delta: float) -> void:
+	for index in range(2):
+		if not _walking[index]:
+			continue
+		var man := men[index]
+		var to := Vector3(_spots[index].x - man.global_position.x, 0.0,
+			_spots[index].z - man.global_position.z)
+		if to.length() <= 0.05:
+			_walking[index] = false
+			_place_man(index, _spots[index], "Idle", _lying_at())
+			continue
+		var step := to.normalized() * minf(to.length(), WALK_SPEED * delta)
+		var at := man.global_position + step
+		man.global_position = Vector3(at.x, _ground_y(at), at.z)
+		man.rotation.y = atan2(to.x, to.z)
+
+
+## The tarp laid over him: along his length (hips to head), as wide and long as his limbs reach
+## with a margin, tilted with the road, its top above every part of him.
+func _cover() -> void:
+	var parts: Array[Vector3] = []
+	if is_instance_valid(body):
+		for bone: Node3D in (body.get("bones") as Dictionary).values():
+			parts.append(bone.global_position)
+	if parts.is_empty():
+		parts.append(_lying_at())
+	var head := parts[0]
+	var hips := _lying_at()
+	for part in parts:
+		if Vector2(part.x - hips.x, part.z - hips.z).length() > Vector2(head.x - hips.x,
+				head.z - hips.z).length():
+			head = part
+	var up := _road_up()
+	var length := (head - hips).slide(up)
+	if length.length() < 0.1:
+		length = _stop().basis.z.slide(up)
+	var along := length.normalized()
+	var width := up.cross(along).normalized()
+	var frame := Basis(width, up, along)
+	var low := Vector3.INF
+	var high := -Vector3.INF
+	for part in parts:
+		var local := frame.inverse() * (part - hips)
+		low = low.min(local)
+		high = high.max(local)
+	var size := Vector3(high.x - low.x + TARP_MARGIN * 2.0, 0.04,
+		high.z - low.z + TARP_MARGIN * 2.0)
+	(tarp.mesh as BoxMesh).size = size
+	var middle := Vector3((low.x + high.x) / 2.0, high.y + 0.06, (low.z + high.z) / 2.0)
+	tarp.global_transform = Transform3D(frame, hips + frame * middle)
+	tarp.visible = true
+
+
+## A man set at `at` on the ground facing `facing`, playing `clip`: blended from his pose when he's
+## in sight, posed at once when he appears (no frame of his rest pose).
+func _place_man(index: int, at: Vector3, clip: String, facing: Vector3) -> void:
 	var man := men[index]
+	var shown := man.visible
 	man.visible = true
-	man.global_position = at
-	var look := _lying_at() - at
-	if clip == "Idle":
-		look = _path[-1].origin - at
+	man.global_position = Vector3(at.x, _ground_y(at), at.z)
+	var look := facing - man.global_position
 	if Vector2(look.x, look.z).length() > 0.01:
 		man.rotation.y = atan2(look.x, look.z)
-	_players[index].play(clip, 0.2)
+	if shown:
+		_players[index].play(clip, 0.2)
+	else:
+		_players[index].play(clip)
+		_players[index].advance(0.0)
+		(man.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D) \
+			.force_update_all_bone_transforms()
 
 
-func _walk_to_him(delta: float) -> void:
-	var lying := _lying_at()
-	for man in men:
-		var to := Vector3(lying.x - man.global_position.x, 0.0, lying.z - man.global_position.z)
-		if to.length() > 0.9:
-			man.global_position += to.normalized() * minf(to.length() - 0.9, 1.3 * delta)
+## The van's place at a road point: in its lane, pitched with the road's grade, facing up the road.
+func _on_road(points: PackedVector3Array, step: int) -> Transform3D:
+	var ahead := (points[step + 1] - points[step - 1]).normalized()
+	var basis := Basis.looking_at(ahead, Vector3.UP)
+	return Transform3D(basis, points[step] + basis.x * LANE + Vector3.UP * 0.02)
+
+
+func _stop() -> Transform3D:
+	return _path[_stop_at]
+
+
+## The road's up where he lies (its grade, no bank).
+func _road_up() -> Vector3:
+	var stop := _stop()
+	return stop.basis.y
+
+
+## The ground's height under `at` (the road or the land), the dark van not counted.
+func _ground_y(at: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 2.0,
+		at + Vector3.DOWN * 4.0, 1, _skip)
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	return (hit.position as Vector3).y if not hit.is_empty() else at.y
 
 
 func _lying_at() -> Vector3:

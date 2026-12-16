@@ -466,7 +466,8 @@ func _tail() -> void:
 
 ## Every frame: what the screen shows (a label hidden behind a cutscene or the title is not, nor
 ## the HUD's heading and objective under a black screen), written down when it changes; a line
-## that first shows while the screen is black is marked UNDER BLACK, as the player can't read it.
+## that first shows while the screen is black is marked UNDER BLACK, as the player can't read it
+## (subtitles have their own layer, over every black).
 func _record() -> void:
 	var objective := _hud.get("_objective") as Label
 	var black := _screen_black()
@@ -476,7 +477,7 @@ func _record() -> void:
 	var detail := (_hud.get("_detail") as Label).text
 	_watch("OBJECTIVE", title + (" — " + detail if not detail.is_empty() else "") if on_screen
 		else "")
-	_watch("SUBTITLE", String(_hud.call("subtitle")), black)
+	_watch("SUBTITLE", String(_hud.call("subtitle")))
 	_watch("TEXT", String(_hud.call("text_message")), black)
 	var notice := _hud.get("_notice") as Label
 	_watch("NOTICE", notice.text if notice.is_visible_in_tree() else "", black)

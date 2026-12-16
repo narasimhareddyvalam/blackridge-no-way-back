@@ -29,6 +29,9 @@ const METER_NAMES: Array[String] = ["HEALTH", "STEALTH", "STRENGTH"]
 const METER_COLOURS: Array[Color] = [Color("e3c799"), Color("9fb7c9"), Color("b5c99a")]
 const SUBTITLE_HEIGHT := 68.0
 const SUBTITLE_GAP := 12.0
+## The subtitles' own canvas layer: over the cutscene film's (4), so a line spoken in a cutscene
+## reads over its letterbox bar, and over the black of a fade; hidden while the menu shows.
+const SUBTITLE_LAYER := 5
 const HINT_MARGIN := 28.0
 ## A soft dark fade behind the map and the objective, round from the screen's bottom-left corner,
 ## so they read over a bright dashboard.
@@ -68,6 +71,7 @@ var _notice_timer: float = 0.0
 var _fade: ColorRect
 var _subtitles: PanelContainer
 var _subtitle_holder: CenterContainer
+var _subtitle_layer: CanvasLayer
 ## Armed on foot (Mission 3's step 6): rounds in the magazine and spare, health, the crosshair,
 ## and a brief red wash over the screen when he is hit.
 var _combat: VBoxContainer
@@ -315,7 +319,15 @@ func _label(words: String, size: int, color: Color = Color("e2e5df")) -> Label:
 	return label
 
 
-func _build_subtitles(root: Control) -> void:
+func _build_subtitles(_root: Control) -> void:
+	_subtitle_layer = CanvasLayer.new()
+	_subtitle_layer.name = "Subtitles"
+	_subtitle_layer.layer = SUBTITLE_LAYER
+	add_child(_subtitle_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_subtitle_layer.add_child(root)
 	var holder := CenterContainer.new()
 	holder.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	holder.offset_top = -SUBTITLE_FOOT - SUBTITLE_HEIGHT
@@ -529,6 +541,8 @@ func _refresh_overlays() -> void:
 	if not shown:
 		_meters.visible = false
 	van_guide.visible = not _cinematic
+	if _subtitle_layer != null:
+		_subtitle_layer.visible = not menu_visible
 
 
 func set_objective(title: String, detail: String) -> void:

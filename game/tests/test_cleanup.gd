@@ -11,12 +11,24 @@ extends SceneTree
 ## C4 Continue into Mission 2 doesn't play it again; the shelter's camera stands there, lit.
 ## C5 and Mission 2 starts without an engine error: the title came on a physics frame, so the pause
 ##    left no body waiting in the physics server's query list for its first step after Continue.
+## (Plan D part 1's final review:)
+## C6 "BR zero four eight." is readable: the film's letterbox bars, drawn over what lies on their
+##    canvas layer or below, don't cover its words.
+## C7 the dark van leaves forwards, the way it faces, never faster than 20 m/s.
+## C8 the staging stands on the road: the stopped van's tyres within 0.06 m of it; the men set on
+##    the ground (each one's place within 0.05 m of it, as the armed guards stand on theirs) and
+##    standing (hips 1 m or more above his place, no seated pose) whenever they're seen; the tarp
+##    over every part of the man on the road while it's down; no man within 1.5 m of the camera in
+##    "doors"; and no man jumping into view (appearing, or moving 0.5 m in a frame) outside a
+##    cut's dip.
 
 const LANE := 1.0
 const RUN_IN := 30
 const KMH := 40.0
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
+const Cleanup = preload("res://features/missions/night_freight/crossing_cleanup.gd")
+const OncomingVan = preload("res://features/vehicles/oncoming_van/oncoming_van.gd")
 const SEVEN: Array[String] = ["far", "boots", "through_glass", "doors", "camera", "phone", "rise"]
 
 var _checks: int = 0
@@ -30,6 +42,16 @@ var _cutscene: Node
 var _crossing: Node3D
 var _scratch: String
 var _catcher := Catcher.new()
+var _covered := false
+var _backwards := false
+var _top_speed := 0.0
+var _last_van := Vector3.INF
+var _worst_tyre := 0.0
+var _feet_off := ""
+var _tarp_short := ""
+var _doorway := INF
+var _pops := ""
+var _was := {}
 
 
 class Catcher extends Logger:
@@ -86,6 +108,7 @@ func _run() -> void:
 			var near := (cleanup.get("van") as Node3D).global_position.distance_to(
 				_crossing.get("centre")) < 40.0
 			staged = staged or (near and (cleanup.get("men") as Array).size() == 2)
+			_measure(cleanup, name)
 		await physics_frame
 		time += 1.0 / 60.0
 	var body := _route.get("pedestrian") as Node3D
@@ -121,7 +144,103 @@ func _run() -> void:
 		+ "(%s); the shelter's camera is lit (%s)") % [not replayed, _camera_lit()])
 	_check(_catcher.caught.is_empty(), "C5: Mission 2 starts without an engine error (%d: %s)" % [
 		_catcher.caught.size(), _catcher.caught.slice(0, 2)])
+	_check(not _covered, "C6: \"BR zero four eight.\" is readable: no letterbox bar on its words")
+	_check(not _backwards and _top_speed > 1.0 and _top_speed <= 20.0, ("C7: the dark van leaves "
+		+ "forwards (backwards %s), at most %.1f m/s") % [_backwards, _top_speed])
+	_check(_worst_tyre <= 0.06 and _feet_off.is_empty() and _tarp_short.is_empty()
+		and _doorway >= 1.5 and _pops.is_empty(), ("C8: the stopped van's tyres within %.2f m of "
+		+ "the road; a man off the ground or not standing: %s; the tarp short: %s; the nearest "
+		+ "man to the doors "
+		+ "shot's camera %.2f m; a man jumping into view: %s") % [_worst_tyre, _or_none(_feet_off),
+		_or_none(_tarp_short), _doorway, _or_none(_pops)])
 	_finish()
+
+
+func _or_none(found: String) -> String:
+	return found if not found.is_empty() else "none"
+
+
+## One frame of the played-through cleanup, measured for C6-C8.
+func _measure(cleanup: Node, shot: String) -> void:
+	var clock := float(cleanup.get("_clock"))
+	var dark := cleanup.get("van") as Node3D
+	if String(_hud.call("subtitle")).contains("BR zero four eight"):
+		_covered = _covered or _subtitle_covered()
+	if clock >= Cleanup.LEAVES_AT:
+		if _last_van != Vector3.INF:
+			var step := dark.global_position - _last_van
+			_backwards = _backwards or step.dot(-dark.global_basis.z) < -0.001
+			_top_speed = maxf(_top_speed, step.length() * 60.0)
+		_last_van = dark.global_position
+	elif clock >= Cleanup.STOPS_AT + 0.2:
+		for wheel: Node3D in dark.get("_wheels"):
+			var bottom := wheel.global_position + Vector3.DOWN * OncomingVan.TYRE_RADIUS
+			_worst_tyre = maxf(_worst_tyre, absf(bottom.y - _ground(bottom, dark)))
+	var camera := _cutscene.get("camera") as Camera3D
+	var dip := float((_cutscene.get("film") as Node).call("dip"))
+	for man: Node3D in cleanup.get("men"):
+		var seen := man.is_visible_in_tree()
+		if seen:
+			var above := man.global_position.y - _ground(man.global_position, dark)
+			var hips := _hips_height(man)
+			if (absf(above) > 0.05 or hips < 1.0) and _feet_off.is_empty():
+				_feet_off = "%s %.2f m off the ground, hips %.2f m up, at %.1f s" % [man.name,
+					above, hips, clock]
+			if shot == "doors":
+				_doorway = minf(_doorway, man.global_position.distance_to(camera.global_position))
+		var before: Array = _was.get(man, [false, man.global_position])
+		var jumped := seen and (not bool(before[0])
+			or man.global_position.distance_to(before[1]) > 0.5)
+		if jumped and dip < 0.9 and _in_view(camera, man) and _pops.is_empty():
+			_pops = "%s at %.1f s in %s" % [man.name, clock, shot]
+		_was[man] = [seen, man.global_position]
+	var tarp := cleanup.get("tarp") as MeshInstance3D
+	var body := cleanup.get("body") as Node3D
+	if tarp.visible and _tarp_short.is_empty() and is_instance_valid(body):
+		var size := (tarp.mesh as BoxMesh).size
+		for bone: Node3D in (body.get("bones") as Dictionary).values():
+			var local := tarp.global_transform.affine_inverse() * bone.global_position
+			if absf(local.x) > size.x / 2.0 or absf(local.z) > size.z / 2.0 or local.y > 0.02:
+				_tarp_short = "%s at (%.2f, %.2f, %.2f) of a %s sheet" % [bone.name, local.x,
+					local.y, local.z, size]
+				break
+
+
+func _subtitle_covered() -> bool:
+	var words := _hud.get("_words") as Control
+	var film := _cutscene.get("film") as CanvasLayer
+	var holder := words.get_canvas_layer_node()
+	if not film.visible or (holder != null and holder.layer > film.layer):
+		return false
+	for bar: ColorRect in film.get("_bars"):
+		if bar.is_visible_in_tree() and bar.get_global_rect().intersects(words.get_global_rect()):
+			return true
+	return false
+
+
+## How high his hips are above his place: about 1.2 m standing or walking, 0.65 m in the model's
+## seated Sit.
+func _hips_height(man: Node3D) -> float:
+	var skeleton := man.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var index := skeleton.find_bone("mixamorig_Hips")
+	var at := skeleton.global_transform * skeleton.get_bone_global_pose(index).origin
+	return at.y - man.global_position.y
+
+
+func _in_view(camera: Camera3D, man: Node3D) -> bool:
+	var chest := man.global_position + Vector3.UP * 1.2
+	if not camera.is_position_in_frustum(chest):
+		return false
+	var query := PhysicsRayQueryParameters3D.create(camera.global_position, chest)
+	return _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _ground(at: Vector3, dark: Node3D) -> float:
+	var skip: Array[RID] = [dark.get_rid()]
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 2.0,
+		at + Vector3.DOWN * 4.0, 1, skip)
+	var hit := _app.get_world_3d().direct_space_state.intersect_ray(query)
+	return (hit.position as Vector3).y if not hit.is_empty() else at.y
 
 
 func _open() -> void:
