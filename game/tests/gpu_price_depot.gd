@@ -30,6 +30,9 @@ extends SceneTree
 ## CP (Mission 2's step 5): the warehouse compound (`compound.gd`, `warehouse.gd`: the fence and
 ## gate, the booth and its guard, both warehouses with their dock lights, wall packs, the open bay,
 ## the floods, the trailers and the yard's kit), shown and hidden, from its court.
+## VC (the rework's Plan A, task 7, C75/C77): the view at the wheel, third person (the camera behind
+## the van) shown against first person (the cockpit, its door mirrors drawn) hidden, the van in the
+## transfer shed's court facing the docks; its price is what third person costs over the cockpit.
 ## `-- --only=P2 --cycles=40` measures one
 ## case, with more cycles. It changes no game file: it shows and hides nodes in the game.
 
@@ -43,6 +46,8 @@ const BAY_NINE := [Vector3(-48.6, 2.9, 12.8), Vector3(-47.8, 1.3, 18.6), 60.0]
 const STAGING := [Vector3(-48.0, 2.9, 11.0), Vector3(-70.0, 7.6, 17.5), 65.0]
 const DRIVEWAY := [Vector3(100.0, 1.7, 172.0), Vector3(100.0, 3.0, 140.0), 60.0]
 const COURT := [Vector3(205.0, 1.7, 143.0), Vector3(240.0, 3.0, 128.0), 65.0]
+const VAN_AT := Vector3(-58.0, 0.1, 40.0)
+const VAN_FACING := Vector3(-0.2, 0.0, -1.0)
 const FLOOR_PIECES := ["DockFloor1", "DockFloor2", "DockFloor3", "DockFloor4", "LaneFloor"]
 const RACK_PARTS := {"RL": ["BayLight", "AisleFixtures", "FixtureChains"], "RW": ["Wrap"],
 	"RA": ["Frames", "Decks"]}
@@ -105,6 +110,13 @@ func _run() -> void:
 			view = DRIVEWAY
 		elif case == "CP":
 			view = COURT
+		if case == "VC":
+			var van := _app.get_node("FreightVan")
+			van.call("recover", Transform3D(Basis.looking_at(VAN_FACING, Vector3.UP), VAN_AT))
+			_app.call("set_view", "third")
+			await _wait(1.0)
+			await _alternate(case)
+			continue
 		_camera.fov = view[2]
 		_camera.look_at_from_position(view[0], view[1], Vector3.UP)
 		await _wait(1.0)
@@ -126,7 +138,8 @@ func _alternate(case: String) -> void:
 				"the cross-aisle" if case.begins_with("R") or case == "FL" else ("bay 9"
 				if case == "FB" else ("the staging lanes" if case == "FE" or case == "FK"
 				else ("the driveway" if case == "CY" else ("the compound's court"
-				if case == "CP" else "the court")))),
+				if case == "CP" else ("the court, at the wheel" if case == "VC"
+				else "the court"))))),
 				"nodes toggled %d, rain volumes active %d" % [_added.size() if case == "P2" else 1,
 				int(_rain.call("active_count"))]])
 	_show(case, true)
@@ -134,6 +147,9 @@ func _alternate(case: String) -> void:
 
 
 func _show(case: String, shown: bool) -> void:
+	if case == "VC":
+		_app.call("set_view", "third" if shown else "first")
+		return
 	if case == "D9":
 		_shed.visible = shown
 		return

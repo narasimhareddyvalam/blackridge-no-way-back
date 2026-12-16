@@ -53,6 +53,9 @@ LIGHTING.update({"HHZ": None, "HLN": None})
 LIGHTING.update({key: None for key in ("TRS", "TRN", "TRF", "TRH")})
 ## #267 part C's town (tools/captures/capture_town.gd), from the road as the driver comes.
 LIGHTING.update({"TWN": None})
+## The rework's Plan A, task 7 (C75/C77): third person at the wheel against the cockpit
+## (game/tests/gpu_price_depot.gd case VC). No budget: measured, not judged.
+LIGHTING.update({"VC": None})
 TOTAL_BUDGET = 1.45
 HUD = re.compile(r"^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+) .*metal-HUD: (.*)$")
 BLOCK = re.compile(r"GPU PRICE BLOCK\|(\w+)\|(on|off)\|cycle (\d+)\|time ([\d.]+)-([\d.]+)"

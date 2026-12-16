@@ -1,0 +1,176 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+2026-12-15 23:00:37.455 Godot[47088:10651297] [libMTLHud] Metric com.apple.hud-stat.frame-interval already exist
+2026-12-15 23:00:37.455 Godot[47088:10651297] [libMTLHud] Metric com.apple.hud-stat.present-delay already exist
+2026-12-15 23:00:37.455 Godot[47088:10651297] [libMTLHud] Metric com.apple.hud-stat.fps already exist
+2026-12-15 23:00:37.634 Godot[47088:10651219] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7b331908c0 Enable HUD, ke='Command-F9', action: toggleEnabled:>, but is only supported for system-provided menu items; will not be used
+2026-12-15 23:00:37.634 Godot[47088:10651219] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7b33190a00 Enable Logging, ke='Command-F8', action: toggleLoggingEnabled:>, but is only supported for system-provided menu items; will not be used
+2026-12-15 23:00:37.634 Godot[47088:10651219] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7b33191540 Reset Metrics, ke='Command-F11', action: resetMetrics:>, but is only supported for system-provided menu items; will not be used
+2026-12-15 23:00:37.634 Godot[47088:10651219] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7b331917c0 Show Configuration Panel, ke='Command-F12', action: showConfigurationPanel:>, but is only supported for system-provided menu items; will not be used
+2026-12-15 23:00:37.634 Godot[47088:10651219] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7b33191860 Copy HUD Configuration, action: copyConfig:>, but is only supported for system-provided menu items; will not be used
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+2026-12-15 23:01:18.646 Godot[47088:10651221] [libMTLHud] Metric com.apple.hud-label.metalfx.timing already exist
+GPU PRICE: window (1280.0, 800.0), vsync 1, MetalFX scale 0.75
+2026-12-15 23:01:20.160 Godot[47088:10651642] metal-HUD: 15,2500.61,4057.10,83.33,0.00,66.67,81.99,83.33,82.01,83.33,81.29,83.33,83.21,83.33,82.25,83.33,82.14,83.33,81.90,83.33,82.37,83.33,82.29,66.67,82.34,83.33,81.25,83.33,81.04,83.33,81.37
+GPU PRICE BLOCK|VC|on|cycle 1|time 1797393679.738-1797393680.793|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:21.377 Godot[47088:10651579] metal-HUD: 28,2500.61,4057.10,83.33,81.47,83.33,82.38,83.33,81.72,83.33,81.59,66.67,81.28,83.33,82.77,83.33,82.03,83.33,81.47,83.33,81.87,83.33,81.13,100.00,107.90,200.00,189.29,100.00,93.77
+GPU PRICE BLOCK|VC|off|cycle 1|time 1797393680.794-1797393681.815|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:22.444 Godot[47088:10651625] metal-HUD: 40,3015.75,4637.44,83.33,93.16,100.00,97.25,83.33,92.17,100.00,92.84,100.00,92.16,83.33,92.47,100.00,93.64,83.33,84.27,83.33,82.79,83.33,83.49,83.33,83.05,83.33,83.07
+GPU PRICE BLOCK|VC|on|cycle 2|time 1797393681.818-1797393682.828|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:23.477 Godot[47088:10651581] metal-HUD: 52,3015.75,4637.44,83.33,83.11,83.33,82.43,83.33,82.45,83.33,82.31,66.67,82.26,83.33,82.36,83.33,81.98,100.00,87.92,83.33,91.70,100.00,92.31,83.33,91.98,100.00,91.52
+GPU PRICE BLOCK|VC|off|cycle 2|time 1797393682.831-1797393683.915|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:24.544 Godot[47088:10651577] metal-HUD: 64,3015.75,4637.44,100.00,91.59,83.33,93.03,83.33,93.70,100.00,92.11,100.00,96.90,83.33,91.26,100.00,93.90,83.33,84.18,83.33,82.65,83.33,82.40,83.33,82.58,83.33,81.62
+GPU PRICE BLOCK|VC|on|cycle 3|time 1797393683.916-1797393684.924|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:25.560 Godot[47088:10651622] metal-HUD: 76,3015.75,4616.64,83.33,82.48,66.67,81.99,83.33,81.84,83.33,82.06,83.33,82.42,83.33,81.95,83.33,81.86,83.33,87.89,100.00,92.77,116.67,91.98,83.33,95.07,66.67,92.64
+GPU PRICE BLOCK|VC|off|cycle 3|time 1797393684.926-1797393686.015|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:26.644 Godot[47088:10651577] metal-HUD: 88,3015.75,4616.64,100.00,92.11,100.00,93.07,83.33,92.99,100.00,93.61,100.00,95.90,83.33,93.07,100.00,95.56,83.33,85.44,83.33,83.81,83.33,83.34,83.33,83.57,83.33,82.08
+GPU PRICE BLOCK|VC|on|cycle 4|time 1797393686.016-1797393687.036|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:27.694 Godot[47088:10651642] metal-HUD: 100,3015.75,4616.64,83.33,83.17,83.33,83.52,83.33,83.18,83.33,83.40,83.33,83.07,83.33,83.37,83.33,83.20,83.33,89.58,100.00,95.60,83.33,92.39,100.00,93.89,100.00,92.94
+GPU PRICE BLOCK|VC|off|cycle 4|time 1797393687.038-1797393688.045|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:28.760 Godot[47088:10651297] metal-HUD: 112,3015.75,4621.33,100.00,93.86,83.33,92.78,100.00,98.00,83.33,94.03,100.00,93.29,100.00,96.52,83.33,84.78,83.33,82.77,83.33,82.50,83.33,82.87,83.33,82.29,83.33,82.32
+GPU PRICE BLOCK|VC|on|cycle 5|time 1797393688.048-1797393689.060|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:29.794 Godot[47088:10652060] metal-HUD: 124,3015.75,4621.33,83.33,83.88,83.33,82.34,83.33,81.77,66.67,81.72,83.33,81.98,83.33,81.06,83.33,87.78,100.00,92.30,83.33,91.51,100.00,93.11,100.00,92.53,83.33,92.76
+GPU PRICE BLOCK|VC|off|cycle 5|time 1797393689.062-1797393690.145|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:30.860 Godot[47088:10651622] metal-HUD: 136,3015.75,4621.33,100.00,92.74,83.33,92.56,100.00,92.56,83.33,92.52,100.00,92.31,100.00,97.86,83.33,84.92,83.33,82.81,83.33,82.37,83.33,82.69,83.33,81.60,83.33,82.32
+GPU PRICE BLOCK|VC|on|cycle 6|time 1797393690.148-1797393691.160|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:31.894 Godot[47088:10651581] metal-HUD: 148,3015.75,4621.63,66.67,82.33,83.33,82.34,83.33,82.18,83.33,82.86,83.33,82.63,83.33,82.02,83.33,88.01,100.00,91.88,83.33,92.42,100.00,95.26,100.00,94.21,83.33,92.11
+GPU PRICE BLOCK|VC|off|cycle 6|time 1797393691.161-1797393692.252|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:32.960 Godot[47088:10651579] metal-HUD: 160,3015.75,4621.63,100.00,93.71,100.00,94.17,83.33,92.12,100.00,94.04,83.33,92.65,100.00,96.16,83.33,84.54,100.00,82.79,83.33,83.62,66.67,83.51,83.33,81.96,83.33,82.62
+GPU PRICE BLOCK|VC|on|cycle 7|time 1797393692.255-1797393693.267|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:34.011 Godot[47088:10651581] metal-HUD: 172,3015.75,4622.25,83.33,82.38,83.33,82.33,83.33,82.53,83.33,82.30,83.33,82.36,83.33,81.93,83.33,87.81,83.33,91.81,100.00,92.96,100.00,93.26,83.33,94.06,100.00,92.33
+GPU PRICE BLOCK|VC|off|cycle 7|time 1797393693.268-1797393694.354|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:35.060 Godot[47088:10651581] metal-HUD: 184,3015.75,4622.25,83.33,92.18,100.00,92.20,83.33,91.63,100.00,92.41,83.33,91.89,100.00,94.72,83.33,84.04,83.33,82.24,116.67,82.39,50.00,83.21,83.33,81.96,83.33,82.50
+GPU PRICE BLOCK|VC|on|cycle 8|time 1797393694.355-1797393695.363|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:36.094 Godot[47088:10651642] metal-HUD: 196,3015.75,4622.25,83.33,82.22,83.33,82.12,83.33,82.23,83.33,81.85,66.67,82.16,83.33,81.59,83.33,87.47,100.00,91.99,100.00,91.65,83.33,92.35,100.00,91.91,83.33,92.53
+GPU PRICE BLOCK|VC|off|cycle 8|time 1797393695.365-1797393696.444|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:37.144 Godot[47088:10651642] metal-HUD: 208,3015.75,4622.13,100.00,92.31,83.33,92.34,100.00,92.19,83.33,92.39,100.00,92.20,83.33,94.12,83.33,84.27,83.33,82.23,83.33,82.05,83.33,82.38,83.33,81.60,83.33,82.26
+GPU PRICE BLOCK|VC|on|cycle 9|time 1797393696.445-1797393697.453|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:38.177 Godot[47088:10651577] metal-HUD: 220,3015.75,4622.13,83.33,82.18,83.33,82.18,83.33,82.14,83.33,81.92,83.33,82.23,83.33,81.64,83.33,87.87,83.33,92.14,100.00,91.76,83.33,92.07,100.00,92.09,83.33,92.21
+GPU PRICE BLOCK|VC|off|cycle 9|time 1797393697.454-1797393698.538|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:39.244 Godot[47088:10651625] metal-HUD: 232,3015.75,4622.13,100.00,92.43,100.00,92.60,100.00,95.57,83.33,93.28,100.00,93.80,83.33,98.82,83.33,84.66,83.33,82.89,83.33,82.87,83.33,82.89,83.33,82.00,83.33,82.92
+GPU PRICE BLOCK|VC|on|cycle 10|time 1797393698.539-1797393699.559|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:40.294 Godot[47088:10651579] metal-HUD: 244,3015.75,4622.55,83.33,82.80,83.33,82.76,83.33,82.71,83.33,82.56,83.33,82.59,83.33,82.25,83.33,87.82,100.00,92.12,83.33,91.92,100.00,92.24,83.33,92.24,100.00,92.42
+GPU PRICE BLOCK|VC|off|cycle 10|time 1797393699.561-1797393700.644|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:41.360 Godot[47088:10651579] metal-HUD: 256,3015.75,4622.55,83.33,92.36,116.67,92.19,83.33,92.60,83.33,95.34,100.00,96.77,100.00,96.78,83.33,84.87,83.33,83.18,83.33,82.50,83.33,82.90,83.33,81.88,83.33,82.63
+GPU PRICE BLOCK|VC|on|cycle 11|time 1797393700.645-1797393701.664|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:42.394 Godot[47088:10651622] metal-HUD: 268,3015.75,4622.55,100.00,82.45,83.33,83.22,66.67,82.43,66.67,81.97,83.33,83.13,83.33,81.90,100.00,87.61,83.33,92.28,100.00,91.93,83.33,92.26,100.00,92.19,83.33,92.05
+GPU PRICE BLOCK|VC|off|cycle 11|time 1797393701.666-1797393702.746|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:43.444 Godot[47088:10651221] metal-HUD: 280,3015.75,4622.89,100.00,92.28,83.33,92.74,100.00,92.36,83.33,91.85,100.00,92.65,100.00,94.12,83.33,84.96,83.33,82.83,83.33,82.85,83.33,82.66,83.33,81.76,66.67,82.60
+GPU PRICE BLOCK|VC|on|cycle 12|time 1797393702.747-1797393703.760|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:44.494 Godot[47088:10651625] metal-HUD: 292,3015.75,4622.89,83.33,82.68,83.33,82.35,83.33,82.51,83.33,82.68,83.33,82.50,83.33,82.13,83.33,87.83,100.00,91.91,83.33,91.45,100.00,91.86,83.33,92.07,100.00,91.95
+GPU PRICE BLOCK|VC|off|cycle 12|time 1797393703.761-1797393704.838|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:45.544 Godot[47088:10652460] metal-HUD: 304,3015.75,4622.89,83.33,92.01,100.00,91.94,83.33,91.71,100.00,91.78,83.33,91.66,100.00,98.17,83.33,85.49,83.33,83.14,83.33,82.57,83.33,82.80,83.33,82.26,83.33,82.83
+GPU PRICE BLOCK|VC|on|cycle 13|time 1797393704.839-1797393705.855|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:46.594 Godot[47088:10651221] metal-HUD: 316,3016.03,4623.21,83.33,82.52,83.33,82.24,83.33,82.51,83.33,82.31,83.33,82.56,83.33,81.94,83.33,88.10,100.00,92.26,100.00,93.49,83.33,93.12,83.33,92.04,100.00,91.99
+GPU PRICE BLOCK|VC|off|cycle 13|time 1797393705.856-1797393706.942|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:47.644 Godot[47088:10651221] metal-HUD: 328,3016.03,4623.21,83.33,92.05,100.00,96.06,100.00,92.50,83.33,92.66,100.00,92.69,83.33,94.85,83.33,84.28,83.33,82.57,83.33,82.59,83.33,82.45,83.33,81.55,83.33,83.33
+GPU PRICE BLOCK|VC|on|cycle 14|time 1797393706.944-1797393707.956|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:48.694 Godot[47088:10651577] metal-HUD: 340,3016.03,4623.21,83.33,82.58,83.33,82.55,83.33,82.16,83.33,82.32,83.33,82.13,83.33,81.66,83.33,87.87,100.00,92.41,83.33,92.37,100.00,92.54,83.33,92.40,100.00,92.79
+GPU PRICE BLOCK|VC|off|cycle 14|time 1797393707.958-1797393709.041|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:49.744 Godot[47088:10651297] metal-HUD: 352,3016.03,4623.78,83.33,91.82,100.00,94.37,100.00,92.93,83.33,92.41,100.00,92.23,83.33,94.94,83.33,84.77,83.33,82.83,83.33,82.76,83.33,83.09,83.33,81.18,83.33,82.14
+GPU PRICE BLOCK|VC|on|cycle 15|time 1797393709.042-1797393710.055|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:50.810 Godot[47088:10652060] metal-HUD: 364,3016.03,4623.78,83.33,82.17,100.00,82.37,66.67,83.20,83.33,82.38,83.33,82.92,83.33,81.99,83.33,87.84,100.00,96.79,83.33,91.16,100.00,93.77,100.00,93.44,100.00,100.13
+GPU PRICE BLOCK|VC|off|cycle 15|time 1797393710.056-1797393711.070|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:51.860 Godot[47088:10651581] metal-HUD: 376,3016.03,4623.78,83.33,94.34,100.00,99.01,100.00,93.78,83.33,94.43,100.00,97.51,83.33,84.52,83.33,82.63,83.33,82.89,83.33,82.54,83.33,81.99,83.33,82.01,83.33,82.38
+GPU PRICE BLOCK|VC|on|cycle 16|time 1797393711.071-1797393712.084|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:52.927 Godot[47088:10651221] metal-HUD: 388,3016.03,4683.13,83.33,81.62,83.33,81.35,83.33,81.72,83.33,81.41,66.67,82.04,100.00,89.02,100.00,96.94,83.33,94.81,100.00,93.73,83.33,94.41,100.00,94.30,100.00,93.37
+GPU PRICE BLOCK|VC|off|cycle 16|time 1797393712.085-1797393713.093|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:53.960 Godot[47088:10651642] metal-HUD: 400,3016.03,4683.13,100.00,96.75,83.33,93.81,100.00,93.58,83.33,94.04,100.00,84.82,83.33,82.52,66.67,82.35,83.33,82.09,83.33,82.06,83.33,82.38,83.33,82.73,83.33,81.47
+GPU PRICE BLOCK|VC|on|cycle 17|time 1797393713.094-1797393714.102|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:55.027 Godot[47088:10651579] metal-HUD: 412,3016.03,4683.13,83.33,81.34,83.33,81.38,83.33,81.35,83.33,81.81,83.33,89.07,83.33,93.39,100.00,93.71,100.00,94.00,83.33,93.56,100.00,94.11,100.00,96.50,83.33,94.37
+GPU PRICE BLOCK|VC|off|cycle 17|time 1797393714.104-1797393715.115|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:56.060 Godot[47088:10651579] metal-HUD: 424,3016.03,4683.85,100.00,100.63,100.00,94.17,100.00,94.88,83.33,85.13,83.33,82.80,83.33,82.71,83.33,82.51,83.33,82.59,83.33,82.36,83.33,82.53,83.33,81.66,66.67,81.76
+GPU PRICE BLOCK|VC|on|cycle 18|time 1797393715.120-1797393716.128|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|VC|off|cycle 18|time 1797393716.131-1797393717.131|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:57.144 Godot[47088:10652460] metal-HUD: 436,3016.03,4683.85,83.33,81.43,83.33,81.72,83.33,82.07,83.33,89.13,100.00,94.22,100.00,93.57,83.33,94.23,100.00,93.77,83.33,91.79,100.00,94.61,100.00,94.50,83.33,94.37
+GPU PRICE BLOCK|VC|on|cycle 19|time 1797393717.132-1797393718.141|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:58.160 Godot[47088:10651297] metal-HUD: 448,3016.03,4683.85,100.00,92.51,100.00,93.90,83.33,85.04,83.33,82.49,83.33,82.91,83.33,82.66,83.33,82.28,83.33,82.07,66.67,82.17,83.33,81.23,83.33,81.52,83.33,81.49
+GPU PRICE BLOCK|VC|off|cycle 19|time 1797393718.144-1797393719.236|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:01:59.260 Godot[47088:10651642] metal-HUD: 460,3016.03,4684.86,83.33,81.47,83.33,81.84,83.33,89.07,100.00,93.49,83.33,93.18,100.00,93.66,100.00,93.73,83.33,94.36,100.00,93.78,83.33,93.61,116.67,94.17,83.33,93.40
+GPU PRICE BLOCK|VC|on|cycle 20|time 1797393719.237-1797393720.252|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:00.277 Godot[47088:10651625] metal-HUD: 472,3016.03,4684.86,116.67,97.60,66.67,95.07,83.33,84.44,83.33,82.49,83.33,82.47,83.33,82.50,83.33,81.24,83.33,82.33,83.33,82.22,83.33,82.44,83.33,82.40,83.33,82.11
+GPU PRICE BLOCK|VC|off|cycle 20|time 1797393720.253-1797393721.259|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:01.377 Godot[47088:10651642] metal-HUD: 484,3016.03,4684.38,100.00,82.30,66.67,82.76,83.33,89.69,100.00,93.97,83.33,93.50,100.00,93.62,100.00,94.21,83.33,93.84,100.00,94.02,83.33,94.65,100.00,94.11,100.00,94.56
+GPU PRICE BLOCK|VC|on|cycle 21|time 1797393721.261-1797393722.270|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:02.377 Godot[47088:10651577] metal-HUD: 496,3016.03,4684.38,83.33,94.18,83.33,84.51,83.33,82.47,83.33,82.50,83.33,82.34,83.33,82.41,83.33,82.24,83.33,82.52,83.33,81.31,83.33,81.51,83.33,81.86,83.33,81.49
+GPU PRICE BLOCK|VC|off|cycle 21|time 1797393722.271-1797393723.277|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:03.494 Godot[47088:10651297] metal-HUD: 508,3016.03,4684.38,83.33,81.95,83.33,88.71,100.00,93.28,83.33,93.20,100.00,94.39,83.33,93.52,100.00,97.64,100.00,94.15,100.00,94.70,83.33,94.81,100.00,94.35,100.00,94.32
+GPU PRICE BLOCK|VC|on|cycle 22|time 1797393723.278-1797393724.288|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:04.560 Godot[47088:10652060] metal-HUD: 520,3016.03,4683.55,83.33,84.67,83.33,82.58,83.33,82.45,66.67,82.21,83.33,82.31,83.33,82.28,83.33,82.21,83.33,81.32,83.33,81.53,83.33,81.35,83.33,81.61,83.33,82.30,83.33,89.44
+GPU PRICE BLOCK|VC|off|cycle 22|time 1797393724.289-1797393725.296|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:05.594 Godot[47088:10651577] metal-HUD: 532,3016.03,4683.55,100.00,93.66,100.00,93.38,83.33,95.30,100.00,94.01,83.33,96.68,100.00,94.88,100.00,94.13,83.33,94.33,100.00,96.46,100.00,96.24,83.33,84.92
+GPU PRICE BLOCK|VC|on|cycle 23|time 1797393725.299-1797393726.316|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:06.677 Godot[47088:10651221] metal-HUD: 545,3016.03,4683.55,83.33,83.26,83.33,82.78,83.33,83.00,83.33,82.89,83.33,82.66,83.33,82.54,83.33,81.77,83.33,81.78,83.33,81.66,83.33,81.70,66.67,82.21,100.00,89.06,83.33,94.34
+GPU PRICE BLOCK|VC|off|cycle 23|time 1797393726.319-1797393727.326|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:07.710 Godot[47088:10651579] metal-HUD: 556,3016.03,4684.55,100.00,93.92,100.00,94.28,100.00,94.03,83.33,95.30,100.00,94.89,83.33,92.63,100.00,97.47,100.00,95.12,83.33,94.62,100.00,85.05,83.33,83.25
+GPU PRICE BLOCK|VC|on|cycle 24|time 1797393727.327-1797393728.340|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:08.810 Godot[47088:10652460] metal-HUD: 569,3016.03,4684.55,83.33,82.73,83.33,82.43,83.33,82.18,66.67,82.07,83.33,82.69,83.33,81.76,83.33,81.86,100.00,81.87,66.67,82.80,83.33,82.44,83.33,89.48,100.00,93.74,100.00,95.03
+GPU PRICE BLOCK|VC|off|cycle 24|time 1797393728.341-1797393729.346|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:09.810 Godot[47088:10651297] metal-HUD: 580,3016.03,4684.55,83.33,92.94,100.00,93.21,83.33,93.83,100.00,93.91,100.00,94.23,83.33,94.53,100.00,96.19,100.00,96.69,83.33,85.51,83.33,82.98,83.33,83.11
+GPU PRICE BLOCK|VC|on|cycle 25|time 1797393729.347-1797393730.367|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:10.827 Godot[47088:10652060] metal-HUD: 592,3016.03,4683.50,83.33,82.84,83.33,82.66,83.33,83.13,83.33,82.98,83.33,82.01,83.33,82.11,100.00,81.93,66.67,81.84,83.33,82.78,83.33,89.62,100.00,94.48,83.33,94.23
+GPU PRICE BLOCK|VC|off|cycle 25|time 1797393730.369-1797393731.376|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:11.843 Godot[47088:10651642] metal-HUD: 603,3016.03,4683.50,100.00,94.46,83.33,94.63,100.00,94.07,100.00,94.47,83.33,95.05,100.00,94.52,100.00,94.81,100.00,96.79,83.33,85.70,83.33,83.72,83.33,82.97
+GPU PRICE BLOCK|VC|on|cycle 26|time 1797393731.378-1797393732.396|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:12.860 Godot[47088:10652460] metal-HUD: 615,3016.03,4683.50,83.33,83.24,83.33,83.36,83.33,82.93,83.33,83.58,83.33,82.31,83.33,81.87,83.33,81.43,66.67,82.21,83.33,82.72,100.00,89.25,100.00,94.03,83.33,93.47
+GPU PRICE BLOCK|VC|off|cycle 26|time 1797393732.398-1797393733.405|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:13.877 Godot[47088:10651221] metal-HUD: 626,3016.03,4684.33,100.00,93.74,83.33,94.01,100.00,94.10,83.33,93.72,100.00,96.16,100.00,93.65,100.00,94.62,83.33,94.66,83.33,84.71,116.67,82.89,66.67,83.63
+GPU PRICE BLOCK|VC|on|cycle 27|time 1797393733.406-1797393734.418|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:14.977 Godot[47088:10651221] metal-HUD: 639,3016.03,4684.33,66.67,83.03,83.33,82.38,83.33,82.41,83.33,82.94,83.33,81.89,83.33,82.01,83.33,82.11,83.33,82.00,83.33,82.17,83.33,89.66,100.00,94.42,83.33,93.79,100.00,93.83
+GPU PRICE BLOCK|VC|off|cycle 27|time 1797393734.420-1797393735.427|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:15.977 Godot[47088:10651642] metal-HUD: 650,3016.03,4684.33,100.00,94.82,83.33,94.62,100.00,94.00,100.00,94.72,83.33,95.87,100.00,93.99,100.00,101.22,83.33,84.97,100.00,83.01,83.33,83.69,66.67,83.05
+GPU PRICE BLOCK|VC|on|cycle 28|time 1797393735.431-1797393736.453|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:17.094 Godot[47088:10651622] metal-HUD: 663,3016.03,4683.53,83.33,82.99,83.33,83.16,83.33,83.09,83.33,81.91,83.33,81.72,83.33,81.67,83.33,81.81,83.33,82.04,83.33,88.95,100.00,93.86,83.33,93.61,100.00,94.29,83.33,93.00
+GPU PRICE BLOCK|VC|off|cycle 28|time 1797393736.455-1797393737.459|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:18.160 Godot[47088:10651625] metal-HUD: 675,3016.03,4683.53,100.00,94.12,100.00,94.60,83.33,94.27,100.00,95.05,100.00,92.27,83.33,94.85,83.33,84.62,100.00,82.54,66.67,82.61,100.00,82.27,83.33,83.52,66.67,82.66
+GPU PRICE BLOCK|VC|on|cycle 29|time 1797393737.461-1797393738.470|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:19.210 Godot[47088:10651245] metal-HUD: 687,3016.03,4683.53,83.33,82.67,83.33,81.60,83.33,81.68,83.33,81.80,83.33,81.72,83.33,82.41,83.33,88.93,100.00,93.63,83.33,93.65,100.00,98.94,100.00,94.19,83.33,94.15
+GPU PRICE BLOCK|VC|off|cycle 29|time 1797393738.475-1797393739.479|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:20.260 Godot[47088:10652460] metal-HUD: 699,3016.03,4684.47,100.00,94.34,100.00,94.18,83.33,93.74,100.00,93.73,100.00,94.29,83.33,84.77,83.33,82.77,83.33,83.01,83.33,82.43,83.33,82.31,83.33,82.18,66.67,82.63
+GPU PRICE BLOCK|VC|on|cycle 30|time 1797393739.481-1797393740.492|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:21.327 Godot[47088:10651642] metal-HUD: 711,3016.03,4684.47,83.33,81.45,83.33,81.93,83.33,81.57,116.67,81.42,50.00,82.87,83.33,89.37,100.00,93.82,100.00,93.54,83.33,98.31,100.00,93.46,116.67,94.07,66.67,94.47
+GPU PRICE BLOCK|VC|off|cycle 30|time 1797393740.493-1797393741.503|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:22.377 Godot[47088:10651581] metal-HUD: 723,3016.03,4684.47,100.00,96.57,100.00,93.03,83.33,93.98,100.00,94.52,100.00,84.50,83.33,82.25,66.67,82.64,83.33,82.45,83.33,82.17,83.33,82.08,83.33,82.57,83.33,81.66
+GPU PRICE BLOCK|VC|on|cycle 31|time 1797393741.504-1797393742.518|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:23.460 Godot[47088:10651297] metal-HUD: 735,3016.03,4683.94,83.33,84.07,83.33,82.68,83.33,82.98,83.33,83.35,83.33,90.59,100.00,95.79,83.33,95.15,100.00,96.22,100.00,93.80,100.00,94.77,83.33,94.12,100.00,94.07
+GPU PRICE BLOCK|VC|off|cycle 31|time 1797393742.519-1797393743.533|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:24.493 Godot[47088:10651579] metal-HUD: 747,3016.03,4683.94,100.00,93.61,83.33,94.05,100.00,94.46,83.33,85.07,83.33,82.64,83.33,82.56,83.33,82.59,83.33,82.49,83.33,82.44,83.33,82.88,83.33,81.78,83.33,81.52
+GPU PRICE BLOCK|VC|on|cycle 32|time 1797393743.534-1797393744.546|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|VC|off|cycle 32|time 1797393744.548-1797393745.552|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:25.577 Godot[47088:10651622] metal-HUD: 758,3016.03,4684.71,66.67,81.54,83.33,81.47,83.33,82.26,100.00,89.27,83.33,94.24,100.00,94.35,83.33,94.08,100.00,94.05,100.00,94.54,83.33,94.71,100.00,94.75,100.00,92.22
+GPU PRICE BLOCK|VC|on|cycle 33|time 1797393745.553-1797393746.564|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:26.593 Godot[47088:10651245] metal-HUD: 771,3016.03,4684.71,83.33,94.16,100.00,94.16,83.33,85.49,83.33,83.48,83.33,82.49,83.33,82.73,83.33,82.53,100.00,82.18,66.67,82.94,83.33,81.79,83.33,81.86,83.33,81.69
+GPU PRICE BLOCK|VC|off|cycle 33|time 1797393746.565-1797393747.575|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:27.693 Godot[47088:10651579] metal-HUD: 783,3016.03,4684.71,83.33,81.82,66.67,82.20,100.00,89.67,83.33,95.47,100.00,93.71,100.00,95.70,100.00,94.98,83.33,94.26,100.00,94.60,100.00,94.67,83.33,92.80,100.00,93.95
+GPU PRICE BLOCK|VC|on|cycle 34|time 1797393747.576-1797393748.588|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:28.693 Godot[47088:10651221] metal-HUD: 795,3016.03,4684.72,83.33,95.02,83.33,84.64,83.33,82.58,83.33,82.87,83.33,82.51,83.33,82.38,83.33,82.43,83.33,82.45,83.33,81.39,83.33,81.81,83.33,81.58,83.33,81.81
+GPU PRICE BLOCK|VC|off|cycle 34|time 1797393748.589-1797393749.593|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:29.793 Godot[47088:10651297] metal-HUD: 807,3016.03,4684.72,83.33,82.22,83.33,89.41,100.00,93.97,83.33,93.83,100.00,95.01,100.00,94.29,83.33,94.32,100.00,93.93,100.00,92.40,83.33,94.47,100.00,94.06,83.33,94.46
+GPU PRICE BLOCK|VC|on|cycle 35|time 1797393749.595-1797393750.608|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:30.883 Godot[47088:10651297] metal-HUD: 819,3016.03,4684.72,100.00,85.47,83.33,83.34,83.33,83.07,83.33,82.73,83.33,82.59,66.67,82.57,83.33,82.72,83.33,81.73,83.33,82.04,83.33,81.59,83.33,81.48,83.33,82.21,83.33,89.07
+GPU PRICE BLOCK|VC|off|cycle 35|time 1797393750.610-1797393751.610|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:31.910 Godot[47088:10651622] metal-HUD: 831,3016.03,4684.50,100.00,93.50,83.33,93.48,100.00,94.50,100.00,94.07,83.33,94.04,100.00,94.28,100.00,93.67,83.33,93.77,100.00,93.71,100.00,96.53,83.33,84.86
+GPU PRICE BLOCK|VC|on|cycle 36|time 1797393751.615-1797393752.627|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:32.993 Godot[47088:10652460] metal-HUD: 844,3016.03,4684.50,83.33,82.66,83.33,82.68,83.33,82.50,83.33,82.47,83.33,82.28,83.33,82.50,66.67,81.58,83.33,81.99,83.33,81.94,83.33,81.97,83.33,82.13,83.33,89.43,100.00,94.00
+GPU PRICE BLOCK|VC|off|cycle 36|time 1797393752.631-1797393753.634|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:34.010 Godot[47088:10651221] metal-HUD: 855,3016.03,4684.50,100.00,93.73,83.33,94.03,100.00,94.02,100.00,95.84,83.33,94.39,116.67,94.32,83.33,94.32,83.33,93.89,100.00,94.83,83.33,85.11,83.33,82.75
+GPU PRICE BLOCK|VC|on|cycle 37|time 1797393753.636-1797393754.647|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:35.110 Godot[47088:10651579] metal-HUD: 868,3016.03,4684.64,83.33,82.38,83.33,82.58,83.33,82.52,83.33,82.56,83.33,82.80,83.33,81.74,83.33,81.65,83.33,81.83,66.67,81.88,83.33,82.27,100.00,89.40,83.33,96.33,100.00,94.02
+GPU PRICE BLOCK|VC|off|cycle 37|time 1797393754.649-1797393755.657|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:36.127 Godot[47088:10651622] metal-HUD: 879,3016.03,4684.64,100.00,93.91,83.33,94.18,100.00,94.37,100.00,94.27,83.33,94.12,100.00,94.55,100.00,97.34,100.00,94.56,83.33,84.92,83.33,82.97,83.33,83.29
+GPU PRICE BLOCK|VC|on|cycle 38|time 1797393755.658-1797393756.675|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:37.227 Godot[47088:10651221] metal-HUD: 892,3016.03,4684.64,83.33,82.51,83.33,82.69,66.67,82.29,83.33,82.95,83.33,81.75,83.33,81.71,83.33,81.94,83.33,81.88,83.33,82.08,83.33,89.57,100.00,94.12,100.00,93.67,83.33,93.98
+GPU PRICE BLOCK|VC|off|cycle 38|time 1797393756.676-1797393757.678|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:38.310 Godot[47088:10651642] metal-HUD: 904,3016.03,4684.61,150.00,93.34,33.33,92.96,100.00,93.26,100.00,95.23,83.33,94.06,100.00,94.13,100.00,95.00,83.33,84.70,83.33,82.64,83.33,83.12,83.33,82.35,83.33,82.22
+GPU PRICE BLOCK|VC|on|cycle 39|time 1797393757.680-1797393758.691|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:39.343 Godot[47088:10651297] metal-HUD: 916,3016.03,4684.61,83.33,82.13,66.67,82.60,83.33,81.46,83.33,81.48,100.00,81.57,66.67,81.82,83.33,82.07,83.33,89.09,100.00,93.29,83.33,92.92,100.00,97.64,100.00,93.83
+GPU PRICE BLOCK|VC|off|cycle 39|time 1797393758.692-1797393759.706|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:40.410 Godot[47088:10652460] metal-HUD: 928,3016.03,4684.61,100.00,98.95,100.00,96.79,83.33,94.16,100.00,94.18,100.00,94.09,83.33,97.84,100.00,85.04,83.33,82.99,83.33,82.72,66.67,82.48,83.33,82.52,83.33,82.27
+GPU PRICE BLOCK|VC|on|cycle 40|time 1797393759.707-1797393760.722|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+2026-12-15 23:02:41.493 Godot[47088:10651625] metal-HUD: 940,3016.03,4684.03,83.33,82.66,83.33,81.67,83.33,81.94,100.00,81.68,66.67,81.74,83.33,81.63,83.33,89.77,100.00,99.49,100.00,93.93,83.33,94.78,100.00,94.04,116.67,95.05
+GPU PRICE BLOCK|VC|off|cycle 40|time 1797393760.723-1797393761.742|skip 0.30|particles 0|the court, at the wheel|nodes toggled 1, rain volumes active 8
+GPU PRICE DONE
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
