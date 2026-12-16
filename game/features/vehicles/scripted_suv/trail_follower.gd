@@ -21,6 +21,7 @@ const BUMPER := 2.0
 ## The last stretch to a stop: its speed (m/s) and how fast it turns to its heading (rad/s).
 const STOP_SPEED := 6.0
 const STOP_TURN := 2.5
+const SLIDE_IN := 20.0
 
 var suv: Node3D
 var target: Node3D
@@ -55,11 +56,16 @@ func setup(chaser: Node3D, van: Node3D, keep: float) -> void:
 		suv.call("set_high", true)
 
 
-## The last stretch: straight to `place` and stopped there, facing its way.
+## The last stretch: straight to `place` and stopped there, facing its way; from SLIDE_IN metres
+## behind `place` when it's further off than that (it comes in on the place's own line).
 func stop_at(place: Transform3D) -> void:
 	_stop = place
 	_stopping = true
 	stopped = false
+	if is_instance_valid(suv) and suv.global_position.distance_to(place.origin) > SLIDE_IN + 5.0:
+		var back := place.origin + place.basis.z * SLIDE_IN
+		back.y = _ground_y(back)
+		suv.call("place", Transform3D(place.basis, back))
 
 
 func _physics_process(delta: float) -> void:

@@ -42,6 +42,8 @@ const Convoy = preload("convoy.gd")
 const Encounter = preload("hangar_encounter.gd")
 const Lily = preload("res://features/characters/lily/lily.gd")
 const Adrian = preload("res://features/characters/adrian/adrian.gd")
+const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
+const TrailFollower = preload("res://features/vehicles/scripted_suv/trail_follower.gd")
 const Epilogue = preload("epilogue.gd")
 ## Step 8: police lights up the freight track from POLICE_FROM to POLICE_STOP, flashing; the
 ## reunion's length (its shots), the epilogue begun just before its last card ends.
@@ -57,6 +59,14 @@ const AT_MAYA := 4.5
 const ETHAN_AT_GATE := Vector3(0.5, 0.0, 1.5)
 const ADRIAN_FROM := Vector3(0.0, 0.0, -18.0)
 const ADRIAN_AT := Vector3(0.0, 0.0, -5.5)
+## Adrian's SUV (spec §6.4 step 11, §7.3; rework Plan C part 3b): where it waits on the hangar's
+## apron when Lily is aboard (west of the van, clear of the plane's wings and the hangar), facing
+## east; its gap behind the van; its stop at the service gate, from the gate (3 m behind Adrian's
+## start), facing the gate; and its driver's door, in its own frame.
+const ADRIAN_SUV_FROM := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(930.0, 0.1, -138.0))
+const ADRIAN_SUV_GAP := 22.0
+const ADRIAN_SUV_STOP := Vector3(0.0, 0.0, -21.0)
+const SUV_DOOR := Vector3(-1.1, 0.0, -0.8)
 const LEAD_PACE := 1.1
 ## The standoff (spec §6.4, task 12; §7: the game's one slow motion): game seconds from play coming
 ## back to Adrian's draw; the time scale from the draw, and for how many game seconds; and how
@@ -196,6 +206,8 @@ var fleeing: bool = false
 var active: bool = false:
 	set(value):
 		active = value
+		if not value:
+			_free_adrians_suv()
 		if not value and _slowed:
 			_set_slow(false)
 		if not value and encounter != null:
@@ -225,6 +237,9 @@ var encounter: Node
 ## Lily and Adrian (step 7).
 var lily: Node3D
 var adrian: Node3D
+var adrian_suv: Node3D
+var _adrian_follower: Node
+var _adrian_from := Vector3.ZERO
 var _scene_clock := 0.0
 var _family_leaving := false
 var _family_destination := Vector3.ZERO
@@ -284,6 +299,7 @@ static func start_progress() -> ConfigFile:
 
 func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle = van
+	_free_adrians_suv()
 	stage = config.get_value("run", "stage")
 	recovery_pose = AWAY_POSE if stage == 1 else STATION_START
 	station_step = "fill" if stage == 0 else "drive"
@@ -454,6 +470,11 @@ func _gate_scene() -> void:
 	_lily_destination = _on_ground(_family_destination + Vector3(0.7, 0.0, 0.3))
 	var adrian_at := _on_ground(gate + ADRIAN_AT)
 	var adrian_from := _on_ground(gate + ADRIAN_FROM)
+	if is_instance_valid(adrian_suv):
+		var stop := Transform3D(Basis(Vector3.UP, PI), _on_ground(gate + ADRIAN_SUV_STOP))
+		_adrian_follower.call("stop_at", stop)
+		adrian_from = _on_ground(stop * SUV_DOOR)
+	_adrian_from = adrian_from
 	_ethan_at = ethan_at
 	_adrian_at = adrian_at
 	var beside := (ethan_at - maya_at)
@@ -1330,6 +1351,7 @@ func _lily_aboard() -> void:
 	vehicle.recover(AT_THE_WHEEL)
 	seat_ethan.emit()
 	story = "out"
+	_send_adrians_suv()
 	_wheel_clock = 0.0
 	_wheel_lines_sent = false
 	_update_objective()
@@ -1345,3 +1367,28 @@ func _out_with_lily(delta: float) -> void:
 	if bool(vehicle.get("occupied")) and _flat_to(vehicle.global_position, gate) < AT_SERVICE \
 			and absf(float(vehicle.get("speed"))) < STOPPED:
 		_gate_scene()
+
+
+## Adrian's SUV comes from the hangar's apron after the van, lit on high beams; it doesn't shoot,
+## his daughter is aboard (spec §6.4 step 11).
+func _send_adrians_suv() -> void:
+	_free_adrians_suv()
+	adrian_suv = ScriptedSuv.new()
+	adrian_suv.name = "AdriansSuv"
+	add_child(adrian_suv)
+	adrian_suv.call("set_lights", true)
+	adrian_suv.call("place", Transform3D(ADRIAN_SUV_FROM.basis, _on_ground(
+		ADRIAN_SUV_FROM.origin)))
+	_adrian_follower = TrailFollower.new()
+	_adrian_follower.name = "AdriansSuvDriver"
+	add_child(_adrian_follower)
+	_adrian_follower.call("setup", adrian_suv, vehicle, ADRIAN_SUV_GAP)
+
+
+func _free_adrians_suv() -> void:
+	for node: Node in [adrian_suv, _adrian_follower]:
+		if is_instance_valid(node):
+			node.get_parent().remove_child(node)
+			node.queue_free()
+	adrian_suv = null
+	_adrian_follower = null
