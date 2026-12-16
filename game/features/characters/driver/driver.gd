@@ -772,8 +772,24 @@ func _process(delta: float) -> void:
 	if riding:
 		_follow_seat()
 		return
+	_eyes_with_head()
 	_ease_camera(delta)
 	_rifle.call("update", delta, _moving)
+
+
+## In first person, while a clip carries him (getting in or out of the van), the camera at his eyes
+## goes with his head, a little up and forward of its bone, so his own clips are what you see (C75;
+## Plan A's review, finding 4); otherwise it rests on his look pivot.
+func _eyes_with_head() -> void:
+	if view != "first":
+		return
+	if not _scripted:
+		_eye_camera.position = EYE_CAMERA
+		return
+	var head := _skeleton.global_transform * _skeleton.get_bone_global_pose(
+		_skeleton.find_bone("mixamorig_Head"))
+	_eye_camera.global_position = head.origin + _facing() * -EYE_CAMERA.z \
+		+ Vector3.UP * EYE_CAMERA.y
 
 
 ## His camera comes in at once when something stands between it and him, and eases back out,
