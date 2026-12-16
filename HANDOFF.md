@@ -1,5 +1,66 @@
 # HANDOFF.md
 
+**Continued 2026-12-16, evening (building under C77; C78's order): Plan C part 3, Mission 2's
+chase** (`docs/superpowers/plans/2026-12-16-rework-c3-the-chase.md`):
+- **What a player gets:**
+  - Out of the compound's gate, two black SUVs come out of the yard after the van on high beams
+    and follow it along the roads. Their men shoot from the windows: every hit leaves a hole in
+    the body, and the windshield's first hit stars it.
+  - A shot through the cab's glass costs Ethan 20 of his 100 health. Health shows alone beside the
+    map. At 0, a fade, and the chase starts again from the gate ("They shot you up. Again from the
+    gate." is a draft).
+  - The first SUV pulls alongside on straights and spins out on the wet road at the gas station.
+    The second can't hold the Hill Road's hairpins and falls back.
+  - At the viewpoint, pulled onto its widened bend with the lights off, the second SUV comes past
+    on high beams and loses him: PULL OVER AT THE BUS STOP. With the lights on, it stops behind
+    and keeps shooting. LOSE THEM now says west; east runs into the landslide.
+- **Built, each task tested first:**
+  - the pursuer (7afc64e, `test_pursuer.gd` 6/6);
+  - bullet holes and health alone (b627e4d, `test_bullet_holes.gd` 5/5);
+  - the chase (c7053cf, `test_chase.gd` 7/7);
+  - re-pins for the design: `test_getaway.gd` G2 and `test_poster_end.gd` W14 (18d294e). GO DARK
+    now ends when the chase loses him.
+- **Results:** every suite at 2c86483: 142 runs, all exit 0 with 0 failures, the art check 0
+  failures (`logs/a10/chase/suites/SUMMARY.txt`). The playthrough reached the title screen
+  (`logs/a10/chase/playthrough/playthrough.md`).
+- **Final review** (a fresh reviewer with five live probes): verdict "not ready", 2 critical and 6
+  important. The chase broke in ordinary play, and the 18 passing checks couldn't see it. Every
+  one is fixed in one pass, each with a check that failed first (`test_pursuer.gd` 11/11,
+  `test_chase.gd` 11/11):
+  - **Direction:** a drive-out from most of the gate lane sent both SUVs east, ending the chase
+    in 6 s, and turning east or U-turning lost them with the lights on. Now:
+    - the SUVs wait on the valley road just east of the driveway's mouth, never crossing the
+      compound's gate;
+    - they turn round when the van goes back past them;
+    - the spin-out happens where its sample is crossed.
+  - **Spacing:** the SUVs drove into a van stopped in their lane, and one parked inside a van
+    stopped at the GO DARK marker for good. Now they keep 2 m bumper to bumper, braking on their
+    stopping distance from the van and from each other, and they back off a van that reverses.
+  - Switching off in plain sight no longer loses them: they remember where they saw him stop.
+  - A van blocking their lane is found in their own beams. The GO DARK marker and words point to
+    the viewpoint's lay-by: "Pull off onto the viewpoint's lay-by and switch your lights off
+    (L)." is a draft.
+  - The second SUV sees past the first, and the lead keeps clear of the van's side alongside.
+  - Holes are cleared on Continue and New game.
+  - The first shot through the cab's glass now stars the windshield.
+  - The 5 minors and every ruling are in the C ledger
+    (`.superpowers/sdd/2026-12-16-rework-c3-the-chase/progress.md`).
+- **Rulings:**
+  - a lit van's glow is seen round a bend within 30 m, because the viewpoint sits in a hairpin;
+  - "pull into the viewpoint" means its lay-by's outer edge, 4 m off the road's middle. A van
+    in the road's middle there is found and shot.
+- **The next run may rely on:**
+  - `Pursuer.setup(suv, road, van, start, gap, grip, seed)`, `pulls_alongside`, `sees()`,
+    `spin_out_at()`, `fired`, `lost_van`;
+  - the van presentation's `add_hole()`, `clear_holes()`, `holes()`;
+  - `hud.show_meters(health, -1, -1)`;
+  - Mission 2's `pursuers`, `chase_health`, `chasing()`, `retry_chase()`, `chase_down`.
+- **Unverified (the author's look):** the chase's feel and pace, the marks' look, and the SUVs'
+  high beams sweeping past at the viewpoint. The moments (the spin's 1-3 s shot, the camera low as
+  the beams sweep) wait for Plan E (spec §12).
+- **Next:** Mission 4's SUV (Adrian's, across the airfield; C3 part 3b), C2, C4, Plan E, and the
+  GPU regression.
+
 **Continued 2026-12-16, afternoon and evening (the author's C78 answers; building under C77): the
 story fixes, the crouch key, and Plan D part 1** (`docs/superpowers/plans/2026-12-16-rework-d1-key-cutscenes.md`):
 - **The author's story fixes** (efe719c, 57647f6; the lines are drafts, C03):
