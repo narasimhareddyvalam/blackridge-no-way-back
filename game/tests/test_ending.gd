@@ -95,8 +95,9 @@ func _win_the_standoff() -> void:
 	await _press("fire")
 
 
-## E1: after it, the reunion: their words, police lights coming, the statement card, SIX MONTHS
-## LATER.
+## E1: after it, the reunion: their words (the hill road named in his), police lights coming, no
+## card HE TOLD THEM EVERYTHING (re-pinned: the author cut it, C78; the call and his line tell it),
+## SIX MONTHS LATER.
 func _check_night() -> void:
 	var cutscene := _app.get("cutscene") as Node
 	var heard: Array[String] = []
@@ -118,13 +119,11 @@ func _check_night() -> void:
 	var texts: Array = cutscene.call("all_texts")
 	var statement := texts.any(func(text: String) -> bool: return "EVERYTHING" in text)
 	var later := texts.has("SIX MONTHS LATER")
-	var hill := texts.any(func(text: String) -> bool: return "HILL ROAD" in text)
 	var spoke := heard.any(func(line: String) -> bool: return line.begins_with("MAYA:")) \
 		and heard.any(func(line: String) -> bool: return "hill road" in line)
-	_check(played and spoke and lights and statement and hill and later, ("E1: the reunion plays "
-		+ "(%s), they speak, the hill road named (%s), police lights coming (%s), the statement "
-		+ "card (%s, the hill road %s), SIX MONTHS LATER (%s)") % [played, spoke, lights, statement,
-		hill, later])
+	_check(played and spoke and lights and not statement and later, ("E1: the reunion plays "
+		+ "(%s), they speak, the hill road named (%s), police lights coming (%s), no statement "
+		+ "card (%s), SIX MONTHS LATER (%s)") % [played, spoke, lights, not statement, later])
 
 
 ## E2-E5: the home in sunlight, its own world without rain; the story's words; the phone's four

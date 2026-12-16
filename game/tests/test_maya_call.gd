@@ -22,7 +22,7 @@ const APPROVED: Array[String] = [
 	"MAYA: Maybe. I'll let you know.",
 	"ETHAN: Lock your door tonight.",
 	"MAYA: I'm twenty-five.",
-	"ETHAN: Lock it anyway.",
+	"ETHAN: Lock it anyway, little sister.",
 	"MAYA: Drive safe, okay?",
 ]
 
