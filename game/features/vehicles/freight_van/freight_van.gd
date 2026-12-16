@@ -364,6 +364,11 @@ func put_seal(number: String) -> void:
 	seal_number = number
 
 
+## The seal cut off the hasp at the consignee's door (its number kept, as logged).
+func cut_seal() -> void:
+	sealed = false
+
+
 ## Ethan (`driver`) opens the rear doors by hand (part B, `rear_door_hands.gd`); false if a job on
 ## them is already under way.
 func open_rear_doors(driver: Node3D) -> bool:

@@ -126,6 +126,10 @@ func _check_scene(lily: Node3D) -> void:
 		waited += 1.0 / 60.0
 	var drew := bool(adrian.get("drawn"))
 	away_before_draw = _flat(maya.global_position, family_start) > 5.5 and not lily.visible
+	var car := _run_mission.get("maya_car") as Node3D
+	var to_car := car.global_position - maya.global_position
+	var ahead := Vector3(sin(maya.rotation.y), 0.0, cos(maya.rotation.y))
+	var to_her_car := rad_to_deg(ahead.angle_to(Vector3(to_car.x, 0.0, to_car.z)))
 	_driver.call("aim_toward", adrian.global_position + Vector3.UP * 1.3)
 	await _frames(1)
 	await _press("fire")
@@ -139,9 +143,10 @@ func _check_scene(lily: Node3D) -> void:
 		waited += 1.0 / 60.0
 	await _frames(10)
 	var with_maya := _flat(lily.global_position, maya.global_position) < 1.6
-	_check(away_before_draw and not premature_shot,
-		"R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, "
-		+ "no walk); Ethan waits")
+	_check(away_before_draw and not premature_shot and to_her_car < 35.0,
+		("R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, "
+		+ "no walk), Maya turned to it (%.0f degrees off; the Plan B review's I7); Ethan waits")
+		% to_her_car)
 	_check(played and adrian_seen and standoff and drew and black and bool(adrian.get("down"))
 		and int(gun.get("shots")) == shots_before + 1 and with_maya
 		and String(_run_mission.get("story")) == "home", ("R4: at Maya the scene plays (%s), "

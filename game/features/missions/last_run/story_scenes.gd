@@ -42,7 +42,7 @@ const GATE_LINES: Array = [
 	[2.9, "ADRIAN", "Maya.", 1.4],
 	[7.0, "ADRIAN", "Eleven years I built that company. You gave it away in a week.", 3.6],
 	[11.0, "ADRIAN", "And you brought him into it.", 2.0],
-	[13.6, "ETHAN", "Take her to the car. Don't let her look.", 3.0],
+	[13.6, "ETHAN", "Get back to the car. Don't let her look.", 3.0],
 	[17.0, "MAYA", "Lily. Look at me. Only at me.", 2.8],
 	[20.2, "ETHAN", "It's over, Adrian. Let them go home.", 2.8],
 	[23.4, "ETHAN", "Keep your hands where I can see them.", 2.4],

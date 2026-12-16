@@ -224,6 +224,8 @@ func _ready() -> void:
 	cutscene.name = "CutsceneDirector"
 	add_child(cutscene)
 	run.play_cutscene = func(shots: Array) -> void:
+		_lines_token += 1
+		hud.clear_subtitle()
 		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
 	cutscene.connect("finished", _opening_done)
@@ -336,7 +338,9 @@ func _reset_session() -> void:
 	_stuck_for = 0.0
 	_lessons.reset()
 	hud.set_cinematic(false)
+	_lines_token += 1
 	hud.clear_subtitle()
+	hud.clear_text_message()
 	hud.van_guide.hide_guide()
 	_audio.restore()
 	van.get_node("VanPresentation").look_target_node = null
@@ -759,6 +763,8 @@ func _restart() -> void:
 	var presentation := van.get_node("VanPresentation")
 	presentation.clear_crack()
 	presentation.look_target_node = null
+	_lines_token += 1
+	hud.clear_subtitle()
 	_enter_van()
 	van.start_engine()
 	route.restart()
@@ -770,6 +776,15 @@ func _recover() -> void:
 	if _ending or _ended:
 		return
 	_cancel_boarding()
+	_lines_token += 1
+	hud.clear_subtitle()
+	var room: Vector3 = cargo.call("retry_on_foot") if _mission == cargo else Vector3.INF
+	if room != Vector3.INF:
+		cargo.recover()
+		_stand_ethan(room, cargo.KEY_BOARD)
+		_set_paused(false)
+		hud.notify("Back in the drivers' room. Your keys are still on the board.")
+		return
 	_enter_van()
 	van.start_engine()
 	_mission.recover()

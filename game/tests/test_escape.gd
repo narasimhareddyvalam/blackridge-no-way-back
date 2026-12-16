@@ -61,6 +61,7 @@ func _run() -> void:
 	await _check_caught_resets(escape)
 	await _check_gap()
 	await _check_outside(escape)
+	await _check_back_in(escape)
 	_finish()
 
 
@@ -290,6 +291,23 @@ func _check_outside(escape: Node) -> void:
 	_check(int(escape.get("caught_count")) == caught_before and bool(escape.get("outside")),
 		("E10: through the cut he is out (%s) and not caught (the yard's keypad and the van taken "
 		+ "back are gone with the swap, C73)") % escape.get("outside"))
+
+
+## E15 (the Plan B review's I1): back in from outside the fence, the guards catch him again; a
+## step out of the compound does not end the escape.
+func _check_back_in(escape: Node) -> void:
+	var guard := (escape.get("guards") as Array)[0] as Node3D
+	guard.call("hold", Transform3D(Basis(Vector3.UP, PI / 2.0), Vector3(215.0, 0.02, 120.0)))
+	var caught_before: int = escape.get("caught_count")
+	var behind := Vector3(216.2, 0.02, 120.0)
+	_place(behind)
+	var frames := 0
+	while int(escape.get("caught_count")) == caught_before and frames < 60:
+		await physics_frame
+		_place(behind)
+		frames += 1
+	_check(frames < 15, ("E15: back in from outside the fence, within 1.5 m of a guard he is "
+		+ "caught again (%d frames)") % frames)
 
 
 func _out_of_van() -> void:

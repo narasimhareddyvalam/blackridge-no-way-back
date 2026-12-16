@@ -350,6 +350,14 @@ func let_out() -> void:
 	_gate_target = GATE_WIDE
 
 
+## The gate shut at once and no longer letting a van out (the escape begun again, C73).
+func shut_now() -> void:
+	_letting_out = false
+	_gate_target = 0.0
+	_gate_open = 0.0
+	_place_gate()
+
+
 func hand_run_sheet() -> bool:
 	if checking() or _gate_target > 0.0:
 		return false

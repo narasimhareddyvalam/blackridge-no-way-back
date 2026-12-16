@@ -193,6 +193,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	opening_pending = stage == 0 and bool(config.get_value("cargo", "opening", false))
 	call_pending = false
 	_completed = false
+	poster_read = false
+	_dark = false
+	_radio_played = false
 	if yard != null:
 		yard.call("reset")
 		yard.call("watch", vehicle)
@@ -211,6 +214,8 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 		escape.queue_free()
 		escape = null
 	_reset_door_three()
+	if stage >= 3:
+		vehicle.call("cut_seal")
 	if stage == 3:
 		vehicle.recover(recovery_pose)
 		restore_place()
@@ -329,7 +334,10 @@ func foot_action(at: Vector3) -> String:
 		return "Take the chock out"
 	if _behind_the_van(at) and absf(float(vehicle.get("speed"))) < 0.1:
 		if bool(vehicle.get("sealed")):
-			return "" if _seal_checked else "Check the seal"
+			if not _seal_checked:
+				return "Check the seal"
+			return "Cut the seal" if compound != null \
+				and bool(compound.call("vehicle_through")) else ""
 		return "Close the rear doors" if bool(vehicle.get("rear_doors_open")) \
 			else "Open the rear doors"
 	return ""
@@ -367,6 +375,9 @@ func do_foot_action(at: Vector3) -> String:
 		"Chock the rear wheel":
 			_bay().call("chock_wheel")
 			return "You set the chock in front of the rear wheel."
+		"Cut the seal":
+			vehicle.call("cut_seal")
+			return "You cut the bolt seal off the hasp. The guard has its number."
 		"Take the chock out":
 			_bay().call("unchock")
 			return "You take the chock out and hang it back on the dock."
@@ -493,6 +504,9 @@ func _to_the_compound() -> Array[String]:
 			if MEASURES.has(verdict):
 				words = words % float((judge.get("measured") as Dictionary)[MEASURES[verdict]])
 			return [title, words]
+		if bool(vehicle.get("sealed")):
+			return ["CUT THE SEAL", "The guard logged its number at the gate: stop, get out and "
+				+ "press E at the back."]
 		if not bool(vehicle.get("rear_doors_open")):
 			return ["OPEN THE REAR DOORS",
 				"They can't open once docked: stop, get out and press E at the back."]
@@ -709,6 +723,8 @@ func recover() -> void:
 	if _texted:
 		keys_taken = false
 		_gate_texted = false
+		if compound != null:
+			compound.call("shut_now")
 		if escape != null:
 			escape.set("warned", true)
 			escape.set("in_van_catch", false)

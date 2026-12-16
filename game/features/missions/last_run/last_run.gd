@@ -288,6 +288,13 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	standoff_retries = 0
 	_standoff_over = false
 	_set_slow(false)
+	_ending_phase = ""
+	_reunion_duration = 0.0
+	if epilogue != null:
+		epilogue.queue_free()
+		epilogue = null
+	if police != null:
+		police.visible = false
 	opening_pending = stage == 0 and bool(config.get_value("run", "opening", false))
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
@@ -459,6 +466,8 @@ func _begin_standoff() -> void:
 	_drop_lines()
 	lines_cleared.emit()
 	maya.global_position = _family_destination
+	var to_car := maya_car.global_position - maya.global_position
+	maya.rotation.y = atan2(to_car.x, to_car.z)
 	_maya_play("Idle")
 	adrian.visible = true
 	adrian.call("place", _adrian_at, driver.global_position)
@@ -598,7 +607,7 @@ func _retreat_family(delta: float) -> void:
 		maya.global_position = maya.global_position.move_toward(_family_destination,
 			LEAD_PACE * delta)
 	else:
-		to = lily.global_position - maya.global_position
+		to = maya_car.global_position - maya.global_position
 	if Vector2(to.x, to.z).length_squared() > 0.0001:
 		maya.rotation.y = lerp_angle(maya.rotation.y, atan2(to.x, to.z),
 			1.0 - exp(-6.0 * delta))
