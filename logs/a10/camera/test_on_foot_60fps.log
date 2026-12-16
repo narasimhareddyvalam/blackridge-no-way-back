@@ -38,7 +38,7 @@ PASS: The door glass swings with the door
 PASS: His left hand holds the door handle while the door swings open (at most 9.1 cm off)
 PASS: With the door open, the cabin lamp lights the cab (energy 1.10)
 PASS: The guide to the van hides while he gets in
-PASS: After the cut the player sits in the driver's seat (2.8 s)
+FAIL: After the cut the player sits in the driver's seat (2.8 s)
 PASS: The door is shut behind him
 PASS: The route's objective returns (RETURN TO THE DEPOT)
 PASS: The engine starts and the gauge needles sweep to the top (1.00)
@@ -54,7 +54,7 @@ PASS: He pushes the door shut with his hand on it (at most 5.3 cm off the door)
 PASS: The cabin lamp is on while the door is open (energy 1.10)
 PASS: Getting back into the running van needs no second ignition (2.6 s)
 PASS: New drive starts at the site office again, with the run sheet to sign
-ON FOOT RESULT: 54/54 passed; 0 failed
+ON FOOT RESULT: 53/54 passed; 1 failed
 WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 5 resources still in use at exit (run with --verbose for details).

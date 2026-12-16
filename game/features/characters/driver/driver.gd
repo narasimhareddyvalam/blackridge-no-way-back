@@ -77,6 +77,9 @@ const EYE_FOV := 75.0
 const EYE_NEAR := 0.03
 const FIRST_PITCH := Vector2(-1.3, 1.2)
 const THIRD_PITCH := Vector2(-0.5, 0.6)
+## Seated at the wheel while he drives (C75): his body on a render layer of its own, drawn by the
+## camera behind the van and by cutscenes, never by the cockpit's camera (#355), which leaves it out.
+const RIDER_LAYER := 512
 const KNEE_AHEAD := 1.0
 const KNEE_UP := 0.5
 const STILL := 0.12
@@ -147,6 +150,12 @@ var _pivot: Node3D
 var _camera: Camera3D
 var _eye_camera: Camera3D
 var _head_hider: Node
+## Seated at the wheel while he drives (C75): read only; ride() and dismount() change it.
+var riding := false
+var _ride_van: Node3D
+var _seat := Transform3D.IDENTITY
+var _ride_points: Array[Transform3D] = []
+var _ride_layers: Dictionary = {}
 var _arm: SpringArm3D
 var _passing: Array[RID] = []
 var _model: Node3D
@@ -285,6 +294,7 @@ func _ready() -> void:
 
 
 func set_active(value: bool) -> void:
+	dismount()
 	active = value
 	visible = value
 	set_physics_process(value)
@@ -759,6 +769,9 @@ func _physics_process(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if riding:
+		_follow_seat()
+		return
 	_ease_camera(delta)
 	_rifle.call("update", delta, _moving)
 
@@ -1098,10 +1111,75 @@ func _bone_at(bone: String) -> Vector3:
 
 
 func end_seated() -> void:
+	if riding:
+		_sit_still()
+		return
 	_hold.influence = 0.0
 	_hold.active = false
 	_player.play("Idle")
 	visible = active
+
+
+## Seated at the wheel while he drives (C75): placed and holding the wheel as for the shock
+## (play_seated), still, and carried with the van; his body drawn on RIDER_LAYER, without shadows.
+func ride(van: Node3D, eye: Vector3, rim: Array[Vector3]) -> void:
+	play_seated(van, eye, rim)
+	_ride_van = van
+	var from_van := van.global_transform.affine_inverse()
+	_seat = from_van * global_transform
+	_ride_points.clear()
+	for point: Node3D in _hold_targets + _hold_poles:
+		_ride_points.append(from_van * point.global_transform)
+	_ride_layers.clear()
+	for node in _model.find_children("*", "VisualInstance3D", true, false):
+		var mesh := node as VisualInstance3D
+		_ride_layers[mesh] = [mesh.layers, (mesh as GeometryInstance3D).cast_shadow
+			if mesh is GeometryInstance3D else 0]
+		mesh.layers = RIDER_LAYER
+		if mesh is GeometryInstance3D:
+			(mesh as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	riding = true
+	_sit_still()
+	set_process(true)
+
+
+## Out of the seat: drawn as before, his hands let go; set_active() then puts him on his feet.
+func dismount() -> void:
+	if not riding:
+		return
+	riding = false
+	global_basis = Basis.IDENTITY
+	_model.position = Vector3.ZERO
+	_model.rotation = Vector3.ZERO
+	for mesh: VisualInstance3D in _ride_layers:
+		if is_instance_valid(mesh):
+			mesh.layers = int(_ride_layers[mesh][0])
+			if mesh is GeometryInstance3D:
+				(mesh as GeometryInstance3D).cast_shadow = _ride_layers[mesh][1]
+	_ride_layers.clear()
+	_hold.influence = 0.0
+	_hold.active = false
+	_player.play("Idle")
+	visible = active
+	set_process(active)
+
+
+func _sit_still() -> void:
+	visible = true
+	_player.play("shock/Shock")
+	_player.seek(0.0, true)
+	_player.pause()
+	_hold.active = true
+
+
+func _follow_seat() -> void:
+	if not is_instance_valid(_ride_van):
+		return
+	var van := _ride_van.global_transform
+	global_transform = van * _seat
+	var points := _hold_targets + _hold_poles
+	for index in range(mini(points.size(), _ride_points.size())):
+		points[index].global_transform = van * _ride_points[index]
 
 
 ## A round has hit him: his flinch, with the rifle out (the hangar's hurt).

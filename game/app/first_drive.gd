@@ -418,9 +418,8 @@ func _struck(speed: float) -> void:
 ## the driver's seat (Shock, his hands closing on the wheel), for SHOCK_SECONDS inside the hold;
 ## then the cab's view. It plays once: continuing from the hit's checkpoint starts after it.
 func _shock() -> void:
-	var presentation := van.get_node("VanPresentation")
-	var eye := van.to_global(presentation.get("EYE") as Vector3)
-	var rim := _wheel_rim(presentation.get("_wheel") as MeshInstance3D, eye)
+	var eye := _cab_eye()
+	var rim := _wheel_rim(van.get_node("VanPresentation").get("_wheel") as MeshInstance3D, eye)
 	driver.call("play_seated", van, eye, rim)
 	var at := eye + Vector3.DOWN * SHOCK_LOOK_DROP
 	var shots := [{"name": "shock", "seconds": SHOCK_SECONDS, "fov": Vector2(37.0, 33.0),
@@ -436,6 +435,11 @@ func _shock() -> void:
 ## Where his hands hold the steering wheel (left, right), at ten to two: the wheel's middle, its
 ## disc's facing (its mesh's thinnest axis, toward his eye) and its radius from its mesh; each a
 ## point on the rim's tube, where his palm closes (driver.gd puts his wrist behind it).
+## The cab's eye, where a driver's eyes are in the seat (the cockpit camera's place), in the world.
+func _cab_eye() -> Vector3:
+	return van.to_global(van.get_node("VanPresentation").get("EYE") as Vector3)
+
+
 func _wheel_rim(wheel: MeshInstance3D, eye: Vector3) -> Array[Vector3]:
 	var box := wheel.get_aabb()
 	var centre := wheel.global_transform * box.get_center()
@@ -901,6 +905,7 @@ func _step_out() -> void:
 		return
 	van.occupied = false
 	van.driver_door = EXIT_DOOR
+	driver.call("dismount")
 	driver.set_active(true)
 	driver.global_position = _on_ground(van.to_global(EXIT_SPOT))
 	driver.velocity = Vector3.ZERO
@@ -932,6 +937,9 @@ func _door_under_hand(time: float) -> float:
 func _enter_van() -> void:
 	van.occupied = true
 	driver.set_active(false)
+	var eye := _cab_eye()
+	driver.call("ride", van, eye, _wheel_rim(van.get_node("VanPresentation").get("_wheel")
+		as MeshInstance3D, eye))
 	van.get_camera().make_current()
 	if _awaiting_van:
 		_awaiting_van = false
