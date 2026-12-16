@@ -249,6 +249,7 @@ var _listen_left := -1.0
 ## The ending's call and the gun put down (C74).
 var _call_left := -1.0
 var _kneel_left := -1.0
+var _memo_left := -1.0
 var _wheel_clock := -1.0
 var _wheel_lines_sent := false
 var _called := false
@@ -913,6 +914,10 @@ func _story(delta: float) -> void:
 			_kneel_left -= delta
 			if _kneel_left <= 0.0:
 				_lily_aboard()
+		"memo":
+			_memo_left -= delta
+			if _memo_left <= 0.0:
+				_after_memo()
 		"out":
 			_out_with_lily(delta)
 		"gate_scene":
@@ -1035,13 +1040,31 @@ func interact() -> String:
 		_update_objective()
 		return "Two, four, one, seven. The gate rolls aside."
 	if _title == "FIND WHAT'S BUZZING":
-		paper_shown.emit(Scenes.RECORDING)
-		story = "viewpoint"
-		_stand_maya(viewpoint_meeting, true)
-		text_received.emit("MAYA", Scenes.MAYA_TEXT)
+		paper_shown.emit(Scenes.MEMO_PLAYING)
+		story = "memo"
+		_memo_left = 0.5
+		for line: Array in Scenes.MEMO_LINES:
+			_memo_left += PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER * String(line[1]).length()
+		lines_due.emit(Scenes.MEMO_LINES)
 		_update_objective()
-		return Scenes.RECORDING_NOTE
+		return ""
 	return ""
+
+
+## The memo played through, or skipped (the app's E): the rest of her phone, his one word, and her
+## text asking to meet.
+func skip_memo() -> void:
+	if story == "memo":
+		_after_memo()
+
+
+func _after_memo() -> void:
+	paper_shown.emit(Scenes.PHONE_REST)
+	lines_due.emit(Scenes.MEMO_REACTION)
+	story = "viewpoint"
+	_stand_maya(viewpoint_meeting, true)
+	text_received.emit("MAYA", Scenes.MAYA_TEXT)
+	_update_objective()
 
 
 ## What Ethan on foot at `at` can do with E, or "", and doing it.
@@ -1170,6 +1193,9 @@ func _update_objective() -> void:
 			"recording":
 				title = "FIND WHAT'S BUZZING"
 				detail = "Under the passenger seat, where she leaned in at the depot: E."
+			"memo":
+				title = ""
+				detail = ""
 			"viewpoint", "reconciliation":
 				title = "MEET MAYA AT THE VIEWPOINT"
 				detail = "Up the hill road to the viewpoint, where she asked to meet."

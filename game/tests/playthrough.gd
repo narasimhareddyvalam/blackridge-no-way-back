@@ -115,6 +115,9 @@ func _step() -> void:
 		await _press("answer_call")
 		return
 	if bool(_hud.call("document_visible")):
+		if String(_run.get("story")) == "memo":
+			await _wait(1.0)
+			return
 		await _wait(2.5)
 		await _press("interact")
 		return

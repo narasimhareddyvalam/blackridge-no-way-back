@@ -41,7 +41,7 @@ func _initialize() -> void:
 		and float(last[0]) + float(last[3]) <= length, ("F1: at the viewpoint Ethan throws \"He "
 		+ "trusts me\" (line %d) and Maya answers (line %d); in order (%s), over by %.1f s of the "
 		+ "scene's %.1f s") % [challenge, answer, ordered, float(last[0]) + float(last[3]), length])
-	_check(Scenes.RECORDING.contains("21 NOV") and not Scenes.RECORDING.contains("19 NOV"),
+	_check(Scenes.MEMO_PLAYING.contains("21 NOV") and not Scenes.MEMO_PLAYING.contains("19 NOV"),
 		"F2: the voice memo is dated 21 NOV")
 	var phone: String = LastRun.PHONE
 	_check(not phone.contains("23:52") and not phone.contains("23:58")

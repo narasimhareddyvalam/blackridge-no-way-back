@@ -971,6 +971,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif van.occupied and route.phone_call.can_answer():
 			route.phone_call.answer()
 	elif event.is_action_pressed("interact") and not _boarding:
+		if van.occupied and hud.document_visible() and _mission == run \
+				and String(run.get("story")) == "memo":
+			_lines_token += 1
+			hud.clear_subtitle()
+			run.call("skip_memo")
+			return
 		if van.occupied and hud.document_visible() and _mission != route:
 			_close_run_sheet()
 			return

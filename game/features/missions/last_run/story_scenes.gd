@@ -82,17 +82,22 @@ const REUNION_LINES: Array = [
 ]
 const LATER := ["SIX MONTHS LATER", "BLACKRIDGE"]
 ## The recording and the records on Maya's phone (step 4; N03's draft).
-## Maya's second phone (C74): her voice memo of the ultimatum (C69's lines kept), the warnings she
-## sent from it in Mission 2, the wharf's lighting log from the night at berth 2, and Lily's video.
-## Its records are drafts for the author (C03).
-const RECORDING := "MAYA'S PHONE  ·  VOICE MEMO  ·  21 NOV 23:14  ·  1:52\n\n" \
-	+ "ADRIAN: Bring him to berth 2. One more run. Lily comes home after.\n" \
-	+ "MAYA: You said she'd come home last time.\n" \
-	+ "ADRIAN: This time it's him or her. Choose.\n" \
-	+ "MAYA: ...\n" \
-	+ "MAYA: No.\n" \
-	+ "ADRIAN: You'd pick your brother over your own daughter?\n" \
-	+ "MAYA: I won't buy her life with his. And I won't leave her with you.\n\n" \
+## Maya's second phone (C74): her voice memo of the ultimatum (C69's lines kept), played as she
+## recorded it, line by line (C78: the first time Adrian is heard); then the warnings she sent from
+## it in Mission 2, the wharf's lighting log from the night at berth 2, and Lily's video; then
+## Ethan's one word. Its records are drafts for the author (C03).
+const MEMO_PLAYING := "MAYA'S PHONE  ·  VOICE MEMO  ·  21 NOV 23:14  ·  1:52\n\nPLAYING"
+const MEMO_LINES: Array = [
+	["ADRIAN", "Bring him to berth 2. One more run. Lily comes home after."],
+	["MAYA", "You said she'd come home last time."],
+	["ADRIAN", "This time it's him or her. Choose."],
+	["", "A long silence."],
+	["MAYA", "No."],
+	["ADRIAN", "You'd pick your brother over your own daughter?"],
+	["MAYA", "I won't buy her life with his. And I won't leave her with you."],
+]
+const MEMO_REACTION: Array = [["ETHAN", "...Maya."]]
+const PHONE_REST := "MAYA'S PHONE\n\n" \
 	+ "SENT FROM THIS PHONE, 20 NOV\n" \
 	+ "23:47  They saw you. Get out. Your keys are on the board in the office.\n" \
 	+ "23:58  Gate's opening. Go.\n\n" \
@@ -100,7 +105,6 @@ const RECORDING := "MAYA'S PHONE  ·  VOICE MEMO  ·  21 NOV 23:14  ·  1:52\n\n
 	+ "01:44  BERTH 2 FLOODS  ·  OFF  ·  user M.VALE\n\n" \
 	+ "VIDEO  ·  0:03  ·  Lily, waving: \"Hi, Uncle Ethan.\"\n\n" \
 	+ "The nights are the nights you drove."
-const RECORDING_NOTE := "She said no. And she kept getting you out."
 const MAYA_TEXT := "The viewpoint on the hill road. Please. I'll be there."
 const KEY := Color(1.0, 0.78, 0.55)
 const RIM := Color(0.55, 0.7, 1.0)
