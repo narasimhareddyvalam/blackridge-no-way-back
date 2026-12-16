@@ -464,26 +464,29 @@ func _tail() -> void:
 	await _wait(2.0)
 
 
-## Every frame: what the screen shows (a label hidden behind a cutscene or the title is not), written
-## down when it changes.
+## Every frame: what the screen shows (a label hidden behind a cutscene or the title is not, nor
+## the HUD's heading and objective under a black screen), written down when it changes; a line
+## that first shows while the screen is black is marked UNDER BLACK, as the player can't read it.
 func _record() -> void:
 	var objective := _hud.get("_objective") as Label
-	var on_screen := objective.is_visible_in_tree()
+	var black := _screen_black()
+	var on_screen := objective.is_visible_in_tree() and not black
 	_watch("HEADING", (_hud.get("_eyebrow") as Label).text if on_screen else "")
 	var title := _objective()
 	var detail := (_hud.get("_detail") as Label).text
 	_watch("OBJECTIVE", title + (" — " + detail if not detail.is_empty() else "") if on_screen
 		else "")
-	_watch("SUBTITLE", String(_hud.call("subtitle")))
-	_watch("TEXT", String(_hud.call("text_message")))
+	_watch("SUBTITLE", String(_hud.call("subtitle")), black)
+	_watch("TEXT", String(_hud.call("text_message")), black)
 	var notice := _hud.get("_notice") as Label
-	_watch("NOTICE", notice.text if notice.is_visible_in_tree() else "")
+	_watch("NOTICE", notice.text if notice.is_visible_in_tree() else "", black)
 	var shown := String(_hud.call("document_text")) if bool(_hud.call("document_visible")) else ""
-	_watch("DOCUMENT", shown.replace("\n", " / "))
+	_watch("DOCUMENT", shown.replace("\n", " / "), black)
 	var hint := _hint()
 	var prompt := _hud.get("prompt") as CanvasItem
 	var keyed := PROMPTS.any(func(key: String) -> bool: return hint.begins_with(key))
-	_watch("PROMPT", hint if keyed and prompt != null and prompt.is_visible_in_tree() else "")
+	_watch("PROMPT", hint if keyed and prompt != null and prompt.is_visible_in_tree() else "",
+		black)
 	if bool(_cutscene.get("playing")):
 		var shot := int(_cutscene.get("shot"))
 		if shot != _shot:
@@ -511,12 +514,22 @@ func _record() -> void:
 			_note("EPILOGUE: (absolute black)")
 
 
-func _watch(kind: String, value: String) -> void:
+## The screen black over the HUD: the HUD's own fade, or a cutscene's black behind its card (the
+## film's layer is over the HUD's).
+func _screen_black() -> bool:
+	if (_hud.get("_fade") as CanvasItem).modulate.a >= 0.99:
+		return true
+	if not bool(_cutscene.get("playing")):
+		return false
+	return ((_cutscene.get("film") as Node).get("_black") as CanvasItem).visible
+
+
+func _watch(kind: String, value: String, black: bool = false) -> void:
 	if String(_seen.get(kind, "")) == value:
 		return
 	_seen[kind] = value
 	if not value.is_empty():
-		_note("%s: %s" % [kind, value])
+		_note("%s: %s%s" % [kind, value, "  (UNDER BLACK)" if black else ""])
 
 
 func _note(line: String) -> void:
