@@ -245,7 +245,8 @@ func _shoot(man: Node3D) -> void:
 
 ## The trap's shots, worked out from the van in its bay: in the cab, quiet; from behind it the
 ## SUVs' lights flaring between the stacks; low at the men coming out; close on the driver's window,
-## the man at it; then up to the player's own camera.
+## the man at it; then up to the player's own camera. The shots from the cab's eye hide Ethan, who
+## sits at the wheel drawn for every camera but the cockpit's (C75).
 func _shots() -> Array:
 	var eye := vehicle.to_global(Vector3(-0.45, 1.8, -0.72))
 	var ahead := vehicle.to_global(Vector3(0.0, 1.5, -20.0))
@@ -255,8 +256,8 @@ func _shots() -> Array:
 	var window := vehicle.to_global(Vector3(-2.6, 1.6, -2.4))
 	return [
 		{"name": "berth", "seconds": LIGHTS_AT, "fov": Vector2(48.0, 46.0), "exposure": 1.3,
-			"gamma": 0.8, "from": _look(eye, ahead), "to": _look(eye + Vector3(0.0, 0.02, 0.0),
-			ahead)},
+			"gamma": 0.8, "hide_driver": true, "from": _look(eye, ahead),
+			"to": _look(eye + Vector3(0.0, 0.02, 0.0), ahead)},
 		{"name": "lights", "seconds": MEN_STEP_AT - LIGHTS_AT, "fov": Vector2(40.0, 34.0),
 			"exposure": 1.2, "gamma": 0.85, "from": _look(gap, stacks),
 			"to": _look(gap + Vector3(0.0, -0.5, -3.0), stacks)},
@@ -269,8 +270,8 @@ func _shots() -> Array:
 			"gamma": 0.8, "from": _look(window, vehicle.to_global(Vector3(-0.95, 1.5, -0.8))),
 			"to": _look(window + Vector3(0.0, 0.1, 0.3), vehicle.to_global(Vector3(-0.95, 1.5,
 			-0.8)))},
-		{"name": "go", "seconds": 1.6, "fov": Vector2(40.0, 40.0), "from": _look(eye, ahead),
-			"to": "player"},
+		{"name": "go", "seconds": 1.6, "fov": Vector2(40.0, 40.0), "hide_driver": true,
+			"from": _look(eye, ahead), "to": "player"},
 	]
 
 
