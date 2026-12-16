@@ -3,7 +3,7 @@ extends SceneTree
 ## GAME_STORY's Acts III-IV; every word a draft, N03 decided as a draft): on Last Run's stage 1
 ## save, DRIVE TO THE DEPOT, where Maya (Rocketbox's Female_Adult_07, MIT) waits by her car; stopped
 ## by her, the confrontation plays (she routed his jobs; she is married to Adrian Vale; their
-## daughter Lily is five; Adrian has her) and ends days later; in the cab LISTEN TO THE RECORDING: E
+## daughter Lily is five; Adrian has her) and ends days later; in the cab FIND WHAT'S BUZZING: E
 ## shows Adrian's offer, Maya's refusal and the records of her changed routes and warnings; then
 ## MEET MAYA AT THE VIEWPOINT; stopped there the reconciliation plays (she does not ask; he
 ## forgives; Adrian flies Lily out from the airfield tonight) and stage 2 is saved.
@@ -61,16 +61,16 @@ func _run() -> void:
 		and heard.contains("The jobs. The routes. They came through me.")
 		and not heard.contains("NO WAY BACK"),
 		"P2: stopped by her, the confrontation: her routing, Adrian Vale, Lily, five (%s)" % heard)
-	_check(_objective() == "LISTEN TO THE RECORDING" and (_hud.get("_hint") as Label).text
-		== "E  Listen to the recording", "P3a: days later, in the cab, LISTEN TO THE RECORDING (%s)"
-		% _objective())
+	_check(_objective() == "FIND WHAT'S BUZZING" and (_hud.get("_hint") as Label).text
+		== "E  Find what's buzzing", "P3a: days later, in the cab, FIND WHAT'S BUZZING: the phone "
+		+ "Maya left under the seat (C74) (%s)" % _objective())
 	await _press("interact")
 	await _frames(10)
 	var words := String(_hud.call("document_text"))
-	_check(words.contains("ADRIAN") and words.contains("No.") and words.to_lower().contains(
-		"route") and words.to_lower().contains("warning"), ("P3: E plays it: Adrian's offer, "
-		+ "Maya's refusal, the records of her changed routes and her warnings (%s)") % words
-		.replace("\n", " | "))
+	_check(words.contains("ADRIAN") and words.contains("No.") and words.contains("They saw you")
+		and words.contains("BERTH 2 FLOODS") and words.contains("Hi, Uncle Ethan"), ("P3: E opens "
+		+ "Maya's phone (C74): Adrian's offer and her refusal, the warnings she sent him in "
+		+ "Mission 2, the wharf's lighting log, Lily's video (%s)") % words.replace("\n", " | "))
 	await _press("interact")
 	await _frames(20)
 	var view: Vector3 = _run_mission.get("viewpoint_meeting")
