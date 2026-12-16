@@ -21,6 +21,8 @@ extends Node3D
 ## head all of it (`shot`); at nothing he falls and lies there (`down`), the tree no longer runs,
 ## and no round stops at him again. The node faces its -Z. The tree only decides what he does:
 ## the mission (`hangar_encounter.gd`) decides what his shots do to Ethan.
+## Unaware, he can be taken down from behind (spec §9.2; `can_be_taken_down`, `taken_down`): he
+## falls as when shot and lies there, knocked out, not killed.
 
 signal fired_at(hit: bool, from: Vector3)
 
@@ -65,6 +67,11 @@ const WAIT := 2.5
 const ATTACK_AT := 0.5
 ## The tree's top branches, in priority order, by the `state` each names.
 const BRANCHES := ["attack", "alert", "chase", "patrol"]
+## A takedown (spec §9.2): Ethan within TAKEDOWN_REACH, more than TAKEDOWN_BEHIND off the way he
+## faces, and the man less sure than TAKEDOWN_UNSURE.
+const TAKEDOWN_REACH := 1.3
+const TAKEDOWN_BEHIND := deg_to_rad(120.0)
+const TAKEDOWN_UNSURE := 0.3
 
 var model_path := MODEL.resource_path
 var start := Transform3D.IDENTITY
@@ -82,6 +89,7 @@ var meter := Meter.new()
 var board := {}
 ## Sure there is a shooter (a shot heard, a hit, or the meter at ATTACK_AT): he shoots on sight.
 var hostile := false
+var knocked_out := false
 var _leg := 0
 var _step := 1
 var _timer := 0.0
@@ -186,6 +194,7 @@ func reset() -> void:
 	_unseen = 0.0
 	_searched = 0.0
 	shots_fired = 0
+	knocked_out = false
 	_rng.seed = hash(String(name))
 	meter.reset()
 	board = {"tick": 0, "delta": 0.0, "seen": false}
@@ -213,6 +222,26 @@ func sees(point: Vector3) -> bool:
 		return false
 	var query := PhysicsRayQueryParameters3D.create(eye, point, SOLID)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Whether Ethan at `from` can take him down: unaware (not hostile, his meter under
+## TAKEDOWN_UNSURE), Ethan within reach and behind him.
+func can_be_taken_down(from: Vector3) -> bool:
+	if state == "down" or hostile or meter.value >= TAKEDOWN_UNSURE:
+		return false
+	var to := Vector3(from.x - global_position.x, 0.0, from.z - global_position.z)
+	var ahead := Vector3(facing().x, 0.0, facing().z)
+	if to.length() > TAKEDOWN_REACH or to.length() < 0.01 or ahead.length() < 0.01:
+		return false
+	return ahead.normalized().angle_to(to.normalized()) > TAKEDOWN_BEHIND
+
+
+## Taken down from behind: he falls and lies there, knocked out, not killed; his tree stops.
+func taken_down() -> void:
+	if state == "down":
+		return
+	knocked_out = true
+	_fall()
 
 
 ## A round from `from` stopped at him at `point`: the head or the body.

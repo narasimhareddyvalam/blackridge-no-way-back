@@ -68,6 +68,8 @@ const REST_GAIN := 12.0
 const STILL_GAIN := 24.0
 const WINDED_AT := 10.0
 const BREATH_BACK := 40.0
+## A takedown from behind (spec §9.2): its strength.
+const TAKEDOWN_COST := 35.0
 const HANDS_RATE := 4.0
 const ELBOW_OUT := 0.5
 const ELBOW_UP := 0.75
@@ -172,6 +174,7 @@ var crouched: bool = false:
 var strength := STRENGTH
 var winded := false
 var watched := false
+var _taking_down := false
 ## The player's view on foot (C75): "third", the spring arm's camera, or "first", at his eyes.
 var view: String = "third"
 var _pivot: Node3D
@@ -348,6 +351,7 @@ func set_active(value: bool) -> void:
 	_player.speed_scale = 1.0
 	_route.clear()
 	_scripted = false
+	_taking_down = false
 	_model.position = Vector3.ZERO
 	_hold.influence = 0.0
 	_hold.active = false
@@ -721,6 +725,9 @@ func pass_through(body: CollisionObject3D, on: bool) -> void:
 
 func _physics_process(delta: float) -> void:
 	_update_crouch()
+	if _taking_down and clip_finished():
+		_taking_down = false
+		finish_clip()
 	if _scripted or pushing or handling:
 		return
 	var direction := Vector3.ZERO
@@ -1009,6 +1016,16 @@ func _breathe(delta: float, moving: bool, sprinting: bool) -> void:
 ## How high above his feet a guard looks for his chest: lower crouched or stooped.
 func chest_height() -> float:
 	return CROUCHED_CHEST if crouched or stooping else STANDING_CHEST
+
+
+## A takedown from behind (spec §9.2): his push at the man's back (the push's stop, standing in
+## for a strike until its clip comes), facing him, for TAKEDOWN_COST of his strength.
+func take_down(guard: Node3D) -> void:
+	var to := guard.global_position - global_position
+	to.y = 0.0
+	spend_strength(TAKEDOWN_COST)
+	_taking_down = true
+	play_clip("PushStop", to.normalized() if to.length() > 0.01 else _facing())
 
 
 ## Spends `amount` of his strength if he has it (a takedown); false, and nothing spent, if not.

@@ -21,6 +21,12 @@ const OBJECTIVE_FOOT := 30.0
 const SUBTITLE_FOOT := 82.0
 const COMBAT_FOOT := 64.0
 const HEALTH_WIDTH := 160.0
+## The three meters on foot in danger (spec §9.3), right of the map: each bar's width, the gap
+## from the map, their names and colours.
+const METER_WIDTH := 150.0
+const METERS_GAP := 18.0
+const METER_NAMES: Array[String] = ["HEALTH", "STEALTH", "STRENGTH"]
+const METER_COLOURS: Array[Color] = [Color("e3c799"), Color("9fb7c9"), Color("b5c99a")]
 const SUBTITLE_HEIGHT := 68.0
 const SUBTITLE_GAP := 12.0
 const HINT_MARGIN := 28.0
@@ -73,6 +79,9 @@ var _health_fill: ColorRect
 var _crosshair: Control
 var _hit_edge: ColorRect
 var _last_health := 100.0
+var _meters: VBoxContainer
+var _meter_fills: Array[ColorRect] = []
+var _meter_values := Vector3(100.0, 100.0, 100.0)
 var _speaker: Label
 var _words: Label
 var _document: PanelContainer
@@ -170,6 +179,7 @@ func _ready() -> void:
 	root.add_child(van_guide)
 	_build_subtitles(root)
 	_build_combat(root)
+	_build_meters(root)
 	_build_readout(root)
 	_build_document(root)
 	menu = FrontMenu.new()
@@ -516,6 +526,8 @@ func _refresh_overlays() -> void:
 	_notice.visible = shown
 	mission_map.visible = shown
 	_backing.visible = shown
+	if not shown:
+		_meters.visible = false
 	van_guide.visible = not _cinematic
 
 
@@ -642,6 +654,55 @@ func _build_combat(root: Control) -> void:
 		mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_crosshair.add_child(mark)
 	_crosshair.visible = false
+
+
+func _build_meters(root: Control) -> void:
+	_meters = VBoxContainer.new()
+	_meters.name = "Meters"
+	_meters.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_meters.anchor_top = 1.0
+	_meters.anchor_bottom = 1.0
+	_meters.offset_left = MissionMap.MARGIN + MissionMap.MAP_SIZE.x + METERS_GAP
+	_meters.offset_right = _meters.offset_left + METER_WIDTH
+	_meters.offset_bottom = -MissionMap.MARGIN
+	_meters.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_meters.alignment = BoxContainer.ALIGNMENT_END
+	_meters.add_theme_constant_override("separation", 4)
+	root.add_child(_meters)
+	for index in range(METER_NAMES.size()):
+		_meters.add_child(_lettered(_label(METER_NAMES[index], 13)))
+		var bar := ColorRect.new()
+		bar.custom_minimum_size = Vector2(METER_WIDTH, 6.0)
+		bar.color = Color(0.0, 0.0, 0.0, 0.5)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_meters.add_child(bar)
+		var fill := ColorRect.new()
+		fill.color = METER_COLOURS[index]
+		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		fill.size = Vector2(METER_WIDTH, 6.0)
+		bar.add_child(fill)
+		_meter_fills.append(fill)
+	_meters.visible = false
+
+
+## His health, stealth (how unseen he is) and strength, each 0..100, on foot in danger.
+func show_meters(health: float, stealth: float, strength: float) -> void:
+	_meter_values = Vector3(health, stealth, strength)
+	for index in range(_meter_fills.size()):
+		_meter_fills[index].size = Vector2(METER_WIDTH * clampf(_meter_values[index] / 100.0, 0.0,
+			1.0), 6.0)
+	_meters.visible = not _cinematic and not menu_visible
+	_health_bar.visible = false
+
+
+func hide_meters() -> void:
+	_meters.visible = false
+	_health_bar.visible = true
+
+
+## The meters shown (health, stealth, strength), or (-1, -1, -1) while they are hidden.
+func meters() -> Vector3:
+	return _meter_values if _meters.visible else Vector3(-1.0, -1.0, -1.0)
 
 
 ## His pistol and health while he is armed on foot; the crosshair while he aims; a red wash

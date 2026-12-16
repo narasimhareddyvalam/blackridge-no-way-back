@@ -40,6 +40,11 @@ const DOOR_OPENED := 48.0 / CLIP_FPS
 const CUT := 62.0 / CLIP_FPS
 const FADE_OUT := 0.25
 const CAUGHT_FADE := 0.5
+## A takedown from behind (spec §9.2): its prompt and its close shot's length (§7.1); and how
+## near a guard must be for the meters to show (§9.3).
+const TAKE_DOWN := "Take him down"
+const TAKEDOWN_SHOT := 1.0
+const DANGER_NEAR := 40.0
 const FADE_IN := 0.5
 const IGNITION_DELAY := 0.6
 ## A press and release of B closer than this is a tap, which switches the view (C75).
@@ -981,6 +986,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_sign_run_sheet()
 		elif van.rear_doors_busy():
 			return
+		elif _foot_task() == TAKE_DOWN:
+			_take_down(_takedown_target())
 		elif not _foot_task().is_empty():
 			var said: String = _mission.do_foot_action(driver.global_position)
 			if not said.is_empty():
@@ -1153,6 +1160,7 @@ func _process(delta: float) -> void:
 		and not (cutscene != null and bool(cutscene.get("playing"))), absf(van.actual_speed) * 3.6,
 		van.gear)
 	_show_combat()
+	_show_meters()
 	_guide_to_van()
 	_follow_on_map(delta)
 	_aim_marker()
@@ -1208,15 +1216,21 @@ func _all_guards() -> Array:
 	return all
 
 
-## Over each guard seeing Ethan in the escape, how near he is to being caught (#358).
+## Over each guard seeing Ethan in the escape, how near he is to being caught (#358); over each
+## armed man about him on foot, how near the man is to shooting (Plan C part 1, task 3).
 func _mark_watchers() -> void:
 	var escape := cargo.get("escape") as Node if _mission == cargo else null
-	if escape == null:
+	var marks := []
+	if escape != null:
+		for guard: Node3D in escape.get("guards"):
+			marks.append([guard.global_position, float(guard.get("sight")) / Escape.CATCH_AFTER])
+	elif driver.active and not van.occupied:
+		for guard: Node3D in _guards_about():
+			if guard.has_method("can_be_taken_down"):
+				marks.append([guard.global_position, _suspicion_share(guard)])
+	if marks.is_empty():
 		hud.seen_marks.show_marks([], null)
 		return
-	var marks := []
-	for guard: Node3D in escape.get("guards"):
-		marks.append([guard.global_position, float(guard.get("sight")) / Escape.CATCH_AFTER])
 	hud.seen_marks.show_marks(marks, get_viewport().get_camera_3d())
 
 
@@ -1271,9 +1285,85 @@ func _hint(delta: float) -> String:
 
 
 func _foot_task() -> String:
-	if _mission == route or not driver.active or van.occupied or van.rear_doors_busy():
+	if not driver.active or van.occupied or van.rear_doors_busy():
+		return ""
+	if _takedown_target() != null:
+		return TAKE_DOWN
+	if _mission == route:
 		return ""
 	return _mission.foot_action(driver.global_position)
+
+
+## The armed man Ethan can take down from where he stands (spec §9.2), if he has the strength;
+## null if none.
+func _takedown_target() -> Node3D:
+	if bool(driver.get("_scripted")) or float(driver.get("strength")) < driver.TAKEDOWN_COST \
+			or (cutscene != null and bool(cutscene.get("playing"))):
+		return null
+	for guard: Node3D in _guards_about():
+		if guard.has_method("can_be_taken_down") \
+				and bool(guard.call("can_be_taken_down", driver.global_position)):
+			return guard
+	return null
+
+
+## The takedown: Ethan's strike (his own clip) and the man's fall (his), under a one-second close
+## shot from beside them (§7.1).
+func _take_down(guard: Node3D) -> void:
+	if guard == null:
+		return
+	driver.call("take_down", guard)
+	guard.call("taken_down")
+	var middle := driver.global_position.lerp(guard.global_position, 0.5) + Vector3.UP * 1.1
+	var across := guard.global_position - driver.global_position
+	across.y = 0.0
+	var side := across.normalized().cross(Vector3.UP) if across.length() > 0.01 else Vector3.RIGHT
+	var eye := middle + side * 2.2 + Vector3.UP * 0.25
+	var view := Transform3D(Basis.looking_at(middle - eye, Vector3.UP), eye)
+	var later := Transform3D(Basis.looking_at(middle - (eye - side * 0.25), Vector3.UP),
+		eye - side * 0.25)
+	cutscene.call("play", [{"name": "takedown", "seconds": TAKEDOWN_SHOT,
+		"fov": Vector2(42.0, 40.0), "from": view, "to": later}], hud, driver, _play_camera())
+
+
+## The guards on their feet within DANGER_NEAR of Ethan, of every kind the missions have built.
+func _guards_about() -> Array:
+	var near: Array = []
+	for guard: Node3D in _all_guards():
+		if not guard.is_visible_in_tree() or String(guard.get("state")) == "down" \
+				or guard.process_mode == Node.PROCESS_MODE_DISABLED:
+			continue
+		if guard.global_position.distance_to(driver.global_position) <= DANGER_NEAR:
+			near.append(guard)
+	return near
+
+
+## How near a guard is to acting on Ethan, 0..1: an escape guard to catching him, an armed man to
+## shooting (his meter at ATTACK_AT).
+func _suspicion_share(guard: Node3D) -> float:
+	if guard.has_method("can_be_taken_down"):
+		var meter := guard.get("meter") as Object
+		return clampf(float(meter.get("value")) / float(guard.get("ATTACK_AT")), 0.0, 1.0)
+	return clampf(float(guard.get("sight")) / Escape.CATCH_AFTER, 0.0, 1.0)
+
+
+## Health, stealth and strength on foot while guards are about (spec §9.3), never in the van:
+## stealth is 100 less the share of the guard nearest to acting among those who see him.
+func _show_meters() -> void:
+	var guards := _guards_about() if driver.active and not van.occupied and not _ending else []
+	if guards.is_empty():
+		hud.hide_meters()
+		driver.set("watched", false)
+		return
+	var most := 0.0
+	for guard: Node3D in guards:
+		if bool((guard.get("board") as Dictionary).get("seen", false)):
+			most = maxf(most, _suspicion_share(guard))
+	driver.set("watched", most > 0.0)
+	var health := 100.0
+	if _mission == run and run.encounter != null and bool(run.encounter.get("running")):
+		health = float(run.encounter.get("health"))
+	hud.show_meters(health, 100.0 * (1.0 - most), float(driver.get("strength")))
 
 
 func _teach_driving(delta: float) -> void:
