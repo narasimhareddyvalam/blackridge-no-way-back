@@ -59,7 +59,7 @@ func _objective() -> String:
 
 func _check_dark() -> void:
 	var first := _objective()
-	_van.call("recover", Transform3D(Basis.IDENTITY, VIEWPOINT + Vector3.UP * 0.1))
+	_van.call("recover", _at_the_viewpoint())
 	_van.set("headlights_on", true)
 	await _seconds(0.5)
 	var at_view := _objective()
@@ -69,6 +69,7 @@ func _check_dark() -> void:
 		presses += 1
 		await _seconds(0.2)
 	await _seconds(0.5)
+	await _chase_past()
 	var after := _objective()
 	_check(first == "LOSE THEM" and at_view == "GO DARK" and after == "PULL OVER AT THE BUS STOP",
 		"W14: out of the compound, LOSE THEM (%s), at the viewpoint GO DARK (%s), and with the " % [
@@ -159,3 +160,29 @@ func _finish() -> void:
 		if FileAccess.file_exists(_scratch + suffix):
 			DirAccess.remove_absolute(_scratch + suffix)
 	quit(1 if _failures > 0 else 0)
+
+## The chase lost at the viewpoint (spec §6.2 step 17, as test_chase.gd X5 plays it): the first SUV
+## out (it spun out at the gas station), the second coming down the road from 80 m above, past
+## the dark van on the widened bend; up to 25 s for PULL OVER AT THE BUS STOP.
+func _chase_past() -> void:
+	var chasers: Array = (_app.get("cargo") as Node).get("pursuers")
+	if chasers.size() == 2:
+		(chasers[0] as Node).set("out", true)
+		var tail := chasers[1] as Node
+		tail.set("_joining", false)
+		tail.set("_dir", -1)
+		tail.set("distance", 444.0 * 2.0)
+		tail.set("speed", 15.0)
+	var time := 0.0
+	while time < 25.0 and _objective() != "PULL OVER AT THE BUS STOP":
+		await physics_frame
+		time += 1.0 / 60.0
+
+
+## The van stopped on the viewpoint's widened bend, 4 m off the road's middle (out of a passing
+## SUV's lane), facing down the road.
+func _at_the_viewpoint() -> Transform3D:
+	var points: PackedVector3Array = (_app.get_node("IndustrialLoop").get("road") as RefCounted) \
+		.points
+	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
+	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)

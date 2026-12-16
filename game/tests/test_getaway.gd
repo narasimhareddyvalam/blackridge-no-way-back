@@ -1,7 +1,8 @@
 extends SceneTree
 ## Mission 2's getaway and its ending, re-pinned for the rework (C72, C73; design §6.2): on Mission
 ## 2's stage 4 save (out of the compound): LOSE THEM; at the viewpoint GO DARK, and with the lights
-## off PULL OVER AT THE BUS STOP; passing the crossing's shelter at speed does not end the mission;
+## off, once the chase has passed and lost him (Plan C part 3), PULL OVER AT THE BUS STOP; passing
+## the crossing's shelter at speed does not end the mission;
 ## stopped there with the poster read it ends as Mission 1 does, the cab quiet, the screen fading to
 ## black with no title (C04), and the save holds Mission 3's start (#359).
 
@@ -49,7 +50,7 @@ func _run() -> void:
 	_check(_objective() == "LOSE THEM" and bool(_van.get("occupied")) and white
 		and not bool(_van.get("sealed")), ("G1: out of the compound, in his van, white, its seal "
 		+ "cut at the warehouse's door (the Plan B review's C1): LOSE THEM (%s)") % _objective())
-	_van.call("recover", Transform3D(Basis.IDENTITY, VIEWPOINT + Vector3.UP * 0.1))
+	_van.call("recover", _at_the_viewpoint())
 	_van.set("headlights_on", true)
 	await _frames(20)
 	var go_dark := _objective() == "GO DARK"
@@ -59,6 +60,7 @@ func _run() -> void:
 		presses += 1
 		await _frames(10)
 	await _frames(30)
+	await _chase_past()
 	_check(go_dark and _objective() == "PULL OVER AT THE BUS STOP", ("G2: at the viewpoint, GO "
 		+ "DARK; the lights off, PULL OVER AT THE BUS STOP (%s)") % _objective())
 	var crossing := _app.get_node("IndustrialLoop").get("crossing") as Node3D
@@ -160,3 +162,29 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+## The chase lost at the viewpoint (spec §6.2 step 17, as test_chase.gd X5 plays it): the first SUV
+## out (it spun out at the gas station), the second coming down the road from 80 m above, past
+## the dark van on the widened bend; up to 25 s for PULL OVER AT THE BUS STOP.
+func _chase_past() -> void:
+	var chasers: Array = (_app.get("cargo") as Node).get("pursuers")
+	if chasers.size() == 2:
+		(chasers[0] as Node).set("out", true)
+		var tail := chasers[1] as Node
+		tail.set("_joining", false)
+		tail.set("_dir", -1)
+		tail.set("distance", 444.0 * 2.0)
+		tail.set("speed", 15.0)
+	var time := 0.0
+	while time < 25.0 and _objective() != "PULL OVER AT THE BUS STOP":
+		await physics_frame
+		time += 1.0 / 60.0
+
+
+## The van stopped on the viewpoint's widened bend, 4 m off the road's middle (out of a passing
+## SUV's lane), facing down the road.
+func _at_the_viewpoint() -> Transform3D:
+	var points: PackedVector3Array = (_app.get_node("IndustrialLoop").get("road") as RefCounted) \
+		.points
+	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
+	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)
