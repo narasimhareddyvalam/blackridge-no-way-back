@@ -13,6 +13,8 @@ signal text_received(sender: String, words: String)
 signal lines_due(lines: Array)
 ## The mission's end (step 7): stopped where the hill road begins.
 signal drive_completed
+## The chase's shots took his health to 0 (spec §9.2): the app fades, then retry_chase().
+signal chase_down
 
 const Escape = preload("escape.gd")
 const LastRun = preload("res://features/missions/last_run/last_run.gd")
@@ -119,6 +121,22 @@ const WARNING := "They saw you. Get out. Your keys are on the board in the offic
 const GATE_TEXT := "Gate's opening. Go."
 ## Out of the compound's gate on its driveway, facing the valley road: stage 4's place.
 const OUTSIDE := Transform3D(Basis(Vector3.UP, PI), Vector3(198.75, 0.1, 160.0))
+## The chase (spec §6.2 step 16, §9.2; rework Plan C part 3): the two SUVs' starts in the yard
+## behind the gate, their gaps and grips (the second can't hold the hairpins) and seeds; the road
+## sample where the first spins out (the gas station); his health and what a shot through the
+## cab's glass costs (as the hangar's); how long a lost SUV drives on before it's taken away.
+const Pursuer = preload("res://features/vehicles/scripted_suv/pursuer.gd")
+const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
+const CHASE_STARTS: Array[Transform3D] = [
+	Transform3D(Basis(Vector3.UP, PI), Vector3(200.0, 0.1, 138.0)),
+	Transform3D(Basis(Vector3.UP, PI), Vector3(200.0, 0.1, 130.0))]
+const CHASE_GAPS := Vector2(16.0, 28.0)
+const CHASE_GRIPS := Vector2(8.0, 3.0)
+const CHASE_SEEDS := Vector2i(4801, 4802)
+const SPIN_SAMPLE := 1168
+const HEALTH := 100.0
+const GLASS_DAMAGE := 20.0
+const GONE_AFTER := 12.0
 const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
@@ -130,7 +148,11 @@ var vehicle: CharacterBody3D
 var stage: int = 0
 var recovery_pose := START
 var fleeing: bool = false
-var active: bool = false
+var active: bool = false:
+	set(value):
+		active = value
+		if not value:
+			_end_chase()
 var shed: Node3D
 ## The container yard (step 4): its gate, its bay and the dark van; the app gives it.
 var yard: Node3D
@@ -142,6 +164,11 @@ var driver: Node3D
 var escape: Node
 ## Where the getaway ends (step 7): road sample 990, where the hill road begins; the app gives it.
 var road_end := Vector3.INF
+var road: RefCounted
+var pursuers: Array[Node] = []
+var chase_health := HEALTH
+var _down := false
+var _lost_for := -1.0
 ## Mission 2's opening still to play (step 8): set only in the save Mission 1's end leaves.
 var opening_pending := false
 ## Maya's call still to come once he drives off, after the opening.
@@ -220,6 +247,11 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 		vehicle.recover(recovery_pose)
 		restore_place()
 	_shown = ""
+	chase_health = HEALTH
+	_down = false
+	_end_chase()
+	if stage == 4:
+		_start_chase()
 	_update_objective()
 
 
@@ -597,7 +629,7 @@ func _losing_them() -> Array[String]:
 		return ["PULL OVER AT THE BUS STOP", "Over the pass and down to the crossing's shelter."]
 	if vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR:
 		return ["GO DARK", "Pull into the viewpoint and switch your lights off (L)."]
-	return ["LOSE THEM", "East on the valley road to the Hill Road, and up the switchbacks."]
+	return ["LOSE THEM", "West on the valley road to the Hill Road, and up the switchbacks."]
 
 
 func _at_shelter() -> bool:
@@ -607,6 +639,8 @@ func _at_shelter() -> bool:
 
 
 func _follow_the_end() -> void:
+	if not pursuers.is_empty():
+		return
 	if not _dark and vehicle.global_position.distance_to(VIEWPOINT) < VIEWPOINT_NEAR \
 			and absf(float(vehicle.get("speed"))) < STOPPED and not bool(vehicle.get("headlights_on")):
 		_dark = true
@@ -616,6 +650,7 @@ func _check_end() -> void:
 	_follow_the_end()
 	if _completed or not poster_read:
 		return
+	_end_chase()
 	_completed = true
 	var next := LastRun.start_progress()
 	next.set_value("run", "opening", true)
@@ -633,6 +668,9 @@ func _drive_out() -> void:
 	var config := start_progress()
 	config.set_value("cargo", "stage", stage)
 	checkpoint_reached.emit(config)
+	chase_health = HEALTH
+	_down = false
+	_start_chase()
 	_update_objective()
 
 
@@ -716,6 +754,8 @@ func _behind_the_van(at: Vector3) -> bool:
 func recover() -> void:
 	vehicle.recover(recovery_pose)
 	restore_place()
+	if chasing():
+		_start_chase()
 	if stage != 3:
 		return
 	if escape != null:
@@ -750,6 +790,7 @@ func _physics_process(delta: float) -> void:
 	if active and stage <= 4:
 		_update_objective()
 	if active and stage == 4:
+		_follow_chase(delta)
 		_check_end()
 
 
@@ -829,3 +870,88 @@ func radio_due() -> bool:
 
 func radio_played() -> void:
 	_radio_played = true
+
+
+## The chase on: SUVs after him, not yet lost, not yet out.
+func chasing() -> bool:
+	return active and stage == 4 and not pursuers.is_empty() and not _dark and not poster_read
+
+
+## After he's shot down (the app's fade): the van at the gate again, his health whole, its holes
+## gone, and two SUVs behind it.
+func retry_chase() -> void:
+	recovery_pose = OUTSIDE
+	vehicle.recover(OUTSIDE)
+	(vehicle.get_node("VanPresentation") as Node).call("clear_holes")
+	chase_health = HEALTH
+	_down = false
+	_dark = false
+	_start_chase()
+	_update_objective()
+
+
+## Two SUVs from the yard behind the gate: the first (high grip) closes up beside the cab on the
+## straights and spins out at the gas station; the second (low grip) falls back on the hairpins.
+func _start_chase() -> void:
+	_end_chase()
+	if road == null or vehicle == null:
+		return
+	for index in range(2):
+		var suv := ScriptedSuv.new()
+		suv.name = "ChasingSuv%d" % (index + 1)
+		add_child(suv)
+		suv.call("set_lights", true)
+		var chaser := Pursuer.new()
+		chaser.name = "Pursuer%d" % (index + 1)
+		add_child(chaser)
+		chaser.call("setup", suv, road, vehicle, CHASE_STARTS[index], CHASE_GAPS[index],
+			CHASE_GRIPS[index], CHASE_SEEDS[index])
+		chaser.connect("fired", _hit)
+		pursuers.append(chaser)
+	pursuers[0].set("pulls_alongside", true)
+	pursuers[0].call("spin_out_at", SPIN_SAMPLE)
+
+
+func _end_chase() -> void:
+	for chaser in pursuers:
+		if is_instance_valid(chaser):
+			var suv := chaser.get("suv") as Node
+			if is_instance_valid(suv):
+				suv.get_parent().remove_child(suv)
+				suv.queue_free()
+			chaser.get_parent().remove_child(chaser)
+			chaser.queue_free()
+	pursuers.clear()
+	_lost_for = -1.0
+
+
+## A hit from the chase: its mark on the van; through the cab's glass, his health (the mission's,
+## §9.3), and at 0 the app's retry.
+func _hit(at: Vector3, normal: Vector3, glass: bool) -> void:
+	if not active or stage != 4 or _down:
+		return
+	(vehicle.get_node("VanPresentation") as Node).call("add_hole", at, normal, glass)
+	if not glass:
+		return
+	chase_health = maxf(0.0, chase_health - GLASS_DAMAGE)
+	if chase_health <= 0.0:
+		_down = true
+		chase_down.emit()
+
+
+## They've lost him when every SUV has lost him or is out: then GO DARK is done; the SUVs drive on
+## and are taken away a little later.
+func _follow_chase(delta: float) -> void:
+	if pursuers.is_empty():
+		return
+	if _dark:
+		_lost_for += delta
+		if _lost_for >= GONE_AFTER:
+			_end_chase()
+		return
+	var gone := true
+	for chaser in pursuers:
+		gone = gone and (bool(chaser.get("lost")) or bool(chaser.get("out")))
+	if gone:
+		_dark = true
+		_lost_for = 0.0

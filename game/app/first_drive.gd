@@ -181,6 +181,8 @@ func _ready() -> void:
 	cargo.paper_shown.connect(_show_seal_check)
 	cargo.checkpoint_reached.connect(route.save_progress)
 	cargo.escape_caught.connect(_caught_escaping)
+	cargo.chase_down.connect(_down_in_chase)
+	cargo.road = world.road
 	cargo.drive_completed.connect(_drive_completed)
 	cargo.road_end = world.road_points[WrongCargo.END_SAMPLE]
 	cargo.shelter = (world.crossing.get_node("Shelter") as Node3D).global_position
@@ -893,6 +895,18 @@ func _caught_escaping() -> void:
 	hud.notify("Caught. The guards walked you back to the van.")
 
 
+## Shot down in Mission 2's chase (spec §9.2: at 0 he retries from the checkpoint): a fade, the
+## van at the gate again with two SUVs behind it. The words are a draft (C03).
+func _down_in_chase() -> void:
+	await hud.fade(1.0, CAUGHT_FADE).finished
+	_cancel_boarding()
+	_enter_van()
+	van.start_engine()
+	cargo.call("retry_chase")
+	hud.fade(0.0, CAUGHT_FADE * 1.5)
+	hud.notify("They shot you up. Again from the gate.")
+
+
 ## Ethan out of the van for a scene (Mission 3's step 4): standing at `at`, facing `toward`.
 func _stand_ethan(at: Vector3, toward: Vector3) -> void:
 	_cancel_boarding()
@@ -1440,6 +1454,9 @@ func _suspicion_share(guard: Node3D) -> float:
 ## stealth is how close the guard nearest to acting, among those who see him, is to it (full:
 ## they open fire).
 func _show_meters() -> void:
+	if _mission == cargo and bool(cargo.call("chasing")) and not _ending:
+		hud.show_meters(float(cargo.get("chase_health")), -1.0, -1.0)
+		return
 	var guards := _guards_about() if driver.active and not van.occupied and not _ending else []
 	if guards.is_empty():
 		hud.hide_meters()

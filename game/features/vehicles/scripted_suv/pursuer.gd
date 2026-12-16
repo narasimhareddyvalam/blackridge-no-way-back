@@ -5,11 +5,12 @@ extends Node
 ## grip, so a low-grip SUV can't hold a hairpin. It follows the van's place on the road whichever
 ## way the van goes, holding its gap behind; with `pulls_alongside` it closes up beside the cab on
 ## a straight to shoot through the glass, then drops back.
-## It sees the van, never through cover: lit, within SIGHT_LIT; dark and moving, within
-## SIGHT_DARK; dark and stopped, only beside it. While it can't see the van it drives on, expecting
-## it ahead; passing the van's place by LOST_PAST without seeing it, it has lost the van (once)
-## and drives on. In sight and in range its man fires from the window: a flash, a shot, and a hit
-## on the van's body or the cab's glass, reported (the mission owns health and its marks).
+## It sees the van, never through cover: lit, within SIGHT_LIT (and its headlights' glow round a
+## bend within SIGHT_GLOW); dark and moving, within SIGHT_DARK; dark and stopped, only beside it.
+## While it can't see the van it drives on, expecting it ahead; passing the van's place by
+## LOST_PAST without seeing it, it has lost the van (once) and drives on. In sight and in range its
+## man fires from the window: a flash, a shot, and a hit on the van's body or the cab's glass,
+## reported (the mission owns health and its marks).
 ## Started off the road (the compound's gate), it first drives straight onto it. A spin-out sends
 ## it off the road past a set sample, stopped.
 
@@ -31,10 +32,13 @@ const NEAREST := 4.0
 const CLOSE_RATE := 0.8
 ## What it sees (m), and what counts as moving (m/s).
 const SIGHT_LIT := 80.0
+const SIGHT_GLOW := 30.0
 const SIGHT_DARK := 25.0
 const SIGHT_STOPPED := 4.0
 const MOVING := 1.0
 const LOST_PAST := 20.0
+## Further than this from the road sample found near its last, the van has jumped.
+const JUMPED := 25.0
 ## Its man's fire: the range, the beat between shots (s), the share that hit nothing, and the
 ## front passenger's window he leans out of (the SUV's own frame; it faces -Z).
 const FIRE_RANGE := 35.0
@@ -135,10 +139,14 @@ func sees() -> bool:
 	var eye := suv.global_transform * WINDOW
 	var aim := target.global_position + Vector3.UP * 1.3
 	var reach := SIGHT_LIT
-	if not bool(target.get("headlights_on")):
+	var lit := bool(target.get("headlights_on"))
+	if not lit:
 		reach = SIGHT_DARK if _van_speed > MOVING else SIGHT_STOPPED
-	if eye.distance_to(aim) > reach:
+	var far := eye.distance_to(aim)
+	if far > reach:
 		return false
+	if lit and far <= SIGHT_GLOW:
+		return true
 	var query := PhysicsRayQueryParameters3D.create(eye, aim, 1, _skip)
 	return suv.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
@@ -246,12 +254,17 @@ func _on_road(along: float, lane: float) -> Transform3D:
 	return Transform3D(basis, middle + basis.x * lane)
 
 
+## Driving straight onto the road, stopping behind the van if it stands in the way.
 func _join(delta: float) -> void:
 	var at := suv.global_position
 	var to := _join_to - at
 	if to.length() < 0.6:
 		_joining = false
 		suv.call("place", _on_road(distance, _lane))
+		return
+	var van := target.global_position - at
+	if Vector2(van.x, van.z).length() < NEAREST + 4.0 and van.dot(to) > 0.0:
+		speed = 0.0
 		return
 	var step := to.normalized() * minf(to.length(), JOIN_SPEED * delta)
 	var flat := Vector3(to.x, 0.0, to.z)
@@ -279,9 +292,15 @@ func _spin(delta: float) -> void:
 		speed = 0.0
 
 
+## Where the van is on the road, searched near where it was, or along the whole road when it has
+## jumped (a retry, a recovery, a save loaded).
 func _track_van(delta: float) -> void:
 	var at := target.global_position
 	_van_index = _nearest_index(at, _van_index)
+	var points: PackedVector3Array = road.points
+	if Vector2(points[_van_index].x - at.x, points[_van_index].z - at.z).length() > JUMPED:
+		_van_index = _nearest_index(at, -1)
+		_van_last = Vector3.INF
 	_van_at = _along(at, _van_index)
 	if _van_last != Vector3.INF:
 		_van_speed = lerpf(_van_speed, at.distance_to(_van_last) / maxf(delta, 0.0001), 0.25)
