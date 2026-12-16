@@ -219,6 +219,8 @@ drives away.
      man on the crossing. This task never finishes; it is wiped off the screen.
      - **Cutscene, 2 s:** the hit, through Ethan's windshield: the man's face in the glare, the
        impact, the glass starring. This is the cockpit camera, so in first person there is no cut.
+     - **Cutscene, about 3 s (built, C67):** the shock, seen from outside through the cracked
+       windshield: his hands clamping the wheel, his head dropping, his stare into the rain.
   7. **DRIVE.** No number, no explanation, only the point at the depot. E does nothing: he can't get
      out.
   8. **Park in bay 2** (the bay). Engine off, the rain, his breathing. Black.
