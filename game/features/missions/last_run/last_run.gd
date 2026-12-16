@@ -151,6 +151,19 @@ const CALL_LINES: Array = [
 	["ETHAN", "It was me."],
 	["", "Neither of you hangs up. Far off, sirens."],
 ]
+## Lily taken out without hand-holding (C74, C70's intent; the author's dislike of Ethan walking her
+## by the hand): he kneels by her at the office door and says the line; after a fade he is at the
+## wheel on the apron before the hangar, Lily with him (hidden until Plan C seats her); her lines in
+## the van; at the service gate she is already in Maya's car. Words are drafts for the author (C03).
+const KNEEL_LINES: Array = [["ETHAN", "I'm your Uncle Ethan. Your mom sent me."]]
+const AT_THE_WHEEL := Transform3D(Basis.IDENTITY, Vector3(960.0, 0.1, -140.0))
+const WHEEL_LINES_AFTER := 3.0
+const WHEEL_LINES: Array = [
+	["LILY", "Are you really my uncle?"],
+	["ETHAN", "I really am. I used to drive your mom to school in a truck like this."],
+	["LILY", "Can we go for a drive? A real one?"],
+	["ETHAN", "When this is over. I promise."],
+]
 const MAYA_PLEASE: Array = [
 	["MAYA", "Ethan? Where are you?"],
 	["ETHAN", "Getting gas."],
@@ -214,6 +227,9 @@ var station_step := "drive"
 var _listen_left := -1.0
 ## The ending's call and the gun put down (C74).
 var _call_left := -1.0
+var _kneel_left := -1.0
+var _wheel_clock := -1.0
+var _wheel_lines_sent := false
 var _called := false
 var _gun_down := false
 
@@ -367,7 +383,8 @@ func _gate_scene() -> void:
 	var adrian_from := _on_ground(gate + ADRIAN_FROM)
 	var beside := (ethan_at - maya_at)
 	beside.y = 0.0
-	lily.call("go_to", maya_at + beside.normalized() * 0.7 + Vector3(0.0, 0.0, 0.3), maya_at)
+	if lily.visible:
+		lily.call("go_to", maya_at + beside.normalized() * 0.7 + Vector3(0.0, 0.0, 0.3), maya_at)
 	adrian.visible = true
 	adrian.call("place", adrian_from, ethan_at)
 	adrian.call("walk_to", adrian_at)
@@ -419,6 +436,7 @@ func _run_gate_scene(delta: float) -> void:
 	if _scene_started and not bool(cutscene_playing.call()):
 		maya.global_position = _family_destination
 		lily.global_position = _lily_destination
+		lily.visible = true
 		lily.call("go_to", _lily_destination, _family_destination)
 		_maya_play("Idle")
 		lines_cleared.emit()
@@ -432,7 +450,8 @@ func _retreat_family(delta: float) -> void:
 		return
 	if not _family_leaving:
 		_family_leaving = true
-		lily.call("go_to", _lily_destination, _family_destination, LEAD_PACE)
+		if lily.visible:
+			lily.call("go_to", _lily_destination, _family_destination, LEAD_PACE)
 	var to := _family_destination - maya.global_position
 	var moving := to.length() > 0.03
 	if moving:
@@ -705,12 +724,12 @@ func _story(delta: float) -> void:
 			if bool(convoy.get("inside")):
 				story = "service"
 				_maya_at_gate()
-		"lead":
-			driver.call("grip", lily.call("hold_point"), _ethan_elbow(), 1.0)
-			if bool(driver.get("active")) and _flat_to(driver.global_position,
-					maya.global_position) < AT_MAYA and _flat_to(lily.global_position,
-					driver.global_position) < 2.0:
-				_gate_scene()
+		"kneel":
+			_kneel_left -= delta
+			if _kneel_left <= 0.0:
+				_lily_aboard()
+		"out":
+			_out_with_lily(delta)
 		"gate_scene":
 			_run_gate_scene(delta)
 		"home":
@@ -760,6 +779,8 @@ func place_next() -> String:
 func objective_target() -> Vector3:
 	if waterfront == null:
 		return Vector3.INF
+	if _title == "GET LILY OUT":
+		return (airfield.get("service_gate") as Vector3) + Vector3.UP * 1.5
 	if _title == "FILL UP":
 		return PUMP_AT + Vector3.UP * 1.2
 	if _title == "PAY INSIDE":
@@ -860,7 +881,7 @@ func foot_action(at: Vector3) -> String:
 		return ""
 	if story == "lily" and lily != null and lily.visible and Vector2(at.x
 			- lily.global_position.x, at.z - lily.global_position.z).length() < TAKE_WITHIN:
-		return "Take Lily's hand"
+		return "Kneel by her"
 	if story == "maya" and maya != null and maya.visible and Vector2(at.x
 			- maya.global_position.x, at.z - maya.global_position.z).length() < TALK_WITHIN:
 		return "Talk to Maya"
@@ -894,10 +915,13 @@ func do_foot_action(at: Vector3) -> String:
 			lines_due.emit(FATHER_ON_THE_LINE)
 			_update_objective()
 			return ""
-	if foot_action(at) == "Take Lily's hand":
-		story = "lead"
-		lily.call("lead", driver)
-		driver.set("lead_pace", LEAD_PACE)
+	if foot_action(at) == "Kneel by her":
+		story = "kneel"
+		_kneel_left = 0.5
+		for line: Array in KNEEL_LINES:
+			_kneel_left += PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER * String(line[1]) \
+				.length()
+		lines_due.emit(KNEEL_LINES)
 		_update_objective()
 		return ""
 	if foot_action(at) != "Talk to Maya":
@@ -971,9 +995,12 @@ func _update_objective() -> void:
 	if stage == 4:
 		title = "FIND LILY"
 		detail = "In the office at the back of the hangar."
-		if story == "lead":
-			title = "TAKE LILY TO MAYA"
-			detail = "Back out to the service gate, her hand in yours."
+		if story == "kneel":
+			title = ""
+			detail = ""
+		elif story == "out":
+			title = "GET LILY OUT"
+			detail = "Out of the airfield to the service gate, where Maya waits."
 		elif story == "home":
 			var words := _ending_steps()
 			title = words[0]
@@ -1063,3 +1090,29 @@ func _follow_call(delta: float) -> void:
 	if _call_left < 0.0:
 		_called = true
 		_update_objective()
+
+
+
+## After the kneel (C74): a fade, and he is at the wheel on the apron, Lily with him, no hand held.
+func _lily_aboard() -> void:
+	lily.visible = false
+	driver.set("lead_pace", 0.0)
+	driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
+	vehicle.recover(AT_THE_WHEEL)
+	seat_ethan.emit()
+	story = "out"
+	_wheel_clock = 0.0
+	_wheel_lines_sent = false
+	_update_objective()
+
+
+## Out with Lily (C74): her lines in the van; stopped at the service gate, the gate scene.
+func _out_with_lily(delta: float) -> void:
+	_wheel_clock += delta
+	if not _wheel_lines_sent and _wheel_clock >= WHEEL_LINES_AFTER:
+		_wheel_lines_sent = true
+		lines_due.emit(WHEEL_LINES)
+	var gate: Vector3 = airfield.get("service_gate")
+	if bool(vehicle.get("occupied")) and _flat_to(vehicle.global_position, gate) < AT_SERVICE \
+			and absf(float(vehicle.get("speed"))) < STOPPED:
+		_gate_scene()
