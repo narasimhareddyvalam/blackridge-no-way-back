@@ -59,7 +59,8 @@ func _run() -> void:
 	_finish()
 
 
-## Lily's hand taken, at Maya: the gate scene plays to its end.
+## Lily's hand taken, at Maya: the gate scene plays to its end; then the ending's call (T) and the
+## gun put down (E), which the reunion now waits for (C74).
 func _to_the_gate_scene() -> void:
 	var lily := _run_mission.get("lily") as Node3D
 	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
@@ -73,6 +74,13 @@ func _to_the_gate_scene() -> void:
 	while String(_run_mission.get("story")) != "home" and waited < 80.0:
 		await physics_frame
 		waited += 1.0 / 60.0
+	await _frames(5)
+	await _press("answer_call")
+	waited = 0.0
+	while (_hud.get("_objective") as Label).text != "PUT THE GUN DOWN" and waited < 30.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	await _press("interact")
 
 
 ## E1: after it, the reunion: their words, police lights coming, the statement card, SIX MONTHS
