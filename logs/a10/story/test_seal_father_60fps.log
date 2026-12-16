@@ -5,7 +5,7 @@ PASS: W4: skipping the scene with E clears his lines ("")
 PASS: W2: checking the seal brings up the seal log with its number, signed "E. Cole" within 2 s, after the scene was skipped (BOLT SEAL CHECK |  | Bolt ............ 4182260 | Cap ............. 4182260 | Run sheet ....... 4182260 |  | Viewed, verified, tugged and twisted: | the same num; asked CHECK THE SEAL, offered "Check the seal", sealed true)
 PASS: W3: after the seal no bill of lading is asked for, and E in the cab offers none
 SEAL FATHER RESULT: 4/4 passed; 0 failed
-WARNING: 33 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
