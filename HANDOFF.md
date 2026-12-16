@@ -47,8 +47,42 @@ C77): Plan B's review fixed, and Plan C part 1 built** (`docs/superpowers/plans/
     (`logs/a10/sets/suites/SUMMARY.txt`).**
   - Commands, from the repository root: `bash logs/a10/sets/suites/run_suites.sh <scratch>` (every
     suite, three workers); one test: `LOG_DIR=logs/a10/sets scripts/run-test.sh <test>.gd 60 400`.
-- **Plan C part 1's final review:** a fresh reviewer was running when this was written; its
-  findings and their fixes follow below when they land.
+- **Plan C part 1's final review** (a fresh reviewer, with live probes): no critical findings, 4
+  important, 12 minor. Fixed with tests (529f3e3, 5a6e923):
+  - the rifle no longer follows Ethan into Missions 1-2 after New game or Restart
+    (`test_rifle_left_behind.gd` 2/2);
+  - the STEALTH bar now fills as a guard gets closer to firing, as spec §9.3 says (K4 re-pinned);
+  - the wharf's firing is tested (`test_wharf_fight.gd` A8, checked against a broken copy).
+  - **For the author:** on macOS, Godot turns Ctrl+left-click into a right-click, so while Left
+    Ctrl is held (crouch) a left click aims instead of firing. The spec says "hold Left Ctrl", so a
+    toggle, another key or a macOS-only workaround is the author's choice.
+  - The 12 minors are in the C ledger (`.superpowers/sdd/2026-12-16-rework-c1-set-pieces/progress.md`).
+  - Every suite after the fix pass: 133 runs, all exit 0 with 0 failures, the art check 0 failures
+    (`logs/a10/sets/final/SUMMARY.txt`).
+- **The playthrough bot** (`game/tests/playthrough.gd`, the author's "go through and play the game
+  and catch bugs"): it plays a new game through all four missions to the title after the ending,
+  pressing the player's keys and placing what it can't play (saying so). It writes everything the
+  screen shows to `logs/a10/playthrough/playthrough.md`. Run it with
+  `LOG_DIR=logs/a10/playthrough scripts/run-test.sh playthrough.gd 60 2400`. Not in the suite.
+  - Fixed from it: Last Run opened at the depot instead of the gas station's lot (636bf08,
+    `test_two_days_later.gd` 2/2); the checked run sheet was offered again at the gates (7de1a88,
+    `test_gate_prompts.gd` 2/2).
+- **A first-time reader** (a fresh agent that saw only the transcript) scored it 6.5/10. It
+  followed the big beats: the hit, the guilt, Maya's secret, the rescue, the confession. The plot
+  behind them lost it. **Story decisions for the author (C03), most important first:**
+  - Who sent "He trusts me" from Maya's number, if she said "No" to Adrian?
+  - Adrian's reason to kill Ethan: the memo is dated 19 NOV, before the 20 NOV rifles night (a
+    draft date; 21 NOV fixes it).
+  - M's texts at 23:52-23:58 share minutes with the hit (23:52) and "Gate's opening" (23:58), so
+    the player suspects the hit was a setup (draft times).
+  - The victim is "missing" though hit, and the footage's keeper is unknown: Plan D's cleanup at the
+    crossing answers both.
+  - "Sister" is never said, so Maya can read as Ethan's daughter.
+  - Mission 1 ends with no aftermath of the hit.
+  - Mission 4's turn is rushed: the proof is one document plus a notice that explains it.
+  - The confession is told three times.
+  - Adrian's death and the father get no final beat.
+  - The reader's full report: `logs/a10/playthrough/first_time_reader.md`.
 - **The next run may rely on:**
   - one gun: the hangar encounter's Handgun, shared by the wharf's encounter
     (`hangar_encounter.gd build_at`);

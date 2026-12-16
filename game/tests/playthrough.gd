@@ -461,20 +461,26 @@ func _tail() -> void:
 	await _wait(2.0)
 
 
-## Every frame: what the screen shows, written down when it changes.
+## Every frame: what the screen shows (a label hidden behind a cutscene or the title is not), written
+## down when it changes.
 func _record() -> void:
-	_watch("HEADING", (_hud.get("_eyebrow") as Label).text)
+	var objective := _hud.get("_objective") as Label
+	var on_screen := objective.is_visible_in_tree()
+	_watch("HEADING", (_hud.get("_eyebrow") as Label).text if on_screen else "")
 	var title := _objective()
 	var detail := (_hud.get("_detail") as Label).text
-	_watch("OBJECTIVE", title + (" — " + detail if not detail.is_empty() else ""))
+	_watch("OBJECTIVE", title + (" — " + detail if not detail.is_empty() else "") if on_screen
+		else "")
 	_watch("SUBTITLE", String(_hud.call("subtitle")))
 	_watch("TEXT", String(_hud.call("text_message")))
-	_watch("NOTICE", (_hud.get("_notice") as Label).text)
+	var notice := _hud.get("_notice") as Label
+	_watch("NOTICE", notice.text if notice.is_visible_in_tree() else "")
 	var shown := String(_hud.call("document_text")) if bool(_hud.call("document_visible")) else ""
 	_watch("DOCUMENT", shown.replace("\n", " / "))
 	var hint := _hint()
-	_watch("PROMPT", hint if PROMPTS.any(func(key: String) -> bool: return hint.begins_with(key))
-		else "")
+	var prompt := _hud.get("prompt") as CanvasItem
+	var keyed := PROMPTS.any(func(key: String) -> bool: return hint.begins_with(key))
+	_watch("PROMPT", hint if keyed and prompt != null and prompt.is_visible_in_tree() else "")
 	if bool(_cutscene.get("playing")):
 		var shot := int(_cutscene.get("shot"))
 		if shot != _shot:
