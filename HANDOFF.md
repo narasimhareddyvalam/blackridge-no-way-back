@@ -1,49 +1,88 @@
 # HANDOFF.md
 
-**This run (2026-12-15 night, the story, camera and cinematics rework; C71-C77; the author asleep,
-building under C77):**
-- **Decided and written:** the design, `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`
-  (approved: "ok", then "keep going finish up the entire game"); decisions C71-C77 in
-  `docs/DESIGN_DECISIONS.md`; `CLAUDE.md`'s "Current change", working rule (C77) and "Boundaries".
-  Plan A: `docs/superpowers/plans/2026-12-15-rework-a-camera.md`. Later plans (B story spine, C set
-  pieces, D cutscenes, E life and polish) are written when each phase starts.
-- **Committed first, as found (announced to the author):** the Codex session's Dec 13 work (C69,
-  C70, its realism review; 785a9ef), Assignment 9's `.uid` sidecars (cf57b3a), the run-sheet fix,
-  2 pallets (dc97b05).
-- **Built, Plan A (the camera), commits 9f4cf96..8d27d65:**
-  - third person behind the van by default (`chase_camera.gd`);
-  - B switches first and third person anywhere, and the choice holds (`switch_view` on B, physical
-    keycode 66, approved in C75/C77);
-  - first person on foot: a camera at Ethan's eyes, his head hidden only while it draws
-    (`head_hider.gd`);
-  - Ethan seated at the wheel while he drives, never drawn by the cockpit's camera (`ride`,
-    `dismount` in `driver.gd`; render layer 512);
-  - the speed and gear readout in third person;
-  - eight tests re-pinned for the design (377224f), each back to its baseline result;
-  - the GPU check (case VC).
+**This run (2026-12-15/16 night, the story, camera and cinematics rework; C71-C77; the author
+asleep, building under C77; it stopped at 00:05 with the Mac's battery at 18%, never plugged in):**
+- **Decided and written:**
+  - the design: `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`;
+  - decisions C71-C77 in `docs/DESIGN_DECISIONS.md`;
+  - `CLAUDE.md` pointed at the rework;
+  - plans: `docs/superpowers/plans/2026-12-15-rework-a-camera.md` (A) and
+    `docs/superpowers/plans/2026-12-16-rework-b1-missions-one-two.md` (B, part 1);
+  - the wanted Mixamo clips: `docs/superpowers/plans/2026-12-16-clips-wanted.md`.
+- **Committed first, as found:** the Codex session's Dec 13 work (785a9ef), Assignment 9's `.uid`
+  sidecars (cf57b3a), the run sheet's 2 pallets (dc97b05).
+- **Built, Plan A (the camera):**
+  - third person behind the van by default; B (`switch_view`) switches first and third person anywhere;
+  - first person on foot, at his eyes, his head hidden for them only, and following his head
+    during clips;
+  - Ethan seated at the wheel, seen from outside, never in the cockpit's view (#355);
+  - the speed and gear readout in third person.
+- **Plan A's final review** (a fresh reviewer): one critical and four important findings, all fixed,
+  each with a test that failed first:
+  - the camera inside the van's hold;
+  - the camera jammed at the docks (it now rises over the roof);
+  - frozen mirror glass;
+  - a headless body in first-person clips;
+  - seated Ethan in the cab-eye cutscene shots;
+  - plus the shock test re-pinned.
+
+  Eight minor findings were deferred (in the plan's ledger, `.superpowers/sdd/`).
+- **Built, Plan B part 1 (Missions 1 and 2's story):**
+  - the hit seen through the windshield for 2 s in third person, then C67's shock shot;
+  - the father's lines over the seal (drafts, no names), the seal log signed, no bill of lading;
+  - the radio appeal;
+  - no van swap: keys handed in at door 3, the drivers' room, the rifles caption (a stand-in for
+    the cutscene), the warning text, the patrols (Assignment 9's guards unchanged), the keys taken
+    back, the gate opening;
+  - the end: LOSE THEM, GO DARK at the viewpoint, the bus shelter at the crossing, the MISSING
+    poster with his father's number ((360) 555-0172, a draft).
 - **Results (exact):**
-  - Baseline before any rework change: 109 tests plus the art check, all exit 0 with 0 failures
-    (`logs/a10/baseline/SUMMARY.txt`).
-  - After Plan A, every suite (`logs/a10/camera/suites/`): eight with failures, all from the design;
-    re-pinned (`logs/a10/camera/repins/`): dash screen 16/16, mirrors 13/13, docking 5/5, rear camera
-    7/7, on foot 54/54, collision 44/44, animation states 8/8, animation edges 48/48.
-  - New tests: view camera 8/8, view switch 5/5, first person 6/6, riding 5/5, view readout 5/5.
-- **Found (for the author):**
-  - **Performance:** the GPU check (`logs/a10/gpu/NOTE.txt`) found the game about four times
-    heavier on the GPU than on 2026-11-11 at the same court view: 73.7 ms a frame, 13.6 frames a
-    second (then 19.0 ms, 52.5). This is independent of the camera; third person is 11.8 ms
-    cheaper than the cockpit.
-  - **Battery:** the Mac was on battery (41%, then 39%), not plugged in, so the night's work may
-    stop early.
-- **The next run may rely on:** `van.view` and `van.get_camera()` by view; `get_cockpit_camera()`;
-  `app.set_view()` and `app.view_mode`; `driver.view`, `set_view()`, `get_camera()` by view,
-  `pitch_limits()`; `driver.ride()`, `dismount()`, `riding`; `hud.set_drive_readout()` and
-  `drive_readout()`.
+  - Baseline: 109 tests, all pass (`logs/a10/baseline/`).
+  - **At the night's end, every suite: 121 runs, all exit 0 with 0 failures, art check 0
+    failures (`logs/a10/night_end/SUMMARY.txt`).**
+  - Re-pins and retirements, each in its own commit with its reason:
+    - eight cockpit and seated-Ethan tests (377224f);
+    - test_sealing H6; test_inspection retired (572cdd2);
+    - test_getaway, test_last_run (82a622e);
+    - Assignment 9's guard tests (setup only, every count equal to its baseline); test_escape
+      (two yard checks retired); test_container_yard (swap checks retired); free exit,
+      loading bay, mission two (f3c47c7);
+    - test_shock_state (c051762).
+- **Found, for the author:**
+  - **Performance:** the GPU check (`logs/a10/gpu/NOTE.txt`) shows the game about four times
+    heavier than on 2026-11-11 at the same court view: 13.6 frames a second, 73.7 ms of GPU.
+    This is not the camera (third person is 11.8 ms cheaper than the cockpit); it needs a run on
+    power and a search.
+  - **Battery:** the Mac stayed on battery all night.
+- **Not done yet (next, in order):**
+  1. Plan B part 2, Missions 3 and 4's story: Dead Freight and Last Run shown as their own missions
+     with titles; the gas station opening; the video and the payphone; Maya's phone; Lily without
+     hand-holding; the ending's call and gun down.
+  2. Plan C, the set pieces: the office block, armed men, takedowns, crouch, meters, the SUV chase,
+     the ambush redesign, the intercept and train, the standoff.
+  3. Plan D, cinematic cutscenes, including the cleanup at the crossing.
+  4. Plan E, life, dawn and the epilogue drive.
+  5. The performance search.
+- **From the author:**
+  - whether the final project still needs the films, export, clean-clone check, pitch ledger and
+    documents by Dec 20;
+  - Chrome connected to the session for the Mixamo clips (or a download);
+  - Blender open with its MCP add-on updated;
+  - the son's name.
+- **The next run may rely on:**
+  - the camera: `van.view`, `van.get_camera()` by view, `get_cockpit_camera()`; `app.set_view()`,
+    `app.view_mode`; `driver.view`, `set_view()`, `pitch_limits()`, `ride()`, `dismount()`,
+    `riding`; `hud.set_drive_readout()`;
+  - Mission 2: `keys_handed_in`, `keys_taken`, `keys_away()`, `retry_on_foot()`,
+    `KEY_HATCH`, `DRIVERS_ROOM`, `KEY_BOARD`, `shelter`, `poster_read`, `radio_due()`,
+    `father_lines()`;
+  - the compound: `compound.let_out()`;
+  - the app: `app._play_lines()`; the `lines_due` signal.
 - **Unverified:**
-  - the mouse look in the new views (headless Godot cannot capture the mouse);
-  - how any of it looks (no windowed stills of the new camera yet);
-  - first person's arms near walls;
-  - Plan E's hold-B cinematic camera (not built).
+  - how any of it looks or plays (no windowed stills of the new camera or Mission 2's new steps);
+  - the mouse look (headless Godot cannot capture it);
+  - the stand-in positions of the key hatch, the drivers' room and the board against the patrols'
+    sight in real play.
 
 **This run (2026-11-23/24, #450-#467: Assignment 8, the pitch film, built overnight under #467):**
 - **Built:** the film `youtube/blackridge-pitch/exports/landscape/blackridge-pitch.mp4` (not in
