@@ -44,7 +44,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 
 ---
 
-### Task A1: The chase camera behind the van
+### Task 1 (A1): The chase camera behind the van
 
 **Files:**
 - Create: `game/features/vehicles/freight_van/chase_camera.gd`
@@ -106,7 +106,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 
 - [ ] **Step 6: Commit** the test, `chase_camera.gd`, `van_presentation.gd`, `freight_van.gd` and the log. Message: "Third person behind the van by default (C75): chase_camera.gd ... (agent)".
 
-### Task A2: B switches the view, and the choice holds
+### Task 2 (A2): B switches the view, and the choice holds
 
 **Files:**
 - Modify: `game/project.godot`: the input action `switch_view`, physical keycode 66 (B), placed after `interact` in the same format.
@@ -143,7 +143,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 
 - [ ] **Step 5: Commit.** Message: "B switches first and third person (C75/C77: the new action switch_view) ... (agent)".
 
-### Task A3: First person on foot
+### Task 3 (A3): First person on foot
 
 **Files:**
 - Create: `game/features/characters/driver/head_hider.gd`
@@ -186,7 +186,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 
 - [ ] **Step 5: Commit.** Message: "First person on foot (C75): the eye camera at Ethan's eyes, his head hidden only while it draws (head_hider.gd) ... (agent)".
 
-### Task A4: Ethan seated while he drives
+### Task 4 (A4): Ethan seated while he drives
 
 **Files:**
 - Modify: `game/features/characters/driver/driver.gd`:
@@ -227,7 +227,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 
 - [ ] **Step 5: Commit.** Message: "Ethan seated at the wheel while he drives, seen from outside, never in the cockpit's view (#355, C75) ... (agent)".
 
-### Task A5: The speed and gear readout in third person
+### Task 5 (A5): The speed and gear readout in third person
 
 **Files:**
 - Modify: `game/features/ui/driving_hud/driving_hud.gd`: a new label bottom right, and `set_drive_readout`.
@@ -251,7 +251,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 - [ ] **Step 4: Run it.** Expected: `VIEW READOUT RESULT: 5/5 passed; 0 failed`.
 - [ ] **Step 5: Commit.**
 
-### Task A6: Re-pin the tests the third-person default changes
+### Task 6 (A6): Re-pin the tests the third-person default changes
 
 **Files:** whichever existing tests fail only because the van's view is now third person.
 
@@ -263,7 +263,7 @@ Each later plan is written when its phase starts, from the code as it then stand
 - [ ] **Step 3: Re-run each changed test.** Expected: the same result as in the baseline.
 - [ ] **Step 4: Commit the re-pins together, separately from any code fix.** Message: "Tests about the cockpit select first person at their start, since third person is now the default (C75; design §13): <list> (agent)".
 
-### Task A7: The GPU check after the camera
+### Task 7 (A7): The GPU check after the camera
 
 **Files:**
 - Modify: `game/tests/gpu_price_depot.gd`: a third-person driving case beside its cockpit cases, in the same form as they are.

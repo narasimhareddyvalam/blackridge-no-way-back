@@ -33,6 +33,8 @@ const WINDOW_HOLD := Vector3(-0.95, 1.4, -0.78)
 @export var maximum_steering: float = 0.52
 
 var occupied: bool = true
+## The view at the wheel (C75): "third", the camera behind the van, or "first", the cockpit.
+var view: String = "third"
 var engine_on: bool = true
 var held: bool = false
 var clock: float = CLOCK_START
@@ -347,6 +349,8 @@ func recover(at: Transform3D) -> void:
 	chocked = false
 	_turn_started = false
 	reset_physics_interpolation()
+	if _visual != null and _visual.chase_camera != null:
+		_visual.chase_camera.call("snap")
 
 
 ## The hasp across the rear doors, where a bolt seal goes through them (step 2e-3), in the world.
@@ -443,7 +447,12 @@ func remove_load(kg: float, at_z: float) -> void:
 	load_kg = left
 
 
+## The camera of the view at the wheel (C75): behind the van in third person, the cockpit's in first.
 func get_camera() -> Camera3D:
+	return _visual.chase_camera if view == "third" else _visual.driving_camera
+
+
+func get_cockpit_camera() -> Camera3D:
 	return _visual.driving_camera
 
 

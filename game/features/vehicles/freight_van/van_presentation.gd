@@ -33,6 +33,7 @@ const BOOT_SECONDS := 1.2
 const MIRROR_GLASS: Array[Mesh] = [preload("art/iveco/mirror_glass_left.tres"),
 	preload("art/iveco/mirror_glass_right.tres")]
 const MIRROR_SHADER = preload("mirror_glass.gdshader")
+const ChaseCamera = preload("chase_camera.gd")
 const MIRROR_LAYER := 8
 const MIRROR_LIFT := 0.002
 const MIRROR_PIXELS := 640
@@ -206,6 +207,8 @@ const COWL := 0.1
 const HEAD_WATCH := 1.0
 
 var driving_camera: Camera3D
+## The camera behind the van, the view at the wheel in third person (C75).
+var chase_camera: Camera3D
 var rear_camera: Camera3D
 var _rear_guides: CanvasLayer
 var navigation: Control
@@ -474,6 +477,13 @@ func _camera() -> void:
 	driving_camera.attributes = CameraAttributesPractical.new()
 	_look.add_child(driving_camera)
 	driving_camera.make_current()
+	chase_camera = ChaseCamera.new()
+	chase_camera.name = "ChaseCamera"
+	chase_camera.near = 0.05
+	chase_camera.far = driving_camera.far
+	chase_camera.attributes = CameraAttributesPractical.new()
+	chase_camera.set("vehicle", vehicle)
+	add_child(chase_camera)
 
 
 func _displays() -> void:
@@ -537,14 +547,15 @@ func _parking_guides() -> Control:
 	return guides
 
 
-## In reverse, with the driver at the wheel, the game's view is the rear camera; out of it, his
-## own view again. Out of the van his own camera is someone else's to choose.
+## In reverse, with the driver at the wheel in first person, the game's view is the rear camera;
+## out of it, his own view again. In third person the camera behind the van stays (C75). Out of the
+## van his own camera is someone else's to choose.
 func _follow_gear() -> void:
-	var reversing: bool = vehicle.gear < 0 and vehicle.occupied
+	var reversing: bool = vehicle.gear < 0 and vehicle.occupied and vehicle.view == "first"
 	if reversing and driving_camera.current:
 		rear_camera.make_current()
 	elif not reversing and rear_camera.current and vehicle.occupied:
-		driving_camera.make_current()
+		(vehicle.get_camera() as Camera3D).make_current()
 	_rear_guides.visible = rear_camera.current
 
 
@@ -915,6 +926,8 @@ func _update_glare(delta: float) -> void:
 	var rate := ADAPT_ATTACK if peak > _adapt else ADAPT_RELEASE
 	_adapt = lerpf(_adapt, peak, 1.0 - exp(-delta * rate))
 	driving_camera.attributes.exposure_multiplier = 1.0 / (1.0 + DAZZLE * _adapt)
+	if chase_camera != null:
+		chase_camera.attributes.exposure_multiplier = driving_camera.attributes.exposure_multiplier
 	_glass.set_shader_parameter("glare_points", points)
 	_glass.set_shader_parameter("glare_power", _glare)
 
@@ -1431,7 +1444,8 @@ func _mark_layer(node: Node, layer: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_instance_valid(vehicle) or not vehicle.occupied or not vehicle.input_enabled:
+	if not is_instance_valid(vehicle) or not vehicle.occupied or not vehicle.input_enabled \
+			or vehicle.view != "first":
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look_target.x = clampf(_look_target.x - event.relative.y * 0.002, -0.55, LOOK_UP)
@@ -1742,7 +1756,7 @@ func update_vehicle(delta: float) -> void:
 			* mirror_poses[index]
 	for glass in _mirror_glasses:
 		glass.visible = vehicle.occupied
-	if not vehicle.occupied:
+	if not vehicle.occupied or vehicle.view != "first":
 		return
 	for index in range(mirrors.size()):
 		_mirror_clock[index] += delta
