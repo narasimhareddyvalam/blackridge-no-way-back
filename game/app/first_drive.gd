@@ -926,7 +926,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("vsync_debug"):
 		_toggle_vsync()
 	elif event.is_action_pressed("answer_call"):
-		if van.occupied and route.phone_call.can_answer():
+		if _mission == run and bool(run.call("wants_call")):
+			run.call("call_him")
+		elif van.occupied and route.phone_call.can_answer():
 			route.phone_call.answer()
 	elif event.is_action_pressed("interact") and not _boarding:
 		if van.occupied and hud.document_visible() and _mission != route:

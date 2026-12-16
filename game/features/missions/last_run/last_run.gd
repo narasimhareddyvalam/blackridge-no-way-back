@@ -142,6 +142,15 @@ const FATHER_ON_THE_LINE: Array = [
 	["FATHER", "Hello? Please. Say something."],
 	["", "You can't. You put the receiver back."],
 ]
+## The ending played (C74): Ethan's call to the father, the number from the poster, before the
+## police reach him; its words are drafts for the author (C03), the father unnamed.
+const CALL_LINES: Array = [
+	["", "The number from the poster. It rings once."],
+	["FATHER", "Hello?"],
+	["ETHAN", "The van on the hill road. Thursday night."],
+	["ETHAN", "It was me."],
+	["", "Neither of you hangs up. Far off, sirens."],
+]
 const MAYA_PLEASE: Array = [
 	["MAYA", "Ethan? Where are you?"],
 	["ETHAN", "Getting gas."],
@@ -203,6 +212,10 @@ var opening_pending := false
 ## "listening", then "drive".
 var station_step := "drive"
 var _listen_left := -1.0
+## The ending's call and the gun put down (C74).
+var _call_left := -1.0
+var _called := false
+var _gun_down := false
 
 var _shown := ""
 var _title := ""
@@ -227,6 +240,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	recovery_pose = AWAY_POSE if stage == 1 else STATION_START
 	station_step = "fill" if stage == 0 else "drive"
 	_listen_left = -1.0
+	_call_left = -1.0
+	_called = false
+	_gun_down = false
 	opening_pending = stage == 0 and bool(config.get_value("run", "opening", false))
 	vehicle.recover(recovery_pose)
 	vehicle.call("unload")
@@ -434,6 +450,9 @@ func _retreat_family(delta: float) -> void:
 ## track, the cards; the epilogue starts under the last card and ends the game.
 func _run_ending(delta: float) -> void:
 	if _ending_phase == "":
+		if not _gun_down:
+			_follow_call(delta)
+			return
 		_start_reunion()
 		return
 	_scene_clock += delta
@@ -830,6 +849,8 @@ func interact() -> String:
 
 ## What Ethan on foot at `at` can do with E, or "", and doing it.
 func foot_action(at: Vector3) -> String:
+	if story == "home" and _called and not _gun_down and _ending_phase == "":
+		return "Put the gun down"
 	if stage == 0 and station_step != "drive":
 		var spot := {"fill": PUMP_AT, "pay": COUNTER_AT, "call": PAYPHONE_AT}.get(station_step,
 			Vector3.INF) as Vector3
@@ -848,6 +869,12 @@ func foot_action(at: Vector3) -> String:
 
 func do_foot_action(at: Vector3) -> String:
 	match foot_action(at):
+		"Put the gun down":
+			_gun_down = true
+			if bool(driver.call("rifle_out")):
+				driver.call("stow_rifle")
+			_update_objective()
+			return ""
 		"Fill up":
 			station_step = "pay"
 			_update_objective()
@@ -947,7 +974,11 @@ func _update_objective() -> void:
 		if story == "lead":
 			title = "TAKE LILY TO MAYA"
 			detail = "Back out to the service gate, her hand in yours."
-		elif story in ["gate_scene", "home"]:
+		elif story == "home":
+			var words := _ending_steps()
+			title = words[0]
+			detail = words[1]
+		elif story == "gate_scene":
 			title = ""
 			detail = ""
 	if stage == 0 and station_step != "drive":
@@ -994,4 +1025,41 @@ func _follow_station(delta: float) -> void:
 	if _listen_left <= 0.0:
 		station_step = "drive"
 		call_now.emit(MAYA_PLEASE)
+		_update_objective()
+
+
+
+## The ending's objectives before the reunion (C74; drafts for the author).
+func _ending_steps() -> Array[String]:
+	if _ending_phase != "":
+		return ["", ""]
+	if not _called and _call_left < 0.0:
+		return ["CALL HIM", "The number from the poster: T."]
+	if not _called:
+		return ["", ""]
+	if not _gun_down:
+		return ["PUT THE GUN DOWN", "Lay the rifle down before they reach you: E."]
+	return ["", ""]
+
+
+## The ending's call is due (C74): Adrian down, the call not yet made.
+func wants_call() -> bool:
+	return active and story == "home" and _ending_phase == "" and not _called and _call_left < 0.0
+
+
+## Ethan calls the father (C74): the lines play; when they end, the gun is to be put down.
+func call_him() -> void:
+	_call_left = 0.0
+	for line: Array in CALL_LINES:
+		_call_left += PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER * String(line[1]).length()
+	lines_due.emit(CALL_LINES)
+	_update_objective()
+
+
+func _follow_call(delta: float) -> void:
+	if _called or _call_left < 0.0:
+		return
+	_call_left -= delta
+	if _call_left < 0.0:
+		_called = true
 		_update_objective()
