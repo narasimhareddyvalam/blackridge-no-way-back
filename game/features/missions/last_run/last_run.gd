@@ -136,6 +136,9 @@ const START := Transform3D(Basis(Vector3.UP, PI), Vector3(-28.0, 0.1, 93.0))
 ## pays; the payphone on the sidewalk. Words are drafts for the author (C03); neither the son nor
 ## the father is named.
 const STATION_START := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(15.0, 0.1, 181.0))
+## Where Last Run opens, TWO DAYS LATER (spec §6.4: the gas station's lot before dawn, Ethan has
+## been sleeping in the van): nose-in at the east end of the parking before the closed shops.
+const TRUCK_LOT := Transform3D(Basis(Vector3.UP, PI), Vector3(50.9, 0.1, 184.6))
 const PUMP_AT := Vector3(17.4, 0.1, 179.95)
 const COUNTER_AT := Vector3(4.5, 0.25, 188.3)
 const PAYPHONE_AT := Vector3(-1.2, 0.25, 187.85)
@@ -884,6 +887,8 @@ func _story(delta: float) -> void:
 			if _run_lines(delta):
 				story = "recording"
 				_stand_maya(Vector3(0.0, -50.0, 0.0), false)
+				recovery_pose = TRUCK_LOT
+				vehicle.recover(TRUCK_LOT)
 		"viewpoint":
 			if _near(viewpoint_meeting):
 				story = "reconciliation"
