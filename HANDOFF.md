@@ -1,5 +1,50 @@
 # HANDOFF.md
 
+**This run (2026-12-15 night, the story, camera and cinematics rework; C71-C77; the author asleep,
+building under C77):**
+- **Decided and written:** the design, `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`
+  (approved: "ok", then "keep going finish up the entire game"); decisions C71-C77 in
+  `docs/DESIGN_DECISIONS.md`; `CLAUDE.md`'s "Current change", working rule (C77) and "Boundaries".
+  Plan A: `docs/superpowers/plans/2026-12-15-rework-a-camera.md`. Later plans (B story spine, C set
+  pieces, D cutscenes, E life and polish) are written when each phase starts.
+- **Committed first, as found (announced to the author):** the Codex session's Dec 13 work (C69,
+  C70, its realism review; 785a9ef), Assignment 9's `.uid` sidecars (cf57b3a), the run-sheet fix,
+  2 pallets (dc97b05).
+- **Built, Plan A (the camera), commits 9f4cf96..8d27d65:**
+  - third person behind the van by default (`chase_camera.gd`);
+  - B switches first and third person anywhere, and the choice holds (`switch_view` on B, physical
+    keycode 66, approved in C75/C77);
+  - first person on foot: a camera at Ethan's eyes, his head hidden only while it draws
+    (`head_hider.gd`);
+  - Ethan seated at the wheel while he drives, never drawn by the cockpit's camera (`ride`,
+    `dismount` in `driver.gd`; render layer 512);
+  - the speed and gear readout in third person;
+  - eight tests re-pinned for the design (377224f), each back to its baseline result;
+  - the GPU check (case VC).
+- **Results (exact):**
+  - Baseline before any rework change: 109 tests plus the art check, all exit 0 with 0 failures
+    (`logs/a10/baseline/SUMMARY.txt`).
+  - After Plan A, every suite (`logs/a10/camera/suites/`): eight with failures, all from the design;
+    re-pinned (`logs/a10/camera/repins/`): dash screen 16/16, mirrors 13/13, docking 5/5, rear camera
+    7/7, on foot 54/54, collision 44/44, animation states 8/8, animation edges 48/48.
+  - New tests: view camera 8/8, view switch 5/5, first person 6/6, riding 5/5, view readout 5/5.
+- **Found (for the author):**
+  - **Performance:** the GPU check (`logs/a10/gpu/NOTE.txt`) found the game about four times
+    heavier on the GPU than on 2026-11-11 at the same court view: 73.7 ms a frame, 13.6 frames a
+    second (then 19.0 ms, 52.5). This is independent of the camera; third person is 11.8 ms
+    cheaper than the cockpit.
+  - **Battery:** the Mac was on battery (41%, then 39%), not plugged in, so the night's work may
+    stop early.
+- **The next run may rely on:** `van.view` and `van.get_camera()` by view; `get_cockpit_camera()`;
+  `app.set_view()` and `app.view_mode`; `driver.view`, `set_view()`, `get_camera()` by view,
+  `pitch_limits()`; `driver.ride()`, `dismount()`, `riding`; `hud.set_drive_readout()` and
+  `drive_readout()`.
+- **Unverified:**
+  - the mouse look in the new views (headless Godot cannot capture the mouse);
+  - how any of it looks (no windowed stills of the new camera yet);
+  - first person's arms near walls;
+  - Plan E's hold-B cinematic camera (not built).
+
 **This run (2026-11-23/24, #450-#467: Assignment 8, the pitch film, built overnight under #467):**
 - **Built:** the film `youtube/blackridge-pitch/exports/landscape/blackridge-pitch.mp4` (not in
   Git): 3840×2160, 30 fps, 218.5 s, 317,949,575 bytes, SHA-256
