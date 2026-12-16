@@ -133,6 +133,8 @@ var stooping: bool = false:
 		var capsule := _collision.shape as CapsuleShape3D
 		capsule.height = STOOPED if value else STANDING
 		_collision.position.y = capsule.height / 2.0
+## The player's view on foot (C75): "third", the spring arm's camera, or "first", at his eyes.
+var view: String = "third"
 var _pivot: Node3D
 var _camera: Camera3D
 var _arm: SpringArm3D
@@ -296,7 +298,14 @@ func set_active(value: bool) -> void:
 	_end_stair()
 	_play("Idle")
 	if value:
-		_camera.make_current()
+		get_camera().make_current()
+
+
+## The view on foot (C75), made current at once while he is the one in play.
+func set_view(mode: String) -> void:
+	view = mode
+	if active:
+		get_camera().make_current()
 
 
 func face(direction: Vector3) -> void:

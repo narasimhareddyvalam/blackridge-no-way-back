@@ -40,6 +40,8 @@ const FADE_OUT := 0.25
 const CAUGHT_FADE := 0.5
 const FADE_IN := 0.5
 const IGNITION_DELAY := 0.6
+## A press and release of B closer than this is a tap, which switches the view (C75).
+const VIEW_TAP := 0.3
 const EXIT_FROM := 2.6
 const EXIT_SPOT := Vector3(-1.88, 0.0, -0.5)
 const SEAT_FLOOR := Vector3(-0.45, 0.0, -0.5)
@@ -109,6 +111,9 @@ var _call_done: bool = false
 var _mission: Node
 ## The guards' debug view (Assignment 9; F3).
 var ai_debug: Node3D
+## The view the player chose (C75): "third", the default, or "first", on foot and in the van.
+var view_mode: String = "third"
+var _view_held: float = -1.0
 
 
 func _ready() -> void:
@@ -787,6 +792,33 @@ func _toggle_vsync() -> void:
 	hud.notify("Vsync on" if off else "Vsync off (F9, for the FPS check)")
 
 
+## The player's view, first or third person, on foot and in the van at once (C75): the van and Ethan
+## each give the camera of it, and the one in play is made current.
+func set_view(mode: String) -> void:
+	view_mode = mode
+	van.view = mode
+	driver.call("set_view", mode)
+	if van.occupied:
+		(van.get_camera() as Camera3D).make_current()
+
+
+## B: a tap switches the view; a longer hold is kept for the cinematic camera (Plan E).
+func _switch_view_key(pressed: bool) -> void:
+	if pressed:
+		_view_held = 0.0
+		return
+	var held := _view_held
+	_view_held = -1.0
+	if held < 0.0 or held >= VIEW_TAP or not _can_switch_view():
+		return
+	set_view("first" if view_mode == "third" else "third")
+
+
+func _can_switch_view() -> bool:
+	return not _on_title and not get_tree().paused and not _boarding and not _ending \
+		and not _ended and not (cutscene != null and bool(cutscene.get("playing")))
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_echo() or _ending or _ended:
 		return
@@ -794,6 +826,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 			seal_cutscene.call("skip")
 			get_viewport().set_input_as_handled()
+		return
+	if event.is_action("switch_view"):
+		_switch_view_key(event.is_pressed())
 		return
 	if event.is_action_pressed("recover") and not _armed_on_foot():
 		_recover()
@@ -970,6 +1005,8 @@ func _on_ground(point: Vector3) -> Vector3:
 
 
 func _process(delta: float) -> void:
+	if _view_held >= 0.0:
+		_view_held += delta
 	_show_combat()
 	_guide_to_van()
 	_follow_on_map(delta)
