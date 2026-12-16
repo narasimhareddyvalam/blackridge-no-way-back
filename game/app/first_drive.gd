@@ -1069,6 +1069,10 @@ func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
 	_follow_seal_scene()
+	if _mission == cargo and cargo.call("radio_due") and not route.phone_call.active:
+		cargo.call("radio_played")
+		_lines_token += 1
+		_play_lines(WrongCargo.RADIO_LINES, _lines_token)
 	if _hit_cut_left > 0.0:
 		_hit_cut_left -= delta
 		if _hit_cut_left <= 0.0 and van.view == "third" and van.occupied \

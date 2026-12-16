@@ -78,6 +78,15 @@ const FATHER_LINES: Array = [
 	["DOCK HAND", "He takes the night bus down from up there. If you ever see him..."],
 	["DOCK HAND", "Seal log. Sign by the number."],
 ]
+## The radio's appeal on the way to the compound (C72): once the van is this far from the transfer
+## shed's gate, sealed; its words are drafts for the author (C03).
+const RADIO_FROM := Vector3(-71.0, 0.0, 55.0)
+const RADIO_CLEAR := 120.0
+const RADIO_LINES: Array = [
+	["RADIO", "...and police in Blackridge are asking for your help tonight."],
+	["RADIO", "A local man hasn't been seen since Thursday night, near the bus shelter on the Hill Road."],
+	["RADIO", "His family say it isn't like him. Anyone who drove the Hill Road that night is asked to call."],
+]
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
 const SEAL_CHECK := "BOLT SEAL CHECK\n\nBolt ............ %s\nCap ............. %s\n" \
@@ -109,6 +118,7 @@ var _completed := false
 var _shown := ""
 var _title := ""
 var _seal_checked := false
+var _radio_played := false
 ## Whether the bill of lading has been read (step 3); false only once the seal is checked live.
 var _hand_when_shut := false
 
@@ -732,3 +742,14 @@ func _update_objective() -> void:
 ## The dock hand's lines at the seal (C72), for the app to play over the seal's scene.
 func father_lines() -> Array:
 	return FATHER_LINES
+
+
+## The radio's appeal is due (C72): sealed, at the wheel, well clear of the shed, not yet heard.
+func radio_due() -> bool:
+	return active and stage == 1 and not _radio_played and vehicle != null \
+		and bool(vehicle.get("occupied")) and vehicle.global_position.distance_to(RADIO_FROM) \
+		> RADIO_CLEAR
+
+
+func radio_played() -> void:
+	_radio_played = true
