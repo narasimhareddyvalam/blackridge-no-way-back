@@ -7,6 +7,7 @@ extends Node
 ## A shot whose `to` is "player" ends on the player's own camera, read each frame, so the hand-off
 ## has no cut. While it plays the HUD is hidden and Ethan's keys held; E, Enter or Space skips it.
 ## When it ends, played through or skipped, the player's camera, the HUD and his keys come back.
+## A shot's `out` fades it to black over its last seconds, for a cutscene the game leaves in black.
 
 signal finished(skipped: bool)
 
@@ -149,14 +150,18 @@ func _process(delta: float) -> void:
 
 ## How black the frame is at this moment of the shot: up from black at its start (none for the
 ## first, which is black anyway) and down to black at its end (none for the last, which hands to
-## play); a shot held black under its title stays black until `hold` and then fades up.
+## play, unless its `out` fades it to black over that many last seconds); a shot held black under
+## its title stays black until `hold` and then fades up.
 func _dip_at(each: Dictionary, seconds: float, hold: float) -> float:
 	var amount := 0.0
 	if hold > 0.0:
 		amount = 1.0 - smoothstep(hold, hold + DIP * 2.0, _t)
 	elif shot > 0:
 		amount = 1.0 - smoothstep(0.0, DIP, _t)
-	if shot + 1 < _shots.size() and not bool(each.get("black", false)):
+	var out := float(each.get("out", 0.0))
+	if out > 0.0:
+		amount = maxf(amount, smoothstep(seconds - out, seconds, _t))
+	elif shot + 1 < _shots.size() and not bool(each.get("black", false)):
 		amount = maxf(amount, smoothstep(seconds - DIP, seconds, _t))
 	return amount
 

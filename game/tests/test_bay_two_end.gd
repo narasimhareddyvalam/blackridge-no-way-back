@@ -4,7 +4,8 @@ extends SceneTree
 ## after the hit, held on Ethan. Ethan seated by the app's own _enter_van, the hit played as the
 ## hit's own tests drive it, then the descent and bay 2 placed:
 ## B1 parked in bay 2, a cutscene: wide on the van in the rain (bay_two), then close through the
-##    cracked windshield on Ethan at the wheel, seen (frozen); then black.
+##    cracked windshield on Ethan at the wheel, seen (frozen); then black, the held shot fading to
+##    it (late in the shot, not its dip in), with no frame of play's own view or HUD between.
 ## B2 skipped, black follows.
 ## B3 the quiet ending, Mission 1 finished without the hit, has no such cutscene; black follows.
 
@@ -46,19 +47,28 @@ func _run() -> void:
 	await _to_bay_two(true)
 	var shots: Array[String] = []
 	var seen := false
+	var fading := false
+	var played := false
+	var black_after := -1.0
 	var time := 0.0
-	while time < 30.0 and _black() < 0.99:
+	while time < 30.0 and (_black() < 0.99 or black_after < 0.0):
 		if bool(_cutscene.get("playing")):
+			played = true
 			var name := _shot_name()
 			if shots.is_empty() or shots[-1] != name:
 				shots.append(name)
 			if name == "frozen":
 				seen = seen or (_driver.is_visible_in_tree() and bool(_driver.get("riding")))
+				var dip := float((_cutscene.get("film") as Node).call("dip"))
+				fading = fading or (float(_cutscene.get("_t")) > 1.0 and dip > 0.2 and dip < 0.8)
+		elif played and black_after < 0.0:
+			black_after = _black()
 		await physics_frame
 		time += 1.0 / 60.0
-	_check(shots.has("bay_two") and shots.has("frozen") and seen and _black() >= 0.99, ("B1: in "
-		+ "bay 2 after the hit, the shots %s, Ethan at the wheel seen (%s), then black (%.2f)") % [
-		shots, seen, _black()])
+	_check(shots.has("bay_two") and shots.has("frozen") and seen and fading and black_after >= 0.99
+		and _black() >= 0.99, ("B1: in bay 2 after the hit, the shots %s, Ethan at the wheel seen "
+		+ "(%s), the held shot fading to black (%s), black as it ends (%.2f), then black "
+		+ "(%.2f)") % [shots, seen, fading, black_after, _black()])
 	await _open()
 	await _hit()
 	await _to_bay_two(true)

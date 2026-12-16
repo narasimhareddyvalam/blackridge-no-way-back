@@ -554,7 +554,8 @@ func _bay_two_shots() -> Array:
 	return [{"name": "bay_two", "seconds": BAY_SECONDS.x, "fov": Vector2(40.0, 38.0),
 			"exposure": 1.3, "gamma": 0.8, "from": _shock_view(van.to_global(BAY_WIDE_FROM), middle),
 			"to": _shock_view(van.to_global(BAY_WIDE_TO), middle)},
-		{"name": "frozen", "seconds": BAY_SECONDS.y, "fov": Vector2(35.0, 33.0),
+		{"name": "frozen", "seconds": BAY_SECONDS.y + ENDING_FADE, "out": ENDING_FADE,
+			"fov": Vector2(35.0, 33.0),
 			"from": _shock_view(van.to_global(SHOCK_FROM), at),
 			"to": _shock_view(van.to_global(SHOCK_TO), at),
 			"lights": [{"colour": Color(0.62, 0.74, 1.0), "energy": 1.4, "range": 1.4,
@@ -607,11 +608,14 @@ func _drive_completed() -> void:
 	if after_the_hit:
 		cutscene.call("play", _bay_two_shots(), hud, driver, van.get_camera())
 		await cutscene.finished
+		if token != _ending_token:
+			return
+		hud.cover()
 	else:
 		await get_tree().create_timer(ENDING_HOLD, false).timeout
-	if token != _ending_token:
-		return
-	await hud.fade(1.0, ENDING_FADE).finished
+		if token != _ending_token:
+			return
+		await hud.fade(1.0, ENDING_FADE).finished
 	if token != _ending_token:
 		return
 	_audio.fade_out(ENDING_BLACK)

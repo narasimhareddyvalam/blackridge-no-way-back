@@ -796,6 +796,11 @@ func fade(to: float, seconds: float) -> Tween:
 	return tween
 
 
+## The screen black at once, as a fade's end: for a cutscene that ends in black.
+func cover() -> void:
+	_fade.modulate.a = 1.0
+
+
 func reveal(seconds: float) -> Tween:
 	var tween := create_tween()
 	tween.tween_property(_fade, "modulate:a", 0.0, seconds).from(1.0)
