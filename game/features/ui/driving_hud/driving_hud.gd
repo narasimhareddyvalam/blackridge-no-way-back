@@ -85,6 +85,7 @@ var _hit_edge: ColorRect
 var _last_health := 100.0
 var _meters: VBoxContainer
 var _meter_fills: Array[ColorRect] = []
+var _meter_rows: Array[Array] = []
 var _meter_values := Vector3(100.0, 100.0, 100.0)
 var _speaker: Label
 var _words: Label
@@ -684,7 +685,8 @@ func _build_meters(root: Control) -> void:
 	_meters.add_theme_constant_override("separation", 4)
 	root.add_child(_meters)
 	for index in range(METER_NAMES.size()):
-		_meters.add_child(_lettered(_label(METER_NAMES[index], 13)))
+		var name_label := _lettered(_label(METER_NAMES[index], 13))
+		_meters.add_child(name_label)
 		var bar := ColorRect.new()
 		bar.custom_minimum_size = Vector2(METER_WIDTH, 6.0)
 		bar.color = Color(0.0, 0.0, 0.0, 0.5)
@@ -696,13 +698,18 @@ func _build_meters(root: Control) -> void:
 		fill.size = Vector2(METER_WIDTH, 6.0)
 		bar.add_child(fill)
 		_meter_fills.append(fill)
+		_meter_rows.append([name_label, bar])
 	_meters.visible = false
 
 
 ## His health, stealth (how close a guard is to spotting him; full, they open fire) and strength,
-## each 0..100, on foot in danger.
+## each 0..100, on foot in danger; a row given a value below 0 is left out (a chase shows health
+## alone).
 func show_meters(health: float, stealth: float, strength: float) -> void:
 	_meter_values = Vector3(health, stealth, strength)
+	for index in range(_meter_rows.size()):
+		for part: CanvasItem in _meter_rows[index]:
+			part.visible = _meter_values[index] >= 0.0
 	for index in range(_meter_fills.size()):
 		_meter_fills[index].size = Vector2(METER_WIDTH * clampf(_meter_values[index] / 100.0, 0.0,
 			1.0), 6.0)
