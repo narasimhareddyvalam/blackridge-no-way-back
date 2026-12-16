@@ -109,8 +109,9 @@ func _check_reload() -> void:
 		_field.call("service_open"), maya_near, _objective()])
 
 
-## H3: on foot by Maya, E talks to her; she hands him the rifle (C68): 30 and a spare 30; the HUD shows
-## it; GET INTO THE HANGAR.
+## H3: on foot by Maya, E talks to her; the rifle is already his since the wharf (re-pinned: spec
+## §6.3, Maya no longer gives him a gun), 30 and a spare 30, refilled at the gate; the HUD shows it;
+## after her lines, GET INTO THE HANGAR.
 func _check_maya(encounter: Node) -> void:
 	await _press("interact")
 	var waited := 0.0
@@ -122,18 +123,19 @@ func _check_maya(encounter: Node) -> void:
 	_place_ethan(maya.global_position + maya.global_basis.z * 1.4, maya.global_position)
 	await _frames(20)
 	var offered := (_hud.get("_hint") as Label).text
-	await _press("interact")
 	var gun := encounter.get("handgun") as Node
+	var already := bool(gun.get("armed"))
+	await _press("interact")
 	waited = 0.0
-	while not bool(gun.get("armed")) and waited < 30.0:
+	while _objective() != "GET INTO THE HANGAR" and waited < 30.0:
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _frames(10)
 	var ammo := _hud.call("ammo_text") as String
-	_check(offered == "E  Talk to Maya" and bool(gun.get("armed")) and int(gun.get("magazine"))
-		== ROUNDS and int(gun.get("reserve")) == ROUNDS and ammo == "%d / %d" % [ROUNDS, ROUNDS]
-		and _objective() == "GET INTO THE HANGAR", ("H3: by Maya (%s) E talks; she hands him the "
-		+ "rifle (%s), %d and %d spare, the HUD %s; %s") % [offered, gun.get("armed"),
+	_check(offered == "E  Talk to Maya" and already and int(gun.get("magazine")) == ROUNDS
+		and int(gun.get("reserve")) == ROUNDS and ammo == "%d / %d" % [ROUNDS, ROUNDS]
+		and _objective() == "GET INTO THE HANGAR", ("H3: by Maya (%s) E talks; the rifle already "
+		+ "his (%s), %d and %d spare, the HUD %s; after her lines %s") % [offered, already,
 		gun.get("magazine"), gun.get("reserve"), ammo, _objective()])
 
 
