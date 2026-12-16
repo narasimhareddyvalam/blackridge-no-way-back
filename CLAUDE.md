@@ -68,12 +68,21 @@
 
 ## Current change
 
-@CHANGE-BRIEF.md
+The final project's story, camera and cinematics rework (approved 2026-12-15; decisions C71-C77
+in `docs/DESIGN_DECISIONS.md`). Read the design,
+`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`, and the plans in
+`docs/superpowers/plans/` before working. Assignment 9's brief, `CHANGE-BRIEF.md`, is history
+(tag `a9`); its rules R1-R17 still describe how the guards decide wherever guards stand.
+Its logs go under `logs/a10/`.
 
 ## Working rule
 
 - The author approves every step before it happens: "at each step take my approval and then
   only do it" (2026-10-30, `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`).
+- Except, for building the approved rework plan only (the author, 2026-12-15, C77): its steps run
+  back to back, nights included, without an OK between them; each step is committed on
+  `develop` once its tests pass; windowed runs are allowed while the author is away; one GPU
+  check follows the camera. Anything outside the plan still needs the author's OK.
 - All work happens on `develop`. `main` stays as the last graded submission and changes only
   through a pull request the author approves.
 - Each run ends by writing `HANDOFF.md`: the files changed, the exact test commands with their
@@ -111,22 +120,23 @@
   `RandomNumberGenerator`.
 - If unsure whether a class or property exists in 4.7.2, say so instead of guessing.
 
-## Out of scope
+## Boundaries
 
-- Ethan's movement, collision layers and shapes, every existing input action, the guards' models,
-  places and routes (D6), the missions' rules and numbers, the save rules, the Assignment 5
-  shaders, the Assignment 6 effects, the Assignment 7 clips, and every existing test and its
-  expectations stay as they are (`CHANGE-BRIEF.md` §4.2). A predicted re-pin (§4.5) goes in its
-  own commit; any other change to an existing test is a failure to explain.
+- The rework changes the missions, their rules, the guards' places, the save rules and the tests
+  the design names (C71-C77). A test that changes for a reason the design requires gets its own
+  commit stating that reason; a test that changes for any other reason is a failure to explain.
 - Still protected:
+  - the Assignment 5 shaders, the Assignment 6 effects and the Assignment 7 clips, as built;
   - `headlights_on` and L's low, high, off cycle; the `LIGHTS` text and the switch click;
   - the fog materials, which change only with the author's OK;
-  - volumetric fog stays off, and AgX at exposure 1.3 (`industrial_loop.gd:206-207`) stays;
-  - `project.godot` changes only as approved: `ai_debug` (F3) is approved with the brief; no
-    autoloads or other new controls without the author's OK;
-  - earlier evidence in `logs/*.log`, `logs/particles/`, `logs/animation/`, `evidence/captures/`
-    and `captures/` is never overwritten; Assignment 9 writes under `logs/ai/`.
-- `teach/starter/` never contains an exercise's solution: a check must fail there on its own.
+  - volumetric fog stays off, and AgX at exposure 1.3 (`industrial_loop.gd:206-207`) stays; the
+    dawn drive of Mission 4 waits for the author's OK;
+  - `project.godot` changes only as approved: `ai_debug` (F3), and with the rework B
+    (`switch_view`) and Left Ctrl (`crouch`); no autoloads or other new controls without the
+    author's OK;
+  - earlier evidence in `logs/*.log`, `logs/particles/`, `logs/animation/`, `evidence/captures/`,
+    `captures/` and `logs/ai/` is never overwritten; the rework writes under `logs/a10/`.
+- `teach/` is untouched, and `teach/starter/` never contains an exercise's solution.
 
 ## Unconfirmed
 
