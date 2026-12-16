@@ -1015,6 +1015,9 @@ func _on_ground(point: Vector3) -> Vector3:
 func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
+	hud.set_drive_readout(van.occupied and view_mode == "third" and not _on_title
+		and not (cutscene != null and bool(cutscene.get("playing"))), absf(van.actual_speed) * 3.6,
+		van.gear)
 	_show_combat()
 	_guide_to_van()
 	_follow_on_map(delta)

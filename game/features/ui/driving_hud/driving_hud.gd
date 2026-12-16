@@ -65,6 +65,8 @@ var _subtitle_holder: CenterContainer
 ## Armed on foot (Mission 3's step 6): rounds in the magazine and spare, health, the crosshair,
 ## and a brief red wash over the screen when he is hit.
 var _combat: VBoxContainer
+## The van's speed and gear, in third person at the wheel (design §9.1).
+var _readout: Label
 var _ammo: Label
 var _health_bar: ColorRect
 var _health_fill: ColorRect
@@ -168,6 +170,7 @@ func _ready() -> void:
 	root.add_child(van_guide)
 	_build_subtitles(root)
 	_build_combat(root)
+	_build_readout(root)
 	_build_document(root)
 	menu = FrontMenu.new()
 	menu.name = "FrontMenu"
@@ -554,6 +557,35 @@ func set_target(point: Vector3, from: Vector3, camera: Camera3D, on_foot: bool) 
 	var metres := Vector2(point.x - from.x, point.z - from.z).length()
 	_distance.text = "%d m" % roundi(metres) if metres < 1000.0 else "%.1f km" % (metres / 1000.0)
 	_distance.visible = not _cinematic and not menu_visible and objective_marker.shown()
+
+
+func _build_readout(root: Control) -> void:
+	_readout = _lettered(_label("", 26))
+	_readout.name = "DriveReadout"
+	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_readout.anchor_left = 1.0
+	_readout.anchor_right = 1.0
+	_readout.anchor_top = 1.0
+	_readout.anchor_bottom = 1.0
+	_readout.offset_right = -HINT_MARGIN
+	_readout.offset_bottom = -COMBAT_FOOT
+	_readout.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	_readout.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_readout.visible = false
+	root.add_child(_readout)
+
+
+## The van's speed (km/h, as its gauges read) and gear in the corner, when the app shows it: in
+## third person at the wheel, where the dashboard is out of sight; never during a cutscene or menu.
+func set_drive_readout(shown: bool, speed_kmh: float, gear: int) -> void:
+	var now := shown and not _cinematic and not menu_visible
+	_readout.visible = now
+	_readout.text = "%d km/h  %s" % [roundi(speed_kmh), "R" if gear < 0 else "D"] if now else ""
+
+
+## What the corner reads ("" when hidden).
+func drive_readout() -> String:
+	return _readout.text if _readout.visible else ""
 
 
 func _build_combat(root: Control) -> void:
