@@ -47,6 +47,7 @@ func _run() -> void:
 	_hud = _app.get_node("DrivingHud")
 	await process_frame
 	_app.call("_resume")
+	_app.call("_enter_van")
 	await physics_frame
 	var driver := _app.get("driver") as CharacterBody3D
 	_route.set("stage", Mission.ENCOUNTER_STAGE)
@@ -79,7 +80,7 @@ func _run() -> void:
 	var seen_seated := false
 	var playing_shock := false
 	var cutscene_camera := false
-	var after_hidden := false
+	var after_seated := false
 	var after_cab := false
 	var worst_grip := -1.0
 	var skeleton := driver.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -105,7 +106,7 @@ func _run() -> void:
 				worst_grip = maxf(worst_grip, wrists[index].distance_to(
 					(targets[index] as Node3D).global_position))
 		if stopped_at >= 0.0 and clock - stopped_at > 3.75 and clock - stopped_at < 3.95:
-			after_hidden = not driver.visible
+			after_seated = driver.visible and bool(driver.get("riding"))
 			after_cab = (_van.call("get_camera") as Camera3D).is_current()
 		if bool(_route.get("fleeing")) and drive_at < 0.0:
 			drive_at = clock
@@ -115,9 +116,10 @@ func _run() -> void:
 		playing_shock, cutscene_camera], hit and seen_seated and playing_shock and cutscene_camera)
 	check("SHOCK STATE: his wrists stay within %.3f m of their places at the rim (under 0.03)"
 		% worst_grip, worst_grip >= 0.0 and worst_grip < 0.03)
-	check(("SHOCK STATE: after it he is hidden again (%s), the cab's camera back (%s), and DRIVE. "
-		+ "comes %.2f s after the stop (HOLD_SECONDS %.1f)") % [after_hidden, after_cab,
-		drive_at - stopped_at, Mission.HOLD_SECONDS], after_hidden and after_cab
+	check(("SHOCK STATE: after it he stays seated at the wheel, seen from outside (C75) (%s), the "
+		+ "view's camera back (%s), and DRIVE. "
+		+ "comes %.2f s after the stop (HOLD_SECONDS %.1f)") % [after_seated, after_cab,
+		drive_at - stopped_at, Mission.HOLD_SECONDS], after_seated and after_cab
 		and absf(drive_at - stopped_at - Mission.HOLD_SECONDS) < 0.05)
 	_finish()
 
