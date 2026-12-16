@@ -52,6 +52,22 @@ const STOOPED := 1.3
 const EYE := 1.55
 const STOOPED_EYE := 1.05
 const EYE_RATE := 2.0
+## Crouched (C75, C77; spec §9.2): his walk's share; how far his body drops on bent knees, and how
+## fast; where a guard looks for his chest standing and crouched; the room a standing head needs.
+const CROUCH_PACE := 0.55
+const CROUCHED_DROP := 0.35
+const CROUCHED_RATE := 1.5
+const STANDING_CHEST := 1.2
+const CROUCHED_CHEST := 0.8
+const HEAD_ROOM := Vector3(0.5, 0.5, 0.5)
+## Strength (spec §9.3): its most; spent per second sprinting; back per second walking, and
+## standing still unwatched; winded at or under WINDED_AT, no sprint until BREATH_BACK.
+const STRENGTH := 100.0
+const SPRINT_COST := 18.0
+const REST_GAIN := 12.0
+const STILL_GAIN := 24.0
+const WINDED_AT := 10.0
+const BREATH_BACK := 40.0
 const HANDS_RATE := 4.0
 const ELBOW_OUT := 0.5
 const ELBOW_UP := 0.75
@@ -141,9 +157,21 @@ var stooping: bool = false:
 		if value == stooping:
 			return
 		stooping = value
-		var capsule := _collision.shape as CapsuleShape3D
-		capsule.height = STOOPED if value else STANDING
-		_collision.position.y = capsule.height / 2.0
+		_fit_capsule()
+## Crouched (C75, C77: Left Ctrl held, on foot, not in a clip): slower, his capsule and eyes as when
+## he stoops, his knees bent, no sprint; let go under something low, he stays down until there is
+## room to stand.
+var crouched: bool = false:
+	set(value):
+		if value == crouched:
+			return
+		crouched = value
+		_fit_capsule()
+## His strength (spec §9.3): spent sprinting and on takedowns, back as he rests; `winded` once it
+## runs low. `watched` (the app's) is whether a guard has him in sight: he gets it back slower.
+var strength := STRENGTH
+var winded := false
+var watched := false
 ## The player's view on foot (C75): "third", the spring arm's camera, or "first", at his eyes.
 var view: String = "third"
 var _pivot: Node3D
@@ -199,6 +227,8 @@ var _watch: AnkleWatch
 var _handle_clear: HandleClear
 var _stance: Stance
 var _crouch := 0.0
+var _bend := 0.0
+var _head_query: PhysicsShapeQueryParameters3D
 var _fingers: HandGrip
 var _glide := 0.0
 var _glide_speed := 0.0
@@ -301,6 +331,11 @@ func set_active(value: bool) -> void:
 	set_process(value)
 	_collision.set_deferred("disabled", not value)
 	stooping = false
+	crouched = false
+	_bend = 0.0
+	if value:
+		strength = STRENGTH
+		winded = false
 	_eye = EYE
 	_glide = 0.0
 	_glide_speed = 0.0
@@ -663,7 +698,7 @@ func push_step(motion: Vector3, facing: Vector3, delta: float) -> Vector3:
 	_hold_step(delta)
 	if facing.length_squared() > 0.01:
 		_model.rotation.y = atan2(facing.x, facing.z)
-	_eye = move_toward(_eye, STOOPED_EYE if stooping else EYE, EYE_RATE * delta)
+	_eye = move_toward(_eye, STOOPED_EYE if stooping or crouched else EYE, EYE_RATE * delta)
 	_glide_steps(delta)
 	_crouch_under_roof(delta)
 	return global_position - before
@@ -685,6 +720,7 @@ func pass_through(body: CollisionObject3D, on: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_crouch()
 	if _scripted or pushing or handling:
 		return
 	var direction := Vector3.ZERO
@@ -697,11 +733,15 @@ func _physics_process(delta: float) -> void:
 		direction = _pivot.global_basis * Vector3(movement.x, 0, movement.y)
 		direction.y = 0
 		direction = direction.normalized()
-		if Input.is_action_pressed("sprint") and not aiming and lead_pace <= 0.0:
+		if Input.is_action_pressed("sprint") and not aiming and lead_pace <= 0.0 \
+				and not crouched and not winded:
 			pace = RUN_SPEED
+		elif crouched:
+			pace = WALK_SPEED * CROUCH_PACE
 		if lead_pace > 0.0:
 			pace = lead_pace
 	var moving := direction.length_squared() > 0.1
+	_breathe(delta, moving, pace >= RUN_SPEED)
 	var climbing := _find_stair(direction, moving)
 	_steps.hurry = pace > WALK_SPEED
 	if climbing:
@@ -764,6 +804,8 @@ func _physics_process(delta: float) -> void:
 		_player.speed_scale = lerpf(1.0, _steps.rate(), _steps.influence) if climbing \
 			and moving else (ground_speed / (RUN_SPEED if pace > WALK_SPEED else WALK_SPEED)
 			if moving else 1.0)
+	if not stooping:
+		_eye = move_toward(_eye, STOOPED_EYE if crouched else EYE, EYE_RATE * delta)
 	_glide_steps(delta)
 	_place_feet(direction, moving, delta)
 
@@ -856,10 +898,14 @@ func _walk_frame() -> float:
 	return _player.current_animation_position * StairSteps.FPS
 
 
-## His legs' IK and his soles set where his stair steps put them, his hips lowered with them.
+## His legs' IK and his soles set where his stair steps put them, his hips lowered with them; off
+## a stair, crouched (or rising from it), his knees bent with his feet kept on the floor.
 func _place_feet(direction: Vector3, moving: bool, delta: float) -> void:
 	if not _steps.active():
-		_feet_free()
+		if crouched or _bend > 0.0:
+			_crouch_under_roof(delta)
+		else:
+			_feet_free()
 		return
 	var frame := _walk_frame()
 	var animated := _watch.ankles if _watch.seen else _ankle_points()
@@ -884,29 +930,95 @@ func _place_feet(direction: Vector3, moving: bool, delta: float) -> void:
 
 
 ## Under a low roof, as much lower as his bent back still leaves his head too high
-## (`handle_clear.gd`'s `crouch_wanted`), by bending his knees: his body lowered, his legs' IK
-## keeping his feet where his clip has them on the floor; up again as the roof allows.
+## (`handle_clear.gd`'s `crouch_wanted`), or crouched (CROUCHED_DROP), by bending his knees: his
+## body lowered, his legs' IK keeping his feet where his clip has them on the floor; up again as
+## the roof allows or as he stands.
 func _crouch_under_roof(delta: float) -> void:
 	var wanted := 0.0
 	if _handle_clear.crouch_wanted > -INF:
 		wanted = clampf(_crouch + _handle_clear.crouch_wanted + CROUCH_ROOM, 0.0, CROUCH_MOST)
 	_crouch = move_toward(_crouch, wanted, CROUCH_RATE * delta)
-	_model.position.y = _glide - _crouch
-	_watch.active = _crouch > 0.0
+	_bend = move_toward(_bend, CROUCHED_DROP if crouched else 0.0, CROUCHED_RATE * delta)
+	var down := maxf(_crouch, _bend)
+	_model.position.y = _glide - down
+	_watch.active = down > 0.0
 	if not _watch.active:
 		_watch.seen = false
-	if _crouch <= 0.0 or not _watch.seen:
+	if down <= 0.0 or not _watch.seen:
 		_legs.active = false
 		_legs.influence = 0.0
 		return
 	var facing := _facing()
 	var left := Vector3.UP.cross(facing)
 	for side in range(2):
-		_leg_targets[side].global_position = _watch.ankles[side] + Vector3.UP * _crouch
+		_leg_targets[side].global_position = _watch.ankles[side] + Vector3.UP * down
 		_leg_poles[side].global_position = global_position + facing * KNEE_AHEAD \
 			+ Vector3.UP * KNEE_UP + left * StairSteps.SIDES[side]
 	_legs.active = true
 	_legs.influence = 1.0
+
+
+func _fit_capsule() -> void:
+	if _collision == null:
+		return
+	var capsule := _collision.shape as CapsuleShape3D
+	capsule.height = STOOPED if stooping or crouched else STANDING
+	_collision.position.y = capsule.height / 2.0
+
+
+## Ctrl held on foot, out of any clip, he crouches; let go, he stands once there is room.
+func _update_crouch() -> void:
+	if active and not riding and not _scripted and not pushing and not handling \
+			and Input.is_action_pressed("crouch"):
+		crouched = true
+	elif crouched and _room_to_stand():
+		crouched = false
+
+
+## Whether a standing head fits above him here: nothing in the space from a crouched head's height
+## to a standing one's, his own body and what he passes through left out.
+func _room_to_stand() -> bool:
+	if _head_query == null:
+		var box := BoxShape3D.new()
+		box.size = HEAD_ROOM
+		_head_query = PhysicsShapeQueryParameters3D.new()
+		_head_query.shape = box
+	var skip: Array[RID] = [get_rid()]
+	skip.append_array(_passing)
+	_head_query.exclude = skip
+	_head_query.collision_mask = collision_mask
+	_head_query.transform = Transform3D(Basis.IDENTITY, global_position
+		+ Vector3.UP * (STANDING - HEAD_ROOM.y / 2.0))
+	return get_world_3d().direct_space_state.intersect_shape(_head_query, 1).is_empty()
+
+
+## His strength this tick: spent sprinting, winded at WINDED_AT; else back, faster standing still
+## unwatched; his wind back at BREATH_BACK.
+func _breathe(delta: float, moving: bool, sprinting: bool) -> void:
+	if sprinting and moving:
+		strength = maxf(0.0, strength - SPRINT_COST * delta)
+		if strength <= WINDED_AT:
+			winded = true
+	else:
+		var gain := STILL_GAIN if not moving and not watched else REST_GAIN
+		strength = minf(STRENGTH, strength + gain * delta)
+	if winded and strength >= BREATH_BACK:
+		winded = false
+
+
+## How high above his feet a guard looks for his chest: lower crouched or stooped.
+func chest_height() -> float:
+	return CROUCHED_CHEST if crouched or stooping else STANDING_CHEST
+
+
+## Spends `amount` of his strength if he has it (a takedown); false, and nothing spent, if not.
+func spend_strength(amount: float) -> bool:
+	if strength < amount:
+		return false
+	strength -= amount
+	if strength <= WINDED_AT:
+		winded = true
+	return true
 
 
 func _end_stair() -> void:

@@ -1,0 +1,6 @@
+test_crouch_strength.gd:60:0
+test_escape.gd:60:0
+test_stair.gd:60:0
+test_rear_doors.gd:60:0
+test_hangar.gd:60:0
+test_standoff.gd:60:0

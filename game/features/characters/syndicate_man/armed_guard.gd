@@ -37,6 +37,9 @@ const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 ## The layer a round stops at him on (`handgun.gd`'s STOPS).
 const TARGETS := 16
 const SOLID := 1 | 2
+## Where he looks for a man's chest, above his feet, when the man doesn't say (Ethan does, lower
+## crouched: `chest_height`).
+const CHEST := 1.2
 const EYE := 1.62
 const SHOULDERS := 1.42
 const HEAD_FROM := 1.5
@@ -274,7 +277,7 @@ func _physics_process(delta: float) -> void:
 	state = BRANCHES[tree.winner] if tree.winner >= 0 else "patrol"
 	_aim.set("wanted", 1.0 if state == "attack" else 0.0)
 	if state == "attack" and target != null:
-		var to := target.global_position + Vector3.UP * 1.2 - (global_position
+		var to := target.global_position + Vector3.UP * _chest_of(target) - (global_position
 			+ Vector3.UP * SHOULDERS)
 		_aim.set("pitch", atan2(to.y, Vector2(to.x, to.z).length()))
 
@@ -282,7 +285,11 @@ func _physics_process(delta: float) -> void:
 func _sees_target() -> bool:
 	if target == null or (target_active.is_valid() and not bool(target_active.call())):
 		return false
-	return sees(target.global_position + Vector3.UP * 1.2)
+	return sees(target.global_position + Vector3.UP * _chest_of(target))
+
+
+func _chest_of(who: Node3D) -> float:
+	return float(who.call("chest_height")) if who.has_method("chest_height") else CHEST
 
 
 func _can_shoot() -> bool:

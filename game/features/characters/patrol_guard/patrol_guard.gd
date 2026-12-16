@@ -198,6 +198,11 @@ func facing() -> Vector3:
 	return -global_basis.z
 
 
+## How high above `who`'s feet he looks for his chest: Ethan's own (lower crouched), else CHEST.
+func _chest_of(who: Node3D) -> float:
+	return float(who.call("chest_height")) if who.has_method("chest_height") else CHEST
+
+
 ## Whether he sees `point`: within SIGHT, within HALF_ANGLE of the way he faces, and nothing solid
 ## between his eyes and it (the world, layer 1, or a van, layer 2) but what `exclude` lists.
 func sees(point: Vector3, exclude: Array[RID] = []) -> bool:
@@ -232,7 +237,7 @@ func _perceive(delta: float) -> bool:
 		meter.update(false, INF, 0.0, delta)
 		board["seen"] = false
 		return false
-	var chest := target.global_position + Vector3.UP * CHEST
+	var chest := target.global_position + Vector3.UP * _chest_of(target)
 	var exclude: Array[RID] = []
 	if target is CollisionObject3D:
 		exclude.append((target as CollisionObject3D).get_rid())
