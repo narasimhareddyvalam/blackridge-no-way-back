@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: C1: the shots ["far", "boots", "through_glass", "doors", "camera", "phone", "rise"], the van and two men by the man on the road (true), "BR zero four eight." (true), the camera's light on (true) then out (true), the man gone after (true)
+PASS: C2: then the title screen
+PASS: C3: skipped, the title screen (true), the staging freed (true), the man on the road gone
+PASS: C4: Continue into Mission 2 doesn't play it again (true); the shelter's camera is lit (true)
+PASS: C5: Mission 2 starts without an engine error (0: [])
+CLEANUP RESULT: 5/5 passed; 0 failed
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
