@@ -11,6 +11,7 @@ const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Opening = preload("res://features/missions/night_freight/opening_cutscene.gd")
 const Escape = preload("res://features/missions/the_wrong_cargo/escape.gd")
 const CargoOpening = preload("res://features/missions/the_wrong_cargo/opening_cutscene.gd")
+const FreightOpening = preload("res://features/missions/last_run/opening_cutscene.gd")
 const LastRun = preload("res://features/missions/last_run/last_run.gd")
 const DriveLessons = preload("res://features/ui/driving_hud/drive_lessons.gd")
 const SaveFile = preload("res://shared/save/save_file.gd")
@@ -121,6 +122,7 @@ var _view_held: float = -1.0
 var _hit_cut_left: float = 0.0
 var _lines_token: int = 0
 var _sealing_seen: bool = false
+var _named: String = ""
 
 
 func _ready() -> void:
@@ -306,7 +308,7 @@ func _pick_mission() -> void:
 		_mission = run if later == LastRun.MISSION else cargo
 		_mission.active = true
 		_mission.configure(van, route.handed_on)
-	hud.set_mission(_mission.NAME)
+	hud.set_mission(_mission_name())
 
 
 func _has_progress() -> bool:
@@ -351,6 +353,8 @@ func _begin() -> void:
 			_continue_in_van()
 			if _mission == cargo and cargo.opening_pending:
 				_play_cargo_opening.call_deferred()
+			elif _mission == run and run.opening_pending:
+				_play_freight_opening.call_deferred()
 		else:
 			_begin_on_foot()
 			_play_opening.call_deferred()
@@ -367,12 +371,28 @@ func _play_opening() -> void:
 
 
 func _opening_done(_skipped: bool) -> void:
+	if _mission == run and run.opening_pending:
+		run.opening_played()
+		return
 	if _mission == cargo and cargo.opening_pending:
 		cargo.opening_played()
 		hud.show_text_message(WrongCargo.DISPATCHER, WrongCargo.DISPATCH)
 		return
 	if _mission == route and not van.occupied:
 		_audio.play_music()
+
+
+## The mission's name as the player meets it (C71: Last Run's code plays as Dead Freight first).
+func _mission_name() -> String:
+	return String(_mission.call("mission_name")) if _mission.has_method("mission_name") \
+		else String(_mission.NAME)
+
+
+## Mission 3's opening (C71: Dead Freight), once, when its start is continued from Mission 2's end.
+func _play_freight_opening() -> void:
+	if cutscene == null or bool(cutscene.get("playing")):
+		return
+	cutscene.call("play", FreightOpening.shots(van), hud, driver, van.get_camera())
 
 
 ## Mission 2's opening (step 8), once, when its start is continued from Mission 1's end.
@@ -673,7 +693,7 @@ func _set_paused(value: bool) -> void:
 	get_tree().paused = value
 	van.input_enabled = not value
 	if value:
-		hud.show_pause(_mission.NAME, _next_checkpoint(), _last_saved())
+		hud.show_pause(_mission_name(), _next_checkpoint(), _last_saved())
 	else:
 		hud.set_menu(false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if value else Input.MOUSE_MODE_CAPTURED
@@ -682,7 +702,7 @@ func _set_paused(value: bool) -> void:
 func _continue_place() -> String:
 	if not _has_progress():
 		return ""
-	return "%s · %s" % [_mission.NAME, _last_place()]
+	return "%s · %s" % [_mission_name(), _last_place()]
 
 
 func _last_place() -> String:
@@ -1082,6 +1102,9 @@ func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
 	_follow_seal_scene()
+	if _mission == run and _mission_name() != _named:
+		_named = _mission_name()
+		hud.set_mission(_named)
 	if _mission == cargo and cargo.call("radio_due") and not route.phone_call.active:
 		cargo.call("radio_played")
 		_lines_token += 1

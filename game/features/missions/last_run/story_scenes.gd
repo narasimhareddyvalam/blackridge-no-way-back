@@ -137,6 +137,9 @@ static func confrontation(maya_at: Vector3, ethan_at: Vector3, van_at: Vector3) 
 		{"name": "confrontation_days", "seconds": 4.0, "black": true,
 			"card": ["TWO DAYS LATER", "BLACKRIDGE"], "from": _look(van_at + Vector3.UP * 4.0,
 			van_at), "to": _look(van_at + Vector3.UP * 4.0, van_at)},
+		{"name": "confrontation_title", "seconds": 5.0, "black": true, "hold": 3.0,
+			"full_card": ["LAST RUN", "MISSION FOUR"], "from": _look(van_at + Vector3.UP * 4.0,
+			van_at), "to": _look(van_at + Vector3.UP * 4.0, van_at)},
 	]
 
 

@@ -109,6 +109,9 @@ const STOPPED := 0.4
 
 const MISSION := "last_run"
 const NAME := "Last Run"
+## Mission 3 (C71): Last Run's code plays as two missions; this one until the confrontation at the
+## depot has played.
+const DEAD_FREIGHT := "Dead Freight"
 const PLACES: Array[String] = ["The freight depot", "Away from the waterfront", "The viewpoint",
 	"The airfield gate", "The hangar"]
 const NEXT: Array[String] = ["The waterfront", "The viewpoint", "The airfield", "The hangar",
@@ -879,3 +882,17 @@ func _update_objective() -> void:
 	if title + detail != _shown:
 		_shown = title + detail
 		objective_changed.emit(title, detail)
+
+
+## The mission's name as the player meets it (C71): Dead Freight until the confrontation at the
+## depot has played, Last Run after it.
+func mission_name() -> String:
+	if stage == 0 or (stage == 1 and story in ["", "depot", "confrontation"]):
+		return DEAD_FREIGHT
+	return NAME
+
+
+## Dead Freight's opening played (C71): the save no longer asks for it.
+func opening_played() -> void:
+	opening_pending = false
+	checkpoint_reached.emit(start_progress())
