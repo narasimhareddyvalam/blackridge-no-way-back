@@ -65,12 +65,22 @@ func _run() -> void:
 		== "E  Find what's buzzing", "P3a: days later, in the cab, FIND WHAT'S BUZZING: the phone "
 		+ "Maya left under the seat (C74) (%s)" % _objective())
 	await _press("interact")
-	await _frames(10)
+	var heard_memo: Array[String] = []
+	var waited := 0.0
+	while waited < 40.0 and not String(_hud.call("document_text")).contains("SENT FROM"):
+		var said := String(_hud.call("subtitle"))
+		if not said.is_empty() and (heard_memo.is_empty() or heard_memo[-1] != said):
+			heard_memo.append(said)
+		await physics_frame
+		waited += 1.0 / 60.0
 	var words := String(_hud.call("document_text"))
-	_check(words.contains("ADRIAN") and words.contains("No.") and words.contains("They saw you")
+	var offer := heard_memo.any(func(line: String) -> bool: return line.begins_with("ADRIAN:"))
+	_check(offer and heard_memo.has("MAYA: No.") and words.contains("They saw you")
 		and words.contains("BERTH 2 FLOODS") and words.contains("Hi, Uncle Ethan"), ("P3: E opens "
-		+ "Maya's phone (C74): Adrian's offer and her refusal, the warnings she sent him in "
-		+ "Mission 2, the wharf's lighting log, Lily's video (%s)") % words.replace("\n", " | "))
+		+ "Maya's phone (C74): her memo plays, Adrian's offer and her refusal (re-pinned: played "
+		+ "line by line, C78), then the warnings she sent him in Mission 2, the wharf's lighting "
+		+ "log, Lily's video (%s)") % words.replace("\n", " | "))
+	await _frames(150)
 	await _press("interact")
 	await _frames(20)
 	var view: Vector3 = _run_mission.get("viewpoint_meeting")
