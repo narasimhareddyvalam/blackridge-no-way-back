@@ -188,8 +188,8 @@ func _step() -> void:
 			_park(OUT_OF_THE_GATE, "out through the compound's gate")
 			await _wait(2.0)
 		"LOSE THEM":
-			_park(Transform3D(Basis.IDENTITY, HILL_VIEWPOINT + Vector3.UP * 0.1),
-				"up the hill road to the viewpoint, the SUVs lost behind")
+			_park(_viewpoint_edge(), "west and up the hill road to the viewpoint, onto its "
+				+ "widened bend, the SUVs behind")
 			await _wait(2.0)
 		"GO DARK":
 			var presses := 0
@@ -197,6 +197,7 @@ func _step() -> void:
 				await _press("headlights")
 				presses += 1
 			_note("BOT: switches the lights off (L, %d presses)" % presses)
+			_chase_past()
 			await _wait(4.0)
 		"PULL OVER AT THE BUS STOP":
 			var road: RefCounted = _world.get("road")
@@ -646,3 +647,27 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(0)
+
+
+## The viewpoint's widened bend, 4 m off the road's middle (out of a passing SUV's lane), facing
+## down the road.
+func _viewpoint_edge() -> Transform3D:
+	var points: PackedVector3Array = (_world.get("road") as RefCounted).points
+	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
+	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)
+
+
+## The chase reaching the dark viewpoint (placed, as the bot can't drive the whole climb): the
+## first SUV out at the gas station, the second coming down from 80 m above, past the van.
+func _chase_past() -> void:
+	var chasers: Array = (_app.get("cargo") as Node).get("pursuers")
+	if chasers.size() < 2:
+		return
+	(chasers[0] as Node).set("out", true)
+	var tail := chasers[1] as Node
+	tail.set("_joining", false)
+	tail.set("_dir", -1)
+	tail.set("distance", 444.0 * 2.0)
+	tail.set("speed", 15.0)
+	_note("BOT: the first SUV spun out at the gas station; the second comes down the hill road "
+		+ "past the dark viewpoint (placed)")
