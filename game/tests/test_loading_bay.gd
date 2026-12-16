@@ -211,9 +211,10 @@ func _check_reload() -> void:
 	var white := (_van.get_node("VanPresentation").call("paint") as Color).is_equal_approx(
 		Color.WHITE)
 	_check(rear.z - BUMPERS <= DOCKED_WITHIN + 0.05 and absf(rear.x - DOOR) < 0.1
-		and bool(_van.get("rear_doors_open")) and white and bool(_van.get("sealed"))
+		and bool(_van.get("rear_doors_open")) and white and not bool(_van.get("sealed"))
 		and bool(_compound.call("gate_shut")) and _objective().begins_with("HAND IN YOUR KEYS"),
-		"L5: reloaded at stage 3: his own van, white and sealed (C73: no swap), docked at door 3 "
+		"L5: reloaded at stage 3: his own van, white (C73: no swap), its seal cut at the door (the "
+		+ "Plan B review's C1), docked at door 3 "
 		+ "(%.3f m), its doors open, the gate shut, HAND IN YOUR KEYS" % (rear.z - BUMPERS))
 
 

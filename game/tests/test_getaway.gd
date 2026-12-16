@@ -47,8 +47,8 @@ func _run() -> void:
 	var white := (_van.get_node("VanPresentation").call("paint") as Color).is_equal_approx(
 		Color.WHITE)
 	_check(_objective() == "LOSE THEM" and bool(_van.get("occupied")) and white
-		and bool(_van.get("sealed")), ("G1: out of the compound, in his van, white and sealed: "
-		+ "LOSE THEM (%s)") % _objective())
+		and not bool(_van.get("sealed")), ("G1: out of the compound, in his van, white, its seal "
+		+ "cut at the warehouse's door (the Plan B review's C1): LOSE THEM (%s)") % _objective())
 	_van.call("recover", Transform3D(Basis.IDENTITY, VIEWPOINT + Vector3.UP * 0.1))
 	_van.set("headlights_on", true)
 	await _frames(20)

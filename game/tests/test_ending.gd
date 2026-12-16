@@ -144,9 +144,11 @@ func _check_home() -> void:
 	var title_at := -1.0
 	var title_before_black := false
 	var clock := 0.0
-	while bool(epilogue.get("playing")) and clock < 140.0:
+	while is_instance_valid(epilogue) and bool(epilogue.get("playing")) and clock < 140.0:
 		await physics_frame
 		clock += 1.0 / 60.0
+		if not is_instance_valid(epilogue):
+			break
 		for text: String in epilogue.call("texts_now"):
 			if not shown.has(text):
 				shown.append(text)
