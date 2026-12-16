@@ -87,6 +87,16 @@ const RADIO_LINES: Array = [
 	["RADIO", "A local man hasn't been seen since Thursday night, near the bus shelter on the Hill Road."],
 	["RADIO", "His family say it isn't like him. Anyone who drove the Hill Road that night is asked to call."],
 ]
+## Mission 2's end (C72, C73): lose them up the switchbacks, go dark at the viewpoint's pull-off
+## (Mission 1's target there), then over the pass to the crossing's shelter, where the poster is.
+## The poster's words are a draft for the author (C03); the son is not named.
+const VIEWPOINT := Vector3(458.48, 43.6, -114.17)
+const VIEWPOINT_NEAR := 25.0
+const LOSING_NEAR := 70.0
+const SHELTER_NEAR := 12.0
+const POSTER := "MISSING\n\nHAVE YOU SEEN HIM?\n\nLast seen Thursday night\nnear the bus shelter " \
+	+ "on the Hill Road.\n\nHe takes the night bus home.\nHe is someone's son.\n\nPlease call " \
+	+ "(360) 555-0172\n- his father"
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
 const SEAL_CHECK := "BOLT SEAL CHECK\n\nBolt ............ %s\nCap ............. %s\n" \
@@ -119,6 +129,10 @@ var _shown := ""
 var _title := ""
 var _seal_checked := false
 var _radio_played := false
+## The crossing's shelter, where the poster is (the app gives it); dark at the viewpoint; read.
+var shelter := Vector3.INF
+var _dark := false
+var poster_read := false
 ## Whether the bill of lading has been read (step 3); false only once the seal is checked live.
 var _hand_when_shut := false
 
@@ -179,6 +193,8 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 
 
 func wants_interact() -> bool:
+	if active and stage == 4 and _dark and not poster_read:
+		return _at_shelter()
 	if active and stage == 2 and compound != null:
 		return bool(compound.call("vehicle_at_window")) and bool(compound.call("gate_shut")) \
 			and not bool(compound.call("checking"))
@@ -192,6 +208,11 @@ func wants_interact() -> bool:
 
 
 func interact() -> String:
+	if stage == 4:
+		poster_read = true
+		paper_shown.emit(POSTER)
+		_update_objective()
+		return ""
 	if absf(float(vehicle.get("speed"))) > 0.3:
 		return "Stop at the line first."
 	if stage == 1:
@@ -209,6 +230,8 @@ func interact() -> String:
 
 ## What E does at a gate from the driver's seat, for the key prompt (#358).
 func interact_label() -> String:
+	if stage == 4:
+		return "Look at the poster"
 	return "Key in the gate code" if stage == 1 else "Hand over the run sheet"
 
 
@@ -580,9 +603,34 @@ func _to_the_end() -> float:
 
 ## Stopped where the hill road begins (step 7): Mission 3's start saved (#359, its opening to
 ## play), and the end as Mission 1's, a quiet beat in the cab with no title (C04).
+## Stage 4's objectives (C72, C73; their words drafts for the author).
+func _losing_them() -> Array[String]:
+	if poster_read:
+		return ["", ""]
+	if _dark:
+		if _at_shelter():
+			return ["LOOK AT THE POSTER", "Press E."]
+		return ["PULL OVER AT THE BUS STOP", "Over the pass and down to the crossing's shelter."]
+	if vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR:
+		return ["GO DARK", "Pull into the viewpoint and switch your lights off (L)."]
+	return ["LOSE THEM", "East on the valley road to the Hill Road, and up the switchbacks."]
+
+
+func _at_shelter() -> bool:
+	return shelter != Vector3.INF and bool(vehicle.get("occupied")) \
+		and absf(float(vehicle.get("speed"))) < STOPPED \
+		and vehicle.global_position.distance_to(shelter) < SHELTER_NEAR
+
+
+func _follow_the_end() -> void:
+	if not _dark and vehicle.global_position.distance_to(VIEWPOINT) < VIEWPOINT_NEAR \
+			and absf(float(vehicle.get("speed"))) < STOPPED and not bool(vehicle.get("headlights_on")):
+		_dark = true
+
+
 func _check_end() -> void:
-	if _completed or not bool(vehicle.get("occupied")) or _to_the_end() > END_STOP \
-			or absf(float(vehicle.get("speed"))) > STOPPED:
+	_follow_the_end()
+	if _completed or not poster_read:
 		return
 	_completed = true
 	var next := LastRun.start_progress()
@@ -686,12 +734,9 @@ func _update_objective() -> void:
 		title = words[0]
 		detail = words[1]
 	if stage == 4:
-		title = "DRIVE OUT"
-		detail = "Out of the yard and west on the valley road, past the depot, then up the " \
-			+ "hill road."
-		if _to_the_end() < END_NEAR:
-			title = "PULL OVER"
-			detail = "Pull onto the verge here and stop."
+		var words := _losing_them()
+		title = words[0]
+		detail = words[1]
 	if stage == 0 and shed != null:
 		if shed.vehicle_through():
 			var bay := _bay()

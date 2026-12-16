@@ -167,6 +167,7 @@ func _ready() -> void:
 	cargo.escape_caught.connect(_caught_escaping)
 	cargo.drive_completed.connect(_drive_completed)
 	cargo.road_end = world.road_points[WrongCargo.END_SAMPLE]
+	cargo.shelter = (world.crossing.get_node("Shelter") as Node3D).global_position
 	cargo.text_received.connect(hud.show_text_message)
 	cargo.shed = world.transfer_shed
 	cargo.yard = world.container_yard
