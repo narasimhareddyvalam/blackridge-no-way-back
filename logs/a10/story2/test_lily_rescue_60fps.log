@@ -6,7 +6,7 @@ PASS: L2: after the fade he is at the wheel with Lily aboard, no hand held, GET 
 PASS: L3: in the van Lily asks if he's really her uncle
 PASS: L4: stopped at the service gate, the gate scene begins, Ethan out, Lily already in Maya's car, not walking (story gate_scene)
 LILY RESCUE RESULT: 5/5 passed; 0 failed
-WARNING: 32 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 5 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)

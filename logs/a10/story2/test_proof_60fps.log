@@ -7,8 +7,4 @@ PASS: P3: E opens Maya's phone (C74): Adrian's offer and her refusal, the warnin
 PASS: P4: MEET MAYA AT THE VIEWPOINT (MEET MAYA AT THE VIEWPOINT), Maya there
 PASS: P5: at the viewpoint the reconciliation ( | MAYA: I'm not asking you to forgive me. | MAYA: I thought about saying yes. I need you to know that. | ETHAN: I heard. | ETHAN: I heard you say no, too. | ETHAN: I forgive you. But I can't just trust you like I did. | MAYA: I know. | MAYA: He knows I turned. He's taking Lily tonight. A private plane, from the airfield. | ETHAN: Then we bring her home. | MAYA: Bring her home. And come home yourself.); stage 2 saved; INTERCEPT THE CONVOY (INTERCEPT THE CONVOY)
 PROOF RESULT: 6/6 passed; 0 failed
-WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
-   at: cleanup (core/object/object.cpp:2536)
-ERROR: 5 resources still in use at exit (run with --verbose for details).
-   at: clear (core/io/resource.cpp:822)
-ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

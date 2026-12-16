@@ -1,5 +1,34 @@
 # HANDOFF.md
 
+**Continued 2026-12-16, 00:15-00:47 (the author: "keep going, finish missions 3 and 4"; stopped at
+8% battery, never plugged in): Plan B part 2 built** (`docs/superpowers/plans/2026-12-16-rework-b2-missions-three-four.md`):
+- **Two missions from Last Run's code:** Dead Freight, then Last Run (`mission_name()`; the save id
+  stays `last_run`). Dead Freight's opening card plays; LAST RUN / MISSION FOUR follows TWO DAYS
+  LATER.
+- **Dead Freight's gas station start:**
+  - FILL UP, then PAY INSIDE;
+  - the dispatcher's threat (berth 2, 01:40) and the video as a document;
+  - CALL THE NUMBER ON THE POSTER: the father answers, Ethan can't speak;
+  - then Maya's "Whatever they want, do it. Please." and the drive to the waterfront.
+- **Last Run opens on Maya's phone** (FIND WHAT'S BUZZING): her memo with C69's lines, the
+  Mission 2 warnings she sent, the wharf's lighting log, Lily's video.
+- **Lily without hand-holding:** a kneel at the office door, then a cut to the van with Lily
+  aboard (hidden), GET LILY OUT to the service gate; she is already in Maya's car, with no walk.
+- **The ending played:** CALL HIM (T): "It was me."; PUT THE GUN DOWN (E); then the reunion.
+- **Results:**
+  - new tests: four missions 3/3, gas station 6/6, ending call 4/4, Lily rescue 5/5;
+  - re-pins in their own commits: test_last_run, test_ambush, test_waterfront, test_proof,
+    test_ending, test_rescue (R2 and R3 retired);
+  - **every suite: 125 runs, all exit 0 with 0 failures, art check 0 failures
+    (`logs/a10/story2/suites/SUMMARY.txt`, revision b1128cb).**
+- **Stand-ins until later plans:**
+  - Maya still hands over the rifle at the service gate (Plan C's takedown replaces it);
+  - the phone video is a document, and the kneel and the police are lines and cuts (Plan D);
+  - Lily is hidden in the van, not seated;
+  - the cut into the van after the kneel has no fade.
+- **Next:** Plan C (set pieces), Plan D (cinematic cutscenes), Plan E (life, dawn, the epilogue
+  drive), the GPU regression.
+
 **This run (2026-12-15/16 night, the story, camera and cinematics rework; C71-C77; the author
 asleep, building under C77; it stopped at 00:05 with the Mac's battery at 18%, never plugged in):**
 - **Decided and written:**
