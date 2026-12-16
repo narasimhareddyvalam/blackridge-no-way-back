@@ -34,11 +34,26 @@ func _run() -> void:
 	_app.call("_begin")
 	await _frames(20)
 	var van := _app.get_node("FreightVan") as CharacterBody3D
-	var points: PackedVector3Array = _app.get_node("IndustrialLoop").get("road_points")
-	var end := points[990]
-	var along := (points[986] - points[994]).normalized()
-	van.call("recover", Transform3D(Basis.looking_at(along, Vector3.UP), end + Vector3.UP * 0.1))
+	(_app.get("cargo") as Node).set("_dark", true)
+	var crossing := _app.get_node("IndustrialLoop").get("crossing") as Node3D
+	var road: RefCounted = _app.get_node("IndustrialLoop").get("road")
+	var points: PackedVector3Array = road.points
+	var at_index := int(crossing.get("index")) - 5
+	var basis := Basis(Vector3.UP, road.call("heading_at", at_index))
+	van.call("recover", Transform3D(basis, points[at_index] + basis.x + Vector3.UP * 0.1))
+	Input.action_press("handbrake")
+	await _frames(30)
+	var event := InputEventAction.new()
+	event.action = "interact"
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventAction.new()
+	event.action = "interact"
+	event.pressed = false
+	Input.parse_input_event(event)
 	await _frames(40)
+	Input.action_release("handbrake")
 	var saved := ConfigFile.new()
 	saved.load(_scratch)
 	_check(saved.get_value("save", "version", 0) == 2 and saved.get_value("save", "mission", "")
