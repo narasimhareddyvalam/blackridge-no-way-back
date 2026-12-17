@@ -105,6 +105,8 @@ const MAYA_HANGAR := "Not in the cars? Then he's kept her at the hangar, in the 
 ## east road (RETRY_POSE), the race again once it comes within AT_JUNCTION.
 const JUNCTION := Vector3(726.0, 0.0, 151.7)
 const AT_JUNCTION := 56.0
+## The train's moment (spec §6.4), seconds.
+const TRAIN_MOMENT := 2.5
 const AT_SERVICE := 9.0
 const RETRY_POSE := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(666.0, 0.1, 151.7))
 ## The train reaches the coastal crossing T_COASTAL after the race begins; its consist and seed.
@@ -243,6 +245,8 @@ var ambush: Node
 var play_cutscene: Callable
 ## The app's (rework Plan E part 1): plays a moment inside play, a one-shot shot (spec §7.4).
 var play_moment: Callable
+## The app's: whether one of the moments is playing (the ambush's men hold still for it).
+var moment_playing: Callable
 ## The moments played since this load, each once (a retry doesn't replay them).
 var _moments := {}
 ## The app's: keeps the screen black when the next scene ends (the hangar office's fade, so no frame
@@ -412,6 +416,8 @@ func _ensure_ambush() -> void:
 		ambush.set("play_cutscene", play_cutscene)
 		ambush.set("play_moment", func(shot: Dictionary) -> void: _moment("floodlights", shot))
 		ambush.set("cutscene_playing", cutscene_playing)
+		ambush.set("moment_playing", func() -> bool: return moment_playing.is_valid() \
+			and bool(moment_playing.call()))
 		ambush.call("setup", vehicle, driver, waterfront, encounter.get("handgun"))
 		ambush.call("reset")
 	elif ambush != null:
@@ -1011,10 +1017,12 @@ func _start_race() -> void:
 
 
 ## Each tick of the race: any of the van's body (its corners, sides, front and back) within the
-## train's is a crash; the train halts there, before it can shove the van along the line.
+## train's is a crash; the train halts there, before it can shove the van along the line. The
+## train's moment waits until he is over the line, the train still across the coastal crossing
+## and the van's way clear for the shot, never in the race's deciding seconds.
 func _race_rules() -> void:
-	if not _moments.has("train") and train != null and port_line != null and float(train.get(
-			"front_along")) >= float(port_line.call("along_of", JUNCTION.x)):
+	if not _moments.has("train") and story == "block" and _train_on_coastal() \
+			and bool(vehicle.call("clear_ahead", TRAIN_MOMENT)):
 		_moment("train", _train_shot())
 	if train == null:
 		return
@@ -1030,6 +1038,14 @@ func _race_rules() -> void:
 				train.call("halt")
 				_failed("The train.")
 				return
+
+
+## Whether the train is across the coastal crossing now, between him and the convoy.
+func _train_on_coastal() -> bool:
+	if train == null or port_line == null:
+		return false
+	var crossing := Vector3(JUNCTION.x, 0.0, float(port_line.get("LINE_Z")))
+	return bool(train.call("occupies", crossing, 0.0))
 
 
 ## The roadblock's men (step 7), built once, out of sight until the convoy stops short there.
@@ -1148,8 +1164,9 @@ func _train_shot() -> Dictionary:
 	var crossing := Vector3(JUNCTION.x, 0.0, float(port_line.get("LINE_Z")))
 	var eye := crossing + Vector3(-3.2, 1.15, -7.0)
 	var at := crossing + Vector3(0.8, 1.6, 10.0)
-	return {"name": "the_train", "seconds": 2.5, "fov": Vector2(50.0, 46.0), "exposure": 1.3,
-		"gamma": 0.8, "from": _view(eye, at), "to": _view(eye + Vector3(0.3, 0.05, 0.4), at)}
+	return {"name": "the_train", "seconds": TRAIN_MOMENT, "fov": Vector2(50.0, 46.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _view(eye, at),
+		"to": _view(eye + Vector3(0.3, 0.05, 0.4), at)}
 
 
 ## "Across the flats, the plane's propeller spins up" (spec §6.4): a long lens from over the

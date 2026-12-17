@@ -80,10 +80,13 @@ var play_cutscene: Callable
 ## Plays a moment inside play (the mission's, once since its load; rework Plan E part 1).
 var play_moment: Callable
 var cutscene_playing: Callable
+## Whether one of the moments is playing (the app's, through the mission).
+var moment_playing: Callable
 var _clock := 0.0
 var _events := 0
 var _floods_out := 0
 var _in_van := 0.0
+var _held := false
 var _shot_player: AudioStreamPlayer3D
 var _glass_player: AudioStreamPlayer3D
 var _flash: OmniLight3D
@@ -139,6 +142,7 @@ func reset() -> void:
 	_events = 0
 	_floods_out = 0
 	_in_van = 0.0
+	_hold(false)
 	suvs[0].call("place", SUV_A)
 	suvs[1].call("place", SUV_B)
 	for suv in suvs:
@@ -156,6 +160,7 @@ func retry() -> void:
 	phone_read = false
 	_floods_out = 0
 	_in_van = 0.0
+	_hold(false)
 	waterfront.call("light_all")
 	fight.call("reset")
 	gun.set("armed", false)
@@ -203,6 +208,7 @@ func _spring() -> void:
 	_clock = 0.0
 	_events = 0
 	_floods_out = 0
+	_hold(false)
 	waterfront.call("light_all")
 	fight.call("reset")
 	fight.call("set_running", false)
@@ -278,13 +284,15 @@ func _play(delta: float) -> void:
 		if _floods_out == count:
 			for man: Node3D in fight.get("guards"):
 				man.set("sight_reach", DARK_SIGHT)
-	if phase != "out" and bool(vehicle.get("occupied")) and bool(fight.call("any_up")):
-		_in_van += delta
-		if _in_van >= STAY_IN_VAN:
-			_caught()
-			return
-	else:
-		_in_van = 0.0
+	_hold(moment_playing.is_valid() and bool(moment_playing.call()))
+	if not _held:
+		if phase != "out" and bool(vehicle.get("occupied")) and bool(fight.call("any_up")):
+			_in_van += delta
+			if _in_van >= STAY_IN_VAN:
+				_caught()
+				return
+		else:
+			_in_van = 0.0
 	match phase:
 		"cover", "takedown":
 			for man: Node3D in fight.get("guards"):
@@ -303,6 +311,15 @@ func _play(delta: float) -> void:
 				escaped = true
 				fight.call("set_running", false)
 				escaped_now.emit()
+
+
+## A moment inside play (spec §7.4: on foot it plays while he is still): the men hold where they
+## stand, no step and no shot, and so does his time in the van, until it ends; the floodlights die
+## on, as the shot shows.
+func _hold(on: bool) -> void:
+	if on != _held:
+		_held = on
+		fight.call("hold", on)
 
 
 func _caught() -> void:

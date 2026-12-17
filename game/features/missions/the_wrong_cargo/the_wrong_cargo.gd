@@ -132,6 +132,11 @@ const UPSTAIRS := 4.32
 const CLOSER_AFTER := 1.5
 ## How far inside the gate the van is when the gate's moment plays (rework Plan E part 1).
 const GATE_MOMENT_FROM := 6.0
+## The gate's moment: how far off straight out the van may head, degrees; its length and the
+## spin's, seconds.
+const GATE_LINED_UP := 30.0
+const GATE_MOMENT := 2.0
+const SPIN_MOMENT := 2.0
 const KEY_NEAR := 1.8
 const WAIT_SECONDS := 6.0
 const WARNING_SENDER := "UNKNOWN NUMBER"
@@ -931,10 +936,7 @@ func _follow_door_three(delta: float) -> void:
 				and OFFICE_FLOOR.has_point(Vector2(at.x, at.z)):
 			_upstairs = true
 	if keys_taken and bool(vehicle.get("occupied")) and not _moments.has("gate") \
-			and absf(float(vehicle.get("speed"))) > 1.0 and (bool(compound.call("gate_open"))
-			or bool(compound.call("gate_opening"))) and vehicle.global_position.z > float(
-			compound.GATE_Z) - GATE_MOMENT_FROM and vehicle.global_position.z < float(
-			compound.GATE_Z):
+			and _bursting_out():
 		_moment("gate", _gate_shot())
 	if keys_taken and bool(vehicle.get("occupied")):
 		if not _gate_texted:
@@ -951,6 +953,19 @@ func boarding_blocked(at: Vector3) -> bool:
 	return active and stage == 3 and WAREHOUSE.has_point(Vector2(at.x, at.z)) and at.y > 0.6
 
 
+## Whether the van is going out through the opening gate (spec §6.2's moment): within
+## GATE_MOMENT_FROM of it, between its posts and lined up through it, rolling forward, and its
+## way clear for the shot.
+func _bursting_out() -> bool:
+	var at := vehicle.global_position
+	var gate_z := float(compound.GATE_Z)
+	return (float(vehicle.get("speed")) > 1.0 and (bool(compound.call("gate_open"))
+		or bool(compound.call("gate_opening"))) and at.z > gate_z - GATE_MOMENT_FROM
+		and at.z < gate_z and absf(at.x - float(compound.GATE_X)) < float(compound.GATE_WIDE)
+		/ 2.0 and -vehicle.global_basis.z.z > cos(deg_to_rad(GATE_LINED_UP))
+		and bool(vehicle.call("clear_ahead", GATE_MOMENT)))
+
+
 ## A moment (spec §7.4), once since this load.
 func _moment(key: String, shot: Dictionary) -> void:
 	if _moments.has(key) or not play_moment.is_valid():
@@ -963,19 +978,21 @@ func _moment(key: String, shot: Dictionary) -> void:
 func _gate_shot() -> Dictionary:
 	var gate := Vector3(float(compound.GATE_X), 0.0, float(compound.GATE_Z))
 	var eye := gate + Vector3(3.5, 0.6, 7.0)
-	return {"name": "the_gate", "seconds": 2.0, "fov": Vector2(44.0, 50.0), "exposure": 1.3,
+	return {"name": "the_gate", "seconds": GATE_MOMENT, "fov": Vector2(44.0, 50.0), "exposure": 1.3,
 		"gamma": 0.8, "from": _view(eye, gate + Vector3(0.0, 1.4, -2.0)),
 		"to": _view(eye, gate + Vector3(0.0, 1.2, 3.0))}
 
 
 ## "An SUV spins out on the wet road at the gas station" (spec §6.2): from beside the road, the SUV
-## turning on the wet asphalt.
+## turning on the wet asphalt, from its side away from the van so the van never stands between.
 func _spin_shot(suv: Node3D) -> Dictionary:
 	var at := suv.global_position
 	var across := suv.global_basis.x
 	across.y = 0.0
+	if across.dot(vehicle.global_position - at) > 0.0:
+		across = -across
 	var eye := at + across.normalized() * 9.0 + Vector3.UP * 1.6
-	return {"name": "the_spin", "seconds": 2.0, "fov": Vector2(42.0, 38.0), "exposure": 1.3,
+	return {"name": "the_spin", "seconds": SPIN_MOMENT, "fov": Vector2(42.0, 38.0), "exposure": 1.3,
 		"gamma": 0.8, "from": _view(eye, at + Vector3.UP * 0.6),
 		"to": _view(eye, at + Vector3.UP * 0.5)}
 
@@ -1223,7 +1240,8 @@ func _follow_chase(delta: float) -> void:
 	if pursuers.is_empty():
 		return
 	var lead: Node = pursuers[0]
-	if not _moments.has("spin") and is_instance_valid(lead) and bool(lead.call("spinning")):
+	if not _moments.has("spin") and is_instance_valid(lead) and bool(lead.call("spinning")) \
+			and bool(vehicle.call("clear_ahead", SPIN_MOMENT)):
 		_moment("spin", _spin_shot(lead.get("suv") as Node3D))
 	if _dark:
 		_lost_for += delta

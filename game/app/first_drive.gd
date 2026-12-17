@@ -112,6 +112,8 @@ var _hint_time: float = 0.0
 var _begun: bool = false
 var _boarding: bool = false
 var _boarding_token: int = 0
+## Whether one of the missions' moments is playing (rework Plan E), not a scene of their own.
+var _moment_on: bool = false
 var _awaiting_van: bool = false
 var _route_title: String = ""
 var _route_detail: String = ""
@@ -249,6 +251,7 @@ func _ready() -> void:
 		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
 	run.play_moment = play_moment
+	run.moment_playing = func() -> bool: return _moment_on
 	cargo.play_moment = play_moment
 	run.cover_after_cutscene = func() -> void:
 		cutscene.connect("finished", func(_skipped: bool) -> void: hud.cover(),
@@ -355,6 +358,7 @@ func _has_progress() -> bool:
 func _reset_session() -> void:
 	route.phone_call.stop()
 	van.holding_line = false
+	_moment_on = false
 	_ending_token += 1
 	_ending = false
 	_ended = false
@@ -945,22 +949,37 @@ func _stand_ethan(at: Vector3, toward: Vector3) -> void:
 ## A moment inside play (spec §7.4, rework Plan E part 1): one short shot through the director; at
 ## the wheel the van holds its line for it, and control is back the moment it ends (played or
 ## skipped); never over another scene, the ending, or a session's reset. Over a page he is reading
-## (the decoy's second boot), it waits until the page is closed, MOMENT_WAIT at most, so the E that
-## closes the page doesn't skip it.
+## (the decoy's second boot), or while he gets in or out of the van, it waits until that is done,
+## MOMENT_WAIT at most, so the E that closes the page doesn't skip it and play's camera is his.
 func play_moment(shot: Dictionary) -> void:
 	var token := _ending_token
 	var waited := 0.0
-	while hud.document_visible() and waited < MOMENT_WAIT:
+	while (hud.document_visible() or _boarding) and waited < MOMENT_WAIT:
 		await get_tree().process_frame
 		waited += get_process_delta_time()
-	if token != _ending_token or hud.document_visible():
+	if token != _ending_token or hud.document_visible() or _boarding:
 		return
 	if cutscene == null or bool(cutscene.get("playing")) or _ending or _ended:
 		return
 	van.holding_line = van.occupied
-	cutscene.connect("finished", func(_skipped: bool) -> void: van.holding_line = false,
-		CONNECT_ONE_SHOT)
+	_moment_on = true
+	if not cutscene.is_connected("finished", _moment_over):
+		cutscene.connect("finished", _moment_over, CONNECT_ONE_SHOT)
 	cutscene.call("play", [shot], hud, driver, _play_camera())
+
+
+func _moment_over(_skipped: bool) -> void:
+	van.holding_line = false
+	_moment_on = false
+
+
+## A moment cut short where Ethan is put somewhere else (a retry, a scene), so play's camera and
+## the van's line come back before he is moved.
+func _end_moment() -> void:
+	if _moment_on and bool(cutscene.get("playing")):
+		cutscene.call("skip")
+	_moment_on = false
+	van.holding_line = false
 
 
 ## Back in the van after a scene.
@@ -1266,6 +1285,7 @@ func _board_van() -> void:
 
 
 func _cancel_boarding() -> void:
+	_end_moment()
 	_boarding_token += 1
 	_boarding = false
 	driver.grip(Vector3.ZERO, Vector3.ZERO, 0.0)

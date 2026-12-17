@@ -115,6 +115,15 @@ func set_running(on: bool) -> void:
 		_aim(false)
 
 
+## A moment inside play (the ambush's): the men on the field hold where they stand, no step and
+## no shot, until it ends.
+func hold(on: bool) -> void:
+	if not running:
+		return
+	for guard in guards:
+		guard.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+
+
 ## Past the office's door (stage 4): the men still on their feet gone from the airfield, the men
 ## put down left lying where they fell; the gun still his.
 func stand_down() -> void:

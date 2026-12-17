@@ -11,6 +11,10 @@ signal engine_started
 signal rear_door_sounded(kind: String)
 
 const TURN_FLOOR_CLEARANCE: float = 0.1
+## The way ahead of a moment (rework Plan E): the van's body swept from WAY_FLOOR_CLEARANCE up, so
+## kerbs and the road's own rise pass under it, and CLEAR_MARGIN beyond the distance it holds.
+const WAY_FLOOR_CLEARANCE: float = 0.5
+const CLEAR_MARGIN: float = 2.0
 const SLOPE_GRAVITY: float = 9.8
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
@@ -38,7 +42,7 @@ var view: String = "third"
 var engine_on: bool = true
 var held: bool = false
 ## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
-## speed and steering kept, no input taken, no drag.
+## speed kept and its wheels straight, no input taken, no drag.
 var holding_line: bool = false
 var clock: float = CLOCK_START
 var scripted: bool = false
@@ -92,6 +96,8 @@ var _visual: Node3D
 var _door_hands: RearDoorHands
 var _turn_query := PhysicsShapeQueryParameters3D.new()
 var _turn_shape_pose: Transform3D
+var _way_query := PhysicsShapeQueryParameters3D.new()
+var _way_shape_pose: Transform3D
 
 
 ## The point at the driver's window a sheet is held out from, in the world (#355).
@@ -117,6 +123,14 @@ func _ready() -> void:
 	_turn_query.exclude = [get_rid()]
 	_turn_query.collision_mask = collision_mask
 	_turn_query.margin = 0.005
+	var way_shape := BoxShape3D.new()
+	way_shape.size = physical_shape.size - Vector3.UP * WAY_FLOOR_CLEARANCE
+	_way_shape_pose = collision.transform
+	_way_shape_pose.origin.y += WAY_FLOOR_CLEARANCE * 0.5
+	_way_query.shape = way_shape
+	_way_query.exclude = [get_rid()]
+	_way_query.collision_mask = collision_mask
+	_way_query.margin = 0.005
 
 
 func _physics_process(delta: float) -> void:
@@ -137,7 +151,9 @@ func _physics_process(delta: float) -> void:
 		foot_on_brake = false
 	braking = brake > 0.0 or handbrake or foot_on_brake
 	horn_on = active and Input.is_action_pressed("horn")
-	if not locked and not holding_line:
+	if holding_line:
+		steering = 0.0
+	elif not locked:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
 	var speed_limit := maximum_speed if gear > 0 else reverse_speed
 	var pull := slope_pull() * delta
@@ -206,6 +222,18 @@ func slope_pull() -> float:
 	if not is_on_floor():
 		return 0.0
 	return SLOPE_GRAVITY * get_floor_normal().dot(-global_basis.z)
+
+
+## Whether the van can hold its line for `seconds` at its speed and meet nothing (rework Plan E's
+## moments): its body swept straight along its way, over the ground's slope.
+func clear_ahead(seconds: float) -> bool:
+	var way := -global_basis.z * (-1.0 if speed < 0.0 else 1.0)
+	if is_on_floor():
+		way = way.slide(get_floor_normal())
+	_way_query.transform = global_transform * _way_shape_pose
+	_way_query.motion = way.normalized() * (absf(speed) * seconds + CLEAR_MARGIN)
+	var free := get_world_3d().direct_space_state.cast_motion(_way_query)
+	return free.size() < 2 or free[0] >= 1.0
 
 
 func _rotation_blocked(yaw: float) -> bool:

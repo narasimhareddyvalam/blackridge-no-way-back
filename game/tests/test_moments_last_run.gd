@@ -7,7 +7,9 @@ extends SceneTree
 ## N3 the race again (a retry): the train enters the crossing again and the moment isn't replayed.
 ## N2 from the roadblock's checkpoint, every man down and both boots searched: the moment
 ##    "the_propeller" plays as the PC-12's engine starts, the plane in its frame and clear.
-## N1's ray no longer passes through the van (the final review's I3).
+## From the final review's fix pass (N1's ray no longer passes through the van):
+## N4 the train's moment begins only with the van over the line (the race's story at "block"), not
+##    while he is still racing the train to the back crossing.
 
 const STAGE_TWO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n"
 const AT_ROADBLOCK := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\nat=\"roadblock\"\n"
@@ -112,6 +114,7 @@ func _check_train(first: bool) -> void:
 	_shots_seen.clear()
 	var framed := false
 	var clear := false
+	var story_then := ""
 	var time := 0.0
 	var entered := false
 	while time < 60.0:
@@ -125,6 +128,7 @@ func _check_train(first: bool) -> void:
 					var result := _train_framing()
 					framed = result[0]
 					clear = result[1]
+					story_then = String(_run_mission.get("story"))
 		var train := _run_mission.get("train") as Node3D
 		if train != null and float(train.get("front_along")) >= coastal + 30.0:
 			entered = true
@@ -136,6 +140,8 @@ func _check_train(first: bool) -> void:
 			+ "the moment plays (%d time(s)); the train and the convoy's lead in frame (%s), nothing "
 			+ "solid but the train between (%s); shots seen %s") % [played, framed, clear,
 			_shots_seen])
+		_check(played == 1 and story_then == "block", ("N4: the moment began with the van over the "
+			+ "line (the race's story then: %s)") % story_then)
 	else:
 		_check(entered and played == 0, ("N3: the race again, the train through the crossing "
 			+ "(%s), the moment not replayed (%d)") % [entered, played])

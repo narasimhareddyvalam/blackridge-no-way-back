@@ -7,6 +7,13 @@ extends SceneTree
 ## M2 a moment doesn't start while another scene plays.
 ## M3 skipped by E at 1.2 s: control back at once, the van keeping its speed.
 ## M4 R during a moment does nothing.
+## From the final review's fix pass:
+## M5 a moment begun mid-steer (the wheel turned, the key just let go): the van holds its heading,
+##    within 2°.
+## M8 the van's way ahead: a wall 17 m before its front at 12 m/s is in the way of a 2.5 s moment
+##    (30 m and the margin), not of a 1 s one; stopped, nothing is.
+## M6 a moment asked for as he steps out waits until he's out; when it ends his own camera is
+##    current.
 
 const SPEED := 12.0
 const ROAD := Transform3D(Basis.IDENTITY, Vector3(726.0, 0.1, 100.0))
@@ -56,6 +63,9 @@ func _run() -> void:
 	await _check_not_over_a_scene()
 	await _check_skipped()
 	await _check_no_recover()
+	await _check_steering_held()
+	await _check_clear_ahead()
+	await _check_waits_for_step_out()
 	_finish()
 
 
@@ -120,6 +130,80 @@ func _check_no_recover() -> void:
 		+ "does nothing: still playing (%s), the van went on %.1f m, not recovered") % [
 		_director.get("playing"), moved])
 	await _until(func() -> bool: return not bool(_director.get("playing")), 5.0)
+
+
+func _check_steering_held() -> void:
+	await _rolling()
+	Input.action_press("steer_left")
+	await _seconds(0.2)
+	Input.action_release("steer_left")
+	var steer := float(_van.get("steering"))
+	var heading := _van.global_basis.z
+	_app.call("play_moment", _shot(2.5))
+	await process_frame
+	var played := bool(_director.get("playing"))
+	var worst_turn := 0.0
+	while bool(_director.get("playing")):
+		worst_turn = maxf(worst_turn, rad_to_deg(heading.angle_to(_van.global_basis.z)))
+		await physics_frame
+	_check(played and absf(steer) > 0.2 and worst_turn < 2.0, ("M5: a moment begun mid-steer "
+		+ "(steering %.2f) played (%s); the van held its heading (off by %.2f°)") % [steer, played,
+		worst_turn])
+
+
+func _check_clear_ahead() -> void:
+	await _rolling()
+	if not _van.has_method("clear_ahead"):
+		_check(false, "M8: the van can't say whether its way ahead is clear (no clear_ahead)")
+		return
+	var front := _van.global_position - _van.global_basis.z * 3.0
+	var wall := StaticBody3D.new()
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(10.0, 4.0, 2.0)
+	shape.shape = box
+	wall.add_child(shape)
+	root.add_child(wall)
+	wall.global_position = front - _van.global_basis.z * 18.0 + Vector3.UP * 2.0
+	await physics_frame
+	await physics_frame
+	_van.call("recover", ROAD)
+	_van.set("speed", SPEED)
+	var long_one := bool(_van.call("clear_ahead", 2.5))
+	var short_one := bool(_van.call("clear_ahead", 1.0))
+	_van.set("speed", 0.0)
+	var stopped := bool(_van.call("clear_ahead", 2.5))
+	wall.queue_free()
+	await physics_frame
+	_check(not long_one and short_one and stopped, ("M8: a wall 17 m before its front at 12 m/s: "
+		+ "in the way of 2.5 s (%s), not of 1 s (%s); stopped, clear (%s)") % [not long_one,
+		short_one, stopped])
+
+
+func _check_waits_for_step_out() -> void:
+	_van.call("recover", ROAD)
+	await _seconds(0.5)
+	_app.call("_step_out")
+	await process_frame
+	_app.call("play_moment", _shot(2.0))
+	var while_boarding := false
+	var played := false
+	var time := 0.0
+	while time < 10.0:
+		var playing := bool(_director.get("playing"))
+		played = played or playing
+		if playing and bool(_app.get("_boarding")):
+			while_boarding = true
+		if played and not playing:
+			break
+		await physics_frame
+		time += 1.0 / 60.0
+	await _seconds(0.2)
+	var camera := _app.get_viewport().get_camera_3d()
+	var own := (_app.get("driver") as Node).call("get_camera") as Camera3D
+	_check(played and not while_boarding and camera == own, ("M6: asked for as he steps out, the "
+		+ "moment played (%s), not while he was getting out (%s); after it his own camera is "
+		+ "current (%s)") % [played, not while_boarding, camera == own])
 
 
 ## The van on the straight coastal road, rolling at SPEED, no key down.

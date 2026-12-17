@@ -8,8 +8,17 @@ extends SceneTree
 ##    moment "the_gate" plays, the van in its frame; the van holds its line through it.
 ## N6 Mission 2's chase (stage 4), driven west: as the first SUV starts its spin at the gas station
 ##    the moment "the_spin" plays, the SUV in its frame; the chase again (a retry) doesn't replay it.
-## N5 and N6 also check the way from the shot's eye to its subject is clear of anything solid, the
-## van included (the final review's I3).
+## From the final review's fix pass (N5 and N6 also check the way from the shot's eye to its
+## subject is clear of anything solid, the van included):
+## N10 caught during the floodlights' moment, on foot: back in the van, its camera is current once
+##     the moment would have ended, and the van doesn't hold a line.
+## N8 the ambush with its men running, Ethan staying in the van: over the moment the men hold where
+##    they are, going on after it, and the time he may sit in the van holds too (caught not before
+##    8 s + the moment).
+## N7 from door 3, keys taken, turning out of the bay toward the gate at full lock: no gate moment
+##    while the van is far from the gate's opening or not lined up through it.
+## N9 the spin's shot with the van beside the SUV on either side: its eye is on the SUV's far side
+##    from the van.
 
 const STAGE_ZERO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=0\n"
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
@@ -40,11 +49,13 @@ func _check(condition: bool, description: String) -> void:
 
 
 func _run() -> void:
-	create_timer(500.0, true, false, true).timeout.connect(_timeout)
+	create_timer(800.0, true, false, true).timeout.connect(_timeout)
 	_scratch = OS.get_temp_dir().path_join("blackridge-moments-m-%d-%d.cfg" % [OS.get_process_id(),
 		Time.get_ticks_usec()])
 	await _floodlights()
+	await _floodlights_held()
 	await _gate()
+	await _gate_turn()
 	await _spin()
 	_finish()
 
@@ -108,6 +119,65 @@ func _floodlights() -> void:
 	_check(names == ["the_floodlights"] and framed * 4 >= count * 3 and clear * 4 >= count * 3,
 		("N4: as the first floodlight dies the moment plays (%s); masts in frame %d of %d, clear %d")
 		% [names, framed, count, clear])
+	var on_foot := bool((_app.get("driver") as Node).get("active"))
+	_app.call("_caught_in_ambush")
+	await _frames(int(3.4 * 60.0))
+	var camera := _app.get_viewport().get_camera_3d()
+	var van_camera: bool = camera == _van.call("get_camera")
+	var held := bool(_van.get("holding_line"))
+	var playing := bool(_director.get("playing"))
+	_check(on_foot and bool(_van.get("occupied")) and van_camera and not held and not playing,
+		("N10: caught on foot (%s) during the moment: back in the van (%s), its camera current "
+		+ "(%s), no line held (%s), no moment playing (%s)") % [on_foot, _van.get("occupied"),
+		van_camera, not held, not playing])
+
+
+func _floodlights_held() -> void:
+	await _open(STAGE_ZERO)
+	var run := _app.get("run") as Node
+	run.set("station_step", "drive")
+	var front := _app.get_node("IndustrialLoop").get("harbour_flats").get("waterfront") as Node3D
+	var berth: Vector3 = front.get("berth")
+	_van.call("recover", Transform3D(Basis(Vector3.UP, PI), berth + Vector3.UP * 0.1))
+	await _until(func() -> bool: return bool(_director.get("playing")), 10.0)
+	await _frames(70)
+	await _press("interact")
+	await _until(func() -> bool: return String(run.get("_title")) == "GET TO COVER", 10.0)
+	var ambush := run.get("ambush") as Node
+	var men: Array = (ambush.get("fight") as Node).get("guards")
+	var started: Array[Vector3] = []
+	var ended: Array[Vector3] = []
+	var moved := 0.0
+	var after := 0.0
+	var after_for := 0.0
+	var caught_at := -1.0
+	var time := 0.0
+	while time < 15.0 and caught_at < 0.0:
+		var playing: bool = bool(_director.get("playing")) and _director.call("shot_names") \
+			== ["the_floodlights"]
+		if playing and started.is_empty():
+			for man: Node3D in men:
+				started.append(man.global_position)
+		elif playing:
+			for index in range(men.size()):
+				moved = maxf(moved, (men[index] as Node3D).global_position.distance_to(
+					started[index]))
+		elif not started.is_empty() and ended.is_empty():
+			for man: Node3D in men:
+				ended.append(man.global_position)
+		elif not ended.is_empty() and after_for < 2.0:
+			after_for += 1.0 / 60.0
+			for index in range(men.size()):
+				after = maxf(after, (men[index] as Node3D).global_position.distance_to(ended[index]))
+		if String(ambush.get("phase")) == "caught":
+			caught_at = float(ambush.get("_clock"))
+		await physics_frame
+		time += 1.0 / 60.0
+	var latest := float(ambush.get("STAY_IN_VAN")) + 3.0 - 0.2
+	_check(not started.is_empty() and moved < 0.05 and after > 0.05 and (caught_at < 0.0
+		or caught_at >= latest), ("N8: in the van, the moment played (%s); the men moved %.2f m "
+		+ "over it, %.2f m in the 2 s after; caught at %.2f s of play (not before %.2f)") % [
+		not started.is_empty(), moved, after, caught_at, latest])
 
 
 func _gate() -> void:
@@ -150,6 +220,37 @@ func _gate() -> void:
 		+ "heading held (off %.2f°)") % [names, framed, clear, worst_turn])
 
 
+func _gate_turn() -> void:
+	await _open(STAGE_THREE)
+	_cargo = _app.get("cargo") as Node
+	_cargo.set("keys_handed_in", true)
+	_cargo.set("_texted", true)
+	_cargo.set("keys_taken", true)
+	_app.call("_enter_van")
+	_van.call("start_engine")
+	_van.call("recover", _cargo.get("AT_DOOR_THREE"))
+	var compound := _app.get_node("IndustrialLoop").get("compound") as Node3D
+	await _frames(30)
+	var gate := Vector3(float(compound.get("GATE_X")), 0.0, float(compound.get("GATE_Z")))
+	Input.action_press("accelerate")
+	Input.action_press("steer_right")
+	var names: Array = []
+	var away := 0.0
+	var time := 0.0
+	while time < 7.0:
+		if bool(_director.get("playing")) and names.is_empty():
+			names = _director.call("shot_names")
+			var off := _van.global_position - gate
+			away = Vector2(off.x, off.z).length()
+		await physics_frame
+		time += 1.0 / 60.0
+	Input.action_release("accelerate")
+	Input.action_release("steer_right")
+	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
+	_check(not names.has("the_gate"), ("N7: turning out of door 3's bay at full lock, no gate "
+		+ "moment (shots %s, the van %.1f m from the gate when it began)") % [names, away])
+
+
 func _spin() -> void:
 	await _open(STAGE_FOUR)
 	_cargo = _app.get("cargo") as Node
@@ -163,6 +264,20 @@ func _spin() -> void:
 		+ "the first SUV spins at the gas station the moment plays (%s), the SUV in its frame (%s) "
 		+ "and clear (%s); the chase again, not replayed (%s)") % [played[0], played[1], played[2],
 		again[0]])
+	physics_frame.disconnect(_tick)
+	var suv := ((_cargo.get("pursuers") as Array)[0] as Node).get("suv") as Node3D
+	var far := 0
+	for side in [1.0, -1.0]:
+		var beside := suv.global_position + suv.global_basis.x * 3.6 * float(side)
+		_van.call("recover", Transform3D(suv.global_basis, beside + Vector3.UP * 0.1))
+		await physics_frame
+		var shot: Dictionary = _cargo.call("_spin_shot", suv)
+		var eye := (shot["from"] as Transform3D).origin - suv.global_position
+		var van := _van.global_position - suv.global_position
+		if Vector2(eye.x, eye.z).dot(Vector2(van.x, van.z)) < 0.0:
+			far += 1
+	_check(far == 2, "N9: the spin's shot, the van beside the SUV: its eye on the far side %d of 2"
+		% far)
 
 
 ## Driven west from road sample 1258 at 20 m/s until the first SUV is out; what played.
