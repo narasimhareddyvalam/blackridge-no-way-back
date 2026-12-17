@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: SHOCK STATE: in the hold the shot plays: Ethan seen seated (true), his own player on shock/Shock (true), the cutscene's camera current (true)
+PASS: SHOCK STATE: his wrists stay within 0.000 m of their places at the rim (under 0.03)
+PASS: SHOCK STATE: after it he stays seated at the wheel, seen from outside (C75) (true), the view's camera back (true), and DRIVE. comes 7.82 s after the stop, once both HOLD_SECONDS (4.0) and the shots (over 7.80 s in) have passed
+SHOCK STATE RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,17 @@
+test_crossing exit 1
+test_collision exit 0
+test_poster_end exit 1
+test_cleanup exit 0
+test_getaway exit 1
+test_opening exit 0
+test_mission_two exit 0
+test_drive_camera exit 0
+test_shock_pins exit 0
+first_drive_regression exit 0
+test_shock_state exit 0
+test_shed_work exit 0
+first_drive_integration exit 0
+test_hit_cut exit 0
+test_deer exit 0
+test_save_rules exit 0
+DONE
