@@ -9,8 +9,9 @@ extends Node
 ##     window (`come_for_him`), they walk to its door, and still in the room when the first gets
 ##     there, he is caught;
 ##   one walking the racking's aisles; one walking the corridor upstairs.
-## Before the escape they stand at their posts, still (`show`), or are gone (`hide`); in it
-## (`begin`) each decides what he does by his tree. Each walks only where a man can: along a
+## Before the escape they are at work, unaware of Ethan (`stand_by`: the pallet's two at it, the
+## others walking their rounds, none seeing him), or gone (`hide`); from the warning (`begin`) they
+## hunt him, each deciding what he does by his tree. Each walks only where a man can: along a
 ## navigation mesh baked from the warehouse's solid parts, the stair to the office floor included,
 ## his feet on the floor under him (each man's `walker`). Down in the fight (the encounter alone
 ## changes Ethan's health), he is caught. Places are Claude Code's drafts for the author's look.
@@ -53,6 +54,7 @@ var caught_count := 0
 var coming := false
 var office: Node3D
 var driver: CharacterBody3D
+var _hunting := false
 var _map := RID()
 var _region := RID()
 var _out := false
@@ -79,14 +81,16 @@ func setup(ethan: CharacterBody3D, van: CharacterBody3D, building: Node3D, block
 		var man := men[index] as Node3D
 		man.name = "ValesMan%d" % (index + 1)
 		man.set("walker", _walk)
+		man.set("target_active", _hunting_him)
 	_bake(building)
 	reset()
 
 
-## As before the escape: each man at his post, whole and still, out of sight; Ethan whole.
+## As before the escape: each man at his post, whole, out of sight; Ethan whole.
 func reset() -> void:
 	coming = false
 	_out = false
+	_hunting = false
 	if fight == null:
 		return
 	fight.call("reset")
@@ -98,21 +102,33 @@ func reset() -> void:
 	fight.call("set_running", false)
 
 
-## The men at their posts where they can be seen, but still: the pallet's two are working at it.
-func show() -> void:
-	for man: Node3D in men:
-		man.visible = true
+## The men at work where they can be seen, unaware of Ethan: the pallet's two at it, the others
+## walking their rounds.
+func stand_by() -> void:
+	_hunting = false
+	fight.call("set_running", true)
 
 
 func hide() -> void:
+	_hunting = false
 	if fight != null:
 		fight.call("set_running", false)
 
 
-## The escape begun: each man deciding what he does.
+## The escape begun: the men hunting him, each deciding what he does.
 func begin() -> void:
 	_out = false
+	_hunting = true
 	fight.call("set_running", true)
+
+
+## Whether the men are hunting him (from the warning), so in play: takedowns, marks, meters.
+func hunting() -> bool:
+	return _hunting and fight != null and bool(fight.get("running"))
+
+
+func _hunting_him() -> bool:
+	return _hunting and driver != null and bool(driver.get("active"))
 
 
 ## Seen at the window: the pallet's two men walk to the drivers' room's door.
@@ -141,6 +157,7 @@ func _caught() -> void:
 	if _out:
 		return
 	_out = true
+	_hunting = false
 	caught_count += 1
 	for man: Node3D in men:
 		man.process_mode = Node.PROCESS_MODE_DISABLED

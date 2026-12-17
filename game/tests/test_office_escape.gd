@@ -2,6 +2,8 @@ extends SceneTree
 ## Rework Plan C, Part 2, task 2 (spec §6.2 steps 9-15 and "The escape's rules"; §9.2): Mission 2's
 ## escape through the east warehouse's office block, from a stage 3 save (docked at door 3), with
 ## the real E and W (a rail only where the subject isn't the walk):
+## O0 before the warning, from the drivers' room: the pallet's two men at work by it in their idle
+##    clip, not frozen, none of the crew seeing Ethan nor hunting him.
 ## O1 E at the hatch hands the keys in: WAIT IN THE DRIVERS' ROOM; up the man door's stair, E opens
 ##    the door, in, E at the machine by the window gets a coffee; the caption and the text come,
 ##    GET OUT OF THE DRIVERS' ROOM, and the pallet's two men walk to the room's door (within 4 s:
@@ -17,8 +19,8 @@ extends SceneTree
 ##    opens and out of it stage 4 is saved.
 ## O6 caught by a yard guard after the fire escape (forced, as test_escape.gd does): the escape
 ##    again from the drivers' room, the keys back in the cabinet, the fire door shut.
-## O7 a stage 3 reload starts at HAND IN YOUR KEYS, the van at door 3, the crew not out, the man
-##    door shut.
+## O7 a stage 3 reload starts at HAND IN YOUR KEYS, the van at door 3, the crew not hunting him,
+##    the man door shut.
 
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 const AT_DOOR_THREE := Transform3D(Basis(Vector3.UP, PI), Vector3(248.0, 0.1, 134.67))
@@ -134,6 +136,7 @@ func _check_wait_and_warning() -> void:
 	var opened := bool(_house.get("man_door_open"))
 	await _walk(TO_THE_MACHINE, 12.0)
 	var inside := bool(_office.call("in_drivers_room", _driver.global_position))
+	await _check_before_the_warning()
 	var coffee_offered := String(_cargo.call("foot_action", _driver.global_position))
 	await _press("interact")
 	await _seconds(0.3)
@@ -160,6 +163,32 @@ func _check_wait_and_warning() -> void:
 		and _objective() == "GET OUT OF THE DRIVERS' ROOM" and before - after > 1.5,
 		("O1: the caption (\"%s\"), the text (\"%s\"), %s, the pallet's two men coming to the "
 		+ "room's door (%.1f m off, then %.1f m)") % [caption, text, _objective(), before, after])
+
+
+func _check_before_the_warning() -> void:
+	var crew := _cargo.get("crew") as Node
+	await _seconds(1.0)
+	var men: Array = crew.get("men")
+	var players: Array[AnimationPlayer] = []
+	var was: Array[float] = []
+	for index in range(2):
+		var player := (men[index] as Node).find_children("*", "AnimationPlayer", true, false)[0] \
+			as AnimationPlayer
+		players.append(player)
+		was.append(player.current_animation_position)
+	await _seconds(0.5)
+	var idle := true
+	for index in range(2):
+		var player := players[index]
+		idle = idle and (men[index] as Node3D).is_visible_in_tree() and player.is_playing() \
+			and player.current_animation == "Idle" \
+			and not is_equal_approx(player.current_animation_position, was[index])
+	var unaware := not (crew.has_method("hunting") and bool(crew.call("hunting")))
+	for man: Node in men:
+		unaware = unaware and float((man.get("meter") as RefCounted).get("value")) == 0.0
+	_check(idle and unaware, ("O0: before the warning the pallet's two men at work by it, their "
+		+ "idle clip going on, not frozen (%s), the crew not seeing nor hunting Ethan in the room "
+		+ "(%s)") % [idle, unaware])
 
 
 func _check_caught_in_the_room() -> void:
@@ -271,11 +300,11 @@ func _check_drive_out() -> void:
 
 func _check_reload() -> void:
 	var crew := _cargo.get("crew") as Node
-	var out := crew != null and bool((crew.get("fight") as Node).get("running"))
+	var hunting := crew != null and crew.has_method("hunting") and bool(crew.call("hunting"))
 	_check(_objective() == "HAND IN YOUR KEYS" and _van.global_position.distance_to(
-		AT_DOOR_THREE.origin) < 0.5 and not out and not bool(_house.get("man_door_open")),
-		("O7: a reload at stage 3: %s, the van at door 3, the crew out %s, the man door open %s")
-		% [_objective(), out, _house.get("man_door_open")])
+		AT_DOOR_THREE.origin) < 0.5 and not hunting and not bool(_house.get("man_door_open")),
+		("O7: a reload at stage 3: %s, the van at door 3, the crew hunting him %s, the man door "
+		+ "open %s") % [_objective(), hunting, _house.get("man_door_open")])
 
 
 ## The nearer of the pallet's two men to the drivers' room's door, along the floor.

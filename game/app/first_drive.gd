@@ -1333,9 +1333,8 @@ func _all_guards() -> Array:
 	if roadblock != null and roadblock.get("fight") != null:
 		all.append_array((roadblock.get("fight") as Node).get("guards"))
 	var crew := cargo.get("crew") as Node if cargo != null else null
-	var crew_fight := crew.get("fight") as Node if crew != null else null
-	if crew_fight != null and bool(crew_fight.get("running")):
-		all.append_array(crew_fight.get("guards"))
+	if crew != null and bool(crew.call("hunting")):
+		all.append_array((crew.get("fight") as Node).get("guards"))
 	return all
 
 

@@ -783,7 +783,7 @@ func _door_three() -> Array[String]:
 
 
 ## Door 3 as he first finds it (C73): keys in his pocket, no warning, no patrols; the man door and
-## the fire door shut; the crew at their posts, the pallet's two working at it.
+## the fire door shut; the crew at work, unaware of him, the pallet's two at it.
 func _reset_door_three() -> void:
 	keys_handed_in = false
 	keys_taken = false
@@ -798,7 +798,7 @@ func _reset_door_three() -> void:
 	if crew != null:
 		crew.call("reset")
 		if stage == 3:
-			crew.call("show")
+			crew.call("stand_by")
 
 
 ## The escape's places inside as at its start: out of the room and upstairs not yet, the doors shut.
