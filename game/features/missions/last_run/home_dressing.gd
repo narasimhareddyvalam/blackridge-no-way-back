@@ -14,6 +14,7 @@ extends Node3D
 ## art/home/, credited in its ATTRIBUTION.md and the game's credits.
 
 const ART := "res://features/missions/last_run/art/home/"
+const LawnGrass = preload("lawn_grass.gd")
 const SEDAN = preload("res://features/environments/industrial_loop/art/town/sedan.glb")
 const SUV = preload("res://features/environments/harbour_flats/art/suburban/suburban.glb")
 const PLANKS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
@@ -55,6 +56,7 @@ func build(layout: Dictionary) -> void:
 	_neighbours()
 	_power_line(kerb_far)
 	_trees(trees, kerb_near, kerb_far)
+	_lawns(kerb_near, kerb_far)
 
 
 func _sidewalks(kerb_near: float, kerb_far: float) -> void:
@@ -74,6 +76,9 @@ func _drives(drive_x: float, kerb_near: float, kerb_far: float) -> void:
 	var joint := StandardMaterial3D.new()
 	joint.albedo_color = Color(0.32, 0.31, 0.29)
 	joint.roughness = 0.95
+	for spot: Array in [[Vector3(drive_x + 0.1, 0.07, -8.3), Vector2(1.1, 1.5), 0.55],
+			[Vector3(drive_x - 0.3, 0.07, -6.9), Vector2(0.6, 0.8), 0.35]]:
+		joints.add_child(_stain(spot[0], spot[1], spot[2]))
 	var z := -1.0 - 3.0
 	while z > kerb_near + 0.5:
 		var line := MeshInstance3D.new()
@@ -89,6 +94,44 @@ func _drives(drive_x: float, kerb_near: float, kerb_far: float) -> void:
 		var to: float = spot[1]
 		_slab("Drive", Vector3(spot[0], 0.035, (from + to) / 2.0), Vector3(3.6, 0.07, from - to),
 			_concrete)
+
+
+## An oil stain on the drive where the van stood (it shows in the empty driveway's shot): a soft
+## dark blot laid on the concrete from above.
+func _stain(at: Vector3, size: Vector2, darkness: float) -> Decal:
+	var blot := GradientTexture2D.new()
+	blot.width = 128
+	blot.height = 128
+	blot.fill = GradientTexture2D.FILL_RADIAL
+	blot.fill_from = Vector2(0.5, 0.5)
+	blot.fill_to = Vector2(0.5, 0.02)
+	blot.gradient = Gradient.new()
+	blot.gradient.set_color(0, Color(0.05, 0.045, 0.04, darkness))
+	blot.gradient.set_color(1, Color(0.05, 0.045, 0.04, 0.0))
+	var decal := Decal.new()
+	decal.texture_albedo = blot
+	decal.size = Vector3(size.x, 0.2, size.y)
+	decal.position = at
+	return decal
+
+
+## Mowed grass on every lawn (`lawn_grass.gd`): the front yard, its sides, the grass strips, the
+## neighbours' yards and the verge across the street, none on the drives, paths, sidewalks, the
+## bed or under the house.
+func _lawns(kerb_near: float, kerb_far: float) -> void:
+	var lawns: Array[Rect2] = [Rect2(-15.0, -16.9, 29.8, 16.2),
+		Rect2(-60.0, kerb_near + 0.1, 120.0, STRIP - 0.15),
+		Rect2(-15.0, -0.7, 8.0, 14.7), Rect2(7.1, -0.7, 7.7, 14.7),
+		Rect2(-44.0, -16.9, 18.0, 14.4), Rect2(24.0, -16.9, 14.0, 14.4),
+		Rect2(-60.0, kerb_far - STRIP, 120.0, STRIP - 0.15), Rect2(-40.0, -40.0, 85.0, 8.9)]
+	var holes: Array[Rect2] = [Rect2(-11.4, -20.3, 3.8, 19.6), Rect2(4.0, -16.4, 1.2, 14.8),
+		Rect2(-150.0, -18.45, 210.0, 1.6), Rect2(-150.0, -31.15, 210.0, 1.6),
+		Rect2(-6.5, -2.0, 9.8, 1.3), Rect2(-7.0, -0.7, 14.1, 13.4),
+		Rect2(-26.3, -20.3, 3.6, 19.3), Rect2(21.7, -20.3, 3.6, 18.3)]
+	var grass := LawnGrass.new()
+	grass.name = "Lawn1"
+	add_child(grass)
+	grass.build(lawns, holes, 81024)
 
 
 ## Maya's car at the kerb, behind the van's turn into the street; a neighbour's SUV in their

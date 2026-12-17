@@ -12,7 +12,8 @@ extends SceneTree
 ##    floats.
 ## H3 no prop stands between any shot's camera and what it looks at (sampled through each shot,
 ##    within 25 m of the camera).
-## H4 the home's triangles stay within TRIANGLES.
+## H4 the home's triangles stay within TRIANGLES, each multimesh's instances counted (the lawn's
+##    grass, the fences' boards).
 
 const Epilogue = preload("res://features/missions/last_run/epilogue.gd")
 const LEAST := {"Tree": 8, "Drive": 1, "Car": 2, "Mailbox": 1, "Bin": 2, "Fence": 2, "Garden": 6,
@@ -94,6 +95,9 @@ func _run() -> void:
 	for mesh: MeshInstance3D in world.find_children("*", "MeshInstance3D", true, false):
 		if mesh.is_visible_in_tree() and mesh.mesh != null:
 			triangles += _triangles(mesh.mesh)
+	for many: MultiMeshInstance3D in world.find_children("*", "MultiMeshInstance3D", true, false):
+		if many.is_visible_in_tree() and many.multimesh != null and many.multimesh.mesh != null:
+			triangles += _triangles(many.multimesh.mesh) * many.multimesh.instance_count
 	_check(triangles <= TRIANGLES, "H4: the home's triangles %d (budget %d)" % [triangles,
 		TRIANGLES])
 	_finish()
@@ -110,14 +114,14 @@ static func _kind(name: String) -> String:
 
 static func _lowest(prop: Node3D) -> float:
 	var low := INF
-	for mesh: MeshInstance3D in prop.find_children("*", "MeshInstance3D", true, false):
-		if mesh.mesh == null:
+	var parts: Array = prop.find_children("*", "VisualInstance3D", true, false)
+	if prop is VisualInstance3D:
+		parts.append(prop)
+	for part: VisualInstance3D in parts:
+		if part is MeshInstance3D and (part as MeshInstance3D).mesh == null:
 			continue
-		var box := mesh.global_transform * mesh.get_aabb()
+		var box := part.global_transform * part.get_aabb()
 		low = minf(low, box.position.y)
-	if prop is MeshInstance3D and (prop as MeshInstance3D).mesh != null:
-		low = minf(low, ((prop as MeshInstance3D).global_transform
-			* (prop as MeshInstance3D).get_aabb()).position.y)
 	return low
 
 

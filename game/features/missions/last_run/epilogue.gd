@@ -40,6 +40,22 @@ const ASPHALT = preload(
 const CONCRETE = preload("res://features/environments/depot_yard/polyhaven/textures/"
 	+ "concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg")
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+const SKY = preload("art/sky/lonely_road_afternoon_puresky_2k.hdr")
+## "Gravel Concrete 03" (Poly Haven, CC0), 2.1 m across: the drive, the paths, the sidewalks.
+const WORN = preload("art/home/textures/gravel_concrete_03_diff_1k.jpg")
+const WORN_NORMAL = preload("art/home/textures/gravel_concrete_03_nor_gl_1k.jpg")
+const WORN_ROUGH = preload("art/home/textures/gravel_concrete_03_rough_1k.jpg")
+## The sky's sun: its height, and where across its picture it is; where it is to stand (from the
+## house, toward the street and the drive's side); the light's colour, strength and the haze.
+const SKY_SUN := deg_to_rad(9.05)
+const SKY_SUN_U := 0.6
+const SUN_FROM := Vector3(-0.906, 0.0, -0.423)
+const SKY_ENERGY := 1.0
+const SUN_COLOUR := Color(1.0, 0.86, 0.7)
+const SUN_ENERGY := 3.2
+const AMBIENT := 0.8
+const EXPOSURE := 0.85
+const HAZE := 0.0016
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const HomeDressing = preload("home_dressing.gd")
 const EpilogueDrive = preload("epilogue_drive.gd")
@@ -161,33 +177,57 @@ func _build(size: Vector2i) -> void:
 	_overlay()
 
 
+## The late afternoon (C81, the author: "the lighting and the sky is not realistic"): a photographed
+## sky ("Lonely Road Afternoon (Pure Sky)", Poly Haven, CC0) lighting the world, turned so its low
+## sun (SKY_SUN: 9 degrees up, at its picture's SKY_SUN_U) stands where the house's front catches it
+## (SUN_FROM, from the street's side and the drive's); the sun itself lit at the same place, warm,
+## its shadows soft; occlusion, bounce light, a little glow, and haze toward the horizon.
 func _light_the_world() -> void:
-	var sky := ProceduralSkyMaterial.new()
-	sky.sky_top_color = Color(0.36, 0.52, 0.74)
-	sky.sky_horizon_color = Color(0.86, 0.78, 0.66)
-	sky.ground_horizon_color = Color(0.62, 0.58, 0.5)
-	sky.ground_bottom_color = Color(0.22, 0.2, 0.18)
-	sky.sun_angle_max = 20.0
+	var sky := PanoramaSkyMaterial.new()
+	sky.panorama = SKY
+	sky.energy_multiplier = SKY_ENERGY
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = Sky.new()
 	environment.sky.sky_material = sky
+	environment.sky.radiance_size = Sky.RADIANCE_SIZE_256
+	var toward := Vector3(SUN_FROM.x, 0.0, SUN_FROM.z).normalized()
+	var picture := (SKY_SUN_U - 0.5) * TAU
+	var wanted := atan2(toward.x, toward.z)
+	environment.sky_rotation = Vector3(0.0, wanted + picture, 0.0)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	environment.ambient_light_energy = 0.9
+	environment.ambient_light_energy = AMBIENT
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
-	environment.tonemap_exposure = 1.0
+	environment.tonemap_exposure = EXPOSURE
 	environment.ssao_enabled = true
+	environment.ssao_radius = 1.2
+	environment.ssao_intensity = 1.6
+	environment.ssil_enabled = true
+	environment.ssil_intensity = 0.8
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.25
+	environment.glow_bloom = 0.04
+	environment.glow_hdr_threshold = 1.6
+	environment.fog_enabled = true
+	environment.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	environment.fog_density = HAZE
+	environment.fog_sky_affect = 0.0
+	environment.fog_aerial_perspective = 0.85
 	var setting := WorldEnvironment.new()
 	setting.environment = environment
 	world.add_child(setting)
 	var sun := DirectionalLight3D.new()
 	sun.name = "LateAfternoonSun"
-	sun.light_color = Color(1.0, 0.87, 0.7)
-	sun.light_energy = 2.2
+	sun.light_color = SUN_COLOUR
+	sun.light_energy = SUN_ENERGY
+	sun.light_angular_distance = 0.6
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 120.0
+	sun.shadow_blur = 1.2
+	sun.directional_shadow_max_distance = 140.0
 	world.add_child(sun)
-	sun.rotation = Vector3(deg_to_rad(-20.0), deg_to_rad(-115.0), 0.0)
+	var from := Vector3(toward.x * cos(SKY_SUN), sin(SKY_SUN), toward.z * cos(SKY_SUN))
+	sun.basis = Basis.looking_at(-from, Vector3.UP)
 
 
 func _material(texture: Texture2D, tile: float, rough: float) -> StandardMaterial3D:
@@ -196,6 +236,18 @@ func _material(texture: Texture2D, tile: float, rough: float) -> StandardMateria
 	surface.uv1_scale = Vector3(tile, tile, tile)
 	surface.uv1_triplanar = true
 	surface.roughness = rough
+	return surface
+
+
+## Weathered concrete, its grain and pits in relief, in squares of its real 2.1 m.
+func _worn_concrete() -> StandardMaterial3D:
+	var surface := StandardMaterial3D.new()
+	surface.albedo_texture = WORN
+	surface.normal_enabled = true
+	surface.normal_texture = WORN_NORMAL
+	surface.roughness_texture = WORN_ROUGH
+	surface.uv1_triplanar = true
+	surface.uv1_scale = Vector3.ONE / 2.1
 	return surface
 
 
@@ -219,6 +271,7 @@ func _lay_out() -> void:
 	_slab(Vector3(0.0, -0.05, -20.0), Vector3(300.0, 0.1, 300.0), _lawn())
 	var asphalt := _material(ASPHALT, 0.2, 0.8)
 	var concrete := _material(CONCRETE, 0.35, 0.85)
+	var worn := _worn_concrete()
 	_slab(Vector3(-45.0, 0.01, STREET_Z), Vector3(210.0, 0.06, STREET_WIDE), asphalt)
 	for side in [-1.0, 1.0]:
 		_slab(Vector3(-45.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(210.0,
@@ -226,9 +279,9 @@ func _lay_out() -> void:
 	var drive_from := -1.0
 	var drive_to := STREET_Z + STREET_WIDE / 2.0
 	_slab(Vector3(DRIVE_X, 0.03, (drive_from + drive_to) / 2.0), Vector3(3.8, 0.08, drive_from
-		- drive_to), concrete)
+		- drive_to), worn)
 	_slab(Vector3(PORCH.x, 0.02, (PORCH.z + drive_to) / 2.0 + 2.0), Vector3(1.2, 0.06, PORCH.z
-		- drive_to - 4.0), concrete)
+		- drive_to - 4.0), worn)
 	var house := HOUSE.instantiate() as Node3D
 	world.add_child(house)
 	house.position = HOUSE_AT
@@ -342,7 +395,7 @@ func _lay_out() -> void:
 	dressing.name = "Dressing"
 	world.add_child(dressing)
 	dressing.build({"street_z": STREET_Z, "street_wide": STREET_WIDE, "drive_x": DRIVE_X,
-		"porch": PORCH, "concrete": concrete, "tree": _tree,
+		"porch": PORCH, "concrete": worn, "tree": _tree,
 		"trees": {"cedar": CEDAR, "alder": ALDER, "fir": FIR, "hemlock": HEMLOCK}})
 
 
