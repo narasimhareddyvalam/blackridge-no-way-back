@@ -15,6 +15,8 @@ const KEEP := 10.0
 const DAY := "THU"
 const IMPACT_CLOCK := 23 * 3600 + 52 * 60 + 7
 const PHYSICS_FPS := 60.0
+## The van's nose, ahead of its centre (`van_presentation.gd`'s FRONT_PROFILE).
+const NOSE := 2.5
 
 var _van: CharacterBody3D
 var _man: Node3D
@@ -72,6 +74,18 @@ func span() -> float:
 ## Seconds from the replay's start to the impact.
 func impact_at() -> float:
 	return (_impact - _start) / PHYSICS_FPS
+
+
+## Seconds from the replay's start to where the van's nose, after the impact, reaches `point`
+## along its way; the span if it stops short of it.
+func reaches(point: Vector3) -> float:
+	if not has_tape():
+		return 0.0
+	for frame in range(_impact, _vans.size()):
+		var van := _vans[frame]
+		if (point - van.origin).dot(-van.basis.z) <= NOSE:
+			return (frame - _start) / PHYSICS_FPS
+	return span()
 
 
 ## The van and the man shown as they were `t` seconds into the replay, on the camera's frames.

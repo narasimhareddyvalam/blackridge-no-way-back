@@ -1168,9 +1168,11 @@ func _forest() -> void:
 	forest = RoadsideForest.new()
 	forest.name = "RoadsideForest"
 	add_child(forest)
+	var plots: Array[Rect2] = [TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
+		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT]
+	plots.append_array(crossing.cleared_after)
 	forest.build(road_points, FOREST_CLEARANCE, clearings, TERRAIN_AREA.grow(-4.0),
-		PLAYABLE_AREA, 42019, terrain, [TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
-		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT] as Array[Rect2])
+		PLAYABLE_AREA, 42019, terrain, plots)
 	forest_floor = ForestFloor.new()
 	forest_floor.name = "ForestFloor"
 	add_child(forest_floor)
@@ -1178,9 +1180,7 @@ func _forest() -> void:
 	for index in range(road_points.size()):
 		mowed.append(RoadsideGrass.MOWED if road.sections[index] == GhatRoad.Section.VALLEY
 			else 0.0)
-	forest_floor.build(road_points, clearings, 42020, terrain, mowed,
-		[TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
-		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT] as Array[Rect2])
+	forest_floor.build(road_points, clearings, 42020, terrain, mowed, plots)
 	grass = RoadsideGrass.new()
 	grass.name = "RoadsideGrass"
 	add_child(grass)

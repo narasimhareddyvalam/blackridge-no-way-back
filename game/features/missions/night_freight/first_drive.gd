@@ -43,7 +43,7 @@ const Deer = preload("res://features/characters/deer/deer.gd")
 const DEER_AT := 54
 const DEER_OUT := 0.7
 ## The shelter camera's footage (Plan E part 6): its name on the frame, its lens, how long it holds
-## on the stopped van after the tape, and its fade to black.
+## its last frame, and its fade to black.
 const SHELTER_CAMERA := "CAM 04   HILL RD / BUS SHELTER"
 const FOOTAGE_FOV := 62.0
 const FOOTAGE_HOLD := 0.8
@@ -103,6 +103,8 @@ var fleeing: bool = false
 var play_moment: Callable
 ## The hit as the bus shelter's camera recorded it, from the man's appearing to the van's stop.
 var replay := HitReplay.new()
+## Where its footage stops playing the tape (seconds into it): the van at the camera or stopped.
+var _footage_end := 0.0
 ## Whether a cutscene plays (the app's): the van is held after the hit until none does.
 var cutscene_playing: Callable
 var deer: Node3D
@@ -213,23 +215,26 @@ func _physics_process(delta: float) -> void:
 
 
 ## The bus shelter camera's footage of the hit, from the tape (Plan E part 6): its lens held still
-## on the crossing as the tape plays, then a moment on the stopped van, fading to black; nothing
-## where there is no tape.
+## on the crossing as the tape plays, until the van reaches the camera (it faces the van; past
+## there the van is out of its view and the road dark) or stops short of it; that frame held a
+## moment, fading to black. Nothing where there is no tape.
 func replay_shot() -> Dictionary:
 	if not replay.has_tape() or crossing == null:
 		return {}
 	var lens: Transform3D = crossing.call("camera_view")
-	return {"name": "shelter_camera", "seconds": replay.span() + FOOTAGE_HOLD, "out": FOOTAGE_OUT,
+	_footage_end = replay.reaches(crossing.call("camera_point"))
+	return {"name": "shelter_camera", "seconds": _footage_end + FOOTAGE_HOLD, "out": FOOTAGE_OUT,
 		"fov": Vector2(FOOTAGE_FOV, FOOTAGE_FOV), "from": lens, "to": lens,
-		"cctv": {"label": SHELTER_CAMERA, "stamp": replay.stamp_at}, "tick": _footage_at,
+		"cctv": {"label": SHELTER_CAMERA, "stamp": _footage_stamp}, "tick": _footage_at,
 		"skip_after": FOOTAGE_SKIP_AFTER}
 
 
 func _footage_at(t: float) -> void:
-	if t < replay.span():
-		replay.show_at(t)
-	else:
-		replay.stop()
+	replay.show_at(minf(t, _footage_end))
+
+
+func _footage_stamp(t: float) -> String:
+	return replay.stamp_at(minf(t, _footage_end))
 
 
 ## The doe at the verge for stage 0, once per load; none from stage 1 on.

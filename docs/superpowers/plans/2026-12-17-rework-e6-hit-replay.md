@@ -94,3 +94,25 @@
   - `docs/DESIGN_DECISIONS.md` C79 (the author's words; the replay; C67's timing);
   - the spec: §6.1 (step 6's cutscenes) and §7.3 (a row for the replay).
 - [ ] **The runs:** every suite into `logs/a10/replay/suites`, the playthrough into `logs/a10/replay/playthrough`.
+
+### Task 4: The shelter past the crossing (added 2026-12-17)
+
+The author, on seeing the first footage (the camera stood behind the van, whose body hid the impact, and its last 2 s went nearly black): "Move the shelter past the crossing".
+
+**Files:**
+- `bus_stop.gd`: the shelter 10 m past the crossing (`SHELTER_AHEAD`), its first place kept as a clearing (`FIRST_BACK`) and the new one cleared after the forest's draw (`cleared_after`); the camera on the roof's corner nearer the crossing; the close-up at the head's facing;
+- `industrial_loop.gd`: `cleared_after` passed to the forest and its floor;
+- `ghat_dressing.gd`: the BUS STOP flag two samples beyond the shelter (`FLAG_BEYOND`);
+- `hit_replay.gd`: `reaches(point: Vector3) -> float`, where the van's nose reaches a point after the impact;
+- `night_freight/first_drive.gd`: the footage plays the tape until the van reaches the camera (or its stop), then holds that frame and its time.
+
+- [ ] **Step 1: Write the failing tests** (in `test_hit_replay.gd`, the tests' changes in their own commit with the reason):
+  - **R5:** its third place is the van's front plate as it comes, facing the camera within 60°, where it had been the van's stop;
+  - **R12:** braking after the impact dropped: the camera faces the van's front, and the van reaches it before Ethan brakes;
+  - **R13:** at the impact a clear line from the lens to his hips, the van's body counted;
+  - **R14:** the footage's last moment shows the van with its nose at the camera's plane (within 0.5 m), its time held, the van stopped further on;
+  - `test_crossing` (the shelter past the crossing), and `test_poster_end`, `test_getaway`, `test_last_run` and the playthrough parking at its new place.
+- [ ] **Step 2: See them fail** with the shelter in its first place (`logs/a10/replay/move/red_place`, `red`, `red_end`).
+- [ ] **Step 3: Build it.**
+- [ ] **Step 4: See them pass** (`logs/a10/replay/move/green`, `green_end`), and the neighbours (`near`, `near2`).
+- [ ] **Step 5: Commit, then every suite and the playthrough** (`logs/a10/replay/move/suites`, `playthrough`).

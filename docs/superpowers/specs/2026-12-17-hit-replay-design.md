@@ -37,9 +37,10 @@ The approaches were offered in chat on 2026-12-17:
    - every bone of the man in the world, read after his ragdoll, so his walk, the impact and the fall are
      all on the tape.
 3. **As the van comes to rest: the replay.** The tape plays back through the bus shelter's solar camera:
-   - It runs from 2.5 s before the impact to the van's stop. The road brightens as the van's lights come up
-     behind the camera, the van passes the shelter, he steps out ahead in its beams, the impact, the fall,
-     and the van braking to a stop down the road. The shot then holds a moment on the stopped van.
+   - It runs from 2.5 s before the impact until the van reaches the camera (or to its stop, if it stops
+     short). The van comes down the hill road at the camera, its lights full on; he steps out onto the
+     crossing in its beams; the impact; the van comes on and passes beneath the camera. That frame then
+     holds a moment, fading to black: the van stops out of its view (Mission 3's "It does not stop").
    - The live van and man are held still while it plays. The van's own physics pauses, and the man's ragdoll
      bodies are frozen. Both are driven from the tape, then put back exactly where they were. Nothing is
      shoved: the van moves only by its pose.
@@ -48,17 +49,24 @@ The approaches were offered in chat on 2026-12-17:
      - a label, "CAM 04  HILL RD / BUS SHELTER";
      - a blinking red "● REC";
      - the time, "THU  23:52:07". Thursday is canon (Mission 3's "A bus shelter's camera, Thursday, 23:52"),
-       and the time is the van's clock at that frame.
+       and so is the time (point 8).
    - E, Enter or Space skips it, as every cutscene.
 4. **Then Ethan's shock** (C67, the clip as built), from outside through the cracked windshield.
 5. **Then "DRIVE."** It comes when both shots have played. The van is held until then, where it used to be
    held 4.0 s after the stop.
-6. **The shelter camera faces what it records.** It moves to the roof's road-side corner nearer the
-   crossing, so its own roof is behind it, and its head turns on its arm toward the crossing, where it had
-   looked straight across the road. The cleanup's close-up of its red light (§7.3, shot 5) moves round to
-   the head's front.
-7. **The van's number:** its own rear plate already reads "BR 048", as Mission 3's video says ("The van:
-   BR 048") and the cleanup reads it ("BR zero four eight"). Nothing is added.
+6. **The shelter camera faces what it records: the oncoming van.** The shelter stands 10 m past the
+   crossing, the way the van comes down (the author, on seeing the first footage, where the camera stood
+   behind the van and the van's body hid the impact: "Move the shelter past the crossing"). Its camera is on
+   the roof's road-side corner nearer the crossing, so its own roof is behind it, and its head turns on its
+   arm toward the crossing, where it had looked straight across the road.
+   - The shelter's first place, 10 m before the crossing, stays a clearing. The forest's random trees, on
+     which the man's fall and the oncoming van's hiding depend, are as they were; the new place is cleared
+     after the forest's draw.
+   - The BUS STOP flag moves with it, two road samples (4 m) beyond it.
+   - The cleanup's close-up of its red light (§7.3, shot 5) moves round to the head's front.
+7. **The van's number:** its own front plate reads "BR 048" (as its rear door's does), facing the camera as
+   the van comes: Mission 3's video says "The van: BR 048", and the cleanup reads it ("BR zero four eight").
+   Nothing is added.
 8. **Its clock is canon's:** the impact's frame reads 23:52:07, whatever the dash said.
 
 ## Constraints kept

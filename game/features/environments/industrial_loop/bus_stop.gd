@@ -5,19 +5,26 @@ const GhatRoad = preload("ghat_road.gd")
 const BIN := "res://features/environments/depot_yard/polyhaven/models/metal_trash_can/" \
 	+ "metal_trash_can.gltf"
 const LENGTH := 3.0
-const SHELTER_BACK := 5
+## The shelter stands SHELTER_AHEAD road samples (10 m) past the crossing, the way the van comes
+## down, so its camera faces the oncoming van (C79; the author's choice on seeing the footage, its
+## camera having stood behind the van, whose body hid the hit). Its first place, FIRST_BACK samples
+## before the crossing, stays a clearing in the forest, so the forest's draws, and the trees, the
+## man's fall and the van's sight resting on them, are as they were; the new place is cleared after
+## the draw (`cleared_after`).
+const SHELTER_AHEAD := 5
+const FIRST_BACK := 5
 const SHELTER := Vector3(3.2, 2.35, 1.6)
 const SETBACK := 1.3
 ## The shelter's solar camera (spec §9.4; its footage of the hit is Mission 3's video): on an arm
 ## off the roof's road-side corner, its red LED blinking while it records (CAMERA_BLINK on, then
 ## the same off), glowing but lighting nothing, so the crossing stays a dark stretch; the
 ## crossing's cleanup puts it out (`camera_light`).
-const CAMERA_AT := Vector3(-1.7, 2.6, 1.12)
+const CAMERA_AT := Vector3(1.7, 2.6, 1.12)
 const CAMERA_BLINK := 0.8
 ## Its footage is seen from this far ahead of its head, clear of its own housing.
 const LENS_AHEAD := 0.2
-## The close-up of it in the cleanup (from, then to), each from its place: ahead along the road,
-## out toward the road, and down; in front of its head, a slow push in.
+## The close-up of it in the cleanup (from, then to), each from its place: ahead of its head
+## (level), out toward the road, and down; in front of its head, a slow push in.
 const CLOSE_UP: Array[Vector3] = [Vector3(0.6, 0.8, 0.2), Vector3(0.5, 0.7, 0.18)]
 const GLASS_HEIGHT := 1.75
 const KERB_OUT := 0.35
@@ -34,6 +41,8 @@ var right := Vector3.RIGHT
 var half_width: float = 0.0
 var kerb := Vector3.ZERO
 var clearings: Array[Rect2] = []
+## Ground the forest clears after its draw: the shelter's place.
+var cleared_after: Array[Rect2] = []
 
 var _steel := StandardMaterial3D.new()
 var _camera: Node3D
@@ -78,10 +87,9 @@ func _materials() -> void:
 
 func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	var points: PackedVector3Array = road.points
-	var at_index := posmod(index - SHELTER_BACK, points.size())
+	var at_index := posmod(index + SHELTER_AHEAD, points.size())
 	var frame := _frame(points, at_index)
-	var reach: float = road.half_widths[at_index] + GhatRoad.VERGE + SETBACK + SHELTER.z * 0.5
-	var at: Vector3 = points[at_index] + frame[1] * reach
+	var at := _shelter_place(road, at_index)
 	at.y = terrain.height_at(at.x, at.z)
 	var shelter := Node3D.new()
 	shelter.name = "Shelter"
@@ -115,7 +123,17 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	bin.position = Vector3(length * 0.5 + 0.45, 0.07, depth * 0.5 + 0.1)
 	shelter.add_child(bin)
 	_build_camera(shelter)
-	clearings.append(_rect_around(at, 5.0))
+	var first := _shelter_place(road, posmod(index - FIRST_BACK, points.size()))
+	clearings.append(_rect_around(first, 5.0))
+	cleared_after.append(_rect_around(at, 5.0))
+
+
+## Where a shelter stands beside the road at the sample `at_index`: back from its verge, on the
+## right.
+func _shelter_place(road: RefCounted, at_index: int) -> Vector3:
+	var points: PackedVector3Array = road.points
+	var reach: float = road.half_widths[at_index] + GhatRoad.VERGE + SETBACK + SHELTER.z * 0.5
+	return points[at_index] + _frame(points, at_index)[1] * reach
 
 
 func _build_camera(shelter: Node3D) -> void:
@@ -168,9 +186,10 @@ func camera_view() -> Transform3D:
 ## The cleanup's close-up of the camera (CLOSE_UP), each view looking at its lens.
 func camera_close_up() -> Array[Transform3D]:
 	var lens := _camera.global_position
+	var facing := Vector3(_head.global_basis.z.x, 0.0, _head.global_basis.z.z).normalized()
 	var views: Array[Transform3D] = []
 	for step in CLOSE_UP:
-		var at := lens + forward * step.x - right * step.y + Vector3.DOWN * step.z
+		var at := lens + facing * step.x - right * step.y + Vector3.DOWN * step.z
 		views.append(Transform3D(Basis.looking_at(lens - at, Vector3.UP), at))
 	return views
 

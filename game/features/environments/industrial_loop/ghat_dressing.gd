@@ -1,6 +1,7 @@
 extends Node3D
 
 const GhatRoad = preload("ghat_road.gd")
+const BusStop = preload("bus_stop.gd")
 const SIGNS = preload("art/road_signs.png")
 const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/" \
 	+ "rock_moss_set_02.gltf"
@@ -44,6 +45,9 @@ const DELINEATOR_STEP := 13
 const WARNING_LEAD := 30
 const CURVE_RADIUS := 45.0
 const CROSSING_LEAD := 15
+## The BUS STOP flag stands this many road samples beyond the shelter, the way the van comes down,
+## where a bus stopping at the shelter has its front door.
+const FLAG_BEYOND := 2
 const LANDSLIDE_LENGTH := 9
 const RUN_EXTENSION := 2
 const RUN_GAP := 6
@@ -479,7 +483,8 @@ func _crossing_signs(index: int) -> void:
 		_sign("ahead", lead, side, 1.35, "plate", _road.heading_at(lead) + facing)
 		_sign("pedestrian", near, side, 2.15, "diamond", _road.heading_at(near) + facing)
 		_sign("arrow_down_left", near, side, 1.35, "plate", _road.heading_at(near) + facing)
-	_sign("bus_stop", posmod(index - 3, count), 1.0, 2.25, "flag")
+	_sign("bus_stop", posmod(index + BusStop.SHELTER_AHEAD + FLAG_BEYOND, count), 1.0, 2.25,
+		"flag")
 
 
 func _landslide(index: int) -> void:
