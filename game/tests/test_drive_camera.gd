@@ -7,9 +7,11 @@ extends SceneTree
 ## D2 held 14 s along the straight, it cuts at least three times through all three angles
 ##    (roadside, low, high), no shot between the first and the last shorter than 2 s.
 ## D3 held from a standstill, the van still drives: W takes it past 3 m/s under the drive camera.
-## D4 every frame of the holds along the straight, down the hill through the forest and backed onto
-##    bay 9 under its shelter, the camera is inside nothing solid, not under the hillside, not
-##    inside the van, and has a clear line to the van's middle.
+## D4 every frame of the holds along the straight, down the hill through the forest, backed onto
+##    bay 9 under its shelter and stopped facing the depot's front, the camera is inside nothing
+##    solid, not under the hillside, not inside the van, and has a clear line to the van's middle
+##    and from it (the depot's walls are one-way trimesh: a line out from inside them meets
+##    nothing, the final review's finding 1).
 ## D5 on foot, and in the van during a cutscene, holding B shows no drive camera; back at the wheel
 ##    with nothing playing, a hold shows it.
 ## D6 a moment starting mid-hold takes the camera; when it ends play's own camera is back though B
@@ -18,6 +20,8 @@ extends SceneTree
 ## D8 while Mission 1's man is out and not yet struck, holding B shows no drive camera (the glare
 ##    and the man stepping out too late stay in the player's own view, spec §9.1); once he is
 ##    struck it shows.
+## D9 the holds in the forest, at the dock and facing the depot cut every few seconds too: no shot
+##    between the first and the last shorter than 2 s (the final review's finding 2).
 
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
 const Pedestrian = preload("res://features/characters/pedestrian/pedestrian.gd")
@@ -27,6 +31,9 @@ const STOP_AT := 1200
 const LANE := 1.0
 const PACE := 12.0
 const DOCKED := Vector3(-47.75, 0.1, 23.16)
+## Stopped 9.5 m short of the depot's front (its box from x -53.5 to -4.5, z 112.5 to 125.5),
+## facing it: a roadside spot 12 m ahead and 5.5 m to a side falls 2.5 m inside it.
+const FACING_DEPOT := Transform3D(Basis(Vector3.UP, PI), Vector3(-29.0, 0.1, 103.0))
 const BODY := AABB(Vector3(-1.1, 0.0, -2.65), Vector3(2.2, 2.45, 5.8))
 const MIDDLE := 1.2
 const ANGLES: Array[String] = ["roadside", "low", "high"]
@@ -87,10 +94,14 @@ func _run() -> void:
 	_van.call("recover", Transform3D(Basis(Vector3.UP, PI), DOCKED))
 	await _ticks(40)
 	var dock := await _watched_hold(6.0)
-	_check(_fault_count == 0 and straight.size() > 0 and forest.size() > 0, ("D4: every frame "
-		+ "of the drive camera clear (%d frames along the straight, %d in the forest, %d at the "
-		+ "dock; %d faults: %s)") % [straight.size(), forest.size(), dock.size(), _fault_count,
-		_faults])
+	_van.call("recover", FACING_DEPOT)
+	await _ticks(40)
+	var depot := await _watched_hold(9.0)
+	_check(_fault_count == 0 and straight.size() > 0 and forest.size() > 0 and depot.size() > 0,
+		("D4: every frame of the drive camera clear (%d frames along the straight, %d in the "
+		+ "forest, %d at the dock, %d facing the depot; %d faults: %s)") % [straight.size(),
+		forest.size(), dock.size(), depot.size(), _fault_count, _faults])
+	_check_short_shots({"forest": forest, "dock": dock, "depot": depot})
 	_place(STOP_AT)
 	_keeper = null
 	_release_controls()
@@ -177,20 +188,40 @@ func _watched_hold(seconds: float) -> Array[String]:
 	return _angles.duplicate()
 
 
-func _check_cuts(frames: Array[String]) -> void:
+## Each shot's length in frames, in order.
+func _shots(frames: Array[String]) -> Array[int]:
 	var shots: Array[int] = []
-	var seen := {}
 	for index in range(frames.size()):
-		seen[frames[index]] = true
 		if index == 0 or frames[index] != frames[index - 1]:
 			shots.append(0)
 		shots[shots.size() - 1] += 1
+	return shots
+
+
+func _check_cuts(frames: Array[String]) -> void:
+	var shots := _shots(frames)
+	var seen := {}
+	for angle in frames:
+		seen[angle] = true
 	var middle := shots.slice(1, shots.size() - 1)
 	var shortest: int = middle.min() if not middle.is_empty() else 0
 	var all := ANGLES.all(func(name: String) -> bool: return seen.has(name))
 	_check(shots.size() >= 4 and all and shortest >= 120, ("D2: over a 14 s hold it cuts %d times "
 		+ "through %s, the shortest shot between the first and the last %.2f s") % [
 		maxi(shots.size() - 1, 0), seen.keys(), shortest / 60.0])
+
+
+func _check_short_shots(holds: Dictionary) -> void:
+	var short := false
+	var lists: Array[String] = []
+	for place: String in holds:
+		var shots := _shots(holds[place])
+		var middle := shots.slice(1, shots.size() - 1)
+		short = short or middle.any(func(frames: int) -> bool: return frames < 120)
+		lists.append("%s %s" % [place, shots.map(func(frames: int) -> String:
+			return "%.2f" % (frames / 60.0))])
+	_check(not short, ("D9: no shot between a hold's first and last shorter than 2 s (seconds: "
+		+ "%s)") % ["; ".join(lists)])
 
 
 func _check_mission_one() -> void:
@@ -277,9 +308,9 @@ func _check_foot_and_cutscene() -> void:
 	var shown := _showing()
 	await _let_go()
 	_check(on_foot and during and after and shown, ("D5: on foot a hold keeps Ethan's own camera "
-		+ "(%s); during a cutscene the cutscene's (%s), which hands back the camera behind the van "
-		+ "(%s); then at the wheel a hold shows the drive camera (%s)") % [on_foot, during, after,
-		shown])
+		+ "(%s); during a cutscene the cutscene's (%s), which hands back the camera behind the "
+		+ "van (%s); then at the wheel a hold shows the drive camera (%s)") % [on_foot, during,
+		after, shown])
 
 
 func _probe_shot() -> Dictionary:
@@ -305,10 +336,12 @@ func _fault(at: Vector3) -> String:
 	if BODY.has_point(_van.to_local(at)):
 		return "inside the van at %s" % [_van.to_local(at)]
 	var middle := _van.global_position + Vector3.UP * MIDDLE
-	var met := space.intersect_ray(PhysicsRayQueryParameters3D.create(at, middle, 3,
-		_own_bodies()))
-	if not met.is_empty():
-		return "the line to the van meets %s at %s" % [(met["collider"] as Node).name, at.round()]
+	for line: Array in [[at, middle, "to"], [middle, at, "from"]]:
+		var met := space.intersect_ray(PhysicsRayQueryParameters3D.create(line[0], line[1], 3,
+			_own_bodies()))
+		if not met.is_empty():
+			return "the line %s the van meets %s at %s" % [line[2],
+				(met["collider"] as Node).name, at.round()]
 	return ""
 
 

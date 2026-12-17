@@ -242,7 +242,14 @@ func _clear(at: Vector3, query: PhysicsShapeQueryParameters3D) -> bool:
 	return get_world_3d().direct_space_state.intersect_shape(query, 1).is_empty()
 
 
+## A clear line between `from` and `to`, looked along both ways: a one-way trimesh wall (the
+## depot's, the warehouses') is met only from outside, and a body round the camera only from
+## beyond it.
 func _sees(from: Vector3, to: Vector3) -> bool:
+	return _open(from, to) and _open(to, from)
+
+
+func _open(from: Vector3, to: Vector3) -> bool:
 	_ray.from = from
 	_ray.to = to
 	_ray.exclude = _bodies()
