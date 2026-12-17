@@ -20,6 +20,8 @@ extends SceneTree
 ##    reads CUT THEM OFF on the way back.
 ## B2 (again) the beams on, then off: 3 s on, every man sees 25 m again.
 ## B5 the van facing north, the beams never used: the men come out, and Ethan on foot is fired on.
+## B7 found by the playthrough: behind one of the men, unaware in the glare, E takes him down (the
+##    roadblock's men are among the app's guards, as the wharf's and the hangar's are).
 
 const STAGE_TWO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n"
 const LINE_Z := -10.0
@@ -79,6 +81,7 @@ func _run() -> void:
 	await _blind_and_fight()
 	await _sitting_in_the_van()
 	await _facing_north()
+	await _taken_down()
 	_finish()
 
 
@@ -292,6 +295,26 @@ func _line_on(man: Node3D) -> void:
 		if not hit.is_empty() and (hit["collider"] == man
 				or (hit["collider"] as Node).get_parent() == man):
 			return
+
+
+func _taken_down() -> void:
+	await _continue()
+	await _until(func() -> bool: return _title() == "BLIND THEM", 30.0)
+	_van.set("headlights_on", true)
+	_van.set("high_beams", true)
+	await _press("interact")
+	await _until(func() -> bool: return not bool(_van.get("occupied")) \
+		and not bool(_app.get("_boarding")), 6.0)
+	var man := _men()[0] as Node3D
+	var behind := man.global_position + man.global_basis.z * 0.9
+	_app.call("_stand_ethan", behind, man.global_position)
+	await _frames(3)
+	var offered := String(_app.call("_foot_task"))
+	await _press("interact")
+	await _frames(40)
+	var down := String(man.get("state")) == "down"
+	_check(offered == String(_app.get("TAKE_DOWN")) and down, ("B7: behind one of the men in the "
+		+ "glare, offered \"%s\"; E took him down (%s)") % [offered, down])
 
 
 func _men() -> Array:

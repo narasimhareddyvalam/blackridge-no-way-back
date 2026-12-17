@@ -1324,6 +1324,9 @@ func _all_guards() -> Array:
 	var ambush := run.get("ambush") as Node if run != null else null
 	if ambush != null and ambush.get("fight") != null:
 		all.append_array((ambush.get("fight") as Node).get("guards"))
+	var roadblock := run.get("roadblock") as Node if run != null else null
+	if roadblock != null and roadblock.get("fight") != null:
+		all.append_array((roadblock.get("fight") as Node).get("guards"))
 	return all
 
 
