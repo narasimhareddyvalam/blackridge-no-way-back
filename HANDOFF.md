@@ -1,5 +1,71 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, morning (building under C77): the GPU search, and Plan E part 1, the
+moments** (`docs/superpowers/plans/2026-12-17-rework-e1-moments.md`):
+- **The GPU price (eb075a3), not yet timed.** The screen was locked, so the Metal HUD logged nothing
+  and macOS held the window to about 10 frames a second. What the renderer counts:
+  - in the shed's court, about 2,115 draw calls and 1.45 M primitives: the shed itself +1,569
+    draws, every shadow +774, the compound +1,109, the forest +296;
+  - 197 lights, 55 casting shadows.
+  - The timed run needs the screen unlocked, about 3 minutes; the command is in
+    `logs/a10/gpu2/NOTE.txt`. Nothing protected was changed: shadows, lighting and rain are the
+    author's.
+- **What a player gets: five short moments inside play** (1–3 s; E skips; R does nothing):
+  - Mission 2:
+    - the van bursting out through the opening gate, low outside it;
+    - the first SUV spinning out on the wet road at the gas station.
+  - Mission 3: every floodlight dying, high and wide over berth 2.
+  - Mission 4:
+    - the train thundering across the coastal crossing between him and the convoy;
+    - the PC-12's propeller across the flats at the decoy.
+  - Each plays once per load; a retry doesn't replay it.
+  - At the wheel the van holds its line: its speed is kept and its wheels go straight.
+  - Each moment at the wheel waits until the van's way is clear for the shot.
+  - While the floodlights' moment plays, the wharf's men hold still, and so does his time in the
+    van.
+  - A moment waits while he gets in or out of the van, or reads a page.
+  - Anything that moves Ethan (a retry, a scene) ends a playing moment first.
+- **Built:** c0df19b plan; 170bdc8, ee27fa7 (with the `test_decoy` re-pin f4b0acc), f7cc862.
+  - Fix pass: 53f6967 (the N1, N5 and N6 rays strengthened, in their own commit) and 3249acd.
+  - Files: `freight_van.gd` (`holding_line`, `clear_ahead`), the app (`play_moment`,
+    `_end_moment`), `last_run.gd`, `ambush.gd`, `hangar_encounter.gd` (`hold`),
+    `the_wrong_cargo.gd`, `pursuer.gd` (`spinning`).
+  - Tests: `test_moments` 7/7, `test_moments_last_run` 4/4, `test_moments_missions` 7/7.
+- **The final review** (a fresh Opus reviewer) said "with fixes": three critical, three important.
+  One pass (3249acd), each fix seen failing first (`logs/a10/moments/fix/red`, `red2`):
+  - the gate's moment fired 45.9 m from the gate, mid-turn out of door 3's bay;
+  - the floodlights' moment froze him in the floodlit open while the men hunted, and the van's 8 s
+    clock ran on (caught at 8.0 s);
+  - holding the line froze the steering: 68° of turn from a slight correction;
+  - the train's moment came in the race's deciding seconds;
+  - the camera handed back was the one from the moment's start, and retries didn't end a moment;
+  - the spin's camera could stand behind the van.
+  - After it, every suite at 3249acd: 156 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/moments/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/moments/fix/playthrough/playthrough.md`).
+  - Commands, from the repository root:
+    `LOG_DIR=logs/a10/moments/fix/green2 scripts/run-test.sh test_moments_missions.gd 60 900`;
+    `bash logs/a10/moments/fix/suites/run_suites.sh <new scratch folder>`.
+- **Rulings for the author** (the E1 ledger has all of them):
+  - The floodlights keep their timing (they start dying 4 s into play) and the moment plays as the
+    first one dies. Spec §7.4 says on foot a moment plays "while Ethan is in cover or still", so a
+    player already running is stopped mid-run, harmlessly, because the men hold too.
+  - Waiting for cover would lose the moment for most players. Starting the lights from cover would
+    change the fight's difficulty, which is the author's call.
+- **Deferred minors (the E1 ledger):**
+  - a scene started during a moment replaces it;
+  - a moment that can't start is still marked played;
+  - the exhaust idles during a moment at the wheel;
+  - the second SUV fires during the spin's moment;
+  - the HUD text timer runs while a moment hides the text;
+  - the page wait counts paused time;
+  - no test retries the ambush after its moment.
+- **Unverified (headless draws nothing):** how every moment looks; frame captures wait for the
+  author's OK.
+- **Next:** Plan E part 2 (c12482e): the valley at Mission 1's viewpoint, going dark at the lay-by,
+  the wharf's gate, the high beams from the men's side.
+
 **Continued 2026-12-17, early morning (building under C77): Plan D part 2, the window and the
 hangar office** (`docs/superpowers/plans/2026-12-17-rework-d2-window-and-office.md`):
 - **What a player gets:**
