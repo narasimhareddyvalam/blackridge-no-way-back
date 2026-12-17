@@ -87,19 +87,17 @@ const MAYA_AT_GATE := Vector3(-4.5, 0.0, 5.0)
 const VAN_AT_GATE := Vector3(6.0, 0.0, 5.0)
 const GATE_POSE_BACK := 14.0
 const INSIDE_GATE := 4.0
-const TALK_WITHIN := 2.6
 const AT_OFFICE := 1.6
-## At the service gate (spec §6.4): where Lily is, and why Maya doesn't go in herself (the author's
-## call, #469, #470: Adrian's men know her face). The rifle is his own since the wharf (spec §6.3:
-## Maya no longer gives him a gun). Drafts (C03).
-const GATE_TALK: Array = [
-	[0.5, "MAYA", "You came.", 1.6],
-	[2.4, "ETHAN", "Where is she?", 1.6],
-	[4.3, "MAYA", "The office, at the back of the hangar. Three of his men outside it.", 3.2],
-	[7.8, "ETHAN", "Why not you?", 1.4],
-	[9.5, "MAYA", "They know my face. One look at me and they'd move her.", 2.8],
-	[12.6, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
-]
+## The decoy (steps 8-9; drafts, C03): each car's boot, Ethan's word when both are searched, and
+## Maya's text after it: where Lily is, why Maya doesn't go in herself (the author's call, #469,
+## #470: Adrian's men know her face), and the van left at the gate (they'd hear it).
+const LEAD_CAR := "THE LEAD CAR'S BOOT.\n\nTwo holdalls. Bundled cash, used notes, more than a " \
+	+ "driver earns in ten years.\n\nNo Lily."
+const SECOND_CAR := "THE SECOND CAR'S BOOT.\n\nA zip bag of passports: Adrian's, under another " \
+	+ "name, and four more.\n\nNo Lily."
+const DECOY_LINES: Array = [["ETHAN", "She was never in them."]]
+const MAYA_HANGAR := "Not in the cars? Then he's kept her at the hangar, in the office. Three of " \
+	+ "his men. They know my face. Leave the van at the gate: they'd hear it."
 ## Where the race begins (spec §6.4 step 5): the coastal road at the east road's end; the van
 ## within AT_JUNCTION of it, the convoy and the train set off; after a failure the van back on the
 ## east road (RETRY_POSE), the race again once it comes within AT_JUNCTION.
@@ -369,8 +367,12 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 		vehicle.recover(recovery_pose)
 		airfield.call("open_service_now")
 	if stage == 3:
-		story = "maya"
-		_maya_at_gate()
+		story = "hangar"
+	if airfield != null:
+		if stage == 3:
+			airfield.call("start_engine", true)
+		else:
+			airfield.call("stop_engine")
 	if stage == 4:
 		story = "lily"
 		_maya_at_gate()
@@ -1062,6 +1064,16 @@ func _blocked() -> void:
 	_update_objective()
 
 
+## Both cars searched (step 8): neither carries Lily, a decoy. Ethan's word; across the flats the
+## PC-12's engine starts; Maya's text; THE SERVICE GATE (step 9).
+func _decoy() -> void:
+	story = "service"
+	lines_due.emit(DECOY_LINES)
+	airfield.call("start_engine")
+	text_received.emit("MAYA", MAYA_HANGAR)
+	_update_objective()
+
+
 ## Maya's call has ended (the app's): the race is his to begin.
 func call_ended() -> void:
 	if story == "call" and _rang:
@@ -1139,9 +1151,6 @@ func _story(delta: float) -> void:
 			_run_fallen(delta)
 		"home":
 			_run_ending(delta)
-		"talk":
-			if _talk(delta):
-				story = "hangar"
 		"hangar":
 			var door: Vector3 = airfield.get("office_door")
 			if bool(driver.get("active")) and Vector2(driver.global_position.x - door.x,
@@ -1150,6 +1159,8 @@ func _story(delta: float) -> void:
 				story = "lily"
 				stage = 4
 				encounter.call("stand_down")
+				airfield.call("stop_engine")
+				_maya_at_gate()
 				_ensure_family()
 				var reached := start_progress()
 				reached.set_value("run", "stage", stage)
@@ -1207,8 +1218,6 @@ func objective_target() -> Vector3:
 		return maya.global_position + Vector3.UP * 1.9
 	if _title in ["GET INTO THE HANGAR", "FIND LILY"] and airfield != null:
 		return (airfield.get("office_door") as Vector3) + Vector3.UP * 1.5
-	if _title == "MAYA" and stage == 3 and maya != null:
-		return maya.global_position + Vector3.UP * 1.9
 	if _title == "DRIVE TO THE DEPOT":
 		return depot_meeting + Vector3.UP * 1.5
 	if _title == "MEET MAYA AT THE VIEWPOINT":
@@ -1248,7 +1257,7 @@ func interact_label() -> String:
 func interact() -> String:
 	if _title == "THE SERVICE GATE":
 		airfield.call("open_service")
-		story = "maya"
+		story = "hangar"
 		stage = 3
 		if encounter != null:
 			encounter.call("arm")
@@ -1302,9 +1311,8 @@ func foot_action(at: Vector3) -> String:
 	if story == "lily" and lily != null and lily.visible and Vector2(at.x
 			- lily.global_position.x, at.z - lily.global_position.z).length() < TAKE_WITHIN:
 		return "Kneel by her"
-	if story == "maya" and maya != null and maya.visible and Vector2(at.x
-			- maya.global_position.x, at.z - maya.global_position.z).length() < TALK_WITHIN:
-		return "Talk to Maya"
+	if story == "search" and roadblock != null and int(roadblock.call("car_at", at)) >= 0:
+		return "Search the car"
 	return ""
 
 
@@ -1349,14 +1357,13 @@ func do_foot_action(at: Vector3) -> String:
 		lines_due.emit(KNEEL_LINES)
 		_update_objective()
 		return ""
-	if foot_action(at) != "Talk to Maya":
+	if foot_action(at) == "Search the car":
+		var index := int(roadblock.call("car_at", at))
+		roadblock.call("search", index)
+		paper_shown.emit(LEAD_CAR if index == 0 else SECOND_CAR)
+		if int(roadblock.call("searched")) >= 2:
+			_decoy()
 		return ""
-	story = "talk"
-	var look := at - maya.global_position
-	maya.rotation.y = atan2(look.x, look.z)
-	_lines = GATE_TALK
-	_line_clock = 0.0
-	_line_next = 0
 	return ""
 
 
@@ -1444,15 +1451,12 @@ func _update_objective() -> void:
 				detail = "Their boots, on foot (E)."
 			"service":
 				title = "THE SERVICE GATE"
-				detail = "Along the freight track to the airfield's south side. Maya's code " \
-					+ "opens it."
+				detail = "Back to the freight track, east to the airfield's south side. Her code: " \
+					+ "two, four, one, seven."
 	if stage == 3:
-		title = "MAYA"
-		detail = "She is waiting by her car at the service gate."
-		if story == "hangar":
-			title = "GET INTO THE HANGAR"
-			detail = "Lily is in the office at the back of the hangar. Right mouse aims, left " \
-				+ "mouse fires, R reloads."
+		title = "GET INTO THE HANGAR"
+		detail = "Lily is in the office at the back of the hangar. On foot: they'd hear the van. " \
+			+ "Right mouse aims, left mouse fires, R reloads."
 	if stage == 4:
 		title = "FIND LILY"
 		detail = "In the office at the back of the hangar."

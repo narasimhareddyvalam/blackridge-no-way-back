@@ -16,6 +16,15 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Fence = preload("res://features/environments/industrial_loop/chain_link_fence.gd")
 const SlidingGate = preload("res://features/environments/industrial_loop/sliding_gate.gd")
 const PLANE = preload("art/pc12/pc12.glb")
+const WHINE = preload("res://features/audio/intercept/prop_whine.wav")
+## The PC-12's propeller at its nose (its local -z, the model has none of its own: a disc, 2.67 m
+## across, as a turning propeller shows at night), how long it takes to turn up, where its whine
+## loops from once it has (Mission 4's decoy, rework Plan C part 4).
+const PROP_AT := Vector3(0.0, 2.0, -7.15)
+const PROP_RADIUS := 1.335
+const SPIN_UP := 6.0
+const WHINE_LOOP_FROM := 6.0
+const PROP_HAZE := 0.22
 const AREA := Rect2(760.0, -295.0, 530.0, 215.0)
 const TOP := -0.1
 const RUNWAY_FROM := Vector3(775.0, 0.0, -250.0)
@@ -80,6 +89,12 @@ const TRACK: Array[Vector3] = [Vector3(726.0, 0.0, -40.0), Vector3(990.0, 0.0, -
 	Vector3(990.0, 0.0, -78.0)]
 var _beacon: OmniLight3D
 var _clock := 0.0
+## Whether the PC-12's engine is running, and how far its propeller has turned up (0 to 1).
+var engine_running := false
+var _spin := 0.0
+var _prop: MeshInstance3D
+var _prop_haze: StandardMaterial3D
+var _whine: AudioStreamPlayer3D
 
 
 ## Builds it: `asphalt` the roads', `slab` the hangar's floor, `cladding` its walls, `metal` its
@@ -385,6 +400,65 @@ func _plane() -> void:
 	_beacon.omni_range = 9.0
 	plane.add_child(_beacon)
 	_beacon.position = Vector3(0.0, 4.4, 5.8)
+	_propeller()
+
+
+func _propeller() -> void:
+	var disc := CylinderMesh.new()
+	disc.top_radius = PROP_RADIUS
+	disc.bottom_radius = PROP_RADIUS
+	disc.height = 0.02
+	disc.radial_segments = 32
+	_prop_haze = StandardMaterial3D.new()
+	_prop_haze.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_prop_haze.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_prop_haze.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_prop_haze.albedo_color = Color(0.62, 0.64, 0.67, 0.0)
+	_prop = MeshInstance3D.new()
+	_prop.name = "PropellerDisc"
+	_prop.mesh = disc
+	_prop.material_override = _prop_haze
+	_prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	plane.add_child(_prop)
+	_prop.position = PROP_AT
+	_prop.rotation.x = PI / 2.0
+	_prop.visible = false
+	_whine = AudioStreamPlayer3D.new()
+	var looped := WHINE.duplicate() as AudioStreamWAV
+	looped.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looped.loop_begin = roundi(WHINE_LOOP_FROM * looped.mix_rate)
+	looped.loop_end = roundi(looped.get_length() * looped.mix_rate)
+	_whine.stream = looped
+	_whine.unit_size = 18.0
+	_whine.max_distance = 600.0
+	plane.add_child(_whine)
+	_whine.position = PROP_AT
+
+
+## The PC-12's engine started: its propeller turning up over SPIN_UP (`at_once`: already turning),
+## its whine rising.
+func start_engine(at_once := false) -> void:
+	if engine_running and not at_once:
+		return
+	engine_running = true
+	_spin = 1.0 if at_once else 0.0
+	_prop.visible = true
+	_prop_haze.albedo_color.a = PROP_HAZE * _spin
+	_whine.play(WHINE_LOOP_FROM if at_once else 0.0)
+
+
+## Its engine stopped, its propeller still.
+func stop_engine() -> void:
+	engine_running = false
+	_spin = 0.0
+	if _prop != null:
+		_prop.visible = false
+		_whine.stop()
+
+
+## How far the PC-12's propeller has turned up (0 to 1; 0 with its engine stopped).
+func propeller_turning() -> float:
+	return _spin if engine_running else 0.0
 
 
 func _fence(concrete: Material, metal: Material) -> void:
@@ -493,5 +567,8 @@ func _physics_process(delta: float) -> void:
 func _process(delta: float) -> void:
 	if _beacon == null:
 		return
+	if engine_running and _spin < 1.0:
+		_spin = minf(_spin + delta / SPIN_UP, 1.0)
+		_prop_haze.albedo_color.a = PROP_HAZE * _spin
 	_clock = fmod(_clock + delta, 1.2)
 	_beacon.light_energy = 3.0 if _clock < 0.12 else 0.0

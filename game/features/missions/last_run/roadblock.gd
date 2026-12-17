@@ -11,7 +11,7 @@ extends Node
 ##     DAZZLED_SIGHT metres (the mission writes his `sight_reach`, as the ambush's dark does), and
 ##     RECOVER after the glare leaves him; lit for LOOK_AWAY on end, he looks away and sees again;
 ##   fight: Ethan out of the van, FIGHT;
-##   search: every man down, SEARCH THE CARS (the decoy, task 6).
+##   search: every man down, SEARCH THE CARS: each car's boot (`car_at`, `search`), once.
 ## Staying in the van STAY_IN_VAN with a man up who isn't dazzled, he is shot (`caught`); down in the
 ## fight (the encounter alone changes his health), caught. Words and choices are Claude Code's
 ## drafts (C03).
@@ -28,6 +28,9 @@ const SIGHT := 25.0
 const RECOVER := 3.0
 const LOOK_AWAY := 6.0
 const STAY_IN_VAN := 8.0
+## A car's boot: where it is behind the car (m), and how near Ethan comes to open it.
+const BOOT_BEHIND := 3.4
+const BOOT_REACH := 2.2
 const VAN_FRONT := 2.52
 ## Each man: where he steps out and the points he walks, in the lead SUV's frame where it stopped
 ## (-z ahead, towards the van); the second car stands STOP_GAP + its length behind it, and its men
@@ -53,6 +56,7 @@ var _clock := 0.0
 var _in_van := 0.0
 var _glare: Array[float] = []
 var _blind: Array[float] = []
+var _searched: Array[bool] = [false, false]
 
 
 ## The van, Ethan, a node of the world to stand the men on (`ground`), the convoy and Ethan's rifle
@@ -84,6 +88,7 @@ func reset() -> void:
 	phase = "waiting"
 	_clock = 0.0
 	_in_van = 0.0
+	_searched = [false, false]
 	if fight != null:
 		fight.call("reset")
 		fight.call("set_running", false)
@@ -177,6 +182,28 @@ func _in_the_glare(man: Node3D) -> bool:
 	var facing: Vector3 = man.call("facing")
 	facing.y = 0.0
 	return facing.normalized().angle_to(-to.normalized()) <= DAZZLE_FACING
+
+
+## The car whose boot Ethan at `at` is by, not yet searched, every man down; or -1.
+func car_at(at: Vector3) -> int:
+	if phase != "search" or convoy == null:
+		return -1
+	var suvs: Array = convoy.get("suvs")
+	for index in range(suvs.size()):
+		var boot := (suvs[index] as Node3D).global_transform * Vector3(0.0, 0.0, BOOT_BEHIND)
+		if not _searched[index] and Vector2(at.x - boot.x, at.z - boot.z).length() <= BOOT_REACH:
+			return index
+	return -1
+
+
+## Car `index`'s boot gone through (the mission shows what is in it).
+func search(index: int) -> void:
+	if index >= 0 and index < _searched.size():
+		_searched[index] = true
+
+
+func searched() -> int:
+	return _searched.count(true)
 
 
 func _caught() -> void:

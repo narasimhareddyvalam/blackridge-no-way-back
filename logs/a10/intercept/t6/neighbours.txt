@@ -1,0 +1,16 @@
+test_rescue.gd exit 0
+test_standoff.gd exit 0
+test_ending.gd exit 0
+test_adrians_suv.gd exit 0
+test_scene_lines.gd exit 0
+test_last_run.gd exit 0
+test_roadblock.gd exit 0
+test_race.gd exit 0
+test_airfield.gd exit 0
+test_ending_call.gd exit 0
+test_four_missions.gd exit 0
+test_proof.gd exit 0
+test_reload_pins.gd exit 0
+test_ai_combat.gd exit 0
+test_reload_edges.gd exit 0
+test_ai_pins.gd exit 0

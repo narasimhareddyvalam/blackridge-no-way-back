@@ -8,7 +8,7 @@ PASS: B4: in the van with the high beams on: ["They got you. Again at the roadwo
 PASS: B2: 3 s after the beams went off the men see 25.0 m (25)
 PASS: B5: facing north, no beams: the men out (true), Ethan fired on after 1.2 s (true)
 ROADBLOCK RESULT: 7/7 passed; 0 failed
-WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 32 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 6 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
