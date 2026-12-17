@@ -13,6 +13,14 @@ extends SceneTree
 ##    opened.
 ## W5 a stage 3 reload: no opened pallet, his pallet back in the van, HAND IN YOUR KEYS.
 ## W3 skipped by E 1.5 s in: as W2.
+## The final review's fixes:
+## W0 before the scene, from the hand-in on: his pallet at the bay, closed, the van's load hidden, the
+##    pallet's two facing it.
+## W8 the shots show their subjects: in the reverse Ethan's head at the window clear of the load; the
+##    long lens with no man in frame while the rifle rises; through the glass the cup in frame and
+##    clear of the pane, the rifles' tops showing over the case's near side.
+## W7 R during the scene does nothing: it plays on, Ethan at the window, out of the van.
+## W6 skipped during the lift (4 s in): the rifle back at rest in its foam with the others.
 
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 const PALLET := Vector3(248.15, 1.22, 125.3)
@@ -47,7 +55,9 @@ func _run() -> void:
 		OS.get_process_id(), Time.get_ticks_usec()])
 	await _start(STAGE_THREE)
 	await _to_the_wait()
+	_check_before_the_scene()
 	var playing := await _until(func() -> bool: return bool(_director.get("playing")), 10.0)
+	_check_framing()
 	await _check_scene(playing)
 	await _until(func() -> bool: return not bool(_director.get("playing")), 15.0)
 	await _seconds(0.5)
@@ -63,6 +73,25 @@ func _run() -> void:
 	await _until(func() -> bool: return not bool(_director.get("playing")), 5.0)
 	await _seconds(0.5)
 	_check_after("W3: skipped by E")
+	await _start(STAGE_THREE)
+	await _to_the_wait()
+	await _until(func() -> bool: return bool(_director.get("playing")), 10.0)
+	await _seconds(2.0)
+	await _press("recover")
+	await _seconds(1.0)
+	var at := _driver.global_position
+	var by_window := Vector2(at.x - AT_WINDOW.x, at.z - AT_WINDOW.z).length() < 0.4
+	_check(bool(_director.get("playing")) and by_window and not _van.occupied, ("W7: R during the "
+		+ "scene does nothing: still playing (%s), Ethan at the window (%s), in the van %s") % [
+		_director.get("playing"), by_window, _van.occupied])
+	await _seconds(1.0)
+	await _press("interact")
+	await _until(func() -> bool: return not bool(_director.get("playing")), 5.0)
+	await _seconds(0.3)
+	var rifles := _rest_heights()
+	var at_rest := rifles.size() == 3 and absf(rifles.max() - rifles.min()) < 0.02
+	_check(at_rest, "W6: skipped during the lift, the rifles all at rest in the foam (heights %s)"
+		% [rifles])
 	_finish()
 
 
@@ -104,6 +133,99 @@ func _to_the_wait() -> void:
 	await _seconds(0.3)
 	await _press("interact")
 	await _seconds(0.3)
+
+
+func _check_before_the_scene() -> void:
+	var closed := _cargo.get("closed_pallet") as Node3D
+	var there := closed != null and is_instance_valid(closed) and Vector2(closed.global_position.x
+		- PALLET.x, closed.global_position.z - PALLET.z).length() < 0.3
+	var stack := _van_load()
+	var hidden := stack == null or not stack.is_visible_in_tree()
+	var facing := true
+	var crew := _cargo.get("crew") as Node
+	if crew != null:
+		for index in range(2):
+			var man := (crew.get("men") as Array)[index] as Node3D
+			var ahead := -man.global_basis.z
+			var to := PALLET - man.global_position
+			facing = facing and Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z)) < 0.6 \
+				and Vector2(ahead.x, ahead.z).angle_to(Vector2(to.x, to.z)) > -0.6
+	_check(there and hidden and facing and crew != null, ("W0: before the scene his pallet stands "
+		+ "closed at the bay (%s), the van's load hidden (%s), the pallet's two facing it (%s)") % [
+		there, hidden, facing])
+
+
+## Each shot shows what it is for (the final review): checked on the shots as played, the
+## staging's own places, and the world's solid parts.
+func _check_framing() -> void:
+	var shots: Array = _director.get("_shots")
+	var staging := _cargo.get("_window") as Node3D
+	if shots.size() < 3 or staging == null:
+		_check(false, "W8: the window's shots and staging to check (none)")
+		return
+	var head := Vector3(AT_WINDOW.x, 1.22 + 1.62, AT_WINDOW.z)
+	var reverse: Dictionary = shots[2]
+	var seen := true
+	for key in ["from", "to"]:
+		var eye := (reverse[key] as Transform3D).origin
+		var query := PhysicsRayQueryParameters3D.create(eye, head, 1)
+		seen = seen and _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	var men: Array = staging.get("men")
+	var lens: Dictionary = shots[1]
+	var man_out := true
+	for key in ["from", "to"]:
+		man_out = man_out and not _in_frame(lens[key], lens["fov"], (men[0] as Node3D)
+			.global_position + Vector3.UP * 1.3)
+	var glass: Dictionary = shots[0]
+	var cup := staging.find_child("CoffeeCup", true, false) as Node3D
+	var cup_seen := cup != null and _in_frame(glass["from"], glass["fov"], cup.global_position)
+	var pane := 238.3 - 0.012
+	var cup_clear := cup != null and cup.global_position.x + 0.05 < pane - 0.006
+	var rifle := staging.get("rifle") as Node3D
+	var showing := rifle != null and _over_the_side((glass["from"] as Transform3D).origin, rifle)
+	_check(seen and man_out and cup_seen and cup_clear and showing, ("W8: in the reverse Ethan's "
+		+ "head clear of the load (%s); the long lens with no man in frame (%s); through the glass "
+		+ "the cup in frame (%s) and clear of the pane (%s), the rifles showing over the case's "
+		+ "side (%s)") % [seen, man_out, cup_seen, cup_clear, showing])
+
+
+## Whether `at` falls inside a shot's frame from `view` (its vertical field of view, 16:9).
+func _in_frame(view: Transform3D, fov: Vector2, at: Vector3) -> bool:
+	var local := view.affine_inverse() * at
+	if local.z >= -0.01:
+		return false
+	var half := tan(deg_to_rad(fov.x) / 2.0)
+	return absf(local.y / -local.z) < half and absf(local.x / -local.z) < half * 16.0 / 9.0
+
+
+## Whether the top of `rifle` shows from `eye` over the near side of the case it lies in.
+func _over_the_side(eye: Vector3, rifle: Node3D) -> bool:
+	var holder := rifle.get_parent() as Node3D
+	var top := rifle.global_position + Vector3.UP * 0.05
+	var near_side: Node3D = null
+	for side: Node in holder.find_children("CaseSide*", "Node3D", false, false):
+		var node := side as Node3D
+		if near_side == null or node.global_position.distance_to(eye) \
+				< near_side.global_position.distance_to(eye):
+			near_side = node
+	if near_side == null:
+		return false
+	var box := ((near_side as MeshInstance3D).mesh as BoxMesh).size
+	var plane_z := near_side.global_position.z
+	if absf(top.z - eye.z) < 0.001:
+		return false
+	var share := (plane_z - eye.z) / (top.z - eye.z)
+	var crossing := eye.lerp(top, share)
+	return crossing.y > near_side.global_position.y + box.y / 2.0
+
+
+func _rest_heights() -> Array:
+	var opened := _cargo.get("opened_pallet") as Node3D
+	var heights := []
+	if opened != null and is_instance_valid(opened):
+		for gun: Node in opened.find_children("Rifle*", "Node3D", true, false):
+			heights.append((gun as Node3D).position.y)
+	return heights
 
 
 func _check_scene(playing: bool) -> void:

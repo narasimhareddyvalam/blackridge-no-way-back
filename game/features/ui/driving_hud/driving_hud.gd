@@ -822,6 +822,11 @@ func cover() -> void:
 	_fade.modulate.a = 1.0
 
 
+## Whether the screen is black (a fade's end, or covered).
+func covered() -> bool:
+	return _fade.modulate.a > 0.99
+
+
 func reveal(seconds: float) -> Tween:
 	var tween := create_tween()
 	tween.tween_property(_fade, "modulate:a", 0.0, seconds).from(1.0)

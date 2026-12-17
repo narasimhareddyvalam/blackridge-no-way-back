@@ -241,6 +241,9 @@ var waterfront: Node3D
 var ambush: Node
 ## The app's cutscene director: playing shots, and whether it is (the ambush's cutscene).
 var play_cutscene: Callable
+## The app's: keeps the screen black when the next scene ends (the hangar office's fade, so no frame
+## of play shows before he is at the wheel).
+var cover_after_cutscene: Callable
 var cutscene_playing: Callable
 ## Maya and her car (step 4), and where she waits.
 var maya: Node3D
@@ -497,6 +500,8 @@ func _play_office() -> void:
 		return
 	_office_started = false
 	stand_ethan.emit(_office_scene.call("doorway"), lily.global_position)
+	if cover_after_cutscene.is_valid():
+		cover_after_cutscene.call()
 	play_cutscene.call(_office_scene.call("shots"))
 	_office_scene.call("follow")
 

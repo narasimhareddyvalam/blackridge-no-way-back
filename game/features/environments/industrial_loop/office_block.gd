@@ -181,8 +181,8 @@ func _drivers_room() -> void:
 	var windows: Array[Rect2] = [window]
 	_wall(false, east, Vector2(DRIVERS_ROOM.position.y + PARTITION, NORTH_IN),
 		Vector2(DOCK_FLOOR, top), PARTITION, windows, _board, "DriversRoomWall")
-	_pane(Vector3(east, window.get_center().y, window.get_center().x), Vector3(0.012,
-		window.size.y, window.size.x), "DriversRoomWindow")
+	_pane(Vector3(DRIVERS_ROOM.end.x - 0.012, window.get_center().y, window.get_center().x),
+		Vector3(0.012, window.size.y, window.size.x), "DriversRoomWindow")
 	var door := Rect2(ROOM_DOOR.x - DOOR.x / 2.0, DOCK_FLOOR, DOOR.x, DOOR.y)
 	var doors: Array[Rect2] = [door]
 	_wall(true, south, Vector2(WEST_IN, DRIVERS_ROOM.end.x), Vector2(DOCK_FLOOR, top), PARTITION,

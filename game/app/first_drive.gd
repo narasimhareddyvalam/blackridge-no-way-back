@@ -246,6 +246,9 @@ func _ready() -> void:
 		hud.clear_subtitle()
 		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
+	run.cover_after_cutscene = func() -> void:
+		cutscene.connect("finished", func(_skipped: bool) -> void: hud.cover(),
+			CONNECT_ONE_SHOT)
 	cargo.play_cutscene = func(shots: Array) -> void:
 		_lines_token += 1
 		hud.clear_subtitle()
@@ -871,7 +874,7 @@ func _restart() -> void:
 
 
 func _recover() -> void:
-	if _ending or _ended:
+	if _ending or _ended or bool(cutscene.get("playing")):
 		return
 	_cancel_boarding()
 	_lines_token += 1
@@ -937,6 +940,8 @@ func _stand_ethan(at: Vector3, toward: Vector3) -> void:
 ## Back in the van after a scene.
 func _seat_ethan() -> void:
 	_enter_van()
+	if hud.covered():
+		hud.reveal(1.2)
 
 
 ## The race lost (Mission 4's step 5: seen, the convoy through, or the train), or caught at the

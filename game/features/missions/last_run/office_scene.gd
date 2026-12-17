@@ -3,10 +3,11 @@ extends Node3D
 ## Ethan's silhouette against the hangar lights. The minder raises her hands and backs to the wall.
 ## Lily on a chair with her backpack, seen past Ethan's legs. He kneels, his back to us, her face in
 ## the desk lamp: 'I'm your Uncle Ethan. Your mom sent me.' Fade."; rework Plan D part 2, task 2).
-## The office as Lily is found in it (from stage 4, until she is aboard): its door's leaf, swung in
-## and open; a desk against the back wall with a desk lamp lighting her face; a chair by her and her
-## backpack on the floor by it; the minder seated in a chair back against the side wall, her eyes on
-## the door (the compound guard's model, her only clip a seated idle: a stand-in). Ethan stands in
+## The office as Lily is found in it (from stage 4, until she is aboard): its door's leaf, hinged on
+## the far jamb and swung in, clear of the way from the door to her; a desk against the back wall
+## with a desk lamp lighting her face; a chair by her and her backpack on the floor by it; the
+## minder seated in a chair back against the side wall, her eyes on the door (the compound guard's
+## model, her only clip a seated idle, her cap hidden: a stand-in); each solid. Ethan stands in
 ## the doorway for the scene (`doorway`), and no clip has him kneel, so his line plays over the
 ## last shot's fade (the clips plan's fallback, as is Lily standing by her chair). Its clock runs
 ## with the shots and speaks his line in the last. The layout is Claude Code's draft.
@@ -17,15 +18,16 @@ signal quiet
 const Build = preload("res://shared/components/mesh_builder.gd")
 const MINDER = preload("res://features/characters/compound_guard/compound_guard.glb")
 ## In the office's own frame (`airfield.gd`'s `office`, 6.0 x 3.0 x 4.5 m, its front wall at
-## z -2.25 with the door at x 1.1): Lily's place (Last Run's LILY_IN_OFFICE), her chair and
-## backpack, the desk and its lamp, the minder's chair, the door's hinge, and where Ethan stands.
+## z -2.25 with the door at x 1.1, 0.95 wide): Lily's place (Last Run's LILY_IN_OFFICE), her chair
+## and backpack, the desk and its lamp, the minder's chair, the door's hinge (its far jamb), and
+## where Ethan stands.
 const LILY := Vector3(-1.2, 0.0, 0.6)
 const CHAIR := Vector3(-1.65, 0.0, 0.5)
 const BACKPACK := Vector3(-1.95, 0.0, 0.25)
 const DESK := Vector3(-1.5, 0.0, 1.75)
 const LAMP := Vector3(-1.05, 0.0, 1.55)
 const MINDER_AT := Vector3(-2.55, 0.0, -0.9)
-const HINGE := Vector3(0.64, 0.0, -2.25)
+const HINGE := Vector3(1.56, 0.0, -2.25)
 const DOOR_LEAF := Vector2(0.92, 2.05)
 const DOORWAY := Vector3(1.1, 0.0, -2.75)
 ## The shots, each [name, seconds] (the spec's ~20 s, tightened), and when the line is spoken.
@@ -50,11 +52,14 @@ func stage(field: Node3D, lily: Node3D) -> void:
 	var leaf := Node3D.new()
 	leaf.name = "OfficeDoorLeaf"
 	add_child(leaf)
-	leaf.global_transform = Transform3D(Basis(Vector3.UP, -PI / 2.0), _at(HINGE))
-	Build.box(leaf, Vector3(DOOR_LEAF.x / 2.0, DOOR_LEAF.y / 2.0, 0.0), Vector3(DOOR_LEAF.x,
+	leaf.global_transform = Transform3D(Basis(Vector3.UP, PI / 2.0), _at(HINGE))
+	Build.box(leaf, Vector3(-DOOR_LEAF.x / 2.0, DOOR_LEAF.y / 2.0, 0.0), Vector3(DOOR_LEAF.x,
 		DOOR_LEAF.y, 0.04), Build.material(Color(0.55, 0.56, 0.55), 0.5)).name = "DoorPanel"
+	_solid(leaf, Vector3(-DOOR_LEAF.x / 2.0, DOOR_LEAF.y / 2.0, 0.0), Vector3(DOOR_LEAF.x,
+		DOOR_LEAF.y, 0.05))
 	var desk := _at(DESK)
 	Build.box(self, desk + Vector3.UP * 0.74, Vector3(1.4, 0.04, 0.7), wood).name = "Desk"
+	_solid(self, desk + Vector3.UP * 0.38, Vector3(1.4, 0.76, 0.7))
 	for corner: Vector2 in [Vector2(-0.65, -0.3), Vector2(0.65, -0.3), Vector2(-0.65, 0.3),
 			Vector2(0.65, 0.3)]:
 		Build.box(self, desk + Vector3(corner.x, 0.36, corner.y), Vector3(0.04, 0.72, 0.04),
@@ -88,6 +93,8 @@ func stage(field: Node3D, lily: Node3D) -> void:
 	minder.rotation.y = atan2(look.x, look.z)
 	var player := minder.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	player.play("SitIdle")
+	_hide_cap(minder)
+	_solid(minder, Vector3(0.0, 0.65, 0.15), Vector3(0.5, 1.3, 0.7))
 
 
 ## Where Ethan stands for the scene: just outside the office's open door, in the hangar's light.
@@ -112,12 +119,12 @@ func shots() -> Array:
 			"to": _look(_at(Vector3(-0.8, 1.45, -1.05)), minder)},
 		{"name": "past_his_legs", "seconds": float(SHOTS[2][1]), "fov": Vector2(38.0, 36.0),
 			"exposure": 1.2, "gamma": 0.84,
-			"from": _look(_at(Vector3(1.3, 0.45, -3.7)), lily + Vector3.UP * 0.8),
-			"to": _look(_at(Vector3(1.25, 0.47, -3.6)), lily + Vector3.UP * 0.8)},
+			"from": _look(_at(Vector3(2.0, 0.45, -3.3)), lily + Vector3.UP * 0.8),
+			"to": _look(_at(Vector3(1.97, 0.47, -3.22)), lily + Vector3.UP * 0.8)},
 		{"name": "the_line", "seconds": float(SHOTS[3][1]), "fov": Vector2(30.0, 27.0),
 			"exposure": 1.2, "gamma": 0.84, "out": 1.2,
-			"from": _look(_at(Vector3(1.4, 1.55, -3.3)), face),
-			"to": _look(_at(Vector3(1.35, 1.52, -3.15)), face)},
+			"from": _look(_at(Vector3(1.95, 1.55, -3.25)), face),
+			"to": _look(_at(Vector3(1.92, 1.52, -3.15)), face)},
 	]
 
 
@@ -146,11 +153,38 @@ func _chair(at: Vector3, facing: float, wood: Material, steel: Material, label: 
 	add_child(chair)
 	chair.global_transform = Transform3D(Basis(Vector3.UP, facing), at)
 	Build.box(chair, Vector3(0.0, 0.45, 0.0), Vector3(0.44, 0.05, 0.42), wood).name = "Seat"
+	_solid(chair, Vector3(0.0, 0.47, 0.0), Vector3(0.46, 0.94, 0.44))
 	Build.box(chair, Vector3(0.0, 0.72, -0.2), Vector3(0.42, 0.5, 0.04), wood).name = "Back"
 	for corner: Vector2 in [Vector2(-0.19, -0.18), Vector2(0.19, -0.18), Vector2(-0.19, 0.18),
 			Vector2(0.19, 0.18)]:
 		Build.box(chair, Vector3(corner.x, 0.22, corner.y), Vector3(0.03, 0.44, 0.03),
 			steel).name = "ChairLeg"
+
+
+## A solid box under `parent` (its own body, so it moves with the part it is).
+func _solid(parent: Node3D, at: Vector3, size: Vector3) -> void:
+	var body := StaticBody3D.new()
+	body.name = "Solid"
+	parent.add_child(body)
+	var shape := BoxShape3D.new()
+	shape.size = size
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.position = at
+	body.add_child(collision)
+
+
+## The minder's cap (the compound guard's model's hat) hidden: she is not on a gate's watch.
+func _hide_cap(minder: Node3D) -> void:
+	var clear := StandardMaterial3D.new()
+	clear.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	clear.albedo_color = Color(1.0, 1.0, 1.0, 0.0)
+	for found in minder.find_children("*", "MeshInstance3D", true, false):
+		var mesh := found as MeshInstance3D
+		for index in range(mesh.mesh.get_surface_count()):
+			var material := mesh.mesh.surface_get_material(index)
+			if material != null and String(material.resource_name).to_lower().contains("hat"):
+				mesh.set_surface_override_material(index, clear)
 
 
 ## A point of the office's frame in the world, on its floor.

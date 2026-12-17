@@ -27,7 +27,7 @@ const FLOOR := 1.22
 const PALLET := Vector3(248.15, FLOOR, 125.3)
 const AT_WINDOW := Vector3(237.6, 0.8, 129.6)
 const WINDOW := Vector3(238.3, 2.8, 129.4)
-const CUP := Vector3(238.24, 2.22, 128.8)
+const CUP := Vector3(238.215, 2.22, 128.95)
 ## The shots, each [name, seconds] (spec §7.3, about 8 s).
 const SHOTS: Array = [["through_glass", 3.0], ["long_lens", 2.0], ["reverse", 3.0]]
 ## The crew's two at the pallet; the rifle lifted in the long lens (from, to, metres); when each
@@ -40,9 +40,9 @@ const TURNS: Array[float] = [5.3, 5.9]
 const TURN_TIME := 0.6
 const SHOULDERS := 1.42
 ## The timber case inside the pallet's load: its size, its planks and its foam.
-const CASE := Vector3(0.95, 0.3, 0.46)
+const CASE := Vector3(0.95, 0.12, 0.46)
 const PLANK := 0.022
-const FOAM := 0.09
+const FOAM := 0.06
 
 var men: Array[Node3D] = []
 var opened: Node3D
@@ -85,21 +85,21 @@ func stage() -> void:
 ## The scene's shots, worked out from the pallet, the window and the men.
 func shots() -> Array:
 	var load := PALLET + Vector3.UP * 0.4
-	var resting := _rifle_rest.origin
+	var resting := opened.to_global(_rifle_rest.origin)
 	var lifted := resting + Vector3.UP * LIFT
 	return [
 		{"name": "through_glass", "seconds": float(SHOTS[0][1]), "fov": Vector2(34.0, 31.0),
 			"exposure": 1.25, "gamma": 0.82,
-			"from": _look(Vector3(237.95, 2.45, 128.95), load + Vector3.UP * 0.05),
-			"to": _look(Vector3(238.0, 2.42, 128.97), load - Vector3.UP * 0.05)},
-		{"name": "long_lens", "seconds": float(SHOTS[1][1]), "fov": Vector2(9.0, 8.0),
+			"from": _look(Vector3(237.7, 2.36, 129.0), load + Vector3.UP * 0.05),
+			"to": _look(Vector3(237.75, 2.35, 128.98), load - Vector3.UP * 0.05)},
+		{"name": "long_lens", "seconds": float(SHOTS[1][1]), "fov": Vector2(4.5, 4.2),
 			"exposure": 1.25, "gamma": 0.82,
-			"from": _look(Vector3(237.95, 2.55, 129.9), resting + Vector3.UP * 0.1),
-			"to": _look(Vector3(237.95, 2.55, 129.9), lifted)},
+			"from": _look(Vector3(237.95, 2.55, 128.4), resting + Vector3.UP * 0.1),
+			"to": _look(Vector3(237.95, 2.55, 128.4), lifted)},
 		{"name": "reverse", "seconds": float(SHOTS[2][1]), "fov": Vector2(46.0, 43.0),
 			"exposure": 1.3, "gamma": 0.8,
-			"from": _look(Vector3(251.0, 1.42, 124.0), WINDOW),
-			"to": _look(Vector3(250.8, 1.4, 124.1), WINDOW + Vector3.DOWN * 0.05)},
+			"from": _look(Vector3(251.0, 1.8, 124.0), WINDOW),
+			"to": _look(Vector3(250.8, 1.78, 124.1), WINDOW + Vector3.DOWN * 0.05)},
 	]
 
 
@@ -108,8 +108,12 @@ func follow() -> void:
 	_clock = 0.0
 
 
-## The opened pallet, out of the staging, for the mission to keep where it stands.
+## The opened pallet, out of the staging, for the mission to keep where it stands, its rifle back
+## at rest in the foam (a skip may come in the middle of its lift).
 func keep_pallet() -> Node3D:
+	_clock = -1.0
+	if rifle != null:
+		rifle.transform = _rifle_rest
 	var pallet := opened
 	if pallet != null and pallet.get_parent() == self:
 		var place := pallet.global_transform

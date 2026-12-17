@@ -211,7 +211,9 @@ var house: Node3D
 ## The app's: plays a scene's shots, and whether one is playing (rework Plan D part 2).
 var play_cutscene: Callable
 var cutscene_playing: Callable
-## His pallet left opened at door 3's bay by the window's scene, until door 3 is reset.
+## His pallet at door 3's bay: closed, from the keys handed in (the crew at work by it), then
+## opened by the window's scene, until door 3 is reset.
+var closed_pallet: Node3D
 var opened_pallet: Node3D
 var _window: Node3D
 var _window_started := false
@@ -493,6 +495,7 @@ func do_foot_action(at: Vector3) -> String:
 			return "View, verify, tug, twist: the seal is whole and its number matches."
 		"Hand in your keys":
 			keys_handed_in = true
+			_unload_at_the_bay()
 			_update_objective()
 			return "You hand your keys in through the hatch, as drivers do."
 		"Take your keys":
@@ -667,6 +670,9 @@ func _play_window() -> void:
 	if crew != null:
 		crew.call("hide")
 	_show_load(false)
+	if closed_pallet != null:
+		closed_pallet.queue_free()
+		closed_pallet = null
 	play_cutscene.call(_window.call("shots"))
 	_window.call("follow")
 
@@ -689,6 +695,21 @@ func _end_window_scene() -> void:
 	if _window != null:
 		_window.queue_free()
 		_window = null
+
+
+## His keys handed in: the crew unloads his pallet onto door 3's bay, where they work at it (as it
+## stood in the van, closed), the van's hold empty.
+func _unload_at_the_bay() -> void:
+	var jack: Node = shed.get("pallet_jack") if shed != null else null
+	var stack := jack.call("in_van") as Node3D if jack != null else null
+	if stack == null or closed_pallet != null:
+		return
+	closed_pallet = stack.duplicate() as Node3D
+	closed_pallet.name = "ClosedPallet"
+	add_child(closed_pallet)
+	closed_pallet.global_transform = Transform3D(Basis.IDENTITY, WindowScene.PALLET)
+	closed_pallet.visible = true
+	_show_load(false)
 
 
 ## His pallet in the van's hold shown (as loaded) or not (out on the bay's floor).
@@ -849,9 +870,11 @@ func _reset_door_three() -> void:
 	_gate_texted = false
 	_coffee = false
 	_end_window_scene()
-	if opened_pallet != null:
-		opened_pallet.queue_free()
-		opened_pallet = null
+	for pallet: Node3D in [closed_pallet, opened_pallet]:
+		if pallet != null:
+			pallet.queue_free()
+	closed_pallet = null
+	opened_pallet = null
 	_show_load(true)
 	_restart_inside()
 	if stage == 3:
