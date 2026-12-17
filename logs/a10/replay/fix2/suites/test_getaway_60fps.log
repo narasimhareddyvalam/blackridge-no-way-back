@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: G1: out of the compound, in his van, white, its seal cut at the warehouse's door (the Plan B review's C1): LOSE THEM (LOSE THEM)
+PASS: G2: at the viewpoint, GO DARK; the lights off, PULL OVER AT THE BUS STOP (PULL OVER AT THE BUS STOP)
+PASS: G3: driving past the shelter at speed does not end the mission (passed true, ended false)
+PASS: G4: stopped at the shelter, the poster read, the mission ends as Mission 1's: the HUD gone (true), the engine off (true); the save holds Mission 3's start (last_run, stage 0)
+PASS: G5: then black, and back to the title screen, with no title card on the way (title true)
+GETAWAY RESULT: 5/5 passed; 0 failed
+WARNING: 29 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 11 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
