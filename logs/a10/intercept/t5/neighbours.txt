@@ -1,0 +1,8 @@
+test_ambush.gd exit 1
+test_wharf_fight.gd exit 0
+test_hangar.gd exit 0
+test_race.gd exit 0
+test_rescue.gd exit 0
+test_standoff.gd exit 0
+test_last_run.gd exit 0
+test_adrians_suv.gd exit 0

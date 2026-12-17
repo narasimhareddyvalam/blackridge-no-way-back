@@ -7,8 +7,8 @@ PASS: R4: stopped on the crossing: ["The train."] 1 tick(s) after the train reac
 PASS: R5: following too close: ["They saw you."]; after the retry 2 convoy SUVs (2), the train in the tunnel (true), every arm up and whole (true), the bells and lamps quiet (true)
 PASS: R6: reloaded mid-race (racing true): story call, the phone ringing (true), an SUV shown (false), the train running (false), every arm up (true)
 RACE RESULT: 6/6 passed; 0 failed
-WARNING: 33 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
-ERROR: 5 resources still in use at exit (run with --verbose for details).
+ERROR: 4 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
-ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

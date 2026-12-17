@@ -931,13 +931,13 @@ func _seat_ethan() -> void:
 	_enter_van()
 
 
-## The race lost (Mission 4's step 5: seen, the convoy through, or the train): back on the east
-## road short of the junction, the race again from there; `words` the mission's, drafts.
+## The race lost (Mission 4's step 5: seen, the convoy through, or the train), or caught at the
+## roadblock (step 7): back where it begins again (the mission's), `words` the mission's, drafts.
 func _intercept_failed(words: String) -> void:
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	_enter_van()
-	run.call("retry_race")
+	run.call("retry_intercept")
 	hud.fade(0.0, CAUGHT_FADE * 1.5)
 	hud.notify(words)
 

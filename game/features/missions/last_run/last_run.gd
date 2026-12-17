@@ -40,6 +40,7 @@ const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Scenes = preload("story_scenes.gd")
 const Convoy = preload("convoy.gd")
 const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
+const Roadblock = preload("roadblock.gd")
 const Encounter = preload("hangar_encounter.gd")
 const Lily = preload("res://features/characters/lily/lily.gd")
 const Adrian = preload("res://features/characters/adrian/adrian.gd")
@@ -113,6 +114,11 @@ const TRAIN_SEED := 4127
 ## Blocked: the gap a car is left beside the van in the stretch, at most.
 const BLOCK_GAP := 2.4
 const CALL_AFTER := 3.0
+## The roadblock (steps 6-7): where the van stands when it begins again there (the chute's middle,
+## facing south), how far south of it the convoy comes from, the words when he is caught (a draft).
+const ROADBLOCK_POSE := Transform3D(Basis(Vector3.UP, PI), Vector3(724.35, 0.1, -85.0))
+const ARRIVE_BACK := 70.0
+const CAUGHT_AT_ROADWORKS := "They got you. Again at the roadworks."
 ## Maya's call as the night begins (step 4; its words drafts, C03): the convoy's route, why the
 ## back lots, the service gate's code.
 const MAYA_ROUTE: Array = [
@@ -251,8 +257,10 @@ var port_line: Node3D
 var roadworks: Node3D
 var container_yard: Node3D
 var train: Node3D
+var roadblock: Node
 var _ring_clock := 0.0
 var _rang := false
+var _at_roadblock := false
 var airfield: Node3D
 ## The hangar's guard encounter (step 6), from stage 3.
 var encounter: Node
@@ -346,6 +354,7 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	(vehicle.get_node("VanPresentation") as Node).call("set_paint", Color.WHITE)
 	_place_maya(stage == 1)
 	story = "depot" if stage == 1 else ""
+	_at_roadblock = stage == 2 and String(config.get_value("run", "at", "")) == "roadblock"
 	if stage == 2:
 		story = "call"
 		_ring_clock = 0.0
@@ -367,9 +376,12 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 		_maya_at_gate()
 	_ensure_convoy()
 	_ensure_encounter()
+	_ensure_roadblock()
 	_ensure_ambush()
 	_ensure_family()
 	_drop_lines()
+	if _at_roadblock:
+		_to_roadblock()
 	_shown = ""
 	_update_objective()
 
@@ -963,9 +975,59 @@ func _race_rules() -> void:
 			return
 
 
-## The race lost (seen, through, or the train): the app takes him back (`retry_race`).
+## The roadblock's men (step 7), built once, out of sight until the convoy stops short there.
+func _ensure_roadblock() -> void:
+	if roadblock == null and convoy != null and encounter != null:
+		roadblock = Roadblock.new()
+		roadblock.name = "Roadblock"
+		add_child(roadblock)
+		roadblock.connect("caught", func() -> void: _failed(CAUGHT_AT_ROADWORKS))
+	if roadblock != null:
+		roadblock.call("setup", vehicle, driver, port_line, convoy, encounter.get("handgun"))
+		roadblock.call("reset")
+
+
+## The roadblock again (its checkpoint loaded, or caught there): the van in the chute facing south,
+## its lights off; the train gone, the crossings restored; the men in their cars, his health full;
+## the convoy coming from ARRIVE_BACK south of the van. WAIT.
+func _to_roadblock() -> void:
+	story = "wait"
+	vehicle.recover(Transform3D(ROADBLOCK_POSE.basis, _on_ground(ROADBLOCK_POSE.origin)
+		+ Vector3.UP * 0.1))
+	recovery_pose = ROADBLOCK_POSE
+	vehicle.set("headlights_on", false)
+	vehicle.set("high_beams", false)
+	if train != null:
+		train.call("clear")
+	if port_line != null:
+		port_line.call("restore")
+	if roadblock != null:
+		roadblock.call("reset")
+	var front := ROADBLOCK_POSE.origin.z + (ROADBLOCK_POSE.basis * Vector3.FORWARD).z * 2.52
+	convoy.call("arrive", maxf(front, ROADBLOCK_POSE.origin.z) + ARRIVE_BACK)
+	_update_objective()
+
+
+## Play given back after the title (the app's): at the roadblock the van's lights off again (the
+## title's shot lit them).
+func restore_place() -> void:
+	if _at_roadblock and story == "wait":
+		vehicle.set("headlights_on", false)
+		vehicle.set("high_beams", false)
+
+
+## Lost (the race, or caught at the roadblock): the race again, or the roadblock once it is reached.
+func retry_intercept() -> void:
+	if _at_roadblock:
+		_to_roadblock()
+	else:
+		retry_race()
+
+
+## The race or the roadblock lost (seen, through, the train, or caught): the app takes him back
+## (`retry_intercept`).
 func _failed(words: String) -> void:
-	if story not in ["race", "block", "wait"]:
+	if story not in ["race", "block", "wait", "blind", "fight"]:
 		return
 	story = "lost"
 	intercept_failed.emit(words)
@@ -992,6 +1054,7 @@ func _van_blocks() -> bool:
 ## The stretch blocked with the lights off (step 6): the roadblock's checkpoint; WAIT.
 func _blocked() -> void:
 	story = "wait"
+	_at_roadblock = true
 	var reached := start_progress()
 	reached.set_value("run", "stage", stage)
 	reached.set_value("run", "at", "roadblock")
@@ -1050,6 +1113,14 @@ func _story(delta: float) -> void:
 			_race_rules()
 			if story == "block" and _van_blocks() and not bool(vehicle.get("headlights_on")):
 				_blocked()
+		"wait", "blind", "fight":
+			var phase := String(roadblock.get("phase")) if roadblock != null else ""
+			if phase == "out" and story == "wait":
+				story = "blind"
+			elif phase == "fight" and story in ["wait", "blind"]:
+				story = "fight"
+			elif phase == "search":
+				story = "search"
 		"kneel":
 			_kneel_left -= delta
 			if _kneel_left <= 0.0:
@@ -1362,6 +1433,15 @@ func _update_objective() -> void:
 			"wait":
 				title = "WAIT"
 				detail = "Lights off. Let them come."
+			"blind":
+				title = "BLIND THEM"
+				detail = "High beams (L) as they climb out."
+			"fight":
+				title = "FIGHT"
+				detail = "Out of the van (E). Right mouse aims, left mouse fires, R reloads."
+			"search":
+				title = "SEARCH THE CARS"
+				detail = "Their boots, on foot (E)."
 			"service":
 				title = "THE SERVICE GATE"
 				detail = "Along the freight track to the airfield's south side. Maya's code " \

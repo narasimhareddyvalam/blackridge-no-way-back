@@ -7,7 +7,8 @@ extends Node
 ## roadworks' one-lane chute along its taper; their fronts stopping STOP_BACK short of the port
 ## line's coastal crossing while it warns or its arms are not up, and going on once they are; never
 ## nearer than STOP_SHORT to the van ahead in their way, the second STOP_GAP behind the first. A van
-## that blocks the stretch (`blocker`), they stop short of and stay (`stopped_short`): the roadblock.
+## that blocks the stretch (`blocker`), they stop short of and stay (`stopped_short`, the second still
+## closing up): the roadblock.
 ## They see the van (`failed`): within TOO_CLOSE of either for SPOTTED_AFTER (but driving into the
 ## roadblock); or, once over the line, its lights on ahead within LIGHTS_SEEN. Unblocked, the lead
 ## past THROUGH_Z, they are through. Words are drafts (C03).
@@ -120,14 +121,18 @@ func _physics_process(delta: float) -> void:
 		if index == 1:
 			var bumper := front - (_z[0] + HALF_LENGTH)
 			wanted = minf(wanted, sqrt(2.0 * BRAKE * maxf(bumper - STOP_GAP, 0.0)))
-			wanted = minf(wanted, _speed[0] + maxf(_z[1] - _z[0] - GAP, 0.0) * 0.6 + 0.5)
+			if _speed[0] > 1.0:
+				wanted = minf(wanted, maxf(_speed[0] + (_z[1] - _z[0] - GAP) * 0.6, 0.0))
 		_speed[index] = move_toward(_speed[index], wanted, (ACCEL if wanted > _speed[index]
 			else BRAKE) * delta)
 		_z[index] -= _speed[index] * delta
 	_place()
-	if blocking and _speed[0] < 0.05 and _van_in_the_way(van_south, front_z(0)):
+	if blocking and _speed[0] < 0.05 and _van_in_the_way(van_south, front_z(0)) \
+			and front_z(0) - van_south <= STOP_SHORT + 1.5:
 		stopped_short = true
-		running = false
+	if stopped_short:
+		if _speed[1] < 0.05:
+			running = false
 		return
 	if not blocking:
 		var near := false

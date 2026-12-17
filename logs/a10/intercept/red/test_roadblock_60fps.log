@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: B1: Last Run has no roadblock
+FAIL: B2: Last Run has no roadblock
+FAIL: B3: Last Run has no roadblock
+FAIL: B6: Last Run has no roadblock
+FAIL: B4: Last Run has no roadblock
+FAIL: B2: Last Run has no roadblock
+FAIL: B5: Last Run has no roadblock
+ROADBLOCK RESULT: 0/7 passed; 7 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

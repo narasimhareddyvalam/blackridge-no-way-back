@@ -1,0 +1,350 @@
+extends SceneTree
+## Rework Plan C, Part 4, task 5 (spec §6.4 steps 6-7: "Block the road (the narrow stretch). Park
+## across it, lights off, rain on the roof, and wait." "Blind them, then fight. As their men climb
+## out, your high beams hit their eyes."). From Last Run's stage 2 save, past Maya's call, the race
+## run on a rail through the back lots and the van backed round into the roadworks' chute, facing
+## south, its lights off:
+## B1 the roadblock's checkpoint saved (at = roadblock) and WAIT; the convoy comes, its lead's front
+##    12 ± 1.5 m short of the van, the second 8 ± 1.5 m behind it; 1 s on four men are out walking
+##    up: BLIND THEM.
+## B2 high beams on and Ethan out 3 m in front of the van: every man in the glare sees 1 m at most
+##    and his meter doesn't rise.
+## B3 each man shot through the real fire input (Ethan stood 6 m north of him, the line clear):
+##    every man down, SEARCH THE CARS.
+## B6 back to the title and Continue: the van in the chute facing south, its lights off, the convoy
+##    coming, WAIT.
+## B4 sitting in the van with the high beams on, he is caught within STAY_IN_VAN + LOOK_AWAY + 2 s
+##    (16 s): the van back in the chute facing south, lights off, his health full, the men in their
+##    cars, the convoy coming again; "They got you. Again at the roadworks.".
+## B2 (again) the beams on, then off: 3 s on, every man sees 25 m again.
+## B5 the van facing north, the beams never used: the men come out, and Ethan on foot is fired on.
+
+const STAGE_TWO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n"
+const LINE_Z := -10.0
+const TO_THE_WORKS: Array[Vector3] = [Vector3(686.0, 0.0, 151.7), Vector3(782.0, 0.0, 151.7),
+	Vector3(787.5, 0.0, 146.0), Vector3(787.5, 0.0, -34.0), Vector3(782.0, 0.0, -40.0),
+	Vector3(730.0, 0.0, -40.0), Vector3(727.8, 0.0, -46.0), Vector3(727.8, 0.0, -108.0),
+	Vector3(726.6, 0.0, -113.0), Vector3(724.35, 0.0, -110.0), Vector3(724.35, 0.0, -85.0)]
+
+var _checks: int = 0
+var _failures: int = 0
+var _scratch: String
+var _app: Node3D
+var _van: CharacterBody3D
+var _driver: CharacterBody3D
+var _run_mission: Node
+var _rail := -1.0
+var _rail_speed := 0.0
+var _path: Array[Vector3] = []
+var _lengths: Array[float] = []
+var _failed_words: Array[String] = []
+var _loaded := false
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _check(condition: bool, description: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+	print(("PASS: " if condition else "FAIL: ") + description)
+
+
+func _run() -> void:
+	create_timer(600.0, true, false, true).timeout.connect(_timeout)
+	_scratch = OS.get_temp_dir().path_join("blackridge-roadblock-%d-%d.cfg" % [
+		OS.get_process_id(), Time.get_ticks_usec()])
+	_save(STAGE_TWO)
+	_app = (load("res://app/first_drive.tscn") as PackedScene).instantiate() as Node3D
+	_app.get_node("DrivingTrial").checkpoint_path = _scratch
+	root.add_child(_app)
+	await process_frame
+	await process_frame
+	_van = _app.get_node("FreightVan") as CharacterBody3D
+	_driver = _app.get("driver") as CharacterBody3D
+	physics_frame.connect(_tick)
+	await _continue()
+	if _run_mission.get("roadblock") == null:
+		for label in ["B1", "B2", "B3", "B6", "B4", "B2", "B5"]:
+			_check(false, "%s: Last Run has no roadblock" % label)
+		_finish()
+		return
+	_run_mission.connect("intercept_failed", func(words: String) -> void:
+		_failed_words.append(words))
+	await _to_the_works()
+	await _blind_and_fight()
+	await _sitting_in_the_van()
+	await _facing_north()
+	_finish()
+
+
+func _save(text: String) -> void:
+	var file := FileAccess.open(_scratch, FileAccess.WRITE)
+	file.store_string(text)
+	file.close()
+
+
+func _continue() -> void:
+	_rail = -1.0
+	if _loaded:
+		_app.call("_back_to_title")
+		await _frames(5)
+	_loaded = true
+	_app.call("_begin")
+	_run_mission = _app.get("run") as Node
+	await _until(func() -> bool: return String(_run_mission.get("story")) != "" \
+		and bool(_run_mission.get("active")), 8.0)
+	await _frames(5)
+	_failed_words.clear()
+
+
+func _to_the_works() -> void:
+	var phone := (_app.get("route") as Node).get("phone_call") as Node
+	await _until(func() -> bool: return bool(phone.get("ringing_now")), 8.0)
+	phone.call("stop")
+	_run_mission.call("call_ended")
+	_drive(TO_THE_WORKS, 13.0)
+	await _until(func() -> bool: return _rail >= _lengths[-1] - 0.01, 60.0)
+	_rail = -1.0
+	_van.set("headlights_on", false)
+	_van.set("high_beams", false)
+	await _until(func() -> bool: return String(_run_mission.get("story")) == "wait", 3.0)
+	var saved := ConfigFile.new()
+	saved.load(_scratch)
+	var at := String(saved.get_value("run", "at", ""))
+	var waiting := _title()
+	var convoy := _run_mission.get("convoy") as Node
+	await _until(func() -> bool: return bool(convoy.get("stopped_short")) \
+		and not bool(convoy.get("running")), 70.0)
+	var suvs: Array = convoy.get("suvs")
+	var lead := suvs[0] as Node3D
+	var second := suvs[1] as Node3D
+	var short := (lead.global_position.z - 2.85) - _van_south()
+	var behind := (second.global_position.z - 2.85) - (lead.global_position.z + 2.85)
+	await _seconds(1.3)
+	var out := 0
+	for man: Node3D in _men():
+		if man.is_visible_in_tree() and String(man.get("state")) != "down":
+			out += 1
+	_check(at == "roadblock" and waiting == "WAIT" and absf(short - 12.0) <= 1.5
+		and absf(behind - 8.0) <= 1.5 and out == 4 and _title() == "BLIND THEM", ("B1: saved at "
+		+ "%s, %s; the lead %.1f m short of the van (12 ± 1.5), the second %.1f m behind it "
+		+ "(8 ± 1.5); %d men out (4); %s") % [at, waiting, short, behind, out, _title()])
+
+
+func _blind_and_fight() -> void:
+	_van.set("headlights_on", true)
+	_van.set("high_beams", true)
+	var ahead := -_van.global_basis.z
+	var spot := _van.global_position + ahead * 5.5
+	_app.call("_stand_ethan", spot, spot + ahead * 10.0)
+	await _frames(3)
+	var men := _men()
+	var meters: Array[float] = []
+	for man: Node3D in men:
+		meters.append(float((man.get("meter") as RefCounted).get("value")))
+	var worst_sight := 0.0
+	var rose := false
+	var time := 0.0
+	while time < 2.5:
+		await physics_frame
+		time += 1.0 / 60.0
+		for index in range(men.size()):
+			var man := men[index] as Node3D
+			worst_sight = maxf(worst_sight, float(man.get("sight_reach")))
+			if float((man.get("meter") as RefCounted).get("value")) > meters[index] + 0.05:
+				rose = true
+	_check(worst_sight <= 1.0 and not rose and not bool(_van.get("occupied")), ("B2: high beams on "
+		+ "and Ethan out: the men see %.1f m at most (1), their meters rose %s") % [worst_sight,
+		rose])
+	Input.action_press("aim")
+	await _until(func() -> bool: return bool(_driver.call("can_fire")), 4.0)
+	for man: Node3D in men:
+		var clear := man.global_position + Vector3(0.0, 0.0, -6.0)
+		_app.call("_stand_ethan", clear, man.global_position)
+		await _frames(3)
+		for attempt in range(6):
+			if String(man.get("state")) == "down":
+				break
+			_driver.call("aim_toward", man.global_position + Vector3.UP * 1.2)
+			await _frames(2)
+			await _press("fire")
+			await _frames(15)
+	Input.action_release("aim")
+	await _frames(10)
+	var down := 0
+	for man: Node3D in men:
+		if String(man.get("state")) == "down":
+			down += 1
+	_check(down == 4 and _title() == "SEARCH THE CARS", "B3: %d men down (4); %s" % [down,
+		_title()])
+
+
+func _sitting_in_the_van() -> void:
+	await _continue()
+	var facing_south := (-_van.global_basis.z).z > 0.95
+	var convoy := _run_mission.get("convoy") as Node
+	var coming := bool(convoy.get("running"))
+	_check(String(_run_mission.get("story")) == "wait" and facing_south and not bool(_van.get(
+		"headlights_on")) and coming and Vector2(_van.global_position.x - 724.35,
+		_van.global_position.z + 85.0).length() < 1.0, ("B6: continued at the roadblock: %s, the "
+		+ "van in the chute (%s) facing south (%s), lights off (%s), the convoy coming (%s)") % [
+		_run_mission.get("story"), _van.global_position, facing_south, not bool(_van.get(
+		"headlights_on")), coming])
+	await _until(func() -> bool: return _title() == "BLIND THEM", 30.0)
+	_van.set("headlights_on", true)
+	_van.set("high_beams", true)
+	var time := 0.0
+	while _failed_words.is_empty() and time < 20.0:
+		await physics_frame
+		time += 1.0 / 60.0
+	var words := _failed_words.duplicate()
+	await _until(func() -> bool: return String(_run_mission.get("story")) == "wait", 4.0)
+	await _frames(5)
+	var fight := (_run_mission.get("roadblock") as Node).get("fight") as Node
+	var hidden := true
+	for man: Node3D in _men():
+		hidden = hidden and not man.is_visible_in_tree()
+	var lead := (convoy.get("suvs") as Array)[0] as Node3D
+	_check(words.size() == 1 and words[0] == "They got you. Again at the roadworks." and time
+		<= 16.0 and (-_van.global_basis.z).z > 0.95 and not bool(_van.get("headlights_on"))
+		and float(fight.get("health")) == 100.0 and hidden and bool(convoy.get("running"))
+		and lead.global_position.z - _van_south() > 40.0, ("B4: in the van with the high beams "
+		+ "on: %s after %.1f s (16); back facing south, lights off (%s), health %.0f, the men in "
+		+ "their cars (%s), the convoy coming from %.0f m") % [words, time, not bool(_van.get(
+		"headlights_on")), float(fight.get("health")), hidden, lead.global_position.z
+		- _van_south()])
+	await _until(func() -> bool: return _title() == "BLIND THEM", 30.0)
+	_van.set("headlights_on", true)
+	_van.set("high_beams", true)
+	await _seconds(1.5)
+	_van.set("headlights_on", false)
+	_van.set("high_beams", false)
+	await _seconds(3.2)
+	var least := INF
+	for man: Node3D in _men():
+		least = minf(least, float(man.get("sight_reach")))
+	_check(least >= 25.0, "B2: 3 s after the beams went off the men see %.1f m (25)" % least)
+
+
+func _facing_north() -> void:
+	await _continue()
+	var at := _van.global_position
+	_van.call("recover", Transform3D(Basis.IDENTITY, at))
+	await _until(func() -> bool: return _title() == "BLIND THEM", 30.0)
+	var out := _title() == "BLIND THEM"
+	var ahead := -_van.global_basis.z
+	var spot := _van.global_position - ahead * 5.0
+	_app.call("_stand_ethan", spot, spot - ahead * 10.0)
+	var fired := false
+	var time := 0.0
+	while not fired and time < 15.0:
+		await physics_frame
+		time += 1.0 / 60.0
+		for man: Node3D in _men():
+			fired = fired or int(man.get("shots_fired")) > 0
+	_check(out and fired, ("B5: facing north, no beams: the men out (%s), Ethan fired on after "
+		+ "%.1f s (%s)") % [out, time, fired])
+
+
+func _men() -> Array:
+	var roadblock := _run_mission.get("roadblock") as Node
+	return roadblock.get("men") if roadblock != null else []
+
+
+func _title() -> String:
+	return String(_run_mission.get("_title"))
+
+
+## The van's southmost point (z).
+func _van_south() -> float:
+	var at := _van.global_position
+	var ahead := -_van.global_basis.z
+	return at.z + maxf(ahead.z * 2.52, -ahead.z * 3.01) + 0.0
+
+
+func _drive(points: Array[Vector3], speed: float) -> void:
+	_path.clear()
+	_lengths.clear()
+	var total := 0.0
+	for index in range(points.size()):
+		if index > 0:
+			total += Vector2(points[index].x - points[index - 1].x, points[index].z
+				- points[index - 1].z).length()
+		_path.append(points[index])
+		_lengths.append(total)
+	_rail = 0.0
+	_rail_speed = speed
+	_van.set("held", true)
+
+
+func _at(along: float) -> Transform3D:
+	var index := 1
+	while index < _path.size() - 1 and _lengths[index] < along:
+		index += 1
+	var span := maxf(_lengths[index] - _lengths[index - 1], 0.001)
+	var at := _path[index - 1].lerp(_path[index], clampf((along - _lengths[index - 1]) / span,
+		0.0, 1.0))
+	var ahead := Vector3(_path[index].x - _path[index - 1].x, 0.0, _path[index].z
+		- _path[index - 1].z).normalized()
+	at.y = _ground(at)
+	return Transform3D(Basis.looking_at(ahead, Vector3.UP), at + Vector3.UP * 0.1)
+
+
+func _tick() -> void:
+	if _rail < 0.0 or _path.is_empty():
+		return
+	_rail = minf(_rail + _rail_speed / 60.0, _lengths[-1])
+	_van.call("recover", _at(_rail))
+
+
+func _ground(at: Vector3) -> float:
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 10.0,
+		at + Vector3.DOWN * 10.0, 1, [_van.get_rid()])
+	var hit := _app.get_world_3d().direct_space_state.intersect_ray(query)
+	return (hit.position as Vector3).y if not hit.is_empty() else at.y
+
+
+func _press(action: String) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventAction.new()
+	event.action = action
+	event.pressed = false
+	Input.parse_input_event(event)
+	await physics_frame
+
+
+func _until(done: Callable, limit: float) -> void:
+	var time := 0.0
+	while not bool(done.call()) and time < limit:
+		await physics_frame
+		time += 1.0 / 60.0
+
+
+func _seconds(seconds: float) -> void:
+	await _until(func() -> bool: return false, seconds)
+
+
+func _frames(count: int) -> void:
+	for frame in range(count):
+		await physics_frame
+
+
+func _timeout() -> void:
+	_check(false, "The roadblock's checks finish within 600 s")
+	_finish()
+
+
+func _finish() -> void:
+	Input.action_release("aim")
+	print("ROADBLOCK RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks, _failures])
+	for suffix in ["", ".tmp", ".corrupt"]:
+		if FileAccess.file_exists(_scratch + suffix):
+			DirAccess.remove_absolute(_scratch + suffix)
+	quit(1 if _failures > 0 else 0)
