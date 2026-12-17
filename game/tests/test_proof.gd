@@ -6,7 +6,8 @@ extends SceneTree
 ## daughter Lily is five; Adrian has her) and ends days later; in the cab FIND WHAT'S BUZZING: E
 ## shows Adrian's offer, Maya's refusal and the records of her changed routes and warnings; then
 ## MEET MAYA AT THE VIEWPOINT; stopped there the reconciliation plays (she does not ask; he
-## forgives; Adrian flies Lily out from the airfield tonight) and stage 2 is saved.
+## forgives; Adrian flies Lily out from the airfield tonight) and stage 2 is saved: the night
+## begins with ANSWER MAYA (rework Plan C part 4, spec §6.4 step 4: the tail became the intercept).
 
 const STAGE_ONE := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=1\n"
 const MAYA := "res://features/characters/maya/maya.glb"
@@ -93,9 +94,8 @@ func _run() -> void:
 	saved.load(_scratch)
 	_check(heard.to_lower().contains("forgive") and heard.to_lower().contains("airfield")
 		and int(saved.get_value("run", "stage", -1)) == 2 and _objective()
-		== "INTERCEPT THE CONVOY", ("P5: at the viewpoint the reconciliation (%s); stage %s saved; "
-		+ "INTERCEPT THE CONVOY (%s)") % [heard, saved.get_value("run", "stage", -1),
-		_objective()])
+		== "ANSWER MAYA", ("P5: at the viewpoint the reconciliation (%s); stage %s saved; "
+		+ "ANSWER MAYA (%s)") % [heard, saved.get_value("run", "stage", -1), _objective()])
 	_finish()
 
 
