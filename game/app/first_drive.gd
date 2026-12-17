@@ -7,6 +7,7 @@ const Mission = preload("res://features/missions/night_freight/first_drive.gd")
 const WrongCargo = preload("res://features/missions/the_wrong_cargo/the_wrong_cargo.gd")
 const SealCutscene = preload("res://features/missions/the_wrong_cargo/seal_cutscene.gd")
 const CutsceneDirector = preload("res://features/cinematics/cutscene_director.gd")
+const DriveCamera = preload("res://features/cinematics/drive_camera.gd")
 const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Opening = preload("res://features/missions/night_freight/opening_cutscene.gd")
 const Escape = preload("res://features/missions/the_wrong_cargo/escape.gd")
@@ -104,6 +105,8 @@ var title_camera: Camera3D
 var seal_cutscene: Node
 ## Plays the story's cutscenes in the film look (#357): Mission 1's opening on a fresh start.
 var cutscene: Node
+## The cinematic camera while B is held at the wheel (spec §9.1, Plan E part 5).
+var drive_camera: Camera3D
 var _audio: Node
 var _on_title: bool = false
 var _changing: bool = false
@@ -134,6 +137,7 @@ var ai_debug: Node3D
 ## The view the player chose (C75): "third", the default, or "first", on foot and in the van.
 var view_mode: String = "third"
 var _view_held: float = -1.0
+var _drive_shot: bool = false
 var _hit_cut_left: float = 0.0
 var _lines_token: int = 0
 var _sealing_seen: bool = false
@@ -245,6 +249,10 @@ func _ready() -> void:
 	cutscene = CutsceneDirector.new()
 	cutscene.name = "CutsceneDirector"
 	add_child(cutscene)
+	drive_camera = DriveCamera.new()
+	drive_camera.name = "DriveCamera"
+	add_child(drive_camera)
+	drive_camera.call("setup", van, van.get_node("VanPresentation").get("chase_camera"))
 	run.play_cutscene = func(shots: Array) -> void:
 		_lines_token += 1
 		hud.clear_subtitle()
@@ -1093,7 +1101,7 @@ func set_view(mode: String) -> void:
 		(van.get_camera() as Camera3D).make_current()
 
 
-## B: a tap switches the view; a longer hold is kept for the cinematic camera (Plan E).
+## B: a tap switches the view; held at the wheel, the drive camera shows (_follow_drive_shot).
 func _switch_view_key(pressed: bool) -> void:
 	if pressed:
 		_view_held = 0.0
@@ -1108,6 +1116,41 @@ func _switch_view_key(pressed: bool) -> void:
 func _can_switch_view() -> bool:
 	return not _on_title and not get_tree().paused and not _boarding and not _ending \
 		and not _ended and not (cutscene != null and bool(cutscene.get("playing")))
+
+
+## B held past VIEW_TAP at the wheel (spec §9.1, Plan E part 5): the drive camera shows, taking
+## over from play's own view only. Let go, or let anything else take the camera (a scene, a moment,
+## the hit's cut, getting out, the title), and play's own view is back; a hold that can't show it,
+## or that something else ended, is spent until B is pressed again. Not while Mission 1's man is
+## out: the glare and his stepping out too late stay in the player's own view.
+func _follow_drive_shot() -> void:
+	var held := _view_held >= VIEW_TAP and Input.is_action_pressed("switch_view")
+	if _drive_shot:
+		if held and _can_drive_shot() and drive_camera.current \
+				and not String(drive_camera.get("angle")).is_empty():
+			return
+		_end_drive_shot()
+	elif held:
+		var own := get_viewport().get_camera_3d()
+		if _can_drive_shot() and (own == van.get_camera()
+				or own == van.get_node("VanPresentation").get("rear_camera")):
+			_drive_shot = bool(drive_camera.call("begin"))
+		if not _drive_shot:
+			_view_held = -1.0
+
+
+func _can_drive_shot() -> bool:
+	return van.occupied and _can_switch_view() and not (_mission == route
+		and is_instance_valid(route.pedestrian) and not bool(route.pedestrian.get("hit")))
+
+
+func _end_drive_shot() -> void:
+	_drive_shot = false
+	_view_held = -1.0
+	var showing := drive_camera.current
+	drive_camera.call("end")
+	if showing:
+		_play_camera().make_current()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -1316,6 +1359,7 @@ func _on_ground(point: Vector3) -> Vector3:
 func _process(delta: float) -> void:
 	if _view_held >= 0.0:
 		_view_held += delta
+	_follow_drive_shot()
 	_follow_seal_scene()
 	if _mission == run and _mission_name() != _named:
 		_named = _mission_name()
