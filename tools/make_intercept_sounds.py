@@ -147,27 +147,54 @@ def rumble():
 
 
 def whine():
+    """The turbine whines up to PITCH (3380 Hz) by 6.0 s and holds it; the propeller's beat comes
+    in after 1.5 s and holds 70 Hz from 6.0 s. From 6.0 s to the end (the loop airfield.gd plays)
+    every tone runs a whole number of cycles and the hiss is circular, so the loop has no seam."""
     length = 8.0
+    loop_from = 6.0
+    pitch_end = 3380.0
+    beat_end = 70.0
     count = int(length * RATE)
+    loop_start = int(loop_from * RATE)
+    loop_count = count - loop_start
     rng = random.Random(4104)
+    white = [rng.uniform(-1.0, 1.0) for _ in range(loop_count)]
+    loop_hiss = [0.0] * loop_count
+    state = 0.0
+    for lap in range(2):
+        for n in range(loop_count):
+            state += 0.3 * (white[n] - state)
+            if lap == 1:
+                loop_hiss[n] = state
     turbine = 0.0
     blade = 0.0
     hiss = 0.0
     samples = [0.0] * count
     for n in range(count):
         t = n / RATE
-        pitch = 3600.0 - 3300.0 * math.exp(-t / 2.2)
+        if t < loop_from:
+            pitch = 300.0 + (pitch_end - 300.0) * (1.0 - math.exp(-t / 2.2)) \
+                / (1.0 - math.exp(-loop_from / 2.2))
+            share = min(max((t - 1.5) / (loop_from - 1.5), 0.0), 1.0)
+            beat = beat_end * share * share * (3.0 - 2.0 * share)
+            hiss += 0.3 * (rng.uniform(-1.0, 1.0) - hiss)
+            air = hiss
+        else:
+            pitch = pitch_end
+            beat = beat_end
+            air = loop_hiss[n - loop_start]
+        if n == loop_start:
+            turbine = 0.0
+            blade = 0.0
         turbine = (turbine + pitch / RATE) % 1.0
+        blade = (blade + beat / RATE) % 1.0
         swell = min(t / 3.0, 1.0)
         value = swell * (math.sin(2.0 * math.pi * turbine)
                          + 0.3 * math.sin(4.0 * math.pi * turbine)
                          + 0.12 * math.sin(6.0 * math.pi * turbine)) * 0.35
-        beat = 70.0 * max(0.0, 1.0 - math.exp(-(t - 1.5) / 2.5)) if t > 1.5 else 0.0
-        blade = (blade + beat / RATE) % 1.0
         prop = sum(math.sin(2.0 * math.pi * k * blade) / k for k in range(1, 9))
         value += min(max(t - 1.5, 0.0) / 3.0, 1.0) * 0.5 * prop
-        hiss += 0.3 * (rng.uniform(-1.0, 1.0) - hiss)
-        value += swell * 0.18 * hiss
+        value += swell * 0.18 * air
         samples[n] = value
     write("prop_whine.wav", samples)
 
