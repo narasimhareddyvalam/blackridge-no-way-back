@@ -1,5 +1,65 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, morning (building under C77): Plan E part 3, the places' sounds and
+machines** (`docs/superpowers/plans/2026-12-17-rework-e3-sounds-and-machines.md`). These are spec
+§9.4's sounds and machines that need no new people: "the key workers and sounds" the author keeps
+first (§12).
+- **What a player hears:** each sound is synthesized for its place, provisional until the author
+  chooses final audio (`docs/AUDIO.md`).
+  - **The lumber yard:** rain ringing on the site office's corrugated iron roof.
+  - **The gas station:** the shop's radio on a pop station, inside the store, and rain drumming on
+    the canopy with its drip.
+  - **The depot:** a talk show on the radio by the docks, and an unseen truck backing behind the
+    depot, in bursts.
+  - **The wharf:** the reefers humming, and a ship's foghorn 400 m out every 70-110 s.
+  - None carries to the road's middle or to another place, except the beeper and the foghorn, which
+    carry by nature. The loops join without a click or a dip.
+- **What a player sees:**
+  - the airfield's rotating beacon on the hangar ridge: white and green, 26 flashes a minute, a
+    lighted land airport's;
+  - the wharf's four white reefers, each with its refrigeration unit, lit display and cable to a
+    plug post with a red socket;
+  - two switched-off cameras.
+  - No new light: still 197 lights, 55 casting shadows.
+- **Built:**
+  - ef2d175 plan; 0d7a027 (the sounds), fb001ce (the machines; `container_yard.gd`'s `stack()`
+    takes an optional paint).
+  - Fix pass: 90230f4 (K1's sampling, in its own commit) and 206dbc7.
+  - Files: `source_assets/audio/life/synthesize.py`, `game/features/audio/life/` (the seven sounds
+    and `place_sound.gd`), `rotating_beacon.gd`, `industrial_loop.gd`, `town_station.gd`,
+    `waterfront.gd`, `airfield.gd`, `container_yard.gd`, `check_sound_loops.py`.
+  - Tests: `test_place_sounds` 6/6, `test_place_machines` 5/5.
+- **The final review** (a fresh Opus reviewer, with probes) said "with fixes": two important. Fixed
+  in one pass, each seen failing first (`logs/a10/life/fix/red`):
+  - the beeper and foghorn checks couldn't see a replay (headless audio keeps a clip "playing" far
+    longer); they now count real soundings;
+  - the canopy's and the office roof's rain carried to the roads; their reaches are now 11.8 m and
+    12 m;
+  - the rain loops dipped 3 dB at every join (a breath every 8 s); they now cross-fade at equal
+    power.
+  - **Also fixed (1a9a171), found by the same review outside this part:** Dead Freight's two SUVs
+    drove through the container blocks as they swung in. Each now leaves its gap into the lane first
+    (`test_ambush_swing`).
+  - After it, every suite at 1a9a171: 161 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/life/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck.
+- **For the author** (the E3 ledger has every ruling and minor):
+  - **The sounds' levels and timbres are yours to tune by ear.** The foghorn reads −30 dB at the
+    service gate, and the pop station −30 dB at the payphone.
+  - **Reefer details to check against photos:** the grille's height, the corrugated dry-box body
+    (real reefers have smooth walls), the rigid cable, and the 45G1 code (a reefer's is 45R1).
+  - **The foghorn:** its grunt is a shore fog signal's, while a stopped ship sounds two prolonged
+    blasts.
+  - **The depot:** its sounds are faint where the player stands.
+  - The renderer's counts for these places wait for Phase F's windowed GPU run.
+- **Deferred minors:**
+  - the mast camera sits 9 cm into its pole;
+  - per-unit materials where shared ones would do;
+  - `docs/AUDIO.md` doesn't list the new sounds.
+- **Next:** Plan E part 4, the key workers (cee3bb5). New Rocketbox avatars are needed for each:
+  the clerk, the man fuelling, the mechanic, the loading driver, the wharf's watchman and the pilot.
+  The pilot's look goes to you as labelled tiles. The disk has 9.3 GB free.
+
 **Continued 2026-12-17, late morning (building under C77): Plan E part 2, the rest of the
 moments** (`docs/superpowers/plans/2026-12-17-rework-e2-more-moments.md`). With Part 1's five, every
 "Moment:" in spec §6 now plays; the standoff's slow motion was already built.
