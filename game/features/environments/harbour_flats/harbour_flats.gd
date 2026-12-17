@@ -11,6 +11,7 @@ extends Node3D
 const Build = preload("res://shared/components/mesh_builder.gd")
 const Waterfront = preload("waterfront.gd")
 const Airfield = preload("airfield.gd")
+const PortLine = preload("port_line.gd")
 const ROAD_PLACE_SCALE := 8.0
 ## The east road, from the loop's east end to the coastal road, and the coastal road.
 const EAST_ROAD: Array[Vector3] = [Vector3(609.0, 0.0, 151.7), Vector3(726.0, 0.0, 151.7)]
@@ -65,6 +66,9 @@ var sea: MeshInstance3D
 var waterfront: Node3D
 ## The airfield on the flats (Mission 3's step 5).
 var airfield: Node3D
+## The port line (`port_line.gd`), from the rim's tunnel to the yard.
+var port_line: Node3D
+var _terrain: Node3D
 var sea_reach := SEA_REACH
 var lamps: Array[Node3D] = []
 var area := AREA
@@ -81,6 +85,7 @@ var _clock := 0.0
 ## (`(at: Vector3, heading: float) -> Node3D`).
 func build(terrain: Node3D, asphalt: Material, ground: Material, concrete: Material,
 		lamp_post: Callable) -> void:
+	_terrain = terrain
 	_body = StaticBody3D.new()
 	_body.name = "FlatsBody"
 	add_child(_body)
@@ -148,10 +153,14 @@ func _embankment(terrain: Node3D, ground: Material) -> void:
 			var b := grid[column][row + 1]
 			var c := grid[column + 1][row]
 			var d := grid[column + 1][row + 1]
-			for at in [a, c, b, b, c, d]:
-				tool.set_uv(Vector2(at.x, at.z))
-				tool.add_vertex(at)
-				faces.append(at)
+			for triangle in [[a, c, b], [b, c, d]]:
+				var middle: Vector3 = (triangle[0] + triangle[1] + triangle[2]) / 3.0
+				if PortLine.CUT.has_point(Vector2(middle.x, middle.z)):
+					continue
+				for at: Vector3 in triangle:
+					tool.set_uv(Vector2(at.x, at.z))
+					tool.add_vertex(at)
+					faces.append(at)
 	tool.generate_normals()
 	var bank := MeshInstance3D.new()
 	bank.name = "RimEmbankment"
@@ -269,6 +278,27 @@ func build_waterfront(slab: Material, asphalt: Material, concrete: Material, met
 	waterfront.name = "Waterfront"
 	add_child(waterfront)
 	waterfront.build(slab, asphalt, concrete, metal, yard, rain, lamp_post)
+
+
+## The port line (`port_line.gd`) over the flats, out of the rim's tunnel to the yard.
+func build_port_line(concrete: Material, metal: Material) -> void:
+	port_line = PortLine.new()
+	port_line.name = "PortLine"
+	add_child(port_line)
+	port_line.call("build", concrete, metal, rim_height)
+
+
+## The embankment's surface at (x, z) as its mesh has it: on each RIM_STEP column, straight between
+## its rows' heights (the port line's cut walls meet it on the columns z -14 and -6).
+func rim_height(x: float, z: float) -> float:
+	var top: float = _terrain.call("height_at", RIM_EDGE, z)
+	var share := clampf((x - (RIM_EDGE - 0.4)) / (RIM_TOE - (RIM_EDGE - 0.4)), 0.0, 1.0)
+	var row := mini(int(share * RIM_ROWS), RIM_ROWS - 1)
+	var low := float(row) / RIM_ROWS
+	var high := float(row + 1) / RIM_ROWS
+	var a := lerpf(top, LAND_TOP, smoothstep(0.0, 1.0, low))
+	var b := lerpf(top, LAND_TOP, smoothstep(0.0, 1.0, high))
+	return lerpf(a, b, (share - low) * RIM_ROWS)
 
 
 ## The airfield (`airfield.gd`), its hangar and its PC-12.
