@@ -1,5 +1,57 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, early morning (building under C77): Plan D part 2, the window and the
+hangar office** (`docs/superpowers/plans/2026-12-17-rework-d2-window-and-office.md`):
+- **What a player gets:**
+  - **Mission 2, the window** (~8 s), replacing the caption that stood in since C73:
+    - His keys handed in, his pallet stands closed at door 3's bay, the crew at work by it.
+    - With his coffee by the window, the scene plays. Past his cup, through the glass, the pallet
+      opened: the stretch wrap cut, and three rifles in foam in the timber case the cartons hid.
+    - A long lens on a rifle lifted into the light.
+    - The reverse from the floor: a man turns to his silhouette in the window and brings his pistol
+      up at it, and the other turns.
+    - The warning follows, and the opened pallet stays.
+    - The pallet's two coming for him don't shoot through the window while he is in the room.
+  - **Mission 4, the hangar office** (~14 s):
+    - As Lily is found, her office is dressed: a desk and its lamp, her chair and backpack, the
+      minder seated back against the wall (a stand-in, her cap hidden), all of it solid.
+    - E by her plays the scene: his silhouette in the doorway against the hangar lights; the
+      minder; Lily past his legs; behind him, her face in the lamp, his line; the fade.
+    - Then up from black at the wheel with her aboard.
+  - Both scenes can be skipped by E, and R does nothing while a scene plays.
+- **Built** (45f9bfd plan; a825193, 3e98bd4, ccdbf0c; fix pass 4626ed5), each test seen failing
+  first (`logs/a10/cuts2/red`, `fix/red`):
+  - new files: `window_scene.gd` and `office_scene.gd`;
+  - Mission 2 asks the app for scenes, as Last Run does;
+  - `test_window_scene` 9/9, `test_office_scene` 8/8.
+  - Re-pins, each in its own commit: `test_no_swap` W10 and `test_office_escape` O1 (the caption
+    is now the scene), and `test_lily_rescue` L1 (the line comes about 10.4 s in).
+- **The final review** (a fresh Opus reviewer, with line-of-sight scripts) said "with fixes": one
+  critical, four important. I raised six minors to important. One pass (4626ed5):
+  - three of the office's four shots didn't show their subjects (the leaf, the front wall, his
+    neck);
+  - the reverse hid Ethan behind the load;
+  - the long lens aimed near the world's origin (found by the new framing test);
+  - a skip during the lift left a floating rifle;
+  - the office's fade flashed a frame of play;
+  - R during a scene broke the camera;
+  - the cup stood in the glass, and the rifles in foam were never seen;
+  - the men stared at empty floor before the scene;
+  - the minder's cap showed;
+  - the office's props had no collision.
+  - After it: every suite at 4626ed5, 153 runs, all 0 failures; the art and sound checks 0; the
+    playthrough reached the title screen (`logs/a10/cuts2/fix/`).
+- **Deferred minors (the D2 ledger):**
+  - stagings linger after leaving their mission;
+  - no window-scene fallback without the app;
+  - the van's load weight stays after unloading;
+  - cleanups: stale "caption" comments, a duplicated app lambda, a few long lines;
+  - in-app Quit then Continue mid-scene, untested.
+- **Next:** the GPU price run on power. The Dec 15 check found the shed's court at 11-12 frames a
+  second, about four times November's cost (`logs/a10/gpu/NOTE.txt`). I'll search by hiding groups
+  (rain volumes, forest, town, shadow-casting lights), then fix what isn't protected and report the
+  rest. Then Plan E's moments (the train and the floodlights first).
+
 **Continued 2026-12-17, night (building under C77; C78's order): Plan C part 2, Mission 2's escape
 through the office block** (`docs/superpowers/plans/2026-12-17-rework-c2-the-office-block.md`):
 - **What a player gets (Mission 2 at door 3):**
