@@ -1,5 +1,136 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, night (building under C77; C78's order): Plan C part 3b, Adrian's SUV, and
+Plan C part 4, Mission 4's intercept** (`docs/superpowers/plans/2026-12-16-rework-c3b-adrians-suv.md`,
+`docs/superpowers/plans/2026-12-16-rework-c4-the-intercept.md`):
+- **3b, what a player gets:**
+  - With Lily aboard, Adrian's black SUV comes after the van across the airfield on high beams,
+    22 m back. It follows where the van drives, including a turn back round the hangar, and never
+    comes nearer than 4 m to its bumper.
+  - At the service gate it slides in on its own line to a stop 15 m inside the gate. Adrian steps
+    out of its driver's door once it has stopped, into its lights. A skipped gate scene finds it
+    already at its stop.
+- **3b's final review** (a fresh reviewer, live probes) said "not ready": 2 critical and 5
+  important. One fix pass followed (46ddfd3), each fix seen failing on the old code first
+  (`logs/a10/adrian_suv/fix/red`):
+  - Adrian floated 1.89 m up when the van stopped in the gate, because the ground rays hit the
+    SUV's roof.
+  - The SUV swung 146° in one tick and drove through him.
+  - Adrian walked before the SUV had stopped.
+  - The trail stalled when the van turned back, then cut through the hangar.
+  - The SUV closed on a van passing it.
+  - A skipped scene left the SUV still rolling in.
+  - The plan's 4 m to the bumper was restored.
+
+  Every suite afterwards: 144 runs, all exit 0, 0 failures (43d6cc0). The convoy cars parked on
+  the apron are gone with C4.
+- **C4, what a player gets (Mission 4's night):**
+  - Maya calls as the night begins (T answers): the convoy's route, the freight due on the port
+    line, the service gate's code. CUT THEM OFF.
+  - Within 40 m of the junction the race begins. The convoy drives north up the coastal road, and a
+    freight train comes out of a tunnel in the rim. It's a locomotive built to an SD40-2's
+    proportions with twelve container flatcars, at 13 m/s.
+  - Straight over at the junction into the back lots: a lane between a trailer lot, screened from
+    the road, and a container lot.
+  - Over the port line's back crossing before the train. The lamps start 20 s ahead and the arms
+    are down 9 s ahead; drive round them or through them, and they break off. The train then holds
+    the convoy at the coastal crossing, between you and them.
+  - BLOCK THE ROAD: the one-lane chute through roadworks on the coastal road (culvert works, jersey
+    barriers, a drum taper, signs each way, an arrow board, amber lamps). Stopping in it with the
+    lights off saves a checkpoint. WAIT.
+  - BLIND THEM: the convoy stops 12 m short and four men climb out and walk up. High beams in their
+    eyes leave them seeing 1 m; after 10 s of glare they look away, and they recover 3 s after it
+    leaves them. FIGHT on foot with the rifle. Staying in the van 8 s with one of them able to see
+    gets you shot.
+  - SEARCH THE CARS: cash in one boot, passports in the other, no Lily, a decoy. "She was never in
+    them." Across the flats the PC-12's propeller spins up, and Maya texts: the hangar office,
+    three men, leave the van at the gate.
+  - THE SERVICE GATE: her code saves stage 3 and gives GET INTO THE HANGAR at once. Maya waits at
+    the gate only once Lily is found.
+  - Losing: seen, the convoy through, or hit by the train sends you back on the east road for the
+    race again. Caught at the roadblock starts the roadblock again.
+- **Built:** tasks 1–7 (60c51b4..f45a52a), each test seen failing first (`logs/a10/intercept/red`,
+  `t1`–`t7`):
+  - `test_port_line` 4/4, `test_freight_train` 5/5, `test_back_lots` 4/4, `test_race` 6/6,
+    `test_roadblock` 7/7, `test_decoy` 6/6.
+  - Re-pins and retirements the design requires, each in its own commit:
+    - `test_harbour_flats` H2 leaves the roadworks out;
+    - `test_proof` P5 expects ANSWER MAYA;
+    - `test_hangar` H2 and H3: no gate talk;
+    - `test_lamp_rain_state`: 55 lamps;
+    - `test_convoy` and `test_maya_gun_lines` retired.
+  - `test_bullet_holes` H1 measured while the van still fell from its start. That was bisected to
+    task 2's added world content shifting the startup settle, and fixed with the reason (1a49696).
+- **Results:**
+  - Every suite at 87dae63: 148 runs, 146 exit 0. The two failures are the H1 timing and the lamp
+    count, both fixed and re-run (`logs/a10/intercept/recheck`). The art check had 0 failures.
+  - The first playthrough stuck at the roadblock. The 3.3 m chute blocked both van doors, so Ethan
+    could never get out. The chute is now 5.0 m (f45a52a).
+  - The second playthrough stuck on FIGHT: the roadblock's men weren't among the app's guards, so
+    there were no takedowns, no stealth meter and no marks. Fixed in 9b95a87; `test_roadblock` B7
+    went red, then green.
+  - The third playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/intercept/playthrough3/playthrough.md`, 468 lines).
+- **C4's final review** (a fresh reviewer, live probes) said "with fixes": 2 critical, 1
+  important, 12 minor. I raised 3 of the minors to important because every player meets them. One
+  fix pass followed, each fix seen failing first (`logs/a10/intercept/red`, then
+  `logs/a10/intercept/fix`):
+  - A van stopped on a crossing was shoved 306 m down the line by the train with no crash; R4's
+    rail had pinned the van. The crash rule now tests the van's whole body, and the train halts
+    before it touches.
+  - The roadblock fight had no crosshair, rounds or health bar, and the meter read 100; `fight()`
+    was returning the hangar's encounter.
+  - The four men vanished the moment the last one fell. They now lie where they fell until a retry
+    or a reload.
+  - (raised) The convoy appeared in plain view as the race began. It now starts with the van still
+    in the cut, out of sight, and the train comes 2 s later to keep the margin.
+  - (raised) The PC-12's whine clicked every 2 s at its loop. It now holds its pitch over the loop;
+    `tools/tests/check_sound_loops.py` checks it.
+  - (raised) R mid-race, or a death in the hangar, sent the van to the viewpoint or the roadworks.
+    `recovery_pose` now follows the night.
+  - Deferred minors, all in the ledger:
+    - Ethan on foot is shoved by the train and the SUVs;
+    - the horn ends at the first crossing;
+    - a broken arm just disappears;
+    - the way out of the roadworks after the fight is untold;
+    - about 834 shadow-casting meshes (price them in the GPU run);
+    - per-tick work;
+    - a test rail inside a barrier;
+    - a few 101-column lines;
+    - the second boot's page, Ethan's line and Maya's text all arrive at once.
+  - After the pass:
+    - every suite at 591cd30: 148 runs, all exit 0 with 0 failures;
+    - the art check and the sound-loop check: 0 failures each;
+    - the playthrough reached the title screen after the ending, never stuck
+      (`logs/a10/intercept/fix/`).
+- **Rulings (all in the C4 ledger):**
+  - The portal is at x 703.4, on the embankment's mesh row.
+  - The warning is 20 s, the US minimum, not the plan's 15.
+  - The lamp in the lane's mouth now stands either side of it.
+  - After a lost race the van goes back 60 m short of the junction.
+  - Blocked means no 2.4 m gap left beside the van, at any heading.
+  - The chute is 5.0 m wide.
+  - The men look away after 10 s and hold their posts.
+  - The PC-12 has a propeller disc of its own.
+  - Its engine runs from the decoy until Lily is found.
+- **The next run may rely on:**
+  - `PortLine` (`point_at`, `along_of`, `set_warning`, `warning`, `gates_down/up`, `arms_broken`,
+    `lamps_lit`, `bell_playing`, `restore`, `CROSSINGS`, `LINE_Z`);
+  - `FreightTrain` (`setup(line, yard, wagons, seed)`, `run`, `halt`, `clear`, `occupies`,
+    `build_flatcar`);
+  - `Roadworks.passable_width`;
+  - the convoy's `start_race`, `arrive`, `stopped_short`, `failed`;
+  - the roadblock's `phase`, `car_at`, `search`, `searched`, `caught`;
+  - Last Run's stories `call`, `to_lots`, `race`, `block`, `wait`, `blind`, `fight`, `search`,
+    `service`; `retry_intercept`; `restore_place`;
+  - `airfield.start_engine/stop_engine/propeller_turning`.
+- **Unverified (the author's look and listen):**
+  - the train, the crossings, the lots and the roadworks, and the propeller disc;
+  - the synthesized sounds (bell, horn, rumble, whine);
+  - the race's timing and feel, and the dazzle's.
+  - The moments (the train between, the high beams seen from the men's side, the propeller) wait
+    for Plan E.
+
 **Continued 2026-12-16, evening (building under C77; C78's order): Plan C part 3, Mission 2's
 chase** (`docs/superpowers/plans/2026-12-16-rework-c3-the-chase.md`):
 - **What a player gets:**

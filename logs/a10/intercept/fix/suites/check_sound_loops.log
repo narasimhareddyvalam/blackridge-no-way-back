@@ -1,0 +1,5 @@
+PASS: crossing_bell.wav seam step 2869, the loop's 95th-percentile step 7017
+PASS: train_rumble.wav seam step 4223, the loop's 95th-percentile step 2650
+PASS: prop_whine.wav seam step 11418, the loop's 95th-percentile step 12212
+SOUND LOOPS RESULT: 0 failures
+sound loops exit 0
