@@ -6,7 +6,8 @@ extends SceneTree
 ## lights coming; a card: that night he told the police everything, the hill road included (N05's
 ## draft); SIX MONTHS LATER. Then the family home on a late afternoon in sunlight, its own world
 ## (no rain): Maya and Ethan's exchange word for word, Lily's "Uncle Ethan! You promised we'd go
-## for a drive!", the van leaving; the empty driveway held; the black sedan across the street, the
+## for a drive!", the drive they leave on (played: W held while it lasts, C80); the empty driveway
+## held; the black sedan across the street, the
 ## man photographing the house; the phone's four messages word for word; he drives away; absolute
 ## black held two beats; only then BLACKRIDGE: NO WAY BACK; then the title screen.
 
@@ -148,6 +149,12 @@ func _check_home() -> void:
 		clock += 1.0 / 60.0
 		if not is_instance_valid(epilogue):
 			break
+		var driving := epilogue.get("road_drive") != null
+		if driving != Input.is_action_pressed("accelerate"):
+			if driving:
+				Input.action_press("accelerate")
+			else:
+				Input.action_release("accelerate")
 		for text: String in epilogue.call("texts_now"):
 			if not shown.has(text):
 				shown.append(text)

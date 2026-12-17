@@ -568,6 +568,13 @@ func _record() -> void:
 		if bool(epilogue.call("is_black")) and not _black_noted:
 			_black_noted = true
 			_note("EPILOGUE: (absolute black)")
+		var driving := epilogue.get("road_drive") != null
+		if driving != Input.is_action_pressed("accelerate"):
+			if driving:
+				Input.action_press("accelerate")
+				_note("BOT: drives Maya and Lily down the road (W held)")
+			else:
+				Input.action_release("accelerate")
 
 
 ## The screen black over the HUD: the HUD's own fade, or a cutscene's black behind its card (the
