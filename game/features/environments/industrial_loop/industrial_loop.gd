@@ -787,6 +787,8 @@ func _harbour_flats() -> void:
 		_wall_material(Color("8e9496")), _metal, _concrete, _lamp_post)
 	harbour_flats.call("build_port_line", _concrete, _metal)
 	harbour_flats.call("park_yard_cars", container_yard)
+	harbour_flats.call("build_intercept", _road_asphalt, _concrete, _metal, container_yard,
+		_lamp_post)
 
 
 ## Whether `at` (x, z) is somewhere the van may be: the valley and hills, or the harbour flats and

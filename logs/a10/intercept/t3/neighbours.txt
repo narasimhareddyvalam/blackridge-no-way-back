@@ -1,0 +1,7 @@
+art exit 0
+test_hidden_suv.gd exit 0
+test_port_line.gd exit 0
+test_convoy.gd exit 0
+test_freight_train.gd exit 0
+test_flats_seam.gd exit 0
+test_collision.gd exit 0

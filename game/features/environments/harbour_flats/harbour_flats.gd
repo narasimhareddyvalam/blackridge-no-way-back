@@ -12,6 +12,8 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Waterfront = preload("waterfront.gd")
 const Airfield = preload("airfield.gd")
 const PortLine = preload("port_line.gd")
+const BackLots = preload("back_lots.gd")
+const Roadworks = preload("roadworks.gd")
 const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
 ## The yard's parked flatcars: how many, and where the first stands on its track.
 const YARD_CARS := 6
@@ -72,6 +74,9 @@ var waterfront: Node3D
 var airfield: Node3D
 ## The port line (`port_line.gd`), from the rim's tunnel to the yard.
 var port_line: Node3D
+## The back lots (`back_lots.gd`) and the narrow stretch's roadworks (`roadworks.gd`).
+var back_lots: Node3D
+var roadworks: Node3D
 var _terrain: Node3D
 var sea_reach := SEA_REACH
 var lamps: Array[Node3D] = []
@@ -232,6 +237,8 @@ func _road(points: Array[Vector3], asphalt: Material, label: String) -> void:
 	add_child(strip)
 
 
+## The roads' lamps, every LAMP_EVERY on their right; on the coastal road one that would stand in
+## the back lots' lane mouth stands either side of it instead.
 func _lamps(lamp_post: Callable) -> void:
 	for road: Array[Vector3] in [EAST_ROAD, COASTAL]:
 		var a := road[0]
@@ -244,8 +251,15 @@ func _lamps(lamp_post: Callable) -> void:
 			var at := a + along * (length * index / count) + right * LAMP_OUT
 			if at.x < 616.0:
 				continue
-			var lamp: Node3D = lamp_post.call(Vector3(at.x, 0.0, at.z), atan2(-right.x, -right.z))
-			lamps.append(lamp)
+			var spots: Array[Vector3] = [at]
+			var mouth := BackLots.LANE[0]
+			if at.x > mouth.x - 2.0 and absf(at.z - mouth.z) < BackLots.LANE_HALF + 1.5:
+				spots = [Vector3(at.x, 0.0, mouth.z - BackLots.LANE_HALF - 2.5),
+					Vector3(at.x, 0.0, mouth.z + BackLots.LANE_HALF + 2.5)]
+			for spot in spots:
+				var lamp: Node3D = lamp_post.call(Vector3(spot.x, 0.0, spot.z), atan2(-right.x,
+					-right.z))
+				lamps.append(lamp)
 
 
 func _sea() -> void:
@@ -290,6 +304,20 @@ func build_port_line(concrete: Material, metal: Material) -> void:
 	port_line.name = "PortLine"
 	add_child(port_line)
 	port_line.call("build", concrete, metal, rim_height)
+
+
+## The back lots east of the junction and the roadworks on the coastal road north of the port line
+## (Mission 4's intercept).
+func build_intercept(asphalt: Material, concrete: Material, metal: Material, yard: Node3D,
+		lamp_post: Callable) -> void:
+	back_lots = BackLots.new()
+	back_lots.name = "BackLots"
+	add_child(back_lots)
+	back_lots.call("build", asphalt, metal, yard, lamp_post)
+	roadworks = Roadworks.new()
+	roadworks.name = "Roadworks"
+	add_child(roadworks)
+	roadworks.call("build", concrete)
 
 
 ## The yard's parked flatcars on its second track, each a 40 ft container from `yard`
