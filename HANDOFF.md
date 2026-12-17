@@ -1,5 +1,69 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, mid-morning (building under C77): Plan E part 5, hold B's cinematic camera**
+(`docs/superpowers/plans/2026-12-17-rework-e5-hold-b.md`). Spec §9.1: "Hold B while driving: a
+cinematic camera that cuts between roadside, low and high angles every few seconds. Let go to get
+your view back." It was first in the cut order (§12), and there was time.
+- **What a player gets:**
+  - At the wheel, hold B (past the 0.3 s that tells a hold from a tap) and a cinematic camera takes
+    over while you keep driving. A tap still switches first and third person.
+  - It cuts every 3-4.5 s round three angles:
+    - **high:** behind and above the van, following its heading with a lag;
+    - **roadside:** a still camera at a person's height beside the road the van is about to pass,
+      panning as it goes by;
+    - **low:** a hand above the road at the van's rear corner, looking along its flank.
+  - Let go and your own view is back, unchanged (the camera behind the van, or the cockpit).
+  - It never stands inside anything solid (the depot's one-way walls included) or under the
+    hillside, and keeps a clear line to the van; a shot that loses its line cuts at once. Where no
+    angle is clear (backed tight against a wall) it shows nothing.
+  - Ethan is seen in his seat, the mirror glass isn't drawn, and the glare dims it as it dims the
+    camera behind the van.
+  - It doesn't show on foot, in a cutscene or moment, while getting in or out, at the ending, on the
+    title, or while Mission 1's man is out (the glare and his stepping out too late stay in your
+    own view). A moment, a scene or getting out ends it; that hold is spent until B is pressed
+    again.
+- **Built:**
+  - 604d288 (the plan; `game/features/cinematics/drive_camera.gd`; the app's `_follow_drive_shot()`;
+    `test_drive_camera`) and 41bce66 (its logs).
+  - Fix pass: 8645a2d, its logs 1833126.
+  - Tests: `test_drive_camera` 9/9 (RED 0/8 first). Its neighbours all pass; `test_view_switch`'s
+    V13 holds as written (it reads the view after B is let go).
+- **The final review** (a fresh Opus reviewer, reading only) said "with fixes": two important.
+  - Fixed, seen failing first (`logs/a10/holdb/fix/red`): the roadside camera could stand inside the
+    depot or a warehouse, whose walls are one-way trimesh collision (227 frames of it inside the
+    depot). Its line to the van is now looked along both ways.
+  - Not reproduced: shots cut by one lost frame. The forest's middle shots ran 4.48 and 3.63 s; a
+    new check (D9) guards the forest, the dock and the depot.
+  - After it, every suite at 8645a2d: 165 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/holdb/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending.
+- **For the author** (every ruling and minor is in the E5 ledger,
+  `.superpowers/sdd/2026-12-17-rework-e5-hold-b/progress.md`):
+  - **The look:** the lenses (55°, 50°, 72°), the high camera 9 m up and 13 m back, the 3-4.5 s
+    cadence and the hard cuts are drafts for your look; nothing headless sees framing.
+  - **Mission 1:** no cinematic camera from when the man appears (about 10-20 s before the
+    crossing). After the hit a hold can frame him lying on the road, as the mouse look behind the
+    van already can. Your tone call.
+  - **The pause menu's controls list** has no B (neither the tap nor the hold), nor crouch, fire,
+    aim or reload, so players can't find them there. The wording is yours.
+  - The HUD stays up under the cinematic camera; the speed readout shows only when it is held from
+    third person.
+- **Deferred minors:**
+  - in the forest, saplings and dead branches have no collision, so a roadside shot can stand in
+    foliage;
+  - a train, car or worker crossing a still roadside camera: the two-way line should catch it,
+    untested;
+  - letting go in a tight place can show one frame of the camera behind the van inside a wall;
+  - in first person the mouse still turns the hidden cockpit view during a hold;
+  - the door mirrors keep rendering during a first-person hold;
+  - a hold that began with no clear angle stays spent;
+  - the high shot jumps when a post or trunk crosses its line, as the camera behind the van does.
+- **What remains of the rework:**
+  - The deer: the library's roe deer has no animation (cut second).
+  - The epilogue drive and dawn: both wait for your lighting OK.
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
 **Continued 2026-12-17, morning (building under C77): Plan E part 4, the places' key workers**
 (`docs/superpowers/plans/2026-12-17-rework-e4-key-workers.md`). This is spec §9.4's people at work,
 what the author keeps first when background life must shrink (§12).
