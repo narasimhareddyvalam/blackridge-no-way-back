@@ -15,6 +15,7 @@ const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", 
 	"Daniel Zhabotinsky", "GregorJan", "Melon Polygons", "dudecon", "barism09", "Rylae Shylna", "x4vier28", "jinjinjin", "Barlow",
 	"The Street Light Man", "qsardor57913", "TGVMisterH", "David_Holiday", "bumstrum", "helijah",
 	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "strielecki", "WildMesh 3D",
+	"mbuannoart", "glowbox3d", "sameegh779", "pamruta",
 	"Godot Engine", "MIT"]
 
 var _checks: int = 0
