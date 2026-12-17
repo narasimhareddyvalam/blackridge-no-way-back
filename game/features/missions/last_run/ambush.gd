@@ -25,6 +25,11 @@ const Encounter = preload("hangar_encounter.gd")
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 const GLASS = preload("res://features/audio/last_run/glass_hit.wav")
 const GATE := Vector3(840.0, 0.0, 200.0)
+## The gate's moment (spec §6.3 step 11): within GATE_NEAR inside it, heading within GATE_LINED_UP
+## degrees of straight out; its length, seconds.
+const GATE_NEAR := 8.0
+const GATE_LINED_UP := 30.0
+const GATE_MOMENT := 2.0
 const AT_BERTH := 3.0
 const STOPPED := 0.4
 ## Where the SUVs wait between the stacks, and the way each swings in to stop at a front corner of
@@ -77,7 +82,7 @@ var waterfront: Node3D
 var gun: Node3D
 ## Plays a cutscene's shots (the app's director), and says whether one is playing.
 var play_cutscene: Callable
-## Plays a moment inside play (the mission's, once since its load; rework Plan E part 1).
+## Plays a moment inside play by its name (the mission's, each once since its load; rework Plan E).
 var play_moment: Callable
 var cutscene_playing: Callable
 ## Whether one of the moments is playing (the app's, through the mission).
@@ -280,7 +285,7 @@ func _play(delta: float) -> void:
 		waterfront.call("put_out", _floods_out)
 		_floods_out += 1
 		if _floods_out == 1 and play_moment.is_valid():
-			play_moment.call(_floods_shot())
+			play_moment.call("floodlights", _floods_shot())
 		if _floods_out == count:
 			for man: Node3D in fight.get("guards"):
 				man.set("sight_reach", DARK_SIGHT)
@@ -306,11 +311,33 @@ func _play(delta: float) -> void:
 			if String(leader.get("state")) == "down":
 				phase = "phone"
 		"out":
+			if play_moment.is_valid() and _out_through_gate():
+				play_moment.call("wharf_gate", _gate_shot())
 			if bool(vehicle.get("occupied")) and vehicle.global_position.x < GATE.x - 2.0:
 				phase = "away"
 				escaped = true
 				fight.call("set_running", false)
 				escaped_now.emit()
+
+
+## Whether the van is going out through the gate (spec §6.3's moment): within GATE_NEAR of it on
+## the inside, between its posts, heading out, rolling forward, and its way clear for the shot.
+func _out_through_gate() -> bool:
+	var at := vehicle.global_position
+	return (bool(vehicle.get("occupied")) and float(vehicle.get("speed")) > 1.0 and at.x > GATE.x
+		and at.x < GATE.x + GATE_NEAR
+		and absf(at.z - GATE.z) < float(waterfront.get("GATE_WIDE")) / 2.0
+		and vehicle.global_basis.z.x > cos(deg_to_rad(GATE_LINED_UP))
+		and bool(vehicle.call("clear_ahead", GATE_MOMENT)))
+
+
+## "The van smashes out through the gate" (spec §6.3 step 11): low outside the gate on its north
+## side, clear of the gatehouse, looking back in as the van bursts through.
+func _gate_shot() -> Dictionary:
+	var eye := GATE + Vector3(-7.0, 0.6, 3.5)
+	return {"name": "the_wharf_gate", "seconds": GATE_MOMENT, "fov": Vector2(46.0, 52.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _look(eye, GATE + Vector3(2.0, 1.4, 0.0)),
+		"to": _look(eye, GATE + Vector3(-3.0, 1.2, 0.0))}
 
 
 ## A moment inside play (spec §7.4: on foot it plays while he is still): the men hold where they

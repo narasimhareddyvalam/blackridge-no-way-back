@@ -414,7 +414,7 @@ func _ensure_ambush() -> void:
 			ambush.connect("caught", func() -> void: ambush_caught.emit())
 			ambush.connect("escaped_now", _away_from_wharf)
 		ambush.set("play_cutscene", play_cutscene)
-		ambush.set("play_moment", func(shot: Dictionary) -> void: _moment("floodlights", shot))
+		ambush.set("play_moment", _moment)
 		ambush.set("cutscene_playing", cutscene_playing)
 		ambush.set("moment_playing", func() -> bool: return moment_playing.is_valid() \
 			and bool(moment_playing.call()))
@@ -1056,6 +1056,9 @@ func _ensure_roadblock() -> void:
 		add_child(roadblock)
 		roadblock.connect("caught", func() -> void: _failed(CAUGHT_AT_ROADWORKS))
 	if roadblock != null:
+		roadblock.set("play_moment", _moment)
+		roadblock.set("moment_playing", func() -> bool: return moment_playing.is_valid() \
+			and bool(moment_playing.call()))
 		roadblock.call("setup", vehicle, driver, port_line, convoy, encounter.get("handgun"))
 		roadblock.call("reset")
 

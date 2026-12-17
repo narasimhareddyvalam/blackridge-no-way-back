@@ -29,6 +29,8 @@ const SIGHT := 25.0
 const RECOVER := 3.0
 const LOOK_AWAY := 10.0
 const STAY_IN_VAN := 8.0
+## The beams' moment (spec §6.4 step 7), seconds.
+const BEAMS_MOMENT := 2.0
 ## A car's boot: where it is behind the car (m), and how near Ethan comes to open it.
 const BOOT_BEHIND := 3.4
 const BOOT_REACH := 2.2
@@ -58,6 +60,11 @@ var _in_van := 0.0
 var _glare: Array[float] = []
 var _blind: Array[float] = []
 var _searched: Array[bool] = [false, false]
+## Plays a moment inside play by its name (the mission's, each once since its load; rework Plan E),
+## and says whether one is playing.
+var play_moment: Callable
+var moment_playing: Callable
+var _held := false
 
 
 ## The van, Ethan, a node of the world to stand the men on (`ground`), the convoy and Ethan's rifle
@@ -90,6 +97,7 @@ func reset() -> void:
 	_clock = 0.0
 	_in_van = 0.0
 	_searched = [false, false]
+	_hold(false)
 	if fight != null:
 		fight.call("reset")
 		fight.call("set_running", false)
@@ -109,8 +117,10 @@ func _physics_process(delta: float) -> void:
 				if _clock >= OUT_AFTER:
 					_climb_out()
 		"out", "fight":
+			_hold(moment_playing.is_valid() and bool(moment_playing.call()))
 			_dazzle(delta)
-			_play(delta)
+			if not _held:
+				_play(delta)
 
 
 ## The men out beside their cars' doors, each walking up to his post towards the van and holding
@@ -158,6 +168,7 @@ func _dazzle(delta: float) -> void:
 	var high := bool(vehicle.get("headlights_on")) and bool(vehicle.get("high_beams"))
 	for index in range(men.size()):
 		var man := men[index] as Node3D
+		var was := _blind[index] > 0.0
 		if high and _in_the_glare(man):
 			_glare[index] += delta
 			_blind[index] = RECOVER if _glare[index] < LOOK_AWAY else 0.0
@@ -165,6 +176,29 @@ func _dazzle(delta: float) -> void:
 			_glare[index] = 0.0
 			_blind[index] = maxf(_blind[index] - delta, 0.0)
 		man.set("sight_reach", DAZZLED_SIGHT if _blind[index] > 0.0 else SIGHT)
+		if not was and _blind[index] > 0.0 and play_moment.is_valid():
+			play_moment.call("beams", _beams_shot(man))
+
+
+## A moment inside play: the men hold where they stand, no step and no shot, and so does his time in
+## the van, until it ends; the glare stays in their eyes.
+func _hold(on: bool) -> void:
+	if on != _held:
+		_held = on
+		fight.call("hold", on)
+
+
+## "Your high beams in the men's eyes, seen from their side" (spec §6.4 step 7): from behind the
+## first dazzled man's shoulder, into the van's lamps.
+func _beams_shot(man: Node3D) -> Dictionary:
+	var lamps := vehicle.to_global(Vector3(0.0, 0.85, -VAN_FRONT))
+	var back := man.global_position - lamps
+	back.y = 0.0
+	back = back.normalized()
+	var eye := man.global_position + back * 0.75 + back.cross(Vector3.UP) * 0.4 + Vector3.UP * 1.75
+	var view := Transform3D(Basis.looking_at(lamps - eye, Vector3.UP), eye)
+	return {"name": "the_beams", "seconds": BEAMS_MOMENT, "fov": Vector2(40.0, 34.0),
+		"exposure": 1.3, "gamma": 0.8, "from": view, "to": view}
 
 
 ## Whether `man` stands in the van's beams, looking into them.
