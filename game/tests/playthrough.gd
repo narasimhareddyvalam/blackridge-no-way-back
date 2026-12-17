@@ -327,6 +327,10 @@ func _step() -> void:
 			_van.high_beams = true
 			_note("BOT: high beams on as they climb out")
 			await _wait(0.5)
+			var watched := 0.0
+			while bool(_cutscene.get("playing")) and watched < 4.0:
+				await _wait(1.0 / 60.0)
+				watched += 1.0 / 60.0
 			await _on_foot()
 		"FIGHT":
 			_hold_men("the convoy's men, so the bot gets through (their aim is untested here)")
