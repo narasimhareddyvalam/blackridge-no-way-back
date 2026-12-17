@@ -3,9 +3,11 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bkyone4ltq20v"
-path="res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.ctex"
+path.s3tc="res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.s3tc.ctex"
+path.etc2="res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.etc2.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "e56a30b936fbef69913c55b6f45e29ab"
@@ -14,11 +16,11 @@ generator_parameters={
 [deps]
 
 source_file="res://features/characters/pilot/pilot_m150_body_color.webp"
-dest_files=["res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.ctex"]
+dest_files=["res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.s3tc.ctex", "res://.godot/imported/pilot_m150_body_color.webp-37d03ea8db372b44026044f675ce765f.etc2.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/lossy_quality=0.7
 compress/uastc_level=0
@@ -40,4 +42,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

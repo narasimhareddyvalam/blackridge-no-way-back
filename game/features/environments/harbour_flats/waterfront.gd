@@ -31,7 +31,10 @@ const GATEHOUSE_SIZE := Vector3(2.6, 2.6, 2.4)
 const HUT_WALL := 0.12
 const HUT_WINDOW := Vector3(0.0, 1.1, 0.0)
 const HUT_WINDOW_SIZE := Vector2(1.4, 0.9)
-const WATCH_SEAT := Vector3(-0.35, 0.0, 0.0)
+## His seat (in the hut's frame) and the road side's window's middle: he faces the gate, seen
+## through that window from the access road as the van comes in.
+const WATCH_SEAT := Vector3(-0.3, 0.0, -0.25)
+const NORTH_WINDOW_X := -0.25
 ## Berth 2: the bay the van stops in, parallel to the quay's edge, and its painted name.
 const BERTH := Vector3(992.0, 0.0, 232.0)
 ## The reefers' row (rework Plan E part 3; spec §9.4): its middle, east of the south-east block,
@@ -314,12 +317,22 @@ func _hut(hut: Node3D, cladding: Material, concrete: Material, metal: Material) 
 		GATEHOUSE_SIZE.z), cladding)
 	Build.box(hut, Vector3(-half.x + HUT_WALL / 2.0, high / 2.0, 0.0), Vector3(HUT_WALL, high,
 		GATEHOUSE_SIZE.z), cladding)
-	for side in [-1.0, 1.0]:
-		Build.box(hut, Vector3(0.0, high / 2.0, side * (half.z - HUT_WALL / 2.0)),
-			Vector3(GATEHOUSE_SIZE.x, high, HUT_WALL), cladding)
+	var north := half.z - HUT_WALL / 2.0
+	Build.box(hut, Vector3(0.0, high / 2.0, -north), Vector3(GATEHOUSE_SIZE.x, high, HUT_WALL),
+		cladding)
 	var east := half.x - HUT_WALL / 2.0
 	var sill := HUT_WINDOW.y
 	var head := HUT_WINDOW.y + HUT_WINDOW_SIZE.y
+	Build.box(hut, Vector3(0.0, sill / 2.0, north), Vector3(GATEHOUSE_SIZE.x, sill, HUT_WALL),
+		cladding)
+	Build.box(hut, Vector3(0.0, (head + high) / 2.0, north), Vector3(GATEHOUSE_SIZE.x, high - head,
+		HUT_WALL), cladding)
+	var left := NORTH_WINDOW_X - HUT_WINDOW_SIZE.x / 2.0
+	var right := NORTH_WINDOW_X + HUT_WINDOW_SIZE.x / 2.0
+	Build.box(hut, Vector3((left - half.x) / 2.0, (sill + head) / 2.0, north),
+		Vector3(left + half.x, HUT_WINDOW_SIZE.y, HUT_WALL), cladding)
+	Build.box(hut, Vector3((right + half.x) / 2.0, (sill + head) / 2.0, north), Vector3(half.x
+		- right, HUT_WINDOW_SIZE.y, HUT_WALL), cladding)
 	Build.box(hut, Vector3(east, sill / 2.0, 0.0), Vector3(HUT_WALL, sill, GATEHOUSE_SIZE.z),
 		cladding)
 	Build.box(hut, Vector3(east, (head + high) / 2.0, 0.0), Vector3(HUT_WALL, high - head,
@@ -333,21 +346,29 @@ func _hut(hut: Node3D, cladding: Material, concrete: Material, metal: Material) 
 	glass.albedo_color = Color(0.55, 0.62, 0.62, 0.22)
 	glass.roughness = 0.05
 	glass.metallic_specular = 0.8
-	var pane := Build.box(hut, Vector3(east, (sill + head) / 2.0, 0.0), Vector3(0.012,
-		HUT_WINDOW_SIZE.y, HUT_WINDOW_SIZE.x), glass)
-	pane.name = "GatehouseGlass"
-	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	Build.box(hut, Vector3(half.x - HUT_WALL - 0.3, 0.78, 0.0), Vector3(0.6, 0.04, 1.3), metal)
+	for pane_at: Array in [["GatehouseGlassEast", Vector3(east, (sill + head) / 2.0, 0.0),
+		Vector3(0.012, HUT_WINDOW_SIZE.y, HUT_WINDOW_SIZE.x)], ["GatehouseGlassNorth",
+		Vector3(NORTH_WINDOW_X, (sill + head) / 2.0, north), Vector3(HUT_WINDOW_SIZE.x,
+		HUT_WINDOW_SIZE.y, 0.012)]]:
+		var pane := Build.box(hut, pane_at[1], pane_at[2], glass)
+		pane.name = pane_at[0]
+		pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var seat := hut.to_global(WATCH_SEAT)
+	var yaw := atan2(GATE.x - seat.x, GATE.z - seat.z)
+	var front := Vector3(sin(yaw), 0.0, cos(yaw))
+	var desk := Build.box(hut, WATCH_SEAT + front * 0.55 + Vector3.UP * 0.78, Vector3(1.3, 0.04,
+		0.6), metal)
+	desk.rotation.y = yaw
 	var chair := CHAIR.instantiate() as Node3D
 	chair.name = "WatchChair"
 	hut.add_child(chair)
-	chair.position = WATCH_SEAT + Vector3(-0.06, 0.1, 0.0)
-	chair.rotation.y = PI / 2.0
+	chair.position = WATCH_SEAT - front * 0.06 + Vector3.UP * 0.1
+	chair.rotation.y = yaw
 	var watchman := Worker.new()
 	watchman.name = "Watchman"
 	hut.add_child(watchman)
-	watchman.setup(WATCHMAN, Transform3D(Basis(Vector3.UP, PI / 2.0), hut.to_global(WATCH_SEAT
-		+ Vector3.UP * 0.1)), [["SitIdle", 0.0]], 5104)
+	watchman.setup(WATCHMAN, Transform3D(Basis(Vector3.UP, yaw), seat + Vector3.UP * 0.1),
+		[["SitIdle", 0.0]], 5104)
 
 
 func _containers(yard: Node3D) -> void:

@@ -41,6 +41,23 @@ func setup(model: PackedScene, at: Transform3D, routine: Array, draw_seed: int,
 		add_child(stand)
 
 
+## A prop in his hand (`bone`), held at `grip` in the bone's frame (scaled to his model), as the
+## dock worker holds his clipboard.
+func hold(prop: PackedScene, bone: String, grip: Transform3D, label: String) -> void:
+	var skeleton := find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	if skeleton.find_bone(bone) < 0:
+		return
+	var hand := BoneAttachment3D.new()
+	hand.name = label + "Hand"
+	hand.bone_name = bone
+	skeleton.add_child(hand)
+	var thing := prop.instantiate() as Node3D
+	thing.name = label
+	hand.add_child(thing)
+	var scale := 1.0 / maxf(skeleton.global_basis.get_scale().x, 0.0001)
+	thing.transform = Transform3D(grip.basis.scaled(Vector3.ONE * scale), grip.origin * scale)
+
+
 func _process(delta: float) -> void:
 	if player == null:
 		return

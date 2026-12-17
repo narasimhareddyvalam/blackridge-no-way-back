@@ -17,6 +17,13 @@ const Fence = preload("res://features/environments/industrial_loop/chain_link_fe
 const SlidingGate = preload("res://features/environments/industrial_loop/sliding_gate.gd")
 const PLANE = preload("art/pc12/pc12.glb")
 const RotatingBeacon = preload("rotating_beacon.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const PILOT = preload("res://features/characters/pilot/pilot.glb")
+## The charter pilot in the PC-12's left seat while its engine runs (rework Plan E part 4; spec
+## §9.4), in the plane's own frame: its fuselage runs along its -x to the nose, its left is +z;
+## seated as the booth's guard is (his seat 0.64 m above where he stands), his head behind the
+## windshield.
+const PILOT_SEAT := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(-1.7, 0.81, 0.35))
 const WHINE = preload("res://features/audio/intercept/prop_whine.wav")
 ## The PC-12's propeller at its nose (its local -z, the model has none of its own: a disc, 2.67 m
 ## across, as a turning propeller shows at night), how long it takes to turn up, where its whine
@@ -81,6 +88,7 @@ var office: Node3D
 var office_door := Vector3.ZERO
 var office_door_width := OFFICE_DOOR
 var plane: Node3D
+var pilot: Node3D
 var fence_runs: Array = []
 var gate := GATE
 var service_gate := SERVICE_GATE
@@ -394,6 +402,11 @@ func _plane() -> void:
 	plane.name = "PC12"
 	add_child(plane)
 	plane.global_transform = PLANE_AT.translated(Vector3.UP * TOP)
+	pilot = Worker.new()
+	pilot.name = "Pilot"
+	plane.add_child(pilot)
+	pilot.call("setup", PILOT, plane.global_transform * PILOT_SEAT, [["SitIdle", 0.0]], 5105)
+	pilot.visible = false
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(1.7, 2.3, 13.0)
 	var collision := CollisionShape3D.new()
@@ -455,6 +468,8 @@ func start_engine(at_once := false) -> void:
 		return
 	engine_running = true
 	_spin = 1.0 if at_once else 0.0
+	if pilot != null:
+		pilot.visible = true
 	_prop.visible = true
 	_prop_haze.albedo_color.a = PROP_HAZE * _spin
 	_whine.play(WHINE_LOOP_FROM if at_once else 0.0)
@@ -464,6 +479,8 @@ func start_engine(at_once := false) -> void:
 func stop_engine() -> void:
 	engine_running = false
 	_spin = 0.0
+	if pilot != null:
+		pilot.visible = false
 	if _prop != null:
 		_prop.visible = false
 		_whine.stop()

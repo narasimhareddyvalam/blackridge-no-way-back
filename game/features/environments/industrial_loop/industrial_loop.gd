@@ -10,6 +10,7 @@ const Worker = preload("res://features/characters/worker/worker.gd")
 const MECHANIC = preload("res://features/characters/mechanic/mechanic.glb")
 const LOADER = preload("res://features/characters/loader/loader.glb")
 const DEPOT_VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
+const DockWorker = preload("res://features/characters/dock_worker/dock_worker.gd")
 const CONCRETE_COLOR = preload("art/concrete_albedo.png")
 const CONCRETE_NORMAL = preload("art/concrete_normal.png")
 const ASPHALT_COLOR = preload("art/asphalt_albedo.png")
@@ -92,7 +93,11 @@ const DEPOT_VAN_AT := Vector3(-45.0, 0.0, 109.1)
 const DEPOT_VAN_BOX := Vector3(2.01, 2.6, 5.99)
 const MECHANIC_AT := Vector3(-46.6, 0.0, 107.1)
 const WORK_LAMP := Vector3(-46.45, 0.0, 106.1)
-const LOADER_AT := Vector3(-28.6, 0.0, 111.3)
+## The loader stands at door 02's east edge, out of the heading of a van parked in bay 2 (Mission
+## 2 starts there facing the door), his paperwork on the dock worker's clipboard. The depot's
+## van is drawn within VAN_RANGE, as the yards' parked vehicles are.
+const LOADER_AT := Vector3(-25.5, 0.0, 111.3)
+const VAN_RANGE := 90.0
 const YARD_BEEPER := Vector3(-40.0, 1.5, 128.0)
 const SHEET_STAND := 0.7
 const OFFICE_TEXTURES := {
@@ -706,6 +711,8 @@ func _depot_workers() -> void:
 	van.name = "DepotVan"
 	add_child(van)
 	van.global_transform = Transform3D(Basis.IDENTITY, to_global(DEPOT_VAN_AT))
+	for part: MeshInstance3D in van.find_children("*", "MeshInstance3D", true, false):
+		part.visibility_range_end = VAN_RANGE
 	var body := StaticBody3D.new()
 	body.name = "DepotVanBody"
 	var shape := CollisionShape3D.new()
@@ -736,6 +743,8 @@ func _depot_workers() -> void:
 	add_child(loader)
 	loader.setup(LOADER, Transform3D(Basis(Vector3.UP, PI), to_global(LOADER_AT)), [["Check", 0.0],
 		["Idle", Vector2(6.0, 12.0)]], 5103, true)
+	loader.hold(load(DockWorker.CLIPBOARD) as PackedScene, DockWorker.HAND, DockWorker.HOLD,
+		"Clipboard")
 
 
 func _site_office() -> void:
