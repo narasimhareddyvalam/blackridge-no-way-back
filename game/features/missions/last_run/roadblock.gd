@@ -11,7 +11,8 @@ extends Node
 ##     DAZZLED_SIGHT metres (the mission writes his `sight_reach`, as the ambush's dark does), and
 ##     RECOVER after the glare leaves him; lit for LOOK_AWAY on end, he looks away and sees again;
 ##   fight: Ethan out of the van, FIGHT;
-##   search: every man down, SEARCH THE CARS: each car's boot (`car_at`, `search`), once.
+##   search: every man down (left lying where he fell), SEARCH THE CARS: each car's boot
+##     (`car_at`, `search`), once; then `stand_down`.
 ## Staying in the van STAY_IN_VAN with a man up who isn't dazzled, he is shot (`caught`); down in the
 ## fight (the encounter alone changes his health), caught. Words and choices are Claude Code's
 ## drafts (C03).
@@ -135,7 +136,6 @@ func _climb_out() -> void:
 func _play(delta: float) -> void:
 	if not bool(fight.call("any_up")):
 		phase = "search"
-		fight.call("set_running", false)
 		return
 	if phase == "out" and not bool(vehicle.get("occupied")):
 		phase = "fight"
@@ -182,6 +182,13 @@ func _in_the_glare(man: Node3D) -> bool:
 	var facing: Vector3 = man.call("facing")
 	facing.y = 0.0
 	return facing.normalized().angle_to(-to.normalized()) <= DAZZLE_FACING
+
+
+## The search done (the decoy): the fight over, its men left lying where they fell (they go on a
+## retry or a reload, `reset`).
+func stand_down() -> void:
+	if fight != null:
+		fight.call("stand_down")
 
 
 ## The car whose boot Ethan at `at` is by, not yet searched, every man down; or -1.

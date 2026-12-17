@@ -8,10 +8,11 @@ extends SceneTree
 ##    12 ± 1.5 m short of the van, the second 8 ± 1.5 m behind it; 1 s on four men are out walking
 ##    up: BLIND THEM.
 ## B2 high beams on, Ethan out of the van by E (the chute leaves a door to open) and stood 3 m in
-##    front of it: every man in the glare sees 1 m at most and his meter doesn't rise.
+##    front of it: every man in the glare sees 1 m at most and his meter doesn't rise; aiming, the
+##    HUD shows his rounds (the final review: the roadblock's fight had no crosshair or rounds).
 ## B3 each man shot through the real fire input (before each shot Ethan stood where the rifle's
 ##    crosshair ray meets the man, as a player steps out from behind a car; the others hear the
-##    shots and come): every man down, SEARCH THE CARS.
+##    shots and come): every man down and still lying where he fell, SEARCH THE CARS.
 ## B6 back to the title and Continue: the van in the chute facing south, its lights off, the convoy
 ##    coming, WAIT.
 ## B4 sitting in the van with the high beams on, he is caught within STAY_IN_VAN + LOOK_AWAY + 2 s
@@ -19,7 +20,8 @@ extends SceneTree
 ##    cars, the convoy coming again; "They got you. Again at the roadworks."; the objective never
 ##    reads CUT THEM OFF on the way back.
 ## B2 (again) the beams on, then off: 3 s on, every man sees 25 m again.
-## B5 the van facing north, the beams never used: the men come out, and Ethan on foot is fired on.
+## B5 the van facing north, the beams never used: the men come out, and Ethan on foot is fired on;
+##    hit, the health meter shows his health (the final review: it read 100, the hangar's).
 ## B7 found by the playthrough: behind one of the men, unaware in the glare, E takes him down (the
 ##    roadblock's men are among the app's guards, as the wharf's and the hangar's are).
 
@@ -173,11 +175,14 @@ func _blind_and_fight() -> void:
 			if float((man.get("meter") as RefCounted).get("value")) > meters[index] + 0.05:
 				rose = true
 		glared = maxi(glared, now)
-	_check(got_out and glared >= 3 and worst_sight <= 1.0 and not rose, ("B2: high beams on and "
-		+ "Ethan out of the van by E (%s): %d men in the glare (3), they see %.1f m at most (1), "
-		+ "their meters rose %s") % [got_out, glared, worst_sight, rose])
 	Input.action_press("aim")
 	await _until(func() -> bool: return bool(_driver.call("can_fire")), 4.0)
+	await _frames(3)
+	var ammo := String((_app.get("hud") as Node).call("ammo_text"))
+	_check(got_out and glared >= 3 and worst_sight <= 1.0 and not rose and ammo.contains("/"), (
+		"B2: high beams on and Ethan out of the van by E (%s): %d men in the glare (3), they see "
+		+ "%.1f m at most (1), their meters rose %s; aiming, the HUD shows his rounds (\"%s\")") % [
+		got_out, glared, worst_sight, rose, ammo])
 	for man: Node3D in men:
 		for attempt in range(10):
 			if String(man.get("state")) == "down":
@@ -188,11 +193,14 @@ func _blind_and_fight() -> void:
 	Input.action_release("aim")
 	await _frames(10)
 	var down := 0
+	var lying := 0
 	for man: Node3D in men:
 		if String(man.get("state")) == "down":
 			down += 1
-	_check(down == 4 and _title() == "SEARCH THE CARS", "B3: %d men down (4); %s" % [down,
-		_title()])
+			if man.is_visible_in_tree():
+				lying += 1
+	_check(down == 4 and lying == 4 and _title() == "SEARCH THE CARS", ("B3: %d men down (4), "
+		+ "%d of them still lying where they fell (4); %s") % [down, lying, _title()])
 
 
 func _sitting_in_the_van() -> void:
@@ -264,8 +272,14 @@ func _facing_north() -> void:
 		time += 1.0 / 60.0
 		for man: Node3D in _men():
 			fired = fired or int(man.get("shots_fired")) > 0
-	_check(out and fired, ("B5: facing north, no beams: the men out (%s), Ethan fired on after "
-		+ "%.1f s (%s)") % [out, time, fired])
+	var fight := (_run_mission.get("roadblock") as Node).get("fight") as Node
+	await _until(func() -> bool: return float(fight.get("health")) < 100.0, 10.0)
+	await _frames(3)
+	var health := float(fight.get("health"))
+	var shown: Vector3 = (_app.get("hud") as Node).call("meters")
+	_check(out and fired and health < 100.0 and absf(shown.x - health) < 0.5, ("B5: facing north, "
+		+ "no beams: the men out (%s), Ethan fired on after %.1f s (%s); hit, his health %.0f, "
+		+ "the meter shows %.0f") % [out, time, fired, health, shown.x])
 
 
 ## Ethan stood where the crosshair reaches `man`: 6 m north of him, else round him 4 m off (in the

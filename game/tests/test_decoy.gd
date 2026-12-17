@@ -135,10 +135,14 @@ func _the_cars(roadblock: Node) -> void:
 	var spoke := false
 	for line: Array in _lines:
 		spoke = spoke or String(line[0]) == "ETHAN"
-	_check(spoke and running and turning >= 0.9 and told and _title() == "THE SERVICE GATE", (
-		"D3: Ethan's line (%s); the PC-12's engine running (%s), its propeller at %.2f of its "
-		+ "turn (0.9); Maya's text about the hangar (%s); %s") % [spoke, running, turning, told,
-		_title()])
+	var lying := 0
+	for man: Node3D in roadblock.get("men"):
+		if man.is_visible_in_tree():
+			lying += 1
+	_check(spoke and running and turning >= 0.9 and told and _title() == "THE SERVICE GATE"
+		and lying == 4, ("D3: Ethan's line (%s); the PC-12's engine running (%s), its propeller at "
+		+ "%.2f of its turn (0.9); Maya's text about the hangar (%s); %s; the men still lying "
+		+ "there (%d of 4)") % [spoke, running, turning, told, _title(), lying])
 
 
 func _the_gate() -> void:

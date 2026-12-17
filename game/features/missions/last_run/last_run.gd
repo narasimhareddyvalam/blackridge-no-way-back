@@ -427,6 +427,9 @@ func fight() -> Node:
 	if ambush != null and ambush.get("fight") != null \
 			and bool((ambush.get("fight") as Node).get("running")):
 		return ambush.get("fight")
+	if roadblock != null and roadblock.get("fight") != null \
+			and bool((roadblock.get("fight") as Node).get("running")):
+		return roadblock.get("fight")
 	return encounter
 
 
@@ -1075,6 +1078,7 @@ func _blocked() -> void:
 ## PC-12's engine starts; Maya's text; THE SERVICE GATE (step 9).
 func _decoy() -> void:
 	story = "service"
+	roadblock.call("stand_down")
 	lines_due.emit(DECOY_LINES)
 	airfield.call("start_engine")
 	text_received.emit("MAYA", MAYA_HANGAR)
