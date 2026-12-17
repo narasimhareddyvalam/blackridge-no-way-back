@@ -1,16 +1,19 @@
 extends Node
 ## Mission 1's hit as the bus shelter's camera recorded it (the author: "a cctv camera shot ...
-## kind of giving a hint to user someone recorded it"; docs/superpowers/specs/2026-12-17-hit-replay-
-## design.md). Through the encounter, each physics frame after everything else has moved, it keeps
-## the van's place and clock and the man's bones in the world. Played back from LEAD before the
-## impact to the van's stop at the camera's own frame rate (FPS), its frames counted from the
-## impact so the impact's own frame is one shown. The van and the man each show the tape
-## themselves (show_replay, show_pose) and come back as they were (stop).
+## kind of giving a hint to user someone recorded it"; docs/superpowers/specs/
+## 2026-12-17-hit-replay-design.md). Through the encounter, each physics frame after everything
+## else has moved, it keeps the van's place, its wheels, steering and stop lamps, and the man's
+## bones in the world. Played back from LEAD before the impact to the van's stop at the camera's
+## own frame rate (FPS), its frames counted from the impact so the impact's own frame is one shown.
+## The van and the man each show the tape themselves (show_replay, show_pose) and come back as
+## they were (stop). Its clock is canon's: the impact at 23:52:07 on a Thursday (Mission 3's "A bus
+## shelter's camera, Thursday, 23:52").
 
 const FPS := 15.0
 const LEAD := 2.5
 const KEEP := 10.0
 const DAY := "THU"
+const IMPACT_CLOCK := 23 * 3600 + 52 * 60 + 7
 const PHYSICS_FPS := 60.0
 
 var _van: CharacterBody3D
@@ -18,7 +21,7 @@ var _man: Node3D
 var _recording := false
 var _showing := false
 var _vans: Array[Transform3D] = []
-var _clocks: PackedFloat64Array = PackedFloat64Array()
+var _motion: PackedVector3Array = PackedVector3Array()
 var _poses: Array = []
 var _impact := -1
 var _start := 0
@@ -52,6 +55,10 @@ func stop_recording() -> void:
 	_start = maxi(0, _impact - int(LEAD * PHYSICS_FPS))
 
 
+func recording() -> bool:
+	return _recording
+
+
 func has_tape() -> bool:
 	return not _recording and _impact >= 0 and _impact < _vans.size() \
 		and is_instance_valid(_van) and is_instance_valid(_man)
@@ -73,7 +80,8 @@ func show_at(t: float) -> void:
 		return
 	var frame := _frame_at(t)
 	_showing = true
-	_van.call("show_replay", _vans[frame])
+	var motion := _motion[frame]
+	_van.call("show_replay", _vans[frame], motion.x, motion.y, motion.z > 0.5)
 	_man.call("show_pose", _poses[frame])
 
 
@@ -98,30 +106,30 @@ func clear() -> void:
 		_man.call("read_pose", false)
 	_recording = false
 	_vans.clear()
-	_clocks.clear()
+	_motion.clear()
 	_poses.clear()
 	_impact = -1
 	_start = 0
 
 
-## The camera's time on its frame `t` seconds in: the day and the van's clock, to the second.
+## The camera's time on its frame `t` seconds in: the day and canon's clock, to the second.
 func stamp_at(t: float) -> String:
 	if not has_tape():
 		return ""
-	var clock := _clocks[_frame_at(t)]
-	return "%s  %02d:%02d:%02d" % [DAY, int(clock / 3600.0) % 24, int(clock / 60.0) % 60,
-		int(clock) % 60]
+	var clock := IMPACT_CLOCK + floori((_frame_at(t) - _impact) / PHYSICS_FPS)
+	return "%s  %02d:%02d:%02d" % [DAY, clock / 3600 % 24, clock / 60 % 60, clock % 60]
 
 
 func _physics_process(_delta: float) -> void:
 	if not _recording or not is_instance_valid(_van) or not is_instance_valid(_man):
 		return
 	_vans.append(_van.global_transform)
-	_clocks.append(float(_van.get("clock")))
+	_motion.append(Vector3(float(_van.get("actual_speed")), float(_van.get("steering")),
+		1.0 if bool(_van.get("braking")) else 0.0))
 	_poses.append(_man.call("pose_now"))
 	if _impact < 0 and _vans.size() > int(KEEP * PHYSICS_FPS):
 		_vans.pop_front()
-		_clocks.remove_at(0)
+		_motion.remove_at(0)
 		_poses.pop_front()
 
 

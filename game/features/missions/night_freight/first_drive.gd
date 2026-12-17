@@ -42,6 +42,8 @@ const SHELTER_CAMERA := "CAM 04   HILL RD / BUS SHELTER"
 const FOOTAGE_FOV := 62.0
 const FOOTAGE_HOLD := 0.8
 const FOOTAGE_OUT := 0.6
+## E, a driver's first key after a crash, doesn't skip the footage before this.
+const FOOTAGE_SKIP_AFTER := 1.5
 const PhoneCall = preload("phone_call.gd")
 const CALL_AT := 91
 const CALL_SEARCH := Vector2i(0, 300)
@@ -207,7 +209,8 @@ func replay_shot() -> Dictionary:
 	var lens: Transform3D = crossing.call("camera_view")
 	return {"name": "shelter_camera", "seconds": replay.span() + FOOTAGE_HOLD, "out": FOOTAGE_OUT,
 		"fov": Vector2(FOOTAGE_FOV, FOOTAGE_FOV), "from": lens, "to": lens,
-		"cctv": {"label": SHELTER_CAMERA, "stamp": replay.stamp_at}, "tick": _footage_at}
+		"cctv": {"label": SHELTER_CAMERA, "stamp": replay.stamp_at}, "tick": _footage_at,
+		"skip_after": FOOTAGE_SKIP_AFTER}
 
 
 func _footage_at(t: float) -> void:
@@ -507,6 +510,7 @@ func _load_checkpoint() -> void:
 	recovery_pose = config.get_value("drive", "recovery")
 	_spawn_pedestrian()
 	pedestrian.lie_as(config.get_value("drive", "body"))
+	replay.clear()
 	vehicle.get_node("VanPresentation").restore_crack(config.get_value("drive", "crack"))
 
 

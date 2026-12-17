@@ -11,16 +11,24 @@ extends SceneTree
 ## R4 after stop() the van is where it stopped (1 mm) and the man's bodies where they were (1 cm);
 ##    once released the van drives again (W).
 ## In play:
-## R5 at the van's stop the replay plays from the shelter camera's lens, the crossing in its view
-##    with a clear line, in the CCTV look: no bars, "CAM 04", REC, and "THU  hh:mm:ss" within 4 s
-##    of the van's clock at the impact.
-## R6 then Ethan's shock, then "DRIVE.": never while a cutscene plays, the van held till then.
-## R7 E in the replay ends it with the van and the man back at once; the shock still plays, then
-##    "DRIVE.".
+## R5 at the van's stop the replay plays from the shelter camera's lens: the crossing, the impact's
+##    place and the van's stop in its view with clear lines, and no part of its own shelter across
+##    its frame's middle or lower edge within 6 m (the roof's own shape, the final review's
+##    finding 1); in the CCTV look: no bars, "CAM 04", REC, and the canon time, "THU  23:52:0x"
+##    (Mission 3's "A bus shelter's camera, Thursday, 23:52"; the review's finding 2).
+## R6 then Ethan's shock, then "DRIVE.": never while a cutscene plays, the van held till then; the
+##    tape let go once played.
+## R7 E in the replay after its first 1.5 s ends it with the van and the man back at once; the
+##    shock still plays, then "DRIVE.".
 ## R8 the shelter camera's head faces the crossing (within 15 degrees), and the cleanup's close-up
 ##    of it sees its front (within 50 degrees) with a clear line to the lens.
-## R9 the van's rear doors carry "BR 048", facing back, lit by the scene, 0.12 m high or more.
-## R10 Continue from the hit's checkpoint plays neither the replay nor the shock.
+## R9 the van shows its number once: its own "BR 048" plate on the left rear door, nothing
+##    lettered beside it (the review's finding 3).
+## R10 Continue from the hit's checkpoint plays neither the replay nor the shock, keeps no tape and
+##    records nothing.
+## R11 E in the replay's first moments doesn't skip it (E is a driver's first key after a crash).
+## R12 in the replay the van's stop lamps and wheels are as they were on the road: no braking
+##    shown before the impact, braking as it skids to its stop after, the wheels turning.
 
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
@@ -106,6 +114,7 @@ func _drive_hit(own_replay: bool) -> Dictionary:
 		waited += 1
 	keeper.release()
 	return {"van": _van.global_transform, "clock": float(_van.get("clock")),
+		"struck": _man.call("hips_position"),
 		"hips": hips_history[hips_history.size() - 61] if hips_history.size() > 61
 			else Vector3.INF}
 
@@ -205,6 +214,14 @@ func _play_checks() -> void:
 	var loose := false
 	var ended_at := -1
 	var frame := 0
+	var braked := false
+	var braked_after := false
+	var span := 0.0
+	var spun := 0.0
+	var tyre: Node3D = (_van.get_node("VanPresentation").get("_tires") as Array)[0]
+	var turned := tyre.rotation.x
+	var replay: Node = _route.get("replay")
+	var impact := 0.0
 	while not bool(_route.get("fleeing")) and frame < 1800:
 		await physics_frame
 		frame += 1
@@ -215,8 +232,17 @@ func _play_checks() -> void:
 			if names.is_empty() or names[names.size() - 1] != name:
 				names.append(name)
 			loose = loose or not bool(_van.get("held"))
-			if name == "shelter_camera" and shown.is_empty() and float(cutscene.get("_t")) > 0.6:
-				shown = _cctv_frame(cutscene, film, crossing, float(seen["clock"]))
+			var t := float(cutscene.get("_t"))
+			if name == "shelter_camera" and impact <= 0.0 and bool(replay.call("has_tape")):
+				impact = replay.call("impact_at")
+				span = replay.call("span")
+			if name == "shelter_camera" and shown.is_empty() and t > 0.6:
+				shown = _cctv_frame(cutscene, film, crossing, seen["struck"], _rest_pose.origin)
+			if name == "shelter_camera" and t > 0.5 and t < impact - 0.3:
+				braked = braked or bool(_van.get("braking"))
+				spun = maxf(spun, absf(tyre.rotation.x - turned))
+			if name == "shelter_camera" and impact > 0.0 and t > impact + 0.7 and t < span:
+				braked_after = braked_after or bool(_van.get("braking"))
 		elif ended_at < 0:
 			ended_at = frame
 		early = early or (playing and bool(_route.get("fleeing")))
@@ -225,36 +251,66 @@ func _play_checks() -> void:
 		+ "in the CCTV look: %s" % [shown.get("text", "never shown")])
 	var order_ok := names.size() >= 2 and names[0] == "shelter_camera" \
 		and names.has("shock") and names.find("shock") > 0
+	var kept := bool(replay.call("has_tape"))
 	_check(order_ok and not early and not loose and bool(_route.get("fleeing"))
-		and settled_after >= 0 and settled_after <= 30, ("R6: the shots %s, then \"DRIVE.\" %d "
-		+ "frames after the last ended (never during one: %s; the van held throughout: %s)") % [
-		names, settled_after, not early, not loose])
+		and settled_after >= 0 and settled_after <= 30 and not kept, ("R6: the shots %s, then "
+		+ "\"DRIVE.\" %d frames after the last ended (never during one: %s; the van held "
+		+ "throughout: %s); the tape let go after (%s)") % [names, settled_after, not early,
+		not loose, not kept])
+	_check(not braked and braked_after and spun > 0.5, ("R12: in the replay the stop lamps show "
+		+ "braking before the impact: %s, and as the van skids to its stop: %s; the wheels turn "
+		+ "%.2f radians") % [braked, braked_after, spun])
 	await _check_continue()
 	await _close()
 
 
-func _cctv_frame(cutscene: Node, film: Node, crossing: Node3D, clock: float) -> Dictionary:
+func _cctv_frame(cutscene: Node, film: Node, crossing: Node3D, struck: Vector3,
+		stop: Vector3) -> Dictionary:
 	var camera := cutscene.get("camera") as Camera3D
 	var lens: Vector3 = crossing.call("camera_point")
-	var target: Vector3 = crossing.get("centre") + Vector3.UP * 0.5
-	var line := PhysicsRayQueryParameters3D.create(camera.global_position, target, 3)
-	var clear := _app.get_world_3d().direct_space_state.intersect_ray(line).is_empty()
+	var space := _app.get_world_3d().direct_space_state
+	var seen := 0
+	var targets: Array[Vector3] = [crossing.get("centre") + Vector3.UP * 0.5,
+		struck + Vector3.UP * 0.3, stop + Vector3.UP * 1.0]
+	for target in targets:
+		var line := PhysicsRayQueryParameters3D.create(camera.global_position, target, 3)
+		if camera.is_position_in_frustum(target) and space.intersect_ray(line).is_empty():
+			seen += 1
+	var blocked := _shelter_in_frame(camera, crossing)
 	var texts: Array = film.call("cctv_texts") if film.has_method("cctv_texts") else []
 	var stamp := String(texts[2]) if texts.size() > 2 else ""
-	var parts := stamp.split(" ", false)
-	var off := INF
-	if parts.size() == 2 and parts[0] == "THU" and parts[1].length() == 8:
-		var hms := parts[1].split(":")
-		var shown := int(hms[0]) * 3600 + int(hms[1]) * 60 + int(hms[2])
-		off = absf(shown - fmod(clock, 86400.0))
+	var canon := stamp.begins_with("THU  23:52:0") and stamp.length() == 13 \
+		and int(stamp.right(1)) >= 4
 	var near := camera.global_position.distance_to(lens)
-	var ok := near <= 0.5 and camera.is_position_in_frustum(target) and clear \
+	var ok := near <= 0.5 and seen == targets.size() and blocked.is_empty() \
 		and root.get_camera_3d() == camera and not bool(film.call("bars_shown")) \
 		and texts.size() > 2 and String(texts[0]).contains("CAM 04") \
-		and String(texts[1]).contains("REC") and off <= 4.0
-	return {"ok": ok, "text": ("%.2f m from the lens, the crossing in view %s with a clear line "
-		+ "%s, bars %s, texts %s (%.0f s off the clock at the impact)") % [near,
-		camera.is_position_in_frustum(target), clear, film.call("bars_shown"), texts, off]}
+		and String(texts[1]).contains("REC") and canon
+	return {"ok": ok, "text": ("%.2f m from the lens, %d of %d places in view with clear lines "
+		+ "(the crossing, the impact, the stop), its shelter across the frame at %s, bars %s, "
+		+ "texts %s") % [near, seen, targets.size(), blocked, film.call("bars_shown"), texts]}
+
+
+## Where the shelter's own roof crosses the camera's frame within 6 m: through its middle, its
+## lower corners and its lower edge's middle (the roof's own box, collider or not).
+func _shelter_in_frame(camera: Camera3D, crossing: Node3D) -> Array[String]:
+	var found: Array[String] = []
+	var size := root.get_visible_rect().size
+	var points := {"middle": size / 2.0, "lower left": Vector2(1.0, size.y - 1.0),
+		"lower right": Vector2(size.x - 1.0, size.y - 1.0),
+		"lower middle": Vector2(size.x / 2.0, size.y - 1.0)}
+	for mesh: MeshInstance3D in crossing.get_node("Shelter").find_children("*", "MeshInstance3D",
+			false, false):
+		var box := mesh.get_aabb()
+		if box.size.x < 3.0 or box.size.y > 0.1:
+			continue
+		var roof := mesh.global_transform * box
+		for name: String in points:
+			var origin := camera.project_ray_origin(points[name])
+			var hit: Variant = roof.intersects_ray(origin, camera.project_ray_normal(points[name]))
+			if hit != null and origin.distance_to(hit as Vector3) < 6.0:
+				found.append(name)
+	return found
 
 
 func _check_camera_and_number() -> void:
@@ -276,15 +332,12 @@ func _check_camera_and_number() -> void:
 	_check(aim <= 15.0 and front <= 50.0 and clear, ("R8: the shelter camera's head %.1f degrees "
 		+ "off the crossing; the cleanup's close-up %.1f degrees off its front, a clear line to "
 		+ "the lens %s") % [aim, front, clear])
-	var number: Label3D = null
+	var lettered: Array[String] = []
 	for label: Label3D in _van.find_children("*", "Label3D", true, false):
-		if label.text == "BR 048" and label.get_parent().name.begins_with("RearDoor"):
-			number = label
-	var high := number.font_size * number.pixel_size if number != null else 0.0
-	var back := number.global_basis.z.dot(_van.global_basis.z) if number != null else 0.0
-	_check(number != null and number.shaded and high >= 0.12 and back > 0.9, ("R9: \"BR 048\" on "
-		+ "a rear door (%s), lit by the scene (%s), %.2f m high, facing back (%.2f)") % [
-		number != null, number.shaded if number != null else false, high, back])
+		if label.get_parent().name.begins_with("RearDoor"):
+			lettered.append(label.text)
+	_check(lettered.is_empty(), ("R9: the van shows its number once, its own plate on the left "
+		+ "rear door; lettered beside it: %s") % [lettered])
 
 
 func _check_continue() -> void:
@@ -301,16 +354,20 @@ func _check_continue() -> void:
 			if not played.has(name):
 				played.append(name)
 	var replay: Node = _route.get("replay")
+	var recording: bool = replay.call("recording") if replay.has_method("recording") else true
 	_check(not played.has("shelter_camera") and not played.has("shock")
-		and not bool(replay.call("has_tape")), ("R10: Continue from the hit's checkpoint plays "
-		+ "%s and keeps no tape (%s)") % [played if not played.is_empty() else "nothing",
-		not bool(replay.call("has_tape"))])
+		and not bool(replay.call("has_tape")) and not recording, ("R10: Continue from the hit's "
+		+ "checkpoint plays %s, keeps no tape (%s) and records nothing (%s)") % [played
+		if not played.is_empty() else "nothing", not bool(replay.call("has_tape")),
+		not recording])
 
 
 func _skip_checks() -> void:
 	await _drive_hit(true)
 	var cutscene: Node = _app.get("cutscene")
 	var skipped := false
+	var tried := false
+	var held := false
 	var back := INF
 	var undone := false
 	var names: Array[String] = []
@@ -323,7 +380,14 @@ func _skip_checks() -> void:
 		var name := String((cutscene.call("shot_names") as Array)[int(cutscene.get("shot"))])
 		if names.is_empty() or names[names.size() - 1] != name:
 			names.append(name)
-		if name == "shelter_camera" and not skipped and float(cutscene.get("_t")) > 1.3:
+		if name == "shelter_camera" and not tried and float(cutscene.get("_t")) > 0.3:
+			tried = true
+			_press("interact")
+			await process_frame
+			await physics_frame
+			held = bool(cutscene.get("playing")) and String((cutscene.call("shot_names") as Array)[
+				int(cutscene.get("shot"))]) == "shelter_camera"
+		if name == "shelter_camera" and not skipped and float(cutscene.get("_t")) > 1.7:
 			skipped = true
 			_press("interact")
 			await process_frame
@@ -331,10 +395,12 @@ func _skip_checks() -> void:
 			back = _van.global_position.distance_to(_rest_pose.origin)
 			undone = not bool(_van.get("replaying")) \
 				and not bool((_route.get("replay") as Node).call("showing"))
+	_check(tried and held, "R11: E 0.3 s into the replay doesn't skip it (still playing: %s)"
+		% held)
 	_check(skipped and back <= 0.001 and undone and names.has("shock")
-		and bool(_route.get("fleeing")), ("R7: E in the replay brings the van back to where it "
-		+ "stopped (%.4f m) and ends the replay (%s); then the shots %s and \"DRIVE.\" (%s)") % [
-		back, undone, names, _route.get("fleeing")])
+		and bool(_route.get("fleeing")), ("R7: E in the replay after its first 1.5 s brings the "
+		+ "van back to where it stopped (%.4f m) and ends the replay (%s); then the shots %s and "
+		+ "\"DRIVE.\" (%s)") % [back, undone, names, _route.get("fleeing")])
 	await _close()
 
 

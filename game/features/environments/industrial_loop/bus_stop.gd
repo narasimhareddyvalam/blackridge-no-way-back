@@ -12,7 +12,7 @@ const SETBACK := 1.3
 ## off the roof's road-side corner, its red LED blinking while it records (CAMERA_BLINK on, then
 ## the same off), glowing but lighting nothing, so the crossing stays a dark stretch; the
 ## crossing's cleanup puts it out (`camera_light`).
-const CAMERA_AT := Vector3(1.75, 2.55, 0.85)
+const CAMERA_AT := Vector3(-1.7, 2.6, 1.12)
 const CAMERA_BLINK := 0.8
 ## Its footage is seen from this far ahead of its head, clear of its own housing.
 const LENS_AHEAD := 0.2
@@ -97,7 +97,7 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 			Build.box(shelter, Vector3(x * (length * 0.5 - 0.05), height * 0.5,
 				z * (depth * 0.5 - 0.05)), Vector3(0.07, height, 0.07), _steel, true)
 	var roof := Build.box(shelter, Vector3(0, height + 0.05, 0.05),
-		Vector3(length + 0.3, 0.06, depth + 0.4), Build.material(Color("2b3033"), 0.45))
+		Vector3(length + 0.3, 0.06, depth + 0.4), Build.material(Color("2b3033"), 0.45), true)
 	roof.rotation.x = -0.05
 	var glass_y := 0.25 + GLASS_HEIGHT * 0.5
 	Build.box(shelter, Vector3(0, glass_y, -depth * 0.5 + 0.03),

@@ -9,7 +9,8 @@ extends Node
 ## When it ends, played through or skipped, the player's camera, the HUD and his keys come back.
 ## A shot's `out` fades it to black over its last seconds, for a cutscene the game leaves in black.
 ## A shot's `tick` is called with its time each frame (a replay keeping step with it); its `cctv`
-## ({label, stamp}) shows it as security footage, `stamp` called with its time for the clock.
+## ({label, stamp}) shows it as security footage, `stamp` called with its time for the clock. The
+## first shot's `skip_after` keeps E from skipping the cutscene before that many seconds.
 
 signal finished(skipped: bool)
 
@@ -32,6 +33,7 @@ var _player_camera: Camera3D
 var _lights: Array[Node3D] = []
 var _texts: Array[String] = []
 var _hidden_driver := false
+var _skip_after := 0.0
 
 
 func _ready() -> void:
@@ -55,6 +57,8 @@ func play(shots: Array, hud: CanvasLayer, driver: Node3D, player_camera: Camera3
 	_driver = driver
 	_player_camera = player_camera
 	_texts.clear()
+	_skip_after = float((shots[0] as Dictionary).get("skip_after", 0.0)) if not shots.is_empty() \
+		else 0.0
 	for each: Dictionary in shots:
 		for key in ["card", "caption", "full_card"]:
 			if each.has(key):
@@ -135,7 +139,7 @@ func _process(delta: float) -> void:
 	if not playing:
 		return
 	_t += delta
-	film.show_skip(_elapsed() >= SKIP_AFTER)
+	film.show_skip(_elapsed() >= maxf(SKIP_AFTER, _skip_after))
 	var each: Dictionary = _shots[shot]
 	var seconds := float(each["seconds"])
 	if each.has("tick"):
@@ -220,7 +224,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		_finish(true)
+		if _elapsed() >= _skip_after:
+			_finish(true)
 
 
 ## Skips the cutscene to its end.

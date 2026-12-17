@@ -521,9 +521,10 @@ func _shock() -> void:
 	cutscene.call("play", [footage], hud, driver, van.get_camera())
 
 
-## The footage over, played or skipped: the van and the man as they are, then the shock at once.
+## The footage over, played or skipped: the van and the man as they are, the tape let go, then the
+## shock at once.
 func _after_replay(_skipped: bool) -> void:
-	route.replay.stop()
+	route.replay.clear()
 	_play_shock()
 
 

@@ -167,7 +167,7 @@ func _build_cctv(root: Control) -> void:
 	_cctv_label.position = Vector2(CCTV_MARGIN, CCTV_MARGIN)
 	_cctv.add_child(_cctv_label)
 	_cctv_rec = _label(22, Color(0.95, 0.12, 0.1), 3.0)
-	_cctv_rec.text = "● REC"
+	_cctv_rec.text = "• REC"
 	_cctv_rec.anchor_left = 1.0
 	_cctv_rec.anchor_right = 1.0
 	_cctv_rec.offset_left = -CCTV_MARGIN - 110.0

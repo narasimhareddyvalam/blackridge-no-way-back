@@ -5,14 +5,6 @@ const Instruments = preload("instruments.gd")
 const Navigation = preload("navigation_display.gd")
 const NightDimming = preload("night_dimming.gd")
 const ParkingGuides = preload("parking_guides.gd")
-const FLEET_FONT = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
-## The van's fleet number, as fleet vans carry it on the back (the run sheet's "BR 048"; the
-## shelter camera's footage of the hit shows it): on the left rear door's lower panel, below the
-## latch, in the van's frame, its letters FLEET_HEIGHT high.
-const FLEET_NUMBER := "BR 048"
-const FLEET_AT := Vector3(-0.42, 0.62, 2.866)
-const FLEET_HEIGHT := 0.16
-const FLEET_SIZE := 96
 const GLASS = preload("windshield.gdshader")
 const EXTERIOR_ART = preload("art/iveco/iveco_exterior.glb")
 const CAB_ART = preload("art/iveco/iveco_cab.glb")
@@ -409,7 +401,6 @@ func _exterior() -> void:
 	_body.add_child(outside)
 	_door = outside.get_node("DriverDoor") as Node3D
 	_rear_doors.assign([outside.get_node("RearDoorLeft"), outside.get_node("RearDoorRight")])
-	_fleet_number()
 	_hasp()
 	_rear_hinges(outside)
 	_turn_passenger_mirror(outside)
@@ -560,23 +551,6 @@ func _rear_view(low_light: CameraAttributes) -> void:
 	_rear_guides.add_child(_parking_guides())
 	_rear_guides.visible = false
 	add_child(_rear_guides)
-
-
-## Lettered on the door, lit by the scene as paint is (shaded), so it carries with the door.
-func _fleet_number() -> void:
-	var number := Label3D.new()
-	number.name = "FleetNumber"
-	number.text = FLEET_NUMBER
-	number.font = FLEET_FONT
-	number.font_size = FLEET_SIZE
-	number.pixel_size = FLEET_HEIGHT / FLEET_SIZE
-	number.outline_size = 0
-	number.modulate = Color(0.07, 0.08, 0.09)
-	number.shaded = true
-	number.double_sided = false
-	number.alpha_cut = Label3D.ALPHA_CUT_DISCARD
-	_rear_doors[0].add_child(number)
-	number.global_transform = vehicle.global_transform * Transform3D(Basis.IDENTITY, FLEET_AT)
 
 
 func _parking_guides() -> Control:

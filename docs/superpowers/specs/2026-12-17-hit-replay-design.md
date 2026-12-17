@@ -53,11 +53,13 @@ The approaches were offered in chat on 2026-12-17:
 4. **Then Ethan's shock** (C67, the clip as built), from outside through the cracked windshield.
 5. **Then "DRIVE."** It comes when both shots have played. The van is held until then, where it used to be
    held 4.0 s after the stop.
-6. **The shelter camera faces what it records.** Its head turns on its arm toward the crossing, where it
+6. **The shelter camera faces what it records.** It moves to the roof's road-side corner nearer the
+   crossing, so its own roof is behind it, and its head turns on its arm toward the crossing, where it had
    looked straight across the road. The cleanup's close-up of its red light (§7.3, shot 5) moves round to
    the head's front.
-7. **The van's number on its rear doors:** "BR 048", as fleet vans carry it. It is lit by the scene, not
-   glowing. Mission 3's video says "The van: BR 048", and the cleanup reads "BR zero four eight".
+7. **The van's number:** its own rear plate already reads "BR 048", as Mission 3's video says ("The van:
+   BR 048") and the cleanup reads it ("BR zero four eight"). Nothing is added.
+8. **Its clock is canon's:** the impact's frame reads 23:52:07, whatever the dash said.
 
 ## Constraints kept
 
@@ -70,6 +72,7 @@ The approaches were offered in chat on 2026-12-17:
   - the man's pose only through `pedestrian.gd` (its own pose layer after his ragdoll);
   - the camera only through the cutscene director.
 - It plays once, at the hit. Continuing from the hit's checkpoint doesn't replay it (C38, C67).
+- E skips it only after its first 1.5 s: E is a driver's first key after a crash.
 
 ## Changes to what was decided
 

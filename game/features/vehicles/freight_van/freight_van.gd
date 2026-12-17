@@ -44,9 +44,10 @@ var held: bool = false
 ## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
 ## speed kept (no drag, no slope's pull) and its wheels straight, no input taken.
 var holding_line: bool = false
-## Shown where the shelter camera's tape had it (Mission 1's replay, show_replay): its driving paused.
+## Shown where the shelter camera's tape had it (Mission 1's replay, show_replay): its driving
+## paused.
 var replaying: bool = false
-var _live_pose := Transform3D.IDENTITY
+var _live: Array = []
 var clock: float = CLOCK_START
 var scripted: bool = false
 var locked: bool = false
@@ -139,6 +140,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	clock += delta
 	if replaying:
+		_visual.update_vehicle(delta)
 		return
 	_collision_cooldown = maxf(0.0, _collision_cooldown - delta)
 	var active := occupied and input_enabled and not held and not scripted and not holding_line
@@ -490,22 +492,29 @@ func remove_load(kg: float, at_z: float) -> void:
 	load_kg = left
 
 
-## The camera of the view at the wheel (C75): behind the van in third person, the cockpit's in first.
-## Shown at `pose`, where the shelter camera's tape had it (Mission 1's replay): its own driving
-## paused, where it really stands kept for end_replay().
-func show_replay(pose: Transform3D) -> void:
+## Shown at `pose`, where the shelter camera's tape had it (Mission 1's replay), its wheels turning
+## at `wheels`, its steering and its stop lamps as they were then: its own driving paused, where it
+## really stands and how kept for end_replay().
+func show_replay(pose: Transform3D, wheels: float, steer: float, stopping: bool) -> void:
 	if not replaying:
 		replaying = true
-		_live_pose = global_transform
+		_live = [global_transform, actual_speed, steering, braking]
 	global_transform = pose
+	actual_speed = wheels
+	steering = steer
+	braking = stopping
 
 
 func end_replay() -> void:
 	if replaying:
 		replaying = false
-		global_transform = _live_pose
+		global_transform = _live[0]
+		actual_speed = _live[1]
+		steering = _live[2]
+		braking = _live[3]
 
 
+## The camera of the view at the wheel (C75): behind the van in third person, the cockpit's in first.
 func get_camera() -> Camera3D:
 	return _visual.chase_camera if view == "third" else _visual.driving_camera
 

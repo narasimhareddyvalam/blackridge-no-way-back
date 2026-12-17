@@ -126,7 +126,6 @@ func shots() -> Array:
 	var lying := _lying_at()
 	var stop := _stop()
 	var shelter := crossing.get_node("Shelter") as Node3D
-	var lens: Vector3 = crossing.call("camera_point")
 	var close: Array = crossing.call("camera_close_up")
 	var door := stop * Vector3(-1.4, 0.0, -1.2)
 	var face := door + Vector3.UP * 1.62
