@@ -42,7 +42,7 @@ var view: String = "third"
 var engine_on: bool = true
 var held: bool = false
 ## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
-## speed kept and its wheels straight, no input taken, no drag.
+## speed kept (no drag, no slope's pull) and its wheels straight, no input taken.
 var holding_line: bool = false
 var clock: float = CLOCK_START
 var scripted: bool = false
@@ -156,7 +156,7 @@ func _physics_process(delta: float) -> void:
 	elif not locked:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
 	var speed_limit := maximum_speed if gear > 0 else reverse_speed
-	var pull := slope_pull() * delta
+	var pull := 0.0 if holding_line else slope_pull() * delta
 	if braking:
 		speed = move_toward(speed + pull, 0.0,
 			(LOCKED_GRIP if locked else brake_deceleration) * delta)

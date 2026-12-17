@@ -162,6 +162,12 @@ const GLASS_DAMAGE := 20.0
 const GONE_AFTER := 12.0
 const LAYBY_SAMPLE := 404
 const LAYBY_OFF := 4.0
+## Going dark's moment (spec §6.2 step 17; rework Plan E part 2): a chasing SUV within DARK_NEAR
+## of the van stopped dark on the lay-by, most of LAYBY_OFF off the road's middle and within
+## LAYBY_LONG of its sample along the road; its length, seconds.
+const DARK_NEAR := 30.0
+const LAYBY_LONG := 15.0
+const DARK_MOMENT := 2.5
 const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
@@ -997,6 +1003,45 @@ func _spin_shot(suv: Node3D) -> Dictionary:
 		"to": _view(eye, at + Vector3.UP * 0.5)}
 
 
+## A chasing SUV within DARK_NEAR as the van stands stopped and dark on the viewpoint's lay-by, out
+## of its lane (going dark's moment, spec §6.2), else null.
+func _passing_the_dark() -> Node3D:
+	if not bool(vehicle.get("occupied")) or bool(vehicle.get("headlights_on")) \
+			or absf(float(vehicle.get("speed"))) >= STOPPED or not _on_the_layby():
+		return null
+	for chaser in pursuers:
+		if is_instance_valid(chaser) and not bool(chaser.get("out")):
+			var suv := chaser.get("suv") as Node3D
+			if is_instance_valid(suv) and suv.global_position.distance_to(
+					vehicle.global_position) < DARK_NEAR:
+				return suv
+	return null
+
+
+## Whether the van stands on the viewpoint's lay-by, off the road's middle by most of LAYBY_OFF.
+func _on_the_layby() -> bool:
+	if road == null:
+		return false
+	var points: PackedVector3Array = road.points
+	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
+	var off := vehicle.global_position - points[LAYBY_SAMPLE]
+	return absf(off.dot(down.z)) < LAYBY_LONG and -off.dot(down.x) > LAYBY_OFF - 1.0
+
+
+## "The camera drops low outside the dark van as the beams sweep over it" (spec §6.2): ahead of the
+## van down the road, from eye height to just over the ground, looking back past it to the SUV's
+## lamps coming down.
+func _dark_shot(suv: Node3D) -> Dictionary:
+	var points: PackedVector3Array = road.points
+	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
+	var at := vehicle.global_position
+	var look := at.lerp(suv.global_position, 0.35) + Vector3.UP * 1.0
+	var high := at - down.z * 7.0 - down.x * 1.0 + Vector3.UP * 1.6
+	var low := at - down.z * 6.0 - down.x * 1.0 + Vector3.UP * 0.4
+	return {"name": "the_dark", "seconds": DARK_MOMENT, "fov": Vector2(54.0, 58.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _view(high, look), "to": _view(low, look)}
+
+
 func _view(eye: Vector3, at: Vector3) -> Transform3D:
 	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
@@ -1243,6 +1288,10 @@ func _follow_chase(delta: float) -> void:
 	if not _moments.has("spin") and is_instance_valid(lead) and bool(lead.call("spinning")) \
 			and bool(vehicle.call("clear_ahead", SPIN_MOMENT)):
 		_moment("spin", _spin_shot(lead.get("suv") as Node3D))
+	if not _moments.has("dark"):
+		var passing := _passing_the_dark()
+		if passing != null:
+			_moment("dark", _dark_shot(passing))
 	if _dark:
 		_lost_for += delta
 		if _lost_for >= GONE_AFTER:

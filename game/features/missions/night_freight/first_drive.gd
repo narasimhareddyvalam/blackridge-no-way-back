@@ -68,6 +68,13 @@ const LOCK_PAST := 5
 const STEP_HORIZON := 1.9
 const LOCK_LOOK := 6
 const REACTION := 0.5
+## The viewpoint's moment (spec §6.1 step 4; rework Plan E part 2): the van stopped within
+## VIEWPOINT_NEAR of the viewpoint (TARGETS[1]); where the valley and its town lie from there (as
+## Mission 4's reconciliation looks); its length, seconds.
+const VIEWPOINT_NEAR := 15.0
+const VIEWPOINT_STOPPED := 0.3
+const VALLEY := Vector3(200.0, 8.0, 90.0)
+const VALLEY_MOMENT := 3.0
 
 var vehicle: CharacterBody3D
 var road: RefCounted
@@ -75,6 +82,10 @@ var crossing: Node3D
 var oncoming: Node3D
 var pedestrian: Node3D
 var fleeing: bool = false
+## The app's (rework Plan E): plays a moment inside play, a one-shot shot (spec §7.4).
+var play_moment: Callable
+## The moments played since this load, each once.
+var _moments := {}
 var checkpoint_path: String = ""
 var playable_area := Rect2()
 var progress_read: SaveFile.Read = SaveFile.Read.OFF
@@ -99,6 +110,7 @@ func _ready() -> void:
 
 func configure(van: CharacterBody3D) -> void:
 	vehicle = van
+	_moments.clear()
 	_load_checkpoint()
 	vehicle.recover(recovery_pose)
 	vehicle.foot_on_brake = fleeing
@@ -121,6 +133,9 @@ func _process(delta: float) -> void:
 	if stage == ENCOUNTER_STAGE and not _encounter_done and road != null and crossing != null \
 			and not phone_call.active and _entering_encounter():
 		_send_oncoming()
+	if not _moments.has("valley") and stage <= 2 and absf(vehicle.speed) < VIEWPOINT_STOPPED \
+			and at.distance_to(Vector2(TARGETS[1].x, TARGETS[1].z)) < VIEWPOINT_NEAR:
+		_moment("valley", _valley_shot())
 	if at.distance_to(Vector2(target.x, target.z)) > (5.0 if stage == 4 else 13.0):
 		return
 	if stage == 4:
@@ -160,6 +175,30 @@ func _physics_process(delta: float) -> void:
 				vehicle.global_position + Vector3.UP * 0.1)
 			_save_checkpoint(false)
 			_update_objective()
+
+
+## A moment (spec §7.4), once since this load.
+func _moment(key: String, shot: Dictionary) -> void:
+	if _moments.has(key) or not play_moment.is_valid():
+		return
+	_moments[key] = true
+	play_moment.call(shot)
+
+
+## "The camera swings out over the valley, showing the road down to the depot" (spec §6.1): from
+## beside the van on the valley's side, out and up over the slope, looking down the valley.
+func _valley_shot() -> Dictionary:
+	var at := vehicle.global_position
+	var out := Vector3(VALLEY.x - at.x, 0.0, VALLEY.z - at.z).normalized()
+	var near := at + out * 4.5 + Vector3.UP * 1.6
+	var far := at + out * 16.0 + Vector3.UP * 15.0
+	return {"name": "the_valley", "seconds": VALLEY_MOMENT, "fov": Vector2(48.0, 50.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _view(near, VALLEY + Vector3.UP * 20.0),
+		"to": _view(far, VALLEY)}
+
+
+func _view(eye: Vector3, at: Vector3) -> Transform3D:
+	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
 
 func _entering_encounter() -> bool:

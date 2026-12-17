@@ -253,6 +253,7 @@ func _ready() -> void:
 	run.play_moment = play_moment
 	run.moment_playing = func() -> bool: return _moment_on
 	cargo.play_moment = play_moment
+	route.play_moment = play_moment
 	run.cover_after_cutscene = func() -> void:
 		cutscene.connect("finished", func(_skipped: bool) -> void: hud.cover(),
 			CONNECT_ONE_SHOT)
