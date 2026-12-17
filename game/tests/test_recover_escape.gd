@@ -3,7 +3,9 @@ extends SceneTree
 ## Ethan in the van with its engine running while his keys hung on the board, and left the
 ## compound's gate open if it was letting him out. R in the escape is now the escape's retry, as
 ## being caught is: on foot in the drivers' room, the keys on the board, the van at door 3, the
-## gate shut. The guards are held still: the catch rules are test_escape.gd's.
+## gate shut. The guards are held still: the catch rules are test_escape.gd's. The drivers' room is
+## inside the east warehouse, and the warning comes once he has a coffee from the machine by its
+## window (rework Plan C part 2, spec §6.2 step 10).
 ## V1: after the warning, R stands him in the drivers' room, his keys still on the board.
 ## V2: keys taken, aboard, the gate opening for him: R brings him back to the room, the keys back
 ## on the board, the gate shut and no longer letting him out.
@@ -45,7 +47,10 @@ func _run() -> void:
 	await _walk_to(_cargo.get("KEY_HATCH"))
 	await _press("interact")
 	await _seconds(0.3)
-	await _walk_to(_cargo.get("DRIVERS_ROOM"))
+	var room: Vector3 = _cargo.get("DRIVERS_ROOM")
+	await _walk_to(Vector3(room.x, float(_cargo.get("ROOM_FLOOR")), room.z))
+	await _walk_to(_cargo.get("COFFEE"))
+	await _press("interact")
 	await _until(func() -> bool: return String(_hud.call("text_message")).contains("They saw you"),
 		25.0)
 	_hold_guards()
@@ -98,6 +103,11 @@ func _start() -> void:
 
 
 func _hold_guards() -> void:
+	var crew := _cargo.get("crew") as Node
+	if crew != null:
+		for man: Node in crew.get("men"):
+			man.set_physics_process(false)
+		crew.set_physics_process(false)
 	var escape := _cargo.get("escape") as Node
 	if escape == null:
 		return
