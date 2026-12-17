@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: N4: as the first floodlight dies the moment plays (["the_floodlights"]); masts in frame 9 of 12, clear 12
+FAIL: N10: caught on foot (true) during the moment: back in the van (true), its camera current (false), no line held (true), no moment playing (true)
+FAIL: N8: in the van, the moment played (true); the men walked 0.00 m before it, moved 2.75 m over it; caught at 8.02 s of play (not before 10.80)
+PASS: N5: driven at the opening gate the moment plays (["the_gate"]), the van in its frame (true) and clear (true), its heading held (off 0.00°)
+FAIL: N7: turning out of door 3's bay at full lock, no gate moment (shots ["the_gate"], the van 45.9 m from the gate when it began)
+PASS: N6: as the first SUV spins at the gas station the moment plays (["the_spin"]), the SUV in its frame (true) and clear (true); the chase again, not replayed ([])
+FAIL: N9: the spin's shot, the van beside the SUV: its eye on the far side 1 of 2
+MOMENTS MISSIONS RESULT: 3/7 passed; 4 failed
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
