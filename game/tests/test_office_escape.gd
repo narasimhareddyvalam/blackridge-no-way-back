@@ -5,7 +5,8 @@ extends SceneTree
 ## O0 before the warning, from the drivers' room: the pallet's two men at work by it in their idle
 ##    clip, not frozen, none of the crew seeing Ethan nor hunting him.
 ## O1 E at the hatch hands the keys in: WAIT IN THE DRIVERS' ROOM; up the man door's stair, E opens
-##    the door, in, E at the machine by the window gets a coffee; the caption and the text come,
+##    the door, in, E at the machine by the window gets a coffee; the window's scene (Plan D part
+##    2) and the text come,
 ##    GET OUT OF THE DRIVERS' ROOM, and the pallet's two men walk to the room's door (within 4 s:
 ##    each first stands his patrol's pause, as at any point of his round).
 ## O4 still in the room when they reach its door: caught, and the escape again from the drivers'
@@ -152,12 +153,12 @@ func _check_wait_and_warning() -> void:
 		and inside and coffee_offered == "Get a coffee", ("O1: %s; E at the hatch, %s; up the man "
 		+ "door's stair E offered \"%s\", the door open (%s); in the room (%s), E at the machine "
 		+ "offered \"%s\"") % [first, asked, door_offered, opened, inside, coffee_offered])
-	var caption := ""
+	var director := _app.get("cutscene") as Node
+	var scene: Array = []
 	var waited := 0.0
 	while waited < 25.0 and String(_hud.call("text_message")).is_empty():
-		var said := String(_hud.call("subtitle"))
-		if said.contains("Rifles"):
-			caption = said
+		if scene.is_empty() and bool(director.get("playing")):
+			scene = director.call("shot_names")
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _seconds(0.2)
@@ -166,10 +167,11 @@ func _check_wait_and_warning() -> void:
 	var before := _door_gap(crew)
 	await _seconds(4.0)
 	var after := _door_gap(crew)
-	_check(caption.contains("Rifles") and text.contains("They saw you")
+	_check(scene.has("through_glass") and text.contains("They saw you")
 		and _objective() == "GET OUT OF THE DRIVERS' ROOM" and before - after > 1.5,
-		("O1: the caption (\"%s\"), the text (\"%s\"), %s, the pallet's two men coming to the "
-		+ "room's door (%.1f m off, then %.1f m)") % [caption, text, _objective(), before, after])
+		("O1: the window's scene (%s), the text (\"%s\"), %s, the pallet's two men coming to "
+		+ "the room's door (%.1f m off, then %.1f m)") % [scene, text, _objective(), before,
+		after])
 
 
 func _check_before_the_warning() -> void:
