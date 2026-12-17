@@ -211,6 +211,8 @@ var house: Node3D
 ## The app's: plays a scene's shots, and whether one is playing (rework Plan D part 2).
 var play_cutscene: Callable
 var cutscene_playing: Callable
+## The app's (rework Plan E part 1): plays a moment inside play (spec §7.4).
+var play_moment: Callable
 ## His pallet at door 3's bay: closed, from the keys handed in (the crew at work by it), then
 ## opened by the window's scene, until door 3 is reset.
 var closed_pallet: Node3D

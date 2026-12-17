@@ -31,6 +31,8 @@ const VIEWPOINT_NEAR := 40.0
 const STUCK_HINT := 3.0
 const BOARD_SPOT := Vector3(-2.02, 0.0, -0.51)
 const BOARD_RANGE := 4.5
+## How long a moment waits for a page he is reading to be closed (rework Plan E part 1).
+const MOMENT_WAIT := 20.0
 ## EnterVan's frame rate (ethan.glb.import); the boarding moments are its phase table's frames
 ## (CHANGE-BRIEF.md §4).
 const CLIP_FPS := 30.0
@@ -246,6 +248,8 @@ func _ready() -> void:
 		hud.clear_subtitle()
 		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
+	run.play_moment = play_moment
+	cargo.play_moment = play_moment
 	run.cover_after_cutscene = func() -> void:
 		cutscene.connect("finished", func(_skipped: bool) -> void: hud.cover(),
 			CONNECT_ONE_SHOT)
@@ -940,8 +944,17 @@ func _stand_ethan(at: Vector3, toward: Vector3) -> void:
 
 ## A moment inside play (spec §7.4, rework Plan E part 1): one short shot through the director; at
 ## the wheel the van holds its line for it, and control is back the moment it ends (played or
-## skipped); never over another scene, the ending, or a session's reset.
+## skipped); never over another scene, the ending, or a session's reset. Over a page he is reading
+## (the decoy's second boot), it waits until the page is closed, MOMENT_WAIT at most, so the E that
+## closes the page doesn't skip it.
 func play_moment(shot: Dictionary) -> void:
+	var token := _ending_token
+	var waited := 0.0
+	while hud.document_visible() and waited < MOMENT_WAIT:
+		await get_tree().process_frame
+		waited += get_process_delta_time()
+	if token != _ending_token or hud.document_visible():
+		return
 	if cutscene == null or bool(cutscene.get("playing")) or _ending or _ended:
 		return
 	van.holding_line = van.occupied

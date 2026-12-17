@@ -241,6 +241,10 @@ var waterfront: Node3D
 var ambush: Node
 ## The app's cutscene director: playing shots, and whether it is (the ambush's cutscene).
 var play_cutscene: Callable
+## The app's (rework Plan E part 1): plays a moment inside play, a one-shot shot (spec §7.4).
+var play_moment: Callable
+## The moments played since this load, each once (a retry doesn't replay them).
+var _moments := {}
 ## The app's: keeps the screen black when the next scene ends (the hangar office's fade, so no frame
 ## of play shows before he is at the wheel).
 var cover_after_cutscene: Callable
@@ -334,6 +338,7 @@ static func start_progress() -> ConfigFile:
 
 
 func configure(van: CharacterBody3D, config: ConfigFile) -> void:
+	_moments = {}
 	vehicle = van
 	_free_adrians_suv()
 	stage = config.get_value("run", "stage")
@@ -1007,6 +1012,9 @@ func _start_race() -> void:
 ## Each tick of the race: any of the van's body (its corners, sides, front and back) within the
 ## train's is a crash; the train halts there, before it can shove the van along the line.
 func _race_rules() -> void:
+	if not _moments.has("train") and train != null and port_line != null and float(train.get(
+			"front_along")) >= float(port_line.call("along_of", JUNCTION.x)):
+		_moment("train", _train_shot())
 	if train == null:
 		return
 	var ahead := -vehicle.global_basis.z
@@ -1119,8 +1127,42 @@ func _decoy() -> void:
 	roadblock.call("stand_down")
 	lines_due.emit(DECOY_LINES)
 	airfield.call("start_engine")
+	_moment("propeller", _propeller_shot())
 	text_received.emit("MAYA", MAYA_HANGAR)
 	_update_objective()
+
+
+## A moment (spec §7.4), once since this load.
+func _moment(key: String, shot: Dictionary) -> void:
+	if _moments.has(key) or not play_moment.is_valid():
+		return
+	_moments[key] = true
+	play_moment.call(shot)
+
+
+## "The barriers drop and the train thunders between you and the convoy" (spec §6.4): from the
+## coastal crossing's north side, low, looking south across it past the train to the convoy held at
+## the barriers.
+func _train_shot() -> Dictionary:
+	var crossing := Vector3(JUNCTION.x, 0.0, float(port_line.get("LINE_Z")))
+	var eye := crossing + Vector3(-3.2, 1.15, -7.0)
+	var at := crossing + Vector3(0.8, 1.6, 10.0)
+	return {"name": "the_train", "seconds": 2.5, "fov": Vector2(50.0, 46.0), "exposure": 1.3,
+		"gamma": 0.8, "from": _view(eye, at), "to": _view(eye + Vector3(0.3, 0.05, 0.4), at)}
+
+
+## "Across the flats, the plane's propeller spins up" (spec §6.4): a long lens from over the
+## convoy's cars, high enough to see over the airfield's fence, to the PC-12's nose.
+func _propeller_shot() -> Dictionary:
+	var plane := airfield.get("plane") as Node3D
+	var nose := plane.global_transform * Vector3(0.0, 2.0, -7.15)
+	var eye := ROADBLOCK_POSE.origin + Vector3(1.8, 4.8, -6.0)
+	return {"name": "the_propeller", "seconds": 2.5, "fov": Vector2(7.0, 6.0), "exposure": 1.3,
+		"gamma": 0.8, "from": _view(eye, nose + Vector3.UP * 0.4), "to": _view(eye, nose)}
+
+
+func _view(eye: Vector3, at: Vector3) -> Transform3D:
+	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
 
 ## Maya's call has ended (the app's): the race is his to begin.
