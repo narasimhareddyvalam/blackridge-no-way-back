@@ -1,5 +1,103 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, night (building under C77; C78's order): Plan C part 2, Mission 2's escape
+through the office block** (`docs/superpowers/plans/2026-12-17-rework-c2-the-office-block.md`):
+- **What a player gets (Mission 2 at door 3):**
+  - Docked at door 3: HAND IN YOUR KEYS at the hatch, as built.
+  - WAIT IN THE DRIVERS' ROOM: up the east warehouse's man door steps; E opens the door, which
+    swings shut on its closer behind him. Inside, a TV, a table and chairs, and the coffee machine
+    by the window, which looks onto door 3's bay. E gets a coffee.
+  - Six seconds later the caption (Plan D's window cutscene stands in until it is built) and the
+    text: GET OUT OF THE DRIVERS' ROOM. The pallet's two men walk to the room's door, about 10 s.
+    Still in the room when the first gets there, he is caught.
+  - GET UPSTAIRS TO THE OFFICE: through the racking and up the open steel stair along the office
+    block's north face. Crouch and takedowns from behind are the app's, as built.
+  - Vale's crew are four armed men who shoot on sight after the meter's glance. Ethan is unarmed;
+    the crew's encounter alone changes his health. One man walks the racking's aisles and one the
+    corridor upstairs; the corridor man sees him on the stair's top and its landing through the
+    corridor's windows.
+  - TAKE YOUR KEYS: E at the key cabinet in the manager's office.
+  - GET DOWN TO YOUR VAN: E opens the fire door. Down the fire escape's two flights to the yard,
+    where the yard's patrols (Assignment 9's, unchanged) still catch him. Then round to door 3 and
+    board; DRIVE OUT as built.
+  - Caught (shot down, at the room's door, or by a yard patrol): the escape begins again from the
+    drivers' room, the keys back in the cabinet and the fire door shut.
+  - Inside the warehouse the van can't be boarded through the dock's wall, and the marker points
+    to the stair.
+- **Built** (ade2c80 plan; e0e729f..5999ae7; follow-up d19445a; fix pass 091d39d), each test
+  seen failing first (`logs/a10/office/red`, `red-idle`, `fix/red`):
+  - `office_block.gd` (new, inside the east warehouse): the drivers' room, the two-floor block
+    (corridor, manager's office, break room), the stair, double rows of the shed's racking parts,
+    and the fire escape.
+    - Every stair is 0.2 m risers and 0.28 m treads with a hidden incline, given to Ethan's feet.
+    - `warehouse.gd`: the man door swings open, the fire door's opening is cut in the west wall,
+      and the stand-in rack ends are gone.
+  - `crew.gd` (new): the four men in their own encounter.
+    - They stand by, ticking but blind to Ethan, until the warning, then hunt him.
+    - They walk a navigation mesh baked at runtime from the warehouse's solid parts, the stair
+      included, through a new optional `walker` on `armed_guard.gd`. It is empty for every other
+      mission's men, and the tree is unchanged.
+  - The new tests: `test_office_block` 8/8, `test_office_escape` 13/13, `test_crew_walk` 4/4.
+  - Re-pins the design requires, each in its own commit: `test_no_swap` W10 and W11 (15a7931,
+    48ac2ed) and `test_recover_escape` (de3ec91).
+- **The final review** (a fresh Opus reviewer) said "with fixes": no critical, three important.
+  I raised one minor to important. One fix pass (091d39d), each fix seen failing first:
+  - a man who lost Ethan where he couldn't reach (the fire escape) ran on the spot forever;
+  - boarding the van through door 3's wall from inside skipped the fire escape and the yard;
+  - the keys were offered through the corridor's wall;
+  - a knocked-out man still caught Ethan at the room's door.
+- **Results after the pass:**
+  - every suite at 091d39d: 151 runs, all exit 0 with 0 failures (`logs/a10/office/fix/suites`);
+  - the art check and the sound-loop check: 0 failures each;
+  - the playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/office/fix/playthrough/playthrough.md`).
+- **Deferred minors (in the C2 ledger):**
+  - "Open the door" at the transfer shed at stage 3 would open the compound's man door;
+  - the crew keeps ticking if Mission 2 is left mid-escape, as the yard's patrols do;
+  - a "fired already connected" engine error when two encounters run at once (not in play);
+  - the plan's and CLAUDE.md's "escape.gd alone emits caught": crew.gd has its own caught; the
+    author may amend the rule;
+  - the navigation bake runs synchronously at docking, and the block's boxes aren't shared
+    meshes (about 230 draws): price both in the GPU run;
+  - the man door's stair isn't given to Ethan's feet;
+  - before the warning he can wander the floor among a crew that ignores him (the author's call);
+  - the doorway catch isn't tested; a few lines of 100-101 columns.
+- **Rulings (all in the C2 ledger):**
+  - the drivers' room's window is in its east wall (onto door 3's bay) and its door is in its
+    south wall;
+  - the stair rises east from x 238.6;
+  - the racks are 20 ft frames;
+  - the fire escape is two flights with a 1.5 m landing (IBC 1011.8);
+  - E opens the man door and the fire door, and the man door closes behind him;
+  - the coffee step comes from spec step 10;
+  - the crew counts among the guards in play only from the warning;
+  - `_begin_escape()` stays the yard's patrols only (Assignment 9's tests call it);
+  - `DRIVERS_ROOM`'s y is 0.8, under the room's ceiling, for the app's ground ray;
+  - test_no_swap W13 needed no re-pin.
+- **The next run may rely on:**
+  - `office_block.gd`'s constants (`DRIVERS_ROOM`, `ROOM_DOOR`, `ROOM_WINDOW`, `STAIR_FOOT`,
+    `UPPER`, `KEY_CABINET`, `FIRE_DOOR`, `FIRE_FOOT`, `FIRE_OPENING`), `in_drivers_room`,
+    `stairs`, `open_fire_door`, `near_fire_door`, `reset`;
+  - `warehouse.gd`'s `open_man_door`, `close_man_door`, `shut_man_door`, `near_man_door`,
+    `west_door`;
+  - `crew.gd`'s `setup`, `reset`, `stand_by`, `begin`, `come_for_him`, `hunting`, `hide`, `men`,
+    `fight`, `caught`;
+  - the mission's `fight()`, `boarding_blocked`, `MAN_DOOR`, `COFFEE`, `ROOM_FLOOR`,
+    `ROOM_WAY_OUT`;
+  - `armed_guard.gd`'s `walker`.
+- **Unverified (the author's look and play):**
+  - the building's look (walls, racking, stair, fire escape, furniture);
+  - how the escape feels: the men's timing, the corridor man's view, crouch and takedowns
+    indoors;
+  - whether the window shows the pallet well enough before Plan D's cutscene replaces the
+    caption.
+- **Next:**
+  - Plan D part 2: "M2 the window" (8 s, replacing the caption) and "M4 the hangar office" (20 s;
+    its minder needs a character);
+  - then Plan E (life, moments; dawn and the epilogue drive need the author's OK);
+  - then F: the GPU price run on power, which also takes the navigation bake and the block's draw
+    count, plus every suite and the author's playthrough.
+
 **Continued 2026-12-17, night (building under C77; C78's order): Plan C part 3b, Adrian's SUV, and
 Plan C part 4, Mission 4's intercept** (`docs/superpowers/plans/2026-12-16-rework-c3b-adrians-suv.md`,
 `docs/superpowers/plans/2026-12-16-rework-c4-the-intercept.md`):
