@@ -564,8 +564,12 @@ func _credits_text() -> String:
 	_section(lines, "THE MEN AT THE HARBOUR", "\"guard\" by bumstrum, licensed CC BY 4.0: the men "
 		+ "waiting at berth 2 and at the airfield, and their pistols, given the walk, run, idle "
 		+ "and fall of Ethan's own Mixamo clips.")
-	_section(lines, "THE FAMILY HOME", "\"Suburban House V2\" by strielecki, licensed CC BY 4.0: "
-		+ "the house six months later.")
+	_section(lines, "THE FAMILY HOME", "\"Suburban House V2\" and \"Suburban House\" by "
+		+ "strielecki, \"Suburban House\" by mbuannoart, \"Home US Mailbox\" by glowbox3d, "
+		+ "\"wheelie bin game asset\" by sameegh779 and \"Kid's Scooter\" by pamruta, licensed CC "
+		+ "BY 4.0: the house six months later, its neighbours, its mailbox, its bins and Lily's "
+		+ "scooter, each reduced for the game. The street's poles, hydrant, plants and garden "
+		+ "things are from Poly Haven, released CC0 by its artists.")
 	_section(lines, "THE DEER ON THE HILL ROAD", "\"Realistic Animated Doe 3D Model\" by "
 		+ "WildMesh 3D (Sketchfab: WildMesh_3D), licensed CC BY 4.0: the doe that steps into the "
 		+ "van's lights, scaled to a white-tailed doe's height, with twelve of her own clips.")

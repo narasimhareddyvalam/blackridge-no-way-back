@@ -41,6 +41,7 @@ const CONCRETE = preload("res://features/environments/depot_yard/polyhaven/textu
 	+ "concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg")
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
+const HomeDressing = preload("home_dressing.gd")
 ## The watcher's shoulders as he sits, and his arms raised to hold the phone before his face.
 const SEATED_SHOULDERS := 1.12
 const PHONE_UP := 0.22
@@ -329,6 +330,12 @@ func _lay_out() -> void:
 	_engine.stream = ENGINE
 	_engine.volume_db = -18.0
 	add_child(_engine)
+	var dressing := HomeDressing.new()
+	dressing.name = "Dressing"
+	world.add_child(dressing)
+	dressing.build({"street_z": STREET_Z, "street_wide": STREET_WIDE, "drive_x": DRIVE_X,
+		"porch": PORCH, "concrete": concrete, "tree": _tree,
+		"trees": {"cedar": CEDAR, "alder": ALDER, "fir": FIR, "hemlock": HEMLOCK}})
 
 
 ## One tree: its file's first full mesh only (each holds a far stand-in, and the fir and alder
