@@ -461,6 +461,11 @@ func _propeller() -> void:
 	_whine.position = PROP_AT
 
 
+## Where the PC-12's propeller turns, in the world (its moment's shot aims there).
+func nose() -> Vector3:
+	return _prop.global_position
+
+
 ## The PC-12's engine started: its propeller turning up over SPIN_UP (`at_once`: already turning),
 ## its whine rising.
 func start_engine(at_once := false) -> void:

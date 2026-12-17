@@ -1175,8 +1175,7 @@ func _train_shot() -> Dictionary:
 ## "Across the flats, the plane's propeller spins up" (spec §6.4): a long lens from over the
 ## convoy's cars, high enough to see over the airfield's fence, to the PC-12's nose.
 func _propeller_shot() -> Dictionary:
-	var plane := airfield.get("plane") as Node3D
-	var nose := plane.global_transform * Vector3(0.0, 2.0, -7.15)
+	var nose: Vector3 = airfield.call("nose")
 	var eye := ROADBLOCK_POSE.origin + Vector3(1.8, 4.8, -6.0)
 	return {"name": "the_propeller", "seconds": 2.5, "fov": Vector2(7.0, 6.0), "exposure": 1.3,
 		"gamma": 0.8, "from": _view(eye, nose + Vector3.UP * 0.4), "to": _view(eye, nose)}

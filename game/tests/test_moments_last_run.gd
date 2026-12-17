@@ -196,8 +196,7 @@ func _check_propeller() -> void:
 			if names == ["the_propeller"]:
 				var shot: Dictionary = (_director.get("_shots") as Array)[0]
 				var field := _run_mission.get("airfield") as Node
-				var plane := field.get("plane") as Node3D
-				var nose := plane.global_transform * Vector3(0.0, 2.0, -7.15)
+				var nose: Vector3 = field.call("nose")
 				framed = _in_frame(shot["from"], shot["fov"].x, nose)
 				var query := PhysicsRayQueryParameters3D.create((shot["from"] as Transform3D).origin,
 					nose, 1, [_van.get_rid()])
