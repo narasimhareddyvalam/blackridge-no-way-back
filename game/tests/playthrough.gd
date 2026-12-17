@@ -276,14 +276,56 @@ func _step() -> void:
 			_park(Transform3D(Basis(Vector3.UP, PI / 2.0), meet + Vector3(-7.0, 0.1, 0.0)),
 				"by Maya at the viewpoint")
 			await _wait(3.0)
-		"INTERCEPT THE CONVOY":
+		"ANSWER MAYA":
 			await _in_van()
-			var junction: Vector3 = _run.get("JUNCTION")
-			_park(Transform3D(Basis(Vector3.UP, -PI / 2.0), junction + Vector3(-20.0, 0.1, 0.0)),
-				"at the coastal road's junction")
+			await _press("answer_call")
+			await _wait(3.0)
+		"CUT THEM OFF":
+			await _in_van()
+			Input.action_release("handbrake")
+			if String(_run.get("story")) == "race":
+				_park(Transform3D(Basis.IDENTITY, Vector3(787.5, 0.1, -22.0)),
+					"through the back lots and over the port line ahead of the train")
+			else:
+				var junction: Vector3 = _run.get("JUNCTION")
+				_park(Transform3D(Basis(Vector3.UP, -PI / 2.0), junction + Vector3(-20.0, 0.1,
+					0.0)), "to the junction, the back lots ahead")
+			await _wait(1.5)
+		"BLOCK THE ROAD":
+			await _in_van()
+			_park(Transform3D(Basis(Vector3.UP, PI), Vector3(724.35, 0.1, -85.0)),
+				"backed into the roadworks' one-lane chute, facing the way they'll come")
+			_van.headlights_on = false
+			_van.high_beams = false
+			_note("BOT: switches the van's lights off")
 			await _wait(2.0)
-		"TAIL THE CONVOY":
-			await _tail()
+		"WAIT":
+			await _wait(2.0)
+		"BLIND THEM":
+			_van.headlights_on = true
+			_van.high_beams = true
+			_note("BOT: high beams on as they climb out")
+			await _wait(0.5)
+			await _on_foot()
+		"FIGHT":
+			_hold_men("the convoy's men, so the bot gets through (their aim is untested here)")
+			var man := _first_up((_run.get("roadblock") as Node).get("fight"), true)
+			if man != null:
+				await _stand(man.global_position + man.global_basis.z, "behind one of the men")
+				await _press("interact")
+				await _wait(2.0)
+		"SEARCH THE CARS":
+			var cars: Array = (_run.get("convoy") as Node).get("suvs")
+			var roadblock := _run.get("roadblock") as Node
+			for car: Node3D in cars:
+				var boot := car.global_transform * Vector3(0.0, 0.0, 3.85)
+				if int(roadblock.call("car_at", boot)) >= 0:
+					await _stand(boot, "at the car's boot")
+					await _press("interact")
+					await _wait(2.0)
+					await _press("interact")
+					await _wait(0.5)
+					break
 		"THE SERVICE GATE":
 			await _in_van()
 			var gate: Vector3 = (_run.get("airfield") as Node).get("service_gate")
@@ -291,12 +333,6 @@ func _step() -> void:
 			await _wait(1.0)
 			await _press("interact")
 			await _wait(1.0)
-		"MAYA":
-			await _on_foot()
-			var maya := _run.get("maya") as Node3D
-			await _stand(maya.global_position + maya.global_basis.z * 1.4, "by Maya")
-			await _press("interact")
-			await _wait(16.0)
 		"GET INTO THE HANGAR":
 			_hold_men("the hangar's men, so the bot walks past them")
 			await _stand((_run.get("airfield") as Node).get("office_door"), "at the office door")
@@ -453,22 +489,6 @@ func _standoff() -> void:
 	await _wait(3.0)
 
 
-## The tail: the van kept 60 m behind the convoy's last car until it is through the airfield's gate.
-func _tail() -> void:
-	_note("BOT: keeps the van 60 m behind the convoy (placed each frame)")
-	Input.action_release("handbrake")
-	var convoy := _run.get("convoy") as Node
-	var waited := 0.0
-	while not bool(convoy.get("inside")) and waited < 120.0:
-		var tail := (convoy.get("suvs") as Array)[1] as Node3D
-		var back := -tail.global_basis.z
-		_van.call("recover", Transform3D(tail.global_basis, tail.global_position - back * 60.0
-			+ Vector3.UP * 0.1))
-		await _wait(1.0 / 60.0)
-		waited += 1.0 / 60.0
-	await _wait(2.0)
-
-
 ## Every frame: what the screen shows (a label hidden behind a cutscene or the title is not, nor
 ## the HUD's heading and objective under a black screen), written down when it changes; a line
 ## that first shows while the screen is black is marked UNDER BLACK, as the player can't read it
@@ -606,6 +626,9 @@ func _hold_men(which: String) -> void:
 		groups.append(ambush.get("fight"))
 	if _run.get("encounter") != null:
 		groups.append(_run.get("encounter"))
+	var roadblock := _run.get("roadblock") as Node
+	if roadblock != null and roadblock.get("fight") != null:
+		groups.append(roadblock.get("fight"))
 	for group: Node in groups:
 		for man in group.get("guards"):
 			(man as Node).set_physics_process(false)
