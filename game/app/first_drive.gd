@@ -989,8 +989,11 @@ func _armed_on_foot() -> bool:
 	return fight != null and bool(fight.call("armed_on_foot"))
 
 
-## The fight Ethan is in, in Last Run: the wharf's while it runs, else the hangar's.
+## The fight Ethan is in: in Last Run the wharf's while it runs, else the hangar's; in Mission 2
+## Vale's crew's in the warehouse.
 func _fight() -> Node:
+	if _mission == cargo:
+		return cargo.call("fight") as Node
 	return run.call("fight") as Node if _mission == run else null
 
 
@@ -1329,6 +1332,10 @@ func _all_guards() -> Array:
 	var roadblock := run.get("roadblock") as Node if run != null else null
 	if roadblock != null and roadblock.get("fight") != null:
 		all.append_array((roadblock.get("fight") as Node).get("guards"))
+	var crew := cargo.get("crew") as Node if cargo != null else null
+	var crew_fight := crew.get("fight") as Node if crew != null else null
+	if crew_fight != null and bool(crew_fight.get("running")):
+		all.append_array(crew_fight.get("guards"))
 	return all
 
 
@@ -1340,7 +1347,7 @@ func _mark_watchers() -> void:
 	if escape != null:
 		for guard: Node3D in escape.get("guards"):
 			marks.append([guard.global_position, float(guard.get("sight")) / Escape.CATCH_AFTER])
-	elif driver.active and not van.occupied:
+	if driver.active and not van.occupied:
 		for guard: Node3D in _guards_about():
 			if guard.has_method("can_be_taken_down"):
 				marks.append([guard.global_position, _suspicion_share(guard)])

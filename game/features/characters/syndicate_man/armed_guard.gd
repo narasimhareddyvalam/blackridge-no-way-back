@@ -23,6 +23,9 @@ extends Node3D
 ## the mission (`hangar_encounter.gd`) decides what his shots do to Ethan.
 ## Unaware, he can be taken down from behind (spec §9.2; `can_be_taken_down`, `taken_down`): he
 ## falls as when shot and lies there, knocked out, not killed.
+## Indoors the mission may give him a `walker` (rework Plan C part 2): he then goes where it says,
+## round what stands in his way and on the floor, and a point he can get no nearer to counts as
+## reached; what he decides is the tree's, as ever.
 
 signal fired_at(hit: bool, from: Vector3)
 
@@ -72,6 +75,8 @@ const BRANCHES := ["attack", "alert", "chase", "patrol"]
 const TAKEDOWN_REACH := 1.3
 const TAKEDOWN_BEHIND := deg_to_rad(120.0)
 const TAKEDOWN_UNSURE := 0.3
+## With a `walker`, how long he may get no nearer before the point counts as reached.
+const STALLED_AFTER := 0.6
 
 var model_path := MODEL.resource_path
 var start := Transform3D.IDENTITY
@@ -93,6 +98,11 @@ var knocked_out := false
 ## How far he sees: SIGHT, less in the dark (the mission's to set: Dead Freight's wharf, its
 ## floodlights out).
 var sight_reach := SIGHT
+## Where he steps next from where he stands toward a point, `step` metres along the floor, round
+## what stands in his way: func(from: Vector3, toward: Vector3, step: float) -> Vector3. Empty:
+## straight there, on the level.
+var walker: Callable
+var _stalled := 0.0
 var _leg := 0
 var _step := 1
 var _timer := 0.0
@@ -196,6 +206,7 @@ func reset() -> void:
 	_drawn = false
 	_unseen = 0.0
 	_searched = 0.0
+	_stalled = 0.0
 	shots_fired = 0
 	knocked_out = false
 	sight_reach = SIGHT
@@ -380,12 +391,13 @@ func _knows_where(_actor: Object, _now: Dictionary) -> bool:
 ## Runs to where Ethan was seen or heard, then turns slowly on the spot for SEARCH seconds.
 func _hunt(_actor: Object, now: Dictionary) -> int:
 	var delta := float(now["delta"])
-	if _flat_to(last_known) > 1.0:
+	if _flat_to(last_known) > 1.0 and _stalled < STALLED_AFTER:
 		_move_toward(last_known, RUN_SPEED, delta)
 		_play("Run", RUN_SPEED / RUN_CLIP)
 		_searched = 0.0
 		return BT.RUNNING
 	_play("Idle")
+	_stalled = 0.0
 	_searched += delta
 	_yaw += delta * 0.8
 	rotation.y = _yaw
@@ -413,7 +425,8 @@ func _walk(_actor: Object, now: Dictionary) -> int:
 		_play("Idle")
 		return BT.RUNNING
 	var point := route[_leg]
-	if _flat_to(point) < 0.3:
+	if _flat_to(point) < 0.3 or _stalled >= STALLED_AFTER:
+		_stalled = 0.0
 		return BT.SUCCESS
 	_move_toward(point, WALK_SPEED, float(now["delta"]))
 	_play("Walk", WALK_SPEED / WALK_CLIP)
@@ -446,6 +459,13 @@ func _fire() -> void:
 
 
 func _move_toward(point: Vector3, speed: float, delta: float) -> void:
+	if walker.is_valid():
+		var next: Vector3 = walker.call(global_position, point, speed * delta)
+		var gone := _flat_to(next)
+		_stalled = _stalled + delta if gone < speed * delta * 0.1 else 0.0
+		_turn_toward(next if gone > 0.001 else point, delta)
+		global_position = next
+		return
 	_turn_toward(point, delta)
 	var to := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
 	global_position += to.normalized() * minf(speed * delta, to.length())

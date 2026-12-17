@@ -17,6 +17,7 @@ signal drive_completed
 signal chase_down
 
 const Escape = preload("escape.gd")
+const Crew = preload("crew.gd")
 const LastRun = preload("res://features/missions/last_run/last_run.gd")
 
 const MISSION := "the_wrong_cargo"
@@ -102,16 +103,27 @@ const SHELTER_NEAR := 12.0
 const POSTER := "MISSING\n\nHAVE YOU SEEN HIM?\n\nLast seen Thursday night\nnear the bus shelter " \
 	+ "on the Hill Road.\n\nHe takes the night bus home.\nHe is someone's son.\n\nPlease call " \
 	+ "(360) 555-0172\n- his father"
-## Door 3, on foot (C73), a stand-in for the office block (Plan C): the dock office's hatch beside
-## door 3, where drivers hand in their keys; the drivers' room, through the west warehouse's man
-## door, where he waits; the key board in the office, through the east warehouse's man door, which
-## the patrols come out of. The caption stands in for Plan D's cutscene at the window. Words are
-## drafts for the author (C03).
+## Door 3, on foot (C73; spec §6.2 steps 9-14, rework Plan C part 2): the dock office's hatch
+## beside door 3, where drivers hand in their keys; the drivers' room in the east warehouse
+## (`office_block.gd`), through its man door, where he gets a coffee from the machine by the window
+## and waits; seen, out of it before Vale's crew (`crew.gd`) reach its door, up through the racking
+## to the office floor, his keys from the key cabinet in the manager's office, down the fire escape
+## to his van; the yard's patrols (`escape.gd`) outside. The caption stands in for Plan D's
+## cutscene at the window. DRIVERS_ROOM is the room's middle, its height under the room's ceiling
+## (the app looks for the floor from 3 m over it); KEY_BOARD the key cabinet. Words are drafts for
+## the author (C03).
 const KEY_HATCH := Vector3(245.0, 0.1, 132.6)
-const DRIVERS_ROOM := Vector3(135.6, 0.1, 124.7)
-const KEY_BOARD := Vector3(234.6, 0.1, 132.7)
+const DRIVERS_ROOM := Vector3(235.4, 0.8, 128.6)
+const ROOM_FLOOR := 1.22
+const KEY_BOARD := Vector3(234.0, 4.62, 115.6)
+const MAN_DOOR := Vector3(234.6, 1.22, 132.2)
+const COFFEE := Vector3(237.3, 1.22, 127.67)
+const COFFEE_NEAR := 0.9
+const ROOM_WAY_OUT := Vector3(237.2, 1.22, 125.6)
+const OFFICE_FLOOR := Rect2(232.4, 108.6, 12.2, 10.2)
+const UPSTAIRS := 4.32
+const CLOSER_AFTER := 1.5
 const KEY_NEAR := 1.8
-const ROOM_NEAR := 2.5
 const WAIT_SECONDS := 6.0
 const CAPTION_SECONDS := 4.0
 const CAPTION: Array = [["", "Through the glass: your pallet opened. Rifles in the timber. A man "
@@ -188,6 +200,14 @@ var poster_read := false
 ## Door 3 on foot (C73): his keys handed in, the warning sent, his keys taken back; the gate's text.
 var keys_handed_in := false
 var keys_taken := false
+## Vale's crew in the east warehouse (`crew.gd`), its office block and the warehouse itself.
+var crew: Node
+var office: Node3D
+var house: Node3D
+var _coffee := false
+var _left_room := false
+var _upstairs := false
+var _closing := 0.0
 var _texted := false
 var _room_for := 0.0
 var _caption_left := -1.0
@@ -320,10 +340,18 @@ func objective_target() -> Vector3:
 		"HAND IN YOUR KEYS":
 			return KEY_HATCH + Vector3.UP * 1.2
 		"WAIT IN THE DRIVERS' ROOM":
-			return DRIVERS_ROOM + Vector3.UP * 1.2
+			if office == null or not bool(office.call("in_drivers_room", driver.global_position)):
+				return MAN_DOOR + Vector3.UP * 1.2
+			return COFFEE + Vector3(0.6, 1.2, 0.0) if not _coffee else Vector3.INF
+		"GET OUT OF THE DRIVERS' ROOM":
+			return ROOM_WAY_OUT + Vector3.UP * 1.2
+		"GET UPSTAIRS TO THE OFFICE":
+			return office.get("STAIR_FOOT") + Vector3.UP * 1.2 if office != null else Vector3.INF
 		"TAKE YOUR KEYS":
 			return KEY_BOARD + Vector3.UP * 1.2
-		"GET BACK TO YOUR VAN":
+		"GET DOWN TO YOUR VAN":
+			if office != null and driver.global_position.y > UPSTAIRS:
+				return (office.get("FIRE_DOOR") as Vector3) + Vector3.UP * 1.2
 			return vehicle.to_global(Vector3(-1.1, 1.2, -1.3))
 		"DRIVE OUT":
 			return Vector3(compound.GATE_X, 1.5, compound.GATE_Z)
@@ -347,8 +375,17 @@ func foot_action(at: Vector3) -> String:
 	if stage == 3:
 		if not keys_handed_in and at.distance_to(KEY_HATCH) < KEY_NEAR:
 			return "Hand in your keys"
+		if keys_handed_in and not _texted and house != null and not bool(house.get(
+				"man_door_open")) and bool(house.call("near_man_door", at)):
+			return "Open the door"
+		if keys_handed_in and not _texted and not _coffee and office != null \
+				and bool(office.call("in_drivers_room", at)) and at.distance_to(COFFEE) < COFFEE_NEAR:
+			return "Get a coffee"
 		if _texted and not keys_taken and at.distance_to(KEY_BOARD) < KEY_NEAR:
 			return "Take your keys"
+		if _texted and office != null and not bool(office.get("fire_door_open")) \
+				and bool(office.call("near_fire_door", at)):
+			return "Open the fire door"
 	var jack := _jack()
 	if jack != null and bool(jack.get("held")):
 		return jack.call("action", at)
@@ -402,8 +439,19 @@ func do_foot_action(at: Vector3) -> String:
 				"Push it in against the bulkhead first":
 			return action
 		"Open the door":
+			if stage == 3 and house != null:
+				house.call("open_man_door")
+				return "You pull the man door open."
 			(shed.get("side_door") as Node).call("open_door")
 			return "You push the side door open."
+		"Get a coffee":
+			_coffee = true
+			_room_for = 0.0
+			_update_objective()
+			return "You get a coffee from the machine and stand at the window with it."
+		"Open the fire door":
+			office.call("open_fire_door")
+			return "You push the bar. The fire door swings out onto the fire escape."
 		"Hold to lower the lift", "Hold to raise the lift":
 			_bay().call("operate_lift", driver)
 			return ""
@@ -437,7 +485,7 @@ func do_foot_action(at: Vector3) -> String:
 		"Take your keys":
 			keys_taken = true
 			_update_objective()
-			return "Your keys, on the board by the door."
+			return "Your keys, on their hook in the cabinet."
 	return ""
 
 
@@ -594,6 +642,33 @@ func _begin_escape() -> void:
 	escape.set("in_van_catch", false)
 
 
+## Vale's crew in the warehouse begin, or begin again: each man at his post, deciding; the pallet's
+## two coming for him at the drivers' room's door (the yard's patrols are `_begin_escape`'s).
+func _begin_crew() -> void:
+	_ensure_crew()
+	crew.call("reset")
+	crew.call("begin")
+	crew.call("come_for_him")
+
+
+## Vale's crew in the east warehouse, built once (its men and the way they walk).
+func _ensure_crew() -> void:
+	if crew != null or compound == null:
+		return
+	office = compound.get("office_block") as Node3D
+	house = compound.call("door_house") as Node3D
+	crew = Crew.new()
+	crew.name = "Crew"
+	add_child(crew)
+	crew.call("setup", driver, vehicle, house, office)
+	crew.connect("caught", func() -> void: escape_caught.emit())
+
+
+## The crew's fight while it is on, for the app's health meter.
+func fight() -> Node:
+	return crew.get("fight") as Node if crew != null else null
+
+
 ## The opening played (step 8): the save no longer asks for it, and Maya's call is to come.
 func opening_played() -> void:
 	opening_pending = false
@@ -666,6 +741,8 @@ func _drive_out() -> void:
 	if escape != null:
 		escape.queue_free()
 		escape = null
+	if crew != null:
+		crew.call("hide")
 	stage = 4
 	recovery_pose = OUTSIDE
 	var config := start_progress()
@@ -686,16 +763,27 @@ func _door_three() -> Array[String]:
 				"Get out (E) and take them to the dock office's hatch beside door 3."]
 		return ["HAND IN YOUR KEYS", "At the dock office's hatch beside door 3, as drivers do: E."]
 	if not _texted:
-		return ["WAIT IN THE DRIVERS' ROOM", "Through the door at the west warehouse's corner."]
+		if office == null or not bool(office.call("in_drivers_room", driver.global_position)):
+			return ["WAIT IN THE DRIVERS' ROOM", "Through the man door at the warehouse's west "
+				+ "corner: up its steps, E."]
+		if not _coffee:
+			return ["WAIT IN THE DRIVERS' ROOM", "Get a coffee from the machine by the window: E."]
+		return ["WAIT IN THE DRIVERS' ROOM", "Your coffee in hand, by the window."]
 	if not keys_taken:
-		return ["TAKE YOUR KEYS", "The board in the office, through the east warehouse's door. "
-			+ "Keep the trailers between you and the torches."]
+		if not _left_room:
+			return ["GET OUT OF THE DRIVERS' ROOM", "Before they reach the door."]
+		if not _upstairs:
+			return ["GET UPSTAIRS TO THE OFFICE", "Through the racking and up the stairs. Ctrl "
+				+ "crouches; E behind a man takes him down."]
+		return ["TAKE YOUR KEYS", "The key cabinet in the manager's office."]
 	if not occupied:
-		return ["GET BACK TO YOUR VAN", "Door 3."]
+		return ["GET DOWN TO YOUR VAN", "The fire escape, then door 3. Keep clear of the yard's "
+			+ "torches."]
 	return ["DRIVE OUT", "The gate's opening."]
 
 
-## Door 3 as he first finds it (C73): keys in his pocket, no warning, no patrols.
+## Door 3 as he first finds it (C73): keys in his pocket, no warning, no patrols; the man door and
+## the fire door shut; the crew at their posts, the pallet's two working at it.
 func _reset_door_three() -> void:
 	keys_handed_in = false
 	keys_taken = false
@@ -703,23 +791,58 @@ func _reset_door_three() -> void:
 	_room_for = 0.0
 	_caption_left = -1.0
 	_gate_texted = false
+	_coffee = false
+	_restart_inside()
+	if stage == 3:
+		_ensure_crew()
+	if crew != null:
+		crew.call("reset")
+		if stage == 3:
+			crew.call("show")
+
+
+## The escape's places inside as at its start: out of the room and upstairs not yet, the doors shut.
+func _restart_inside() -> void:
+	_left_room = false
+	_upstairs = false
+	_closing = 0.0
+	if compound != null and office == null:
+		office = compound.get("office_block") as Node3D
+		house = compound.call("door_house") as Node3D
+	if office != null:
+		office.call("reset")
+	if house != null:
+		house.call("shut_man_door")
 
 
 ## Door 3 as time passes (C73): the wait in the drivers' room, the caption, the warning and the
 ## patrols; with his keys back in the van, the gate opens; out of it, stage 4.
 func _follow_door_three(delta: float) -> void:
-	if keys_handed_in and not _texted and _caption_left < 0.0 and driver != null \
-			and driver.global_position.distance_to(DRIVERS_ROOM) < ROOM_NEAR:
+	var at := driver.global_position if driver != null else Vector3.INF
+	var inside := office != null and bool(office.call("in_drivers_room", at))
+	if inside and house != null and bool(house.get("man_door_open")):
+		_closing += delta
+		if _closing >= CLOSER_AFTER:
+			_closing = 0.0
+			house.call("close_man_door")
+	if keys_handed_in and not _texted and _coffee and _caption_left < 0.0 and inside:
 		_room_for += delta
 		if _room_for >= WAIT_SECONDS:
 			_caption_left = CAPTION_SECONDS
 			lines_due.emit(CAPTION)
+	if _texted and not keys_taken:
+		if not _left_room and not inside:
+			_left_room = true
+		if _left_room and not _upstairs and at.y > UPSTAIRS \
+				and OFFICE_FLOOR.has_point(Vector2(at.x, at.z)):
+			_upstairs = true
 	if _caption_left >= 0.0 and not _texted:
 		_caption_left -= delta
 		if _caption_left < 0.0:
 			_texted = true
 			text_received.emit(WARNING_SENDER, WARNING)
 			_begin_escape()
+			_begin_crew()
 			_update_objective()
 	if keys_taken and bool(vehicle.get("occupied")):
 		if not _gate_texted:
@@ -766,11 +889,13 @@ func recover() -> void:
 	if _texted:
 		keys_taken = false
 		_gate_texted = false
+		_restart_inside()
 		if compound != null:
 			compound.call("shut_now")
 		if escape != null:
 			escape.set("warned", true)
 			escape.set("in_van_catch", false)
+		_begin_crew()
 	else:
 		_reset_door_three()
 

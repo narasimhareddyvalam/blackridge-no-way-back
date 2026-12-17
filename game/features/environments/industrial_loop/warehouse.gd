@@ -133,6 +133,13 @@ func open_man_door() -> void:
 	set_physics_process(true)
 
 
+## The man door swinging shut on its closer.
+func close_man_door() -> void:
+	man_door_open = false
+	set_physics_process(true)
+
+
+## The man door shut at once, as it stands before the night.
 func shut_man_door() -> void:
 	man_door_open = false
 	_man_swing = 0.0
