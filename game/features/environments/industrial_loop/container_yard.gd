@@ -606,8 +606,9 @@ func _containers() -> void:
 
 ## Containers stacked elsewhere, as this yard's are (Mission 3's waterfront, #359): `stacks` holds
 ## [kind, the bottom box's place (its middle on the ground), how many high], each box painted as
-## this yard's, its marking strip and wear drawn from `seed`, each stack solid in `body`. Returns
-## the stacks' footprints.
+## this yard's (or in the paint an optional fourth element gives, as the wharf's white reefers),
+## its marking strip and wear drawn from `seed`, each stack solid in `body`. Returns the stacks'
+## footprints.
 func stack(parent: Node3D, body: StaticBody3D, stacks: Array, seed: int) -> Array[Rect2]:
 	var parts := PARTS.instantiate() as Node3D
 	var meshes := {}
@@ -630,6 +631,9 @@ func stack(parent: Node3D, body: StaticBody3D, stacks: Array, seed: int) -> Arra
 		for level in range(high):
 			var strip: Dictionary = strips[(count * 7 + seed) % strips.size()]
 			var livery: Array = (lines[int(strip["line"])] as Dictionary)["livery"]
+			if entry.size() > 3:
+				var paint: Color = entry[3]
+				livery = [paint.r, paint.g, paint.b]
 			var shade := 1.0 + wear.randf_range(-LIVERY_JITTER, LIVERY_JITTER)
 			var colour := Color(float(livery[0]) * shade, float(livery[1]) * shade,
 				float(livery[2]) * shade)

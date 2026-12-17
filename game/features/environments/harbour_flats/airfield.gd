@@ -16,6 +16,7 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Fence = preload("res://features/environments/industrial_loop/chain_link_fence.gd")
 const SlidingGate = preload("res://features/environments/industrial_loop/sliding_gate.gd")
 const PLANE = preload("art/pc12/pc12.glb")
+const RotatingBeacon = preload("rotating_beacon.gd")
 const WHINE = preload("res://features/audio/intercept/prop_whine.wav")
 ## The PC-12's propeller at its nose (its local -z, the model has none of its own: a disc, 2.67 m
 ## across, as a turning propeller shows at night), how long it takes to turn up, where its whine
@@ -37,6 +38,8 @@ const TAXI_WIDTH := 10.5
 const HANGAR_AT := Vector3(960.0, 0.0, -112.0)
 const HANGAR_SIZE := Vector3(32.0, 8.0, 26.0)
 const RIDGE := 1.8
+## The rotating beacon on the hangar ridge's south end, over the apron (rework Plan E part 3).
+const BEACON_AT := Vector3(960.0, 9.8, -122.0)
 const DOOR_OPENING := Vector2(22.0, 6.8)
 const BAY := 6.5
 const OFFICE_SIZE := Vector3(6.0, 3.0, 4.5)
@@ -108,11 +111,21 @@ func build(asphalt: Material, slab: Material, cladding: Material, metal: Materia
 	_apron_and_taxiway(asphalt)
 	_windsock(metal)
 	_hangar(slab, cladding, metal)
+	_rotating_beacon(metal)
 	_office(cladding)
 	_apron_lights(metal)
 	_plane()
 	_fence(concrete, metal)
 	_access(asphalt, lamp_post)
+
+
+## The aerodrome's rotating beacon on the hangar's ridge (spec §9.4).
+func _rotating_beacon(metal: Material) -> void:
+	var beacon := RotatingBeacon.new()
+	beacon.name = "RotatingBeacon"
+	add_child(beacon)
+	beacon.global_position = to_global(BEACON_AT)
+	beacon.call("build", metal)
 
 
 func inside(at: Vector3) -> bool:

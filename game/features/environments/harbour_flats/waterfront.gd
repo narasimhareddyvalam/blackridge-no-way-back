@@ -29,6 +29,19 @@ const BERTH := Vector3(992.0, 0.0, 232.0)
 ## far out over the harbour, every 70-110 s.
 const REEFERS := Vector3(964.6, 0.0, 178.3)
 const REEFER_HUM_DB := -18.0
+## The reefers (40 ft high cubes, white, turned with their machinery ends east to the plug posts):
+## how many in the row, its pitch, their box, and each machinery unit's parts. The switched-off
+## cameras: on the gatehouse's corner and on the south-east mast, aimed at the gate and the berth.
+const REEFER_COUNT := 4
+const REEFER_PITCH := 2.84
+const REEFER_BOX := Vector3(12.192, 2.896, 2.438)
+const REEFER_WHITE := Color(0.86, 0.87, 0.85)
+const UNIT_SIZE := Vector3(0.05, 2.7, 2.3)
+const PLUG_OUT := 1.9
+const DISPLAY_GREEN := Color(0.25, 1.0, 0.4)
+const CAMERAS: Array = [[Vector3(836.95, 2.45, 193.85), Vector3(840.0, 0.0, 200.0)],
+	[Vector3(985.0, 6.0, 180.35), Vector3(992.0, 0.0, 232.0)]]
+const MACHINE_RANGE := 140.0
 const FOGHORN := Vector3(1400.0, 3.0, 232.0)
 const FOGHORN_DB := -4.0
 const BERTH_SIZE := Vector2(3.4, 8.0)
@@ -84,6 +97,8 @@ func build(slab: Material, asphalt: Material, concrete: Material, metal: Materia
 	_fence()
 	_gatehouse(concrete, metal)
 	_containers(yard)
+	_reefers(yard, metal)
+	_cameras(metal)
 	_crane()
 	_masts(metal, rain)
 	_quay_edge(metal)
@@ -92,6 +107,103 @@ func build(slab: Material, asphalt: Material, concrete: Material, metal: Materia
 		+ Vector3(6.4, 1.5, 0.0)), 3.0, 25.0)
 	PlaceSound.place(self, "Foghorn", "foghorn", FOGHORN_DB, to_global(FOGHORN), 60.0, 900.0,
 		Vector2(70.0, 110.0), 25.0, 4102)
+
+
+## The reefers' row (spec §9.4's "humming reefer containers with cables and lights"): four white
+## 40 ft high cubes one high, doors west, each with its refrigeration unit on its east end (the
+## panel, the condenser fan's grille, the controller with its lit display) and its power cable to
+## a plug post with a red 400 V socket.
+func _reefers(yard: Node3D, metal: Material) -> void:
+	var row: Array = []
+	var first := REEFERS.z - REEFER_PITCH * (REEFER_COUNT - 1) / 2.0
+	for index in range(REEFER_COUNT):
+		var z := first + index * REEFER_PITCH
+		row.append(["Container40HC", Transform3D(Basis(Vector3.UP, PI), Vector3(REEFERS.x, SLAB_TOP,
+			z)), 1, REEFER_WHITE])
+		_reefer_unit(index, Vector3(REEFERS.x + REEFER_BOX.x / 2.0, SLAB_TOP, z), metal)
+	yard.call("stack", self, _body, row, 35904)
+
+
+## One reefer's refrigeration unit on its east end (`end`, its foot at the end's middle), its cable
+## and its plug post.
+func _reefer_unit(index: int, end: Vector3, metal: Material) -> void:
+	var unit := Node3D.new()
+	unit.name = "ReeferUnit%d" % (index + 1)
+	add_child(unit)
+	unit.global_position = to_global(end)
+	var panel := Build.material(Color(0.74, 0.75, 0.73), 0.45)
+	_machine(unit, "Panel", Vector3(UNIT_SIZE.x / 2.0, 0.1 + UNIT_SIZE.y / 2.0, 0.0), UNIT_SIZE,
+		panel)
+	var grille := _machine(unit, "Grille", Vector3(UNIT_SIZE.x + 0.01, 2.05, -0.45),
+		Vector3(0.02, 0.64, 0.64), Build.material(Color(0.07, 0.07, 0.08), 0.8))
+	grille.mesh = CylinderMesh.new()
+	(grille.mesh as CylinderMesh).top_radius = 0.32
+	(grille.mesh as CylinderMesh).bottom_radius = 0.32
+	(grille.mesh as CylinderMesh).height = 0.02
+	grille.rotation.z = PI / 2.0
+	_machine(unit, "ControlBox", Vector3(UNIT_SIZE.x + 0.06, 1.2, 0.55), Vector3(0.12, 0.32, 0.45),
+		Build.material(Color(0.5, 0.52, 0.52), 0.5))
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(0.05, 0.12, 0.06)
+	glow.emission_enabled = true
+	glow.emission = DISPLAY_GREEN
+	glow.emission_energy_multiplier = 1.4
+	_machine(unit, "Display", Vector3(UNIT_SIZE.x + 0.125, 1.25, 0.5), Vector3(0.01, 0.06, 0.14),
+		glow)
+	var socket := Vector3(PLUG_OUT, 1.05, 0.9)
+	var plug := Vector3(UNIT_SIZE.x, 0.5, 0.9)
+	var cable := _machine(unit, "Cable", (plug + socket) / 2.0, Vector3.ONE,
+		Build.material(Color(0.03, 0.03, 0.03), 0.7))
+	var wire := CylinderMesh.new()
+	wire.top_radius = 0.016
+	wire.bottom_radius = 0.016
+	wire.height = plug.distance_to(socket)
+	cable.mesh = wire
+	cable.basis = Basis(Vector3.UP.cross(socket - plug).normalized(), Vector3.UP.angle_to(
+		socket - plug))
+	var post := _machine(unit, "PlugPost", Vector3(PLUG_OUT + 0.12, 0.6, 0.9),
+		Vector3(0.1, 1.2, 0.1), metal)
+	_machine(post, "Socket", Vector3(-0.09, 0.45, 0.0), Vector3(0.12, 0.2, 0.15),
+		Build.material(Color(0.72, 0.08, 0.06), 0.5))
+	var stop := CollisionShape3D.new()
+	var stub := BoxShape3D.new()
+	stub.size = Vector3(0.1, 1.2, 0.1)
+	stop.shape = stub
+	_body.add_child(stop)
+	stop.global_position = post.global_position
+
+
+## A machine's part under `parent`, at `at` in its frame, a box of `size` in `paint`, faded out
+## past MACHINE_RANGE.
+func _machine(parent: Node3D, label: String, at: Vector3, size: Vector3,
+		paint: Material) -> MeshInstance3D:
+	var part := MeshInstance3D.new()
+	part.name = label
+	var box := BoxMesh.new()
+	box.size = size
+	part.mesh = box
+	part.material_override = paint
+	part.visibility_range_end = MACHINE_RANGE
+	parent.add_child(part)
+	part.position = at
+	return part
+
+
+## The wharf's cameras (spec §9.4's "switched-off cameras"): each a housing with its sun shield
+## on a wall bracket, aimed down at the gate or the berth, nothing lit on it.
+func _cameras(metal: Material) -> void:
+	for index in range(CAMERAS.size()):
+		var at: Vector3 = CAMERAS[index][0]
+		var aim: Vector3 = CAMERAS[index][1]
+		var camera := Node3D.new()
+		camera.name = "WharfCamera%d" % (index + 1)
+		add_child(camera)
+		camera.global_transform = Transform3D(Basis.looking_at(aim - at, Vector3.UP), to_global(at))
+		var housing := Build.material(Color(0.86, 0.86, 0.83), 0.4)
+		_machine(camera, "Housing", Vector3(0.0, 0.0, -0.05), Vector3(0.13, 0.12, 0.32), housing)
+		_machine(camera, "SunShield", Vector3(0.0, 0.075, -0.08), Vector3(0.17, 0.01, 0.38),
+			housing)
+		_machine(camera, "Bracket", Vector3(0.0, -0.02, 0.18), Vector3(0.04, 0.04, 0.22), metal)
 
 
 func inside(at: Vector3) -> bool:
