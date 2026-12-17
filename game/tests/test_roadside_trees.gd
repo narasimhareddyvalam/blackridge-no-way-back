@@ -34,8 +34,11 @@ const NEEDLES := "res://features/environments/industrial_loop/conifer_needles.gd
 const MOST_TRIANGLES := 30000
 ## Less the 72 trees whose boughs reached over the road (#469, `test_road_canopy.gd`), left out
 ## after their draws: the 9,494 other colliders kept their x, y, z and radius (compared one by one).
-const BASELINE := {"trees": 11479, "saplings": 6482, "colliders": 9494}
-const CENTROID := Vector3(245.9321, 33.28983, -29.39846)
+## Less the 2 trees on the bus shelter's new place past the crossing (C79), left out the same way:
+## the 9,492 other colliders kept theirs (compared one by one), the centroid moving 0.04 m east and
+## 0.01 m south, as two colliders near x 52, z -86 predict.
+const BASELINE := {"trees": 11477, "saplings": 6482, "colliders": 9492}
+const CENTROID := Vector3(245.9729, 33.28955, -29.38662)
 const TRUNK_MATCH := 0.15
 
 var _checks: int = 0
