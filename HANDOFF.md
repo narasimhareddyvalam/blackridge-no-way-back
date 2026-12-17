@@ -1,5 +1,140 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, midday to afternoon (building under C77, and the author's own asks): Plan E
+part 6, Mission 1's hit replayed by the shelter camera (C79), and part 7, the deer on the hill
+road.** The plans: `docs/superpowers/plans/2026-12-17-rework-e6-hit-replay.md` (task 4 is the
+shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
+
+- **The replay. The author asked:** "it should be seen from the van first and then ... a cctv camera
+  shot or something like that kind of giving a hint to user someone recorded it", then picked "go
+  with A, the replay".
+  - **What a player gets:**
+    - The hit from the van, as before.
+    - As the van comes to rest, the bus shelter's solar camera replays the last seconds as night
+      CCTV footage, about 4 s:
+      - black and white and grainy, with "CAM 04 HILL RD / BUS SHELTER", a blinking "• REC" and
+        "THU 23:52:0x" (canon's clock: the impact at 23:52:07);
+      - the van coming down the hill road at the camera, lights full on;
+      - the man stepping onto the crossing in its beams;
+      - the impact;
+      - the van coming on and passing beneath the camera. That frame holds a moment and fades.
+    - Then Ethan's shock, then "DRIVE.".
+    - E skips the footage after its first 1.5 s. It plays once, never on continuing from the hit's
+      checkpoint.
+  - **The shelter moved past the crossing.** On seeing the first footage, the author chose "Move
+    the shelter past the crossing". In that footage the camera stood behind the van, whose body hid
+    the impact, and the last 2 s went nearly black.
+    - It now stands 10 m past the crossing, the way the van comes down, so the camera faces the
+      oncoming van.
+    - Its first place stays a clearing, so the forest's trees (and the man's fall and the oncoming
+      van's hiding, which depend on them) are unchanged. The BUS STOP flag moved with it.
+    - The footage now ends as the van reaches the camera (the van stops out of its view).
+    - Mission 2's poster ending stops at the new place.
+  - **Built:**
+    - 9ce3c56 (the tape) and d08e8a9 (the shot), with re-pins c4177fc (`test_shock_pins` PIN4),
+      e6ab952 (`test_shock_state`) and 30613b4 (`test_collision`'s sight after the hit);
+    - C79 a771f1f; logs 85d9f9c;
+    - fix pass 9d3da9d (logs e3dde44);
+    - the window tools 7df1ac8 (`tools/tests/show_replay.gd`, `show_deer.gd`);
+    - the shelter's move: fb7f9c7 (the tests, with the reason) and e7ea4bc (the game and the
+      docs);
+    - the forest's two pins re-pinned for it, 22c4c59 (`test_roadside_trees` T8) and 9f5811b
+      (`test_harbour_flats` H8): its new place leaves out the 2 trees standing on it;
+    - logs aef8eeb.
+  - **Tests:** `test_hit_replay` 14/14 (R1-R14).
+  - **The final review** (a fresh Opus reviewer): one critical, two important and three raised.
+    All were fixed, each seen failing first:
+    - the camera looked along its own roof;
+    - the stamp read the dash clock;
+    - a duplicate "BR 048" label;
+    - the stop lamps lit through the approach;
+    - E skipping the footage at once;
+    - a recording that never ended after Continue.
+- **The deer.** The author asked: "get a realistic animated one (I'd need to use your Blender) - do
+  it for me".
+  - A white-tailed doe, "Realistic Animated Doe 3D Model" by WildMesh 3D (Sketchfab, CC BY 4.0).
+    - She is credited in the game's credits and in `characters/ATTRIBUTION.md`.
+    - She was converted in Blender by `tools/art/convert_deer.py`: 0.90 m at the withers, 12 of
+      her 55 clips.
+  - In stage 0 she grazes on the right verge at road index 54, on the flat straight 58 m past the
+    deer-crossing sign.
+    - As the van's lights come on her, she walks into its lane, freezes, then bounds left across
+      the road into the trees.
+    - She moves by her clips' own root motion and never touches the van, at a crawl or at top
+      speed (K3-K5).
+    - Once per load; none from stage 1 on.
+  - **Built:** 41ec01f, logs 895945b; fix pass 29eff3c. **Tests:** `test_deer` 6/6.
+  - **The final review:** "not ready as committed". The critical finding: in play she was drawn
+    upside down under the road. That is fixed, with the important finding (the hooves check could
+    never fail) and two raised minors (idle per-frame work; vanishing in plain sight).
+- **Runs at e7ea4bc** (exact commands, real results):
+  - `LOG_DIR=logs/a10/replay/move/green_end scripts/run-test.sh test_hit_replay.gd 60 700` → HIT
+    REPLAY RESULT: 14/14 passed. With the shelter in its first place it fails R5, R13 and R14
+    (`logs/a10/replay/move/red_place`, 11/14).
+  - Neighbours (`logs/a10/replay/move/near`, `near2`):
+    - first_drive_regression 64/64; first_drive_integration 0 failures;
+    - mission_two 61/61, collision 44/44, ghat_road 33/33, save_rules 29/29, menus 20/20, shed_kit
+      17/17, crossing 12/12, hit_speeds 12/12, chase 11/11, drive_camera 9/9, cleanup 8/8, opening
+      7/7, deer 6/6, getaway 5/5, roadside 4/4;
+    - poster_end, last_run, hit_cut, bay_two_end, quit_mid_cutscene, shock_pins and shock_state
+      3/3 each.
+  - `bash logs/a10/replay/move/suites/run_suites.sh <scratch>` at e7ea4bc → 167 runs, 165 green.
+    Two forest pins failed, `test_roadside_trees` T8 and `test_harbour_flats` H8 (11477 trees
+    against 11479):
+    - the shelter's new place leaves out the 2 trees standing on it;
+    - every other collider was compared one by one and kept its x, y, z and radius
+      (`logs/a10/replay/move/repin/colliders_compared.txt`);
+    - both were re-pinned (22c4c59, 9f5811b) and pass 8/8 (`logs/a10/replay/move/repin`).
+  - `bash logs/a10/replay/move/suites2/run_suites.sh <scratch>` at 9f5811b → 167 runs, all exit 0
+    with 0 failures, no script or shader errors; the art and sound checks 0 failures.
+  - `LOG_DIR=logs/a10/replay/move/playthrough scripts/run-test.sh playthrough.gd 60 2400` →
+    PLAYTHROUGH RESULT: reached the title screen. The footage ran 4.1 s at 01:47, and the poster
+    was read at the new bus stop at 06:50.
+- **Looked at in a window** (Movie Maker, `tools/tests/show_replay.gd`, 40 km/h):
+  - The man stands lit at the crossing's edge in the oncoming glare, then walks into the van's
+    beams.
+  - His silhouette meets the van's front and is gone in the glare.
+  - The van comes on, its beams on the wet road and its cracked windshield seen from above, and
+    passes beneath the camera; the frame fades.
+  - The deer, from the cab (`show_deer.gd`): she steps into the beams upright and bounds left
+    across.
+- **For the author:**
+  - **Look at the footage:** re-record it with the usage in `tools/tests/show_replay.gd`'s header.
+    The impact is lit only by the van's own lights, as night CCTV without an infrared lamp would see
+    it. A clearer impact would need an infrared lamp on the camera during the footage, which is a
+    new light and needs your OK.
+  - **The deer's species:** the Cascades' roadside deer is the black-tailed deer; she is a
+    white-tail (her raised white tail shows it). Your call.
+  - **The pause menu's controls list** still lacks B, crouch, fire, aim and reload.
+  - **Blender** was left open with an unsaved scene (the doe's import); close it without saving.
+  - **The opening's "empty_shelter" shot** ("out of the empty shelter at the road") has always been
+    framed from the crossing's kerb, never from inside the shelter. Framed from the shelter's new
+    place, it would show the CCTV's own view before the hit. Your call; unchanged.
+  - Every ruling and deferred minor is in the E6 and E7 ledgers (`.superpowers/sdd/`).
+- **Deferred minors:**
+  - **E6:**
+    - only the tape's actors step at 15 fps, while the rain and grain run at the render rate;
+    - the shock cuts in hard after the footage's fade;
+    - `PHYSICS_FPS` is fixed at 60 in `hit_replay.gd`;
+    - quitting to the title mid-replay, and first person, are untested.
+  - **E7:**
+    - a van in the left lane or swerving left is untested (she clears it by only 0.1-0.3 s if it
+      accelerates);
+    - she ignores Ethan on foot.
+- **The next run may rely on:**
+  - the shelter's place: `bus_stop.gd`'s `SHELTER_AHEAD`; tests park at the crossing's index + 5;
+  - `hit_replay.gd`'s `reaches(point)`;
+  - Mission 1's `replay_shot()`, which ends at the camera.
+- **Unverified:**
+  - how either looks on the GPU at speed;
+  - the impact's readability in motion, a human look;
+  - hits at other speeds in a window. R1-R14 drive at 40 km/h. In a slow enough hit the van stops
+    short of the camera, and then the footage runs to its stop; that path is untested.
+- **What remains of the rework:**
+  - the epilogue drive and dawn, which wait for your lighting OK;
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
 **Continued 2026-12-17, mid-morning (building under C77): Plan E part 5, hold B's cinematic camera**
 (`docs/superpowers/plans/2026-12-17-rework-e5-hold-b.md`). Spec §9.1: "Hold B while driving: a
 cinematic camera that cuts between roadside, low and high angles every few seconds. Let go to get
