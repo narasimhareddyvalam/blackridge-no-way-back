@@ -1,6 +1,6 @@
 extends Node
-## Mission 1's hit as the bus shelter's camera recorded it (the author: "a cctv camera shot ... kind
-## of giving a hint to user someone recorded it"; docs/superpowers/specs/2026-12-17-hit-replay-
+## Mission 1's hit as the bus shelter's camera recorded it (the author: "a cctv camera shot ...
+## kind of giving a hint to user someone recorded it"; docs/superpowers/specs/2026-12-17-hit-replay-
 ## design.md). Through the encounter, each physics frame after everything else has moved, it keeps
 ## the van's place and clock and the man's bones in the world. Played back from LEAD before the
 ## impact to the van's stop at the camera's own frame rate (FPS), its frames counted from the
