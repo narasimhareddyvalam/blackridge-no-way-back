@@ -84,7 +84,7 @@ func _shelter() -> Vector3:
 func _check_shelter() -> void:
 	var road: RefCounted = _app.get_node("IndustrialLoop").get("road")
 	var crossing := _app.get_node("IndustrialLoop").get("crossing") as Node3D
-	var index := int(crossing.get("index")) - 5
+	var index := int(crossing.get("index")) + 5
 	var points: PackedVector3Array = road.points
 	var basis := Basis(Vector3.UP, road.call("heading_at", index))
 	_van.call("recover", Transform3D(basis, points[index] + basis.x + Vector3.UP * 0.1))

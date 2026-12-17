@@ -72,9 +72,9 @@ func _check_shelter() -> void:
 	var offset := shelter.global_position - (_crossing.centre as Vector3)
 	var side: float = offset.dot(_crossing.right)
 	var along: float = offset.dot(_crossing.forward)
-	_check(side > float(_crossing.half_width) + 1.0 and along < 0.0 and offset.length() < 15.0,
-		"A bus shelter stands on the right, %.1f m before the crossing and %.1f m off the road's "
-		% [-along, side] + "centre")
+	_check(side > float(_crossing.half_width) + 1.0 and along > 0.0 and offset.length() < 15.0,
+		"A bus shelter stands on the right, %.1f m past the crossing and %.1f m off the road's "
+		% [along, side] + "centre")
 	var glass := 0
 	var timetable := false
 	for node in shelter.find_children("*", "", true, false):

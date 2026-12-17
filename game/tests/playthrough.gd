@@ -226,7 +226,7 @@ func _step() -> void:
 			await _wait(4.0)
 		"PULL OVER AT THE BUS STOP":
 			var road: RefCounted = _world.get("road")
-			var index := int(_world.get("crossing").get("index")) - 5
+			var index := int(_world.get("crossing").get("index")) + 5
 			var basis := Basis(Vector3.UP, road.call("heading_at", index))
 			_park(Transform3D(basis, (road.points as PackedVector3Array)[index] + basis.x
 				+ Vector3.UP * 0.1), "to the bus stop at the crossing")

@@ -67,7 +67,7 @@ func _run() -> void:
 	var road: RefCounted = _app.get_node("IndustrialLoop").get("road")
 	var points: PackedVector3Array = road.points
 	var shelter := (crossing.get_node("Shelter") as Node3D).global_position
-	var at_index := int(crossing.get("index")) - 5
+	var at_index := int(crossing.get("index")) + 5
 	var basis := Basis(Vector3.UP, road.call("heading_at", at_index - 30))
 	_van.call("recover", Transform3D(basis, points[at_index - 30] + basis.x + Vector3.UP * 0.1))
 	await _frames(10)

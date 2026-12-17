@@ -40,7 +40,7 @@ func _run() -> void:
 	var crossing := _app.get_node("IndustrialLoop").get("crossing") as Node3D
 	var road: RefCounted = _app.get_node("IndustrialLoop").get("road")
 	var points: PackedVector3Array = road.points
-	var at_index := int(crossing.get("index")) - 5
+	var at_index := int(crossing.get("index")) + 5
 	var basis := Basis(Vector3.UP, road.call("heading_at", at_index))
 	van.call("recover", Transform3D(basis, points[at_index] + basis.x + Vector3.UP * 0.1))
 	Input.action_press("handbrake")
