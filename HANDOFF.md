@@ -1,5 +1,69 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, morning (building under C77): Plan E part 4, the places' key workers**
+(`docs/superpowers/plans/2026-12-17-rework-e4-key-workers.md`). This is spec §9.4's people at work,
+what the author keeps first when background life must shrink (§12).
+- **What a player sees:** six new Microsoft Rocketbox avatars (MIT), cast from the library's own
+  previews, none sharing a face with anyone in the game. Each worker animates only within 60 m of
+  the camera.
+  - **The gas station:** a man fuelling his dark red sedan at the first pump, off the lane the van
+    drives. It is a repaint: the model is Maya's car.
+  - **The depot:**
+    - a van backed to door 01, the mechanic crouched at its front wheel under a work lamp (up for a
+      stretch now and then);
+    - the loading driver at door 02's edge with his paperwork on a clipboard, out of the way of the
+      van that starts Mission 2 in bay 2.
+  - **The wharf:** the gatehouse is now glazed, and the night watchman sits facing the gate, seen
+    from the access road as you drive in.
+  - **The airfield:** the charter pilot sits in the PC-12's left seat while its engine runs.
+- **Also fixed: the PC-12** (7ade6d3, found while seating the pilot). Its propeller had been
+  spinning 7 m out on the left wing, its nav lights sat at the nose and tail, its beacon stood off
+  to the side, and its collision lay across the wings. All four now follow the model's nose
+  (`test_pc12`), and the propeller's moment aims at the real nose.
+- **Built:**
+  - cee3bb5 plan; d9d4e1e (the models: `convert_rocketbox.py`'s six new jobs; the sources' record in
+    `source_assets/rocketbox/README.md` and `characters/ATTRIBUTION.md`); ec7922e (the workers,
+    `characters/worker/worker.gd`); 5543fd6 (suites, the pilot's tiles).
+  - Fix pass: 0295551.
+  - The PC-12: c541053 (its moment and N2 read `airfield.nose()`) and 7ade6d3.
+  - Tests: `test_worker_models` 4/4, `test_workers` 10/10, `test_pc12` 4/4.
+- **The final review** (a fresh Opus reviewer, with probes) said "with fixes": four important, three
+  raised. Fixed in one pass, each seen failing first (`logs/a10/workers/fix/red`):
+  - the in-the-way check couldn't catch a worker in the way; it now sweeps the van along each
+    place's ways;
+  - the loader mimed with empty hands, dead ahead of Mission 2's start;
+  - the watchman faced the fence;
+  - the pilot had been deferred on a wrong premise;
+  - the fuelling sedan wore Maya's car's own paint;
+  - the face check compared bytes and could never match across import formats;
+  - the new textures were uncompressed (now compressed for the GPU), and the depot van had no draw
+    distance (now 90 m).
+  - After it, every suite at 7ade6d3: 164 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/workers/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck.
+- **For the author:**
+  - **The pilot's look:** pick one of the library's five pilots in `logs/a10/workers/pilot_tiles.png`
+    and its note (Pilot_Male_01 stands in).
+  - **The clerk:** placed nowhere, because the store's windows are a flat picture; a real storefront
+    would be needed.
+  - **The gatehouse's new look:** you now see into it, where before it showed a glowing panel.
+  - **The work lamp:** it lights nothing (no new lights without your OK).
+  - **The credits:** the six new avatars aren't yet named in them; the MIT notice is there.
+  - Every ruling and minor is in the E4 ledger.
+- **Deferred minors:**
+  - the depot van's collision box is the old size;
+  - clip changes don't blend;
+  - the mechanic holds still while crouched;
+  - the fuelling car has no hose;
+  - the gatehouse has no door;
+  - the same people stand in the same places every night.
+- **What remains of the rework:**
+  - The deer: the library's roe deer has no animation, and the cut order drops it second. Hold-B is
+    dropped first.
+  - The epilogue drive and dawn: both wait for your lighting OK.
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
 **Continued 2026-12-17, morning (building under C77): Plan E part 3, the places' sounds and
 machines** (`docs/superpowers/plans/2026-12-17-rework-e3-sounds-and-machines.md`). These are spec
 §9.4's sounds and machines that need no new people: "the key workers and sounds" the author keeps
