@@ -31,6 +31,7 @@ const INTERIOR = preload("art/town/store_interior.png")
 const PUMP = preload("art/town/gas_pump.glb")
 const PAYPHONE = preload("art/town/payphone.glb")
 const SEDAN = preload("art/town/sedan.glb")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const DEPOT_MODELS := "res://features/environments/depot_yard/polyhaven/models/%s/%s.gltf"
 const LOOP_MODELS := "res://features/environments/industrial_loop/polyhaven/models/%s/%s.gltf"
 const PLASTER := "res://features/environments/industrial_loop/polyhaven/textures/" \
@@ -110,10 +111,22 @@ func build(terrain: Node3D) -> void:
 	_price_sign()
 	_shops()
 	_parking()
+	_sounds()
 
 
 func _height(x: float, z: float) -> float:
 	return _terrain.height_at(x, z) if _terrain != null else 0.0
+
+
+## The shop's radio inside the store, as loud as the shed's; rain on the canopy's deck, heard from
+## under it (rework Plan E part 3; spec §9.4).
+func _sounds() -> void:
+	var store := STORE.get_center()
+	PlaceSound.place(self, "StationRadio", "station_radio", -16.0, to_global(Vector3(store.x,
+		_height(store.x, store.y) + KERB + 1.5, store.y)), 2.0, 25.0)
+	var deck := CANOPY.get_center()
+	PlaceSound.place(self, "CanopyRain", "canopy_rain", -8.0, to_global(Vector3(deck.x,
+		_height(deck.x, deck.y) + CANOPY_UNDER + FASCIA, deck.y)), 4.0, 35.0)
 
 
 func _ground() -> void:

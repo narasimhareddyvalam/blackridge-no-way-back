@@ -13,6 +13,7 @@ extends Node3D
 const Build = preload("res://shared/components/mesh_builder.gd")
 const Fence = preload("res://features/environments/industrial_loop/chain_link_fence.gd")
 const CRANE = preload("art/harbour_crane/harbour_crane.glb")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const TERMINAL := Rect2(840.0, 160.0, 160.0, 150.0)
 const QUAY_X := 1000.0
 const SLAB_TOP := -0.1
@@ -23,6 +24,13 @@ const GATEHOUSE := Vector3(835.5, 0.0, 192.5)
 const GATEHOUSE_SIZE := Vector3(2.6, 2.6, 2.4)
 ## Berth 2: the bay the van stops in, parallel to the quay's edge, and its painted name.
 const BERTH := Vector3(992.0, 0.0, 232.0)
+## The reefers' row (rework Plan E part 3; spec §9.4): its middle, east of the south-east block,
+## off the lane from the gate to the berth; their hum by their machinery ends. A ship's foghorn
+## far out over the harbour, every 70-110 s.
+const REEFERS := Vector3(964.6, 0.0, 178.3)
+const REEFER_HUM_DB := -18.0
+const FOGHORN := Vector3(1400.0, 3.0, 232.0)
+const FOGHORN_DB := -4.0
 const BERTH_SIZE := Vector2(3.4, 8.0)
 ## The container blocks: each three boxes long along x and ROWS deep along z from its corner.
 const BLOCKS: Array[Vector2] = [Vector2(860.0, 172.0), Vector2(915.0, 172.0),
@@ -80,6 +88,10 @@ func build(slab: Material, asphalt: Material, concrete: Material, metal: Materia
 	_masts(metal, rain)
 	_quay_edge(metal)
 	_berth()
+	PlaceSound.place(self, "ReeferHum", "reefer_hum", REEFER_HUM_DB, to_global(REEFERS
+		+ Vector3(6.4, 1.5, 0.0)), 3.0, 25.0)
+	PlaceSound.place(self, "Foghorn", "foghorn", FOGHORN_DB, to_global(FOGHORN), 60.0, 900.0,
+		Vector2(70.0, 110.0), 25.0, 4102)
 
 
 func inside(at: Vector3) -> bool:

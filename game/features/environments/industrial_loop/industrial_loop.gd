@@ -5,6 +5,7 @@ const ASPHALT = preload("wet_ground.gdshader")
 const RIPPLES = preload("art/wet_ground/ripple_data.png")
 const WALL = preload("industrial_wall.gdshader")
 const DepotDetail = preload("depot_detail.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const CONCRETE_COLOR = preload("art/concrete_albedo.png")
 const CONCRETE_NORMAL = preload("art/concrete_normal.png")
 const ASPHALT_COLOR = preload("art/asphalt_albedo.png")
@@ -71,6 +72,14 @@ const MOON_LAYER := 4
 const VAN_PARKING := Vector3(568.0, -0.02, 123.5)
 const SITE_OFFICE := Vector3(552.0, -0.12, 117.5)
 const OFFICE_PLOT := Rect2(SITE_OFFICE.x - 5.0, SITE_OFFICE.z - 3.5, 10.0, 7.5)
+## The places' sounds (rework Plan E part 3; spec §9.4): rain on the site office's iron roof, as
+## loud as on the shed's; the depot's radio by its docks, as the shed's; an unseen truck backing
+## behind the depot, in bursts.
+const ROOF_RAIN_DB := -8.0
+const RADIO_DB := -16.0
+const BEEPER_DB := -14.0
+const DEPOT_RADIO := Vector3(-22.5, 1.5, 112.0)
+const YARD_BEEPER := Vector3(-40.0, 1.5, 128.0)
 const SHEET_STAND := 0.7
 const OFFICE_TEXTURES := {
 	"siding": ["weathered_plank_siding", 1.57, "2k"],
@@ -561,6 +570,9 @@ func _depot() -> void:
 	var sign := Build.text(self, "BLACKRIDGE  /  FREIGHT DEPOT",
 		Vector3(-29, 6.8, 112.25), 60, Color("e3d5af"))
 	sign.rotation.y = PI
+	PlaceSound.place(self, "DepotRadio", "depot_radio", RADIO_DB, to_global(DEPOT_RADIO), 2.0, 30.0)
+	PlaceSound.place(self, "YardBeeper", "reversing_beeper", BEEPER_DB, to_global(YARD_BEEPER),
+		6.0, 45.0, Vector2(20.0, 40.0), 8.0, 4101)
 	for x in [-45, -30, -15]:
 		Build.box(self, Vector3(x, 2.4, 112.45), Vector3(9, 4.8, 0.15), _metal)
 		for y in range(1, 10):
@@ -686,6 +698,8 @@ func _site_office() -> void:
 		var part := shell.mesh.surface_get_material(surface).resource_name
 		shell.set_surface_override_material(surface, _office_material(part))
 	_office_lights(office)
+	PlaceSound.place(self, "OfficeRoofRain", "tin_roof_rain", ROOF_RAIN_DB,
+		to_global(SITE_OFFICE + Vector3.UP * 3.1), 3.0, 30.0)
 	var sheet := office.get_node("RunSheet") as Node3D
 	run_sheet_at = office.transform * sheet.position
 	run_sheet_spot = office.transform * Vector3(sheet.position.x, 0.0,
