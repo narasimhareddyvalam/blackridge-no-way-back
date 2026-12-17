@@ -1,0 +1,7 @@
+art exit 0
+test_compound.gd exit 0
+test_warehouses.gd exit 1
+test_collision.gd exit 0
+test_on_foot.gd exit 0
+test_loading_bay.gd exit 0
+test_office_block.gd exit 0

@@ -224,6 +224,8 @@ func _ready() -> void:
 	(world.transfer_shed.get("forklift") as Node).set("walker", driver)
 	_audio.set("shelter", func(at: Vector3) -> float: return ShedSounds.shelter(at))
 	var stairs: Array[Dictionary] = [(world.transfer_shed.get("side_door") as Node).call("stair")]
+	for stair: Dictionary in (world.compound.get("office_block") as Node).call("stairs"):
+		stairs.append(stair)
 	driver.set("stairs", stairs)
 	world.transfer_shed.set("driver_eye", van.get_node("VanPresentation").driving_camera)
 	world.compound.set("driver_eye", van.get_node("VanPresentation").driving_camera)

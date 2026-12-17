@@ -12,8 +12,13 @@ extends Node3D
 ## downpipes to splash blocks. Its walls, dock face, doors, landing and steps are solid.
 ## Part C: one dock may stand open, its door raised into its tracks as the shed's open docks, a
 ## wall only the camera meets across it; inside, the floor at the dock's height over the whole
-## warehouse, the leveller at the open door, pallets staged, the ends of the first racks beyond
-## and a high bay light over the bay; on the court each door's number and its guide lines.
+## warehouse, the leveller at the open door, pallets staged and a high bay light over the bay (the
+## racking beyond is the office block's, `office_block.gd`); on the court each door's number and
+## its guide lines.
+## Rework Plan C part 2: the man door swings open outward, hinged away from its stair
+## (`open_man_door()`), as the shed's side door does; a door may be cut through the west wall above
+## the dock face (`west_door`, the office block's fire door), its panel joints and reveals kept
+## clear of it.
 
 const Build = preload("res://shared/components/mesh_builder.gd")
 const Staging = preload("dock_staging.gd")
@@ -57,10 +62,16 @@ const GUIDE := Vector3(0.1, 0.004, 8.0)
 const GUIDE_OFF := 1.6
 const GUIDE_FROM := 0.6
 const BAY_LIGHT := Color(0.94, 0.97, 1.0)
-const RACK_IN := 7.0
+const MAN_DOOR_OPEN := 95.0
+const MAN_DOOR_SECONDS := 0.8
+const MAN_DOOR_REACH := 1.3
 
 var rect: Rect2
 var height := 10.0
+## A door through the west wall above the dock face, set before `build()`: Rect2(z, y, width,
+## height); none when empty.
+var west_door := Rect2()
+var man_door_open := false
 var docks: Array[float] = []
 var _open := -1
 var _openings: Array[Rect2] = []
@@ -68,6 +79,10 @@ var _joints := {}
 var _rails: Array[Node3D] = []
 var _rail_line: Callable
 var _body: StaticBody3D
+var _man_leaf: Node3D
+var _man_side := 1.0
+var _man_x := 0.0
+var _man_swing := 0.0
 var _paint: ORMMaterial3D
 var _base: ORMMaterial3D
 var _seam := Build.material(Color(0.16, 0.16, 0.16), 0.7)
@@ -104,6 +119,39 @@ func build(footprint: Rect2, tall: float, dock_xs: Array[float], man_x: float,
 	_drains()
 	_court()
 	_inside()
+	set_physics_process(false)
+
+
+## Whether `at` stands on the man door's landing within reach of it, outside.
+func near_man_door(at: Vector3) -> bool:
+	return Vector2(at.x - _man_x, at.z - (rect.end.y + 0.6)).length() < MAN_DOOR_REACH \
+		and absf(at.y - DOCK_FLOOR) < 0.6
+
+
+func open_man_door() -> void:
+	man_door_open = true
+	set_physics_process(true)
+
+
+func shut_man_door() -> void:
+	man_door_open = false
+	_man_swing = 0.0
+	if _man_leaf != null:
+		_man_leaf.rotation.y = 0.0
+
+
+## How far the man door has swung open, 0 shut to 1 open.
+func man_door_swung() -> float:
+	return _man_swing
+
+
+func _physics_process(delta: float) -> void:
+	var wanted := 1.0 if man_door_open else 0.0
+	_man_swing = move_toward(_man_swing, wanted, delta / MAN_DOOR_SECONDS)
+	_man_leaf.rotation.y = -_man_side * deg_to_rad(MAN_DOOR_OPEN) * smoothstep(0.0, 1.0,
+		_man_swing)
+	if is_equal_approx(_man_swing, wanted):
+		set_physics_process(false)
 
 
 ## Which dock stands open (0 the first), or -1.
@@ -184,15 +232,37 @@ func _sides() -> void:
 		var at: Vector3 = spans[face][0]
 		var size: Vector3 = spans[face][1]
 		_wall(Vector3(at.x, DOCK_FLOOR / 2.0, at.z), Vector3(size.x, DOCK_FLOOR, size.z), _base)
+		if face == "west" and west_door.has_area():
+			_holed_west(at, size)
+			continue
 		_wall(Vector3(at.x, (DOCK_FLOOR + height) / 2.0, at.z), Vector3(size.x,
 			height - DOCK_FLOOR, size.z), _paint)
 	var none: Array[Rect2] = []
+	var west_holes: Array[Rect2] = []
+	if west_door.has_area():
+		west_holes.append(west_door)
 	_joints["south"] = _jointed(rect.position.x, rect.end.x, none)
-	_joints["west"] = _jointed(rect.position.y, rect.end.y, none)
+	_joints["west"] = _jointed(rect.position.y, rect.end.y, west_holes)
 	_joints["east"] = _jointed(rect.position.y, rect.end.y, none)
 	_dress_face(Vector3(0, 0, -1), rect.position.y, rect.position.x, rect.end.x, _joints["south"])
-	_dress_face(Vector3(-1, 0, 0), rect.position.x, rect.position.y, rect.end.y, _joints["west"])
+	_dress_face(Vector3(-1, 0, 0), rect.position.x, rect.position.y, rect.end.y, _joints["west"],
+		west_holes)
 	_dress_face(Vector3(1, 0, 0), rect.end.x, rect.position.y, rect.end.y, _joints["east"])
+
+
+## The west wall over the dock face with `west_door` cut through it: below and above the opening
+## the whole wall, beside it the rest.
+func _holed_west(at: Vector3, size: Vector3) -> void:
+	var from := at.z - size.z / 2.0
+	var to := at.z + size.z / 2.0
+	var door := west_door
+	_wall(Vector3(at.x, (DOCK_FLOOR + door.position.y) / 2.0, at.z), Vector3(size.x,
+		door.position.y - DOCK_FLOOR, size.z), _paint)
+	_wall(Vector3(at.x, (door.end.y + height) / 2.0, at.z), Vector3(size.x, height - door.end.y,
+		size.z), _paint)
+	for span: Vector2 in [Vector2(from, door.position.x), Vector2(door.end.x, to)]:
+		_wall(Vector3(at.x, door.get_center().y, (span.x + span.y) / 2.0), Vector3(size.x,
+			door.size.y, span.y - span.x), _paint)
 
 
 ## The joints along a face from `from` to `to`: each panel as wide as it may be up to 9 m, its
@@ -221,8 +291,10 @@ func _jointed(from: float, to: float, holes: Array[Rect2]) -> Array[float]:
 
 
 ## A face's sealed joints and reveal lines, on its outside at `plane` (its normal `outward`),
-## from `from` to `to` along it.
-func _dress_face(outward: Vector3, plane: float, from: float, to: float, joints: Array) -> void:
+## from `from` to `to` along it, each reveal broken round the `holes` it meets (Rect2(along, y,
+## width, height)).
+func _dress_face(outward: Vector3, plane: float, from: float, to: float, joints: Array,
+		holes: Array[Rect2] = []) -> void:
 	var along_x := outward.z != 0.0
 	var proud := 0.004
 	for index in range(1, joints.size() - 1):
@@ -233,13 +305,26 @@ func _dress_face(outward: Vector3, plane: float, from: float, to: float, joints:
 		Build.box(self, place, size, _seam).name = "PanelJoint"
 	for drop in REVEALS:
 		var y := drop if drop > 2.0 else height - drop
-		var middle := (from + to) / 2.0
-		var place := Vector3(middle, y, plane + outward.z * proud) if along_x \
-			else Vector3(plane + outward.x * proud, y, middle)
-		var size := Vector3(to - from, 0.03, 0.01) if along_x else Vector3(0.01, 0.03, to - from)
-		var line := Build.box(self, place, size, _seam)
-		line.name = "Reveal"
-		line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var pieces: Array[Vector2] = [Vector2(from, to)]
+		for hole in holes:
+			if y < hole.position.y or y > hole.end.y:
+				continue
+			var cut: Array[Vector2] = []
+			for piece in pieces:
+				if piece.x < hole.position.x:
+					cut.append(Vector2(piece.x, minf(piece.y, hole.position.x)))
+				if piece.y > hole.end.x:
+					cut.append(Vector2(maxf(piece.x, hole.end.x), piece.y))
+			pieces = cut
+		for piece in pieces:
+			var middle := (piece.x + piece.y) / 2.0
+			var place := Vector3(middle, y, plane + outward.z * proud) if along_x \
+				else Vector3(plane + outward.x * proud, y, middle)
+			var size := Vector3(piece.y - piece.x, 0.03, 0.01) if along_x \
+				else Vector3(0.01, 0.03, piece.y - piece.x)
+			var line := Build.box(self, place, size, _seam)
+			line.name = "Reveal"
+			line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
 
 func _roof(metal: Material) -> void:
@@ -397,17 +482,6 @@ func _inside() -> void:
 			film).name = "StretchWrap"
 		_solid(holder.position + Vector3.UP * top / 2.0, Vector3(1.2, top, 1.0))
 	source.free()
-	var orange := Build.material(Color(0.86, 0.36, 0.06), 0.5)
-	var blue := Build.material(Color(0.12, 0.25, 0.48), 0.5)
-	for side: float in [-1.0, 1.0]:
-		var end_x := x + side * 2.6
-		var z := wall_in - RACK_IN
-		for depth: float in [0.0, -1.07]:
-			Build.box(self, Vector3(end_x, DOCK_FLOOR + 3.0, z + depth), Vector3(0.08, 6.0, 0.08),
-				blue).name = "RackEnd"
-		for level: float in [1.8, 3.6, 5.4]:
-			Build.box(self, Vector3(end_x - side * 1.4, DOCK_FLOOR + level, z), Vector3(2.7, 0.12,
-				0.05), orange).name = "RackEndBeam"
 	var light := SpotLight3D.new()
 	light.name = "BayLight1"
 	add_child(light)
@@ -475,17 +549,34 @@ func _wall_packs() -> void:
 
 ## The steel man door at the dock floor, its landing out from it and its stair down along the
 ## wall toward `side`, railed both sides, the landing's open edges guarded; the fire department
-## connection and the key box on the wall beside it, away from the stair.
+## connection and the key box on the wall beside it, away from the stair. The door is hinged on
+## its jamb away from the stair and swings out onto the landing (`open_man_door()`), its lever on
+## the stair's side.
 func _man_door(door: Rect2, side: float) -> void:
 	var leaf := Build.material(Color(0.42, 0.45, 0.47), 0.45)
 	var x := door.get_center().x
 	var face := rect.end.y
-	Build.box(self, Vector3(x, DOCK_FLOOR + MAN_DOOR.y / 2.0, face - 0.06), Vector3(MAN_DOOR.x
-		- 0.03, MAN_DOOR.y - 0.02, 0.045), leaf).name = "ManDoor"
-	_solid(Vector3(x, DOCK_FLOOR + MAN_DOOR.y / 2.0, face - 0.06), Vector3(MAN_DOOR.x, MAN_DOOR.y,
-		0.05))
-	Build.box(self, Vector3(x + side * -0.36, DOCK_FLOOR + 1.0, face - 0.02), Vector3(0.12,
-		0.025, 0.05), _steel).name = "DoorLever"
+	_man_x = x
+	_man_side = side
+	var hinge := Node3D.new()
+	hinge.name = "ManDoorHinge"
+	add_child(hinge)
+	hinge.position = Vector3(x - side * (MAN_DOOR.x / 2.0 - 0.015), DOCK_FLOOR, face - 0.06)
+	_man_leaf = hinge
+	var width := MAN_DOOR.x - 0.03
+	Build.box(hinge, Vector3(side * width / 2.0, MAN_DOOR.y / 2.0, 0.0), Vector3(width,
+		MAN_DOOR.y - 0.02, 0.045), leaf).name = "ManDoor"
+	Build.box(hinge, Vector3(side * (width - 0.12), 1.0, 0.04), Vector3(0.12, 0.025, 0.05),
+		_steel).name = "DoorLever"
+	var leaf_body := StaticBody3D.new()
+	leaf_body.name = "ManDoorBody"
+	hinge.add_child(leaf_body)
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(width, MAN_DOOR.y, 0.05)
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.position = Vector3(side * width / 2.0, MAN_DOOR.y / 2.0, 0.0)
+	leaf_body.add_child(collision)
 	for edge: float in [-1.0, 1.0]:
 		Build.box(self, Vector3(x + edge * (MAN_DOOR.x / 2.0 + 0.03), DOCK_FLOOR + MAN_DOOR.y
 			/ 2.0, face + 0.01), Vector3(0.06, MAN_DOOR.y + 0.06, 0.04), _steel).name = "DoorFrame"

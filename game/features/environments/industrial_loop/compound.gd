@@ -17,6 +17,7 @@ const SlidingGate = preload("sliding_gate.gd")
 const LED_FLOOD := preload("res://features/environments/industrial_loop/art/gates/led_flood/led_flood.glb")
 const Booth = preload("guard_booth.gd")
 const Warehouse = preload("warehouse.gd")
+const OfficeBlock = preload("office_block.gd")
 const DockJudge = preload("dock_judge.gd")
 const TRAILER := preload("res://features/environments/industrial_loop/art/depot/trailer_dryvan.glb")
 const FORKLIFT := preload("res://features/environments/industrial_loop/art/depot/forklift.glb")
@@ -113,6 +114,9 @@ const DUMPSTER_BOX := Vector3(1.75, 1.54, 4.36)
 var vehicle: CharacterBody3D
 var driver_eye: Node3D
 var booth: Node3D
+## Mission 2's office block inside the east warehouse (rework Plan C part 2, `office_block.gd`).
+var office_block: Node3D
+var _concrete: Material
 var _window_open := false
 var judge: Node
 
@@ -136,6 +140,7 @@ var _rear := Vector3(0.0, 0.0, 3.0)
 
 
 func build(surface: Material, concrete: Material, metal: Material, wall: Material) -> void:
+	_concrete = concrete
 	_body = StaticBody3D.new()
 	_body.name = "CompoundBody"
 	add_child(_body)
@@ -220,7 +225,8 @@ func _led_flood(label: String, pivot: Vector3, target: Vector3) -> void:
 	light.spot_attenuation = 0.8
 
 
-## The two warehouses on `footprints` (x, z), `heights` high (part B), west then east.
+## The two warehouses on `footprints` (x, z), `heights` high (part B), west then east; inside the
+## east one Mission 2's office block, its fire door cut through the east one's west wall.
 func build_warehouses(footprints_xz: Array[Rect2], heights: Array[float], metal: Material) -> void:
 	for index in range(footprints_xz.size()):
 		var house := Warehouse.new()
@@ -229,10 +235,16 @@ func build_warehouses(footprints_xz: Array[Rect2], heights: Array[float], metal:
 		var docks: Array[float] = []
 		docks.assign(DOCK_XS[index])
 		var open := OPEN_DOCK if index == 1 else -1
+		if index == 1:
+			house.west_door = OfficeBlock.FIRE_OPENING
 		house.build(footprints_xz[index], heights[index], docks, MAN_DOOR_XS[index], 1.0, metal,
 			open)
 		_footprints.append(footprints_xz[index])
 	var east := get_node(WAREHOUSE_NAMES[1]) as Node3D
+	office_block = OfficeBlock.new()
+	office_block.name = "OfficeBlock"
+	east.add_child(office_block)
+	office_block.call("build", _concrete, metal)
 	var bumpers: Vector2 = east.call("open_bumpers")
 	judge = DockJudge.new()
 	judge.name = "DoorThreeJudge"
