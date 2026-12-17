@@ -12,6 +12,10 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Waterfront = preload("waterfront.gd")
 const Airfield = preload("airfield.gd")
 const PortLine = preload("port_line.gd")
+const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
+## The yard's parked flatcars: how many, and where the first stands on its track.
+const YARD_CARS := 6
+const YARD_CARS_FROM := 990.0
 const ROAD_PLACE_SCALE := 8.0
 ## The east road, from the loop's east end to the coastal road, and the coastal road.
 const EAST_ROAD: Array[Vector3] = [Vector3(609.0, 0.0, 151.7), Vector3(726.0, 0.0, 151.7)]
@@ -286,6 +290,27 @@ func build_port_line(concrete: Material, metal: Material) -> void:
 	port_line.name = "PortLine"
 	add_child(port_line)
 	port_line.call("build", concrete, metal, rim_height)
+
+
+## The yard's parked flatcars on its second track, each a 40 ft container from `yard`
+## (container_yard.gd) on it, standing, solid.
+func park_yard_cars(yard: Node3D) -> void:
+	var draw := RandomNumberGenerator.new()
+	draw.seed = 4129
+	var step := FreightTrain.CAR_LENGTH + FreightTrain.BETWEEN
+	for index in range(YARD_CARS):
+		var car := StaticBody3D.new()
+		car.name = "YardFlatcar%d" % (index + 1)
+		port_line.add_child(car)
+		car.global_transform = Transform3D(Basis.looking_at(Vector3.RIGHT, Vector3.UP), Vector3(
+			YARD_CARS_FROM + index * step, PortLine.GROUND + PortLine.RAIL_TOP, PortLine.YARD_Z))
+		FreightTrain.build_flatcar(car, yard, draw)
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(2.9, 3.85, FreightTrain.CAR_LENGTH)
+		var solid := CollisionShape3D.new()
+		solid.shape = shape
+		solid.position = Vector3(0.0, 0.3 + 3.85 / 2.0, 0.0)
+		car.add_child(solid)
 
 
 ## The embankment's surface at (x, z) as its mesh has it: on each RIM_STEP column, straight between
