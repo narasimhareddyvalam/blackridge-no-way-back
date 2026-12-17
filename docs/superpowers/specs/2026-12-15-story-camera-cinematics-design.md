@@ -219,6 +219,9 @@ drives away.
      man on the crossing. This task never finishes; it is wiped off the screen.
      - **Cutscene, 2 s:** the hit, through Ethan's windshield: the man's face in the glare, the
        impact, the glass starring. This is the cockpit camera, so in first person there is no cut.
+     - **Cutscene, about 5 s (C79, added 2026-12-17):** as the van comes to rest, the bus shelter's
+       camera replays the hit as security footage (grey, grainy, a blinking REC, the time): a hint
+       the player gets, and Ethan doesn't, that someone recorded it.
      - **Cutscene, about 3 s (built, C67):** the shock, seen from outside through the cracked
        windshield: his hands clamping the wheel, his head dropping, his stare into the rain.
   7. **DRIVE.** No number, no explanation, only the point at the depot. E does nothing: he can't get
@@ -474,6 +477,7 @@ Lengths are targets, about eight to nine minutes in all.
 | :-- | :-- | :-- |
 | M1 opening | as built | as built |
 | M1 the hit | 2 s | The cockpit camera: wipers, the glare flares, a figure resolves a metre from the bumper, impact, the glass stars. Back to the player's view, the van stopped. |
+| M1 the shelter camera's footage (C79) | ~5 s | The bus shelter's camera, held still on the crossing, replays the last seconds of the hit at 15 frames a second, grey and grainy, "CAM 04 HILL RD / BUS SHELTER", a blinking REC, "THU" and the time: the road brightens as the van's lights come up behind the camera; the van passes the shelter, its number BR 048 on the back; the man steps out ahead in its beams; the impact; the van brakes to a stop down the road. A moment on the stopped van, then black. Then the shock. |
 | M1 meanwhile at the crossing | ~45 s | 1. High and far, long lens: the empty crossing in the rain; far down the road tail lights stop, then turn back. 2. Road level, rain bouncing: the dark van's lights fill the frame; a door opens; only boots step into a puddle. 3. Through the shelter's wet glass, soft focus: two shapes crouch over something in the road; a tarp unfolds. 4. Close on the van's back doors as they slam; the body is never shown. 5. Close on the shelter camera: its red light blinks, then goes out. 6. Inside the van, over a shoulder, no face: a phone screen lights a jaw. "BR zero four eight." 7. A slow rise high above the road as the van drives off; the rain washes the road. Black. |
 | M2 opening | ~8 s | A sweeping shot over the transfer shed's yard at night: forklifts, trucks, rain. Title. |
 | M2 the father seals the van | real time, ~60 s | Wide from the dock: he comes down the dock stair with the seal and the log. Over Ethan's back: the father at the van's doors as he talks. Insert: the bolt seal through the hasp, its click. The father half-lit by the dock light: "You drive the hill road?" Focus pull from him to the MISSING poster on the office glass. Half-second flash: the face in the glare. Insert: the log held out, a pen on it. |
