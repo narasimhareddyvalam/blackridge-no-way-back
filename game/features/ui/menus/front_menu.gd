@@ -568,7 +568,7 @@ func _credits_text() -> String:
 		+ "the house six months later.")
 	_section(lines, "THE DEER ON THE HILL ROAD", "\"Realistic Animated Doe 3D Model\" by "
 		+ "WildMesh 3D (Sketchfab: WildMesh_3D), licensed CC BY 4.0: the doe that steps into the "
-		+ "van's lights, scaled to a white-tailed doe's height, her own clips kept.")
+		+ "van's lights, scaled to a white-tailed doe's height, with twelve of her own clips.")
 	_section(lines, "MAYA, LILY AND ADRIAN", "Maya is Female_Adult_07, Lily is Female_Child_01 "
 		+ "and Adrian is Business_Male_03, from the Microsoft Rocketbox avatar library, with its "
 		+ "idles, its talk and its walk, released under the MIT license above.")

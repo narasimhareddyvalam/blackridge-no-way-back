@@ -7,8 +7,10 @@ extends SceneTree
 ##    facing +Z.
 ## K2 in stage 0 she grazes on the right verge at the road's index 54; at about 13 m/s she steps
 ##    into the van's lane while it is 15-60 m off, freezes, bounds left across the road 8 m or more
-##    into the trees and is gone; sprinting she covers 9.5-13.5 m/s; her hooves stay within 0.15 m
-##    of the ground below her.
+##    into the trees and is gone, no longer processing; sprinting she covers 9.5-13.5 m/s; in every
+##    frame she is drawn (root motion on, as in play) she stands upright on the ground: her chest
+##    0.6-0.9 m above the ground beneath her, her head 0.3 m or more ahead of her along her way,
+##    her lowest bone within 0.15 m of the ground (the final review's finding C1).
 ## K3 her body and the van's (grown by 0.5 m) never meet; she was in its lane with it 40 m or
 ##    nearer, and clear of the lane before it was 6 m from her.
 ## K4 the same at the van's top speed (19 m/s): never meeting.
@@ -21,7 +23,7 @@ const MODEL := "res://features/characters/deer/deer.glb"
 const DEER_AT := 54
 const LANE := 1.0
 const VAN_HALF := 1.1
-const DEER_HALF := 0.7
+const DEER_HALF := 0.9
 const BODY := AABB(Vector3(-1.1, 0.15, -2.65), Vector3(2.2, 2.3, 5.8))
 
 var _checks: int = 0
@@ -51,11 +53,12 @@ func _run() -> void:
 	await _check_model()
 	var steady: Dictionary = await _drive(13.0)
 	_check(steady["placed"] and steady["stepped"] and steady["gone"] and steady["left"] <= -8.0
-		and steady["sprint"] >= 9.5 and steady["sprint"] <= 13.5 and steady["hooves"] <= 0.15,
-		("K2: placed on the right verge (%s); stepped into the lane with the van %.1f m off "
-		+ "(%s); gone (%s) %.1f m left of the road's middle; sprinting %.1f m/s; hooves at most "
-		+ "%.2f m off the ground") % [steady["placed"], steady["stepped_at"], steady["stepped"],
-		steady["gone"], steady["left"], steady["sprint"], steady["hooves"]])
+		and steady["sprint"] >= 9.5 and steady["sprint"] <= 13.5 and steady["upright"].is_empty()
+		and steady["rested"], ("K2: placed on the right verge (%s); stepped into the lane with the "
+		+ "van %.1f m off (%s); gone (%s, resting: %s) %.1f m left of the road's middle; "
+		+ "sprinting %.1f m/s; out of true: %s") % [steady["placed"], steady["stepped_at"],
+		steady["stepped"], steady["gone"], steady["rested"], steady["left"], steady["sprint"],
+		steady["upright"]])
 	_check(steady["met"] < 0.0 and steady["lane_near"] <= 40.0 and steady["clear"],
 		("K3: never meeting the van (closest %.2f m outside its grown body); in its lane with it "
 		+ "%.1f m off; clear of the lane before it was 6 m from her (%s)") % [-steady["met"],
@@ -144,9 +147,20 @@ func _drive(speed: float) -> Dictionary:
 	var deer: Node3D = _route.get("deer")
 	var frame := _frame()
 	var seen := {"placed": false, "stepped": false, "stepped_at": INF, "gone": false,
-		"left": INF, "sprint": 0.0, "hooves": 0.0, "met": -INF, "lane_near": INF, "clear": false}
+		"left": INF, "sprint": 0.0, "upright": "", "rested": false, "met": -INF, "lane_near": INF,
+		"clear": false}
 	if deer == null:
 		return seen
+	var skeleton := deer.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
+	var body := {}
+	skeleton.skeleton_updated.connect(func() -> void:
+		var lowest := INF
+		for bone in range(skeleton.get_bone_count()):
+			lowest = minf(lowest, (skeleton.global_transform * skeleton.get_bone_global_pose(bone))
+				.origin.y)
+		body["chest"] = _bone(skeleton, "RigChest_013")
+		body["head"] = _bone(skeleton, "RigHead_00")
+		body["lowest"] = lowest)
 	var lateral: float = (deer.global_position - frame[0]).dot(frame[1])
 	seen["placed"] = lateral > 2.0 and lateral < 4.5 \
 		and absf((deer.global_position - frame[0]).dot(frame[2])) < 3.0
@@ -175,8 +189,15 @@ func _drive(speed: float) -> Dictionary:
 			checked_clear = true
 			seen["clear"] = across < LANE - VAN_HALF - DEER_HALF
 		seen["met"] = maxf(seen["met"], _inside(deer.global_position, 0.5 + DEER_HALF))
-		seen["hooves"] = maxf(seen["hooves"], absf(deer.global_position.y
-			- _ground(deer.global_position)))
+		if deer.visible and seen["upright"].is_empty() and not body.is_empty():
+			var floor := _ground(deer.global_position)
+			var chest: float = (body["chest"] as Vector3).y - floor
+			var head: float = ((body["head"] as Vector3) - deer.global_position).dot(
+				deer.global_basis.z)
+			var low: float = absf(float(body["lowest"]) - floor)
+			if chest < 0.6 or chest > 0.9 or head < 0.3 or low > 0.15:
+				seen["upright"] = "%s: chest %.2f m up, head %.2f m ahead, lowest bone %.2f m off" \
+					% [phase, chest, head, low]
 		seen["left"] = minf(seen["left"], across)
 		if phase == "bounding":
 			sprint_frames += 1
@@ -187,6 +208,7 @@ func _drive(speed: float) -> Dictionary:
 				seen["sprint"] = Vector2(run.x, run.z).length() / (18.0 / 60.0)
 	keeper.release()
 	seen["gone"] = String(deer.get("phase")) == "gone" and not deer.visible
+	seen["rested"] = not deer.is_physics_processing()
 	return seen
 
 

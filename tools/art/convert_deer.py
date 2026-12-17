@@ -12,7 +12,9 @@ What it changes:
 - twelve of her clips are kept, named as Godot imports them. The cycles end in "-loop" (WalkSlow,
   Walk, Trot, Run, Sprint, Stand_Idle_02, Stand_Breathing_01, Stand_Eating_01); JumpStand,
   Trans_Stand_to_Sprint, Trans_TurnL and Trans_TurnR play once. Their travel stays on RigRoot_01,
-  her root-motion bone: the game moves her by it, so her hooves never slide;
+  her root-motion bone: the game moves her by it, so her hooves never slide. That bone's rest (from
+  Blender's guess at her bind pose) is a half turn from the turn every clip gives it; root motion
+  leaves the bone at its rest, so deer.gd holds it at the clips' turn;
 - her textures are written as WebP.
 
 Run from the repository root:
@@ -68,12 +70,21 @@ def main():
     bpy.ops.import_scene.gltf(filepath=str(SOURCE))
     scene = bpy.context.scene
     armature = next(o for o in scene.objects if o.type == "ARMATURE")
-    for obj in list(scene.objects):
-        if obj.type == "MESH" and obj.parent != armature:
-            bpy.data.objects.remove(obj, do_unlink=True)
-    for obj in scene.objects:
-        if obj.type == "EMPTY" and obj.matrix_basis.to_3x3().determinant() < 0.0:
-            obj.matrix_basis = Matrix.Identity(4)
+    strays = [o for o in scene.objects if o.type == "MESH" and o.parent != armature]
+    holders = {o.parent for o in strays if o.parent is not None and o.parent.type == "EMPTY"}
+    for obj in strays:
+        bpy.data.objects.remove(obj, do_unlink=True)
+    for holder in holders:
+        if not holder.children:
+            bpy.data.objects.remove(holder, do_unlink=True)
+    node = armature.parent
+    while node is not None:
+        if node.matrix_basis.to_3x3().determinant() < 0.0:
+            turn = node.matrix_basis.to_3x3()
+            assert node.matrix_basis.translation.length < 1e-6, "the mirror node moves her"
+            assert abs(abs(turn.determinant()) - 1.0) < 1e-4, "the mirror node scales her"
+            node.matrix_basis = Matrix.Identity(4)
+        node = node.parent
     bpy.context.view_layer.update()
     assert armature.matrix_world.to_3x3().determinant() > 0.0, "a mirror is left over her rig"
     body = max((o for o in scene.objects if o.type == "MESH"), key=lambda o: len(o.data.polygons))

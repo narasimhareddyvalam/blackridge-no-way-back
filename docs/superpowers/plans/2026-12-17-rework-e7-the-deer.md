@@ -28,7 +28,7 @@
 
 1. **A van at top speed (about 19 m/s), a van crawling, a van stopped short of her:** she always crosses and never touches it. → K3, K4, K5.
 2. **Her hooves on the ground and no sliding:** she moves by her own clips. → K2.
-3. **Once per load; none in later stages; none after a Continue from stage 1 on.** → K6, K7.
+3. **Once per load; none in later stages; none after a Continue from stage 1 on.** → K6.
 4. **The credit the licence requires is in the game.** → K1.
 
 ---

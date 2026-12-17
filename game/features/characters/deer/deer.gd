@@ -8,8 +8,10 @@ extends Node3D
 ## - As it closes (BOUND_ETA), or after FREEZE_MAX, she bounds across and into the trees, and is
 ##   gone. Whatever she is doing, she bounds at once if it is DANGER_ETA from her.
 ## She moves by her clips' own travel (root motion on RigRoot_01), her hooves kept to the ground.
-## She has no body; her timing keeps her out of the van's way at any speed it makes. She alone
-## plays her clips, and only while the van is within ACTIVE_RANGE.
+## Root motion leaves that bone at its rest, a half turn from the turn every clip gives it (the
+## model's bind pose), so she holds it at her clips' turn. She has no body; her timing keeps her
+## out of the van's way at any speed it makes. Gone once out of sight past RUN_OUT (or at RUN_CAP),
+## she stops. She alone plays her clips, and only while the van is within ACTIVE_RANGE.
 
 const MODEL = preload("res://features/characters/deer/deer.glb")
 const NOTICE_ETA := 3.2
@@ -19,7 +21,9 @@ const BOUND_ETA := 1.1
 const FREEZE_MAX := 1.2
 const DANGER_ETA := 0.8
 const RUN_OUT := 16.0
-const ACTIVE_RANGE := 150.0
+const RUN_CAP := 40.0
+const ACTIVE_RANGE := 80.0
+const ROOT_BONE := "RigRoot_01"
 const FRONT := 2.65
 ## A van this far to one side of her is on another way, not coming at her.
 const LANE_REACH := 12.0
@@ -33,6 +37,8 @@ var _player: AnimationPlayer
 var _skeleton: Skeleton3D
 var _start := Vector3.ZERO
 var _frozen_for := 0.0
+var _root_bone := -1
+var _root_turn := Quaternion.IDENTITY
 var _ray := PhysicsRayQueryParameters3D.new()
 
 
@@ -43,8 +49,13 @@ func _ready() -> void:
 	_player = body.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = body.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
 	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
-	_player.root_motion_track = NodePath(String(_player.get_node(_player.root_node)
-		.get_path_to(_skeleton)) + ":RigRoot_01")
+	var root := NodePath(String(_player.get_node(_player.root_node).get_path_to(_skeleton))
+		+ ":" + ROOT_BONE)
+	var standing := _player.get_animation("Stand_Idle_02")
+	_root_turn = standing.rotation_track_interpolate(standing.find_track(root,
+		Animation.TYPE_ROTATION_3D), 0.0)
+	_root_bone = _skeleton.find_bone(ROOT_BONE)
+	_player.root_motion_track = root
 	_ray.collision_mask = 1
 
 
@@ -54,15 +65,17 @@ func place(spot: Vector3, across: Vector3) -> void:
 	_start = spot
 	phase = "grazing"
 	visible = true
+	set_physics_process(true)
+	if vehicle != null:
+		_ray.exclude = [vehicle.get_rid()]
 	_player.play("Stand_Eating_01")
-	_player.advance(0.0)
+	_advance(0.0)
 	_to_ground()
 
 
 func _physics_process(delta: float) -> void:
 	if phase == "gone" or vehicle == null:
 		return
-	_ray.exclude = [vehicle.get_rid()]
 	if global_position.distance_to(vehicle.global_position) > ACTIVE_RANGE:
 		return
 	var eta := _eta()
@@ -79,13 +92,25 @@ func _physics_process(delta: float) -> void:
 		_frozen_for += delta
 		if eta <= BOUND_ETA or _frozen_for >= FREEZE_MAX:
 			_bound()
-	_player.advance(delta)
+	_advance(delta)
 	var travel := _skeleton.global_basis * _player.get_root_motion_position()
 	global_position += Vector3(travel.x, 0.0, travel.z)
 	_to_ground()
-	if phase == "bounding" and (global_position - _start).length() >= RUN_OUT:
+	var run := (global_position - _start).length()
+	if phase == "bounding" and run >= RUN_OUT and (run >= RUN_CAP or not _seen()):
 		phase = "gone"
 		visible = false
+		set_physics_process(false)
+
+
+func _advance(delta: float) -> void:
+	_player.advance(delta)
+	_skeleton.set_bone_pose_rotation(_root_bone, _root_turn)
+
+
+func _seen() -> bool:
+	var camera := get_viewport().get_camera_3d()
+	return camera != null and camera.is_position_in_frustum(global_position + Vector3.UP * 0.8)
 
 
 func _bound() -> void:
