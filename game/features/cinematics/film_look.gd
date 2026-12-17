@@ -3,7 +3,9 @@ extends CanvasLayer
 ## (`film_grade.gdshader`), black bars for a 2.39 frame, the cards (a studio or title card, centred,
 ## its letters spaced, under a short red rule), a caption at the bottom left (a red bar, a title and
 ## a line under it), a title filling the screen on black, the dip to black at each cut, and the
-## skip hint in the bottom bar. Shown only while a cutscene plays.
+## skip hint in the bottom bar. Shown only while a cutscene plays. A shot can be security footage
+## instead (show_cctv; Mission 1's shelter camera): the same grade turned grey and grainy, no bars,
+## the camera's name, a blinking REC and its time.
 
 const GRADE = preload("film_grade.gdshader")
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
@@ -16,6 +18,14 @@ const CARD_FADE := 0.6
 const FULL_SIZE := 150
 const FULL_SPACING := 34.0
 const FULL_SHARE := 0.9
+## The security-footage grade: an infrared night camera's grey, its contrast and its noise, in the
+## film grade's own terms.
+const CCTV_GRADE := {"exposure": 1.35, "gamma": 0.9, "saturation": 0.0, "contrast": 1.55,
+	"streak": 0.0, "bloom": 0.2, "vignette": 0.55, "grain": 0.085,
+	"shadow_cast": Vector3(0.0, 0.01, 0.0), "light_cast": Vector3(0.0, 0.015, 0.0)}
+const CCTV_INK := Color(0.92, 0.92, 0.92)
+const CCTV_MARGIN := 40.0
+const REC_BLINK := 1.0
 
 var _grade: ColorRect
 var _black: ColorRect
@@ -33,6 +43,12 @@ var _full: VBoxContainer
 var _full_title: Label
 var _full_sub: Label
 var _shown := false
+var _cctv: Control
+var _cctv_label: Label
+var _cctv_rec: Label
+var _cctv_stamp: Label
+var _film_grade := {}
+var _blink := 0.0
 
 
 func _ready() -> void:
@@ -134,9 +150,43 @@ func _ready() -> void:
 	_skip.anchor_bottom = 1.0
 	_skip.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	root.add_child(_skip)
+	_build_cctv(root)
 	root.resized.connect(_fit)
 	_fit()
 	show_film(false)
+	set_process(false)
+
+
+func _build_cctv(root: Control) -> void:
+	_cctv = Control.new()
+	_cctv.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_cctv.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_cctv.visible = false
+	root.add_child(_cctv)
+	_cctv_label = _label(22, CCTV_INK, 3.0)
+	_cctv_label.position = Vector2(CCTV_MARGIN, CCTV_MARGIN)
+	_cctv.add_child(_cctv_label)
+	_cctv_rec = _label(22, Color(0.95, 0.12, 0.1), 3.0)
+	_cctv_rec.text = "● REC"
+	_cctv_rec.anchor_left = 1.0
+	_cctv_rec.anchor_right = 1.0
+	_cctv_rec.offset_left = -CCTV_MARGIN - 110.0
+	_cctv_rec.offset_top = CCTV_MARGIN
+	_cctv.add_child(_cctv_rec)
+	_cctv_stamp = _label(24, CCTV_INK, 3.0)
+	_cctv_stamp.anchor_top = 1.0
+	_cctv_stamp.anchor_bottom = 1.0
+	_cctv_stamp.offset_left = CCTV_MARGIN
+	_cctv_stamp.offset_top = -CCTV_MARGIN - 32.0
+	_cctv.add_child(_cctv_stamp)
+	for label: Label in [_cctv_label, _cctv_rec, _cctv_stamp]:
+		label.add_theme_color_override("font_outline_color", Color.BLACK)
+		label.add_theme_constant_override("outline_size", 6)
+
+
+func _process(delta: float) -> void:
+	_blink += delta
+	_cctv_rec.modulate.a = 1.0 if fmod(_blink, REC_BLINK) < REC_BLINK * 0.6 else 0.0
 
 
 func _label(size: int, colour: Color, spacing: float) -> Label:
@@ -166,6 +216,7 @@ func show_film(on: bool) -> void:
 	_shown = on
 	visible = on
 	if not on:
+		hide_cctv()
 		clear_texts()
 		set_black(false)
 		set_dip(0.0)
@@ -173,7 +224,53 @@ func show_film(on: bool) -> void:
 
 
 func bars_shown() -> bool:
-	return _shown and visible
+	return _shown and visible and _bars[0].visible
+
+
+## The shot as security footage: the grade grey and grainy, no bars, `label` (the camera's name)
+## at the top, REC blinking, the time at the bottom (set_stamp).
+func show_cctv(label: String) -> void:
+	var grade := _grade.material as ShaderMaterial
+	if not _cctv.visible:
+		_film_grade.clear()
+		for key: String in CCTV_GRADE:
+			_film_grade[key] = grade.get_shader_parameter(key)
+	for key: String in CCTV_GRADE:
+		grade.set_shader_parameter(key, CCTV_GRADE[key])
+	for bar in _bars:
+		bar.visible = false
+	_cctv_label.text = label
+	_cctv.visible = true
+	_blink = 0.0
+	set_process(true)
+
+
+func set_stamp(text: String) -> void:
+	_cctv_stamp.text = text
+
+
+## The film look again: its own grade and bars, the footage's words gone.
+func hide_cctv() -> void:
+	if not _cctv.visible:
+		return
+	var grade := _grade.material as ShaderMaterial
+	for key: String in _film_grade:
+		grade.set_shader_parameter(key, _film_grade[key])
+	for bar in _bars:
+		bar.visible = true
+	_cctv.visible = false
+	set_process(false)
+
+
+func cctv_shown() -> bool:
+	return _cctv.visible and visible
+
+
+## The footage's words while it shows: the camera's name, REC and the time; none otherwise.
+func cctv_texts() -> Array[String]:
+	if not cctv_shown():
+		return []
+	return [_cctv_label.text, _cctv_rec.text, _cctv_stamp.text]
 
 
 ## The shot's grade: its exposure and gamma (1 and 0.92 as the look stands).

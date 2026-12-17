@@ -8,6 +8,8 @@ extends Node
 ## has no cut. While it plays the HUD is hidden and Ethan's keys held; E, Enter or Space skips it.
 ## When it ends, played through or skipped, the player's camera, the HUD and his keys come back.
 ## A shot's `out` fades it to black over its last seconds, for a cutscene the game leaves in black.
+## A shot's `tick` is called with its time each frame (a replay keeping step with it); its `cctv`
+## ({label, stamp}) shows it as security footage, `stamp` called with its time for the clock.
 
 signal finished(skipped: bool)
 
@@ -93,7 +95,11 @@ func _enter(index: int) -> void:
 	_t = 0.0
 	var each: Dictionary = _shots[index]
 	film.set_black(bool(each.get("black", false)))
+	if not each.has("cctv"):
+		film.hide_cctv()
 	film.set_grade(float(each.get("exposure", 1.0)), float(each.get("gamma", 0.92)))
+	if each.has("cctv"):
+		film.show_cctv(String((each["cctv"] as Dictionary).get("label", "")))
 	if each.has("card"):
 		var card: Array = each["card"]
 		film.show_card(card[0], card[1])
@@ -132,6 +138,12 @@ func _process(delta: float) -> void:
 	film.show_skip(_elapsed() >= SKIP_AFTER)
 	var each: Dictionary = _shots[shot]
 	var seconds := float(each["seconds"])
+	if each.has("tick"):
+		(each["tick"] as Callable).call(_t)
+	if each.has("cctv"):
+		var stamp: Variant = (each["cctv"] as Dictionary).get("stamp")
+		if stamp is Callable:
+			film.set_stamp(String((stamp as Callable).call(_t)))
 	if each.has("card") and _t >= seconds - FilmLook.CARD_FADE - 0.4:
 		film.hide_card()
 	var hold := float(each.get("hold", 0.0))

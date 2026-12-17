@@ -36,6 +36,12 @@ const ONCOMING_END := 690
 const ETA_FLOOR := 6.0
 const Pedestrian = preload("res://features/characters/pedestrian/pedestrian.gd")
 const HitReplay = preload("hit_replay.gd")
+## The shelter camera's footage (Plan E part 6): its name on the frame, its lens, how long it holds
+## on the stopped van after the tape, and its fade to black.
+const SHELTER_CAMERA := "CAM 04   HILL RD / BUS SHELTER"
+const FOOTAGE_FOV := 62.0
+const FOOTAGE_HOLD := 0.8
+const FOOTAGE_OUT := 0.6
 const PhoneCall = preload("phone_call.gd")
 const CALL_AT := 91
 const CALL_SEARCH := Vector2i(0, 300)
@@ -89,6 +95,8 @@ var fleeing: bool = false
 var play_moment: Callable
 ## The hit as the bus shelter's camera recorded it, from the man's appearing to the van's stop.
 var replay := HitReplay.new()
+## Whether a cutscene plays (the app's): the van is held after the hit until none does.
+var cutscene_playing: Callable
 ## The moments played since this load, each once; whether the van has been driven since it was
 ## placed (a load, a recovery), so the valley's moment waits for a stop he drives to.
 var _moments := {}
@@ -179,7 +187,7 @@ func _physics_process(delta: float) -> void:
 			replay.stop_recording()
 			came_to_rest.emit()
 		_held_for += delta
-		if _held_for >= HOLD_SECONDS and not vehicle.replaying:
+		if _held_for >= HOLD_SECONDS and not vehicle.replaying and not _cutscene_on():
 			_held_for = -1.0
 			vehicle.held = false
 			vehicle.foot_on_brake = true
@@ -188,6 +196,29 @@ func _physics_process(delta: float) -> void:
 				vehicle.global_position + Vector3.UP * 0.1)
 			_save_checkpoint(false)
 			_update_objective()
+
+
+## The bus shelter camera's footage of the hit, from the tape (Plan E part 6): its lens held still
+## on the crossing as the tape plays, then a moment on the stopped van, fading to black; nothing
+## where there is no tape.
+func replay_shot() -> Dictionary:
+	if not replay.has_tape() or crossing == null:
+		return {}
+	var lens: Transform3D = crossing.call("camera_view")
+	return {"name": "shelter_camera", "seconds": replay.span() + FOOTAGE_HOLD, "out": FOOTAGE_OUT,
+		"fov": Vector2(FOOTAGE_FOV, FOOTAGE_FOV), "from": lens, "to": lens,
+		"cctv": {"label": SHELTER_CAMERA, "stamp": replay.stamp_at}, "tick": _footage_at}
+
+
+func _footage_at(t: float) -> void:
+	if t < replay.span():
+		replay.show_at(t)
+	else:
+		replay.stop()
+
+
+func _cutscene_on() -> bool:
+	return cutscene_playing.is_valid() and bool(cutscene_playing.call())
 
 
 ## A moment (spec §7.4), once since this load.

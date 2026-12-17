@@ -262,6 +262,7 @@ func _ready() -> void:
 	run.moment_playing = func() -> bool: return _moment_on
 	cargo.play_moment = play_moment
 	route.play_moment = play_moment
+	route.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
 	run.cover_after_cutscene = func() -> void:
 		cutscene.connect("finished", func(_skipped: bool) -> void: hud.cover(),
 			CONNECT_ONE_SHOT)
@@ -365,6 +366,8 @@ func _has_progress() -> bool:
 
 
 func _reset_session() -> void:
+	if cutscene != null and cutscene.is_connected("finished", _after_replay):
+		cutscene.disconnect("finished", _after_replay)
 	route.phone_call.stop()
 	van.holding_line = false
 	_moment_on = false
@@ -506,11 +509,28 @@ func _struck(speed: float) -> void:
 		_hit_cut_left = HIT_CUT
 
 
-## Ethan's shock after the hit (C67, Assignment 7's fourth clip): as the van comes to rest, a shot
-## from outside its front-left, at the windshield's height, looking in through the crack at him in
-## the driver's seat (Shock, his hands closing on the wheel), for SHOCK_SECONDS inside the hold;
-## then the cab's view. It plays once: continuing from the hit's checkpoint starts after it.
+## As the van comes to rest after the hit: first the bus shelter camera's footage of it (the
+## author's "a cctv camera shot ... giving a hint to user someone recorded it", Plan E part 6),
+## then Ethan's shock. Neither plays again on continuing from the hit's checkpoint (no tape kept).
 func _shock() -> void:
+	var footage: Dictionary = route.call("replay_shot")
+	if footage.is_empty():
+		_play_shock()
+		return
+	cutscene.connect("finished", _after_replay, CONNECT_ONE_SHOT)
+	cutscene.call("play", [footage], hud, driver, van.get_camera())
+
+
+## The footage over, played or skipped: the van and the man as they are, then the shock at once.
+func _after_replay(_skipped: bool) -> void:
+	route.replay.stop()
+	_play_shock()
+
+
+## Ethan's shock after the hit (C67, Assignment 7's fourth clip): a shot from outside the van's
+## front-left, at the windshield's height, looking in through the crack at him in the driver's seat
+## (Shock, his hands closing on the wheel), for SHOCK_SECONDS inside the hold; then the cab's view.
+func _play_shock() -> void:
 	var eye := _cab_eye()
 	var rim := _wheel_rim(van.get_node("VanPresentation").get("_wheel") as MeshInstance3D, eye)
 	driver.call("play_seated", van, eye, rim)

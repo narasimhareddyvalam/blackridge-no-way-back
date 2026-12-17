@@ -14,6 +14,11 @@ const SETBACK := 1.3
 ## crossing's cleanup puts it out (`camera_light`).
 const CAMERA_AT := Vector3(1.75, 2.55, 0.85)
 const CAMERA_BLINK := 0.8
+## Its footage is seen from this far ahead of its head, clear of its own housing.
+const LENS_AHEAD := 0.2
+## The close-up of it in the cleanup (from, then to), each from its place: ahead along the road,
+## out toward the road, and down; in front of its head, a slow push in.
+const CLOSE_UP: Array[Vector3] = [Vector3(0.6, 0.8, 0.2), Vector3(0.5, 0.7, 0.18)]
 const GLASS_HEIGHT := 1.75
 const KERB_OUT := 0.35
 const PATH_WIDTH := 1.3
@@ -32,6 +37,7 @@ var clearings: Array[Rect2] = []
 
 var _steel := StandardMaterial3D.new()
 var _camera: Node3D
+var _head: Node3D
 var _led: MeshInstance3D
 var _camera_on := true
 var _blink := 0.0
@@ -50,6 +56,7 @@ func build(road: RefCounted, terrain: Node3D, near: Vector2, concrete: Material,
 	kerb = centre + right * (half_width + KERB_OUT)
 	_materials()
 	_shelter(road, terrain, concrete)
+	_aim_camera()
 	_path(terrain, gravel)
 
 
@@ -118,14 +125,22 @@ func _build_camera(shelter: Node3D) -> void:
 	shelter.add_child(_camera)
 	var housing := Build.material(Color("3a3f44"), 0.5)
 	Build.box(_camera, Vector3(0.0, -0.12, -0.18), Vector3(0.04, 0.04, 0.4), _steel)
-	Build.box(_camera, Vector3.ZERO, Vector3(0.12, 0.11, 0.22), housing)
-	Build.box(_camera, Vector3(0.0, 0.0, 0.12), Vector3(0.07, 0.07, 0.03), Build.material(
+	_head = Node3D.new()
+	_head.name = "Head"
+	_camera.add_child(_head)
+	Build.box(_head, Vector3.ZERO, Vector3(0.12, 0.11, 0.22), housing)
+	Build.box(_head, Vector3(0.0, 0.0, 0.12), Vector3(0.07, 0.07, 0.03), Build.material(
 		Color("0d0f11"), 0.2))
-	var panel := Build.box(_camera, Vector3(0.0, 0.16, -0.12), Vector3(0.36, 0.015, 0.26),
+	var panel := Build.box(_head, Vector3(0.0, 0.16, -0.12), Vector3(0.36, 0.015, 0.26),
 		Build.material(Color("16233a"), 0.25))
 	panel.rotation.x = -0.45
-	_led = Build.box(_camera, Vector3(0.04, 0.045, 0.111), Vector3(0.012, 0.012, 0.006),
+	_led = Build.box(_head, Vector3(0.04, 0.045, 0.111), Vector3(0.012, 0.012, 0.006),
 		Build.luminous(Color(1.0, 0.08, 0.05), 4.0))
+
+
+## The camera's head turned on its arm to the crossing it watches (its lens is the head's +Z).
+func _aim_camera() -> void:
+	_head.global_basis = Basis.looking_at(_head.global_position - centre, Vector3.UP)
 
 
 ## The camera recording (its light blinking) or put out.
@@ -141,6 +156,23 @@ func camera_lit() -> bool:
 
 func camera_point() -> Vector3:
 	return _camera.global_position if _camera != null else Vector3.INF
+
+
+## The camera's own view, for its footage (Mission 1's replay): from just ahead of its lens,
+## looking out of it.
+func camera_view() -> Transform3D:
+	var out := _head.global_basis.z
+	return Transform3D(Basis.looking_at(out, Vector3.UP), _head.global_position + out * LENS_AHEAD)
+
+
+## The cleanup's close-up of the camera (CLOSE_UP), each view looking at its lens.
+func camera_close_up() -> Array[Transform3D]:
+	var lens := _camera.global_position
+	var views: Array[Transform3D] = []
+	for step in CLOSE_UP:
+		var at := lens + forward * step.x - right * step.y + Vector3.DOWN * step.z
+		views.append(Transform3D(Basis.looking_at(lens - at, Vector3.UP), at))
+	return views
 
 
 func _show_led(on: bool) -> void:

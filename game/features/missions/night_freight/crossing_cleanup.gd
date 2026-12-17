@@ -127,6 +127,7 @@ func shots() -> Array:
 	var stop := _stop()
 	var shelter := crossing.get_node("Shelter") as Node3D
 	var lens: Vector3 = crossing.call("camera_point")
+	var close: Array = crossing.call("camera_close_up")
 	var door := stop * Vector3(-1.4, 0.0, -1.2)
 	var face := door + Vector3.UP * 1.62
 	var away := (stop.origin - door).normalized()
@@ -150,9 +151,7 @@ func shots() -> Array:
 			"exposure": 1.3, "gamma": 0.8, "from": _look(doors, stop * Vector3(0.0, 1.1, 2.8)),
 			"to": _look(doors + Vector3.UP * -0.05, stop * Vector3(0.0, 1.05, 2.8))},
 		{"name": "camera", "seconds": float(SHOTS[4][1]), "fov": Vector2(26.0, 24.0),
-			"exposure": 1.35, "gamma": 0.78, "from": _look(lens + across * -0.9
-			+ Vector3.DOWN * 0.25 + ahead * 0.3, lens), "to": _look(lens + across * -0.8
-			+ Vector3.DOWN * 0.22 + ahead * 0.25, lens)},
+			"exposure": 1.35, "gamma": 0.78, "from": close[0], "to": close[1]},
 		{"name": "phone", "seconds": float(SHOTS[5][1]), "fov": Vector2(30.0, 28.0),
 			"exposure": 1.25, "gamma": 0.82, "from": _look(face - away * 0.7 + Vector3.UP * 0.12
 			+ away.cross(Vector3.UP) * 0.35, face + away * 0.5 + Vector3.DOWN * 0.15),
