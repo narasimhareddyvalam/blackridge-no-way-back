@@ -3,8 +3,8 @@ extends SceneTree
 ## no van swap. Sealed, his own van goes straight to the warehouse compound and docks at door 3;
 ## he hands his keys in at the dock office's hatch, can't drive off without them, waits in the
 ## drivers' room inside the east warehouse with a coffee from the machine by its window (rework
-## Plan C part 2, spec §6.2 step 10), sees (a caption, standing in for Plan D's cutscene) and is
-## seen, and the warning text comes: GET OUT OF THE DRIVERS' ROOM; the escape's patrols then hunt
+## Plan C part 2, spec §6.2 step 10), sees through the window and is seen (the window's scene,
+## Plan D part 2), and the warning text comes: GET OUT OF THE DRIVERS' ROOM; the escape's patrols then hunt
 ## him (Assignment 9's guards and catch rules); caught, he is back in the drivers' room with his
 ## keys on the board; he takes them, boards, the gate opens and driving out of it saves stage 4. A
 ## reload at stage 3 starts at handing the keys in.
@@ -114,22 +114,23 @@ func _check_wait_and_warning() -> void:
 	await _walk_to(Vector3(room.x, float(_cargo.get("ROOM_FLOOR")), room.z))
 	await _walk_to(_cargo.get("COFFEE"))
 	await _press("interact")
-	var caption := ""
+	var director := _app.get("cutscene") as Node
+	var scene: Array = []
 	var waited := 0.0
-	while waited < 20.0 and String(_hud.call("text_message")).is_empty():
-		var said := String(_hud.call("subtitle"))
-		if said.contains("Rifles"):
-			caption = said
+	while waited < 25.0 and String(_hud.call("text_message")).is_empty():
+		if scene.is_empty() and bool(director.get("playing")):
+			scene = director.call("shot_names")
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _seconds(0.5)
 	var text := String(_hud.call("text_message"))
-	_check(asked == "WAIT IN THE DRIVERS' ROOM" and caption.contains("Rifles")
+	_check(asked == "WAIT IN THE DRIVERS' ROOM" and scene.has("through_glass")
 		and text.contains("They saw you") and _objective() == "GET OUT OF THE DRIVERS' ROOM"
 		and _cargo.get("escape") != null,
 		("W10: WAIT IN THE DRIVERS' ROOM (%s); in it, a coffee from the machine by the window; "
-		+ "after the wait he sees the rifles (\"%s\"), the warning comes (\"%s\"), GET OUT OF "
-		+ "THE DRIVERS' ROOM (%s), and the patrols hunt") % [asked, caption, text, _objective()])
+		+ "after the wait he sees the rifles through the window (the window's scene: %s), the "
+		+ "warning comes (\"%s\"), GET OUT OF THE DRIVERS' ROOM (%s), and the patrols hunt") % [
+		asked, scene, text, _objective()])
 
 
 func _check_caught() -> void:
