@@ -1,5 +1,64 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, late morning (building under C77): Plan E part 2, the rest of the
+moments** (`docs/superpowers/plans/2026-12-17-rework-e2-more-moments.md`). With Part 1's five, every
+"Moment:" in spec §6 now plays; the standoff's slow motion was already built.
+- **What a player gets: four more moments** (each plays once per load; E skips it; R does nothing):
+  - **Mission 1:** told to stop at the viewpoint, and stopped there by driving to it, "the_valley"
+    (3 s) swings out from beside the van, up over the slope, toward the town. It doesn't play
+    after a Continue or an R recovery that puts the van there, until he drives.
+  - **Mission 2:** stopped dark on the viewpoint's lay-by, anywhere along its widened stretch, as a
+    chasing SUV that has lost him drives past within 30 m: "the_dark" (2.5 s) drops low ahead of
+    the van, looking back to the SUV's lamps. It doesn't play while an SUV still knows where he is.
+  - **Mission 3:** at GET OUT, the van within 8 m inside the wharf's open gate, lined up and with its
+    way clear: "the_wharf_gate" (2 s), low outside the gate.
+  - **Mission 4:** as the first man with a clear view of the high beams is dazzled: "the_beams"
+    (2 s), from behind his shoulder into the lamps.
+  - A van holding its line no longer rolls on a slope (it had rolled 1.76 m at the viewpoint).
+  - At the wheel no man can hurt him, so only his time in the van holds over the beams' moment, and
+    the men go on.
+- **Built:** c12482e plan; 2d5ea76, 3806427 and f8214cc; the fix pass d10f574 and 761f437.
+  - Re-pins in their own commits: `test_roadblock` B2 (1cce31c) and the playthrough bot (2c65019).
+    E would skip the beams' moment, so both now let it play out first.
+  - Files: `night_freight/first_drive.gd`, `the_wrong_cargo.gd`, `ambush.gd`, `roadblock.gd`,
+    `last_run.gd`, `pursuer.gd` (`knows`), `freight_van.gd`.
+  - Tests: `test_moments_dark` 8/8, `test_moments_fights` 6/6.
+- **The final review** (a fresh Opus reviewer, with headless probes) said "with fixes": four
+  important, nothing critical. One pass (761f437), each fix seen failing first
+  (`logs/a10/moments2/fix/red`):
+  - the dark's moment played for the SUV parked behind him in plain sight, and used itself up;
+  - Mission 1's moment record lasted the whole run of the game, not one load;
+  - nothing asked the player to stop at the viewpoint;
+  - only about ±4 m of the 36 m lay-by counted;
+  - the beams' camera stood inside a convoy car for the men on the cars' right (raised from minor).
+  - After it, every suite at 761f437: 158 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/moments2/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/moments2/fix/playthrough/playthrough.md`).
+  - Commands, from the repository root:
+    `LOG_DIR=logs/a10/moments2/fix/green2 scripts/run-test.sh test_moments_dark.gd 60 900`;
+    `bash logs/a10/moments2/fix/suites/run_suites.sh <new scratch folder>`.
+- **Rulings for the author** (the E2 ledger has all of them):
+  - The viewpoint's words ask him to stop, but the stage still moves on as built if he drives
+    through. Requiring the stop would change Mission 1's flow.
+  - E right after the high beams skips their moment and costs one more press to get out. Left for
+    your playtest.
+- **Deferred minors:**
+  - the wharf gate's camera stands on the north post's line, so a rare line from the south passes
+    through it;
+  - moments meant for a stopped van keep a creeping van's speed (up to about 1 m);
+  - small cleanups.
+- **Unverified (headless draws nothing):** how the four shots look; tree crowns have no collision,
+  so only your look can tell whether one hides a shot.
+- **Next:** Plan E part 3, background life. An audit against spec §9.4's table found what is
+  missing:
+  - the gas station has no clerk, nobody fuelling, no radio and no rain on its canopy;
+  - bay 2 at the depot has no forklift, mechanic, radio or reversing beepers;
+  - the wharf has no watchman, reefer hum or foghorn;
+  - the airfield has no rotating beacon or pilot;
+  - the hill road has no log truck or deer;
+  - the lumber yard's iron roof has no rain sound.
+
 **Continued 2026-12-17, morning (building under C77): the GPU search, and Plan E part 1, the
 moments** (`docs/superpowers/plans/2026-12-17-rework-e1-moments.md`):
 - **The GPU price (eb075a3), not yet timed.** The screen was locked, so the Metal HUD logged nothing
