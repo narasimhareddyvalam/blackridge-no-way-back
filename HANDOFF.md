@@ -40,8 +40,9 @@ shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
       docs);
     - the forest's two pins re-pinned for it, 22c4c59 (`test_roadside_trees` T8) and 9f5811b
       (`test_harbour_flats` H8): its new place leaves out the 2 trees standing on it;
-    - logs aef8eeb.
-  - **Tests:** `test_hit_replay` 14/14 (R1-R14).
+    - logs aef8eeb;
+    - the move's own final review: fix pass e9a8b35, R4's tolerance eb1b316, logs c036866.
+  - **Tests:** `test_hit_replay` 15/15 (R1-R15); `test_cleanup_glass` 1/1 (new).
   - **The final review** (a fresh Opus reviewer): one critical, two important and three raised.
     All were fixed, each seen failing first:
     - the camera looked along its own roof;
@@ -50,6 +51,21 @@ shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
     - the stop lamps lit through the approach;
     - E skipping the footage at once;
     - a recording that never ended after Continue.
+  - **The move's own final review** (a fresh Opus reviewer, on 7df1ac8..9f5811b): "with fixes".
+    It found no critical problem, four important ones and four minor ones. The move itself is
+    sound: the forest is untouched outside the new plot, Mission 2 follows the shelter, and the
+    thrown man never touches it at 20-70 km/h. Fixed, each seen failing first:
+    - R14 passed only because 40 km/h landed on the camera's frames. `reaches()` now gives the
+      first camera frame with the van at the camera, and R15 checks it.
+    - R13 measured the man inside the van's box collider. It now checks the camera's last frame
+      before the impact.
+    - The cleanup's through-glass shot was hidden by the shelter's posts or its timetable at some
+      hits. Its eye is now the nearest place behind the glass with a clear view (`_glass_eye()`).
+      `test_cleanup_glass` G1 checks 27 places, 4-36 m past the crossing.
+    - R12's braking check had been dropped on a false premise. It is restored.
+    - The held frame's wheels kept turning. It now holds still.
+    - R4's 1 mm failed at 39 km/h; it is now 1 cm, as the man's bodies.
+    - Wording: C79 had misread C38's "uphill side", which is the side of the road.
 - **The deer.** The author asked: "get a realistic animated one (I'd need to use your Blender) - do
   it for me".
   - A white-tailed doe, "Realistic Animated Doe 3D Model" by WildMesh 3D (Sketchfab, CC BY 4.0).
@@ -67,6 +83,16 @@ shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
   - **The final review:** "not ready as committed". The critical finding: in play she was drawn
     upside down under the road. That is fixed, with the important finding (the hooves check could
     never fail) and two raised minors (idle per-frame work; vanishing in plain sight).
+- **Runs at e9a8b35, the fix pass** (exact commands, real results):
+  - `LOG_DIR=logs/a10/replay/fix2/green_final scripts/run-test.sh test_hit_replay.gd 60 700` at
+    eb1b316 → HIT REPLAY RESULT: 15/15 passed. It also passes at 42 and 38 km/h in clones
+    (`logs/a10/replay/fix2/kmh42`, `kmh38`).
+  - `LOG_DIR=logs/a10/replay/fix2/green scripts/run-test.sh test_cleanup_glass.gd 60 700` →
+    CLEANUP GLASS RESULT: 1/1 passed (RED first: 60 blocked views, `fix2/red`).
+  - Neighbours (`logs/a10/replay/fix2/near`): all 21 pass.
+  - `bash logs/a10/replay/fix2/suites/run_suites.sh <scratch>` at e9a8b35 → 168 runs, all exit 0
+    with 0 failures, no script or shader errors; the art and sound checks 0 failures.
+  - The playthrough (`logs/a10/replay/fix2/playthrough`) reached the title screen.
 - **Runs at e7ea4bc** (exact commands, real results):
   - `LOG_DIR=logs/a10/replay/move/green_end scripts/run-test.sh test_hit_replay.gd 60 700` → HIT
     REPLAY RESULT: 14/14 passed. With the shelter in its first place it fails R5, R13 and R14
@@ -110,6 +136,10 @@ shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
   - **The opening's "empty_shelter" shot** ("out of the empty shelter at the road") has always been
     framed from the crossing's kerb, never from inside the shelter. Framed from the shelter's new
     place, it would show the CCTV's own view before the hit. Your call; unchanged.
+  - **The shelter's first place** is left as a bare 10 × 10 m patch with no trees, kept so the
+    forest stays as it was. It sits in the background of the CCTV footage (about 30° off its axis),
+    the opening's "crossing" shot (about 11°) and the cleanup's "rise" (about 28°). It could be
+    dressed, for example as a gravel pull-off. Your look.
   - Every ruling and deferred minor is in the E6 and E7 ledgers (`.superpowers/sdd/`).
 - **Deferred minors:**
   - **E6:**
@@ -123,13 +153,16 @@ shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
     - she ignores Ethan on foot.
 - **The next run may rely on:**
   - the shelter's place: `bus_stop.gd`'s `SHELTER_AHEAD`; tests park at the crossing's index + 5;
-  - `hit_replay.gd`'s `reaches(point)`;
-  - Mission 1's `replay_shot()`, which ends at the camera.
+  - `hit_replay.gd`'s `reaches(point)` (on the camera's frames) and `show_at(t, still)`;
+  - Mission 1's `replay_shot()`, which ends at the camera and holds that frame still;
+  - `bus_stop.gd`'s `through_glass()` and `clear_of_shelter()`, and `crossing_cleanup.gd`'s
+    `_glass_eye()`.
 - **Unverified:**
   - how either looks on the GPU at speed;
   - the impact's readability in motion, a human look;
-  - hits at other speeds in a window. R1-R14 drive at 40 km/h. In a slow enough hit the van stops
-    short of the camera, and then the footage runs to its stop; that path is untested.
+  - hits at other speeds in a window. R1-R15 drive at 40 km/h (38 and 42 checked once). The
+    reviewer's probes showed hits at 25 km/h or less stop short of the camera, so the footage runs
+    to the stop; no test covers that path.
 - **What remains of the rework:**
   - the epilogue drive and dawn, which wait for your lighting OK;
   - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
