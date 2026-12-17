@@ -42,6 +42,7 @@ const CONCRETE = preload("res://features/environments/depot_yard/polyhaven/textu
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const HomeDressing = preload("home_dressing.gd")
+const EpilogueDrive = preload("epilogue_drive.gd")
 ## The watcher's shoulders as he sits, and his arms raised to hold the phone before his face.
 const SEATED_SHOULDERS := 1.12
 const PHONE_UP := 0.22
@@ -67,12 +68,19 @@ const LINES: Array = [
 ]
 const MESSAGES: Array = [[56.5, true, "Found them."], [58.6, false, "All three?"],
 	[60.6, true, "Yes."], [64.0, false, "Don't approach them. Not yet."]]
+## The drive Lily was promised (rework Plan G, task 2; C80): played from "They leave laughing",
+## the clock held while it lasts; then the empty driveway's shot.
+const DRIVE_AT := 27.0
+const BACK_AT := 35.0
 const BLACK_AT := 73.0
 const TITLE_AT := 75.2
 const END_AT := 81.5
 
 var playing := false
 var world: Node3D
+## The drive while it plays (`epilogue_drive.gd`).
+var road_drive: Node3D
+var _driven := false
 var _viewport: SubViewport
 var _layer: CanvasLayer
 var _black: ColorRect
@@ -211,10 +219,10 @@ func _lay_out() -> void:
 	_slab(Vector3(0.0, -0.05, -20.0), Vector3(300.0, 0.1, 300.0), _lawn())
 	var asphalt := _material(ASPHALT, 0.2, 0.8)
 	var concrete := _material(CONCRETE, 0.35, 0.85)
-	_slab(Vector3(0.0, 0.01, STREET_Z), Vector3(300.0, 0.06, STREET_WIDE), asphalt)
+	_slab(Vector3(-45.0, 0.01, STREET_Z), Vector3(210.0, 0.06, STREET_WIDE), asphalt)
 	for side in [-1.0, 1.0]:
-		_slab(Vector3(0.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(300.0, 0.15,
-			0.2), concrete)
+		_slab(Vector3(-45.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(210.0,
+			0.15, 0.2), concrete)
 	var drive_from := -1.0
 	var drive_to := STREET_Z + STREET_WIDE / 2.0
 	_slab(Vector3(DRIVE_X, 0.03, (drive_from + drive_to) / 2.0), Vector3(3.8, 0.08, drive_from
@@ -489,12 +497,19 @@ func _label(size: int, colour: Color) -> Label:
 func _process(delta: float) -> void:
 	if not playing:
 		return
+	if road_drive != null:
+		if not bool(road_drive.get("done")):
+			return
+		_back_from_drive()
 	_clock += delta
 	_black.visible = _clock < 0.8 or _clock >= BLACK_AT
 	_frame_camera()
 	_walk(delta)
 	_say()
 	_drive(delta)
+	if _clock >= DRIVE_AT and not _driven:
+		_start_drive()
+		return
 	_watch()
 	if _clock >= TITLE_AT and not _title.visible:
 		_title.visible = true
@@ -588,11 +603,6 @@ func _drive(delta: float) -> void:
 		for person in [_ethan, _maya, _lily]:
 			person.visible = false
 		_music.play()
-	if _clock >= 27.6 and _clock < 36.0:
-		var path: Array[Vector3] = [VAN_AT, Vector3(DRIVE_X, 0.0, STREET_Z + 1.9), Vector3(DRIVE_X
-			+ 6.0, 0.0, STREET_Z + 1.9), Vector3(80.0, 0.0, STREET_Z + 1.9)]
-		var speed := minf(2.0 + (_clock - 27.6) * 2.2, 13.0)
-		_follow(_van, path, speed * delta)
 	if _clock >= 39.0 and _clock < 43.0:
 		_music.volume_db = lerpf(-10.0, -60.0, (_clock - 39.0) / 4.0)
 	elif _clock >= 43.0 and _music.playing:
@@ -615,6 +625,27 @@ func _follow(car: Node3D, path: Array[Vector3], step: float) -> void:
 	car.position += to.normalized() * minf(step, to.length())
 	var yaw := atan2(-to.x, -to.z)
 	car.rotation.y = lerp_angle(car.rotation.y, yaw, 0.12)
+
+
+## The drive begins: the house's van gone from the drive, the van on the street with the three of
+## them in it, the player at the wheel.
+func _start_drive() -> void:
+	_driven = true
+	_van.visible = false
+	_subtitle.text = ""
+	road_drive = EpilogueDrive.new()
+	road_drive.name = "TheDrive"
+	world.add_child(road_drive)
+	road_drive.call("begin", Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(DRIVE_X + 6.0, 0.0,
+		STREET_Z + 1.9)), STREET_Z, _layer, [CEDAR, FIR, HEMLOCK, ALDER, CEDAR])
+
+
+## Back at the house after the drive, at the empty driveway's shot.
+func _back_from_drive() -> void:
+	road_drive.queue_free()
+	road_drive = null
+	_camera.make_current()
+	_clock = BACK_AT
 
 
 ## The man photographing the house (his phone's glow at his face), then the engine, and away.

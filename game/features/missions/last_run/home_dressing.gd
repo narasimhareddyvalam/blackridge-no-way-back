@@ -61,7 +61,7 @@ func _sidewalks(kerb_near: float, kerb_far: float) -> void:
 	var near_middle := kerb_near + STRIP + WALK / 2.0
 	var far_middle := kerb_far - STRIP - WALK / 2.0
 	for middle: float in [near_middle, far_middle]:
-		_slab("Sidewalk", Vector3(0.0, WALK_TOP / 2.0, middle), Vector3(300.0, WALK_TOP, WALK),
+		_slab("Sidewalk", Vector3(-45.0, WALK_TOP / 2.0, middle), Vector3(210.0, WALK_TOP, WALK),
 			_concrete)
 
 
