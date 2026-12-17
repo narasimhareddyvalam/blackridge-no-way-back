@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: F1: up the man door's stair onto its landing (feet 1.22 m, 2.1 s), through the opened door into the drivers' room (true, at 235.5, 128.9, feet 1.22 m)
+PASS: F1: out of the room's door onto the warehouse floor (237.2, 124.9, feet 1.22 m, 2.7 s)
+PASS: F2: from the stair's foot (feet 1.22 m) up its flight to the upper floor in 14.2 s (20), feet 4.62 m on its landing
+PASS: F2: through the landing's door, along the corridor into the manager's office, by the key cabinet (234.3, 115.3, feet 4.62 m, 8.0 s)
+PASS: F3: through the fire door and down the fire escape to the yard (231.4, 120.7, feet 0.00 m) in 18.9 s (25)
+PASS: F4: each rack row stops a ray across it (not: )
+PASS: F4: from the corridor's window the floor is seen (true); from the floor the manager's office is not (seen: false); from the drivers' room door 3's bay through its window (true), its wall solid (true)
+PASS: F5: the block inside the east warehouse (out of place: ), clear of door 3's bay (in it: ), its fire escape outside the west wall; 4 stairs given to Ethan's feet, the office stair's among them (true)
+OFFICE BLOCK RESULT: 8/8 passed; 0 failed
+WARNING: 25 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
