@@ -33,11 +33,13 @@ const GATE_MOMENT := 2.0
 const AT_BERTH := 3.0
 const STOPPED := 0.4
 ## Where the SUVs wait between the stacks, and the way each swings in to stop at a front corner of
-## the berth, nose in, boxing the van.
+## the berth, nose in, boxing the van: out of its gap into the lane first, clear of the blocks.
 const SUV_A := Transform3D(Basis(Vector3.UP, PI), Vector3(906.0, 0.0, 182.0))
 const SUV_B := Transform3D(Basis.IDENTITY, Vector3(906.0, 0.0, 280.0))
-const ROUTE_A: Array[Vector3] = [Vector3(960.0, 0.0, 205.0), Vector3(990.0, 0.0, 221.0)]
-const ROUTE_B: Array[Vector3] = [Vector3(960.0, 0.0, 262.0), Vector3(990.0, 0.0, 243.0)]
+const ROUTE_A: Array[Vector3] = [Vector3(906.0, 0.0, 197.0), Vector3(960.0, 0.0, 205.0),
+	Vector3(990.0, 0.0, 221.0)]
+const ROUTE_B: Array[Vector3] = [Vector3(906.0, 0.0, 263.0), Vector3(960.0, 0.0, 262.0),
+	Vector3(990.0, 0.0, 243.0)]
 const SWING_SPEED := 22.0
 ## The men: where each steps out beside the SUVs, and the points he walks, out into the dark; the
 ## first is their leader, the phone on him.
@@ -273,9 +275,9 @@ func _floods_shot() -> Dictionary:
 func _box_in() -> void:
 	for index in range(suvs.size()):
 		var route: Array[Vector3] = ROUTE_A if index == 0 else ROUTE_B
-		var ahead := route[1] - route[0]
+		var ahead := route[-1] - route[-2]
 		suvs[index].call("place", Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP),
-			route[1]))
+			route[-1]))
 
 
 func _play(delta: float) -> void:
