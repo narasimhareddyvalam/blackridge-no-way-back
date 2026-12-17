@@ -21,10 +21,11 @@ signal caught
 const Encounter = preload("res://features/missions/last_run/hangar_encounter.gd")
 const FLOOR := 1.22
 const UPPER := 4.62
-## Each man: where he stands, a point he faces there, and the points he walks (none: he stands).
+## Each man: where he stands, a point he faces there, and the points he walks (none: he stands);
+## the pallet's two face his pallet at the bay (`window_scene.gd`'s PALLET).
 const POSTS := [
-	[Vector3(247.0, FLOOR, 126.5), Vector3(247.0, FLOOR, 128.0), []],
-	[Vector3(249.3, FLOOR, 126.6), Vector3(248.6, FLOOR, 128.0), []],
+	[Vector3(247.0, FLOOR, 126.5), Vector3(248.15, FLOOR, 125.3), []],
+	[Vector3(249.3, FLOOR, 126.6), Vector3(248.15, FLOOR, 125.3), []],
 	[Vector3(251.2, FLOOR, 120.05), Vector3(266.6, FLOOR, 120.05), [Vector3(251.2, FLOOR, 120.05),
 		Vector3(266.6, FLOOR, 120.05), Vector3(266.6, FLOOR, 114.7), Vector3(251.2, FLOOR, 114.7)]],
 	[Vector3(233.6, UPPER, 116.8), Vector3(243.0, UPPER, 116.8), [Vector3(233.6, UPPER, 116.8),
@@ -81,7 +82,8 @@ func setup(ethan: CharacterBody3D, van: CharacterBody3D, building: Node3D, block
 		var man := men[index] as Node3D
 		man.name = "ValesMan%d" % (index + 1)
 		man.set("walker", _walk)
-		man.set("target_active", _hunting_him)
+		man.set("target_active", _taking_him_at_the_door if index < AT_THE_ROOM.size()
+			else _hunting_him)
 	_bake(building)
 	reset()
 
@@ -129,6 +131,13 @@ func hunting() -> bool:
 
 func _hunting_him() -> bool:
 	return _hunting and driver != null and bool(driver.get("active"))
+
+
+## The pallet's two, coming for him at the drivers' room's door, mean to take him there: while he
+## is in the room they don't stop to shoot through its window (the window's scene leaves him at it).
+func _taking_him_at_the_door() -> bool:
+	return _hunting_him() and not (coming and bool(office.call("in_drivers_room",
+		driver.global_position)))
 
 
 ## Seen at the window: the pallet's two men walk to the drivers' room's door.

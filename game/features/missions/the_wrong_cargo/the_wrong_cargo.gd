@@ -15,9 +15,12 @@ signal lines_due(lines: Array)
 signal drive_completed
 ## The chase's shots took his health to 0 (spec §9.2): the app fades, then retry_chase().
 signal chase_down
+## Ethan stood somewhere for a scene (the window's, rework Plan D part 2), facing `toward`.
+signal stand_ethan(at: Vector3, toward: Vector3)
 
 const Escape = preload("escape.gd")
 const Crew = preload("crew.gd")
+const WindowScene = preload("window_scene.gd")
 const LastRun = preload("res://features/missions/last_run/last_run.gd")
 
 const MISSION := "the_wrong_cargo"
@@ -129,9 +132,6 @@ const UPSTAIRS := 4.32
 const CLOSER_AFTER := 1.5
 const KEY_NEAR := 1.8
 const WAIT_SECONDS := 6.0
-const CAPTION_SECONDS := 4.0
-const CAPTION: Array = [["", "Through the glass: your pallet opened. Rifles in the timber. A man "
-	+ "looks up at you."]]
 const WARNING_SENDER := "UNKNOWN NUMBER"
 const WARNING := "They saw you. Get out. Your keys are on the board in the office."
 const GATE_TEXT := "Gate's opening. Go."
@@ -208,13 +208,19 @@ var keys_taken := false
 var crew: Node
 var office: Node3D
 var house: Node3D
+## The app's: plays a scene's shots, and whether one is playing (rework Plan D part 2).
+var play_cutscene: Callable
+var cutscene_playing: Callable
+## His pallet left opened at door 3's bay by the window's scene, until door 3 is reset.
+var opened_pallet: Node3D
+var _window: Node3D
+var _window_started := false
 var _coffee := false
 var _left_room := false
 var _upstairs := false
 var _closing := 0.0
 var _texted := false
 var _room_for := 0.0
-var _caption_left := -1.0
 var _gate_texted := false
 ## Whether the bill of lading has been read (step 3); false only once the seal is checked live.
 var _hand_when_shut := false
@@ -649,6 +655,50 @@ func _begin_escape() -> void:
 	escape.set("in_van_catch", false)
 
 
+## The wait over (spec §6.2's cutscene): the window's scene staged and played, Ethan at the window,
+## the crew's own men out of sight while its actors play, his pallet out of the van.
+func _play_window() -> void:
+	_window = WindowScene.new()
+	_window.name = "WindowScene"
+	add_child(_window)
+	_window.call("stage")
+	_window_started = false
+	stand_ethan.emit(WindowScene.AT_WINDOW, WindowScene.AT_WINDOW + Vector3.RIGHT)
+	if crew != null:
+		crew.call("hide")
+	_show_load(false)
+	play_cutscene.call(_window.call("shots"))
+	_window.call("follow")
+
+
+## The window's scene over, played through or skipped: his pallet left opened at the bay; the
+## warning; the yard's patrols and the crew begin.
+func _window_ends() -> void:
+	opened_pallet = _window.call("keep_pallet") as Node3D
+	if opened_pallet != null:
+		add_child(opened_pallet)
+	_end_window_scene()
+	_texted = true
+	text_received.emit(WARNING_SENDER, WARNING)
+	_begin_escape()
+	_begin_crew()
+	_update_objective()
+
+
+func _end_window_scene() -> void:
+	if _window != null:
+		_window.queue_free()
+		_window = null
+
+
+## His pallet in the van's hold shown (as loaded) or not (out on the bay's floor).
+func _show_load(on: bool) -> void:
+	var jack: Node = shed.get("pallet_jack") if shed != null else null
+	var stack := jack.call("in_van") as Node3D if jack != null else null
+	if stack != null:
+		stack.visible = on
+
+
 ## Vale's crew in the warehouse begin, or begin again: each man at his post, deciding; the pallet's
 ## two coming for him at the drivers' room's door (the yard's patrols are `_begin_escape`'s).
 func _begin_crew() -> void:
@@ -796,9 +846,13 @@ func _reset_door_three() -> void:
 	keys_taken = false
 	_texted = false
 	_room_for = 0.0
-	_caption_left = -1.0
 	_gate_texted = false
 	_coffee = false
+	_end_window_scene()
+	if opened_pallet != null:
+		opened_pallet.queue_free()
+		opened_pallet = null
+	_show_load(true)
 	_restart_inside()
 	if stage == 3:
 		_ensure_crew()
@@ -832,25 +886,20 @@ func _follow_door_three(delta: float) -> void:
 		if _closing >= CLOSER_AFTER:
 			_closing = 0.0
 			house.call("close_man_door")
-	if keys_handed_in and not _texted and _coffee and _caption_left < 0.0 and inside:
+	if keys_handed_in and not _texted and _coffee and _window == null and inside:
 		_room_for += delta
 		if _room_for >= WAIT_SECONDS:
-			_caption_left = CAPTION_SECONDS
-			lines_due.emit(CAPTION)
+			_play_window()
+	if _window != null and cutscene_playing.is_valid():
+		_window_started = _window_started or bool(cutscene_playing.call())
+		if _window_started and not bool(cutscene_playing.call()):
+			_window_ends()
 	if _texted and not keys_taken:
 		if not _left_room and not inside:
 			_left_room = true
 		if _left_room and not _upstairs and at.y > UPSTAIRS \
 				and OFFICE_FLOOR.has_point(Vector2(at.x, at.z)):
 			_upstairs = true
-	if _caption_left >= 0.0 and not _texted:
-		_caption_left -= delta
-		if _caption_left < 0.0:
-			_texted = true
-			text_received.emit(WARNING_SENDER, WARNING)
-			_begin_escape()
-			_begin_crew()
-			_update_objective()
 	if keys_taken and bool(vehicle.get("occupied")):
 		if not _gate_texted:
 			_gate_texted = true

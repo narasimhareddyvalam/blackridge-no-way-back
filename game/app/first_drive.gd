@@ -246,6 +246,12 @@ func _ready() -> void:
 		hud.clear_subtitle()
 		cutscene.call("play", shots, hud, driver, _play_camera())
 	run.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
+	cargo.play_cutscene = func(shots: Array) -> void:
+		_lines_token += 1
+		hud.clear_subtitle()
+		cutscene.call("play", shots, hud, driver, _play_camera())
+	cargo.cutscene_playing = func() -> bool: return bool(cutscene.get("playing"))
+	cargo.stand_ethan.connect(_stand_ethan)
 	cutscene.connect("finished", _opening_done)
 	route.configure(van)
 	_pick_mission()
