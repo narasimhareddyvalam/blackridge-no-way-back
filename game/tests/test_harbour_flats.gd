@@ -12,9 +12,10 @@ const JUNCTION := Vector3(726.0, 0.0, 151.7)
 const COASTAL: Array[Vector3] = [Vector3(726.0, 0.0, 300.0), Vector3(726.0, 0.0, -270.0)]
 const QUAY_EDGE_X := 1000.0
 ## Less the 72 trees whose boughs reached over the road (#469), left out after their draws; every
-## other tree in place (`test_roadside_trees.gd` T8: the other colliders compared one by one).
-const TREES := 55148
-const TREE_SUM := Vector3(50785788.0, 0.0, -1456964.0)
+## other tree in place (`test_roadside_trees.gd` T8: the other colliders compared one by one). Less
+## the 2 trees on the bus shelter's new place past the crossing (C79), left out the same way.
+const TREES := 55142
+const TREE_SUM := Vector3(50784492.0, 0.0, -1458884.0)
 const LAMP_EVERY := 45.0
 ## The roadworks' lane closure on the coastal road (rework Plan C part 4, spec §6.4 step 6: "Block
 ## the road (the narrow stretch)"): its barriers stand on the road by design, so H2 leaves z -46 to
