@@ -7,9 +7,10 @@ extends SceneTree
 ## B1 the roadblock's checkpoint saved (at = roadblock) and WAIT; the convoy comes, its lead's front
 ##    12 ± 1.5 m short of the van, the second 8 ± 1.5 m behind it; 1 s on four men are out walking
 ##    up: BLIND THEM.
-## B2 high beams on, Ethan out of the van by E (the chute leaves a door to open) and stood 3 m in
-##    front of it: every man in the glare sees 1 m at most and his meter doesn't rise; aiming, the
-##    HUD shows his rounds (the final review: the roadblock's fight had no crosshair or rounds).
+## B2 high beams on (the beams' moment, rework Plan E part 2, played out first: E would skip it),
+##    Ethan out of the van by E (the chute leaves a door to open) and stood 3 m in front of it:
+##    every man in the glare sees 1 m at most and his meter doesn't rise; aiming, the HUD shows his
+##    rounds (the final review: the roadblock's fight had no crosshair or rounds).
 ## B3 each man shot through the real fire input (before each shot Ethan stood where the rifle's
 ##    crosshair ray meets the man, as a player steps out from behind a car; the others hear the
 ##    shots and come): every man down and still lying where he fell, SEARCH THE CARS.
@@ -148,6 +149,9 @@ func _to_the_works() -> void:
 func _blind_and_fight() -> void:
 	_van.set("headlights_on", true)
 	_van.set("high_beams", true)
+	var director := _app.get("cutscene") as Node
+	await _until(func() -> bool: return bool(director.get("playing")), 1.0)
+	await _until(func() -> bool: return not bool(director.get("playing")), 4.0)
 	var ahead := -_van.global_basis.z
 	await _press("interact")
 	await _until(func() -> bool: return not bool(_van.get("occupied")) \
