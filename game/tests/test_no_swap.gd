@@ -140,10 +140,10 @@ func _check_caught() -> void:
 	var apart := Vector2(_driver.global_position.x - room.x, _driver.global_position.z - room.z) \
 		.length()
 	_check(not _van.occupied and apart < 2.5 and not bool(_cargo.get("keys_taken"))
-		and _objective() == "TAKE YOUR KEYS" and _van.global_position.distance_to(
+		and _objective() == "GET OUT OF THE DRIVERS' ROOM" and _van.global_position.distance_to(
 		AT_DOOR_THREE.origin) < 0.5,
 		"W11: caught, he is back in the drivers' room (%.1f m off), his keys still on the " % apart
-		+ "board, TAKE YOUR KEYS (%s), the van at door 3" % _objective())
+		+ "board, GET OUT OF THE DRIVERS' ROOM (%s), the van at door 3" % _objective())
 
 
 func _check_out() -> void:
