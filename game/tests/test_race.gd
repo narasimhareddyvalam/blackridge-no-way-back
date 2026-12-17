@@ -11,8 +11,9 @@ extends SceneTree
 ##    south of the line while a car spans x 726; BLOCK THE ROAD.
 ## R3 driven the same way at 8 m/s, waiting at the back crossing for the train: the convoy goes
 ##    through the roadworks, "They're through.", and the race again from short of the junction.
-## R4 the van stopped on the back crossing as the train comes: "The train." within a tick of the
-##    train reaching it, the train halted there, and the race again.
+## R4 the van stopped on the back crossing as the train comes, left to the physics (the final review:
+##    a rail holding it pinned hid the train shoving it 210 m): "The train." before the train
+##    reaches its body (or within a tick of it), the van moved under 0.3 m, and the race again.
 ## R5 the van following the convoy up the coastal road within 25 m for 2 s: "They saw you."; after
 ##    the retry two SUVs, the train back in the tunnel, every arm up and whole, the bells silent.
 ## R6 back to the title and Continue in the middle of the race: the night's start again, the phone
@@ -196,30 +197,49 @@ func _on_the_rails() -> void:
 	await _past_the_call()
 	var train := _train()
 	_drive(ONTO_CROSSING, 13.0)
+	await _until(func() -> bool: return _rail >= _lengths[-1] - 0.01, 30.0)
+	_rail = -1.0
+	var placed := _van.global_position
 	var touched := -1
 	var failed_at := -1
 	var tick := 0
-	var halted_front := INF
+	var moved := 0.0
 	while tick < 60 * 50 and failed_at < 0:
 		await physics_frame
 		tick += 1
 		if train == null:
 			train = _train()
 			continue
-		var middle := _van.global_position
-		if touched < 0 and bool(train.call("occupies", middle, 0.0)):
+		moved = maxf(moved, _flat(_van.global_position, placed))
+		if touched < 0 and _footprint_hit(train):
 			touched = tick
 		if not _failed_words.is_empty():
 			failed_at = tick
-			halted_front = float(train.get("front_along"))
-	await _seconds(0.4)
-	var moved := INF if train == null else float(train.get("front_along")) - halted_front
 	var words := _failed_words.duplicate()
 	await _until(func() -> bool: return String(_run_mission.get("story")) == "to_lots", 6.0)
-	_check(words.size() >= 1 and words[0] == "The train." and touched >= 0 and failed_at - touched
-		<= 1 and absf(moved) <= 0.05, ("R4: stopped on the crossing: %s %d tick(s) after the "
-		+ "train reached the van, the train moved %.2f m after (0.05)") % [words, failed_at
-		- touched, moved])
+	var lag := -1 if touched < 0 else failed_at - touched
+	_check(words.size() >= 1 and words[0] == "The train." and lag <= 1 and moved < 0.3, ("R4: "
+		+ "stopped on the crossing, left to the physics: %s, %s, the van moved %.2f m (0.3)") % [
+		words, "before the train reached the van's body" if lag < 0 else "%d tick(s) after the "
+		% lag + "train reached its body", moved])
+
+
+## Whether any of the van's footprint (corners and sides) lies within the train's body.
+func _footprint_hit(train: Node3D) -> bool:
+	var ahead := -_van.global_basis.z
+	ahead.y = 0.0
+	ahead = ahead.normalized()
+	var right := ahead.cross(Vector3.UP)
+	var at := _van.global_position
+	for along in [2.52, 0.0, -3.01]:
+		for side in [-1.0, 0.0, 1.0]:
+			if bool(train.call("occupies", at + ahead * along + right * side, 0.0)):
+				return true
+	return false
+
+
+func _flat(a: Vector3, b: Vector3) -> float:
+	return Vector2(a.x - b.x, a.z - b.z).length()
 
 
 func _seen() -> void:

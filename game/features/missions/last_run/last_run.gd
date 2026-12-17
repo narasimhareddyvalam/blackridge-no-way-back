@@ -965,16 +965,23 @@ func _start_race() -> void:
 	_update_objective()
 
 
-## Each tick of the race: the van inside the train's body is a crash.
+## Each tick of the race: any of the van's body (its corners, sides, front and back) within the
+## train's is a crash; the train halts there, before it can shove the van along the line.
 func _race_rules() -> void:
 	if train == null:
 		return
 	var ahead := -vehicle.global_basis.z
-	for along in [-2.9, -0.2, 2.4]:
-		if bool(train.call("occupies", vehicle.global_position + ahead * along, 0.2)):
-			train.call("halt")
-			_failed("The train.")
-			return
+	ahead.y = 0.0
+	ahead = ahead.normalized()
+	var right := ahead.cross(Vector3.UP)
+	for along in [2.52, 0.0, -3.01]:
+		for side in [-1.0, 0.0, 1.0]:
+			var point: Vector3 = vehicle.global_position + ahead * float(along) \
+				+ right * float(side)
+			if bool(train.call("occupies", point, 0.25)):
+				train.call("halt")
+				_failed("The train.")
+				return
 
 
 ## The roadblock's men (step 7), built once, out of sight until the convoy stops short there.
