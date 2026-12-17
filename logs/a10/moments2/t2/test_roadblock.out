@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: B1: saved at roadblock, WAIT, R recovering to the chute (true); the lead 11.9 m short of the van (12 ± 1.5), the second 7.9 m behind it (8 ± 1.5); 4 men out (4); BLIND THEM
+FAIL: B2: high beams on and Ethan out of the van by E (false): 4 men in the glare (3), they see 1.0 m at most (1), their meters rose false; aiming, the HUD shows his rounds ("30 / 30")
+FAIL: B3: 0 men down (4), 0 of them still lying where they fell (4); FIGHT
+PASS: B6: continued at the roadblock: wait, the van in the chute ((724.4, -0.269271, -85.0)) facing south (true), lights off (true), the convoy coming (true)
+PASS: B4: in the van with the high beams on: ["They got you. Again at the roadworks."] after 18.0 s (20); back facing south, lights off (true), health 100, the men in their cars (true), the convoy coming from 64 m; the titles on the way back ["BLIND THEM", "WAIT"]
+PASS: B2: 3 s after the beams went off the men see 25.0 m (25)
+PASS: B5: facing north, no beams: the men out (true), Ethan fired on after 1.2 s (true); hit, his health 80, the meter shows 80
+PASS: B7: behind one of the men in the glare, offered "Take him down"; E took him down (true)
+ROADBLOCK RESULT: 6/8 passed; 2 failed
+WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 6 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
