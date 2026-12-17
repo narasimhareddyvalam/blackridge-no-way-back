@@ -180,12 +180,10 @@ func _dazzle(delta: float) -> void:
 			play_moment.call("beams", _beams_shot(man))
 
 
-## A moment inside play: the men hold where they stand, no step and no shot, and so does his time in
-## the van, until it ends; the glare stays in their eyes.
+## A moment inside play (the beams': he is in the van, where no man can hurt him): his time in the
+## van holds until it ends; the men go on, the glare in their eyes.
 func _hold(on: bool) -> void:
-	if on != _held:
-		_held = on
-		fight.call("hold", on)
+	_held = on
 
 
 ## "Your high beams in the men's eyes, seen from their side" (spec §6.4 step 7): from behind the

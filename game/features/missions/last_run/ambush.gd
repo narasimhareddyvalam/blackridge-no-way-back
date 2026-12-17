@@ -289,7 +289,7 @@ func _play(delta: float) -> void:
 		if _floods_out == count:
 			for man: Node3D in fight.get("guards"):
 				man.set("sight_reach", DARK_SIGHT)
-	_hold(moment_playing.is_valid() and bool(moment_playing.call()))
+	_hold(phase != "out" and moment_playing.is_valid() and bool(moment_playing.call()))
 	if not _held:
 		if phase != "out" and bool(vehicle.get("occupied")) and bool(fight.call("any_up")):
 			_in_van += delta
@@ -342,7 +342,8 @@ func _gate_shot() -> Dictionary:
 
 ## A moment inside play (spec §7.4: on foot it plays while he is still): the men hold where they
 ## stand, no step and no shot, and so does his time in the van, until it ends; the floodlights die
-## on, as the shot shows.
+## on, as the shot shows. Not at GET OUT: the gate's moment finds him in the van, where no man can
+## hurt him, and the men go on.
 func _hold(on: bool) -> void:
 	if on != _held:
 		_held = on

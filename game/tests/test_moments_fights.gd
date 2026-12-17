@@ -10,6 +10,8 @@ extends SceneTree
 ##    plays (2 s), from behind his shoulder (his head in its frame), the van's lamps in its frame
 ##    and clear.
 ## V8 a man dazzled again (the beams off 3.5 s, then on): not replayed.
+## V9 over the gate's moment and the beams' (Ethan in the van, where no man can hurt him) the men
+##    aren't frozen: the dazzled man in the beams' close shot goes on moving.
 
 const STAGE_ZERO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=0\n"
 const AT_ROADBLOCK := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n" \
@@ -24,6 +26,7 @@ var _scratch: String
 var _app: Node3D
 var _van: CharacterBody3D
 var _director: Node
+var _wharf_free := false
 
 
 func _initialize() -> void:
@@ -79,21 +82,23 @@ func _wharf() -> void:
 	await _until(func() -> bool: return bool(_director.get("playing")), 8.0)
 	await _until(func() -> bool: return not bool(_director.get("playing")), 6.0)
 	var ambush := run.get("ambush") as Node
-	var first := await _out_at_the_gate(ambush)
+	var men: Array = (ambush.get("fight") as Node).get("guards")
+	var first := await _out_at_the_gate(ambush, men)
 	_check(first[0] == ["the_wharf_gate"] and first[1] and first[2] and first[3] < 2.0, ("V5: "
 		+ "driven out at the wharf's gate the moment plays (%s), the van in its frame (%s) and "
-		+ "clear (%s), its heading held (off %.2f°)") % first)
+		+ "clear (%s), its heading held (off %.2f°)") % first.slice(0, 4))
 	_van.call("recover", Transform3D(Basis(Vector3.UP, PI), berth + Vector3.UP * 0.1))
 	_app.call("_caught_in_ambush")
 	await _frames(60)
-	var again := await _out_at_the_gate(ambush)
+	var again := await _out_at_the_gate(ambush, men)
+	_wharf_free = first[4]
 	_check(again[0].is_empty(), "V6: caught, then out at the gate again: not replayed (shots %s)"
 		% [again[0]])
 
 
 ## GET OUT (the phone read), the van 10 m inside the gate heading out at 3.5 m/s; what played, and
 ## how, until it has passed the gate's moment or 4 s.
-func _out_at_the_gate(ambush: Node) -> Array:
+func _out_at_the_gate(ambush: Node, men: Array) -> Array:
 	ambush.set("phase", "phone")
 	ambush.call("read_phone")
 	_van.call("recover", Transform3D(OUT, GATE + Vector3(10.0, 0.1, 0.0)))
@@ -104,6 +109,7 @@ func _out_at_the_gate(ambush: Node) -> Array:
 	var clear := false
 	var heading := _van.global_basis.z
 	var worst_turn := 0.0
+	var free := true
 	var time := 0.0
 	while time < 4.0:
 		if bool(_director.get("playing")):
@@ -114,12 +120,14 @@ func _out_at_the_gate(ambush: Node) -> Array:
 				framed = _in_frame(view, shot["fov"].x, _van.global_position + Vector3.UP)
 				clear = _clear(view.origin, _van.global_position + Vector3.UP, _van)
 			worst_turn = maxf(worst_turn, rad_to_deg(heading.angle_to(_van.global_basis.z)))
+			for man: Node in men:
+				free = free and man.can_process()
 		elif not names.is_empty():
 			break
 		await physics_frame
 		time += 1.0 / 60.0
 	_van.call("recover", Transform3D(OUT, GATE + Vector3(14.0, 0.1, 0.0)))
-	return [names, framed, clear, worst_turn]
+	return [names, framed, clear, worst_turn, free]
 
 
 func _beams() -> void:
@@ -134,6 +142,7 @@ func _beams() -> void:
 	var lamps_framed := false
 	var lamps_clear := false
 	var his_head := false
+	var free := true
 	var time := 0.0
 	while time < 6.0:
 		if bool(_director.get("playing")):
@@ -149,6 +158,9 @@ func _beams() -> void:
 					if float(blind[index]) > 0.0:
 						his_head = his_head or _in_frame(view, shot["fov"].x,
 							(men[index] as Node3D).global_position + Vector3.UP * 1.6)
+		if not names.is_empty() and bool(_director.get("playing")):
+			for man: Node in men:
+				free = free and man.can_process()
 		elif not names.is_empty():
 			break
 		await physics_frame
@@ -173,6 +185,8 @@ func _beams() -> void:
 		time += 1.0 / 60.0
 	_check(dazzled and not again.has("the_beams"), ("V8: dazzled again (%s), the moment not "
 		+ "replayed (shots %s)") % [dazzled, again])
+	_check(_wharf_free and free, ("V9: the men not frozen over the gate's moment (%s) nor the "
+		+ "beams' (%s)") % [_wharf_free, free])
 
 
 ## Whether the way from `eye` to `at` is clear of anything solid but `subject`'s own bodies.
