@@ -62,8 +62,8 @@ func _beacon() -> void:
 		return
 	var head := beacon.get_node("Head") as Node3D
 	var before := head.global_basis.z
-	await _frames(60)
-	var turned := rad_to_deg(before.angle_to(head.global_basis.z))
+	await _frames(6)
+	var turned := rad_to_deg(before.angle_to(head.global_basis.z)) * 10.0
 	var flashes := turned / 360.0 * 60.0 * 2.0
 	var colours: Array[String] = []
 	for lens: MeshInstance3D in head.find_children("Lens*", "MeshInstance3D", true, false):
