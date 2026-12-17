@@ -1,0 +1,129 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+GPU PRICE: window (1280.0, 800.0), vsync 1, MetalFX scale 0.75
+GPU COUNTS|D9|on|cycle 1|draws 2115|objects 4035|primitives 1453418
+GPU PRICE BLOCK|D9|on|cycle 1|time 1797493377.081-1797493378.130|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|D9|off|cycle 1|draws 546|objects 2285|primitives 642806
+GPU PRICE BLOCK|D9|off|cycle 1|time 1797493378.132-1797493379.164|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|D9|on|cycle 2|draws 2115|objects 4035|primitives 1453190
+GPU PRICE BLOCK|D9|on|cycle 2|time 1797493379.165-1797493380.215|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|D9|off|cycle 2|draws 546|objects 2285|primitives 642830
+GPU PRICE BLOCK|D9|off|cycle 2|time 1797493380.217-1797493381.273|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|D9|on|cycle 3|draws 2115|objects 4035|primitives 1453100
+GPU PRICE BLOCK|D9|on|cycle 3|time 1797493381.277-1797493382.330|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|D9|off|cycle 3|draws 546|objects 2285|primitives 642846
+GPU PRICE BLOCK|D9|off|cycle 3|time 1797493382.333-1797493383.365|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|on|cycle 1|draws 1409|objects 3208|primitives 1042803
+GPU PRICE BLOCK|RN|on|cycle 1|time 1797493384.913-1797493385.931|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|off|cycle 1|draws 1409|objects 3208|primitives 821363
+GPU PRICE BLOCK|RN|off|cycle 1|time 1797493385.932-1797493386.943|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|on|cycle 2|draws 1409|objects 3208|primitives 1042803
+GPU PRICE BLOCK|RN|on|cycle 2|time 1797493386.944-1797493387.966|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|off|cycle 2|draws 1409|objects 3208|primitives 821363
+GPU PRICE BLOCK|RN|off|cycle 2|time 1797493387.967-1797493388.974|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|on|cycle 3|draws 1409|objects 3208|primitives 1042819
+GPU PRICE BLOCK|RN|on|cycle 3|time 1797493388.976-1797493389.988|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|RN|off|cycle 3|draws 1409|objects 3208|primitives 821363
+GPU PRICE BLOCK|RN|off|cycle 3|time 1797493389.990-1797493390.997|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|on|cycle 1|draws 2127|objects 4032|primitives 1462238
+GPU PRICE BLOCK|FO|on|cycle 1|time 1797493392.518-1797493393.544|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|off|cycle 1|draws 1822|objects 3727|primitives 1242834
+GPU PRICE BLOCK|FO|off|cycle 1|time 1797493393.549-1797493394.564|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|on|cycle 2|draws 2113|objects 4018|primitives 1454342
+GPU PRICE BLOCK|FO|on|cycle 2|time 1797493394.566-1797493395.574|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|off|cycle 2|draws 1822|objects 3727|primitives 1243874
+GPU PRICE BLOCK|FO|off|cycle 2|time 1797493395.580-1797493396.594|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|on|cycle 3|draws 2111|objects 3952|primitives 1454210
+GPU PRICE BLOCK|FO|on|cycle 3|time 1797493396.597-1797493397.607|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|FO|off|cycle 3|draws 1820|objects 3661|primitives 1243742
+GPU PRICE BLOCK|FO|off|cycle 3|time 1797493397.612-1797493398.626|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|on|cycle 1|draws 2109|objects 3951|primitives 1454464
+GPU PRICE BLOCK|TN|on|cycle 1|time 1797493400.162-1797493401.185|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|off|cycle 1|draws 2116|objects 3958|primitives 1454464
+GPU PRICE BLOCK|TN|off|cycle 1|time 1797493401.186-1797493402.201|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|on|cycle 2|draws 2116|objects 3958|primitives 1453424
+GPU PRICE BLOCK|TN|on|cycle 2|time 1797493402.202-1797493403.220|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|off|cycle 2|draws 2116|objects 3958|primitives 1453200
+GPU PRICE BLOCK|TN|off|cycle 2|time 1797493403.221-1797493404.240|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|on|cycle 3|draws 2116|objects 3958|primitives 1453216
+GPU PRICE BLOCK|TN|on|cycle 3|time 1797493404.242-1797493405.259|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|TN|off|cycle 3|draws 2116|objects 3958|primitives 1453200
+GPU PRICE BLOCK|TN|off|cycle 3|time 1797493405.260-1797493406.281|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|on|cycle 1|draws 2114|objects 3956|primitives 1452954
+GPU PRICE BLOCK|GR|on|cycle 1|time 1797493407.821-1797493408.841|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|off|cycle 1|draws 2114|objects 3956|primitives 1452946
+GPU PRICE BLOCK|GR|off|cycle 1|time 1797493408.843-1797493409.858|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|on|cycle 2|draws 2114|objects 3956|primitives 1452946
+GPU PRICE BLOCK|GR|on|cycle 2|time 1797493409.858-1797493410.875|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|off|cycle 2|draws 2116|objects 3958|primitives 1453200
+GPU PRICE BLOCK|GR|off|cycle 2|time 1797493410.876-1797493411.890|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|on|cycle 3|draws 2116|objects 3958|primitives 1453200
+GPU PRICE BLOCK|GR|on|cycle 3|time 1797493411.891-1797493412.907|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|GR|off|cycle 3|draws 2116|objects 3958|primitives 1453200
+GPU PRICE BLOCK|GR|off|cycle 3|time 1797493412.910-1797493413.923|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|on|cycle 1|draws 2115|objects 3956|primitives 1452946
+GPU PRICE BLOCK|HF|on|cycle 1|time 1797493415.462-1797493416.483|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|off|cycle 1|draws 2114|objects 3955|primitives 1452944
+GPU PRICE BLOCK|HF|off|cycle 1|time 1797493416.485-1797493417.491|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|on|cycle 2|draws 2115|objects 3956|primitives 1452946
+GPU PRICE BLOCK|HF|on|cycle 2|time 1797493417.492-1797493418.508|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|off|cycle 2|draws 2114|objects 3955|primitives 1452944
+GPU PRICE BLOCK|HF|off|cycle 2|time 1797493418.510-1797493419.518|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|on|cycle 3|draws 2116|objects 3956|primitives 1452954
+GPU PRICE BLOCK|HF|on|cycle 3|time 1797493419.519-1797493420.532|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|HF|off|cycle 3|draws 2116|objects 3955|primitives 1452944
+GPU PRICE BLOCK|HF|off|cycle 3|time 1797493420.534-1797493421.541|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|on|cycle 1|draws 2119|objects 3958|primitives 1452934
+GPU PRICE BLOCK|SH|on|cycle 1|time 1797493423.084-1797493424.101|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|off|cycle 1|draws 1343|objects 3103|primitives 741207
+GPU PRICE BLOCK|SH|off|cycle 1|time 1797493424.102-1797493425.109|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|on|cycle 2|draws 2118|objects 3958|primitives 1452918
+GPU PRICE BLOCK|SH|on|cycle 2|time 1797493425.111-1797493426.128|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|off|cycle 2|draws 1343|objects 3103|primitives 741207
+GPU PRICE BLOCK|SH|off|cycle 2|time 1797493426.129-1797493427.137|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|on|cycle 3|draws 2111|objects 3951|primitives 1452816
+GPU PRICE BLOCK|SH|on|cycle 3|time 1797493427.138-1797493428.157|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|SH|off|cycle 3|draws 1340|objects 3099|primitives 741207
+GPU PRICE BLOCK|SH|off|cycle 3|time 1797493428.157-1797493429.166|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|CP|on|cycle 1|draws 2663|objects 4360|primitives 1766437
+GPU PRICE BLOCK|CP|on|cycle 1|time 1797493430.686-1797493431.700|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CP|off|cycle 1|draws 1553|objects 3220|primitives 1414793
+GPU PRICE BLOCK|CP|off|cycle 1|time 1797493431.702-1797493432.715|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CP|on|cycle 2|draws 2661|objects 4358|primitives 1764937
+GPU PRICE BLOCK|CP|on|cycle 2|time 1797493432.716-1797493433.728|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CP|off|cycle 2|draws 1553|objects 3220|primitives 1414777
+GPU PRICE BLOCK|CP|off|cycle 2|time 1797493433.730-1797493434.743|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CP|on|cycle 3|draws 2673|objects 4370|primitives 1791157
+GPU PRICE BLOCK|CP|on|cycle 3|time 1797493434.744-1797493435.756|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CP|off|cycle 3|draws 1564|objects 3231|primitives 1440965
+GPU PRICE BLOCK|CP|off|cycle 3|time 1797493435.758-1797493436.770|skip 0.30|particles 0|the compound's court|nodes toggled 1, rain volumes active 4
+GPU COUNTS|CY|on|cycle 1|draws 2244|objects 3908|primitives 839842
+GPU PRICE BLOCK|CY|on|cycle 1|time 1797493438.296-1797493439.312|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|CY|off|cycle 1|draws 1644|objects 3308|primitives 751924
+GPU PRICE BLOCK|CY|off|cycle 1|time 1797493439.314-1797493440.321|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|CY|on|cycle 2|draws 2230|objects 3894|primitives 837836
+GPU PRICE BLOCK|CY|on|cycle 2|time 1797493440.326-1797493441.334|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|CY|off|cycle 2|draws 1626|objects 3290|primitives 749034
+GPU PRICE BLOCK|CY|off|cycle 2|time 1797493441.336-1797493442.346|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|CY|on|cycle 3|draws 2221|objects 3885|primitives 836038
+GPU PRICE BLOCK|CY|on|cycle 3|time 1797493442.347-1797493443.362|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|CY|off|cycle 3|draws 1625|objects 3289|primitives 749022
+GPU PRICE BLOCK|CY|off|cycle 3|time 1797493443.363-1797493444.385|skip 0.30|particles 0|the driveway|nodes toggled 1, rain volumes active 0
+GPU COUNTS|YV|on|cycle 1|draws 2121|objects 3960|primitives 1454972
+GPU PRICE BLOCK|YV|on|cycle 1|time 1797493445.920-1797493446.942|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|YV|off|cycle 1|draws 2070|objects 3878|primitives 1304878
+GPU PRICE BLOCK|YV|off|cycle 1|time 1797493446.943-1797493447.956|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|YV|on|cycle 2|draws 2121|objects 3960|primitives 1454972
+GPU PRICE BLOCK|YV|on|cycle 2|time 1797493447.958-1797493448.980|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|YV|off|cycle 2|draws 2070|objects 3878|primitives 1304862
+GPU PRICE BLOCK|YV|off|cycle 2|time 1797493448.981-1797493449.992|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|YV|on|cycle 3|draws 2121|objects 3960|primitives 1454972
+GPU PRICE BLOCK|YV|on|cycle 3|time 1797493449.992-1797493450.994|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU COUNTS|YV|off|cycle 3|draws 2070|objects 3878|primitives 1304878
+GPU PRICE BLOCK|YV|off|cycle 3|time 1797493450.994-1797493452.006|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE DONE
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)

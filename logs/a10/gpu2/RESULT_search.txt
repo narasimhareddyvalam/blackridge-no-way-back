@@ -1,0 +1,8 @@
+GPU price from the Metal Performance HUD's per-frame GPU time, Apple M4 (MacBook Air)
+GPU PRICE: window (1280.0, 800.0), vsync 1, MetalFX scale 0.75
+HUD lines 0, frames 0
+
+fx  view               cycles  frames  frames   shown ms  hidden ms  price ms   95% +/-  state
+                                shown  hidden
+
+fx    price ms         95% interval   budget  against it                     frames/s shown, hidden

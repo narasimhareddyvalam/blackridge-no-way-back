@@ -1,0 +1,136 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+2026-12-17 02:37:52.051 Godot[50658:12031376] [libMTLHud] Metric com.apple.hud-stat.frame-interval already exist
+2026-12-17 02:37:52.051 Godot[50658:12031376] [libMTLHud] Metric com.apple.hud-stat.present-delay already exist
+2026-12-17 02:37:52.051 Godot[50658:12031376] [libMTLHud] Metric com.apple.hud-stat.fps already exist
+2026-12-17 02:37:52.117 Godot[50658:12031329] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7c582bfc00 Enable HUD, ke='Command-F9', action: toggleEnabled:>, but is only supported for system-provided menu items; will not be used
+2026-12-17 02:37:52.117 Godot[50658:12031329] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7c582bfca0 Enable Logging, ke='Command-F8', action: toggleLoggingEnabled:>, but is only supported for system-provided menu items; will not be used
+2026-12-17 02:37:52.118 Godot[50658:12031329] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7c58086620 Reset Metrics, ke='Command-F11', action: resetMetrics:>, but is only supported for system-provided menu items; will not be used
+2026-12-17 02:37:52.118 Godot[50658:12031329] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7c58087700 Show Configuration Panel, ke='Command-F12', action: showConfigurationPanel:>, but is only supported for system-provided menu items; will not be used
+2026-12-17 02:37:52.118 Godot[50658:12031329] NSEventModifierFlagFunction specified to -setKeyEquivalentModifierMask: for item <NSMenuItem: 0x7c58087660 Copy HUD Configuration, action: copyConfig:>, but is only supported for system-provided menu items; will not be used
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+2026-12-17 02:38:03.072 Godot[50658:12031446] [libMTLHud] Metric com.apple.hud-label.metalfx.timing already exist
+GPU PRICE: window (1280.0, 800.0), vsync 1, MetalFX scale 0.75
+GPU PRICE BLOCK|RN|on|cycle 1|time 1797493084.115-1797493085.130|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 1|time 1797493085.131-1797493086.139|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 2|time 1797493086.139-1797493087.143|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 2|time 1797493087.144-1797493088.151|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 3|time 1797493088.152-1797493089.157|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 3|time 1797493089.157-1797493090.165|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 4|time 1797493090.166-1797493091.172|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 4|time 1797493091.173-1797493092.180|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 5|time 1797493092.180-1797493093.188|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 5|time 1797493093.188-1797493094.195|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 6|time 1797493094.196-1797493095.204|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 6|time 1797493095.205-1797493096.209|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 7|time 1797493096.210-1797493097.220|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 7|time 1797493097.221-1797493098.230|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 8|time 1797493098.231-1797493099.237|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 8|time 1797493099.238-1797493100.246|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 9|time 1797493100.251-1797493101.256|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 9|time 1797493101.257-1797493102.264|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|on|cycle 10|time 1797493102.265-1797493103.273|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|RN|off|cycle 10|time 1797493103.276-1797493104.282|skip 0.30|particles 0|the cross-aisle|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 1|time 1797493105.825-1797493106.850|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 1|time 1797493106.855-1797493107.855|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 2|time 1797493107.857-1797493108.862|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 2|time 1797493108.866-1797493109.881|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 3|time 1797493109.883-1797493110.893|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 3|time 1797493110.898-1797493111.902|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 4|time 1797493111.905-1797493112.924|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 4|time 1797493112.929-1797493113.947|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 5|time 1797493113.950-1797493114.954|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 5|time 1797493114.959-1797493115.968|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 6|time 1797493115.970-1797493116.975|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 6|time 1797493116.981-1797493117.995|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 7|time 1797493117.997-1797493119.003|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 7|time 1797493119.007-1797493120.019|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 8|time 1797493120.021-1797493121.029|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 8|time 1797493121.033-1797493122.046|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 9|time 1797493122.049-1797493123.057|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 9|time 1797493123.062-1797493124.072|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|on|cycle 10|time 1797493124.078-1797493125.087|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|FO|off|cycle 10|time 1797493125.091-1797493126.103|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 1|time 1797493127.630-1797493128.645|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 1|time 1797493128.646-1797493129.663|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 2|time 1797493129.663-1797493130.686|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 2|time 1797493130.686-1797493131.703|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 3|time 1797493131.703-1797493132.720|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 3|time 1797493132.721-1797493133.737|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 4|time 1797493133.738-1797493134.753|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 4|time 1797493134.754-1797493135.769|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 5|time 1797493135.770-1797493136.787|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 5|time 1797493136.787-1797493137.802|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 6|time 1797493137.803-1797493138.821|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 6|time 1797493138.822-1797493139.838|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 7|time 1797493139.838-1797493140.851|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 7|time 1797493140.852-1797493141.861|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 8|time 1797493141.862-1797493142.881|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 8|time 1797493142.882-1797493143.900|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 9|time 1797493143.901-1797493144.918|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 9|time 1797493144.919-1797493145.936|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|on|cycle 10|time 1797493145.937-1797493146.953|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|TN|off|cycle 10|time 1797493146.953-1797493147.969|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 1|time 1797493149.504-1797493150.519|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 1|time 1797493150.520-1797493151.530|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 2|time 1797493151.530-1797493152.547|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 2|time 1797493152.548-1797493153.558|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 3|time 1797493153.558-1797493154.570|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 3|time 1797493154.571-1797493155.582|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 4|time 1797493155.582-1797493156.598|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 4|time 1797493156.598-1797493157.607|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 5|time 1797493157.610-1797493158.624|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 5|time 1797493158.627-1797493159.633|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 6|time 1797493159.634-1797493160.645|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 6|time 1797493160.646-1797493161.659|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 7|time 1797493161.659-1797493162.670|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 7|time 1797493162.671-1797493163.680|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 8|time 1797493163.681-1797493164.696|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 8|time 1797493164.697-1797493165.706|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 9|time 1797493165.709-1797493166.720|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 9|time 1797493166.721-1797493167.731|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|on|cycle 10|time 1797493167.731-1797493168.747|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|GR|off|cycle 10|time 1797493168.747-1797493169.758|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 1|time 1797493171.290-1797493172.306|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 1|time 1797493172.311-1797493173.318|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 2|time 1797493173.319-1797493174.332|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 2|time 1797493174.333-1797493175.339|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 3|time 1797493175.343-1797493176.348|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 3|time 1797493176.349-1797493177.356|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 4|time 1797493177.358-1797493178.365|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 4|time 1797493178.367-1797493179.373|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 5|time 1797493179.377-1797493180.382|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 5|time 1797493180.384-1797493181.390|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 6|time 1797493181.392-1797493182.400|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 6|time 1797493182.402-1797493183.409|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 7|time 1797493183.410-1797493184.422|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 7|time 1797493184.427-1797493185.432|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 8|time 1797493185.432-1797493186.444|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 8|time 1797493186.446-1797493187.455|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 9|time 1797493187.456-1797493188.466|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 9|time 1797493188.468-1797493189.473|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|on|cycle 10|time 1797493189.476-1797493190.484|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|HF|off|cycle 10|time 1797493190.486-1797493191.494|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 1|time 1797493193.029-1797493194.043|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 1|time 1797493194.044-1797493195.052|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 2|time 1797493195.053-1797493196.067|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 2|time 1797493196.068-1797493197.075|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 3|time 1797493197.077-1797493198.094|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 3|time 1797493198.095-1797493199.100|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 4|time 1797493199.101-1797493200.124|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 4|time 1797493200.127-1797493201.144|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 5|time 1797493201.146-1797493202.164|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 5|time 1797493202.164-1797493203.171|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 6|time 1797493203.171-1797493204.189|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 6|time 1797493204.190-1797493205.195|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 7|time 1797493205.196-1797493206.218|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 7|time 1797493206.218-1797493207.223|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 8|time 1797493207.224-1797493208.240|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 8|time 1797493208.244-1797493209.245|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 9|time 1797493209.246-1797493210.264|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 9|time 1797493210.265-1797493211.272|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|on|cycle 10|time 1797493211.272-1797493212.290|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE BLOCK|SH|off|cycle 10|time 1797493212.290-1797493213.295|skip 0.30|particles 0|the court|nodes toggled 1, rain volumes active 8
+GPU PRICE DONE

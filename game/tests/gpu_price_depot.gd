@@ -33,6 +33,13 @@ extends SceneTree
 ## VC (the rework's Plan A, task 7, C75/C77): the view at the wheel, third person (the camera behind
 ## the van) shown against first person (the cockpit, its door mirrors drawn) hidden, the van in the
 ## transfer shed's court facing the docks; its price is what third person costs over the cockpit.
+## The search for what has grown since 2026-11-11 (logs/a10/gpu/NOTE.txt; the rework's F, 2026-12-17),
+## each from the court as D9 and P2: RN every lamp's rain volume (`lamp_rain.gd`); FO the forest
+## and its floor; TN the town; GR the roadside grass; HF the harbour flats; SH every light's
+## shadows (shown: as built; hidden: no light casts a shadow).
+## `-- --counts` prints each block's draw calls, objects and primitives as the renderer counts them
+## (RenderingServer.get_rendering_info), which macOS reports even with the screen locked, when the
+## Metal HUD can't log: where the frame's work is, not its milliseconds.
 ## `-- --only=P2 --cycles=40` measures one
 ## case, with more cycles. It changes no game file: it shows and hides nodes in the game.
 
@@ -60,8 +67,11 @@ var _shed: Node3D
 var _yard: Node3D
 var _compound: Node3D
 var _rain: Node3D
+var _world: Node3D
+var _shadowed: Array[Light3D] = []
 var _camera: Camera3D
 var _cycles := CYCLES
+var _counts := false
 var _added: Array[Node3D] = []
 
 
@@ -75,6 +85,10 @@ func _run() -> void:
 	await process_frame
 	_app.call("_resume")
 	var world: Node3D = _app.get_node("IndustrialLoop")
+	_world = world
+	for found in _app.find_children("*", "Light3D", true, false):
+		if (found as Light3D).shadow_enabled:
+			_shadowed.append(found as Light3D)
 	_shed = world.get("transfer_shed")
 	_yard = world.get("container_yard")
 	_compound = world.get("compound")
@@ -93,6 +107,8 @@ func _run() -> void:
 			chosen = arg.trim_prefix("--only=").split(",")
 		elif arg.begins_with("--cycles="):
 			_cycles = int(arg.trim_prefix("--cycles="))
+		elif arg == "--counts":
+			_counts = true
 	for found in _shed.get_node("Building").get_children():
 		if PART_TWO.any(func(prefix: String) -> bool: return String(found.name).begins_with(prefix)):
 			_added.append(found as Node3D)
@@ -133,6 +149,14 @@ func _alternate(case: String) -> void:
 			var began := Time.get_unix_time_from_system()
 			await _wait(BLOCK)
 			var ended := Time.get_unix_time_from_system()
+			if _counts:
+				print("GPU COUNTS|%s|%s|cycle %d|draws %d|objects %d|primitives %d" % [case,
+					"on" if shown else "off", cycle + 1, RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+					RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+					RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 			print("GPU PRICE BLOCK|%s|%s|cycle %d|time %.3f-%.3f|skip %.2f|particles %d|%s|%s"
 				% [case, "on" if shown else "off", cycle + 1, began, ended, SKIP, 0,
 				"the cross-aisle" if case.begins_with("R") or case == "FL" else ("bay 9"
@@ -147,6 +171,29 @@ func _alternate(case: String) -> void:
 
 
 func _show(case: String, shown: bool) -> void:
+	if case == "RN":
+		for volume: Node3D in _rain.volumes:
+			volume.visible = shown
+		return
+	if case == "FO":
+		for label in ["forest", "forest_floor"]:
+			var part := _world.get(label) as Node3D
+			if part != null:
+				part.visible = shown
+		return
+	if case == "TN":
+		(_world.get_node("TownStation") as Node3D).visible = shown
+		return
+	if case == "GR":
+		(_world.get("grass") as Node3D).visible = shown
+		return
+	if case == "HF":
+		(_world.get("harbour_flats") as Node3D).visible = shown
+		return
+	if case == "SH":
+		for light in _shadowed:
+			light.shadow_enabled = shown
+		return
 	if case == "VC":
 		_app.call("set_view", "third" if shown else "first")
 		return
