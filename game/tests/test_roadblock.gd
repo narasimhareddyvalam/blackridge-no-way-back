@@ -123,6 +123,8 @@ func _to_the_works() -> void:
 	saved.load(_scratch)
 	var at := String(saved.get_value("run", "at", ""))
 	var waiting := _title()
+	var pose: Transform3D = _run_mission.get("recovery_pose")
+	var recovers_here := Vector2(pose.origin.x - 724.4, pose.origin.z + 85.0).length() < 1.0
 	var convoy := _run_mission.get("convoy") as Node
 	await _until(func() -> bool: return bool(convoy.get("stopped_short")) \
 		and not bool(convoy.get("running")), 70.0)
@@ -136,10 +138,11 @@ func _to_the_works() -> void:
 	for man: Node3D in _men():
 		if man.is_visible_in_tree() and String(man.get("state")) != "down":
 			out += 1
-	_check(at == "roadblock" and waiting == "WAIT" and absf(short - 12.0) <= 1.5
+	_check(at == "roadblock" and waiting == "WAIT" and recovers_here and absf(short - 12.0) <= 1.5
 		and absf(behind - 8.0) <= 1.5 and out == 4 and _title() == "BLIND THEM", ("B1: saved at "
-		+ "%s, %s; the lead %.1f m short of the van (12 ± 1.5), the second %.1f m behind it "
-		+ "(8 ± 1.5); %d men out (4); %s") % [at, waiting, short, behind, out, _title()])
+		+ "%s, %s, R recovering to the chute (%s); the lead %.1f m short of the van (12 ± 1.5), "
+		+ "the second %.1f m behind it (8 ± 1.5); %d men out (4); %s") % [at, waiting,
+		recovers_here, short, behind, out, _title()])
 
 
 func _blind_and_fight() -> void:

@@ -9,8 +9,9 @@ extends SceneTree
 ## D3 both searched: Ethan's line; the PC-12's engine running, its propeller turning within 6 s;
 ##    Maya's text, from MAYA, about the hangar; THE SERVICE GATE.
 ## D4 at the service gate E keys the code: the gate opens (it slides 5 m at 0.6 m/s), stage 3
-##    saved, GET INTO THE HANGAR at once, Maya not at the gate; Lily found (stage 4), Maya by her car
-##    at the gate.
+##    saved, GET INTO THE HANGAR at once, Maya not at the gate, and the van recovered (R, or a
+##    death in the hangar) comes back to the gate, not to the roadblock (the final review); Lily
+##    found (stage 4), Maya by her car at the gate.
 ## D5 an old stage 3 save: GET INTO THE HANGAR, Maya not at the gate.
 
 const AT_ROADBLOCK := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\nat=\"roadblock\"\n"
@@ -160,10 +161,14 @@ func _the_gate() -> void:
 	saved.load(_scratch)
 	var maya := _run_mission.get("maya") as Node3D
 	var maya_there := maya != null and maya.visible and _flat(maya.global_position, gate) < 12.0
+	_run_mission.call("recover")
+	await _frames(3)
+	var back := _flat(_van.global_position, gate)
 	_check(wanted and bool(field.call("service_open")) and int(saved.get_value("run", "stage",
-		-1)) == 3 and _title() == "GET INTO THE HANGAR" and not maya_there, ("D4: E keyed the "
-		+ "code (%s): the gate open (%s), stage %s saved, %s, Maya at the gate %s") % [wanted,
-		field.call("service_open"), saved.get_value("run", "stage", -1), _title(), maya_there])
+		-1)) == 3 and _title() == "GET INTO THE HANGAR" and not maya_there and back < 16.0, ("D4: "
+		+ "E keyed the code (%s): the gate open (%s), stage %s saved, %s, Maya at the gate %s; "
+		+ "recovered, the van %.0f m from the gate (16)") % [wanted, field.call("service_open"),
+		saved.get_value("run", "stage", -1), _title(), maya_there, back])
 	var door: Vector3 = field.get("office_door")
 	var encounter := _run_mission.get("encounter") as Node
 	encounter.call("set_running", false)

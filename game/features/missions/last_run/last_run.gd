@@ -962,6 +962,7 @@ func _ensure_convoy() -> void:
 ## train out of the tunnel to reach the coastal crossing T_COASTAL from now.
 func _start_race() -> void:
 	story = "race"
+	recovery_pose = RETRY_POSE
 	port_line.call("restore")
 	convoy.call("start_race")
 	var coastal := float(port_line.call("along_of", float(port_line.get("CROSSINGS")[0])))
@@ -1064,10 +1065,12 @@ func _van_blocks() -> bool:
 		and float(roadworks.call("passable_width", vehicle)) < BLOCK_GAP
 
 
-## The stretch blocked with the lights off (step 6): the roadblock's checkpoint; WAIT.
+## The stretch blocked with the lights off (step 6): the roadblock's checkpoint, and R (or a retry)
+## brings the van back there; WAIT.
 func _blocked() -> void:
 	story = "wait"
 	_at_roadblock = true
+	recovery_pose = ROADBLOCK_POSE
 	var reached := start_progress()
 	reached.set_value("run", "stage", stage)
 	reached.set_value("run", "at", "roadblock")
@@ -1271,6 +1274,9 @@ func interact() -> String:
 		airfield.call("open_service")
 		story = "hangar"
 		stage = 3
+		var gate: Vector3 = airfield.get("service_gate")
+		recovery_pose = Transform3D(Basis.IDENTITY, _on_ground(gate + Vector3(0.0, 0.0,
+			GATE_POSE_BACK)) + Vector3.UP * 0.1)
 		if encounter != null:
 			encounter.call("arm")
 			encounter.call("set_running", true)
