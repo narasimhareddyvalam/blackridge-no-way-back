@@ -36,6 +36,12 @@ const ONCOMING_END := 690
 const ETA_FLOOR := 6.0
 const Pedestrian = preload("res://features/characters/pedestrian/pedestrian.gd")
 const HitReplay = preload("hit_replay.gd")
+const Deer = preload("res://features/characters/deer/deer.gd")
+## The doe of stage 0 (spec §6.1's deer, rework Plan E part 7): the road's index where she grazes,
+## 58 m past the deer-crossing sign (index 25), before Maya's call (CALL_AT), with forest on both
+## sides; this far out on the right verge from the road's edge.
+const DEER_AT := 54
+const DEER_OUT := 0.7
 ## The shelter camera's footage (Plan E part 6): its name on the frame, its lens, how long it holds
 ## on the stopped van after the tape, and its fade to black.
 const SHELTER_CAMERA := "CAM 04   HILL RD / BUS SHELTER"
@@ -99,6 +105,8 @@ var play_moment: Callable
 var replay := HitReplay.new()
 ## Whether a cutscene plays (the app's): the van is held after the hit until none does.
 var cutscene_playing: Callable
+var deer: Node3D
+var _deer_due := true
 ## The moments played since this load, each once; whether the van has been driven since it was
 ## placed (a load, a recovery), so the valley's moment waits for a stop he drives to.
 var _moments := {}
@@ -129,6 +137,7 @@ func _ready() -> void:
 
 func configure(van: CharacterBody3D) -> void:
 	vehicle = van
+	_deer_due = true
 	_moments.clear()
 	_driven = false
 	_load_checkpoint()
@@ -176,6 +185,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(vehicle):
 		return
+	if _deer_due and road != null:
+		_deer_due = false
+		_place_deer()
 	if _coast_for >= 0.0:
 		_coast(delta)
 	if is_instance_valid(oncoming):
@@ -218,6 +230,21 @@ func _footage_at(t: float) -> void:
 		replay.show_at(t)
 	else:
 		replay.stop()
+
+
+## The doe at the verge for stage 0, once per load; none from stage 1 on.
+func _place_deer() -> void:
+	if is_instance_valid(deer):
+		deer.queue_free()
+	deer = null
+	if stage != 0 or complete:
+		return
+	var right := Basis(Vector3.UP, road.heading_at(DEER_AT)).x
+	deer = Deer.new()
+	deer.name = "Deer"
+	add_child(deer)
+	deer.vehicle = vehicle
+	deer.place(road.points[DEER_AT] + right * (road.half_widths[DEER_AT] + DEER_OUT), -right)
 
 
 func _cutscene_on() -> bool:
@@ -405,6 +432,7 @@ func _clear_oncoming() -> void:
 
 
 func restart() -> void:
+	_deer_due = true
 	_clear_oncoming()
 	_moments.clear()
 	_driven = false
@@ -421,6 +449,7 @@ func restart() -> void:
 
 
 func reload() -> void:
+	_deer_due = true
 	_clear_oncoming()
 	_moments.clear()
 	_driven = false

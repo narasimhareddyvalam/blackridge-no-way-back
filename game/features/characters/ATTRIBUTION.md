@@ -228,3 +228,28 @@ Claude Code converted them with `tools/art/convert_rocketbox.py` (its `clerk`, `
 `mechanic`, `loader`, `watchman` and `pilot` jobs) on 2026-12-17: 6,800-8,940 triangles each;
 normal maps kept; textures halved to 1024 pixels as WebP; the mechanic's hard hat deleted with
 its faces (a mechanic at a depot wears none).
+
+## The deer on the hill road (rework Plan E part 7, spec §6.1)
+
+- **Model:** "Realistic Animated Doe 3D Model" by WildMesh 3D,
+  https://sketchfab.com/3d-models/realistic-animated-doe-3d-model-b6172618aa304473a4cf7b9246c0a218
+  (fetched 2026-12-17 through Sketchfab's download API with the author's key in the Blender MCP
+  add-on, `source_assets/sketchfab/35_doe/`).
+- **Licence:** CC BY 4.0 (Sketchfab's "CC Attribution"; commercial use allowed); the in-game
+  credits name the author ("THE DEER ON THE HILL ROAD").
+
+### Changes
+
+Claude Code converted it with `tools/art/convert_deer.py` on 2026-12-17, at the author's word
+("The deer: get a realistic animated one ... do it for me"):
+
+- **The rig:** the Sketchfab conversion's mirror undone (an empty scaled -1 on every axis and
+  turned half round, a left-right flip that would turn her inside out in Godot), and a stray hidden
+  icosphere dropped.
+- **Her size:** scaled to a white-tailed doe's 0.90 m at the withers, her hooves at the origin,
+  facing -Y (a glTF model's front).
+- **The clips:** twelve of her 55 kept: WalkSlow, Walk, Trot, Run, Sprint, three idles and eating
+  looping; JumpStand, Trans_Stand_to_Sprint and the two turns once. Their travel stays on her root
+  bone, RigRoot_01, and the game moves her by it.
+- **Textures:** written as WebP, compressed for the GPU in Godot.
+- **In the game:** `deer/deer.gd`, placed by Mission 1 (`night_freight/first_drive.gd`).
