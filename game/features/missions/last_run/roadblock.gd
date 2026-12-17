@@ -26,7 +26,7 @@ const DAZZLE_FACING := deg_to_rad(75.0)
 const DAZZLED_SIGHT := 1.0
 const SIGHT := 25.0
 const RECOVER := 3.0
-const LOOK_AWAY := 6.0
+const LOOK_AWAY := 10.0
 const STAY_IN_VAN := 8.0
 ## A car's boot: where it is behind the car (m), and how near Ethan comes to open it.
 const BOOT_BEHIND := 3.4
@@ -42,7 +42,7 @@ const POSTS := [
 	[Vector3(1.35, 0.0, 13.1), [Vector3(1.5, 0.0, 6.4), Vector3(1.5, 0.0, -1.8)]],
 ]
 ## The chute's walls (x), inside which a man keeps clear of them.
-const CHUTE_X := Vector2(722.7, 726.0)
+const CHUTE_X := Vector2(721.9, 726.9)
 const CHUTE_Z := Vector2(-103.0, -68.0)
 
 var phase := "waiting"
@@ -72,7 +72,7 @@ func setup(van: CharacterBody3D, ethan: CharacterBody3D, ground: Node3D, cars: N
 	fight.name = "RoadblockFight"
 	add_child(fight)
 	fight.set("hears_van", false)
-	var nominal := Transform3D(Basis.IDENTITY, Vector3(724.35, 0.0, -60.0))
+	var nominal := Transform3D(Basis.IDENTITY, Vector3(724.4, 0.0, -60.0))
 	fight.call("build_at", ground, ethan, van, _posts(nominal), gun)
 	fight.connect("down_and_out", _caught)
 	men = fight.get("guards")
@@ -112,16 +112,16 @@ func _physics_process(delta: float) -> void:
 			_play(delta)
 
 
-## The men out beside their cars' doors, walking up towards the van; Ethan's rifle in his hands.
+## The men out beside their cars' doors, each walking up to his post towards the van and holding
+## it there (armed men at a roadblock don't pace back); Ethan's rifle in his hands.
 func _climb_out() -> void:
 	var lead := (convoy.get("suvs") as Array)[0] as Node3D
 	var posts := _posts(lead.global_transform)
 	for index in range(men.size()):
 		var man := men[index] as Node3D
 		var at: Vector3 = posts[index][0]
-		var points: Array[Vector3] = []
-		for point: Vector3 in posts[index][1]:
-			points.append(_on_ground(point))
+		var last: Array = posts[index][1]
+		var points: Array[Vector3] = [_on_ground(last[-1] as Vector3)]
 		var toward := (points[0] - at)
 		toward.y = 0.0
 		man.call("setup", Transform3D(Basis.looking_at(toward.normalized(), Vector3.UP),

@@ -1,0 +1,4 @@
+test_harbour_flats.gd exit 0
+test_back_lots.gd exit 0
+test_decoy.gd exit 0
+test_race.gd exit 0

@@ -114,7 +114,7 @@ const BLOCK_GAP := 2.4
 const CALL_AFTER := 3.0
 ## The roadblock (steps 6-7): where the van stands when it begins again there (the chute's middle,
 ## facing south), how far south of it the convoy comes from, the words when he is caught (a draft).
-const ROADBLOCK_POSE := Transform3D(Basis(Vector3.UP, PI), Vector3(724.35, 0.1, -85.0))
+const ROADBLOCK_POSE := Transform3D(Basis(Vector3.UP, PI), Vector3(724.4, 0.1, -85.0))
 const ARRIVE_BACK := 70.0
 const CAUGHT_AT_ROADWORKS := "They got you. Again at the roadworks."
 ## Maya's call as the night begins (step 4; its words drafts, C03): the convoy's route, why the
@@ -1429,7 +1429,7 @@ func _update_objective() -> void:
 		title = "ANSWER MAYA"
 		detail = "T answers."
 		match story:
-			"to_lots", "race", "lost":
+			"to_lots", "race":
 				title = "CUT THEM OFF"
 				detail = "Straight over at the junction into the back lots, and over the port " \
 					+ "line before the freight."
@@ -1440,6 +1440,10 @@ func _update_objective() -> void:
 			"wait":
 				title = "WAIT"
 				detail = "Lights off. Let them come."
+			"lost":
+				title = "WAIT" if _at_roadblock else "CUT THEM OFF"
+				detail = "Lights off. Let them come." if _at_roadblock else "Straight over at " \
+					+ "the junction into the back lots, and over the port line before the freight."
 			"blind":
 				title = "BLIND THEM"
 				detail = "High beams (L) as they climb out."

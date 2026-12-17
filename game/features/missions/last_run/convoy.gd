@@ -31,7 +31,7 @@ const SPOTTED_AFTER := 2.0
 const HALF_LENGTH := 2.85
 ## Their way: the coastal road's east lane, then the chute, merging along the taper (z).
 const EAST_LANE_X := 727.65
-const CHUTE_X := 724.35
+const CHUTE_X := 724.4
 const TAPER := Vector2(-48.0, -68.0)
 const IN_THE_WAY := 2.4
 const VAN_FRONT := 2.52

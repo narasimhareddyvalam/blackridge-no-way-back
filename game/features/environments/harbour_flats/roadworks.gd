@@ -3,7 +3,9 @@ extends Node3D
 ## stretch)"; §9.4 "the narrow stretch"): culvert works on the coastal road north of the port line.
 ## The east lane is closed from CHUTE's south end to its north end behind a row of jersey barriers
 ## (New Jersey profile, 0.81 m high, 0.61 m at the foot), the west verge dug for the culvert's
-## headwall behind another, so both ways share the west lane between them: a chute 3.3 m wide.
+## headwall behind another, so both ways share one lane between them: a chute 5.0 m wide, a 3.6 m
+## lane and a shy distance to each barrier, as work zones have (a van stopped in it can open a
+## door; one in its middle leaves a car no way past).
 ## Northbound traffic merges into it along a taper of drums on the east lane; ROAD WORK AHEAD and
 ## ONE LANE ROAD AHEAD signs stand before it each way, a flashing arrow board at the taper, amber
 ## lamps blinking on the barriers, steel plates over the dig. The barriers are solid; the drums are
@@ -11,8 +13,8 @@ extends Node3D
 ## layout, a draft for the author's look.
 
 const Build = preload("res://shared/components/mesh_builder.gd")
-const CHUTE := Rect2(722.7, -103.0, 3.3, 35.0)
-const STRETCH := Rect2(722.0, -103.0, 8.0, 41.0)
+const CHUTE := Rect2(721.9, -103.0, 5.0, 35.0)
+const STRETCH := Rect2(721.0, -103.0, 9.0, 41.0)
 const ROAD := Vector2(722.7, 729.3)
 const TAPER_FROM := -48.0
 const BARRIER_HIGH := 0.81
@@ -48,7 +50,7 @@ func build(concrete: Material) -> void:
 	var dark := Build.material(Color(0.12, 0.12, 0.13), 0.4)
 	dark.metallic = 0.7
 	for z in [-80.0, -90.0]:
-		Build.box(self, Vector3(727.8, -0.1, z), Vector3(2.4, 0.03, 3.6), dark).name = "RoadPlate"
+		Build.box(self, Vector3(728.5, -0.1, z), Vector3(1.6, 0.03, 3.6), dark).name = "RoadPlate"
 	var blink := Timer.new()
 	blink.wait_time = BLINK
 	blink.autostart = true

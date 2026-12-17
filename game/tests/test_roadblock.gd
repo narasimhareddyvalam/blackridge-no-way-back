@@ -7,15 +7,17 @@ extends SceneTree
 ## B1 the roadblock's checkpoint saved (at = roadblock) and WAIT; the convoy comes, its lead's front
 ##    12 ± 1.5 m short of the van, the second 8 ± 1.5 m behind it; 1 s on four men are out walking
 ##    up: BLIND THEM.
-## B2 high beams on and Ethan out 3 m in front of the van: every man in the glare sees 1 m at most
-##    and his meter doesn't rise.
-## B3 each man shot through the real fire input (Ethan stood 6 m north of him, the line clear):
-##    every man down, SEARCH THE CARS.
+## B2 high beams on, Ethan out of the van by E (the chute leaves a door to open) and stood 3 m in
+##    front of it: every man in the glare sees 1 m at most and his meter doesn't rise.
+## B3 each man shot through the real fire input (before each shot Ethan stood where the rifle's
+##    crosshair ray meets the man, as a player steps out from behind a car; the others hear the
+##    shots and come): every man down, SEARCH THE CARS.
 ## B6 back to the title and Continue: the van in the chute facing south, its lights off, the convoy
 ##    coming, WAIT.
 ## B4 sitting in the van with the high beams on, he is caught within STAY_IN_VAN + LOOK_AWAY + 2 s
-##    (16 s): the van back in the chute facing south, lights off, his health full, the men in their
-##    cars, the convoy coming again; "They got you. Again at the roadworks.".
+##    (20 s): the van back in the chute facing south, lights off, his health full, the men in their
+##    cars, the convoy coming again; "They got you. Again at the roadworks."; the objective never
+##    reads CUT THEM OFF on the way back.
 ## B2 (again) the beams on, then off: 3 s on, every man sees 25 m again.
 ## B5 the van facing north, the beams never used: the men come out, and Ethan on foot is fired on.
 
@@ -24,7 +26,7 @@ const LINE_Z := -10.0
 const TO_THE_WORKS: Array[Vector3] = [Vector3(686.0, 0.0, 151.7), Vector3(782.0, 0.0, 151.7),
 	Vector3(787.5, 0.0, 146.0), Vector3(787.5, 0.0, -34.0), Vector3(782.0, 0.0, -40.0),
 	Vector3(730.0, 0.0, -40.0), Vector3(727.8, 0.0, -46.0), Vector3(727.8, 0.0, -108.0),
-	Vector3(726.6, 0.0, -113.0), Vector3(724.35, 0.0, -110.0), Vector3(724.35, 0.0, -85.0)]
+	Vector3(726.6, 0.0, -113.0), Vector3(724.4, 0.0, -110.0), Vector3(724.4, 0.0, -85.0)]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -108,6 +110,7 @@ func _to_the_works() -> void:
 	_drive(TO_THE_WORKS, 13.0)
 	await _until(func() -> bool: return _rail >= _lengths[-1] - 0.01, 60.0)
 	_rail = -1.0
+	_van.set("held", false)
 	_van.set("headlights_on", false)
 	_van.set("high_beams", false)
 	await _until(func() -> bool: return String(_run_mission.get("story")) == "wait", 3.0)
@@ -138,38 +141,45 @@ func _blind_and_fight() -> void:
 	_van.set("headlights_on", true)
 	_van.set("high_beams", true)
 	var ahead := -_van.global_basis.z
+	await _press("interact")
+	await _until(func() -> bool: return not bool(_van.get("occupied")) \
+		and not bool(_app.get("_boarding")), 6.0)
+	var got_out := not bool(_van.get("occupied"))
 	var spot := _van.global_position + ahead * 5.5
 	_app.call("_stand_ethan", spot, spot + ahead * 10.0)
 	await _frames(3)
 	var men := _men()
+	var roadblock := _run_mission.get("roadblock") as Node
 	var meters: Array[float] = []
 	for man: Node3D in men:
 		meters.append(float((man.get("meter") as RefCounted).get("value")))
 	var worst_sight := 0.0
 	var rose := false
+	var glared := 0
 	var time := 0.0
 	while time < 2.5:
 		await physics_frame
 		time += 1.0 / 60.0
+		var now := 0
 		for index in range(men.size()):
 			var man := men[index] as Node3D
+			if not bool(roadblock.call("_in_the_glare", man)):
+				continue
+			now += 1
 			worst_sight = maxf(worst_sight, float(man.get("sight_reach")))
 			if float((man.get("meter") as RefCounted).get("value")) > meters[index] + 0.05:
 				rose = true
-	_check(worst_sight <= 1.0 and not rose and not bool(_van.get("occupied")), ("B2: high beams on "
-		+ "and Ethan out: the men see %.1f m at most (1), their meters rose %s") % [worst_sight,
-		rose])
+		glared = maxi(glared, now)
+	_check(got_out and glared >= 3 and worst_sight <= 1.0 and not rose, ("B2: high beams on and "
+		+ "Ethan out of the van by E (%s): %d men in the glare (3), they see %.1f m at most (1), "
+		+ "their meters rose %s") % [got_out, glared, worst_sight, rose])
 	Input.action_press("aim")
 	await _until(func() -> bool: return bool(_driver.call("can_fire")), 4.0)
 	for man: Node3D in men:
-		var clear := man.global_position + Vector3(0.0, 0.0, -6.0)
-		_app.call("_stand_ethan", clear, man.global_position)
-		await _frames(3)
-		for attempt in range(6):
+		for attempt in range(10):
 			if String(man.get("state")) == "down":
 				break
-			_driver.call("aim_toward", man.global_position + Vector3.UP * 1.2)
-			await _frames(2)
+			await _line_on(man)
 			await _press("fire")
 			await _frames(15)
 	Input.action_release("aim")
@@ -188,7 +198,7 @@ func _sitting_in_the_van() -> void:
 	var convoy := _run_mission.get("convoy") as Node
 	var coming := bool(convoy.get("running"))
 	_check(String(_run_mission.get("story")) == "wait" and facing_south and not bool(_van.get(
-		"headlights_on")) and coming and Vector2(_van.global_position.x - 724.35,
+		"headlights_on")) and coming and Vector2(_van.global_position.x - 724.4,
 		_van.global_position.z + 85.0).length() < 1.0, ("B6: continued at the roadblock: %s, the "
 		+ "van in the chute (%s) facing south (%s), lights off (%s), the convoy coming (%s)") % [
 		_run_mission.get("story"), _van.global_position, facing_south, not bool(_van.get(
@@ -197,11 +207,17 @@ func _sitting_in_the_van() -> void:
 	_van.set("headlights_on", true)
 	_van.set("high_beams", true)
 	var time := 0.0
-	while _failed_words.is_empty() and time < 20.0:
+	while _failed_words.is_empty() and time < 24.0:
 		await physics_frame
 		time += 1.0 / 60.0
 	var words := _failed_words.duplicate()
-	await _until(func() -> bool: return String(_run_mission.get("story")) == "wait", 4.0)
+	var titles: Array[String] = []
+	var settle := 0.0
+	while settle < 4.0 and not (String(_run_mission.get("story")) == "wait" and settle > 1.0):
+		if titles.is_empty() or titles[-1] != _title():
+			titles.append(_title())
+		await physics_frame
+		settle += 1.0 / 60.0
 	await _frames(5)
 	var fight := (_run_mission.get("roadblock") as Node).get("fight") as Node
 	var hidden := true
@@ -209,13 +225,13 @@ func _sitting_in_the_van() -> void:
 		hidden = hidden and not man.is_visible_in_tree()
 	var lead := (convoy.get("suvs") as Array)[0] as Node3D
 	_check(words.size() == 1 and words[0] == "They got you. Again at the roadworks." and time
-		<= 16.0 and (-_van.global_basis.z).z > 0.95 and not bool(_van.get("headlights_on"))
+		<= 20.0 and (-_van.global_basis.z).z > 0.95 and not bool(_van.get("headlights_on"))
 		and float(fight.get("health")) == 100.0 and hidden and bool(convoy.get("running"))
-		and lead.global_position.z - _van_south() > 40.0, ("B4: in the van with the high beams "
-		+ "on: %s after %.1f s (16); back facing south, lights off (%s), health %.0f, the men in "
-		+ "their cars (%s), the convoy coming from %.0f m") % [words, time, not bool(_van.get(
-		"headlights_on")), float(fight.get("health")), hidden, lead.global_position.z
-		- _van_south()])
+		and lead.global_position.z - _van_south() > 40.0 and not titles.has("CUT THEM OFF"), (
+		"B4: in the van with the high beams on: %s after %.1f s (20); back facing south, lights "
+		+ "off (%s), health %.0f, the men in their cars (%s), the convoy coming from %.0f m; the "
+		+ "titles on the way back %s") % [words, time, not bool(_van.get("headlights_on")),
+		float(fight.get("health")), hidden, lead.global_position.z - _van_south(), titles])
 	await _until(func() -> bool: return _title() == "BLIND THEM", 30.0)
 	_van.set("headlights_on", true)
 	_van.set("high_beams", true)
@@ -247,6 +263,35 @@ func _facing_north() -> void:
 			fired = fired or int(man.get("shots_fired")) > 0
 	_check(out and fired, ("B5: facing north, no beams: the men out (%s), Ethan fired on after "
 		+ "%.1f s (%s)") % [out, time, fired])
+
+
+## Ethan stood where the crosshair reaches `man`: 6 m north of him, else round him 4 m off (in the
+## chute or over its barriers, as a player steps out from behind a car), aimed at his chest, until
+## the ray the rifle fires along (from the camera through the crosshair) meets him first.
+func _line_on(man: Node3D) -> void:
+	var target := man.global_position + Vector3.UP * 1.2
+	var spots: Array[Vector3] = [man.global_position + Vector3(0.0, 0.0, -6.0)]
+	for step in range(12):
+		var angle := TAU * step / 12.0
+		spots.append(man.global_position + Vector3(sin(angle), 0.0, -cos(angle)) * 4.0)
+	var space := _van.get_world_3d().direct_space_state
+	for spot in spots:
+		var under := space.intersect_ray(PhysicsRayQueryParameters3D.create(spot + Vector3.UP
+			* 2.0, spot + Vector3.DOWN * 2.0, 1, [_driver.get_rid()]))
+		if under.is_empty() or (under.position as Vector3).y > 0.2:
+			continue
+		_app.call("_stand_ethan", spot, target)
+		await _frames(3)
+		_driver.call("aim_toward", target)
+		await _frames(2)
+		var camera := _driver.call("get_camera") as Camera3D
+		var from := camera.global_position
+		var query := PhysicsRayQueryParameters3D.create(from, from - camera.global_basis.z * 60.0,
+			0xFFFFFFFF, [_driver.get_rid()])
+		var hit := space.intersect_ray(query)
+		if not hit.is_empty() and (hit["collider"] == man
+				or (hit["collider"] as Node).get_parent() == man):
+			return
 
 
 func _men() -> Array:
