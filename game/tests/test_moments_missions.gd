@@ -8,6 +8,8 @@ extends SceneTree
 ##    moment "the_gate" plays, the van in its frame; the van holds its line through it.
 ## N6 Mission 2's chase (stage 4), driven west: as the first SUV starts its spin at the gas station
 ##    the moment "the_spin" plays, the SUV in its frame; the chase again (a retry) doesn't replay it.
+## N5 and N6 also check the way from the shot's eye to its subject is clear of anything solid, the
+## van included (the final review's I3).
 
 const STAGE_ZERO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=0\n"
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
@@ -126,6 +128,7 @@ func _gate() -> void:
 	_van.set("speed", 6.0)
 	var names: Array = []
 	var framed := false
+	var clear := false
 	var heading := _van.global_basis.z
 	var worst_turn := 0.0
 	var time := 0.0
@@ -135,14 +138,16 @@ func _gate() -> void:
 				names = _director.call("shot_names")
 				var shot: Dictionary = (_director.get("_shots") as Array)[0]
 				framed = _in_frame(shot["from"], shot["fov"].x, _van.global_position + Vector3.UP)
+				clear = _clear((shot["from"] as Transform3D).origin, _van.global_position
+					+ Vector3.UP, _van)
 			worst_turn = maxf(worst_turn, rad_to_deg(heading.angle_to(_van.global_basis.z)))
 		elif not names.is_empty():
 			break
 		await physics_frame
 		time += 1.0 / 60.0
-	_check(names == ["the_gate"] and framed and worst_turn < 2.0, ("N5: driven at the opening gate "
-		+ "the moment plays (%s), the van in its frame (%s), its heading held (off %.2f°)") % [names,
-		framed, worst_turn])
+	_check(names == ["the_gate"] and framed and clear and worst_turn < 2.0, ("N5: driven at the "
+		+ "opening gate the moment plays (%s), the van in its frame (%s) and clear (%s), its "
+		+ "heading held (off %.2f°)") % [names, framed, clear, worst_turn])
 
 
 func _spin() -> void:
@@ -154,9 +159,10 @@ func _spin() -> void:
 	_cargo.call("retry_chase")
 	await _frames(5)
 	var again := await _watch_spin()
-	_check(played[0] == ["the_spin"] and played[1] and again[0].is_empty(), ("N6: as the first SUV "
-		+ "spins at the gas station the moment plays (%s), the SUV in its frame (%s); the chase "
-		+ "again, not replayed (%s)") % [played[0], played[1], again[0]])
+	_check(played[0] == ["the_spin"] and played[1] and played[2] and again[0].is_empty(), ("N6: as "
+		+ "the first SUV spins at the gas station the moment plays (%s), the SUV in its frame (%s) "
+		+ "and clear (%s); the chase again, not replayed (%s)") % [played[0], played[1], played[2],
+		again[0]])
 
 
 ## Driven west from road sample 1258 at 20 m/s until the first SUV is out; what played.
@@ -165,6 +171,7 @@ func _watch_spin() -> Array:
 	_van.set("headlights_on", true)
 	var names: Array = []
 	var framed := false
+	var clear := false
 	var lead: Node = (_cargo.get("pursuers") as Array)[0]
 	var time := 0.0
 	while time < 60.0 and not bool(lead.get("out")):
@@ -172,13 +179,26 @@ func _watch_spin() -> Array:
 		if bool(_director.get("playing")) and names.is_empty():
 			names = _director.call("shot_names")
 			var shot: Dictionary = (_director.get("_shots") as Array)[0]
-			framed = _in_frame(shot["from"], shot["fov"].x, (lead.get("suv") as Node3D)
-				.global_position + Vector3.UP * 0.8)
+			var suv := lead.get("suv") as Node3D
+			framed = _in_frame(shot["from"], shot["fov"].x, suv.global_position + Vector3.UP * 0.8)
+			clear = _clear((shot["from"] as Transform3D).origin, suv.global_position
+				+ Vector3.UP * 0.8, suv)
 		await physics_frame
 		time += 1.0 / 60.0
 	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
 	_rail = -1.0
-	return [names, framed]
+	return [names, framed, clear]
+
+
+## Whether the way from `eye` to `at` is clear of anything solid but `subject`'s own bodies.
+func _clear(eye: Vector3, at: Vector3, subject: Node) -> bool:
+	var skip: Array[RID] = []
+	if subject is CollisionObject3D:
+		skip.append((subject as CollisionObject3D).get_rid())
+	for body: Node in subject.find_children("*", "CollisionObject3D", true, false):
+		skip.append((body as CollisionObject3D).get_rid())
+	var query := PhysicsRayQueryParameters3D.create(eye, at, 1, skip)
+	return _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
 func _tick() -> void:

@@ -7,6 +7,7 @@ extends SceneTree
 ## N3 the race again (a retry): the train enters the crossing again and the moment isn't replayed.
 ## N2 from the roadblock's checkpoint, every man down and both boots searched: the moment
 ##    "the_propeller" plays as the PC-12's engine starts, the plane in its frame and clear.
+## N1's ray no longer passes through the van (the final review's I3).
 
 const STAGE_TWO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n"
 const AT_ROADBLOCK := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\nat=\"roadblock\"\n"
@@ -150,7 +151,7 @@ func _train_framing() -> Array:
 	var lead := ((_run_mission.get("convoy") as Node).get("suvs") as Array)[0] as Node3D
 	var in_frame := _in_frame(shot["from"], shot["fov"].x, COASTAL + Vector3.UP * 2.0) \
 		and _in_frame(shot["from"], shot["fov"].x, lead.global_position + Vector3.UP * 1.0)
-	var skip: Array[RID] = [_van.get_rid()]
+	var skip: Array[RID] = []
 	var train := _run_mission.get("train") as Node
 	for body: Node in train.find_children("*", "CollisionObject3D", true, false):
 		skip.append((body as CollisionObject3D).get_rid())
