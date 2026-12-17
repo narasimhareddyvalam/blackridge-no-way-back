@@ -44,6 +44,9 @@ var held: bool = false
 ## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
 ## speed kept (no drag, no slope's pull) and its wheels straight, no input taken.
 var holding_line: bool = false
+## Shown where the shelter camera's tape had it (Mission 1's replay, show_replay): its driving paused.
+var replaying: bool = false
+var _live_pose := Transform3D.IDENTITY
 var clock: float = CLOCK_START
 var scripted: bool = false
 var locked: bool = false
@@ -135,6 +138,8 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	clock += delta
+	if replaying:
+		return
 	_collision_cooldown = maxf(0.0, _collision_cooldown - delta)
 	var active := occupied and input_enabled and not held and not scripted and not holding_line
 	throttle = Input.get_action_strength("accelerate") if active and engine_on else 0.0
@@ -365,6 +370,7 @@ func wiper_cycles() -> float:
 
 
 func recover(at: Transform3D) -> void:
+	replaying = false
 	_door_hands.cancel()
 	global_transform = at
 	velocity = Vector3.ZERO
@@ -485,6 +491,21 @@ func remove_load(kg: float, at_z: float) -> void:
 
 
 ## The camera of the view at the wheel (C75): behind the van in third person, the cockpit's in first.
+## Shown at `pose`, where the shelter camera's tape had it (Mission 1's replay): its own driving
+## paused, where it really stands kept for end_replay().
+func show_replay(pose: Transform3D) -> void:
+	if not replaying:
+		replaying = true
+		_live_pose = global_transform
+	global_transform = pose
+
+
+func end_replay() -> void:
+	if replaying:
+		replaying = false
+		global_transform = _live_pose
+
+
 func get_camera() -> Camera3D:
 	return _visual.chase_camera if view == "third" else _visual.driving_camera
 

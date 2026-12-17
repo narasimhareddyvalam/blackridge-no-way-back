@@ -35,6 +35,7 @@ const SEARCH := Vector2i(680, 900)
 const ONCOMING_END := 690
 const ETA_FLOOR := 6.0
 const Pedestrian = preload("res://features/characters/pedestrian/pedestrian.gd")
+const HitReplay = preload("hit_replay.gd")
 const PhoneCall = preload("phone_call.gd")
 const CALL_AT := 91
 const CALL_SEARCH := Vector2i(0, 300)
@@ -86,6 +87,8 @@ var pedestrian: Node3D
 var fleeing: bool = false
 ## The app's (rework Plan E): plays a moment inside play, a one-shot shot (spec §7.4).
 var play_moment: Callable
+## The hit as the bus shelter's camera recorded it, from the man's appearing to the van's stop.
+var replay := HitReplay.new()
 ## The moments played since this load, each once; whether the van has been driven since it was
 ## placed (a load, a recovery), so the valley's moment waits for a stop he drives to.
 var _moments := {}
@@ -110,6 +113,8 @@ var _progress: SaveFile
 func _ready() -> void:
 	phone_call.name = "PhoneCall"
 	add_child(phone_call)
+	replay.name = "HitReplay"
+	add_child(replay)
 
 
 func configure(van: CharacterBody3D) -> void:
@@ -171,9 +176,10 @@ func _physics_process(delta: float) -> void:
 		_watch_lock()
 	if _held_for >= 0.0 and absf(vehicle.speed) < 0.05:
 		if is_zero_approx(_held_for):
+			replay.stop_recording()
 			came_to_rest.emit()
 		_held_for += delta
-		if _held_for >= HOLD_SECONDS:
+		if _held_for >= HOLD_SECONDS and not vehicle.replaying:
 			_held_for = -1.0
 			vehicle.held = false
 			vehicle.foot_on_brake = true
@@ -299,9 +305,11 @@ func _spawn_pedestrian() -> void:
 	add_child(pedestrian)
 	pedestrian.wait_at(crossing.kerb, -crossing.right)
 	pedestrian.struck.connect(_on_struck)
+	replay.record(vehicle, pedestrian)
 
 
 func _on_struck(speed: float) -> void:
+	replay.mark_impact()
 	vehicle.locked = false
 	vehicle.scripted = true
 	vehicle.scripted_throttle = 0.0
@@ -347,6 +355,7 @@ func _nearest_index(at: Vector3, span: Vector2i = SEARCH) -> int:
 
 
 func _clear_oncoming() -> void:
+	replay.clear()
 	_encounter_done = false
 	_held_for = -1.0
 	_coast_for = -1.0
@@ -396,6 +405,7 @@ func reload() -> void:
 
 
 func recover() -> void:
+	replay.clear()
 	_driven = false
 	if not (is_instance_valid(pedestrian) and pedestrian.hit):
 		_clear_oncoming()

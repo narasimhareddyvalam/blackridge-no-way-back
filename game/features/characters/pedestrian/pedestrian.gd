@@ -82,6 +82,8 @@ var _rest_check := {}
 var _walked: float = 0.0
 var _stopped_for: float = 0.0
 var _stop_at := Vector3.INF
+var _pose_layer: PoseLayer
+var _holding := false
 
 
 func _ready() -> void:
@@ -93,6 +95,9 @@ func _ready() -> void:
 	_player.play("HitByVan")
 	_player.seek(STANDING, true)
 	_build_ragdoll()
+	_pose_layer = PoseLayer.new()
+	_pose_layer.name = "PoseLayer"
+	_skeleton.add_child(_pose_layer)
 	_player.play("Walk")
 
 
@@ -127,6 +132,41 @@ func hips_position() -> Vector3:
 
 func hips_body() -> Node3D:
 	return bones["Hips"] as Node3D
+
+
+## His pose read each frame from now on, for the shelter camera's tape (Mission 1's replay), or no
+## longer.
+func read_pose(on: bool) -> void:
+	_pose_layer.reading = on
+
+
+## His bones in the world as last drawn, his clips and his ragdoll applied (while read_pose is on).
+func pose_now() -> Array[Transform3D]:
+	return _pose_layer.seen.duplicate()
+
+
+## `world`, his bones in the world (a frame of pose_now()), drawn in place of his own pose until
+## end_pose(); his ragdoll's bodies held where they are meanwhile, so nothing moves them.
+func show_pose(world: Array[Transform3D]) -> void:
+	if not _holding:
+		_holding = true
+		if simulating():
+			for bone: PhysicalBone3D in bones.values():
+				PhysicsServer3D.body_set_mode(bone.get_rid(), PhysicsServer3D.BODY_MODE_STATIC)
+	_pose_layer.shown = world
+
+
+## His own pose drawn again; a ragdoll still settling goes on settling from where it was held.
+func end_pose() -> void:
+	if not _holding:
+		return
+	_holding = false
+	_pose_layer.shown = []
+	if hit and not settled and simulating():
+		_calm = 0.0
+		_rest_check.clear()
+		for bone: PhysicalBone3D in bones.values():
+			PhysicsServer3D.body_set_mode(bone.get_rid(), PhysicsServer3D.BODY_MODE_RIGID)
 
 
 func head_position() -> Vector3:
@@ -226,7 +266,7 @@ func _go_limp(speed: float) -> void:
 
 
 func _settle(delta: float) -> void:
-	if settled:
+	if settled or _holding:
 		return
 	_window += delta
 	if _window < SETTLE_WINDOW:
@@ -356,3 +396,28 @@ class LimbGuard extends PhysicalBone3D:
 		var closing := (state.angular_velocity - above.angular_velocity).dot(axis)
 		if (bend < lowest and closing < 0.0) or (bend > highest and closing > 0.0):
 			state.angular_velocity -= axis * closing
+
+
+## The last of his skeleton's modifiers, after his ragdoll: it reads the pose his clips and his
+## ragdoll left (while asked to), and while a recorded pose is set it draws that instead.
+class PoseLayer extends SkeletonModifier3D:
+	var reading := false
+	var seen: Array[Transform3D] = []
+	var shown: Array[Transform3D] = []
+
+	func _process_modification_with_delta(_delta: float) -> void:
+		var skeleton := get_skeleton()
+		var count := skeleton.get_bone_count()
+		if shown.size() == count:
+			var inward := skeleton.global_transform.affine_inverse()
+			for bone in range(count):
+				var parent := skeleton.get_bone_parent(bone)
+				skeleton.set_bone_pose(bone, inward * shown[bone] if parent < 0
+					else shown[parent].affine_inverse() * shown[bone])
+			return
+		if not reading:
+			return
+		var outward := skeleton.global_transform
+		seen.resize(count)
+		for bone in range(count):
+			seen[bone] = outward * skeleton.get_bone_global_pose(bone)
