@@ -99,14 +99,15 @@ const DECOY_LINES: Array = [["ETHAN", "She was never in them."]]
 const MAYA_HANGAR := "Not in the cars? Then he's kept her at the hangar, in the office. Three of " \
 	+ "his men. They know my face. Leave the van at the gate: they'd hear it."
 ## Where the race begins (spec §6.4 step 5): the coastal road at the east road's end; the van
-## within AT_JUNCTION of it, the convoy and the train set off; after a failure the van back on the
+## within AT_JUNCTION of it, still in the cut, whose bank hides the coastal road from it, the
+## convoy and the train set off (the convoy appears unseen); after a failure the van back on the
 ## east road (RETRY_POSE), the race again once it comes within AT_JUNCTION.
 const JUNCTION := Vector3(726.0, 0.0, 151.7)
-const AT_JUNCTION := 40.0
+const AT_JUNCTION := 56.0
 const AT_SERVICE := 9.0
 const RETRY_POSE := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(666.0, 0.1, 151.7))
 ## The train reaches the coastal crossing T_COASTAL after the race begins; its consist and seed.
-const T_COASTAL := 18.0
+const T_COASTAL := 20.0
 const WAGONS := 12
 const TRAIN_SEED := 4127
 ## Blocked: the gap a car is left beside the van in the stretch, at most.

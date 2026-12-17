@@ -6,9 +6,10 @@ PASS: R3: behind the train the convoy went through (["They\'re through."]); the 
 PASS: R4: stopped on the crossing, left to the physics: ["The train."], before the train reached the van's body, the van moved 0.00 m (0.3)
 PASS: R5: following too close: ["They saw you."]; after the retry 2 convoy SUVs (2), the train in the tunnel (true), every arm up and whole (true), the bells and lamps quiet (true)
 PASS: R6: reloaded mid-race (racing true): story call, the phone ringing (true), an SUV shown (false), the train running (false), every arm up (true)
-RACE RESULT: 6/6 passed; 0 failed
-WARNING: 33 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+PASS: R7: the convoy first shown with the van at x 670, where it can see them: false
+RACE RESULT: 7/7 passed; 0 failed
+WARNING: 35 ObjectDB instances were leaked at exit (run with `--verbose` for details).
    at: cleanup (core/object/object.cpp:2536)
 ERROR: 5 resources still in use at exit (run with --verbose for details).
    at: clear (core/io/resource.cpp:822)
-ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

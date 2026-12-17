@@ -18,6 +18,8 @@ extends SceneTree
 ##    the retry two SUVs, the train back in the tunnel, every arm up and whole, the bells silent.
 ## R6 back to the title and Continue in the middle of the race: the night's start again, the phone
 ##    ringing, no SUV shown, no train running, every arm up.
+## R7 driven along the east road from the loop's end, the convoy's SUVs first show where the van
+##    can't see them, behind the cut's bank (the final review: they appeared in plain view).
 
 const STAGE_TWO := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=2\n"
 const LINE_Z := -10.0
@@ -27,6 +29,7 @@ const LOTS: Array[Vector3] = [Vector3(686.0, 0.0, 151.7), Vector3(782.0, 0.0, 15
 const ONTO_CROSSING: Array[Vector3] = [Vector3(686.0, 0.0, 151.7), Vector3(782.0, 0.0, 151.7),
 	Vector3(787.5, 0.0, 146.0), Vector3(787.5, 0.0, LINE_Z)]
 const FOLLOWING: Array[Vector3] = [Vector3(727.6, 0.0, 158.0), Vector3(727.6, 0.0, 6.0)]
+const EAST_ROAD: Array[Vector3] = [Vector3(612.0, 0.0, 151.7), Vector3(700.0, 0.0, 151.7)]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -85,6 +88,7 @@ func _run() -> void:
 	await _on_the_rails()
 	await _seen()
 	await _reloaded()
+	await _unseen_start()
 	_finish()
 
 
@@ -287,6 +291,33 @@ func _reloaded() -> void:
 		+ "mid-race (racing %s): story %s, the phone ringing (%s), an SUV shown (%s), the train "
 		+ "running (%s), every arm up (%s)") % [racing, _run_mission.get("story"), _phone.get(
 		"ringing_now"), _any_suv_shown(), _train_rolling(), up])
+
+
+func _unseen_start() -> void:
+	await _night()
+	await _past_the_call()
+	_drive(EAST_ROAD, 12.0)
+	var shown_at := Vector3.INF
+	var seen := false
+	var time := 0.0
+	while shown_at == Vector3.INF and time < 15.0:
+		await physics_frame
+		time += 1.0 / 60.0
+		if _any_suv_shown():
+			shown_at = _van.global_position
+			var space := _van.get_world_3d().direct_space_state
+			var eye := _van.global_position + Vector3.UP * 1.6
+			for index in range(2):
+				var suv := _suv(index)
+				for lift in [1.0, 1.8]:
+					var query := PhysicsRayQueryParameters3D.create(eye, suv.global_position
+						+ Vector3.UP * float(lift), 1, [_van.get_rid(), (suv as CollisionObject3D)
+						.get_rid()])
+					if space.intersect_ray(query).is_empty():
+						seen = true
+	_rail = -1.0
+	_check(shown_at != Vector3.INF and not seen, ("R7: the convoy first shown with the van at x "
+		+ "%.0f, where it can see them: %s") % [shown_at.x, seen])
 
 
 func _line() -> Node3D:
