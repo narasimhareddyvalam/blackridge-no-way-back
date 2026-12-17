@@ -1,0 +1,12 @@
+test_hidden_suv.gd exit 0
+test_rescue.gd exit 0
+test_last_run.gd exit 0
+test_proof.gd exit 0
+test_suv_place.gd exit 0
+test_four_missions.gd exit 0
+test_standoff.gd exit 0
+test_adrians_suv.gd exit 0
+test_scene_lines.gd exit 0
+test_hangar.gd exit 0
+test_memo.gd exit 0
+test_ending.gd exit 0

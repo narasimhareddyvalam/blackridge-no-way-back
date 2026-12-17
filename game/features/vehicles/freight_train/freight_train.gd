@@ -108,6 +108,14 @@ func clear() -> void:
 			line.call("set_warning", index, false)
 
 
+## Stopped where it is at once (the van struck: the race lost); its warnings left as they are.
+func halt() -> void:
+	rolling = false
+	speed = 0.0
+	if _rumble != null:
+		_rumble.stop()
+
+
 func tail_along() -> float:
 	return front_along - _length
 

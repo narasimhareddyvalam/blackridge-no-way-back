@@ -20,7 +20,7 @@ signal seat_ethan
 ## A text on Ethan's phone (Maya's, step 4).
 signal text_received(sender: String, words: String)
 ## The convoy saw him, or he lost it (step 5); the app puts him back at the junction.
-signal convoy_spotted(lost: bool)
+signal intercept_failed(words: String)
 ## Maya's call with the convoy's timing (step 5): the app starts it on Mission 1's phone.
 signal call_now(lines: Array)
 ## Lines to play as subtitles (C74: the father on the payphone's line).
@@ -39,12 +39,15 @@ const Ambush = preload("ambush.gd")
 const PhoneCall = preload("res://features/missions/night_freight/phone_call.gd")
 const Scenes = preload("story_scenes.gd")
 const Convoy = preload("convoy.gd")
+const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
 const Encounter = preload("hangar_encounter.gd")
 const Lily = preload("res://features/characters/lily/lily.gd")
 const Adrian = preload("res://features/characters/adrian/adrian.gd")
 const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
 const TrailFollower = preload("res://features/vehicles/scripted_suv/trail_follower.gd")
 const Epilogue = preload("epilogue.gd")
+const BackLots = preload("res://features/environments/harbour_flats/back_lots.gd")
+const Roadworks = preload("res://features/environments/harbour_flats/roadworks.gd")
 ## Step 8: police lights up the freight track from POLICE_FROM to POLICE_STOP, flashing; the
 ## reunion's length (its shots), the epilogue begun just before its last card ends.
 const POLICE_FROM := Vector3(0.0, 0.0, 42.0)
@@ -96,20 +99,32 @@ const GATE_TALK: Array = [
 	[9.5, "MAYA", "They know my face. One look at me and they'd move her.", 2.8],
 	[12.6, "MAYA", "Leave the van here. They'd hear it. I'll be right here.", 3.0],
 ]
-## Where the tail begins (step 5): the coastal road at the east road's end.
+## Where the race begins (spec §6.4 step 5): the coastal road at the east road's end; the van
+## within AT_JUNCTION of it, the convoy and the train set off; after a failure the van back on the
+## east road (RETRY_POSE), the race again once it comes within AT_JUNCTION.
 const JUNCTION := Vector3(726.0, 0.0, 151.7)
 const AT_JUNCTION := 40.0
 const AT_SERVICE := 9.0
-## Maya's call once the convoy is ahead (step 5; its words a draft, #359).
-const MAYA_TIMING: Array = [
-	["MAYA", "They're on the coastal road. Two cars. Adrian's in the second."],
-	["ETHAN", "I see them."],
-	["MAYA", "Don't get close. He knows your van."],
-	["MAYA", "I've put the plane back half an hour. He'll blame the tower."],
-	["MAYA", "There's a service gate on the south side, off the freight track. Two, four, one, "
-		+ "seven."],
-	["ETHAN", "And you?"],
-	["MAYA", "I'll be at the service gate. Bring her to me."],
+const RETRY_POSE := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(666.0, 0.1, 151.7))
+## The train reaches the coastal crossing T_COASTAL after the race begins; its consist and seed.
+const T_COASTAL := 18.0
+const WAGONS := 12
+const TRAIN_SEED := 4127
+## Blocked: the gap a car is left beside the van in the stretch, at most.
+const BLOCK_GAP := 2.4
+const CALL_AFTER := 3.0
+## Maya's call as the night begins (step 4; its words drafts, C03): the convoy's route, why the
+## back lots, the service gate's code.
+const MAYA_ROUTE: Array = [
+	["MAYA", "It's tonight. Two cars from the compound, up the coastal road to the airfield."],
+	["ETHAN", "Is she with them?"],
+	["MAYA", "She has to be. He won't let her out of his sight."],
+	["ETHAN", "They'll be ahead of me."],
+	["MAYA", "Not if you know a quicker way."],
+	["ETHAN", "The back lots. There's a freight due on the port line. If I beat it over, it "
+		+ "holds them at the crossing."],
+	["MAYA", "The airfield's service gate, off the freight track. Two, four, one, seven."],
+	["MAYA", "When you have her, bring her there. I'll be waiting."],
 ]
 const MAYA_MODEL = preload("res://features/characters/maya/maya.glb")
 const CAR = preload("res://features/environments/industrial_loop/art/town/sedan.glb")
@@ -231,6 +246,13 @@ var viewpoint_meeting := VIEWPOINT_MEETING
 var story := ""
 ## The convoy (step 5) and the airfield it drives to; the app gives the airfield.
 var convoy: Node
+## The port line, the roadworks and the container yard (the world's), and the train.
+var port_line: Node3D
+var roadworks: Node3D
+var container_yard: Node3D
+var train: Node3D
+var _ring_clock := 0.0
+var _rang := false
 var airfield: Node3D
 ## The hangar's guard encounter (step 6), from stage 3.
 var encounter: Node
@@ -325,7 +347,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	_place_maya(stage == 1)
 	story = "depot" if stage == 1 else ""
 	if stage == 2:
-		story = "approach"
+		story = "call"
+		_ring_clock = 0.0
+		_rang = false
 		recovery_pose = Transform3D(Basis(Vector3.UP, PI / 2.0), _on_ground(VIEWPOINT_MEETING
 			+ Vector3(-6.0, 0.0, 0.0)) + Vector3.UP * 0.1)
 		vehicle.recover(recovery_pose)
@@ -899,20 +923,87 @@ func _ensure_convoy() -> void:
 		convoy = Convoy.new()
 		convoy.name = "Convoy"
 		add_child(convoy)
-		convoy.connect("spotted", func(lost: bool) -> void: convoy_spotted.emit(lost))
+		convoy.connect("failed", _failed)
 	if convoy != null:
 		convoy.set("vehicle", vehicle)
-		convoy.set("airfield", airfield)
+		convoy.set("line", port_line)
+		convoy.set("blocker", _van_blocks)
 		convoy.call("stop")
-		for suv: Node3D in convoy.get("suvs"):
-			suv.visible = false
+	if train == null and port_line != null:
+		train = FreightTrain.new()
+		train.name = "FreightTrain"
+		add_child(train)
+		train.call("setup", port_line, container_yard, WAGONS, TRAIN_SEED)
+	if train != null:
+		train.call("clear")
+	if port_line != null:
+		port_line.call("restore")
 
 
-## Back at the junction after the convoy saw him (step 5): the convoy ahead again.
-func retry_tail() -> void:
-	vehicle.recover(Transform3D(Basis(Vector3.UP, -PI / 2.0), JUNCTION + Vector3(-20.0, 0.1,
-		0.0)))
-	convoy.call("start")
+## The race begun (step 5): the line's crossings restored, the convoy setting off north, the
+## train out of the tunnel to reach the coastal crossing T_COASTAL from now.
+func _start_race() -> void:
+	story = "race"
+	port_line.call("restore")
+	convoy.call("start_race")
+	var coastal := float(port_line.call("along_of", float(port_line.get("CROSSINGS")[0])))
+	train.call("run", coastal - FreightTrain.CRUISE * T_COASTAL, FreightTrain.CRUISE)
+	_update_objective()
+
+
+## Each tick of the race: the van inside the train's body is a crash.
+func _race_rules() -> void:
+	if train == null:
+		return
+	var ahead := -vehicle.global_basis.z
+	for along in [-2.9, -0.2, 2.4]:
+		if bool(train.call("occupies", vehicle.global_position + ahead * along, 0.2)):
+			train.call("halt")
+			_failed("The train.")
+			return
+
+
+## The race lost (seen, through, or the train): the app takes him back (`retry_race`).
+func _failed(words: String) -> void:
+	if story not in ["race", "block", "wait"]:
+		return
+	story = "lost"
+	intercept_failed.emit(words)
+
+
+## Back on the east road short of the junction after the race was lost: the convoy back in its
+## places out of sight, the train back in the tunnel, the crossings restored; the race again once
+## he comes within AT_JUNCTION.
+func retry_race() -> void:
+	vehicle.recover(Transform3D(RETRY_POSE.basis, _on_ground(RETRY_POSE.origin) + Vector3.UP
+		* 0.1))
+	recovery_pose = RETRY_POSE
+	_ensure_convoy()
+	story = "to_lots"
+	_update_objective()
+
+
+## Whether the van blocks the narrow stretch: stopped there, a car left no gap to pass it.
+func _van_blocks() -> bool:
+	return roadworks != null and absf(float(vehicle.get("speed"))) < STOPPED \
+		and float(roadworks.call("passable_width", vehicle)) < BLOCK_GAP
+
+
+## The stretch blocked with the lights off (step 6): the roadblock's checkpoint; WAIT.
+func _blocked() -> void:
+	story = "wait"
+	var reached := start_progress()
+	reached.set_value("run", "stage", stage)
+	reached.set_value("run", "at", "roadblock")
+	checkpoint_reached.emit(reached)
+	_update_objective()
+
+
+## Maya's call has ended (the app's): the race is his to begin.
+func call_ended() -> void:
+	if story == "call" and _rang:
+		story = "to_lots"
+		_update_objective()
 
 
 func _face_to_face(at: Vector3) -> Vector3:
@@ -941,16 +1032,24 @@ func _story(delta: float) -> void:
 				var ethan_at := _face_to_face(viewpoint_meeting)
 				_play_scene(Scenes.reconciliation(viewpoint_meeting, ethan_at, VALLEY),
 					Scenes.RECONCILIATION_LINES, ethan_at)
-		"approach":
+		"call":
+			_ring_clock += delta
+			if not _rang and _ring_clock >= CALL_AFTER:
+				_rang = true
+				call_now.emit(MAYA_ROUTE)
+		"to_lots":
 			if Vector2(vehicle.global_position.x - JUNCTION.x,
 					vehicle.global_position.z - JUNCTION.z).length() < AT_JUNCTION:
-				story = "tail"
-				convoy.call("start")
-				call_now.emit(MAYA_TIMING)
-		"tail":
-			if bool(convoy.get("inside")):
-				story = "service"
-				_maya_at_gate()
+				_start_race()
+		"race":
+			_race_rules()
+			if story == "race" and vehicle.global_position.z < float(port_line.get("LINE_Z")) \
+					- 3.0:
+				story = "block"
+		"block":
+			_race_rules()
+			if story == "block" and _van_blocks() and not bool(vehicle.get("headlights_on")):
+				_blocked()
 		"kneel":
 			_kneel_left -= delta
 			if _kneel_left <= 0.0:
@@ -986,7 +1085,9 @@ func _story(delta: float) -> void:
 				checkpoint_reached.emit(reached)
 		"reconciliation":
 			if _run_lines(delta):
-				story = "approach"
+				story = "call"
+				_ring_clock = 0.0
+				_rang = false
 				_stand_maya(Vector3(0.0, -50.0, 0.0), false)
 				stage = 2
 				var config := start_progress()
@@ -1021,8 +1122,14 @@ func objective_target() -> Vector3:
 		return COUNTER_AT + Vector3.UP * 1.2
 	if _title == "CALL THE NUMBER ON THE POSTER":
 		return PAYPHONE_AT + Vector3.UP * 1.2
-	if _title == "INTERCEPT THE CONVOY":
-		return JUNCTION + Vector3.UP * 1.5
+	if _title == "CUT THEM OFF":
+		var mouth: Vector3 = BackLots.LANE[0]
+		if vehicle.global_position.x < mouth.x + 2.0:
+			return mouth + Vector3(6.0, 1.5, 0.0)
+		return Vector3(float(port_line.get("CROSSINGS")[1]), 1.5, float(port_line.get("LINE_Z")))
+	if _title == "BLOCK THE ROAD" and roadworks != null:
+		var chute: Rect2 = Roadworks.CHUTE
+		return Vector3(chute.get_center().x, 1.5, chute.get_center().y)
 	if _title == "THE SERVICE GATE" and airfield != null:
 		return (airfield.get("service_gate") as Vector3) + Vector3.UP * 1.5
 	if _title == "TAKE LILY TO MAYA" and maya != null:
@@ -1241,13 +1348,20 @@ func _update_objective() -> void:
 				title = "MEET MAYA AT THE VIEWPOINT"
 				detail = "Up the hill road to the viewpoint, where she asked to meet."
 	if stage == 2:
-		title = "INTERCEPT THE CONVOY"
-		detail = "Maya will call with its timing. Head for the harbour flats."
+		title = "ANSWER MAYA"
+		detail = "T answers."
 		match story:
-			"tail":
-				title = "TAIL THE CONVOY"
-				detail = "Stay well back: close enough to keep them in sight, never close " \
-					+ "enough to be seen."
+			"to_lots", "race", "lost":
+				title = "CUT THEM OFF"
+				detail = "Straight over at the junction into the back lots, and over the port " \
+					+ "line before the freight."
+			"block":
+				title = "BLOCK THE ROAD"
+				detail = "Back into the one-lane stretch through the roadworks, facing the way " \
+					+ "they'll come. Lights off (L)."
+			"wait":
+				title = "WAIT"
+				detail = "Lights off. Let them come."
 			"service":
 				title = "THE SERVICE GATE"
 				detail = "Along the freight track to the airfield's south side. Maya's code " \

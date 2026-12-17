@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: R1: Last Run has no intercept (story , title )
+FAIL: R2: Last Run has no intercept (story , title )
+FAIL: R3: Last Run has no intercept (story , title )
+FAIL: R4: Last Run has no intercept (story , title )
+FAIL: R5: Last Run has no intercept (story , title )
+FAIL: R6: Last Run has no intercept (story , title )
+RACE RESULT: 0/6 passed; 6 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

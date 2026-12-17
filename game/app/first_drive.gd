@@ -199,7 +199,10 @@ func _ready() -> void:
 	run.driver = driver
 	run.waterfront = world.harbour_flats.waterfront
 	run.airfield = world.harbour_flats.airfield
-	run.convoy_spotted.connect(_spotted_tailing)
+	run.intercept_failed.connect(_intercept_failed)
+	run.port_line = world.harbour_flats.port_line
+	run.roadworks = world.harbour_flats.roadworks
+	run.container_yard = world.container_yard
 	run.call_now.connect(func(lines: Array) -> void:
 		if not route.phone_call.active:
 			route.phone_call.start("MAYA", lines))
@@ -335,6 +338,7 @@ func _has_progress() -> bool:
 
 
 func _reset_session() -> void:
+	route.phone_call.stop()
 	_ending_token += 1
 	_ending = false
 	_ended = false
@@ -597,6 +601,8 @@ func _call_ended() -> void:
 	_audio.hang_up()
 	hud.clear_subtitle()
 	_navigation().end_call()
+	if _mission == run:
+		run.call("call_ended")
 
 
 func _navigation() -> Control:
@@ -925,14 +931,15 @@ func _seat_ethan() -> void:
 	_enter_van()
 
 
-## Seen by the convoy, or lost it (Mission 3's step 5): back at the junction, the convoy ahead.
-func _spotted_tailing(lost: bool) -> void:
+## The race lost (Mission 4's step 5: seen, the convoy through, or the train): back on the east
+## road short of the junction, the race again from there; `words` the mission's, drafts.
+func _intercept_failed(words: String) -> void:
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	_enter_van()
-	run.call("retry_tail")
+	run.call("retry_race")
 	hud.fade(0.0, CAUGHT_FADE * 1.5)
-	hud.notify("You lost them." if lost else "They saw you. Stay further back.")
+	hud.notify(words)
 
 
 ## Down in the hangar's encounter, or the van heard on the airfield (Mission 3's step 6): the
