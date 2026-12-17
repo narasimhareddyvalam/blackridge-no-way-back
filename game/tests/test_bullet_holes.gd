@@ -8,6 +8,8 @@ extends SceneTree
 ## H3 clear_holes() removes every mark and the star.
 ## H4 no more than 24 marks: past that the oldest go first.
 ## H5 show_meters(80, -1, -1) shows the health row alone, and meters() reads (80, -1, -1).
+## The van is let land and settle first: its body's marks hang on the presentation, which follows
+## the ground, so while the van still falls from its start a mark drifts with it.
 
 var _checks: int = 0
 var _failures: int = 0
@@ -41,7 +43,11 @@ func _run() -> void:
 	_look = _van.get_node("VanPresentation")
 	_hud = _app.get("hud")
 	_van.set("held", true)
-	await _frames(5)
+	var settle := 0
+	while settle < 180 and not (_van.is_on_floor() and absf(_van.velocity.y) < 0.6):
+		await physics_frame
+		settle += 1
+	await _frames(60)
 	if not _look.has_method("add_hole"):
 		for label in ["H1", "H2", "H3", "H4"]:
 			_check(false, "%s: the van has no add_hole" % label)
