@@ -2,10 +2,12 @@ extends SceneTree
 ## Rework Plan B, Part 1, task 4 (C73; docs/superpowers/plans/2026-12-16-rework-b1-missions-one-two.md):
 ## no van swap. Sealed, his own van goes straight to the warehouse compound and docks at door 3;
 ## he hands his keys in at the dock office's hatch, can't drive off without them, waits in the
-## drivers' room, sees (a caption, standing in for Plan D's cutscene) and is seen, and the warning
-## text comes; the escape's patrols then hunt him (Assignment 9's guards and catch rules); caught,
-## he is back in the drivers' room with his keys on the board; he takes them, boards, the gate
-## opens and driving out of it saves stage 4. A reload at stage 3 starts at handing the keys in.
+## drivers' room inside the east warehouse with a coffee from the machine by its window (rework
+## Plan C part 2, spec §6.2 step 10), sees (a caption, standing in for Plan D's cutscene) and is
+## seen, and the warning text comes: GET OUT OF THE DRIVERS' ROOM; the escape's patrols then hunt
+## him (Assignment 9's guards and catch rules); caught, he is back in the drivers' room with his
+## keys on the board; he takes them, boards, the gate opens and driving out of it saves stage 4. A
+## reload at stage 3 starts at handing the keys in.
 ## The guards are held still while the test walks him to the board: the catch rules are tested in
 ## test_escape.gd and Assignment 9's tests, and this test is about the mission's steps.
 
@@ -108,7 +110,10 @@ func _check_hand_in() -> void:
 
 func _check_wait_and_warning() -> void:
 	var asked := _objective()
-	await _walk_to(_cargo.get("DRIVERS_ROOM"))
+	var room: Vector3 = _cargo.get("DRIVERS_ROOM")
+	await _walk_to(Vector3(room.x, float(_cargo.get("ROOM_FLOOR")), room.z))
+	await _walk_to(_cargo.get("COFFEE"))
+	await _press("interact")
 	var caption := ""
 	var waited := 0.0
 	while waited < 20.0 and String(_hud.call("text_message")).is_empty():
@@ -120,11 +125,11 @@ func _check_wait_and_warning() -> void:
 	await _seconds(0.5)
 	var text := String(_hud.call("text_message"))
 	_check(asked == "WAIT IN THE DRIVERS' ROOM" and caption.contains("Rifles")
-		and text.contains("They saw you") and _objective() == "TAKE YOUR KEYS"
+		and text.contains("They saw you") and _objective() == "GET OUT OF THE DRIVERS' ROOM"
 		and _cargo.get("escape") != null,
-		"W10: WAIT IN THE DRIVERS' ROOM (%s); after the wait he sees the rifles (\"%s\"), the " % [
-		asked, caption] + "warning comes (\"%s\"), TAKE YOUR KEYS (%s), and the patrols hunt" % [
-		text, _objective()])
+		("W10: WAIT IN THE DRIVERS' ROOM (%s); in it, a coffee from the machine by the window; "
+		+ "after the wait he sees the rifles (\"%s\"), the warning comes (\"%s\"), GET OUT OF "
+		+ "THE DRIVERS' ROOM (%s), and the patrols hunt") % [asked, caption, text, _objective()])
 
 
 func _check_caught() -> void:
