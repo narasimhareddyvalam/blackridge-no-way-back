@@ -37,6 +37,9 @@ var occupied: bool = true
 var view: String = "third"
 var engine_on: bool = true
 var held: bool = false
+## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
+## speed and steering kept, no input taken, no drag.
+var holding_line: bool = false
 var clock: float = CLOCK_START
 var scripted: bool = false
 var locked: bool = false
@@ -119,10 +122,11 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	clock += delta
 	_collision_cooldown = maxf(0.0, _collision_cooldown - delta)
-	var active := occupied and input_enabled and not held and not scripted
+	var active := occupied and input_enabled and not held and not scripted and not holding_line
 	throttle = Input.get_action_strength("accelerate") if active and engine_on else 0.0
 	var brake := Input.get_action_strength("brake") if active else 0.0
-	var handbrake := Input.is_action_pressed("handbrake") if active else not scripted
+	var handbrake := Input.is_action_pressed("handbrake") if active \
+		else not scripted and not holding_line
 	var requested_steer := Input.get_axis("steer_right", "steer_left") if active else 0.0
 	if scripted:
 		throttle = scripted_throttle
@@ -133,7 +137,7 @@ func _physics_process(delta: float) -> void:
 		foot_on_brake = false
 	braking = brake > 0.0 or handbrake or foot_on_brake
 	horn_on = active and Input.is_action_pressed("horn")
-	if not locked:
+	if not locked and not holding_line:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
 	var speed_limit := maximum_speed if gear > 0 else reverse_speed
 	var pull := slope_pull() * delta
@@ -142,7 +146,7 @@ func _physics_process(delta: float) -> void:
 			(LOCKED_GRIP if locked else brake_deceleration) * delta)
 	else:
 		var drive_force := throttle * acceleration * gear
-		var drag := 0.28 + absf(speed) * 0.035 + speed * speed * 0.001
+		var drag := 0.0 if holding_line else 0.28 + absf(speed) * 0.035 + speed * speed * 0.001
 		speed = move_toward(speed, 0.0, drag * delta)
 		speed = clampf(speed + drive_force * delta + pull, -reverse_speed, speed_limit)
 	if chocked and speed > 0.0:

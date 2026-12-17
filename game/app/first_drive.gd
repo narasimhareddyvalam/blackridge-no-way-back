@@ -350,6 +350,7 @@ func _has_progress() -> bool:
 
 func _reset_session() -> void:
 	route.phone_call.stop()
+	van.holding_line = false
 	_ending_token += 1
 	_ending = false
 	_ended = false
@@ -935,6 +936,18 @@ func _stand_ethan(at: Vector3, toward: Vector3) -> void:
 	var facing := toward - at
 	facing.y = 0.0
 	driver.face(facing.normalized())
+
+
+## A moment inside play (spec §7.4, rework Plan E part 1): one short shot through the director; at
+## the wheel the van holds its line for it, and control is back the moment it ends (played or
+## skipped); never over another scene, the ending, or a session's reset.
+func play_moment(shot: Dictionary) -> void:
+	if cutscene == null or bool(cutscene.get("playing")) or _ending or _ended:
+		return
+	van.holding_line = van.occupied
+	cutscene.connect("finished", func(_skipped: bool) -> void: van.holding_line = false,
+		CONNECT_ONE_SHOT)
+	cutscene.call("play", [shot], hud, driver, _play_camera())
 
 
 ## Back in the van after a scene.
