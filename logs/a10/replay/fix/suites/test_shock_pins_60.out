@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: PIN4: after the hit (true) the van stops and holds 5.07 s, until both HOLD_SECONDS (4.0) and its shots (over 5.05 s in) have passed, before the objective reads DRIVE.; in the hold it read 'RETURN TO THE DEPOT'
+PASS: PIN4: throughout the hold Ethan stays in the van, his body inactive, and E never gets him out (true, pressed true)
+PASS: PIN4: at DRIVE. the checkpoint is saved where the van stands (true)
+SHOCK PINS RESULT: 3/3 passed; 0 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
