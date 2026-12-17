@@ -1,0 +1,170 @@
+extends SceneTree
+## Rework Plan D, Part 2, task 2 (spec §7.3, M4 the hangar office: "From inside the office at Lily's
+## height: the door opens, Ethan's silhouette against the hangar lights. The minder raises her hands
+## and backs to the wall. Lily on a chair with her backpack, seen past Ethan's legs. He kneels, his
+## back to us, her face in the desk lamp: 'I'm your Uncle Ethan. Your mom sent me.' Fade."; the
+## clips plan's fallbacks for kneeling and a seated Lily). From Last Run's stage 4 save:
+## H1 E by Lily plays the office scene: its shots door, minder, past_his_legs and the_line; the
+##    minder there, Lily by the chair with her backpack, the desk lamp lit, his line spoken; then at
+##    the wheel with Lily aboard, GET LILY OUT, the staging gone.
+## H3 a stage 4 reload: the office staged afresh as Lily is found (one staging, nothing left from
+##    the first time, the minder there before E), FIND LILY; E by her plays it again.
+## H2 skipped by E: at the wheel with Lily aboard, GET LILY OUT, the staging gone.
+
+const STAGE_FOUR := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=4\n"
+const SHOTS: Array[String] = ["door", "minder", "past_his_legs", "the_line"]
+
+var _checks: int = 0
+var _failures: int = 0
+var _scratch: String
+var _app: Node3D
+var _van: CharacterBody3D
+var _hud: CanvasLayer
+var _run_mission: Node
+var _director: Node
+
+
+func _initialize() -> void:
+	call_deferred("_run")
+
+
+func _check(condition: bool, description: String) -> void:
+	_checks += 1
+	if not condition:
+		_failures += 1
+	print(("PASS: " if condition else "FAIL: ") + description)
+
+
+func _run() -> void:
+	create_timer(300.0, true, false, true).timeout.connect(_timeout)
+	_scratch = OS.get_temp_dir().path_join("blackridge-office-scene-%d-%d.cfg" % [
+		OS.get_process_id(), Time.get_ticks_usec()])
+	await _start()
+	await _check_played()
+	await _start()
+	var stagings := _run_mission.find_children("OfficeScene*", "Node3D", false, false).size()
+	var waiting := _run_mission.get_node_or_null("OfficeScene") as Node3D
+	var minder_before := waiting != null and waiting.find_child("Minder", true, false) != null
+	_check(stagings == 1 and minder_before and _objective() == "FIND LILY", ("H3: a stage 4 "
+		+ "reload: the office staged afresh (%d staging), the minder there before E (%s), %s") % [
+		stagings, minder_before, _objective()])
+	await _kneel()
+	var playing := await _until(func() -> bool: return bool(_director.get("playing")), 5.0)
+	var again := playing and _run_mission.get_node_or_null("OfficeScene") != null
+	_check(again, "H3: E by her plays it again (%s)" % again)
+	await _seconds(1.5)
+	await _press("interact")
+	await _until(func() -> bool: return _van.occupied and not bool(_app.get("_boarding")), 10.0)
+	await _seconds(0.5)
+	_check(_van.occupied and _objective() == "GET LILY OUT"
+		and _run_mission.get_node_or_null("OfficeScene") == null, ("H2: skipped by E: at the "
+		+ "wheel (%s), %s, the staging gone (%s)") % [_van.occupied, _objective(),
+		_run_mission.get_node_or_null("OfficeScene") == null])
+	_finish()
+
+
+func _start() -> void:
+	if _app != null:
+		_app.queue_free()
+		await process_frame
+		await process_frame
+	var file := FileAccess.open(_scratch, FileAccess.WRITE)
+	file.store_string(STAGE_FOUR)
+	file.close()
+	_app = (load("res://app/first_drive.tscn") as PackedScene).instantiate()
+	_app.get_node("DrivingTrial").checkpoint_path = _scratch
+	root.add_child(_app)
+	_van = _app.get_node("FreightVan")
+	_hud = _app.get_node("DrivingHud")
+	await process_frame
+	await process_frame
+	_hud.resume_requested.emit()
+	await _seconds(1.5)
+	_run_mission = _app.get("run")
+	_director = _app.get("cutscene") as Node
+
+
+## Ethan by Lily in the office, E: "Kneel by her".
+func _kneel() -> void:
+	var lily := _run_mission.get("lily") as Node3D
+	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
+	await _seconds(0.4)
+	await _press("interact")
+
+
+func _check_played() -> void:
+	await _kneel()
+	var playing := await _until(func() -> bool: return bool(_director.get("playing")), 5.0)
+	var names: Array = _director.call("shot_names") if playing else []
+	var scene := _run_mission.get_node_or_null("OfficeScene") as Node3D
+	var minder := scene.find_child("Minder", true, false) as Node3D if scene != null else null
+	var lamp := scene.find_child("DeskLamp", true, false) as Light3D if scene != null else null
+	var pack := scene.find_child("Backpack", true, false) as Node3D if scene != null else null
+	var chair := scene.find_child("Chair", true, false) as Node3D if scene != null else null
+	var lily := _run_mission.get("lily") as Node3D
+	var by_chair := chair != null and lily.is_visible_in_tree() and Vector2(lily.global_position.x
+		- chair.global_position.x, lily.global_position.z - chair.global_position.z).length() < 0.9
+	var has_minder := minder != null
+	var lamp_lit := lamp != null and lamp.visible and lamp.light_energy > 0.0
+	var has_pack := pack != null
+	var said := ""
+	var waited := 0.0
+	while bool(_director.get("playing")) and waited < 20.0:
+		var line := String(_hud.call("subtitle"))
+		if line.contains("Uncle Ethan"):
+			said = line
+		await physics_frame
+		waited += 1.0 / 60.0
+	await _until(func() -> bool: return _van.occupied and not bool(_app.get("_boarding")), 10.0)
+	await _seconds(0.5)
+	var gone := _run_mission.get_node_or_null("OfficeScene") == null
+	_check(playing and names == SHOTS and has_minder and lamp_lit and has_pack and by_chair
+		and said.contains("Uncle Ethan") and _van.occupied and _objective() == "GET LILY OUT"
+		and gone, ("H1: E by Lily plays the office scene (%s): shots %s; the minder (%s), Lily by "
+		+ "the chair (%s) with her backpack (%s), the desk lamp lit (%s); his line (\"%s\"); then "
+		+ "at the wheel (%s), %s, the staging gone (%s)") % [playing, names, has_minder, by_chair,
+		has_pack, lamp_lit, said, _van.occupied, _objective(), gone])
+
+
+func _objective() -> String:
+	return (_hud.get("_objective") as Label).text
+
+
+func _press(action: String) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventAction.new()
+	event.action = action
+	event.pressed = false
+	Input.parse_input_event(event)
+	await physics_frame
+
+
+func _until(done: Callable, limit: float) -> bool:
+	var time := 0.0
+	while not bool(done.call()) and time < limit:
+		await physics_frame
+		time += 1.0 / 60.0
+	return bool(done.call())
+
+
+func _seconds(duration: float) -> void:
+	for frame in range(int(duration * 60.0)):
+		await physics_frame
+
+
+func _timeout() -> void:
+	_check(false, "The office scene's checks finish within 300 s")
+	_finish()
+
+
+func _finish() -> void:
+	print("OFFICE SCENE RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,
+		_failures])
+	for suffix in ["", ".tmp", ".corrupt"]:
+		if FileAccess.file_exists(_scratch + suffix):
+			DirAccess.remove_absolute(_scratch + suffix)
+	quit(1 if _failures > 0 else 0)

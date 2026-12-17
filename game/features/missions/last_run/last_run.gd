@@ -43,6 +43,7 @@ const FreightTrain = preload("res://features/vehicles/freight_train/freight_trai
 const Roadblock = preload("roadblock.gd")
 const Encounter = preload("hangar_encounter.gd")
 const Lily = preload("res://features/characters/lily/lily.gd")
+const OfficeScene = preload("office_scene.gd")
 const Adrian = preload("res://features/characters/adrian/adrian.gd")
 const ScriptedSuv = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
 const TrailFollower = preload("res://features/vehicles/scripted_suv/trail_follower.gd")
@@ -199,7 +200,6 @@ const CALL_LINES: Array = [
 ## by the hand): he kneels by her at the office door and says the line; after a fade he is at the
 ## wheel on the apron before the hangar, Lily with him (hidden until Plan C seats her); her lines in
 ## the van; at the service gate she is already in Maya's car. Words are drafts for the author (C03).
-const KNEEL_LINES: Array = [["ETHAN", "I'm your Uncle Ethan. Your mom sent me."]]
 const AT_THE_WHEEL := Transform3D(Basis.IDENTITY, Vector3(960.0, 0.1, -140.0))
 const WHEEL_LINES_AFTER := 3.0
 const WHEEL_LINES: Array = [
@@ -293,7 +293,10 @@ var station_step := "drive"
 var _listen_left := -1.0
 ## The ending's call and the gun put down (C74).
 var _call_left := -1.0
-var _kneel_left := -1.0
+## The hangar office as Lily is found in it (rework Plan D part 2, `office_scene.gd`), from stage 4
+## until she is aboard; and whether its scene has begun playing.
+var _office_scene: Node3D
+var _office_started := false
 var _memo_left := -1.0
 var _wheel_clock := -1.0
 var _wheel_lines_sent := false
@@ -476,6 +479,32 @@ func _ensure_family() -> void:
 	if driver != null:
 		driver.set("lead_pace", 0.0)
 		driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)
+	_free_office()
+	if stage == 4 and lily.visible:
+		_office_scene = OfficeScene.new()
+		_office_scene.name = "OfficeScene"
+		add_child(_office_scene)
+		_office_scene.call("stage", airfield, lily)
+		_office_scene.connect("spoke", func(speaker: String, words: String) -> void:
+			line_spoken.emit(speaker, words))
+		_office_scene.connect("quiet", func() -> void: lines_cleared.emit())
+
+
+## E by Lily (spec §7.3, M4 the hangar office): Ethan in the doorway, the office's scene played.
+func _play_office() -> void:
+	if _office_scene == null:
+		_lily_aboard()
+		return
+	_office_started = false
+	stand_ethan.emit(_office_scene.call("doorway"), lily.global_position)
+	play_cutscene.call(_office_scene.call("shots"))
+	_office_scene.call("follow")
+
+
+func _free_office() -> void:
+	if _office_scene != null:
+		_office_scene.queue_free()
+		_office_scene = null
 
 
 ## Maya by her car just outside the service gate (step 6), facing the way he comes.
@@ -1149,8 +1178,9 @@ func _story(delta: float) -> void:
 			elif phase == "search":
 				story = "search"
 		"kneel":
-			_kneel_left -= delta
-			if _kneel_left <= 0.0:
+			_office_started = _office_started or bool(cutscene_playing.call())
+			if _office_started and not bool(cutscene_playing.call()):
+				lines_cleared.emit()
 				_lily_aboard()
 		"memo":
 			_memo_left -= delta
@@ -1368,11 +1398,7 @@ func do_foot_action(at: Vector3) -> String:
 			return ""
 	if foot_action(at) == "Kneel by her":
 		story = "kneel"
-		_kneel_left = 0.5
-		for line: Array in KNEEL_LINES:
-			_kneel_left += PhoneCall.LINE_BASE + PhoneCall.LINE_PER_LETTER * String(line[1]) \
-				.length()
-		lines_due.emit(KNEEL_LINES)
+		_play_office()
 		_update_objective()
 		return ""
 	if foot_action(at) == "Search the car":
@@ -1585,6 +1611,7 @@ func _follow_call(delta: float) -> void:
 
 ## After the kneel (C74): a fade, and he is at the wheel on the apron, Lily with him, no hand held.
 func _lily_aboard() -> void:
+	_free_office()
 	lily.visible = false
 	driver.set("lead_pace", 0.0)
 	driver.call("grip", Vector3.ZERO, Vector3.ZERO, 0.0)

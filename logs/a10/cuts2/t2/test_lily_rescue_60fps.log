@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: L6: from the stage 4 save, FIND LILY (FIND LILY), and no hand is led
+PASS: L1: at the office door, E kneels by her (E  Kneel by her) and he says it ("ETHAN: I'm your Uncle Ethan. Your mom sent me.")
+PASS: L2: after the fade he is at the wheel with Lily aboard, no hand held, GET LILY OUT (GET LILY OUT)
+PASS: L3: in the van Lily asks if he's really her uncle
+PASS: L4: stopped at the service gate, the gate scene begins, Ethan out, Lily already in Maya's car, not walking (story gate_scene)
+LILY RESCUE RESULT: 5/5 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
