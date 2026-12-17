@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: K1: the doe's clips ["Walk", "Sprint", "Trans_Stand_to_Sprint", "Stand_Idle_02", "Stand_Eating_01"]; her chest 0.78 m up, her ears 1.10 m; her head 0.63 m ahead (+Z)
+FAIL: K2: placed on the right verge (false); stepped into the lane with the van inf m off (false); gone (false) inf m left of the road's middle; sprinting 0.0 m/s; hooves at most 0.00 m off the ground
+FAIL: K3: never meeting the van (closest inf m outside its grown body); in its lane with it inf m off; clear of the lane before it was 6 m from her (false)
+FAIL: K4: at 19 m/s she never meets the van (closest inf m outside its grown body) and is gone (false)
+FAIL: K5: with the van stopped 30 m short there is no deer
+FAIL: K6: after she has gone, R brings back no deer (true); none after a Continue from stage 1 (true)
+DEER RESULT: 1/6 passed; 5 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
