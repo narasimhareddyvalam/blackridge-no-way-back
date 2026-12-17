@@ -51,6 +51,10 @@ var _led: MeshInstance3D
 var _camera_on := true
 var _blink := 0.0
 var _glass := StandardMaterial3D.new()
+## The shelter's glass, and every other part of it (frame, roof, rails, bench, timetable, bin, slab
+## and camera), for what is seen through it.
+var _panes: Array[MeshInstance3D] = []
+var _solid: Array[MeshInstance3D] = []
 
 
 func build(road: RefCounted, terrain: Node3D, near: Vector2, concrete: Material,
@@ -123,6 +127,11 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	bin.position = Vector3(length * 0.5 + 0.45, 0.07, depth * 0.5 + 0.1)
 	shelter.add_child(bin)
 	_build_camera(shelter)
+	for part: MeshInstance3D in shelter.find_children("*", "MeshInstance3D", true, false):
+		if part.material_override == _glass:
+			_panes.append(part)
+		else:
+			_solid.append(part)
 	var first := _shelter_place(road, posmod(index - FIRST_BACK, points.size()))
 	clearings.append(_rect_around(first, 5.0))
 	cleared_after.append(_rect_around(at, 5.0))
@@ -170,6 +179,24 @@ func camera_light(on: bool) -> void:
 
 func camera_lit() -> bool:
 	return _camera_on
+
+
+## Whether the line from `from` to `to` passes the shelter's glass.
+func through_glass(from: Vector3, to: Vector3) -> bool:
+	return _crosses(_panes, from, to)
+
+
+## Whether the line from `from` to `to` misses every part of the shelter but its glass.
+func clear_of_shelter(from: Vector3, to: Vector3) -> bool:
+	return not _crosses(_solid, from, to)
+
+
+static func _crosses(parts: Array[MeshInstance3D], from: Vector3, to: Vector3) -> bool:
+	for part in parts:
+		var inverse := part.global_transform.affine_inverse()
+		if part.get_aabb().intersects_segment(inverse * from, inverse * to) != null:
+			return true
+	return false
 
 
 func camera_point() -> Vector3:

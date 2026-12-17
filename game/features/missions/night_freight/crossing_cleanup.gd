@@ -46,6 +46,16 @@ const WORDS: Array[String] = ["MAN", "BR zero four eight."]
 const WALK_SPEED := 1.4
 const BESIDE := 0.75
 const TARP_MARGIN := 0.3
+## The through-glass shot's eye, shelter-local: behind its back glass, from GLASS_EYE where its view
+## is clear, else from the nearest place along that glass or beyond either end (GLASS_ENDS out,
+## GLASS_HEIGHTS high) whose view is (from GLASS_EYE alone, posts or the timetable hid the men at
+## some hits once the shelter stood past the crossing). It rises GLASS_RISE in the shot. A standing
+## man's head is HEAD above the hips of the man on the road.
+const GLASS_EYE := Vector3(0.4, 1.35, -1.15)
+const GLASS_HEIGHTS: Array[float] = [1.35, 1.1, 1.6]
+const GLASS_ENDS := 1.95
+const GLASS_RISE := 0.05
+const HEAD := 1.5
 
 var van: Node3D
 var men: Array[Node3D] = []
@@ -133,7 +143,7 @@ func shots() -> Array:
 	var high := centre + across * 55.0 + Vector3.UP * 30.0 + ahead * 15.0
 	var far_down: Vector3 = _path[0].origin
 	var low := stop * Vector3(-2.4, 0.35, -4.2)
-	var glass := shelter.to_global(Vector3(0.4, 1.35, -1.15))
+	var glass := _glass_eye(shelter, lying)
 	var doors := stop * Vector3(0.0, 1.4, 7.0)
 	var rise := centre + across * 9.0 + Vector3.UP * 3.0
 	return [
@@ -145,7 +155,7 @@ func shots() -> Array:
 			"to": _look(low + Vector3.UP * 0.05, stop * Vector3(-1.4, 0.35, -0.2))},
 		{"name": "through_glass", "seconds": float(SHOTS[2][1]), "fov": Vector2(30.0, 28.0),
 			"exposure": 1.3, "gamma": 0.8, "from": _look(glass, lying + Vector3.UP * 0.4),
-			"to": _look(glass + Vector3.UP * 0.05, lying + Vector3.UP * 0.3)},
+			"to": _look(glass + Vector3.UP * GLASS_RISE, lying + Vector3.UP * 0.3)},
 		{"name": "doors", "seconds": float(SHOTS[3][1]), "fov": Vector2(30.0, 30.0),
 			"exposure": 1.3, "gamma": 0.8, "from": _look(doors, stop * Vector3(0.0, 1.1, 2.8)),
 			"to": _look(doors + Vector3.UP * -0.05, stop * Vector3(0.0, 1.05, 2.8))},
@@ -162,6 +172,50 @@ func shots() -> Array:
 	]
 
 
+## Where the men stand over him at `lying`: either side of him across the road.
+func _spots_by(lying: Vector3) -> Array[Vector3]:
+	var side := _stop().basis.x
+	return [lying - side * BESIDE, lying + side * BESIDE]
+
+
+## The through-glass shot's eye: GLASS_EYE, or the nearest of the other places tried, from which, as
+## the shot starts and as it rises, he is seen through the shelter's glass and he and both men over
+## him are clear of its other parts (bus_stop.gd); GLASS_EYE if none is.
+func _glass_eye(shelter: Node3D, lying: Vector3) -> Vector3:
+	var targets: Array[Vector3] = [lying + Vector3.UP * 0.4]
+	for spot in _spots_by(lying):
+		targets.append(spot + Vector3.UP * HEAD)
+	for local in _glass_eyes():
+		var eye := shelter.to_global(local)
+		if _glass_view(eye, targets) and _glass_view(eye + Vector3.UP * GLASS_RISE, targets):
+			return eye
+	return shelter.to_global(GLASS_EYE)
+
+
+func _glass_view(eye: Vector3, targets: Array[Vector3]) -> bool:
+	if not crossing.call("through_glass", eye, targets[0]):
+		return false
+	for target in targets:
+		if not crossing.call("clear_of_shelter", eye, target):
+			return false
+	return true
+
+
+## The places tried for the through-glass shot's eye, shelter-local, the nearest GLASS_EYE first:
+## along the back glass every 0.1 m, and beyond either end every 0.15 m across, GLASS_HEIGHTS high.
+static func _glass_eyes() -> Array[Vector3]:
+	var eyes: Array[Vector3] = []
+	for height in GLASS_HEIGHTS:
+		for step in range(-13, 14):
+			eyes.append(Vector3(step * 0.1, height, GLASS_EYE.z))
+		for end: float in [-GLASS_ENDS, GLASS_ENDS]:
+			for step in range(-3, 4):
+				eyes.append(Vector3(end, height, step * 0.15 - 0.05))
+	eyes.sort_custom(func(a: Vector3, b: Vector3) -> bool:
+		return a.distance_to(GLASS_EYE) < b.distance_to(GLASS_EYE))
+	return eyes
+
+
 ## Starts the scene's clock, with the shots.
 func follow() -> void:
 	_clock = 0.0
@@ -176,10 +230,7 @@ func _process(delta: float) -> void:
 	if _beat == 0 and _clock >= OUT_AT:
 		_beat = 1
 		var stop := _stop()
-		var lying := _lying_at()
-		var side := stop.basis.x
-		_spots[0] = lying - side * BESIDE
-		_spots[1] = lying + side * BESIDE
+		_spots = _spots_by(_lying_at())
 		_place_man(0, stop * Vector3(-1.3, 0.0, -0.6), "Walk", _spots[0])
 		_place_man(1, stop * Vector3(-1.3, 0.0, 0.4), "Walk", _spots[1])
 		_walking[0] = true

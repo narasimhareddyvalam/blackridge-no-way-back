@@ -108,11 +108,14 @@ The author, on seeing the first footage (the camera stood behind the van, whose 
 
 - [ ] **Step 1: Write the failing tests** (in `test_hit_replay.gd`, the tests' changes in their own commit with the reason):
   - **R5:** its third place is the van's front plate as it comes, facing the camera within 60°, where it had been the van's stop;
-  - **R12:** braking after the impact dropped: the camera faces the van's front, and the van reaches it before Ethan brakes;
-  - **R13:** at the impact a clear line from the lens to his hips, the van's body counted;
-  - **R14:** the footage's last moment shows the van with its nose at the camera's plane (within 0.5 m), its time held, the van stopped further on;
+  - **R12:** braking after the impact checked only until the van reaches the camera, where the footage now ends (the final review: it had been dropped on the wrong premise that the van reaches the camera before Ethan brakes);
+  - **R13:** on the camera's last frame before the impact, a clear line from the lens to his hips, the van's body counted (at the impact itself his hips are inside the van's box collider);
+  - **R14:** the footage's last moment shows the van with its nose at or past the camera's plane by less than one camera frame's travel, its wheels still, the time the held frame's, the van stopped further on;
+  - **R15:** `reaches()` lands on the camera's own frames (15 a second from the impact);
+  - `test_cleanup_glass` G1: the cleanup's through-glass shot sees the man on the road through the shelter's glass, and him and both men clear of its other parts, wherever a hit leaves him (4-36 m past the crossing, across the road);
   - `test_crossing` (the shelter past the crossing), and `test_poster_end`, `test_getaway`, `test_last_run` and the playthrough parking at its new place.
 - [ ] **Step 2: See them fail** with the shelter in its first place (`logs/a10/replay/move/red_place`, `red`, `red_end`).
 - [ ] **Step 3: Build it.**
 - [ ] **Step 4: See them pass** (`logs/a10/replay/move/green`, `green_end`), and the neighbours (`near`, `near2`).
 - [ ] **Step 5: Commit, then every suite and the playthrough** (`logs/a10/replay/move/suites`, `playthrough`).
+- [ ] **Step 6: The final review's fix pass** (`logs/a10/replay/fix2`): R13, R14 and R15 made to hold at any hit speed (`reaches()` on the camera's frames; R13 a camera frame before the impact); R12's braking restored; the held frame's wheels still; the cleanup's through-glass eye chosen where the shelter's posts and timetable don't hide the men (`crossing_cleanup.gd` `_glass_eye()`, `bus_stop.gd` `through_glass()` and `clear_of_shelter()`).

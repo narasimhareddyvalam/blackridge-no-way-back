@@ -39,8 +39,9 @@ The approaches were offered in chat on 2026-12-17:
 3. **As the van comes to rest: the replay.** The tape plays back through the bus shelter's solar camera:
    - It runs from 2.5 s before the impact until the van reaches the camera (or to its stop, if it stops
      short). The van comes down the hill road at the camera, its lights full on; he steps out onto the
-     crossing in its beams; the impact; the van comes on and passes beneath the camera. That frame then
-     holds a moment, fading to black: the van stops out of its view (Mission 3's "It does not stop").
+     crossing in its beams; the impact; the van comes on and passes beneath the camera. The camera's
+     first frame with the van there then holds a moment, still, fading to black: the van stops out of
+     its view (Mission 3's "It does not stop").
    - The live van and man are held still while it plays. The van's own physics pauses, and the man's ragdoll
      bodies are frozen. Both are driven from the tape, then put back exactly where they were. Nothing is
      shoved: the van moves only by its pose.

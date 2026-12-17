@@ -230,7 +230,7 @@ func replay_shot() -> Dictionary:
 
 
 func _footage_at(t: float) -> void:
-	replay.show_at(minf(t, _footage_end))
+	replay.show_at(minf(t, _footage_end), t >= _footage_end)
 
 
 func _footage_stamp(t: float) -> String:

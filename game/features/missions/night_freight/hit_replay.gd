@@ -3,8 +3,9 @@ extends Node
 ## kind of giving a hint to user someone recorded it"; docs/superpowers/specs/
 ## 2026-12-17-hit-replay-design.md). Through the encounter, each physics frame after everything
 ## else has moved, it keeps the van's place, its wheels, steering and stop lamps, and the man's
-## bones in the world. Played back from LEAD before the impact to the van's stop at the camera's
-## own frame rate (FPS), its frames counted from the impact so the impact's own frame is one shown.
+## bones in the world. Played back from LEAD before the impact, up to the van's stop, at the
+## camera's own frame rate (FPS), its frames counted from the impact so the impact's own frame is
+## one shown.
 ## The van and the man each show the tape themselves (show_replay, show_pose) and come back as
 ## they were (stop). Its clock is canon's: the impact at 23:52:07 on a Thursday (Mission 3's "A bus
 ## shelter's camera, Thursday, 23:52").
@@ -76,26 +77,28 @@ func impact_at() -> float:
 	return (_impact - _start) / PHYSICS_FPS
 
 
-## Seconds from the replay's start to where the van's nose, after the impact, reaches `point`
-## along its way; the span if it stops short of it.
+## Seconds from the replay's start to the first of the camera's frames on which the van's nose,
+## after the impact, has reached `point` along its way; the span if it stops short of it.
 func reaches(point: Vector3) -> float:
 	if not has_tape():
 		return 0.0
 	for frame in range(_impact, _vans.size()):
 		var van := _vans[frame]
 		if (point - van.origin).dot(-van.basis.z) <= NOSE:
-			return (frame - _start) / PHYSICS_FPS
+			var steps := ceili((frame - _impact) * FPS / PHYSICS_FPS - 0.0001)
+			return minf(impact_at() + steps / FPS, span())
 	return span()
 
 
-## The van and the man shown as they were `t` seconds into the replay, on the camera's frames.
-func show_at(t: float) -> void:
+## The van and the man shown as they were `t` seconds into the replay, on the camera's frames;
+## `still`, that frame held, the van's wheels not turning.
+func show_at(t: float, still: bool = false) -> void:
 	if not has_tape():
 		return
 	var frame := _frame_at(t)
 	_showing = true
 	var motion := _motion[frame]
-	_van.call("show_replay", _vans[frame], motion.x, motion.y, motion.z > 0.5)
+	_van.call("show_replay", _vans[frame], 0.0 if still else motion.x, motion.y, motion.z > 0.5)
 	_man.call("show_pose", _poses[frame])
 
 

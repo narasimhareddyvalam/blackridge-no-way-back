@@ -29,17 +29,23 @@ extends SceneTree
 ##    records nothing.
 ## R11 E in the replay's first moments doesn't skip it (E is a driver's first key after a crash).
 ## R12 in the replay the van's stop lamps and wheels are as they were on the road: no braking
-##    shown before the impact, the wheels turning. (Its braking after is out of the camera's view:
-##    it faces the van's front, and the van reaches it before Ethan brakes.)
-## R13 at the impact the camera sees him: his hips in its frame with a clear line from its lens, the
-##    van's body counted (the author, on the first look: the shelter moved past the crossing so the
-##    camera faces the oncoming van; it had stood behind the van, whose body hid the hit).
+##    shown before the impact, braking once Ethan brakes (REACTION after it) and before the van
+##    reaches the camera, the wheels turning.
+## R13 on the camera's last frame before the impact it sees him: his hips in its frame with a clear
+##    line from its lens, the van's body counted (the author, on the first look: the shelter moved
+##    past the crossing so the camera faces the oncoming van; it had stood behind the van, whose
+##    body hid the hit). At the impact itself his hips are inside the van's box collider.
 ## R14 the footage ends as the van reaches the camera and holds there: through its last moment the
-##    van shows where its nose reached the camera's plane across its way, and the time on it holds;
-##    the van stopped further on, out of its view (the first look's last 2 s went nearly black).
+##    van shows its nose at or past the camera's plane across its way, by less than one camera
+##    frame's travel, its wheels still, and the time is the held frame's; the van stopped further
+##    on, out of its view (the first look's last 2 s went nearly black).
+## R15 the footage's end is one of the camera's frames: on a tape whose van passes a point between
+##    two of them, reaches() gives the first (15 a second from the impact) with its nose at or past
+##    the point, the one before it short of it (the final review of task 4, finding 1).
 
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
+const HitReplay = preload("res://features/missions/night_freight/hit_replay.gd")
 const LANE := 1.0
 const RUN_IN := 30
 const KMH := 40.0
@@ -50,6 +56,10 @@ const FRONT_PLATE := Vector3(0.0, 0.578, -2.6)
 const PLATE_SEEN := 60.0
 ## The van's nose, ahead of its centre (van_presentation.gd's FRONT_PROFILE).
 const NOSE := 2.5
+## The camera's frames a second; Ethan brakes this long after the impact (the mission's REACTION),
+## the stop lamps checked from a little after.
+const CAMERA_FPS := 15.0
+const BRAKES_AFTER := 0.6
 
 var _checks: int = 0
 var _failures: int = 0
@@ -80,6 +90,7 @@ func _run() -> void:
 	create_timer(400.0, true, false, true).timeout.connect(_timeout)
 	_scratch = OS.get_temp_dir().path_join("blackridge-hit-replay-%d-%d.cfg" % [
 		OS.get_process_id(), Time.get_ticks_usec()])
+	_check_reach_on_frames()
 	await _tape_checks()
 	await _play_checks()
 	await _skip_checks()
@@ -230,6 +241,7 @@ func _play_checks() -> void:
 	var ended_at := -1
 	var frame := 0
 	var braked := false
+	var braked_after := false
 	var struck_checked := false
 	var struck_seen := false
 	var struck_note := "never checked"
@@ -242,6 +254,10 @@ func _play_checks() -> void:
 	var lens: Vector3 = crossing.call("camera_point")
 	var reach := INF
 	var stamps: Array[String] = []
+	var ending := 0.0
+	var held_stamp := ""
+	var held_turn := INF
+	var held_spun := 0.0
 	while not bool(_route.get("fleeing")) and frame < 1800:
 		await physics_frame
 		frame += 1
@@ -256,6 +272,8 @@ func _play_checks() -> void:
 			if name == "shelter_camera" and impact <= 0.0 and bool(replay.call("has_tape")):
 				impact = replay.call("impact_at")
 				span = replay.call("span")
+				ending = float(_route.get("_footage_end"))
+				held_stamp = replay.call("stamp_at", ending)
 			if name == "shelter_camera" and shown.is_empty() and t > 0.6:
 				shown = _cctv_frame(cutscene, film, crossing, seen["struck"])
 			if name == "shelter_camera" and t > 0.5 and t < impact - 0.3:
@@ -263,12 +281,19 @@ func _play_checks() -> void:
 				spun = maxf(spun, absf(tyre.rotation.x - turned))
 			var length := float(((cutscene.get("_shots") as Array)[int(cutscene.get("shot"))]
 				as Dictionary)["seconds"])
+			if name == "shelter_camera" and impact > 0.0 and t > impact + BRAKES_AFTER \
+					and t < ending:
+				braked_after = braked_after or bool(_van.get("braking"))
 			if name == "shelter_camera" and span > 0.0 and t > length - 0.5:
 				reach = (lens - _van.global_position).dot(-_van.global_basis.z) - NOSE
 				var texts: Array = film.call("cctv_texts")
 				if texts.size() > 2 and not stamps.has(String(texts[2])):
 					stamps.append(String(texts[2]))
-			if name == "shelter_camera" and impact > 0.0 and t >= impact and not struck_checked:
+				if held_turn == INF:
+					held_turn = tyre.rotation.x
+				held_spun = maxf(held_spun, absf(tyre.rotation.x - held_turn))
+			if name == "shelter_camera" and impact > 0.0 and t >= impact - 1.0 / CAMERA_FPS \
+					and t < impact and not struck_checked:
 				struck_checked = true
 				var eye := cutscene.get("camera") as Camera3D
 				var skip: Array[RID] = []
@@ -294,17 +319,54 @@ func _play_checks() -> void:
 		+ "\"DRIVE.\" %d frames after the last ended (never during one: %s; the van held "
 		+ "throughout: %s); the tape let go after (%s)") % [names, settled_after, not early,
 		not loose, not kept])
-	_check(not braked and spun > 0.5, ("R12: in the replay the stop lamps show braking before the "
-		+ "impact: %s; the wheels turn %.2f radians") % [braked, spun])
+	_check(not braked and braked_after and spun > 0.5, ("R12: in the replay the stop lamps show "
+		+ "braking before the impact: %s, and once Ethan brakes, before the van reaches the "
+		+ "camera: %s; the wheels turn %.2f radians") % [braked, braked_after, spun])
 	var stopped := (lens - _rest_pose.origin).dot(-_rest_pose.basis.z)
-	_check(reach <= 0.0 and reach > -0.5 and stamps.size() == 1 and stopped < 0.0, ("R14: through "
-		+ "the footage's last moment the van's nose is %.2f m short of the camera's plane across "
-		+ "its way, the time on it %s; it stopped %.1f m past the camera") % [reach, stamps,
-		-stopped])
-	_check(struck_seen, ("R13: at the impact the camera sees him: the line from its lens to his "
-		+ "hips meets %s") % struck_note)
+	var frame_travel := KMH / 3.6 / CAMERA_FPS + 0.05
+	_check(reach <= 0.0 and reach > -frame_travel and stamps.size() == 1
+		and stamps[0] == held_stamp and held_spun <= 0.01 and stopped < 0.0, ("R14: through "
+		+ "the footage's last moment the van's nose is %.2f m past the camera's plane across its "
+		+ "way (one camera frame's travel %.2f m), its wheels turning %.2f radians, the time on "
+		+ "it %s (the held frame's %s); it stopped %.1f m past the camera") % [-reach,
+		frame_travel, held_spun, stamps, held_stamp, -stopped])
+	_check(struck_seen, ("R13: on the camera's last frame before the impact it sees him: the line "
+		+ "from its lens to his hips meets %s") % struck_note)
 	await _check_continue()
 	await _close()
+
+
+## R15: a tape of a van driving straight on at 0.2 m a physics frame, its impact at frame 40, past a
+## point its nose reaches at frame 89, 49 frames on: between the camera's frames 12 and 13.
+func _check_reach_on_frames() -> void:
+	var tape := HitReplay.new()
+	root.add_child(tape)
+	var van := CharacterBody3D.new()
+	var man := Node3D.new()
+	root.add_child(van)
+	root.add_child(man)
+	var vans: Array[Transform3D] = []
+	for frame in range(200):
+		vans.append(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, -0.2 * frame)))
+	tape.set("_van", van)
+	tape.set("_man", man)
+	tape.set("_vans", vans)
+	tape.set("_impact", 40)
+	tape.set("_start", 0)
+	var point := Vector3(0.0, 0.0, -0.2 * 88.5 - NOSE)
+	var end := tape.reaches(point)
+	var steps := (end - tape.impact_at()) * CAMERA_FPS
+	var on_frames := absf(steps - roundf(steps)) < 0.001
+	var frame := 40 + roundi(steps * HitReplay.PHYSICS_FPS / CAMERA_FPS)
+	var past := (point - vans[frame].origin).dot(Vector3.FORWARD) <= NOSE
+	var short_before := (point - vans[frame - 4].origin).dot(Vector3.FORWARD) > NOSE
+	_check(on_frames and past and short_before, ("R15: the footage's end %.3f s, %.2f camera "
+		+ "frames after the impact (on one: %s); its frame %d with the nose at or past the point: "
+		+ "%s, the camera frame before short of it: %s") % [end, steps, on_frames, frame, past,
+		short_before])
+	tape.free()
+	van.free()
+	man.free()
 
 
 func _cctv_frame(cutscene: Node, film: Node, crossing: Node3D, struck: Vector3) -> Dictionary:
