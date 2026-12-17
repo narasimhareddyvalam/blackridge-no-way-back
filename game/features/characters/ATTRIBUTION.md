@@ -204,3 +204,27 @@ Claude Code converted them with `tools/art/convert_rocketbox.py` (its `maya` and
 Claude Code converted him with `tools/art/convert_rocketbox.py` (its `adrian` job) on
 2026-11-22: 7,810 triangles; normal maps kept; textures halved to 1024 pixels as WebP. In the
 game (`adrian.gd`) his right arm is raised by IK to draw the men's pistol.
+
+## The places' key workers
+
+`clerk/clerk.glb`, `customer/customer.glb`, `mechanic/mechanic.glb`, `loader/loader.glb`,
+`watchman/watchman.glb` and `pilot/pilot.glb`, each with the textures Godot extracts next to it,
+are made from the Microsoft Rocketbox avatar library (rework Plan E part 4; spec §10: background
+people are Claude Code's call, cast from the library's previews; the pilot's look waits for the
+author's choice among the library's pilots):
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox: the avatars
+  `Assets/Avatars/Adults/Female_Adult_02` (the clerk), `Adults/Male_Adult_04` (the man
+  fuelling), `Professions/Construction_Male_05` (the mechanic), `Professions/Delivery_Male_01`
+  (the loading driver), `Adults/Male_Adult_05` (the watchman) and `Professions/Pilot_Male_01`
+  (the pilot), downloaded on 2026-12-17, and the animations already here
+  (`source_assets/rocketbox/README.md`).
+- **Licence:** MIT, copyright (c) 2020 Microsoft (`source_assets/rocketbox/LICENSE.md`); the
+  in-game credits carry the notice.
+
+### Changes
+
+Claude Code converted them with `tools/art/convert_rocketbox.py` (its `clerk`, `customer`,
+`mechanic`, `loader`, `watchman` and `pilot` jobs) on 2026-12-17: 6,800-8,940 triangles each;
+normal maps kept; textures halved to 1024 pixels as WebP; the mechanic's hard hat deleted with
+its faces (a mechanic at a depot wears none).
