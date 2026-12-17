@@ -162,11 +162,13 @@ const GLASS_DAMAGE := 20.0
 const GONE_AFTER := 12.0
 const LAYBY_SAMPLE := 404
 const LAYBY_OFF := 4.0
-## Going dark's moment (spec §6.2 step 17; rework Plan E part 2): a chasing SUV within DARK_NEAR
-## of the van stopped dark on the lay-by, most of LAYBY_OFF off the road's middle and within
-## LAYBY_LONG of its sample along the road; its length, seconds.
+## Going dark's moment (spec §6.2 step 17; rework Plan E part 2): a chasing SUV driving on faster
+## than DARK_PASSING within DARK_NEAR, not knowing where he is, as the van stands stopped and dark
+## on the lay-by: by the widened stretch (LAYBY_SAMPLES), most of LAYBY_OFF off the road's middle
+## at its nearest sample; its length, seconds.
 const DARK_NEAR := 30.0
-const LAYBY_LONG := 15.0
+const DARK_PASSING := 5.0
+const LAYBY_SAMPLES := Vector2i(397, 411)
 const DARK_MOMENT := 2.5
 const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
@@ -1003,14 +1005,15 @@ func _spin_shot(suv: Node3D) -> Dictionary:
 		"to": _view(eye, at + Vector3.UP * 0.5)}
 
 
-## A chasing SUV within DARK_NEAR as the van stands stopped and dark on the viewpoint's lay-by, out
-## of its lane (going dark's moment, spec §6.2), else null.
+## A chasing SUV driving past within DARK_NEAR, not knowing where he is, as the van stands stopped
+## and dark on the viewpoint's lay-by, out of its lane (going dark's moment, spec §6.2), else null.
 func _passing_the_dark() -> Node3D:
 	if not bool(vehicle.get("occupied")) or bool(vehicle.get("headlights_on")) \
 			or absf(float(vehicle.get("speed"))) >= STOPPED or not _on_the_layby():
 		return null
 	for chaser in pursuers:
-		if is_instance_valid(chaser) and not bool(chaser.get("out")):
+		if is_instance_valid(chaser) and not bool(chaser.get("out")) \
+				and float(chaser.get("speed")) > DARK_PASSING and not bool(chaser.call("knows")):
 			var suv := chaser.get("suv") as Node3D
 			if is_instance_valid(suv) and suv.global_position.distance_to(
 					vehicle.global_position) < DARK_NEAR:
@@ -1018,14 +1021,22 @@ func _passing_the_dark() -> Node3D:
 	return null
 
 
-## Whether the van stands on the viewpoint's lay-by, off the road's middle by most of LAYBY_OFF.
+## Whether the van stands on the viewpoint's lay-by: its nearest road sample on the widened stretch
+## (LAYBY_SAMPLES), and it most of LAYBY_OFF off the road's middle there, on the lay-by's side.
 func _on_the_layby() -> bool:
 	if road == null:
 		return false
 	var points: PackedVector3Array = road.points
-	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
-	var off := vehicle.global_position - points[LAYBY_SAMPLE]
-	return absf(off.dot(down.z)) < LAYBY_LONG and -off.dot(down.x) > LAYBY_OFF - 1.0
+	var at := vehicle.global_position
+	var nearest := LAYBY_SAMPLES.x - 4
+	for index in range(LAYBY_SAMPLES.x - 4, LAYBY_SAMPLES.y + 5):
+		if points[index].distance_squared_to(at) < points[nearest].distance_squared_to(at):
+			nearest = index
+	if nearest < LAYBY_SAMPLES.x or nearest > LAYBY_SAMPLES.y \
+			or points[nearest].distance_to(at) > LAYBY_OFF + 3.0:
+		return false
+	var down := Basis.looking_at(points[nearest - 1] - points[nearest + 1], Vector3.UP)
+	return -(at - points[nearest]).dot(down.x) > LAYBY_OFF - 1.0
 
 
 ## "The camera drops low outside the dark van as the beams sweep over it" (spec §6.2): ahead of the

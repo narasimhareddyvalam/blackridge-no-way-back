@@ -12,6 +12,10 @@ extends SceneTree
 ## V8 a man dazzled again (the beams off 3.5 s, then on): not replayed.
 ## V5's camera also stands outside anything solid (the final review: a ray that starts inside a
 ## body sees no hit).
+## V14 at BLIND THEM, each man at his car's door: wherever the beams' shot puts its camera behind
+##     him, it stands outside anything solid with a clear way to the van's lamps (the final review:
+##     for the men on the cars' right it stood inside their car), and at least one man has one (a
+##     man the lead car hides from the lamps gets none).
 ## V9 over the gate's moment and the beams' (Ethan in the van, where no man can hurt him) the men
 ##    aren't frozen: the dazzled man in the beams' close shot goes on moving.
 
@@ -139,6 +143,16 @@ func _beams() -> void:
 	await _until(func() -> bool: return String(run.get("_title")) == "BLIND THEM", 60.0)
 	var roadblock := run.get("roadblock") as Node
 	var men: Array = roadblock.get("men")
+	var blocked: Array[int] = []
+	var shots := 0
+	for index in range(men.size()):
+		var beams: Dictionary = roadblock.call("_beams_shot", men[index])
+		if beams.is_empty():
+			continue
+		shots += 1
+		var eye := (beams["from"] as Transform3D).origin
+		if _inside(eye) or not _clear(eye, _van.to_global(LAMPS), _van):
+			blocked.append(index)
 	_van.set("headlights_on", true)
 	_van.set("high_beams", true)
 	var names: Array = []
@@ -188,6 +202,9 @@ func _beams() -> void:
 		time += 1.0 / 60.0
 	_check(dazzled and not again.has("the_beams"), ("V8: dazzled again (%s), the moment not "
 		+ "replayed (shots %s)") % [dazzled, again])
+	_check(blocked.is_empty() and shots >= 1, ("V14: each man at his car's door, the beams' "
+		+ "camera outside anything solid with a clear way to the lamps (blocked for men %s; %d "
+		+ "of them with a shot)") % [blocked, shots])
 	_check(_wharf_free and free, ("V9: the men not frozen over the gate's moment (%s) nor the "
 		+ "beams' (%s)") % [_wharf_free, free])
 

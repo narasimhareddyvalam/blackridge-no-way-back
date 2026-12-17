@@ -31,6 +31,8 @@ const LOOK_AWAY := 10.0
 const STAY_IN_VAN := 8.0
 ## The beams' moment (spec §6.4 step 7), seconds.
 const BEAMS_MOMENT := 2.0
+## Where its camera may stand behind the dazzled man's shoulder: metres back, metres aside.
+const BEAMS_EYES: Array[Vector2] = [Vector2(0.75, 0.4), Vector2(0.4, 0.7)]
 ## A car's boot: where it is behind the car (m), and how near Ethan comes to open it.
 const BOOT_BEHIND := 3.4
 const BOOT_REACH := 2.2
@@ -177,7 +179,9 @@ func _dazzle(delta: float) -> void:
 			_blind[index] = maxf(_blind[index] - delta, 0.0)
 		man.set("sight_reach", DAZZLED_SIGHT if _blind[index] > 0.0 else SIGHT)
 		if not was and _blind[index] > 0.0 and play_moment.is_valid():
-			play_moment.call("beams", _beams_shot(man))
+			var beams := _beams_shot(man)
+			if not beams.is_empty():
+				play_moment.call("beams", beams)
 
 
 ## A moment inside play (the beams': he is in the van, where no man can hurt him): his time in the
@@ -186,17 +190,35 @@ func _hold(on: bool) -> void:
 	_held = on
 
 
-## "Your high beams in the men's eyes, seen from their side" (spec §6.4 step 7): from behind the
-## first dazzled man's shoulder, into the van's lamps.
+## "Your high beams in the men's eyes, seen from their side" (spec §6.4 step 7): from behind a
+## dazzled man's shoulder into the van's lamps, at the first of BEAMS_EYES, either side, that stands
+## clear of the cars with a clear way to the lamps; none (empty) when the lamps are hidden from him.
 func _beams_shot(man: Node3D) -> Dictionary:
 	var lamps := vehicle.to_global(Vector3(0.0, 0.85, -VAN_FRONT))
 	var back := man.global_position - lamps
 	back.y = 0.0
 	back = back.normalized()
-	var eye := man.global_position + back * 0.75 + back.cross(Vector3.UP) * 0.4 + Vector3.UP * 1.75
-	var view := Transform3D(Basis.looking_at(lamps - eye, Vector3.UP), eye)
-	return {"name": "the_beams", "seconds": BEAMS_MOMENT, "fov": Vector2(40.0, 34.0),
-		"exposure": 1.3, "gamma": 0.8, "from": view, "to": view}
+	var across := back.cross(Vector3.UP)
+	for place: Vector2 in BEAMS_EYES:
+		for side: float in [1.0, -1.0]:
+			var eye := man.global_position + back * place.x + across * place.y * side \
+					+ Vector3.UP * 1.75
+			if _sees_lamps(eye, lamps):
+				var view := Transform3D(Basis.looking_at(lamps - eye, Vector3.UP), eye)
+				return {"name": "the_beams", "seconds": BEAMS_MOMENT, "fov": Vector2(40.0, 34.0),
+					"exposure": 1.3, "gamma": 0.8, "from": view, "to": view}
+	return {}
+
+
+## Whether a camera at `eye` stands outside anything solid with a clear way to the van's `lamps`.
+func _sees_lamps(eye: Vector3, lamps: Vector3) -> bool:
+	var space := vehicle.get_world_3d().direct_space_state
+	var point := PhysicsPointQueryParameters3D.new()
+	point.position = eye
+	if not space.intersect_point(point, 1).is_empty():
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(eye, lamps, 1, [vehicle.get_rid()])
+	return space.intersect_ray(ray).is_empty()
 
 
 ## Whether `man` stands in the van's beams, looking into them.

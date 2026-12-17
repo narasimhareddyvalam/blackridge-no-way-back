@@ -185,6 +185,11 @@ func spin_out_at(index: int) -> void:
 
 ## Whether it sees the van now: its lights' glow round a bend, a van in its own lane in its beams,
 ## or within the reach its lights and motion allow; nothing between.
+## Whether it knows where the van is: in sight, or remembered where it last saw it.
+func knows() -> bool:
+	return sees() or _remembers()
+
+
 func sees() -> bool:
 	if not is_instance_valid(target) or not is_instance_valid(suv):
 		return false

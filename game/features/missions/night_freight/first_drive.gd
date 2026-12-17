@@ -73,6 +73,8 @@ const REACTION := 0.5
 ## Mission 4's reconciliation looks); its length, seconds.
 const VIEWPOINT_NEAR := 15.0
 const VIEWPOINT_STOPPED := 0.3
+## Driven, not placed: the van has gone faster than this since the load or the last recovery.
+const VIEWPOINT_DRIVEN := 2.0
 const VALLEY := Vector3(200.0, 8.0, 90.0)
 const VALLEY_MOMENT := 3.0
 
@@ -84,8 +86,10 @@ var pedestrian: Node3D
 var fleeing: bool = false
 ## The app's (rework Plan E): plays a moment inside play, a one-shot shot (spec §7.4).
 var play_moment: Callable
-## The moments played since this load, each once.
+## The moments played since this load, each once; whether the van has been driven since it was
+## placed (a load, a recovery), so the valley's moment waits for a stop he drives to.
 var _moments := {}
+var _driven := false
 var checkpoint_path: String = ""
 var playable_area := Rect2()
 var progress_read: SaveFile.Read = SaveFile.Read.OFF
@@ -111,6 +115,7 @@ func _ready() -> void:
 func configure(van: CharacterBody3D) -> void:
 	vehicle = van
 	_moments.clear()
+	_driven = false
 	_load_checkpoint()
 	vehicle.recover(recovery_pose)
 	vehicle.foot_on_brake = fleeing
@@ -133,7 +138,9 @@ func _process(delta: float) -> void:
 	if stage == ENCOUNTER_STAGE and not _encounter_done and road != null and crossing != null \
 			and not phone_call.active and _entering_encounter():
 		_send_oncoming()
-	if not _moments.has("valley") and stage <= 2 and absf(vehicle.speed) < VIEWPOINT_STOPPED \
+	_driven = _driven or absf(vehicle.speed) > VIEWPOINT_DRIVEN
+	if not _moments.has("valley") and _driven and stage <= 2 \
+			and absf(vehicle.speed) < VIEWPOINT_STOPPED \
 			and at.distance_to(Vector2(TARGETS[1].x, TARGETS[1].z)) < VIEWPOINT_NEAR:
 		_moment("valley", _valley_shot())
 	if at.distance_to(Vector2(target.x, target.z)) > (5.0 if stage == 4 else 13.0):
@@ -307,6 +314,8 @@ func _on_struck(speed: float) -> void:
 func _update_objective() -> void:
 	var title := "RETURN TO THE DEPOT"
 	var detail := "Freight depot, bay 2. Next: " + DIRECTIONS[stage].to_lower() + "."
+	if stage == 1:
+		detail = "Freight depot, bay 2. Stop at the viewpoint, the pull-off at the top."
 	if stage == 4:
 		detail = "Turn into the depot yard. Stop inside the marked parking bay."
 	if fleeing:
@@ -354,6 +363,8 @@ func _clear_oncoming() -> void:
 
 func restart() -> void:
 	_clear_oncoming()
+	_moments.clear()
+	_driven = false
 	_called = false
 	phone_call.stop()
 	stage = 0
@@ -368,6 +379,8 @@ func restart() -> void:
 
 func reload() -> void:
 	_clear_oncoming()
+	_moments.clear()
+	_driven = false
 	_called = false
 	phone_call.stop()
 	stage = 0
@@ -383,6 +396,7 @@ func reload() -> void:
 
 
 func recover() -> void:
+	_driven = false
 	if not (is_instance_valid(pedestrian) and pedestrian.hit):
 		_clear_oncoming()
 	vehicle.recover(recovery_pose)

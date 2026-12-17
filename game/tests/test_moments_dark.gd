@@ -10,6 +10,16 @@ extends SceneTree
 ##    coming down the road: no moment.
 ## V3 the same with its lights off: "the_dark" plays (2.5 s), the van in its frame and clear, the
 ##    SUV in its frame.
+## From the final review's fix pass:
+## V10 on the way to the viewpoint (stage 1) the objective asks him to stop there (spec §6.1
+##     step 4).
+## V12 back to the title and Continue at the viewpoint's checkpoint: placed there, no moment (he
+##     didn't drive to that stop); driven up and stopped there, the valley's moment plays again
+##     (once per load, not once per run of the game).
+## V11 lit on the lay-by with the second SUV stopped at its gap behind, seeing him, then dark: no
+##     moment while it knows where he is (no beams sweep past).
+## V13 dark 10 m along the lay-by from its marker (sample 409, 4 m out) as an SUV comes down: the
+##     moment plays.
 ## V1's and V3's cameras also stand outside anything solid (the final review: a ray that starts
 ## inside a body sees no hit).
 
@@ -80,6 +90,9 @@ func _open(save: String) -> void:
 
 func _valley() -> void:
 	await _open(STAGE_ONE)
+	var detail := ((_app.get_node("DrivingHud") as Node).get("_detail") as Label).text
+	_check(detail.contains("Stop at the viewpoint"), ("V10: on the way to the viewpoint the "
+		+ "objective asks him to stop there (%s)") % detail)
 	_app.call("_enter_van")
 	_van.call("start_engine")
 	await _frames(30)
@@ -137,6 +150,21 @@ func _valley() -> void:
 	_check(played == ["the_valley"] and seen >= 30 and way_out and drift < 0.1, ("V1: stopped at "
 		+ "the viewpoint the moment plays (%s); at its end %d road points below in frame and "
 		+ "clear, its way out clear (%s); the van moved %.2f m") % [played, seen, way_out, drift])
+	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
+	_app.call("_back_to_title")
+	await _frames(5)
+	_app.call("_begin")
+	var placed := await _shots_for(4.0)
+	_rail_speed = 12.0
+	_rail = float(at - _rail_dir * 20)
+	await _frames(150)
+	_rail = -1.0
+	_van.call("recover", Transform3D(Basis(Vector3.UP, VIEWPOINT_HEADING), VIEWPOINT
+		+ Vector3.UP * 0.1))
+	var again := await _shots_for(6.0)
+	_check(not placed.has("the_valley") and again.has("the_valley"), ("V12: back to the title "
+		+ "and Continue at the viewpoint: placed there, no moment (%s); driven up and stopped, it "
+		+ "plays again (%s)") % [placed, again])
 
 
 func _dark() -> void:
@@ -149,17 +177,25 @@ func _dark() -> void:
 	_check(dark[0] == ["the_dark"] and dark[1] and dark[2] and dark[3], ("V3: dark on the lay-by "
 		+ "as an SUV comes down, the moment plays (%s); the van in its frame (%s) and clear (%s), "
 		+ "the SUV in its frame (%s)") % dark)
+	await _open(STAGE_FOUR)
+	_cargo = _app.get("cargo") as Node
+	var plain := await _in_plain_sight()
+	_check(not plain.has("the_dark"), ("V11: dark in plain sight of the SUV stopped behind, no "
+		+ "moment (shots %s)") % [plain])
+	var along := await _at_layby(false, LAYBY + 5.0)
+	_check(along[0] == ["the_dark"], ("V13: dark 10 m along the lay-by as an SUV comes down, the "
+		+ "moment plays (%s)") % [along[0]])
 
 
 ## The van stopped on the lay-by's outer edge, lights `lit`, the chase's first SUV out and the
 ## second coming down the road from 80 m back, as test_chase.gd's X5; what played, and how.
-func _at_layby(lit: bool) -> Array:
+func _at_layby(lit: bool, at: float = LAYBY) -> Array:
 	_cargo.call("retry_chase")
 	await _frames(5)
 	_rail_side = LAYBY_SIDE
 	_rail_dir = -1
 	_rail_speed = 0.0
-	_rail = LAYBY
+	_rail = at
 	_van.set("headlights_on", lit)
 	var chasers := _chasers()
 	var lead: Node = chasers[0]
@@ -190,6 +226,58 @@ func _at_layby(lit: bool) -> Array:
 	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
 	_rail = -1.0
 	return [names, van_framed, van_clear, suv_framed]
+
+
+## The van stopped lit on the lay-by, the chase's second SUV coming to its gap behind and seeing
+## him; his lights off a second after it has stopped there: what played in the 6 s after.
+func _in_plain_sight() -> Array:
+	_cargo.call("retry_chase")
+	await _frames(5)
+	_rail_side = LAYBY_SIDE
+	_rail_dir = -1
+	_rail_speed = 0.0
+	_rail = LAYBY
+	_van.set("headlights_on", true)
+	var chasers := _chasers()
+	var lead: Node = chasers[0]
+	var tail: Node = chasers[1]
+	lead.set("out", true)
+	tail.set("_joining", false)
+	tail.set("_dir", -1)
+	tail.set("distance", (LAYBY + 24.0) * SPACING)
+	tail.set("speed", 10.0)
+	var time := 0.0
+	while time < 12.0 and not (bool(tail.call("sees")) and absf(float(tail.get("speed"))) < 0.5):
+		_cargo.set("chase_health", 100.0)
+		await physics_frame
+		time += 1.0 / 60.0
+	await _frames(60)
+	_van.set("headlights_on", false)
+	var names: Array = []
+	time = 0.0
+	while time < 6.0:
+		_cargo.set("chase_health", 100.0)
+		if bool(_director.get("playing")) and names.is_empty():
+			names = _director.call("shot_names")
+		await physics_frame
+		time += 1.0 / 60.0
+	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
+	_rail = -1.0
+	return names
+
+
+## The names of every shot the director plays in the next `seconds`.
+func _shots_for(seconds: float) -> Array:
+	var names: Array = []
+	var time := 0.0
+	while time < seconds:
+		if bool(_director.get("playing")):
+			for name: Variant in _director.call("shot_names"):
+				if not names.has(name):
+					names.append(name)
+		await physics_frame
+		time += 1.0 / 60.0
+	return names
 
 
 func _chasers() -> Array:
