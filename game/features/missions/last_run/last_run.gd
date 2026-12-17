@@ -410,6 +410,7 @@ func _ensure_ambush() -> void:
 			ambush.connect("caught", func() -> void: ambush_caught.emit())
 			ambush.connect("escaped_now", _away_from_wharf)
 		ambush.set("play_cutscene", play_cutscene)
+		ambush.set("play_moment", func(shot: Dictionary) -> void: _moment("floodlights", shot))
 		ambush.set("cutscene_playing", cutscene_playing)
 		ambush.call("setup", vehicle, driver, waterfront, encounter.get("handgun"))
 		ambush.call("reset")

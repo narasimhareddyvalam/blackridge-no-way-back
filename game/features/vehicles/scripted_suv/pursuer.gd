@@ -170,6 +170,11 @@ func ignore(body: Node3D) -> void:
 		_skip.append((body as CollisionObject3D).get_rid())
 
 
+## Whether it is spinning out now (rework Plan E part 1: the spin-out's moment).
+func spinning() -> bool:
+	return _spin_t >= 0.0
+
+
 ## Where it crosses road sample `index`, it spins out and stops off the road.
 func spin_out_at(index: int) -> void:
 	_spin_at = index

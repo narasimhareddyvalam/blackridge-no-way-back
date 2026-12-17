@@ -130,6 +130,8 @@ const MANAGER_OFFICE := Rect2(232.5, 108.7, 5.8, 7.2)
 const WAREHOUSE := Rect2(232.284, 108.5, 35.432, 23.0)
 const UPSTAIRS := 4.32
 const CLOSER_AFTER := 1.5
+## How far inside the gate the van is when the gate's moment plays (rework Plan E part 1).
+const GATE_MOMENT_FROM := 6.0
 const KEY_NEAR := 1.8
 const WAIT_SECONDS := 6.0
 const WARNING_SENDER := "UNKNOWN NUMBER"
@@ -213,6 +215,8 @@ var play_cutscene: Callable
 var cutscene_playing: Callable
 ## The app's (rework Plan E part 1): plays a moment inside play (spec §7.4).
 var play_moment: Callable
+## The moments played since this load, each once (a retry doesn't replay them).
+var _moments := {}
 ## His pallet at door 3's bay: closed, from the keys handed in (the crew at work by it), then
 ## opened by the window's scene, until door 3 is reset.
 var closed_pallet: Node3D
@@ -245,6 +249,7 @@ static func start_progress() -> ConfigFile:
 
 func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	vehicle = van
+	_moments = {}
 	stage = config.get_value("cargo", "stage")
 	if stage == 2:
 		stage = 1
@@ -925,6 +930,12 @@ func _follow_door_three(delta: float) -> void:
 		if _left_room and not _upstairs and at.y > UPSTAIRS \
 				and OFFICE_FLOOR.has_point(Vector2(at.x, at.z)):
 			_upstairs = true
+	if keys_taken and bool(vehicle.get("occupied")) and not _moments.has("gate") \
+			and absf(float(vehicle.get("speed"))) > 1.0 and (bool(compound.call("gate_open"))
+			or bool(compound.call("gate_opening"))) and vehicle.global_position.z > float(
+			compound.GATE_Z) - GATE_MOMENT_FROM and vehicle.global_position.z < float(
+			compound.GATE_Z):
+		_moment("gate", _gate_shot())
 	if keys_taken and bool(vehicle.get("occupied")):
 		if not _gate_texted:
 			_gate_texted = true
@@ -938,6 +949,39 @@ func _follow_door_three(delta: float) -> void:
 ## from in there; his way out is the fire escape.
 func boarding_blocked(at: Vector3) -> bool:
 	return active and stage == 3 and WAREHOUSE.has_point(Vector2(at.x, at.z)) and at.y > 0.6
+
+
+## A moment (spec §7.4), once since this load.
+func _moment(key: String, shot: Dictionary) -> void:
+	if _moments.has(key) or not play_moment.is_valid():
+		return
+	_moments[key] = true
+	play_moment.call(shot)
+
+
+## "The van bursts through the opening gate" (spec §6.2): low outside the gate, looking back at it.
+func _gate_shot() -> Dictionary:
+	var gate := Vector3(float(compound.GATE_X), 0.0, float(compound.GATE_Z))
+	var eye := gate + Vector3(3.5, 0.6, 7.0)
+	return {"name": "the_gate", "seconds": 2.0, "fov": Vector2(44.0, 50.0), "exposure": 1.3,
+		"gamma": 0.8, "from": _view(eye, gate + Vector3(0.0, 1.4, -2.0)),
+		"to": _view(eye, gate + Vector3(0.0, 1.2, 3.0))}
+
+
+## "An SUV spins out on the wet road at the gas station" (spec §6.2): from beside the road, the SUV
+## turning on the wet asphalt.
+func _spin_shot(suv: Node3D) -> Dictionary:
+	var at := suv.global_position
+	var across := suv.global_basis.x
+	across.y = 0.0
+	var eye := at + across.normalized() * 9.0 + Vector3.UP * 1.6
+	return {"name": "the_spin", "seconds": 2.0, "fov": Vector2(42.0, 38.0), "exposure": 1.3,
+		"gamma": 0.8, "from": _view(eye, at + Vector3.UP * 0.6),
+		"to": _view(eye, at + Vector3.UP * 0.5)}
+
+
+func _view(eye: Vector3, at: Vector3) -> Transform3D:
+	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
 
 ## His keys are in the office (C73): the van can't be driven until he takes them back.
@@ -1178,6 +1222,9 @@ func _hit(at: Vector3, normal: Vector3, glass: bool) -> void:
 func _follow_chase(delta: float) -> void:
 	if pursuers.is_empty():
 		return
+	var lead: Node = pursuers[0]
+	if not _moments.has("spin") and is_instance_valid(lead) and bool(lead.call("spinning")):
+		_moment("spin", _spin_shot(lead.get("suv") as Node3D))
 	if _dark:
 		_lost_for += delta
 		if _lost_for >= GONE_AFTER:

@@ -77,6 +77,8 @@ var waterfront: Node3D
 var gun: Node3D
 ## Plays a cutscene's shots (the app's director), and says whether one is playing.
 var play_cutscene: Callable
+## Plays a moment inside play (the mission's, once since its load; rework Plan E part 1).
+var play_moment: Callable
 var cutscene_playing: Callable
 var _clock := 0.0
 var _events := 0
@@ -237,6 +239,25 @@ func _begin_play() -> void:
 	_in_van = 0.0
 
 
+## "Every floodlight dies, one by one. The dark saves him." (spec §6.3): high and wide over the
+## berth from the land's side, behind his cover, its masts going dark.
+func _floods_shot() -> Dictionary:
+	var centre := Vector3.ZERO
+	var lamps: Array = waterfront.get("floods")
+	for lamp: Node3D in lamps:
+		centre += lamp.global_position
+	centre /= maxf(lamps.size(), 1)
+	var away := COVER_AT - centre
+	away.y = 0.0
+	away = away.normalized()
+	var eye := centre + away * 58.0 + Vector3.UP * 36.0
+	return {"name": "the_floodlights", "seconds": 3.0, "fov": Vector2(62.0, 56.0),
+		"exposure": 1.35, "gamma": 0.78,
+		"from": Transform3D(Basis.looking_at(centre + Vector3.DOWN * 4.0 - eye, Vector3.UP), eye),
+		"to": Transform3D(Basis.looking_at(centre + Vector3.DOWN * 5.0 - eye, Vector3.UP),
+			eye + Vector3.UP * 1.0)}
+
+
 ## Each SUV where its swing ends, nose in at a front corner of the berth.
 func _box_in() -> void:
 	for index in range(suvs.size()):
@@ -252,6 +273,8 @@ func _play(delta: float) -> void:
 	if _floods_out < count and _clock >= LIGHTS_OUT_AFTER + _floods_out * FLOOD_EVERY:
 		waterfront.call("put_out", _floods_out)
 		_floods_out += 1
+		if _floods_out == 1 and play_moment.is_valid():
+			play_moment.call(_floods_shot())
 		if _floods_out == count:
 			for man: Node3D in fight.get("guards"):
 				man.set("sight_reach", DARK_SIGHT)
