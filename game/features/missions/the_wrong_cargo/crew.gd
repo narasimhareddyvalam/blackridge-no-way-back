@@ -146,7 +146,10 @@ func _physics_process(_delta: float) -> void:
 	if not bool(office.call("in_drivers_room", driver.global_position)):
 		return
 	for index in range(AT_THE_ROOM.size()):
-		var at := (men[index] as Node3D).global_position
+		var man := men[index] as Node3D
+		if String(man.get("state")) == "down":
+			continue
+		var at := man.global_position
 		var door := AT_THE_ROOM[index]
 		if Vector2(at.x - door.x, at.z - door.z).length() < AT_THE_DOOR:
 			_caught()

@@ -8,6 +8,9 @@ extends SceneTree
 ## C2 one of the pallet's men, Ethan last seen in the corridor upstairs: he goes up the stair
 ##    (his feet on the office floor, 4.62 m) within 30 s, never inside a wall of the block.
 ## C3 the airfield's men keep their own way of walking: no walker given them.
+## C4 (the final review's I1) Ethan last seen out on the fire escape, where no man can walk: the
+##    corridor's man goes as near as he can, searches there and gives up, back on his round,
+##    within 15 s.
 
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 const ROW_B := Rect2(250.5, 116.1, 15.45, 2.5)
@@ -16,6 +19,8 @@ const NORTH_OF_B := Vector3(258.0, 1.22, 120.05)
 const SOUTH_OF_B := Vector3(258.0, 1.22, 114.7)
 const BY_THE_PALLET := Vector3(247.0, 1.22, 126.5)
 const IN_THE_CORRIDOR := Vector3(238.0, 4.62, 116.8)
+const IN_THE_OFFICE := Vector3(235.0, 4.62, 113.0)
+const ON_THE_FIRE_ESCAPE := Vector3(231.4, 4.62, 111.0)
 
 var _checks: int = 0
 var _failures: int = 0
@@ -60,6 +65,7 @@ func _run() -> void:
 	var men: Array = crew.get("men")
 	await _check_round_the_row(men)
 	await _check_up_the_stair(men)
+	await _check_out_of_reach(men)
 	_check_airfield()
 	_finish()
 
@@ -94,6 +100,20 @@ func _check_up_the_stair(men: Array) -> void:
 	_check(time < 30.0 and absf(feet - 4.62) < 0.1 and not walled, ("C2: a pallet man goes up "
 		+ "the stair and along the corridor to where Ethan was (feet %.2f m on the office floor, "
 		+ "in %.1f s of 30), never through the block's walls (%s)") % [feet, time, walled])
+
+
+func _check_out_of_reach(men: Array) -> void:
+	var man := _only(men, 3)
+	_put(man, IN_THE_OFFICE, ON_THE_FIRE_ESCAPE)
+	man.set("last_known", ON_THE_FIRE_ESCAPE)
+	var time := 0.0
+	while time < 15.0 and not (String(man.get("state")) == "patrol"
+			and (man.get("last_known") as Vector3) == Vector3.INF):
+		await physics_frame
+		time += 1.0 / 60.0
+	_check(time < 15.0, ("C4: Ethan last seen on the fire escape, out of every man's reach: the "
+		+ "corridor's man searched as near as he could and was back on his round in %.1f s (15), "
+		+ "%s") % [time, man.get("state")])
 
 
 func _check_airfield() -> void:

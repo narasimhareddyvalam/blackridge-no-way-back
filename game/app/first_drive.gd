@@ -1106,7 +1106,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if not said.is_empty():
 				hud.notify(said)
 		elif driver.global_position.distance_to(van.global_position) < BOARD_RANGE:
-			if _mission == cargo and bool(cargo.call("keys_away")):
+			if _mission == cargo and bool(cargo.call("boarding_blocked", driver.global_position)):
+				hud.notify("Not from in here: the fire escape, then round to door 3.")
+			elif _mission == cargo and bool(cargo.call("keys_away")):
 				hud.notify("Your keys are on the board in the office.")
 			elif _needs_sheet():
 				hud.notify("Sign the run sheet at the office first.")
@@ -1389,7 +1391,8 @@ func _hint(delta: float) -> String:
 			return "E  " + task
 		if van.rear_doors_busy():
 			return ""
-		if driver.global_position.distance_to(van.global_position) < BOARD_RANGE:
+		if driver.global_position.distance_to(van.global_position) < BOARD_RANGE and not (
+				_mission == cargo and bool(cargo.call("boarding_blocked", driver.global_position))):
 			return "E  Get in the van"
 		if driver.global_position.distance_to(_walk_from) > WALK_LESSON:
 			_lessons.learn("walk")

@@ -11,12 +11,16 @@ extends SceneTree
 ## O4 still in the room when they reach its door: caught, and the escape again from the drivers'
 ##    room (in it, the keys in the cabinet, GET OUT OF THE DRIVERS' ROOM, the men back at the
 ##    pallet and coming again).
+## O8 (the final review) both pallet men knocked out at the room's door: they catch no one there.
 ## O2 the men held: out of the room, GET UPSTAIRS TO THE OFFICE; up the stair, TAKE YOUR KEYS.
 ## O5 on the stair's landing, seen through the corridor's window by its man: he fires (his meter
 ##    at attack, shots).
+## O9 (the final review) the keys are not offered through the corridor's wall, only in the office.
 ## O3 along the corridor, E at the cabinet takes the keys: GET DOWN TO YOUR VAN; E opens the fire
 ##    door, down the fire escape to the yard; (after O6) at the van E boards, DRIVE OUT, the gate
 ##    opens and out of it stage 4 is saved.
+## O10 (the final review) the keys taken, inside by door 3 behind the van: no "Get in the van", E
+##    boards nothing through the dock's wall, and the marker points to the stair, not the van.
 ## O6 caught by a yard guard after the fire escape (forced, as test_escape.gd does): the escape
 ##    again from the drivers' room, the keys back in the cabinet, the fire door shut.
 ## O7 a stage 3 reload starts at HAND IN YOUR KEYS, the van at door 3, the crew not hunting him,
@@ -39,6 +43,8 @@ const DOWN_THE_FIRE_ESCAPE: Array[Vector3] = [Vector3(231.4, 0.0, 111.0),
 	Vector3(231.4, 0.0, 121.0)]
 const BY_THE_CABINET := Vector3(234.0, 4.65, 115.2)
 const CORRIDOR_MAN_AT := Vector3(241.0, 4.62, 116.8)
+const THROUGH_THE_WALL := Vector3(234.0, 4.65, 116.8)
+const INSIDE_BY_DOOR_THREE := Vector3(249.9, 1.25, 131.0)
 
 var _checks: int = 0
 var _failures: int = 0
@@ -75,6 +81,7 @@ func _run() -> void:
 		return
 	await _check_wait_and_warning()
 	await _check_caught_in_the_room()
+	await _check_knocked_out_at_the_door()
 	await _check_out_and_up()
 	await _check_corridor_man()
 	await _check_keys_and_fire_escape()
@@ -208,6 +215,24 @@ func _check_caught_in_the_room() -> void:
 		+ "(%.1f m closer)") % [caught, inside, _objective(), gap, coming])
 
 
+func _check_knocked_out_at_the_door() -> void:
+	var crew := _cargo.get("crew") as Node
+	var men: Array = crew.get("men")
+	var stops: Array = crew.get("AT_THE_ROOM")
+	var count := int(crew.get("caught_count"))
+	for index in range(2):
+		var man := men[index] as Node3D
+		var door: Vector3 = stops[index]
+		var here: Array[Vector3] = [door]
+		man.call("setup", Transform3D(Basis.looking_at(Vector3.LEFT, Vector3.UP), door), here)
+		man.call("taken_down")
+	await _seconds(1.5)
+	var inside := bool(_office.call("in_drivers_room", _driver.global_position))
+	var caught := int(crew.get("caught_count")) > count
+	_check(inside and not caught, ("O8: both pallet men knocked out at the room's door, Ethan in "
+		+ "the room (%s): caught by them %s") % [inside, caught])
+
+
 func _check_out_and_up() -> void:
 	_hold(true)
 	await _walk(OUT_AND_UP.slice(0, 2), 10.0)
@@ -238,12 +263,23 @@ func _check_corridor_man() -> void:
 
 
 func _check_keys_and_fire_escape() -> void:
+	var landing := _driver.global_position
+	_driver.global_position = THROUGH_THE_WALL
+	_driver.velocity = Vector3.ZERO
+	await _seconds(0.3)
+	var through := String(_cargo.call("foot_action", _driver.global_position))
+	_check(through != "Take your keys", ("O9: in the corridor behind the cabinet's wall, E offers "
+		+ "\"%s\", not the keys") % through)
+	_driver.global_position = landing + Vector3.UP * 0.05
+	_driver.velocity = Vector3.ZERO
+	await _seconds(0.3)
 	await _walk(TO_THE_CABINET, 20.0)
 	var offered := String(_cargo.call("foot_action", _driver.global_position))
 	await _press("interact")
 	await _seconds(0.3)
 	var taken := bool(_cargo.get("keys_taken"))
 	var asked := _objective()
+	await _check_inside_with_the_keys()
 	await _walk(TO_THE_FIRE_DOOR, 10.0)
 	var fire_offered := String(_cargo.call("foot_action", _driver.global_position))
 	await _press("interact")
@@ -256,6 +292,26 @@ func _check_keys_and_fire_escape() -> void:
 		("O3: E at the cabinet (\"%s\") takes the keys (%s): %s; E at the fire door (\"%s\") "
 		+ "opens it (%s); down the fire escape to the yard (%.1f, %.1f, feet %.2f m)") % [offered,
 		taken, asked, fire_offered, opened, at.x, at.z, at.y])
+
+
+func _check_inside_with_the_keys() -> void:
+	var cabinet := _driver.global_position
+	_driver.global_position = INSIDE_BY_DOOR_THREE
+	_driver.velocity = Vector3.ZERO
+	await _seconds(0.3)
+	var hint := String(_app.call("_hint", 0.0))
+	var marker: Vector3 = _cargo.call("objective_target")
+	await _press("interact")
+	await _seconds(2.0)
+	var boarded: bool = bool(_van.get("occupied")) or bool(_app.get("_boarding"))
+	var to_van := Vector2(marker.x - _van.global_position.x, marker.z
+		- _van.global_position.z).length()
+	_check(hint != "E  Get in the van" and not boarded and to_van > 6.0, ("O10: the keys taken, "
+		+ "inside by door 3: the prompt \"%s\", E boarded %s, the marker %.1f m from the van "
+		+ "(%s)") % [hint, boarded, to_van, marker])
+	_driver.global_position = cabinet + Vector3.UP * 0.05
+	_driver.velocity = Vector3.ZERO
+	await _seconds(0.3)
 
 
 func _check_caught_in_the_yard() -> void:

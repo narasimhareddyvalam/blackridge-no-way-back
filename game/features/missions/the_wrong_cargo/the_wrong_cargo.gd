@@ -121,6 +121,10 @@ const COFFEE := Vector3(237.3, 1.22, 127.67)
 const COFFEE_NEAR := 0.9
 const ROOM_WAY_OUT := Vector3(237.2, 1.22, 125.6)
 const OFFICE_FLOOR := Rect2(232.4, 108.6, 12.2, 10.2)
+## The manager's office upstairs, where the keys are taken; the east warehouse's footprint, inside
+## which the van at door 3 can't be boarded (through its wall).
+const MANAGER_OFFICE := Rect2(232.5, 108.7, 5.8, 7.2)
+const WAREHOUSE := Rect2(232.284, 108.5, 35.432, 23.0)
 const UPSTAIRS := 4.32
 const CLOSER_AFTER := 1.5
 const KEY_NEAR := 1.8
@@ -352,6 +356,8 @@ func objective_target() -> Vector3:
 		"GET DOWN TO YOUR VAN":
 			if office != null and driver.global_position.y > UPSTAIRS:
 				return (office.get("FIRE_DOOR") as Vector3) + Vector3.UP * 1.2
+			if office != null and boarding_blocked(driver.global_position):
+				return (office.get("STAIR_FOOT") as Vector3) + Vector3.UP * 1.2
 			return vehicle.to_global(Vector3(-1.1, 1.2, -1.3))
 		"DRIVE OUT":
 			return Vector3(compound.GATE_X, 1.5, compound.GATE_Z)
@@ -381,7 +387,8 @@ func foot_action(at: Vector3) -> String:
 		if keys_handed_in and not _texted and not _coffee and office != null \
 				and bool(office.call("in_drivers_room", at)) and at.distance_to(COFFEE) < COFFEE_NEAR:
 			return "Get a coffee"
-		if _texted and not keys_taken and at.distance_to(KEY_BOARD) < KEY_NEAR:
+		if _texted and not keys_taken and at.distance_to(KEY_BOARD) < KEY_NEAR \
+				and MANAGER_OFFICE.has_point(Vector2(at.x, at.z)) and at.y > UPSTAIRS:
 			return "Take your keys"
 		if _texted and office != null and not bool(office.get("fire_door_open")) \
 				and bool(office.call("near_fire_door", at)):
@@ -851,6 +858,12 @@ func _follow_door_three(delta: float) -> void:
 			compound.call("let_out")
 		if vehicle.global_position.z > compound.GATE_Z + OUT_PAST:
 			_drive_out()
+
+
+## Inside the east warehouse at door 3 (stage 3): the van behind its wall is not his to board
+## from in there; his way out is the fire escape.
+func boarding_blocked(at: Vector3) -> bool:
+	return active and stage == 3 and WAREHOUSE.has_point(Vector2(at.x, at.z)) and at.y > 0.6
 
 
 ## His keys are in the office (C73): the van can't be driven until he takes them back.

@@ -396,6 +396,8 @@ func _hunt(_actor: Object, now: Dictionary) -> int:
 		_play("Run", RUN_SPEED / RUN_CLIP)
 		_searched = 0.0
 		return BT.RUNNING
+	if _stalled >= STALLED_AFTER:
+		last_known = global_position
 	_play("Idle")
 	_stalled = 0.0
 	_searched += delta
