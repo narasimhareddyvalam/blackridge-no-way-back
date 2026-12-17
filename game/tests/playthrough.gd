@@ -175,14 +175,35 @@ func _step() -> void:
 			await _press("interact")
 			await _wait(1.0)
 		"WAIT IN THE DRIVERS' ROOM":
-			await _stand(_cargo.get("DRIVERS_ROOM"), "the drivers' room")
-			await _wait(20.0)
+			var office := _world.get("compound").get("office_block") as Node
+			if not bool(office.call("in_drivers_room", _driver.global_position)):
+				await _stand(_cargo.get("MAN_DOOR"), "up the man door's steps onto its landing")
+				await _press("interact")
+				await _wait(1.2)
+				await _stand(_cargo.get("DRIVERS_ROOM"), "through the man door into the drivers' room")
+			if not bool(_cargo.get("_coffee")):
+				var machine: Vector3 = _cargo.get("COFFEE")
+				await _stand(Vector3(machine.x, 0.8, machine.z), "to the coffee machine by the window")
+				await _press("interact")
+				await _wait(1.0)
+			await _wait(12.0)
+		"GET OUT OF THE DRIVERS' ROOM":
+			_hold_escape()
+			await _stand(_cargo.get("ROOM_WAY_OUT"), "out of the drivers' room's door")
+			await _wait(1.0)
+		"GET UPSTAIRS TO THE OFFICE":
+			await _stand(Vector3(238.0, 4.0, 116.8), "through the racking and up the stairs into "
+				+ "the corridor")
+			await _wait(1.0)
 		"TAKE YOUR KEYS":
 			_hold_escape()
-			await _stand(_cargo.get("KEY_BOARD"), "the key board in the office")
+			var keys: Vector3 = _cargo.get("KEY_BOARD")
+			await _stand(Vector3(keys.x, 4.0, keys.z - 0.4), "to the key cabinet in the manager's "
+				+ "office")
 			await _press("interact")
 			await _wait(1.0)
-		"GET BACK TO YOUR VAN":
+		"GET DOWN TO YOUR VAN":
+			_note("BOT: (down the fire escape to door 3)")
 			await _in_van()
 		"DRIVE OUT":
 			await _wait(4.0)
@@ -465,13 +486,18 @@ func _at_booth(booth: Node3D, where: String) -> void:
 
 func _hold_escape() -> void:
 	var escape := _cargo.get("escape") as Node
-	if escape == null:
+	if escape == null or not escape.is_physics_processing():
 		return
-	_note("BOT: holds the escape's guards still, so the bot walks to the keys (their rules are the "
-		+ "Assignment 9 tests')")
+	_note("BOT: holds the escape's guards and Vale's crew still, so the bot walks to the keys "
+		+ "(their rules are the Assignment 9 tests' and test_office_escape's)")
 	escape.set_physics_process(false)
 	for guard in escape.get("guards"):
 		(guard as Node).set_physics_process(false)
+	var crew := _cargo.get("crew") as Node
+	if crew != null:
+		crew.set_physics_process(false)
+		for man: Node in crew.get("men"):
+			man.set_physics_process(false)
 
 
 ## The standoff: Ethan's rifle on Adrian; when his pistol is up, one round at his chest.
