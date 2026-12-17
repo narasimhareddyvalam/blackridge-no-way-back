@@ -7,7 +7,8 @@ extends SceneTree
 ## D1 every man down: SEARCH THE CARS; E at the lead car's boot shows a page with "CASH", at the
 ##    second's (the first page closed by E, as a player does) one with "PASSPORTS"; each once.
 ## D3 both searched: Ethan's line; the PC-12's engine running, its propeller turning within 6 s;
-##    Maya's text, from MAYA, about the hangar; THE SERVICE GATE.
+##    Maya's text, from MAYA, about the hangar; THE SERVICE GATE. (Since Plan E part 1 the second
+##    page is closed by E, as a player does, and the propeller's moment plays out before.)
 ## D4 at the service gate E keys the code: the gate opens (it slides 5 m at 0.6 m/s), stage 3
 ##    saved, GET INTO THE HANGAR at once, Maya not at the gate, and the van recovered (R, or a
 ##    death in the hangar) comes back to the gate, not to the roadblock (the final review); Lily
@@ -127,7 +128,11 @@ func _the_cars(roadblock: Node) -> void:
 		+ "again (\"%s\"); E closes it; the second's has PASSPORTS (%s)") % [searching, offered,
 		cash, again, passports])
 	var field := _run_mission.get("airfield") as Node
-	await _seconds(6.0)
+	await _press("interact")
+	var director := _app.get("cutscene") as Node
+	await _until(func() -> bool: return bool(director.get("playing")), 2.0)
+	await _until(func() -> bool: return not bool(director.get("playing")), 5.0)
+	await _seconds(3.0)
 	var running := bool(field.get("engine_running"))
 	var turning := float(field.call("propeller_turning"))
 	var told := false
