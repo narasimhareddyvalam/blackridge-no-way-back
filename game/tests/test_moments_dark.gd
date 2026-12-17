@@ -10,6 +10,8 @@ extends SceneTree
 ##    coming down the road: no moment.
 ## V3 the same with its lights off: "the_dark" plays (2.5 s), the van in its frame and clear, the
 ##    SUV in its frame.
+## V1's and V3's cameras also stand outside anything solid (the final review: a ray that starts
+## inside a body sees no hit).
 
 const STAGE_ONE := "[save]\nversion=2\nmission=\"night_freight\"\n\n[drive]\nstage=1\n"
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=4\n"
@@ -129,11 +131,12 @@ func _valley() -> void:
 			var hit := space.intersect_ray(query)
 			if hit.is_empty() or (hit["position"] as Vector3).distance_to(point) < 1.0:
 				seen += 1
-		way_out = space.intersect_ray(PhysicsRayQueryParameters3D.create((shot["from"]
-			as Transform3D).origin, view.origin, 1, [_van.get_rid()])).is_empty()
+		var start := (shot["from"] as Transform3D).origin
+		way_out = space.intersect_ray(PhysicsRayQueryParameters3D.create(start, view.origin, 1,
+			[_van.get_rid()])).is_empty() and not _inside(start) and not _inside(view.origin)
 	_check(played == ["the_valley"] and seen >= 30 and way_out and drift < 0.1, ("V1: stopped at "
-		+ "the viewpoint the moment plays (%s); at its end %d road points below in frame and clear, "
-		+ "its way out clear (%s); the van moved %.2f m") % [played, seen, way_out, drift])
+		+ "the viewpoint the moment plays (%s); at its end %d road points below in frame and "
+		+ "clear, its way out clear (%s); the van moved %.2f m") % [played, seen, way_out, drift])
 
 
 func _dark() -> void:
@@ -143,9 +146,9 @@ func _dark() -> void:
 	_check(not (lit[0] as Array).has("the_dark"), ("V4: lights on at the lay-by as an SUV comes "
 		+ "down, no moment (shots %s)") % [lit[0]])
 	var dark := await _at_layby(false)
-	_check(dark[0] == ["the_dark"] and dark[1] and dark[2] and dark[3], ("V3: dark on the lay-by as "
-		+ "an SUV comes down, the moment plays (%s); the van in its frame (%s) and clear (%s), the "
-		+ "SUV in its frame (%s)") % dark)
+	_check(dark[0] == ["the_dark"] and dark[1] and dark[2] and dark[3], ("V3: dark on the lay-by "
+		+ "as an SUV comes down, the moment plays (%s); the van in its frame (%s) and clear (%s), "
+		+ "the SUV in its frame (%s)") % dark)
 
 
 ## The van stopped on the lay-by's outer edge, lights `lit`, the chase's first SUV out and the
@@ -179,7 +182,8 @@ func _at_layby(lit: bool) -> Array:
 			var view: Transform3D = shot["from"]
 			var suv := tail.get("suv") as Node3D
 			van_framed = _in_frame(view, shot["fov"].x, _van.global_position + Vector3.UP)
-			van_clear = _clear(view.origin, _van.global_position + Vector3.UP, _van)
+			van_clear = _clear(view.origin, _van.global_position + Vector3.UP, _van) \
+				and not _inside(view.origin)
 			suv_framed = _in_frame(view, shot["fov"].x, suv.global_position + Vector3.UP * 0.8)
 		await physics_frame
 		time += 1.0 / 60.0
@@ -231,6 +235,13 @@ func _clear(eye: Vector3, at: Vector3, subject: Node) -> bool:
 		skip.append((body as CollisionObject3D).get_rid())
 	var query := PhysicsRayQueryParameters3D.create(eye, at, 1, skip)
 	return _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Whether `at` lies inside anything solid (a ray that starts inside a body sees no hit).
+func _inside(at: Vector3) -> bool:
+	var query := PhysicsPointQueryParameters3D.new()
+	query.position = at
+	return not _app.get_world_3d().direct_space_state.intersect_point(query, 1).is_empty()
 
 
 func _in_frame(view: Transform3D, fov: float, at: Vector3) -> bool:

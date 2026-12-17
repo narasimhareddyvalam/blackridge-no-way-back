@@ -10,6 +10,8 @@ extends SceneTree
 ##    plays (2 s), from behind his shoulder (his head in its frame), the van's lamps in its frame
 ##    and clear.
 ## V8 a man dazzled again (the beams off 3.5 s, then on): not replayed.
+## V5's camera also stands outside anything solid (the final review: a ray that starts inside a
+## body sees no hit).
 ## V9 over the gate's moment and the beams' (Ethan in the van, where no man can hurt him) the men
 ##    aren't frozen: the dazzled man in the beams' close shot goes on moving.
 
@@ -118,7 +120,8 @@ func _out_at_the_gate(ambush: Node, men: Array) -> Array:
 				var shot: Dictionary = (_director.get("_shots") as Array)[0]
 				var view: Transform3D = shot["from"]
 				framed = _in_frame(view, shot["fov"].x, _van.global_position + Vector3.UP)
-				clear = _clear(view.origin, _van.global_position + Vector3.UP, _van)
+				clear = _clear(view.origin, _van.global_position + Vector3.UP, _van) \
+					and not _inside(view.origin)
 			worst_turn = maxf(worst_turn, rad_to_deg(heading.angle_to(_van.global_basis.z)))
 			for man: Node in men:
 				free = free and man.can_process()
@@ -198,6 +201,13 @@ func _clear(eye: Vector3, at: Vector3, subject: Node) -> bool:
 		skip.append((body as CollisionObject3D).get_rid())
 	var query := PhysicsRayQueryParameters3D.create(eye, at, 1, skip)
 	return _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Whether `at` lies inside anything solid (a ray that starts inside a body sees no hit).
+func _inside(at: Vector3) -> bool:
+	var query := PhysicsPointQueryParameters3D.new()
+	query.position = at
+	return not _app.get_world_3d().direct_space_state.intersect_point(query, 1).is_empty()
 
 
 func _in_frame(view: Transform3D, fov: float, at: Vector3) -> bool:
