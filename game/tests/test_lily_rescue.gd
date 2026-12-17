@@ -1,7 +1,8 @@
 extends SceneTree
 ## Rework Plan B, Part 2, task 4 (C74, C70, the author's dislike of Ethan walking Lily by the hand;
 ## docs/superpowers/plans/2026-12-16-rework-b2-missions-three-four.md): Lily taken out without
-## hand-holding. At the office door Ethan kneels by her and says the line; then, after a fade, he is
+## hand-holding. At the office door Ethan kneels by her and says the line (in the hangar office's
+## scene since Plan D part 2, its last shot about 10 s in); then, after a fade, he is
 ## at the wheel by the hangar with Lily aboard (hidden until she can be seated), no hand held;
 ## GET LILY OUT to the service gate, her lines in the van; stopped at the gate, the gate scene
 ## begins with Lily already in Maya's car, not walking; and a stage 4 reload leaves her following
@@ -44,7 +45,7 @@ func _run_checks() -> void:
 	await _press("interact")
 	var line := ""
 	var waited := 0.0
-	while waited < 8.0 and not line.contains("Your mom sent me"):
+	while waited < 15.0 and not line.contains("Your mom sent me"):
 		line = String(_hud.call("subtitle"))
 		await physics_frame
 		waited += 1.0 / 60.0
