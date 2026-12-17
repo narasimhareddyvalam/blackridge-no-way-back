@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: L1: rain on the lumber yard office's roof: at (552.0, 3.0, 117.5), playing true, bus Ambience, loop 1
+PASS: L2: the gas station's radio: at (4.5, 1.6, 192.5), playing true, bus Ambience, loop 1; rain on its canopy: at (15.0, 5.5, 181.0), playing true, bus Ambience, loop 1
+PASS: L3: the depot's radio: at (-22.5, 1.5, 112.0), playing true, bus Ambience, loop 1; the reversing beeper behind the docks (true), 1 burst(s) in 60 s
+PASS: L4: the reefers' hum: at (971.0, 1.5, 178.3), playing true, bus Ambience, loop 1
+PASS: L5: the foghorn over the water (true), sounded at [24.8499999999999, 125.216666666661] s
+PASS: L6: each new player's reach within its place: ["OfficeRoofRain 30 m", "StationRadio 25 m", "CanopyRain 35 m", "DepotRadio 30 m", "YardBeeper 45 m", "ReeferHum 25 m"]
+PLACE SOUNDS RESULT: 6/6 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
