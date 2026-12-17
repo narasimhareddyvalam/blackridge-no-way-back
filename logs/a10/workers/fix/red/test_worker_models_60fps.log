@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: Q1: models with their clips: ["clerk", "customer", "mechanic", "loader", "watchman"] of ["clerk", "customer", "mechanic", "loader", "watchman", "pilot"]
+PASS: Q2: models standing at the origin: ["clerk", "customer", "mechanic", "loader", "watchman", "pilot"]
+PASS: Q3: no face twice (shared colour maps: [])
+FAIL: Q4: the new models' colour maps compressed for the GPU (false)
+WORKER MODELS RESULT: 2/4 passed; 2 failed
