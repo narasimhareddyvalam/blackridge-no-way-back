@@ -17,7 +17,8 @@ reefer_hum: a row of refrigerated containers running: their compressors' 60 Hz h
 foghorn: a ship's horn far out over the harbour: a low diaphone note that drops into its grunt at
     the end, about 4.5 s, dulled by the distance.
 
-Loops cross-fade their last 0.25 s into their start, so they repeat without a click. The same
+Loops cross-fade their last 0.25 s into their start, so they repeat without a click (the rain at
+equal power, so its loudness doesn't dip at the join). The same
 every run (seeded noise). Usage, from the repository root:
     python3 -I source_assets/audio/life/synthesize.py
 """
@@ -43,14 +44,17 @@ def write(name, values):
         stream.writeframes(data.tobytes())
 
 
-def render(name, seconds, sample, loop=False):
+def render(name, seconds, sample, loop=False, power=False):
+    """`power`: the loop's cross-fade keeps its loudness (equal power), for noise, whose start
+    and continuation don't match; a linear one, for tones that do, would sag by 3 dB."""
     total = int(seconds * RATE)
     extra = int(FADE * RATE) if loop else 0
     values = [sample(i / RATE, i) for i in range(total + extra)]
     if loop:
         for i in range(extra):
             mix = i / extra
-            values[i] = values[i] * mix + values[total + i] * (1.0 - mix)
+            into, out = (math.sqrt(mix), math.sqrt(1.0 - mix)) if power else (mix, 1.0 - mix)
+            values[i] = values[i] * into + values[total + i] * out
         values = values[:total]
     write(name, values)
 
@@ -221,8 +225,8 @@ def foghorn(t, i):
 def main():
     OUTPUT.mkdir(parents=True, exist_ok=True)
     _talk_plan(10.0)
-    render("tin_roof_rain", 8.0, tin_roof_rain, True)
-    render("canopy_rain", 8.0, canopy_rain, True)
+    render("tin_roof_rain", 8.0, tin_roof_rain, True, True)
+    render("canopy_rain", 8.0, canopy_rain, True, True)
     render("station_radio", 12.0, station_radio, True)
     render("depot_radio", 10.0, depot_radio, True)
     render("reversing_beeper", 6.0, reversing_beeper)

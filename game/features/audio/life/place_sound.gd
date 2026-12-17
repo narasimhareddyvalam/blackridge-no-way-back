@@ -2,7 +2,9 @@ extends AudioStreamPlayer3D
 ## A place's sound (rework Plan E part 3; spec §9.4's "Life in it"): one of the places' loops or
 ## one-shots (`game/features/audio/life/`) on the Ambience bus, silent past `max_distance`. A loop
 ## plays from the start; a one-shot plays every `every` seconds (a range, drawn by its own seeded
-## draw), the first `first` seconds in. Paused with the game, as play is.
+## draw), the first `first` seconds in, and says so (`sounded`). Paused with the game, as play is.
+
+signal sounded
 
 const AUDIO := "res://features/audio/life/"
 
@@ -47,4 +49,5 @@ func _process(delta: float) -> void:
 	_wait -= delta
 	if _wait <= 0.0:
 		play()
+		sounded.emit()
 		_wait = _draw.randf_range(every.x, every.y)

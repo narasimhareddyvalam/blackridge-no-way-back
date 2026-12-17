@@ -76,6 +76,8 @@ const OFFICE_PLOT := Rect2(SITE_OFFICE.x - 5.0, SITE_OFFICE.z - 3.5, 10.0, 7.5)
 ## loud as on the shed's; the depot's radio by its docks, as the shed's; an unseen truck backing
 ## behind the depot, in bursts.
 const ROOF_RAIN_DB := -8.0
+## The office's roof rain is silent at the hill road's middle, 12.5 m off.
+const OFFICE_RAIN_REACH := 12.0
 const RADIO_DB := -16.0
 const BEEPER_DB := -14.0
 const DEPOT_RADIO := Vector3(-22.5, 1.5, 112.0)
@@ -699,7 +701,7 @@ func _site_office() -> void:
 		shell.set_surface_override_material(surface, _office_material(part))
 	_office_lights(office)
 	PlaceSound.place(self, "OfficeRoofRain", "tin_roof_rain", ROOF_RAIN_DB,
-		to_global(SITE_OFFICE + Vector3.UP * 3.1), 3.0, 30.0)
+		to_global(SITE_OFFICE + Vector3.UP * 3.1), 3.0, OFFICE_RAIN_REACH)
 	var sheet := office.get_node("RunSheet") as Node3D
 	run_sheet_at = office.transform * sheet.position
 	run_sheet_spot = office.transform * Vector3(sheet.position.x, 0.0,
