@@ -65,8 +65,8 @@ const ADRIAN_AT := Vector3(0.0, 0.0, -5.5)
 ## start), facing the gate; and its driver's door, in its own frame.
 const ADRIAN_SUV_FROM := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(930.0, 0.1, -138.0))
 const ADRIAN_SUV_GAP := 22.0
-const ADRIAN_SUV_STOP := Vector3(0.0, 0.0, -21.0)
-const SUV_DOOR := Vector3(-1.1, 0.0, -0.8)
+const ADRIAN_SUV_STOP := Vector3(0.0, 0.0, -15.0)
+const SUV_DOOR := Vector3(-1.5, 0.0, -0.8)
 const LEAD_PACE := 1.1
 ## The standoff (spec §6.4, task 12; §7: the game's one slow motion): game seconds from play coming
 ## back to Adrian's draw; the time scale from the draw, and for how many game seconds; and how
@@ -240,6 +240,7 @@ var adrian: Node3D
 var adrian_suv: Node3D
 var _adrian_follower: Node
 var _adrian_from := Vector3.ZERO
+var _adrian_out := true
 var _scene_clock := 0.0
 var _family_leaving := false
 var _family_destination := Vector3.ZERO
@@ -481,9 +482,10 @@ func _gate_scene() -> void:
 	beside.y = 0.0
 	if lily.visible:
 		lily.call("go_to", maya_at + beside.normalized() * 0.7 + Vector3(0.0, 0.0, 0.3), maya_at)
-	adrian.visible = true
-	adrian.call("place", adrian_from, ethan_at)
-	adrian.call("walk_to", adrian_at)
+	_adrian_out = not is_instance_valid(_adrian_follower)
+	adrian.visible = _adrian_out
+	if _adrian_out:
+		_step_out()
 	var look := adrian_at - maya_at
 	maya.rotation.y = atan2(look.x, look.z)
 	stand_ethan.emit(ethan_at, adrian_at)
@@ -496,11 +498,23 @@ func _gate_scene() -> void:
 	_update_objective()
 
 
+## Adrian out of his SUV's driver's door (or from where he walks in, with no SUV) and walking to
+## where he speaks.
+func _step_out() -> void:
+	adrian.visible = true
+	adrian.call("place", _adrian_from, _ethan_at)
+	adrian.call("walk_to", _adrian_at)
+
+
 ## The gate scene's clock: its lines, Adrian's talk, Ethan's rifle raised on him at RAISE_AT; at
 ## its end, played or skipped, the standoff (spec §6.4, task 12).
 func _run_gate_scene(delta: float) -> void:
 	_scene_clock += delta
 	_scene_started = _scene_started or bool(cutscene_playing.call())
+	if not _adrian_out and (not is_instance_valid(_adrian_follower)
+			or bool(_adrian_follower.get("stopped"))):
+		_adrian_out = true
+		_step_out()
 	if not _lines.is_empty():
 		_talk(delta)
 	_retreat_family(delta)
@@ -519,6 +533,9 @@ func _run_gate_scene(delta: float) -> void:
 ## stopped, Ethan's rifle on him, play back; no round is fired until Adrian draws.
 func _begin_standoff() -> void:
 	story = "standoff"
+	if is_instance_valid(_adrian_follower):
+		_adrian_follower.call("finish")
+	_adrian_out = true
 	_drop_lines()
 	lines_cleared.emit()
 	maya.global_position = _family_destination
@@ -827,8 +844,11 @@ func _maya_play(clip: String) -> void:
 func _on_ground(at: Vector3) -> Vector3:
 	if vehicle == null:
 		return at
+	var skip: Array[RID] = [vehicle.get_rid()]
+	if is_instance_valid(adrian_suv):
+		skip.append((adrian_suv as CollisionObject3D).get_rid())
 	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 120.0, at
-		+ Vector3.DOWN * 60.0, 1)
+		+ Vector3.DOWN * 60.0, 1, skip)
 	var hit := vehicle.get_world_3d().direct_space_state.intersect_ray(query)
 	return hit["position"] if not hit.is_empty() else at
 
