@@ -6,6 +6,10 @@ const RIPPLES = preload("art/wet_ground/ripple_data.png")
 const WALL = preload("industrial_wall.gdshader")
 const DepotDetail = preload("depot_detail.gd")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const MECHANIC = preload("res://features/characters/mechanic/mechanic.glb")
+const LOADER = preload("res://features/characters/loader/loader.glb")
+const DEPOT_VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
 const CONCRETE_COLOR = preload("art/concrete_albedo.png")
 const CONCRETE_NORMAL = preload("art/concrete_normal.png")
 const ASPHALT_COLOR = preload("art/asphalt_albedo.png")
@@ -81,6 +85,14 @@ const OFFICE_RAIN_REACH := 12.0
 const RADIO_DB := -16.0
 const BEEPER_DB := -14.0
 const DEPOT_RADIO := Vector3(-22.5, 1.5, 112.0)
+## The depot's key workers (rework Plan E part 4): a van backed to door 01 with the mechanic
+## crouched at its front wheel under his work lamp; the loading driver at door 02 checking his
+## paperwork. The van's body as the freight van's (an Iveco Daily, 5.99 x 2.01 x 2.6 m).
+const DEPOT_VAN_AT := Vector3(-45.0, 0.0, 109.1)
+const DEPOT_VAN_BOX := Vector3(2.01, 2.6, 5.99)
+const MECHANIC_AT := Vector3(-46.6, 0.0, 107.1)
+const WORK_LAMP := Vector3(-46.45, 0.0, 106.1)
+const LOADER_AT := Vector3(-28.6, 0.0, 111.3)
 const YARD_BEEPER := Vector3(-40.0, 1.5, 128.0)
 const SHEET_STAND := 0.7
 const OFFICE_TEXTURES := {
@@ -573,6 +585,7 @@ func _depot() -> void:
 		Vector3(-29, 6.8, 112.25), 60, Color("e3d5af"))
 	sign.rotation.y = PI
 	PlaceSound.place(self, "DepotRadio", "depot_radio", RADIO_DB, to_global(DEPOT_RADIO), 2.0, 30.0)
+	_depot_workers()
 	PlaceSound.place(self, "YardBeeper", "reversing_beeper", BEEPER_DB, to_global(YARD_BEEPER),
 		6.0, 45.0, Vector2(20.0, 40.0), 8.0, 4101)
 	for x in [-45, -30, -15]:
@@ -685,6 +698,44 @@ func _lumber_yard() -> void:
 		_metal)
 	_lamp_post(Vector3(yard.position.x + 6, 0, yard.end.y - 3), PI / 2)
 	_site_office()
+
+
+## The depot at night (spec §9.4: "a mechanic under a work light, another driver loading").
+func _depot_workers() -> void:
+	var van := DEPOT_VAN.instantiate() as Node3D
+	van.name = "DepotVan"
+	add_child(van)
+	van.global_transform = Transform3D(Basis.IDENTITY, to_global(DEPOT_VAN_AT))
+	var body := StaticBody3D.new()
+	body.name = "DepotVanBody"
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = DEPOT_VAN_BOX
+	shape.shape = box
+	shape.position = Vector3.UP * DEPOT_VAN_BOX.y / 2.0
+	body.add_child(shape)
+	van.add_child(body)
+	var mechanic := Worker.new()
+	mechanic.name = "Mechanic"
+	add_child(mechanic)
+	mechanic.setup(MECHANIC, Transform3D(Basis(Vector3.UP, PI / 2.0), to_global(MECHANIC_AT)),
+		[["CrouchIn", Vector2(25.0, 45.0)], ["CrouchOut", 0.0], ["Idle", Vector2(5.0, 9.0)]],
+		5102, true)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(0.9, 0.86, 0.7)
+	glow.emission_enabled = true
+	glow.emission = Color(1.0, 0.93, 0.8)
+	glow.emission_energy_multiplier = 3.0
+	var lamp := Build.box(self, to_global(WORK_LAMP + Vector3.UP * 0.18), Vector3(0.22, 0.16,
+		0.06), _metal)
+	lamp.name = "WorkLamp"
+	lamp.look_at(to_global(DEPOT_VAN_AT + Vector3(-1.0, 0.4, -2.0)), Vector3.UP)
+	Build.box(lamp, Vector3(0.0, 0.0, -0.031), Vector3(0.18, 0.12, 0.005), glow).name = "Lens"
+	var loader := Worker.new()
+	loader.name = "Loader"
+	add_child(loader)
+	loader.setup(LOADER, Transform3D(Basis(Vector3.UP, PI), to_global(LOADER_AT)), [["Check", 0.0],
+		["Idle", Vector2(6.0, 12.0)]], 5103, true)
 
 
 func _site_office() -> void:

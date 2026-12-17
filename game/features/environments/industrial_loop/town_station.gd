@@ -32,6 +32,13 @@ const PUMP = preload("art/town/gas_pump.glb")
 const PAYPHONE = preload("art/town/payphone.glb")
 const SEDAN = preload("art/town/sedan.glb")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const CUSTOMER = preload("res://features/characters/customer/customer.glb")
+## The man fuelling his car (rework Plan E part 4; spec §9.4): his sedan on the south island's
+## outer side at the first pump, off the lane between the islands that the van drives, he between
+## its filler and the pump.
+const FUELLING_CAR := Vector3(12.6, 0.0, 176.1)
+const CUSTOMER_AT := Vector3(13.5, 0.0, 177.6)
 const DEPOT_MODELS := "res://features/environments/depot_yard/polyhaven/models/%s/%s.gltf"
 const LOOP_MODELS := "res://features/environments/industrial_loop/polyhaven/models/%s/%s.gltf"
 const PLASTER := "res://features/environments/industrial_loop/polyhaven/textures/" \
@@ -112,6 +119,7 @@ func build(terrain: Node3D) -> void:
 	_shops()
 	_parking()
 	_sounds()
+	_fuelling()
 
 
 func _height(x: float, z: float) -> float:
@@ -121,6 +129,23 @@ func _height(x: float, z: float) -> float:
 ## The shop's radio inside the store, as loud as the shed's; rain on the canopy's deck, heard from
 ## under it (rework Plan E part 3; spec §9.4). Neither carries to the valley road's middle (the
 ## radio's 23.7 m off, the deck's 11.9 m), so neither swells up as the van drives past.
+## A customer fuelling his sedan at the first pump, on a wet night (spec §9.4's "a man fuelling").
+func _fuelling() -> void:
+	var ground := _height(FUELLING_CAR.x, FUELLING_CAR.z)
+	var car := SEDAN.instantiate() as Node3D
+	car.name = "FuellingCar"
+	add_child(car)
+	car.global_transform = Transform3D(Basis(Vector3.UP, -PI / 2.0), to_global(FUELLING_CAR
+		+ Vector3.UP * (ground + 0.02)))
+	var size := _extent(car)
+	_body(car, "FuellingCarBody", size["size"], size["centre"])
+	var man := Worker.new()
+	man.name = "Customer"
+	add_child(man)
+	man.setup(CUSTOMER, Transform3D(Basis(Vector3.UP, PI), to_global(CUSTOMER_AT + Vector3.UP
+		* (_height(CUSTOMER_AT.x, CUSTOMER_AT.z) + 0.02))), [["Idle", 0.0]], 5101, true)
+
+
 func _sounds() -> void:
 	var store := STORE.get_center()
 	PlaceSound.place(self, "StationRadio", "station_radio", -16.0, to_global(Vector3(store.x,

@@ -14,6 +14,10 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Fence = preload("res://features/environments/industrial_loop/chain_link_fence.gd")
 const CRANE = preload("art/harbour_crane/harbour_crane.glb")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const WATCHMAN = preload("res://features/characters/watchman/watchman.glb")
+const CHAIR = preload("res://features/environments/industrial_loop/art/booth/models/"
+	+ "draughtsman_chair/draughtsman_chair.glb")
 const TERMINAL := Rect2(840.0, 160.0, 160.0, 150.0)
 const QUAY_X := 1000.0
 const SLAB_TOP := -0.1
@@ -22,6 +26,12 @@ const GATE_WIDE := 7.0
 const ACCESS: Array[Vector3] = [Vector3(726.0, 0.0, 200.0), Vector3(840.0, 0.0, 200.0)]
 const GATEHOUSE := Vector3(835.5, 0.0, 192.5)
 const GATEHOUSE_SIZE := Vector3(2.6, 2.6, 2.4)
+## The gatehouse's walls, its window to the gate lane (east) and the night watchman seated at his
+## desk behind it (rework Plan E part 4; spec §9.4's "a watchman").
+const HUT_WALL := 0.12
+const HUT_WINDOW := Vector3(0.0, 1.1, 0.0)
+const HUT_WINDOW_SIZE := Vector2(1.4, 0.9)
+const WATCH_SEAT := Vector3(-0.35, 0.0, 0.0)
 ## Berth 2: the bay the van stops in, parallel to the quay's edge, and its painted name.
 const BERTH := Vector3(992.0, 0.0, 232.0)
 ## The reefers' row (rework Plan E part 3; spec §9.4): its middle, east of the south-east block,
@@ -265,9 +275,11 @@ func _fence() -> void:
 
 func _gatehouse(concrete: Material, metal: Material) -> void:
 	var cladding := Build.material(Color(0.32, 0.34, 0.33), 0.7)
-	var walls := Build.box(self, GATEHOUSE + Vector3.UP * GATEHOUSE_SIZE.y / 2.0, GATEHOUSE_SIZE,
-		cladding)
-	walls.name = "Gatehouse"
+	var hut := Node3D.new()
+	hut.name = "Gatehouse"
+	add_child(hut)
+	hut.global_position = to_global(GATEHOUSE)
+	_hut(hut, cladding, concrete, metal)
 	Build.box(self, GATEHOUSE + Vector3.UP * (GATEHOUSE_SIZE.y + 0.08),
 		GATEHOUSE_SIZE + Vector3(0.5, 0.16 - GATEHOUSE_SIZE.y, 0.5), metal).name = "GatehouseRoof"
 	var window := StandardMaterial3D.new()
@@ -275,8 +287,8 @@ func _gatehouse(concrete: Material, metal: Material) -> void:
 	window.emission_enabled = true
 	window.emission = Color(1.0, 0.86, 0.6)
 	window.emission_energy_multiplier = 1.2
-	Build.box(self, GATEHOUSE + Vector3(GATEHOUSE_SIZE.x / 2.0 + 0.01, 1.55, 0.0),
-		Vector3(0.02, 0.9, 1.4), window).name = "GatehouseWindow"
+	Build.box(hut, Vector3(-GATEHOUSE_SIZE.x / 2.0 + HUT_WALL + 0.01, GATEHOUSE_SIZE.y - 0.25,
+		0.0), Vector3(0.02, 0.3, 1.2), window).name = "GatehouseGlow"
 	var lamp := OmniLight3D.new()
 	lamp.light_color = Color(1.0, 0.86, 0.6)
 	lamp.light_energy = 0.35
@@ -289,6 +301,53 @@ func _gatehouse(concrete: Material, metal: Material) -> void:
 	collision.shape = shape
 	collision.position = GATEHOUSE + Vector3.UP * GATEHOUSE_SIZE.y / 2.0
 	_body.add_child(collision)
+
+
+## The gatehouse's shell (its floor, walls and ceiling, the east wall round its window and the
+## glass), its desk and chair, and the watchman seated facing the gate lane.
+func _hut(hut: Node3D, cladding: Material, concrete: Material, metal: Material) -> void:
+	var half := GATEHOUSE_SIZE / 2.0
+	var high := GATEHOUSE_SIZE.y
+	Build.box(hut, Vector3(0.0, 0.05, 0.0), Vector3(GATEHOUSE_SIZE.x, 0.1, GATEHOUSE_SIZE.z),
+		concrete)
+	Build.box(hut, Vector3(0.0, high - HUT_WALL / 2.0, 0.0), Vector3(GATEHOUSE_SIZE.x, HUT_WALL,
+		GATEHOUSE_SIZE.z), cladding)
+	Build.box(hut, Vector3(-half.x + HUT_WALL / 2.0, high / 2.0, 0.0), Vector3(HUT_WALL, high,
+		GATEHOUSE_SIZE.z), cladding)
+	for side in [-1.0, 1.0]:
+		Build.box(hut, Vector3(0.0, high / 2.0, side * (half.z - HUT_WALL / 2.0)),
+			Vector3(GATEHOUSE_SIZE.x, high, HUT_WALL), cladding)
+	var east := half.x - HUT_WALL / 2.0
+	var sill := HUT_WINDOW.y
+	var head := HUT_WINDOW.y + HUT_WINDOW_SIZE.y
+	Build.box(hut, Vector3(east, sill / 2.0, 0.0), Vector3(HUT_WALL, sill, GATEHOUSE_SIZE.z),
+		cladding)
+	Build.box(hut, Vector3(east, (head + high) / 2.0, 0.0), Vector3(HUT_WALL, high - head,
+		GATEHOUSE_SIZE.z), cladding)
+	var jamb := (GATEHOUSE_SIZE.z - HUT_WINDOW_SIZE.x) / 2.0
+	for side in [-1.0, 1.0]:
+		Build.box(hut, Vector3(east, (sill + head) / 2.0, side * (half.z - jamb / 2.0)),
+			Vector3(HUT_WALL, HUT_WINDOW_SIZE.y, jamb), cladding)
+	var glass := StandardMaterial3D.new()
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color = Color(0.55, 0.62, 0.62, 0.22)
+	glass.roughness = 0.05
+	glass.metallic_specular = 0.8
+	var pane := Build.box(hut, Vector3(east, (sill + head) / 2.0, 0.0), Vector3(0.012,
+		HUT_WINDOW_SIZE.y, HUT_WINDOW_SIZE.x), glass)
+	pane.name = "GatehouseGlass"
+	pane.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	Build.box(hut, Vector3(half.x - HUT_WALL - 0.3, 0.78, 0.0), Vector3(0.6, 0.04, 1.3), metal)
+	var chair := CHAIR.instantiate() as Node3D
+	chair.name = "WatchChair"
+	hut.add_child(chair)
+	chair.position = WATCH_SEAT + Vector3(-0.06, 0.1, 0.0)
+	chair.rotation.y = PI / 2.0
+	var watchman := Worker.new()
+	watchman.name = "Watchman"
+	hut.add_child(watchman)
+	watchman.setup(WATCHMAN, Transform3D(Basis(Vector3.UP, PI / 2.0), hut.to_global(WATCH_SEAT
+		+ Vector3.UP * 0.1)), [["SitIdle", 0.0]], 5104)
 
 
 func _containers(yard: Node3D) -> void:
