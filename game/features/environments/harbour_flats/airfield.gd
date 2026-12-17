@@ -28,6 +28,9 @@ const WHINE = preload("res://features/audio/intercept/prop_whine.wav")
 ## The PC-12's propeller at its nose (its local -z, the model has none of its own: a disc, 2.67 m
 ## across, as a turning propeller shows at night), how long it takes to turn up, where its whine
 ## loops from once it has (Mission 4's decoy, rework Plan C part 4).
+## The propeller's hub, given (as the nav lights and the beacon are) in the parts' frame, whose -z
+## runs to the nose: `_frame`, a quarter turn under the plane, whose model's fuselage runs along
+## its own -x.
 const PROP_AT := Vector3(0.0, 2.0, -7.15)
 const PROP_RADIUS := 1.335
 const SPIN_UP := 6.0
@@ -89,6 +92,7 @@ var office_door := Vector3.ZERO
 var office_door_width := OFFICE_DOOR
 var plane: Node3D
 var pilot: Node3D
+var _frame: Node3D
 var fence_runs: Array = []
 var gate := GATE
 var service_gate := SERVICE_GATE
@@ -407,8 +411,12 @@ func _plane() -> void:
 	plane.add_child(pilot)
 	pilot.call("setup", PILOT, plane.global_transform * PILOT_SEAT, [["SitIdle", 0.0]], 5105)
 	pilot.visible = false
+	_frame = Node3D.new()
+	_frame.name = "PartsFrame"
+	plane.add_child(_frame)
+	_frame.rotation.y = PI / 2.0
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(1.7, 2.3, 13.0)
+	shape.size = Vector3(13.0, 2.3, 1.7)
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
 	collision.transform = PLANE_AT.translated(Vector3.UP * 1.3)
@@ -419,12 +427,12 @@ func _plane() -> void:
 		nav.light_color = lamp[1]
 		nav.light_energy = 0.6
 		nav.omni_range = 3.0
-		plane.add_child(nav)
+		_frame.add_child(nav)
 		nav.position = lamp[0]
 	_beacon = OmniLight3D.new()
 	_beacon.light_color = Color(1.0, 0.08, 0.05)
 	_beacon.omni_range = 9.0
-	plane.add_child(_beacon)
+	_frame.add_child(_beacon)
 	_beacon.position = Vector3(0.0, 4.4, 5.8)
 	_propeller()
 
@@ -445,7 +453,7 @@ func _propeller() -> void:
 	_prop.mesh = disc
 	_prop.material_override = _prop_haze
 	_prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	plane.add_child(_prop)
+	_frame.add_child(_prop)
 	_prop.position = PROP_AT
 	_prop.rotation.x = PI / 2.0
 	_prop.visible = false
@@ -457,7 +465,7 @@ func _propeller() -> void:
 	_whine.stream = looped
 	_whine.unit_size = 18.0
 	_whine.max_distance = 600.0
-	plane.add_child(_whine)
+	_frame.add_child(_whine)
 	_whine.position = PROP_AT
 
 
