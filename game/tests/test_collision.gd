@@ -215,6 +215,8 @@ func _check_step_out(pedestrian: Node3D, crossing: Node3D) -> void:
 		"The music cuts out")
 
 
+## After the hit. Ethan's sight is read once the van has stood 3 s in its own place: the shelter
+## camera's footage shows it back up the road first (re-pinned for rework Plan E part 6, C79).
 func _check_aftermath(pedestrian: Node3D, oncoming: Node3D) -> void:
 	if is_instance_valid(oncoming):
 		var from_him: Vector3 = oncoming.global_position - pedestrian.call("hips_position")
@@ -237,6 +239,7 @@ func _check_aftermath(pedestrian: Node3D, oncoming: Node3D) -> void:
 	var hips := Vector3.ZERO
 	var clear := -INF
 	var held_for := 0.0
+	var steady_for := 0.0
 	var crept := 0.0
 	var rock := 0.0
 	var sample := {}
@@ -263,7 +266,11 @@ func _check_aftermath(pedestrian: Node3D, oncoming: Node3D) -> void:
 				held_for += 1.0 / 60.0
 			if held_for > 0.0:
 				crept = maxf(crept, absf(float(_van.get("speed"))))
-			if held_for >= 3.0 and sample.is_empty():
+			if bool(_van.get("replaying")):
+				steady_for = 0.0
+			elif absf(float(_van.get("speed"))) < 0.05:
+				steady_for += 1.0 / 60.0
+			if steady_for >= 3.0 and sample.is_empty():
 				sample = _sight_sample(bones)
 				_hold("accelerate", false)
 	_check(rested_at > 0.0 and rested_at < 10.0,
