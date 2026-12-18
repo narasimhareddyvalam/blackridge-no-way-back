@@ -6,8 +6,9 @@ docs/AUDIO.md), then made ready for the game with ffmpeg: mono, 16-bit, 44.1 kHz
 leading silence trimmed, its tail faded; a loop's end crossfaded into its start so it loops without
 a seam (a steady loop cut from its clip's steady middle, the join an equal-power cross-fade, so it
 neither sags nor swells); each brought to a set peak. Files keep the names the game already plays,
-so nothing in the game changes; the synthesised placeholders are replaced. Each sound as ElevenLabs gave it is kept in
-source_assets/audio/elevenlabs/ (docs/AUDIO.md: preserve the generated original).
+so nothing in the game changes; the synthesised placeholders are replaced. Each sound as ElevenLabs
+gave it is kept in source_assets/audio/elevenlabs/ (docs/AUDIO.md: preserve the generated
+original), outside Git.
 
 The key is read from ~/.elevenlabs_key (never printed, never in the repository). Generation spends
 the author's ElevenLabs credits: about 40 sounds. Run from the repository root:

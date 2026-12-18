@@ -61,3 +61,6 @@ __pycache__/
 # (the handout: no MP4s or files over 25 MB in GitHub). The six once tracked were untracked (#414).
 /captures/**/*.avi
 /captures/**/*.mp4
+
+# Generated audio originals: kept outside Git (the final project keeps MP3 files out of GitHub)
+/source_assets/audio/elevenlabs/*.mp3

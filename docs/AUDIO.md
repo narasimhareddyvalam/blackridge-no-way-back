@@ -216,7 +216,8 @@ The prompts (files under `game/features/audio/`):
 | `step_wood_3` | `foley/step_wood_3.wav` | 0.6 | once | One footstep of a work boot on a wooden porch deck, a hollow knock |
 
 It reads the key from `~/.elevenlabs_key` (never printed, never in the repository). It keeps each
-sound as generated in `source_assets/audio/elevenlabs/`. It readies each one with ffmpeg: mono
+sound as generated in `source_assets/audio/elevenlabs/`, outside Git: the final project keeps MP3
+files out of GitHub, so `.gitignore` leaves them on the author's disk only. It readies each one with ffmpeg: mono
 44.1 kHz WAV, one-shots trimmed and faded, loops crossfaded end into start (the steady ones as
 below), peaks at -3 dBFS.
 
