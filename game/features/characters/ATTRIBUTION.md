@@ -124,6 +124,32 @@ job) on 2026-11-16, at the author's request:
   plate by two-bone IK and his head turned the way he backs (`forklift_truck.gd`,
   `look_travel.gd`).
 
+## The compound's booth guard
+
+`compound_guard/compound_guard.glb`, with the textures Godot extracts next to it, is made from the
+Microsoft Rocketbox avatar library (Mission 2's step 5, part A, added on 2026-11-18;
+`docs/PHASE_BRIEF.md`, "The guard"):
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox: the avatar
+  `Assets/Avatars/Professions/Security_Female_01` and the animation
+  `Assets/Animations/all_animations_max_motextr_static/f_sit_chair_breathe_01.max.fbx`
+  (`source_assets/rocketbox/README.md`).
+- **Licence:** MIT, copyright (c) 2020 Microsoft (`source_assets/rocketbox/LICENSE.md`); the
+  in-game credits name her and carry the notice.
+
+### Changes
+
+Claude Code converted her with `tools/art/convert_rocketbox.py` (its `compound_guard` job):
+
+- **The clip:** the seated breathing idle baked onto her bone by bone, named `SitIdle-loop`.
+- **Her pistol:** left out, its faces cut in the converter, as Mission 2 has no guns (C51).
+- **Materials and textures:** one roughness per part (head 0.56, uniform 0.72, hat 0.6);
+  textures halved to 1024 pixels as WebP; turned to face the model's front.
+- **In the game:** seated in the warehouse compound's gate booth (`compound.gd`), a stand-in (D6).
+
+The entry was added on 2026-12-18, when `ASSETS.md` was written: she had been credited in the
+game's credits and in `docs/PHASE_BRIEF.md`, but not here.
+
 ## The compound's patrol guards (Mission 2's step 6, #358)
 
 - **Model:** "Security Guard - Rigged 3D Model" by qsardor57913,

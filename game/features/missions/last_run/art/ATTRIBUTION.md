@@ -70,3 +70,12 @@ From Poly Haven, released CC0 (https://polyhaven.com), at their 1k textures:
 
 The cars are the game's own (the town's sedan, repainted, and the black SUVs' model); the fences,
 sidewalks, drives and wires are built in `home_dressing.gd`; the trees are the epilogue's own kinds.
+
+## The afternoon sky (rework Plan G, C81)
+
+- `sky/lonely_road_afternoon_puresky_2k.hdr`: "Lonely Road Afternoon (Pure Sky)" from Poly Haven,
+  https://polyhaven.com/a/lonely_road_afternoon_puresky, photographed by Dimitrios Savva and
+  processed by Jarod Guest (per the Poly Haven API), released CC0 (https://polyhaven.com/license),
+  at 2k, used as downloaded. Added on 2026-12-17 (`e75735a`); `epilogue.gd` turns it so its low sun
+  stands front-left of the house. This entry was added on 2026-12-18, when `ASSETS.md` was
+  written; the game's credits already named the sky.
