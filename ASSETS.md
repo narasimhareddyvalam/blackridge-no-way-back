@@ -44,8 +44,8 @@ In words:
   author by hand); 30 of the 70 sounds, synthesized in code; the family house and its neighbours,
   the barn and silo, the containers, the racking, the shed's fit-out, the site office, the street
   lights, the red alders and the van's hinges; every sign, label, container marking, number plate,
-  headlight pattern and particle texture; three animation clips keyed by script; and everything
-  that moves without a clip.
+  headlight pattern and particle texture; three animation clips keyed by script; everything
+  that moves without a clip; and the parts 60 scripts build in code as the game runs (section 12).
 - **Generated:** 40 sounds (ElevenLabs).
 - **Downloaded and changed:** every character and its motion-captured animations (Adobe Mixamo,
   Microsoft Rocketbox, Sketchfab), the van (an Iveco Daily from Sketchfab), the other vehicles, the
@@ -342,3 +342,73 @@ avatars and clips (`source_assets/rocketbox/`), the Mixamo characters and clips
 downloads are not in the game: a traffic cone (MaX3Dd, CC BY 4.0), and the
 ending's first house ("Suburban House V2" by strielecki, CC BY 4.0), replaced on 2026-12-17 by the
 house built for the game and removed on 2026-12-18.
+
+## 12. Parts the game's scripts build
+
+These parts are not files. The scripts below build them in code when the game runs, so they are
+listed here and not counted in the summary. All are made for this game.
+`tools/tests/check_assets.py` checks that each script exists and builds meshes. Where a script only
+places downloaded models, its row says so.
+
+| Script | What it builds | Origin |
+| --- | --- | --- |
+| `characters/dock_worker/dock_worker.gd` | The dock worker's clipboard and sheet, pen, barcode scanner and bolt seal | Made |
+| `characters/patrol_guard/patrol_guard.gd` | Each patrol guard's torch and its beam | Made |
+| `environments/depot_yard/depot_yard.gd` | The first depot: its ground, building blocks, docks, wall lamps, boundary and stacked boxes | Made |
+| `environments/harbour_flats/airfield.gd` | The runway with its lights and numbers, the taxiway, apron floods, the hangar and its office | Made |
+| `environments/harbour_flats/back_lots.gd` | The back lane, its gate posts and leaves, privacy screens and parked trailers | Made |
+| `environments/harbour_flats/harbour_flats.gd` | The flats' land, quay walls and kerbs, the sea, the rim's embankment, the mouth's pile beacons | Made |
+| `environments/harbour_flats/port_line.gd` | The port rail line's rails, sleepers and ballast; the level crossing's arms, lights and crossbucks | Made |
+| `environments/harbour_flats/roadworks.gd` | The culvert works: jersey barriers, drums, road plates, work signs, arrow board, barrier lamps | Made |
+| `environments/harbour_flats/rotating_beacon.gd` | The airfield's rotating beacon: its turning head and lenses | Made |
+| `environments/harbour_flats/waterfront.gd` | The terminal's slab, access road, gatehouse, light masts, reefer units, bollards, fenders, berth lines | Made |
+| `environments/industrial_loop/bus_stop.gd` | The bus shelter, its pull-off and footpath, and the solar camera over the crossing | Made |
+| `environments/industrial_loop/chain_link_fence.gd` | Every chain-link fence: posts, mesh, barbed-wire arms and strands | Made |
+| `environments/industrial_loop/compound.gd` | The warehouse compound's paving, booth island, bollards, gate, flood poles and stop lines | Made |
+| `environments/industrial_loop/conifer_builder.gd` | The code-built Douglas firs: trunks with bark and branch cards | Made |
+| `environments/industrial_loop/container_yard.gd` | The container yard's paving, high masts and floods, gate, keypad, top loader and bay lines | Made |
+| `environments/industrial_loop/depot_detail.gd` | The first depot's dock doors: rubber seals, steel guides, bumpers, number plates and slats | Made |
+| `environments/industrial_loop/depot_ground.gd` | The bigger depot's platform cut into the hill and the walls that hold the cut | Made |
+| `environments/industrial_loop/dock_access.gd` | The transfer shed's dock stair with its rails and nosings, and its side door | Made |
+| `environments/industrial_loop/dock_dressing.gd` | Each dock door's number placards, plates and hi-vis bands | Made |
+| `environments/industrial_loop/dock_lift.gd` | Bay 9's scissor dock lift: platform, bridge lip, edge stripes and pendant control | Made |
+| `environments/industrial_loop/dock_staging.gd` | The staged loads: cartons, stretch wrap, empty pallets, floor bay tape and labels | Made |
+| `environments/industrial_loop/forest_floor.gd` | Places the downloaded ground plants in instanced batches (the plants themselves are downloads) | Made |
+| `environments/industrial_loop/ghat_dressing.gd` | The valley road's roadside: delineators, barriers, the convex mirror and a landslide's debris | Made |
+| `environments/industrial_loop/guard_booth.gd` | The gatehouse booths: walls, door, counter, ceiling light, CCTV mast and downpipes | Made |
+| `environments/industrial_loop/hill_terrain.gd` | The terrain's road cuts through high ground | Made |
+| `environments/industrial_loop/industrial_loop.gd` | The loop's ground and roads, lamp posts, town windows, the lumber yard and street furniture | Made |
+| `environments/industrial_loop/office_block.gd` | Mission 2's office block: fire doors, fire escape, rails, key cabinet, coffee machine, exit signs | Made |
+| `environments/industrial_loop/pallet_jack.gd` | The pallet jack's ratchet and hook in Ethan's hands | Made |
+| `environments/industrial_loop/racking.gd` | The pallet racking's floor stripes, end guards and roof liner | Made |
+| `environments/industrial_loop/roadside_forest.gd` | Places the downloaded roadside trees in instanced batches, with saplings and stand-ins | Made |
+| `environments/industrial_loop/roadside_grass.gd` | The verges' grass blades, built and scattered in instanced batches | Made |
+| `environments/industrial_loop/shed_fitout.gd` | The shed's unit heaters with their flues and gas drops, and the fit-out overhead | Made |
+| `environments/industrial_loop/shed_kit.gd` | The shed's safety kit: signs on rods, charging marks, the exit stair and its rails | Made |
+| `environments/industrial_loop/shed_sounds.gd` | The desk radio the shed's music plays from | Made |
+| `environments/industrial_loop/sliding_gate.gd` | Every cantilever sliding gate: leaf, rails, rollers, posts, motor and warning lamp | Made |
+| `environments/industrial_loop/town_station.gd` | The gas station and main street: canopy, forecourt, store front, price sign, benches, bins | Made |
+| `environments/industrial_loop/transfer_building.gd` | The transfer shed's building: gables, dock doors and floor, dock lights, downpipes | Made |
+| `environments/industrial_loop/transfer_shed.gd` | The shed's way in: spur road, kerbs, barrier arm, bollards, fence and stop line | Made |
+| `environments/industrial_loop/transfer_yard.gd` | The bigger depot's yard: kerbs, bay numbers, wheel chocks, walkway rails and signs | Made |
+| `environments/industrial_loop/warehouse.gd` | The compound's tilt-up warehouses: walls, dock doors, bumpers, lights and downpipes | Made |
+| `environments/industrial_loop/yard_vehicles.gd` | The wheel chocks under the yard's parked vehicles | Made |
+| `missions/last_run/epilogue.gd` | The ending's worn concrete, lawns and slabs | Made |
+| `missions/last_run/epilogue_drive.gd` | The drive's fence posts and wires along the road | Made |
+| `missions/last_run/home_dressing.gd` | The home's street: sidewalks, drives, lawns, fences and power line wires | Made |
+| `missions/last_run/lawn_grass.gd` | The lawns' mowed grass blades, in instanced batches | Made |
+| `missions/last_run/office_scene.gd` | The hangar office: desk, chair, desk lamp, backpack and door leaf | Made |
+| `missions/last_run/road/road_life.gd` | The drive's ground, fields, hay bales, signs, pennants and hills | Made |
+| `missions/night_freight/crossing_cleanup.gd` | The tarp Adrian's men cover the struck man with | Made |
+| `missions/the_wrong_cargo/window_scene.gd` | The opened pallet seen through the window: case sides, lid planks, foam, cut wrap, coffee cup | Made |
+| `ui/ai_debug/ai_debug_view.gd` | The F3 debug view's sight cones and lines | Made |
+| `ui/driving_hud/mission_map.gd` | The 3D mission map's ground and picture | Made |
+| `vehicles/forklift/forklift_truck.gd` | The forklift's blue warning spot and steering knob | Made |
+| `vehicles/freight_train/freight_train.gd` | The train's headlights, ditch lights, number boards and radiator fans | Made |
+| `vehicles/freight_van/mirror_glass.gd` | The van mirrors' glass, cut to the model's mirror heads | Made |
+| `vehicles/freight_van/van_hold.gd` | The van's hold: floor, side walls, bulkhead, roof and wheel arches | Made |
+| `vehicles/freight_van/van_presentation.gd` | The van's glass, mirrors, cabin lamp, bolt seal, moon roof and rain stops | Made |
+| `vehicles/freight_van/wiper.gd` | The wiper arms and blades | Made |
+| `vehicles/oncoming_van/oncoming_van.gd` | The oncoming van's number plates and headlight beams | Made |
+| `vehicles/scripted_suv/scripted_suv.gd` | The black SUVs' lamp lenses | Made |
+| `game/shared/components/mesh_builder.gd` | The shared helper that builds the boxes and cylinders the scripts above use | Made |

@@ -12,7 +12,10 @@ This check:
 - gives each the origin of the row that names it most closely: the file, its model, or the
   deepest folder holding it;
 - fails on an asset no row covers, a row whose path does not exist, a path given two origins,
-  and a number in ASSETS.md's summary table that differs from the count.
+  and a number in ASSETS.md's summary table that differs from the count;
+- fails on a row naming a script (.gd) that builds no meshes: its source must construct a mesh
+  (a MeshInstance3D, MultiMesh, ArrayMesh, SurfaceTool or primitive mesh made with .new(), or the
+  shared builder's Build.box or Build.cylinder), so a script listed as building parts does.
 
 Usage, from the repository root: python3 -I tools/tests/check_assets.py
 """
@@ -36,6 +39,9 @@ KINDS = {
 MODEL_DATA = ('.bin',)
 CLIPS = 'game/animations/'
 TICKED = re.compile(r'`([^`]+)`')
+BUILDS = re.compile(r'(MeshInstance3D|MultiMeshInstance3D|MultiMesh|ArrayMesh|SurfaceTool'
+                    r'|ImmediateMesh|BoxMesh|CylinderMesh|PlaneMesh|QuadMesh|SphereMesh|PrismMesh'
+                    r'|CapsuleMesh|TorusMesh|TextMesh)\.new\(|Build\.(box|cylinder)\(')
 failures = []
 
 
@@ -125,6 +131,9 @@ for number, paths, origin in rows:
         exists = path in files if not path.endswith('/') else any(
             item.startswith(path) for item in files)
         check(exists, f'ASSETS.md:{number}: {path} does not exist')
+        if exists and path.endswith('.gd'):
+            check(BUILDS.search((ROOT / path).read_text(encoding='utf-8')) is not None,
+                  f'ASSETS.md:{number}: {path} builds no meshes')
         if path in given and origin:
             check(given[path] == origin,
                   f'ASSETS.md:{number}: {path} is "{origin}" here and "{given[path]}" before')
