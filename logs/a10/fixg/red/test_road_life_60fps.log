@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: L1: the road's farms and things, by kind { "Farmhouse": 2, "Drive": 2, "Mailbox": 2, "Barn": 2, "Silo": 1, "Bale": 26, "Field": 4, "Sign": 5, "Hills": 1 }; short []; off the ground []; on the road []; signs or mailboxes too far from it []
+PASS: L2: 6 places kept clear, 229 tall things along the road, inside one []
+FAIL: L6: waiting 15 s on the town street (the van at x -4), 2 cars came the other way
+FAIL: L7: 256 things standing beside the street and the road, each beyond the van's reach (6.6 m from the middle); within it ["Mailbox1 (-7) 4.54", "Hydrant1 (12) 4.49", "Pole1 (-38) 4.45", "Pole2 (6) 4.45", "Pole3 (50) 4.45", "Tree4 (-24) 4.47", "Tree5 (-36) 4.47", "Tree6 (-14) 4.47", "Tree7 (33) 4.47", "Mailbox1 (262) 5.74", "Mailbox2 (473) 5.74", "Sign1 (80) 5.99", "Sign2 (200) 5.99", "Sign3 (330) 5.55", "Sign4 (640) 5.99", "Sign5 (466) 6.38", "Home (94) 4.45", "@Node3D@580 (138) 4.45", "@Node3D@584 (182) 4.45", "@Node3D@588 (226) 4.45", "@Node3D@592 (270) 4.45", "@Node3D@596 (314) 4.45", "@Node3D@600 (358) 4.45", "@Node3D@604 (402) 4.45", "@Node3D@608 (446) 4.45", "@Node3D@612 (490) 4.45", "@Node3D@616 (534) 4.45", "@Node3D@620 (578) 4.45", "@Node3D@624 (622) 4.45", "@Node3D@628 (666) 4.45"]
+FAIL: L7: driven at the watcher's sedan the van stopped short of it (touched true; 4.0 m between their middles)
+FAIL: L3: a car met the van in its lane and stopped true, 11.4 m ahead of it (gap 6.0 m wanted); the van held short of it under W true; S backed it 0.0 m; steered back into its lane the way cleared and the car went on false (99.0 s)
+FAIL: L5: head on at 16 m/s against a car at its cruise, they never overlapped (deepest -2.20 m)
+FAIL: L4: 3 vehicles passed the van the other way ["Car9", "Car10", "Car11"]; out of their lane []; at odd speeds []; unheard []; touching the van []; the drive's world listens in 3D true; their engines loop false and carry as far as they come from false
+PASS: L6: no car ran through a parked car along the drive ([])
+ROAD LIFE RESULT: 3/9 passed; 6 failed
+WARNING: 4 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 2 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

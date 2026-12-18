@@ -14,7 +14,11 @@ extends SceneTree
 ##    (the low-pass rises with it) and shut again closes it out.
 ## S5 out of the van with its engine running, the engine is heard from the van itself (a 3D sound at
 ##    its engine, the cab's own engine sound silent), falling off with distance: 30 m off it is at
-##    least 15 dB below what it is 3 m off.
+##    least 15 dB below what it is 3 m off; the door shuts behind him with its clunk.
+## S6 crouched, his steps still sound, softer (the final review: crouch-walking was silent).
+## S7 back at the title the rain is the open rain again, even from inside the van.
+## (S2 also wants his steps even, as a walk's are, and the feet taking turns through the stride,
+## its first step out of a stand and its last into one aside: the final review heard them limp.)
 
 const NEAR_DOOR := Vector3(-3.4, 0.0, 0.6)
 const WALK_FACING := Vector3(1.0, 0.0, -0.37)
@@ -123,9 +127,15 @@ func _check_steps() -> void:
 	var surfaces: Array = (feet.get("surfaces") as Array).slice(before)
 	var alternate := true
 	var hurried := 99.0
+	var gaps: Array[float] = []
 	for index in range(1, sides.size()):
-		alternate = alternate and int(sides[index]) != int(sides[index - 1])
+		if index > 1 and index < sides.size() - 1:
+			alternate = alternate and int(sides[index]) != int(sides[index - 1])
 		hurried = minf(hurried, float(times[index]) - float(times[index - 1]))
+		gaps.append(float(times[index]) - float(times[index - 1]))
+	var steady := gaps.slice(1, gaps.size() - 1)
+	steady.sort()
+	var even: bool = not steady.is_empty() and float(steady[0]) > float(steady[-1]) * 0.7
 	var wet := surfaces.all(func(surface: String) -> bool: return surface == "wet")
 	var under_roof := String(feet.call("surface_under", Vector3.ZERO, null, 1.0))
 	var on_van := String(feet.call("surface_under", _van.global_position, _van, 0.0))
@@ -133,11 +143,28 @@ func _check_steps() -> void:
 	marked.set_meta("surface", "gravel")
 	var own := String(feet.call("surface_under", Vector3.ZERO, marked, 0.0))
 	marked.free()
-	_check(steps >= 5 and steps <= 9 and alternate and hurried > 0.25 and wet
+	_check(steps >= 5 and steps <= 9 and alternate and hurried > 0.25 and even and wet
 		and under_roof == "concrete" and on_van == "metal" and own == "gravel", ("S2: walking 3 s "
-		+ "he stepped %d times, feet taking turns %s, never two within %.2f s; out in the rain on "
-		+ "%s; under a roof %s, on the van %s, on marked ground %s") % [steps, alternate, hurried,
-		surfaces, under_roof, on_van, own])
+		+ "he stepped %d times, feet taking turns %s, never two within %.2f s, evenly %s (%s); out "
+		+ "in the rain on %s; under a roof %s, on the van %s, on marked ground %s") % [steps,
+		alternate, hurried, even, steady, surfaces, under_roof, on_van, own])
+	var before_low := int(feet.get("steps"))
+	Input.action_press("crouch")
+	await _seconds(0.6)
+	_driver.call("look_toward", along)
+	Input.action_press("accelerate")
+	for frame in range(150):
+		_driver.call("look_toward", -along)
+		await physics_frame
+	Input.action_release("accelerate")
+	var low_steps := int(feet.get("steps")) - before_low
+	var last_side := int((feet.get("feet") as Array).back()) if low_steps > 0 else 0
+	var player := feet.get_node_or_null("Step%d" % last_side) as AudioStreamPlayer3D
+	var softer := player != null and player.volume_db < float(feet.get("LOUDNESS")) - 2.0
+	Input.action_release("crouch")
+	await _seconds(0.8)
+	_check(low_steps >= 2 and softer, ("S6: crouched, 2.5 s of walking gave %d steps, the last %.1f dB "
+		+ "(softer %s)") % [low_steps, player.volume_db if player != null else 0.0, softer])
 
 
 func _check_boarding() -> void:
@@ -171,6 +198,7 @@ func _check_boarding() -> void:
 
 func _check_in_cab() -> void:
 	var pulls := _played("handbrake")
+	var opens := _played("cab_door_open")
 	Input.action_press("handbrake")
 	await _seconds(0.3)
 	Input.action_release("handbrake")
@@ -179,7 +207,7 @@ func _check_in_cab() -> void:
 	_van.driver_door = 0.8
 	await _seconds(0.6)
 	var open_cut := _cutoff()
-	var opened := _played("cab_door_open")
+	var opened := _played("cab_door_open") - opens
 	_van.driver_door = 0.0
 	await _seconds(0.6)
 	var closed_cut := _cutoff()
@@ -192,6 +220,7 @@ func _check_in_cab() -> void:
 func _check_engine_outside() -> void:
 	if not _van.engine_on:
 		_van.call("start_engine")
+	var clunks := _played("cab_door_shut")
 	await _tap("interact")
 	var waited := 0.0
 	while (_van.occupied or bool(_app.get("_boarding"))) and waited < 9.0:
@@ -202,10 +231,26 @@ func _check_engine_outside() -> void:
 	var on_van := outside != null and outside.get_parent() == _van and outside.playing
 	var near := _heard(outside, 3.0)
 	var far := _heard(outside, 30.0)
+	var shut_behind := _played("cab_door_shut") - clunks
 	_check(not _van.occupied and _van.engine_on and on_van and _db("_engine") <= -60.0
-		and outside.volume_db > -30.0 and near - far >= 15.0, ("S5: out of the van, its engine "
-		+ "running %s, heard from the van %s (the cab's own %.0f dB); 3 m off %.1f dB, 30 m off "
-		+ "%.1f dB") % [_van.engine_on, on_van, _db("_engine"), near, far])
+		and outside.volume_db > -30.0 and near - far >= 15.0 and shut_behind == 1, ("S5: out of "
+		+ "the van, its engine running %s, heard from the van %s (the cab's own %.0f dB); 3 m off "
+		+ "%.1f dB, 30 m off %.1f dB; the door's clunk behind him %d") % [_van.engine_on, on_van,
+		_db("_engine"), near, far, shut_behind])
+	await _check_title_rain()
+
+
+func _check_title_rain() -> void:
+	_van.driver_door = 0.0
+	_van.occupied = true
+	await _seconds(0.5)
+	var inside := _cutoff()
+	_audio.call("title_ambience", true)
+	await _seconds(0.5)
+	var at_title := _cutoff()
+	_audio.call("title_ambience", false)
+	_check(inside <= SHUT_CUTOFF and at_title >= OPEN_CUTOFF, ("S7: in the cab the rain muffled "
+		+ "to %.0f Hz; at the title it is open again, %.0f Hz") % [inside, at_title])
 
 
 ## What a 3D sound's own level and fall-off give at `distance` (Godot's inverse distance model).
@@ -244,7 +289,7 @@ func _timeout() -> void:
 
 
 func _finish() -> void:
-	for action in ["accelerate", "handbrake"]:
+	for action in ["accelerate", "handbrake", "crouch"]:
 		Input.action_release(action)
 	DirAccess.remove_absolute(_scratch)
 	print("SOUND STATES RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,

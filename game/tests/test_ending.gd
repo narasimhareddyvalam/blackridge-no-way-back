@@ -10,6 +10,8 @@ extends SceneTree
 ## held; the black sedan across the street, the
 ## man photographing the house; the phone's four messages word for word; he drives away; absolute
 ## black held two beats; only then BLACKRIDGE: NO WAY BACK; then the title screen.
+## E6 (the final review): Esc during the drive brings the pause menu up over the epilogue's own
+## world, and Esc again goes back to the drive.
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=4\n"
 const FAMILY := "This time, it's not about looking after you. It's about being a family."
@@ -144,12 +146,16 @@ func _check_home() -> void:
 	var title_at := -1.0
 	var title_before_black := false
 	var clock := 0.0
+	var paused_checked := false
 	while is_instance_valid(epilogue) and bool(epilogue.get("playing")) and clock < 140.0:
 		await physics_frame
 		clock += 1.0 / 60.0
 		if not is_instance_valid(epilogue):
 			break
 		var driving := epilogue.get("road_drive") != null
+		if driving and not paused_checked:
+			paused_checked = true
+			await _check_pause(epilogue)
 		if driving != Input.is_action_pressed("accelerate"):
 			if driving:
 				Input.action_press("accelerate")
@@ -183,6 +189,27 @@ func _check_home() -> void:
 		and titled and not AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience")),
 		("E5: absolute black at %.1f s, the title %.1f s after it and never before, then the title "
 		+ "screen (%s), the sound back") % [black_at, title_at - black_at, titled])
+
+
+func _check_pause(epilogue: Node) -> void:
+	await _frames(20)
+	await _press("pause")
+	await _frames(10)
+	var paused := paused_tree()
+	var menu := _hud.get("menu") as Control
+	var layer := (epilogue.get("_layer") as CanvasLayer).layer
+	var over := _hud.layer > layer and menu != null and menu.is_visible_in_tree() \
+		and bool(_hud.get("menu_visible"))
+	await _press("pause")
+	await _frames(10)
+	var back := not paused_tree() and epilogue.get("road_drive") != null
+	_check(paused and over and back, ("E6: Esc during the drive paused it %s with the menu over the "
+		+ "epilogue %s (the menu's layer %d, the epilogue's %d); Esc again, back to the drive %s")
+		% [paused, over, _hud.layer, layer, back])
+
+
+func paused_tree() -> bool:
+	return paused
 
 
 func _press(action: String) -> void:

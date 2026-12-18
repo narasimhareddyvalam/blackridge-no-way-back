@@ -11,12 +11,20 @@ extends SceneTree
 ## D3 B shows the view from the driver's seat, Ethan hidden from it; B again, the one behind.
 ## D4 at the road's end it fades and the epilogue goes on at the empty driveway (35 s), the house's
 ##    van gone; then the watcher's four messages, black, and the title, in that order (C04).
+## D5 the drive's sounds keep going (the final review): the van's engine and the music loop, and
+##    the music plays on through the drive into the empty driveway, where it fades (GAME_STORY: "the
+##    camera remains on the empty driveway ... the music fades"); the letterbox bars slide away
+##    while he drives and come back after.
+## D6 S, held at a standstill, backs the van up, and steering backing up turns it (a stuck player
+##    can back off and go round).
 
 const Epilogue = preload("res://features/missions/last_run/epilogue.gd")
 const DRIVE_AT := 27.0
 const BACK_AT := 35.0
 const ROOF := 2.45
-const EDGE := 5.6
+## The van kept to the road (the final review: at 5.6 m it drove through the poles, signs and the
+## hydrant beside it).
+const EDGE := 3.2
 
 var _checks: int = 0
 var _failures: int = 0
@@ -39,7 +47,7 @@ func _run() -> void:
 	root.add_child(epilogue)
 	epilogue.call("play", Vector2i(640, 360))
 	var frames := 0
-	while float(epilogue.get("_clock")) < DRIVE_AT + 0.5 and frames < 3000:
+	while epilogue.get("road_drive") == null and frames < 3000:
 		await process_frame
 		frames += 1
 	for frame in range(30):
@@ -78,6 +86,13 @@ func _run() -> void:
 	if not driving:
 		_finish()
 		return
+	var bars: Array = epilogue.get("_bars") if epilogue.get("_bars") != null else []
+	var bars_away := not bars.is_empty()
+	for bar: Control in bars:
+		bars_away = bars_away and not bar.is_visible_in_tree()
+	var engine := drive.get("_engine") as AudioStreamPlayer
+	var tune := epilogue.get("_music") as AudioStreamPlayer
+	var loops := _loops(engine) and _loops(tune)
 	var van := drive.get("van") as Node3D
 	var from := van.global_position
 	Input.action_press("accelerate")
@@ -99,6 +114,24 @@ func _run() -> void:
 		+ "took the van %.1f m in 3 s, A turned it %.2f rad left, steered into the side it went "
 		+ "%.2f m from the road's middle (edge %.1f), still heading along it (%.2f)") % [gone,
 		turned, widest, EDGE, heading])
+	Input.action_release("accelerate")
+	Input.action_press("brake")
+	for frame in range(300):
+		await process_frame
+		if float(drive.call("speed")) <= 0.0:
+			break
+	var parked := van.global_position
+	await _seconds(2.0)
+	var backed := (parked - van.global_position).dot(-van.global_basis.z)
+	var yaw_back := van.rotation.y
+	Input.action_press("steer_left")
+	await _seconds(1.0)
+	Input.action_release("steer_left")
+	Input.action_release("brake")
+	var turned_back := absf(angle_difference(yaw_back, van.rotation.y))
+	_check(backed >= 2.0 and turned_back > 0.02, ("D6: S at a standstill backed the van %.1f m in "
+		+ "2 s, and steering backing up turned it %.2f rad") % [backed, turned_back])
+	Input.action_press("accelerate")
 	await _press("switch_view")
 	var cockpit := bool(drive.call("in_cockpit"))
 	var hidden := not (drive.get("_ethan") as Node3D).visible
@@ -115,6 +148,20 @@ func _run() -> void:
 	for frame in range(10):
 		await process_frame
 	var resumed := float(epilogue.get("_clock"))
+	var bars_back := not bars.is_empty()
+	for bar: Control in bars:
+		bars_back = bars_back and bar.is_visible_in_tree()
+	var music_on := tune.playing
+	var loud := tune.volume_db
+	frames = 0
+	while float(epilogue.get("_clock")) < 41.5 and frames < 1200:
+		await process_frame
+		frames += 1
+	var fading := tune.playing and tune.volume_db < loud - 6.0
+	while float(epilogue.get("_clock")) < 44.0 and frames < 2400:
+		await process_frame
+		frames += 1
+	var faded := not tune.playing
 	var house_van := (epilogue.get("_van") as Node3D).visible
 	var order: Array[String] = []
 	frames = 0
@@ -128,11 +175,21 @@ func _run() -> void:
 	var texts: Array = epilogue.call("texts_now")
 	var messages := texts.filter(func(text: String) -> bool:
 		return ["Found them.", "All three?", "Yes.", "Don't approach them. Not yet."].has(text))
+	_check(loops and music_on and fading and faded and bars_away and bars_back, ("D5: the van's "
+		+ "engine and the music loop %s; the music still playing at the driveway %s, fading by 41.5 s "
+		+ "%s (%.0f dB from %.0f), gone by 44 s %s; the letterbox away while he drove %s, back "
+		+ "after %s") % [loops, music_on, fading, tune.volume_db, loud, faded, bars_away,
+		bars_back])
 	_check(ended and resumed >= BACK_AT and resumed < BACK_AT + 1.0 and not house_van
 		and messages.size() == 4 and order == ["black", "title"], ("D4: the drive ended %s, the "
 		+ "epilogue went on at %.1f s, the house's van shown %s; the messages %s, then %s")
 		% [ended, resumed, house_van, messages, order])
 	_finish()
+
+
+func _loops(player: AudioStreamPlayer) -> bool:
+	var stream := player.stream as AudioStreamWAV if player != null else null
+	return stream != null and stream.loop_mode != AudioStreamWAV.LOOP_DISABLED
 
 
 func _seconds(length: float) -> void:
@@ -154,7 +211,7 @@ func _timeout() -> void:
 
 
 func _finish() -> void:
-	for action in ["accelerate", "steer_left", "steer_right"]:
+	for action in ["accelerate", "brake", "steer_left", "steer_right"]:
 		Input.action_release(action)
 	print("EPILOGUE DRIVE RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,
 		_failures])
