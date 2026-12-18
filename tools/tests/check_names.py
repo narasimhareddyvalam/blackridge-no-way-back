@@ -6,7 +6,10 @@ The convention (docs/DEVELOPMENT.md, "Naming"):
 - every image inside a model is named the same way, because Godot extracts it next to the model
   as <model>_<image>.<ext>;
 - every animation clip inside a model is a PascalCase verb phrase ("Walk", "EnterVan",
-  "TurnLeft90"), with Godot's "-loop" suffix where it cycles.
+  "TurnLeft90"), with Godot's "-loop" suffix where it cycles;
+- takes of one sound that the game picks among at random are numbered after the first, which
+  keeps the plain name (step_wet.wav, step_wet_2.wav, step_wet_3.wav): a take's number may end a
+  name only when that first take is beside it.
 
 Folders and clips kept as built for earlier assignments are listed in KEPT and KEPT_CLIPS and
 reported, not checked.
@@ -51,6 +54,13 @@ def bad_words(stem):
     return vague + numbers
 
 
+def is_take(path):
+    folder, name = path.rsplit('/', 1)
+    stem, _, extensions = name.partition('.')
+    first, _, number = stem.rpartition('_')
+    return number.isdigit() and first and (ROOT / folder / f'{first}.{extensions}').exists()
+
+
 def check_file(path):
     name = path.rsplit('/', 1)[-1]
     if name in SPECIAL:
@@ -58,7 +68,7 @@ def check_file(path):
     stem, _, extensions = name.partition('.')
     check(SNAKE.match(stem) and re.match(r'^[a-z0-9.]+$', extensions),
           f'{path}: not lowercase snake_case')
-    words = bad_words(stem)
+    words = bad_words(stem.rpartition('_')[0] if is_take(path) else stem)
     check(not words, f'{path}: names nothing ({", ".join(words)})')
 
 

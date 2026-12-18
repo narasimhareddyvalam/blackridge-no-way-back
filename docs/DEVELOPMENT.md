@@ -116,6 +116,9 @@ files are named, so no "animation 1, animation 2").
   resolution.
 - Animation clips are PascalCase verb phrases (`Walk`, `EnterVan`, `TurnLeft90`), ending in
   `-loop` where they cycle.
+- Takes of one sound that the game picks among at random are numbered after the first, which
+  keeps the plain name (`step_wet.wav`, `step_wet_2.wav`, `step_wet_3.wav`), as game audio
+  numbers its variations.
 - A downloaded or converted asset gets these names after it arrives: run
   `python3 tools/art/name_model_images.py` for the images inside `.glb` models (its table,
   `tools/art/model_image_names.json`, lists each source name beside the new one) and
