@@ -17,7 +17,7 @@ October 19", lists what changed and why.
 
 | Label | Meaning |
 | --- | --- |
-| **tested** | Built, and an automated check passes on it in the final suite (177 of 177 at `24d7f6e`, `logs/a10/naming/final`; the checks it names are in `game/tests/` or `tools/tests/`). A test shows what it measures, not that the feature is fun. |
+| **tested** | Built, and an automated check passes on it in the final suite (177 of 177 at `f3656fd`, `logs/a10/props/suite_final`; the checks it names are in `game/tests/` or `tools/tests/`). A test shows what it measures, not that the feature is fun. |
 | **implemented** | Built and seen running (the playthrough bot, a capture or a log), with no automated check pinning it. |
 | **proposed** | Designed, not built. |
 | **human decision pending** | Only the author can settle it: how it looks, sounds or feels, whether it is fair, or a choice not yet made. What is pending is named. |
@@ -70,7 +70,8 @@ rescue, a family home, and one last chill.
 | F4.2 | The town of Blackridge: the depot, main street, the ghat road through the forest, the harbour flats, the waterfront, the airfield, the family home | **tested** (`test_town`, `test_ghat_road`, `test_harbour_flats`, `test_waterfront`, `test_airfield`, `test_epilogue_home`) |
 | F4.3 | People at work in each place (dock workers, a forklift driver, a mechanic, a watchman) | **tested** (`test_workers`, `test_worker_models`, `test_dock_worker`) |
 | F4.4 | Traffic on the open road in the epilogue, farms and fields | **tested** (`test_road_life`, `test_epilogue_drive`) |
-| F4.5 | Third-party models, textures and sounds, each with its source and licence | **implemented** (`SOURCES.md`, the `ATTRIBUTION.md` and `POLYHAVEN.md` files) |
+| F4.5 | Third-party models, textures and sounds, each with its source and licence | **tested** (`ASSETS.md` sorts every asset by origin, kept complete by `check_assets.py`; `SOURCES.md`, the `ATTRIBUTION.md` and `POLYHAVEN.md` files) |
+| F4.6 | Props made for the game (C84): the airfield's windsock (an FAA L-807 wind cone) flying in the storm on its own clip; a green channel buoy (a USCG 5x11 lighted buoy) riding the chop, its light flashing "Fl G 4s"; eight MUTCD traffic cones by the harbour crane, clear of Mission 3's cover. Built by `tools/art/build_harbour_props.py`, clips by `tools/art/make_harbour_clips.py` | **tested** (`test_made_props` 7/7: sizes from the standards, the clips' loops, the flash, the cones out of the mission's way); looks: **human decision pending** (the stills in `logs/a10/props/`) |
 
 ## 5. Main characters
 
@@ -282,4 +283,5 @@ asks for (persistence by hand F12.6, play against the guards, the exported build
 | Instructions as a help box with key caps, a GPS route, subtitles over the objective | A professional play screen | C83 |
 | Sounds generated with ElevenLabs | The author's plan since 2026-10-18 | C80 |
 | The patrol guards stop short of solid things when they search | Assignment 10's audit found them walking through the warehouse | R8, revised (CHANGE-BRIEF.md) |
+| A windsock, a channel buoy and traffic cones made for the game; the harbour mouth's beacons set red right returning | The author wanted more of the game made by us, recorded honestly in ASSETS.md; the beacons were found swapped | C84 |
 | Jump left out | Nothing in the missions needs it | (F9.16) |
