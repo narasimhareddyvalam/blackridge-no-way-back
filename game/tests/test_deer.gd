@@ -2,7 +2,8 @@ extends SceneTree
 ## Rework Plan E, Part 7 (docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md; spec §6.1,
 ## Mission 1's step 3: "a deer steps into the lights and bounds away. A near miss that sets up the
 ## hit"): the deer on the hill road, driven up to as the hit's tests drive.
-## K1 the model: its clips (Walk, Sprint, Trans_Stand_to_Sprint, Stand_Idle_02, Stand_Eating_01),
+## K1 the model: its clips (Walk, Sprint, SprintStart, Idle, Graze; named for what she does, the
+##    author's naming rule of 2026-12-17),
 ##    her chest 0.70-0.85 m up and her ears 1.0-1.2 m (a white-tailed doe, 0.9 m at the withers),
 ##    facing +Z.
 ## K2 in stage 0 she grazes on the right verge at the road's index 54; at about 13 m/s she steps
@@ -85,10 +86,10 @@ func _check_model() -> void:
 		await process_frame
 		var player := deer.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 		var skeleton := deer.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-		for name in ["Walk", "Sprint", "Trans_Stand_to_Sprint", "Stand_Idle_02", "Stand_Eating_01"]:
+		for name in ["Walk", "Sprint", "SprintStart", "Idle", "Graze"]:
 			if player.has_animation(name):
 				clips.append(name)
-		player.play("Stand_Idle_02")
+		player.play("Idle")
 		await process_frame
 		await process_frame
 		chest = _bone(skeleton, "RigChest_013").y
