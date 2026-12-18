@@ -7,13 +7,17 @@ development. The current sounds may be reviewed and retained or replaced at thei
 discretion. No ElevenLabs API, account, purchase, dependency, or generation has
 been used here. Preview approval and final selection remain open.
 
+**2026-12-18:** the 40 sounds listed under Rework Plan G below were generated with ElevenLabs,
+with the author's key. The author's listening (the preview approval) is still open.
+
 ## Current assets
 
 All twenty-one WAV files in `game/features/audio/first_drive/` were synthesized for
 this prototype with the original source
 `source_assets/audio/first_drive/synthesize.py`. They are mono, 16-bit PCM at
 22,050 Hz before Godot import. They are provisional synthesized effects, not
-recordings of a real vehicle, and have no third-party asset source.
+recordings of a real vehicle, and have no third-party asset source. Since 2026-12-18 nineteen of
+them, all but `music.wav` and `impact_body.wav`, are ElevenLabs sounds (Rework Plan G, below).
 
 | File | Role | Source duration | Playback intent |
 | --- | --- | --- | --- |
@@ -155,8 +159,9 @@ source, "ElevenLabs, as you planned". Built by Claude Code for the author.
   Each step is a little different in pitch and loudness, louder when running. Up to three takes
   per surface (`step_wet.wav`, `step_wet_2.wav`, `step_wet_3.wav`), one picked at random.
 
-**The placeholders.** Until the ElevenLabs sounds arrive, the new events play sounds synthesised
-with ffmpeg: `tools/audio/make_placeholder_foley.py` writes them to `game/features/audio/foley/`.
+**The placeholders.** Before the ElevenLabs sounds, the new events played sounds synthesised with
+ffmpeg: `tools/audio/make_placeholder_foley.py` writes them to `game/features/audio/foley/`, over the
+generated ones, so run it only to go back to the placeholders.
 
 **The ElevenLabs sounds.** `tools/make_sounds_elevenlabs.py` generates them:
 - 40 sounds: the van's 19 prototype sounds, the three new events, and three takes of each of the
@@ -175,7 +180,7 @@ The prompts (files under `game/features/audio/`):
 | `tires` | `first_drive/tires.wav` | 8.0 | loop | Van tyres rolling on a wet road, steady hiss and spray, heard from inside the cab, constant |
 | `wind` | `first_drive/wind.wav` | 8.0 | loop | Wind rushing past a moving van at road speed, steady, no gusts |
 | `skid` | `first_drive/skid.wav` | 4.0 | loop | Van tyres skidding on wet asphalt, a sustained screech |
-| `horn` | `first_drive/horn.wav` | 3.0 | loop | A delivery van's horn held down, one steady mid-pitched tone |
+| `horn` | `first_drive/horn.wav` | 3.0 | loop | A delivery van's horn pressed and held for three seconds, one long unbroken mid-pitched honk, no pauses, no repeated beeps |
 | `wiper` | `first_drive/wiper.wav` | 1.0 | once | One windshield wiper sweep across wet glass, rubber squeak and a soft motor whir |
 | `window` | `first_drive/window.wav` | 2.5 | once | A van's electric window motor running as the glass slides down |
 | `indicator_on` | `first_drive/indicator_on.wav` | 0.5 | once | One click of a car's turn signal relay, a single crisp tick |
@@ -212,10 +217,29 @@ The prompts (files under `game/features/audio/`):
 
 It reads the key from `~/.elevenlabs_key` (never printed, never in the repository). It keeps each
 sound as generated in `source_assets/audio/elevenlabs/`. It readies each one with ffmpeg: mono
-44.1 kHz WAV, one-shots trimmed and faded, loops crossfaded end into start, peaks at -3 dBFS.
+44.1 kHz WAV, one-shots trimmed and faded, loops crossfaded end into start (the steady ones as
+below), peaks at -3 dBFS.
 
-It has not been run: the key was not there on 2026-12-17. After it runs:
-1. Import (`Godot --headless --path game --import`).
-2. Run the sound checks.
-3. The author listens: a generated sound is not final until the author says so. The music and the
-   body's impact are not in the list, so they stay as they are.
+**Run on 2026-12-18**, with the author's key: all 40 generated.
+- **The horn was asked twice.** The first came back as two honks with silence between, so a held
+  horn would have pulsed; its prompt now asks for one unbroken honk (above).
+- **The steady loops** (engine, rain, cabin rain, tyres, wind, skid, horn) are finished with more
+  care than first planned. On the first finish the wind sagged 22 dB at its seam (the clip's own
+  fade-out crossfaded into its fade-in), the tyres' clip swelled 16 dB, and the engine's firing
+  pulse cancelled itself in the join. Now each is:
+  - levelled (ffmpeg's `dynaudnorm`; the game sets its volume itself);
+  - cut from its clip's steady middle, never the fade-in or fade-out ElevenLabs gives a clip;
+  - given an end where the tail runs in step with the head;
+  - joined with an equal-power cross-fade.
+  The phone's ring and the breathing come and go, so they loop whole.
+- **Checked:** `tools/tests/check_sound_loops.py` now covers the game's nine loops: no jump where
+  each wraps, no sag or hole at the join, and the steady ones hold their level all the way round.
+  Then the sounds were imported, `test_sound_states` passed 7/7, and the full suite ran
+  (`HANDOFF.md`).
+- **Still open:** the author listens; a generated sound is not final until the author says so. The
+  music and the body's impact are not in the list, so they stay as they are.
+- **Licence:** whether the sounds may be used commercially depends on the author's ElevenLabs plan
+  (its terms give the free plan no commercial licence and ask it to credit ElevenLabs). The game's
+  credits name ElevenLabs.
+- **Re-running:** a sound whose original is already in `source_assets/audio/elevenlabs/` is not
+  asked for again (`--again` asks again); it is only finished again from that original.

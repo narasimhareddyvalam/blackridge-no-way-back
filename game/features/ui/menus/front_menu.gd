@@ -620,7 +620,9 @@ func _credits_text() -> String:
 		+ "props from Poly Haven, released CC0 by its artists.")
 	_section(lines, "INTERIOR MODEL", "\"FREE // Honda E (Detailed Interior) 2021\" by Alex "
 		+ "Murias (Sketchfab: Xlay3D), licensed CC BY 4.0, used while the cab was being built.")
-	_section(lines, "SOUND", "Every sound was made in code for this game.")
+	_section(lines, "SOUND", "The van's sounds, its doors, starter and handbrake, the phone and "
+		+ "the footsteps were generated for this game with ElevenLabs' sound effects "
+		+ "(elevenlabs.io). Every other sound was made in code for this game.")
 	_section(lines, "ENGINE", "Made with Godot Engine, godotengine.org. Godot is distributed "
 		+ "under the MIT license:")
 	lines.append(_plain_text(Engine.get_license_text()))
@@ -698,8 +700,9 @@ func _text(name: String, words: String, font: Font, size: int, colour: Color) ->
 	return label
 
 
-## A BACK button at the screen's lower left for the mouse (C83: "make sure everything is clickable"),
-## as Esc does; it takes no keyboard focus, so the arrow keys move through the screen as before.
+## A BACK button at the screen's lower left for the mouse (C83: "make sure everything is
+## clickable"), as Esc does; it takes no keyboard focus, so the arrow keys move through the screen as
+## before.
 func _add_back(screen: Control) -> void:
 	var button := _item("BackButton", "‹  BACK", "Back")
 	button.focus_mode = Control.FOCUS_NONE
