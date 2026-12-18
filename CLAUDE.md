@@ -75,7 +75,7 @@ From the repository root:
 /Applications/Godot.app/Contents/MacOS/Godot --headless --path game --import
 # one suite from game/tests/ or tools/tests/, at 60 fixed frames, logged to $LOG_DIR
 LOG_DIR=logs/a10/<topic> scripts/run-test.sh <test>.gd 60 [timeout-seconds]
-# every documented check: 177 suites, the tools checks, the teaching checks (about 12 min)
+# every documented check: 178 suites, the tools checks, the teaching checks (about 12 min)
 LOG_DIR=logs/a10/<topic>/suite scripts/run-all-tests.sh --workers 3
 # the whole game by bot, not in tests.txt (see Gotchas for where it writes)
 LOG_DIR=logs/a10/<topic>/playthrough scripts/run-test.sh playthrough.gd 60 2400
