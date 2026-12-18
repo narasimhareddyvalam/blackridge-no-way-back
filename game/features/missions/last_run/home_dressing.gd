@@ -15,12 +15,30 @@ extends Node3D
 
 const ART := "res://features/missions/last_run/art/home/"
 const LawnGrass = preload("lawn_grass.gd")
+const HOUSE = preload("res://features/missions/last_run/art/house/built_house.glb")
+const HouseLook = preload("house/house_look.gd")
+## The neighbours: each the family's house built again (C82) in its own paint, set where it faces
+## the street on its lot, the one on the right built the other way round (its garage on its far
+## side), as a street's houses differ: [where, mirrored, paint].
+const NEIGHBOURS: Array = [
+	[Vector3(-36.0, 0.0, 2.0), false, {"siding": Color(0.8, 0.74, 0.55),
+		"trim": Color(0.93, 0.92, 0.88), "roof": Color(0.2, 0.19, 0.19),
+		"door": Color(0.12, 0.2, 0.3), "shutters": Color(0.22, 0.16, 0.12)}],
+	[Vector3(34.0, 0.0, 2.0), true, {"siding": Color(0.5, 0.56, 0.62),
+		"trim": Color(0.95, 0.94, 0.9), "roof": Color(0.22, 0.2, 0.19),
+		"door": Color(0.75, 0.6, 0.25), "shutters": Color(0.1, 0.12, 0.16)}],
+]
+## Where a built house's garage door stands along its front, from its origin (built the right
+## way round).
+const GARAGE_FROM_ORIGIN := -9.5
 const SEDAN = preload("res://features/environments/industrial_loop/art/town/sedan.glb")
 const SUV = preload("res://features/environments/harbour_flats/art/suburban/suburban.glb")
 const PLANKS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "weathered_plank_siding/weathered_plank_siding_diff_2k.jpg")
 ## The sidewalks: how far from the kerb they start, and how wide; their top.
 const STRIP := 1.85
+## The porch deck's height (the built house's floor, 0.45 m up).
+const PORCH_DECK := 0.45
 const WALK := 1.5
 const WALK_TOP := 0.06
 ## The cedar fences: height, post spacing, board width.
@@ -89,11 +107,17 @@ func _drives(drive_x: float, kerb_near: float, kerb_far: float) -> void:
 		joints.add_child(line)
 		line.position = Vector3(drive_x, 0.072, z)
 		z -= 3.0
-	for spot: Array in [[-24.5, kerb_near, -1.0], [23.5, kerb_near, -2.0]]:
-		var from: float = spot[2]
-		var to: float = spot[1]
-		_slab("Drive", Vector3(spot[0], 0.035, (from + to) / 2.0), Vector3(3.6, 0.07, from - to),
-			_concrete)
+	for spot: Array in NEIGHBOURS:
+		var at: Vector3 = spot[0]
+		var from := at.z + 0.5
+		_slab("Drive", Vector3(_garage_x(spot), 0.035, (from + kerb_near) / 2.0),
+			Vector3(3.6, 0.07, from - kerb_near), _concrete)
+
+
+## Where a neighbour's garage door, and its drive, stand along the street.
+func _garage_x(spot: Array) -> float:
+	var at: Vector3 = spot[0]
+	return at.x - GARAGE_FROM_ORIGIN if spot[1] else at.x + GARAGE_FROM_ORIGIN
 
 
 ## An oil stain on the drive where the van stood (it shows in the empty driveway's shot): a soft
@@ -119,15 +143,18 @@ func _stain(at: Vector3, size: Vector2, darkness: float) -> Decal:
 ## neighbours' yards and the verge across the street, none on the drives, paths, sidewalks, the
 ## bed or under the house.
 func _lawns(kerb_near: float, kerb_far: float) -> void:
-	var lawns: Array[Rect2] = [Rect2(-15.0, -16.9, 29.8, 16.2),
+	var lawns: Array[Rect2] = [Rect2(-15.0, -16.9, 29.8, 17.4),
 		Rect2(-60.0, kerb_near + 0.1, 120.0, STRIP - 0.15),
-		Rect2(-15.0, -0.7, 8.0, 14.7), Rect2(7.1, -0.7, 7.7, 14.7),
-		Rect2(-44.0, -16.9, 18.0, 14.4), Rect2(24.0, -16.9, 14.0, 14.4),
+		Rect2(-15.0, 0.5, 2.4, 13.5), Rect2(6.6, 0.5, 8.2, 13.5),
+		Rect2(-50.0, -16.9, 21.0, 17.4), Rect2(20.5, -16.9, 28.0, 17.4),
 		Rect2(-60.0, kerb_far - STRIP, 120.0, STRIP - 0.15), Rect2(-40.0, -40.0, 85.0, 8.9)]
-	var holes: Array[Rect2] = [Rect2(-11.4, -20.3, 3.8, 19.6), Rect2(4.0, -16.4, 1.2, 14.8),
+	var holes: Array[Rect2] = [Rect2(-11.4, -20.3, 3.8, 21.4), Rect2(4.0, -16.95, 1.2, 15.4),
 		Rect2(-150.0, -18.45, 210.0, 1.6), Rect2(-150.0, -31.15, 210.0, 1.6),
-		Rect2(-6.5, -2.0, 9.8, 1.3), Rect2(-7.0, -0.7, 14.1, 13.4),
-		Rect2(-26.3, -20.3, 3.6, 19.3), Rect2(21.7, -20.3, 3.6, 18.3)]
+		Rect2(-6.5, -0.75, 7.3, 1.25), Rect2(-6.6, -1.6, 13.3, 11.2), Rect2(-12.6, 0.9, 6.2, 7.5)]
+	for spot: Array in NEIGHBOURS:
+		var at: Vector3 = spot[0]
+		holes.append(Rect2(at.x - (6.7 if spot[1] else 12.6), at.z - 1.6, 19.3, 11.2))
+		holes.append(Rect2(_garage_x(spot) - 1.9, -20.3, 3.8, 22.8))
 	var grass := LawnGrass.new()
 	grass.name = "Lawn1"
 	add_child(grass)
@@ -139,7 +166,8 @@ func _lawns(kerb_near: float, kerb_far: float) -> void:
 func _cars(kerb_near: float, kerb_far: float) -> void:
 	var maya := _place("Car", SEDAN.instantiate() as Node3D, Vector3(-16.5, 0.0, kerb_near - 1.05))
 	maya.rotation.y = PI / 2.0
-	var suv := _place("Car", SUV.instantiate() as Node3D, Vector3(-24.5, 0.0, -9.5))
+	var suv := _place("Car", SUV.instantiate() as Node3D, Vector3(_garage_x(NEIGHBOURS[0]), 0.0,
+		-7.5))
 	suv.rotation.y = PI
 	var parked := _place("Car", SEDAN.instantiate() as Node3D, Vector3(-27.0, 0.0,
 		kerb_far + 1.0))
@@ -159,27 +187,26 @@ func _cars(kerb_near: float, kerb_far: float) -> void:
 ## planter and chair, the hose on the drive's wall, the table in the side yard, Lily's scooter.
 func _yard(porch: Vector3) -> void:
 	_model("Mailbox", "home_mailbox", Vector3(-7.1, 0.0, -19.2), PI)
-	_model("Bin", "home_bin", Vector3(-8.2, 0.0, 0.4), PI / 2.0)
-	_model("Bin", "home_bin", Vector3(-8.25, 0.0, 1.25), PI / 2.0 + 0.12)
+	_model("Bin", "home_bin", Vector3(-13.15, 0.0, 2.2), -PI / 2.0)
+	_model("Bin", "home_bin", Vector3(-13.2, 0.0, 3.05), -PI / 2.0 + 0.12)
 	var mulch := StandardMaterial3D.new()
 	mulch.albedo_color = Color(0.2, 0.13, 0.08)
 	mulch.roughness = 1.0
-	_slab("Garden", Vector3(-1.6, 0.01, -1.35), Vector3(9.8, 0.02, 1.3), mulch)
-	for plant: Array in [["home_fern_large", Vector3(-5.8, 0.0, -1.4), 0.3],
-			["home_flowers", Vector3(-3.9, 0.0, -1.2), 0.0],
-			["home_fern_small", Vector3(-2.3, 0.0, -1.45), 1.4],
-			["home_gnome", Vector3(-1.2, 0.0, -1.55), -0.4],
-			["home_flowers", Vector3(0.7, 0.0, -1.2), 0.05],
-			["home_fern_large", Vector3(2.5, 0.0, -1.4), 2.2],
-			["home_watering_can", Vector3(-3.1, 0.0, -1.95), 0.9],
-			["home_fern_small", Vector3(6.9, 0.0, -1.35), 0.7]]:
+	_slab("Garden", Vector3(-2.9, 0.01, -0.15), Vector3(7.2, 0.02, 1.2), mulch)
+	for plant: Array in [["home_fern_large", Vector3(-5.6, 0.0, -0.2), 0.3],
+			["home_flowers", Vector3(-3.7, 0.0, -0.05), 0.0],
+			["home_fern_small", Vector3(-2.3, 0.0, -0.3), 1.4],
+			["home_gnome", Vector3(-1.3, 0.0, -0.55), -0.4],
+			["home_flowers", Vector3(-0.3, 0.0, -0.05), 0.05],
+			["home_watering_can", Vector3(-3.0, 0.0, -0.95), 0.9],
+			["home_fern_small", Vector3(7.2, 0.0, -0.4), 0.7]]:
 		_model("Garden", plant[0], plant[1], plant[2])
 	_model("Garden", "home_table_set", Vector3(10.2, 0.0, 6.5), 0.4)
-	_model("Porch", "home_pot_tall", porch + Vector3(-1.0, 0.0, 0.7), 0.0)
-	_model("Porch", "home_pot_low", porch + Vector3(1.1, 0.0, 0.75), 1.0)
-	_model("Porch", "home_planter", Vector3(7.4, 0.0, -1.25), 0.0)
-	_model("Porch", "home_rocking_chair", Vector3(8.6, 0.0, -1.7), PI + 0.35)
-	_model("Hose", "home_hose", Vector3(-7.0, 0.85, 2.6), -PI / 2.0)
+	_model("Porch", "home_pot_tall", Vector3(porch.x - 1.1, 0.0, -1.45), 0.0)
+	_model("Porch", "home_pot_low", Vector3(porch.x + 1.2, 0.0, -1.45), 1.0)
+	_model("Porch", "home_planter", Vector3(7.3, 0.0, -1.1), 0.0)
+	_model("Porch", "home_rocking_chair", Vector3(2.0, PORCH_DECK, -0.2), PI + 0.35)
+	_model("Hose", "home_hose", Vector3(-5.9, 0.85, 0.47), PI)
 	_model("Toy", "home_scooter", Vector3(1.6, 0.0, -6.0), 0.8)
 
 
@@ -232,11 +259,14 @@ func _fence(from: Vector3, to: Vector3, cedar: Material) -> void:
 		post.rotation.y = heading
 
 
-## The neighbours either side, each set back on its own lot facing the street (the blue house's
-## porch is on its model's +X side).
+## The neighbours either side: the family's house built again, each in its own paint, facing the
+## street on its own lot.
 func _neighbours() -> void:
-	_model("Neighbour", "home_house_yellow", Vector3(-33.5, 0.0, 6.0), 0.0)
-	_model("Neighbour", "home_house_blue", Vector3(31.0, 0.0, 3.5), PI / 2.0)
+	for spot: Array in NEIGHBOURS:
+		var house := _place("Neighbour", HOUSE.instantiate() as Node3D, spot[0])
+		if spot[1]:
+			house.scale = Vector3(-1.0, 1.0, 1.0)
+		HouseLook.dress(house, spot[2])
 
 
 ## Three wooden poles along the far grass strip, the nearest with its transformer, and the three

@@ -17,6 +17,9 @@ const VIEWS: Array = [
 	["left_neighbour", Vector3(-12.0, 2.0, -26.0), Vector3(-30.0, 2.5, 2.0)],
 	["right_neighbour", Vector3(12.0, 2.0, -26.0), Vector3(30.0, 2.5, 2.0)],
 	["across", Vector3(0.0, 1.7, -16.0), Vector3(10.0, 2.0, -40.0)],
+	["door", Vector3(3.6, 1.7, -5.0), Vector3(4.6, 1.5, 0.5)],
+	["windows", Vector3(-2.2, 1.8, -6.5), Vector3(-3.4, 2.4, 0.5)],
+	["garage", Vector3(-4.0, 1.7, -11.0), Vector3(-9.5, 1.3, -0.5)],
 ]
 
 
@@ -32,6 +35,7 @@ func _run() -> void:
 	for frame in range(10):
 		await process_frame
 	epilogue.set_process(false)
+	epilogue.set("_driven", true)
 	(epilogue.get("_black") as ColorRect).visible = false
 	var camera := epilogue.get("_camera") as Camera3D
 	for view: Array in VIEWS:

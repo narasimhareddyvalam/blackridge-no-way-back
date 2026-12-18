@@ -3,8 +3,8 @@ extends Node
 ## "Resolution" and "Final cinematic"; C04, C42): six months later, the family's modest home on the
 ## outskirts in late-afternoon sun. It is a world of its own (`world`, drawn in a SubViewport over
 ## the whole screen), so the night, its rain, its fog and its grade are left as they are: a sky, a
-## low warm sun, the house (strielecki's "Suburban House V2", CC BY 4.0), lawn, a concrete drive and
-## the street, cedars and alders, moving boxes by the door, Ethan's van in the drive.
+## low warm sun, the house (built for this game, C82), lawn, a concrete drive and the street,
+## cedars and alders, moving boxes by the door, Ethan's van in the drive.
 ##
 ## The scene, as GAME_STORY writes it: they finish unpacking; Maya tells Ethan he no longer has to
 ## look after her, and he answers in the story's words; Lily interrupts in hers; he takes the keys
@@ -18,7 +18,17 @@ extends Node
 
 signal finished
 
-const HOUSE = preload("art/house/family_house.glb")
+## The family home, built for this game (C82, `tools/art/build_family_house.py`), dressed in the
+## game's own shaders in its own paint (`house/house_look.gd`).
+const HOUSE = preload("art/house/built_house.glb")
+const HouseLook = preload("house/house_look.gd")
+## The family home's paint (C82): sage siding, white trim, a charcoal roof, a red front door,
+## shutters near black.
+const PAINT := {"siding": Color(0.5, 0.57, 0.5), "trim": Color(0.93, 0.92, 0.88),
+	"roof": Color(0.17, 0.17, 0.18), "door": Color(0.45, 0.1, 0.09),
+	"shutters": Color(0.1, 0.12, 0.11)}
+## The porch's steps reach the front walk this far in front of the house's front wall.
+const STEPS_OUT := 2.06
 const VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
 const SEDAN = preload("res://features/environments/industrial_loop/art/town/sedan.glb")
 const ETHAN = preload("res://features/characters/ethan/ethan.glb")
@@ -66,7 +76,7 @@ const MUTED: Array[String] = ["Vehicle", "Ambience", "Music"]
 const TITLE := "BLACKRIDGE: NO WAY BACK"
 ## Where things stand: the house's front along z = 0 facing -z, the drive on its -x side, the
 ## street's middle at STREET_Z; the sedan across it, facing -x as cars on that side park.
-const HOUSE_AT := Vector3(-6.7, 0.38, 0.0)
+const HOUSE_AT := Vector3(0.0, 0.0, 0.5)
 const STREET_Z := -24.0
 const STREET_WIDE := 7.5
 const DRIVE_X := -9.5
@@ -276,15 +286,26 @@ func _lay_out() -> void:
 	for side in [-1.0, 1.0]:
 		_slab(Vector3(-45.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(210.0,
 			0.15, 0.2), concrete)
-	var drive_from := -1.0
+	var drive_from := 1.0
 	var drive_to := STREET_Z + STREET_WIDE / 2.0
 	_slab(Vector3(DRIVE_X, 0.03, (drive_from + drive_to) / 2.0), Vector3(3.8, 0.08, drive_from
 		- drive_to), worn)
-	_slab(Vector3(PORCH.x, 0.02, (PORCH.z + drive_to) / 2.0 + 2.0), Vector3(1.2, 0.06, PORCH.z
-		- drive_to - 4.0), worn)
+	var walk_from := HOUSE_AT.z - STEPS_OUT
+	var walk_to := drive_to + 2.95
+	_slab(Vector3(PORCH.x, 0.02, (walk_from + walk_to) / 2.0), Vector3(1.2, 0.06, walk_from
+		- walk_to), worn)
 	var house := HOUSE.instantiate() as Node3D
 	world.add_child(house)
 	house.position = HOUSE_AT
+	HouseLook.dress(house, PAINT)
+	var probe := ReflectionProbe.new()
+	probe.name = "Reflections"
+	probe.size = Vector3(110.0, 24.0, 48.0)
+	probe.position = Vector3(0.0, 8.0, -12.0)
+	probe.origin_offset = Vector3(0.0, -5.0, 6.0)
+	probe.max_distance = 160.0
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	world.add_child(probe)
 	for spot: Array in [[CEDAR, Vector3(-16.0, 0.0, 6.0), 0.3],
 			[CEDAR, Vector3(13.0, 0.0, 9.0), 1.7], [ALDER, Vector3(-14.5, 0.0, -10.0), 2.4], [ALDER, Vector3(11.0, 0.0, -12.0), 0.8],
 			[CEDAR, Vector3(30.0, 0.0, -40.0), 1.1], [CEDAR, Vector3(-4.0, 0.0, -42.0), 2.9],
@@ -302,8 +323,8 @@ func _lay_out() -> void:
 		var tree := _tree(forest[index % forest.size()])
 		tree.position = at
 		tree.rotation.y = index * 1.9
-	for box: Array in [[Vector3(5.6, 0.0, -2.1), 0.1], [Vector3(6.1, 0.0, -2.5), 0.5],
-			[Vector3(5.8, 0.3, -2.2), 0.3], [Vector3(3.4, 0.0, -2.3), 1.2]]:
+	for box: Array in [[Vector3(5.78, 0.45, 0.14), 0.1], [Vector3(6.12, 0.45, -0.45), 0.45],
+			[Vector3(5.8, 0.79, 0.12), 0.35], [Vector3(3.4, 0.0, -2.2), 1.2]]:
 		var carton := CARTON.instantiate() as Node3D
 		world.add_child(carton)
 		carton.position = box[0]
