@@ -301,8 +301,8 @@ baseline commit `e81ec92`.
 **Starting point:** tag `a8` (`0a1c50e`). **Engine:** Godot 4.7.2 stable. **Renderer:** the game,
 Forward+ (desktop default); the teaching projects, GL Compatibility. **Repository name:**
 `blackridge-no-way-back`, not `walker-…`: games changed before Assignment 4 (FRICTIONAL.md,
-2026-10-28). Designed in [CHANGE-BRIEF.md](CHANGE-BRIEF.md); the learning objectives (§3) and
-the exercise designs (§6) are the author's.
+2026-10-28). Designed in its brief (`git show a9:CHANGE-BRIEF.md`); the learning objectives (§3)
+and the exercise designs (§6) are the author's.
 
 **What it added:**
 - **A behaviour tree, written from scratch** (`game/shared/ai/behaviour_tree/`: Selector,
@@ -353,8 +353,8 @@ SHA-256 `8a13d27cb8dd2309e55d6877c61c277a7ea8700c14474dd5cfe037d8b5e9af9d`, on O
 
 ## Assignment 7 — Animation
 
-Four clips, designed in [CHANGE-BRIEF.md](CHANGE-BRIEF.md) and its dated revisions. Each lives
-as a resource and has one authority that plays it.
+Four clips, designed in that assignment's brief (`git show a7:CHANGE-BRIEF.md`) and its dated
+revisions. Each lives as a resource and has one authority that plays it.
 
 - **Ring (the cycle; the graded sprite clip):**
   - a `Sprite2D` with an `AnimationPlayer` frame track (`RingIcon`, `RingPlayer`) on the dash's
@@ -449,8 +449,8 @@ LOG_DIR=logs/animation/<step> scripts/run-test.sh test_shock_pins.gd 60 200
 
 ## Assignment 6 — Particle effects
 
-Four particle effects, all `GPUParticles3D`, designed in [CHANGE-BRIEF.md](CHANGE-BRIEF.md).
-Their scenes and textures are in `game/effects/`.
+Four particle effects, all `GPUParticles3D`, designed in that assignment's brief
+(`git show a6:CHANGE-BRIEF.md`). Their scenes and textures are in `game/effects/`.
 
 - **A1, wiper flick:** water thrown off the driver's blade at each top turn of its stroke.
   `van_particles.gd` fires it from `wiper_swept`.
@@ -545,9 +545,9 @@ Run the tests from the repository root (Godot 4.7.2; the wrapper finds the binar
 
 In-engine captures open a real window, for example
 `/Applications/Godot.app/Contents/MacOS/Godot --path game --script ../tools/captures/capture_night_cluster.gd`.
-The results are in [TEST-REPORT.md](TEST-REPORT.md). The spec and context are in
-[CHANGE-BRIEF.md](CHANGE-BRIEF.md) and [CLAUDE.md](CLAUDE.md). Credits and who wrote
-what are in [SOURCES.md](SOURCES.md).
+The results are in [TEST-REPORT.md](TEST-REPORT.md). The spec and context are in that
+assignment's brief (`git show a5:CHANGE-BRIEF.md`) and [CLAUDE.md](CLAUDE.md). Credits and who
+wrote what are in [SOURCES.md](SOURCES.md).
 
 **Known limitations:**
 - Under Compatibility, the hint experiment shows the file's values on both quads. A

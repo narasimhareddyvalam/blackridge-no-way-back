@@ -1,5 +1,26 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, night: Assignment 10's CHANGE-BRIEF.md committed, the frame budget rerun,
+GDD.md updated, at the author's word ("the goal is to satisfy all final project requirements").**
+
+- **CHANGE-BRIEF.md** is now Assignment 10's brief: this morning's draft, approved, plus a dated
+  revision for C84 and the re-export. It says plainly that it was gathered near the end, with each
+  part quoting the commit that shows it came first.
+  - CLAUDE.md imports it (`@CHANGE-BRIEF.md`), as the course asks.
+  - References to earlier assignments' briefs in CLAUDE.md, README.md, TEST-REPORT.md, SOURCES.md
+    and PERFORMANCE.md now point at their tags (`git show a5:` ... `a9:CHANGE-BRIEF.md`).
+  - Code comments and older HANDOFF entries that name `CHANGE-BRIEF.md` were left as written: they
+    describe their own time, and the new brief points at `a9` for the guards' rules.
+- **PERFORMANCE.md and TEST-REPORT.md:** both cost scripts rerun on the final build (`ace0af5`,
+  `logs/a10/props/cost/`). A guard's own step takes 0.0073 ms, as at `a9`. The morning's "twice
+  `a9`" reading came from a loaded machine and is withdrawn; its numbers are kept.
+- **GDD.md:** the made props (F4.6, tested) and the C84 row; the tested label points at the final
+  suite.
+- **Waiting for the author:**
+  - the list of 57 new sound effects (proposed in chat, not started);
+  - the play checks, FRICTIONAL.md, the labor-separation note and the submission statements;
+  - the films, the PR and the tag `a10`.
+
 **Continued 2026-12-18, night: CLAUDE.md brought to the current game, at the author's word ("make
 sure claude.md contains to follow best practices rules"; on the quality report, "i want 100/100
 everywhere").**

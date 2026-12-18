@@ -60,8 +60,8 @@ at `a6` (it alternates its own three rounds). Headless, nothing is drawn, so eve
 CPU's share only; the GPU's share needs a windowed run, still to do.
 
 **The guards (`game/tests/cost_ai.gd`, Mission 4's airfield, Last Run stage 3).** Per man per
-frame = (thinking − frozen) ÷ men. Budget: 0.1 ms per man per frame (Assignment 9's
-CHANGE-BRIEF §4.4).
+frame = (thinking − frozen) ÷ men. Budget: 0.1 ms per man per frame (Assignment 9's brief,
+`git show a9:CHANGE-BRIEF.md` §4.4).
 
 | | `a9` (run 1, 2, 3) | Final build (run 1, 2, 3) |
 | :-- | --: | --: |

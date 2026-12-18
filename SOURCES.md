@@ -99,8 +99,8 @@ Each was found and checked to exist on 2026-12-12. Quote only what they say.
 - **The author:**
   - chose the technique from ten options: "go with your recommendation, behaviour tree with
     suspicion meter";
-  - wrote the learning objectives (`CHANGE-BRIEF.md` §3) and the four exercise designs with
-    their hints (§6);
+  - wrote the learning objectives (`git show a9:CHANGE-BRIEF.md` §3) and the four exercise designs
+    with their hints (§6);
   - chose to keep the exercises in order in one starter (choice A);
   - pointed out that physics ticks stay at 60 Hz whatever the frame rate, so E2's check must
     really catch a wrong use of `delta`;
@@ -128,7 +128,7 @@ Each was found and checked to exist on 2026-12-12. Quote only what they say.
 
 | Asset | Source | Authors (roles) | Licence | Date | Used in |
 | --- | --- | --- | --- | --- | --- |
-| `phone_ring.png` in `game/features/vehicles/freight_van/art/ring/` | drawn by `tools/art/make_phone_ring_sheet.py` (Pillow), committed beside it; six 64 x 64 cells, `hframes` 6, `vframes` 1 (`CHANGE-BRIEF.md` §2) | Claude Code wrote the script at the author's direction (#365-#366) | none needed: drawn for this game by code; the script is its provenance (`ATTRIBUTION.md` beside it) | 2026-11-22 | the dash's ringing phone, the `ring` clip (`game/animations/phone_ring.tres`) |
+| `phone_ring.png` in `game/features/vehicles/freight_van/art/ring/` | drawn by `tools/art/make_phone_ring_sheet.py` (Pillow), committed beside it; six 64 x 64 cells, `hframes` 6, `vframes` 1 (`git show a7:CHANGE-BRIEF.md` §2) | Claude Code wrote the script at the author's direction (#365-#366) | none needed: drawn for this game by code; the script is its provenance (`ATTRIBUTION.md` beside it) | 2026-11-22 | the dash's ringing phone, the `ring` clip (`game/animations/phone_ring.tres`) |
 | `EnterVan` in `game/features/characters/ethan/ethan.glb` | Mixamo's "Entering Car" (`source_assets/mixamo/Entering Car.fbx`), already credited in the game ("THE PEOPLE") | Adobe Mixamo; converted by `tools/art/convert_mixamo.py` | Mixamo's terms, as for Ethan's other clips | 2026-11-22 (its loop mode set in `ethan.glb.import`) | Ethan getting into the van |
 | `PistolIdle`, `PistolReload` (and `PistolAim`, its first frame) in `ethan.glb`, upper body in `game/animations/ethan_pistol.tres` | Mixamo's "Pistol Idle" and "Reloading" for Ch33 (`source_assets/mixamo/`), downloaded by the author with their Adobe account (#389) | Adobe Mixamo; converted by `tools/art/convert_mixamo.py`, the upper body kept by `tools/art/make_pistol_upper_body.gd` | Mixamo's terms, as for Ethan's other clips | 2026-11-22 | Ethan's pistol held and reloaded in Mission 3 |
 | `m16.glb` in `game/features/weapons/rifle/` | "M16 Assault Rifle" on Sketchfab (https://sketchfab.com/3d-models/339d0f7b21024387853dd926a5d51b50) | jeandiz (author) | CC BY 4.0 | 2026-11-22 (scaled to 1.00 m, textures 2K WebP; `ATTRIBUTION.md` beside it) | Ethan's rifle in Mission 3 (C68, #393-#394) |
@@ -198,10 +198,10 @@ else to follow best practice, and Claude Code drew them with a script instead (#
 ### Written or decided by the author
 
 - The choice of the four effects, which are graded, and the realism bar (#131–#141).
-- The draft of `CHANGE-BRIEF.md`, with its intent, timings, contrast, scale and predictions,
-  and the decisions written into it on 2026-11-07: both B effects graded; B1's condition, its
-  collision with splashes and its rain already falling; A2 moving with the van and firing at
-  the hit.
+- The draft of `CHANGE-BRIEF.md` (now `git show a6:CHANGE-BRIEF.md`), with its intent, timings,
+  contrast, scale and predictions, and the decisions written into it on 2026-11-07: both B effects
+  graded; B1's condition, its collision with splashes and its rain already falling; A2 moving with
+  the van and firing at the hit.
 - The request that all four effects be clearly visible, as in the real world (#144).
 - To come: the frame strips, the verdicts in `docs/TUNING.md`, the checks in the running game, the GPU
   price, Step 6's process shader and its answers, and the film.
@@ -324,7 +324,7 @@ Credits files: `game/assets/textures/windshield/ATTRIBUTION.md`,
   - `tools/make_fog_textures.py` and the three fog textures with their import
     settings;
   - `light_fog.tres` and `heavy_fog.tres`, with the author's values from
-    CHANGE-BRIEF §5.8;
+    `a5`'s CHANGE-BRIEF §5.8;
   - the overlay hookup.
 - Hint experiment and captures:
   - `tools/make_hint_png.gd`, the hint-experiment scene and its materials;

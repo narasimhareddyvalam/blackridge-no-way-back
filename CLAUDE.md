@@ -1,4 +1,5 @@
 @AGENTS.md
+@CHANGE-BRIEF.md
 
 ## Project context
 
@@ -16,8 +17,8 @@
   - Mission 3, Dead Freight: in `last_run/` (the ambush at berth 2, `ambush.gd`).
   - Mission 4, Last Run: also in `last_run/` (`convoy.gd`, `roadblock.gd`,
     `hangar_encounter.gd`, then `epilogue.gd`).
-- **The guards** (Assignment 9's technique; its brief, `CHANGE-BRIEF.md`, is history at tag
-  `a9`, and its rules R1-R17 still hold wherever guards stand):
+- **The guards** (Assignment 9's technique: its brief is `git show a9:CHANGE-BRIEF.md`, and its
+  rules R1-R17 still hold wherever guards stand, R8 as revised in `CHANGE-BRIEF.md`):
   - A behaviour tree written from scratch (`game/shared/ai/behaviour_tree/`), fed by a suspicion
     meter (`game/shared/ai/suspicion_meter.gd`).
   - It decides for Mission 2's unarmed patrol guards (`characters/patrol_guard/patrol_guard.gd`,
@@ -83,7 +84,7 @@ for c in check_first_drive_art check_names check_sound_loops check_assets; do
   python3 -I tools/tests/$c.py | tail -1; done
 # the guards' cost (PERFORMANCE.md): three fresh processes
 LOG_DIR=logs/a10/<topic>/cost scripts/run-test.sh cost_ai.gd 60 600
-# an exercise check: PASS on the solution, FAIL on an assertion (never a script error) on the starter
+# an exercise check: PASS on the solution; on the starter, FAIL on an assertion, not a script error
 LOG_DIR=logs/a10/<topic>/exercises GODOT_PROJECT=teach/solution scripts/run-test.sh <check>.gd 60
 LOG_DIR=logs/a10/<topic>/exercises GODOT_PROJECT=teach/starter scripts/run-test.sh <check>.gd 60
 # a made model, a clip, a still for the author (Blender without a window)
@@ -181,6 +182,7 @@ plans A-H (`docs/superpowers/plans/`), then C78-C84. C84, 2026-12-18, added prop
 game: `docs/superpowers/specs/2026-12-18-made-props-design.md`. Read the rework's design,
 `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`, before changing a mission.
 
+`CHANGE-BRIEF.md` is Assignment 10's brief (approved 2026-12-18); earlier briefs stay at their tags.
 What remains is the final project's submission (Assignment 10, due 2026-12-20, 23:59 EST): the
 author's checks, writing and films, then the pull request to `main` and the tag `a10`
 (`HANDOFF.md`). Logs go under `logs/a10/`.
@@ -204,10 +206,10 @@ author's checks, writing and films, then the pull request to `main` and the tag 
 
 ## Ownership
 
-- The learning objectives (`CHANGE-BRIEF.md` §3), the exercise designs (§6) and the prose of
-  `teach/TUTORIAL.md` are the author's own words. Agents never write, edit, reformat or "fix"
-  them. They may review them and suggest changes in chat; an adopted suggestion is recorded in
-  `SOURCES.md`.
+- The learning objectives (`git show a9:CHANGE-BRIEF.md` §3), the exercise designs (§6) and the
+  prose of `teach/TUTORIAL.md` are the author's own words. Agents never write, edit, reformat or
+  "fix" them. They may review them and suggest changes in chat; an adopted suggestion is recorded
+  in `SOURCES.md`.
 - `FRICTIONAL.md`'s reflections and `SUBMISSION.md`'s statements are the author's words too.
 - Every file in `game/shaders/` is hand-written by the human. Agents never create, edit,
   reformat, rename or delete files there, even to fix an error; report shader problems instead.
@@ -261,4 +263,5 @@ author's checks, writing and films, then the pull request to `main` and the tag 
 ## Unconfirmed
 
 - The tailpipe's position (Assignment 6, B2): an assumed point until the author confirms it.
-- Every † value in `CHANGE-BRIEF.md`, until the author confirms it.
+- Every † value in Assignment 9's brief (`git show a9:CHANGE-BRIEF.md`), until the author confirms
+  it.

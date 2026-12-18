@@ -79,7 +79,7 @@ Two earlier logs carry an `ERROR:` line that is not the engine's leak report: `t
 (a string formatting error) and `test_save_rules` (a config parse error on a damaged file). Both
 were in Assignment 7's baseline too, so they are not new.
 
-## Technique behaviour (the rules of CHANGE-BRIEF.md §4.1), at `--fixed-fps 60`
+## Technique behaviour (the rules of `git show a9:CHANGE-BRIEF.md` §4.1), at `--fixed-fps 60`
 
 | Rule(s) | Test | Result | What it showed |
 | :-- | :-- | :-- | :-- |
@@ -109,7 +109,7 @@ before.
 | The debug view drawing from a guard's generator (F3) | `test_ai_determinism` R17 only, at tick 138 | `logs/ai/step6c_mutation_f3/` |
 | A guard setting the player's velocity (F4) | `test_ai_structure` T2 | `logs/ai/step6d_mutation/` |
 
-## Price (CHANGE-BRIEF.md §4.4)
+## Price (`git show a9:CHANGE-BRIEF.md` §4.4)
 
 `bash logs/ai/cost/run_cost.sh`: `cost_ai.gd` in three fresh processes, an empty-scene baseline,
 60 warm-up and 300 timed frames per case at `--fixed-fps 60`, the debug view off.
@@ -124,7 +124,7 @@ before.
 Budget: 0.1 ms per man per frame. Within it in every run. The per-man figure includes his
 animation; the direct step does not. With 3 men the difference is near the frame's own spread.
 
-## Exercise checks (CHANGE-BRIEF.md §6)
+## Exercise checks (`git show a9:CHANGE-BRIEF.md` §6)
 
 | Check | Solution | Starter (untouched) | Starter, earlier exercises solved (own assertion) |
 | :-- | :-- | :-- | :-- |
@@ -643,8 +643,8 @@ predates Assignment 5 and is not a SHADER or SCRIPT ERROR.
 | Shader | Evidence |
 | --- | --- |
 | `night_cluster.gdshader` | `get_shader_uniform_list()` lists `night_amount` (float), `night_color` (Color), `night_brightness` (float): checks 1–4 of `test_night_dimming.gd`. The author's reimport log `logs/import_night_cluster.log` has 0 SHADER ERROR lines. |
-| `foggy_windshield.gdshader` | `test_materials.gd` lists the Fog, Shape and Detail groups, 7 uniforms and 3 samplers with the right types. The source hints and declarations match CHANGE-BRIEF §5.4–5.5. Reimport log `logs/import_foggy_windshield.log` has 0 SHADER ERROR lines. |
-| `hint_experiment.gdshader` | `test_materials.gd` lists `color_read`, `data_read` and `show_data`, and its source hints match CHANGE-BRIEF §4. |
+| `foggy_windshield.gdshader` | `test_materials.gd` lists the Fog, Shape and Detail groups, 7 uniforms and 3 samplers with the right types. The source hints and declarations match `a5`'s CHANGE-BRIEF §5.4–5.5. Reimport log `logs/import_foggy_windshield.log` has 0 SHADER ERROR lines. |
+| `hint_experiment.gdshader` | `test_materials.gd` lists `color_read`, `data_read` and `show_data`, and its source hints match `a5`'s CHANGE-BRIEF §4. |
 
 ## Driver (30, 60 and 144 fps)
 
@@ -667,7 +667,7 @@ Every frame-rate run also showed:
 - a second van keeps its own material and value;
 - no frame changes faster than the fade-in rate.
 
-The measured frame counts equal the author's CHANGE-BRIEF Q5 table.
+The measured frame counts equal the author's CHANGE-BRIEF Q5 table (`git show a5:CHANGE-BRIEF.md`).
 
 ## Mutations
 
