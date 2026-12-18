@@ -1,0 +1,22 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Headless CPU price: wall time between frames, 240 measured after 60 to warm up, at a fixed 60 fps; the game's cases in 3 alternating rounds
+case                            mean ms     rounds' means       sd      p95      max
+empty scene, first (control)      0.002    0.002-0.002       0.001    0.003    0.006   
+game, every effect off            1.460    1.413-1.502       0.374    1.794    3.591   GPU emitters emitting: 1
+A1, two bursts alive              1.474    1.449-1.501       0.371    1.776    3.535   bursts alive at the end: 2
+A2, one burst alive               1.453    1.427-1.479       0.366    1.736    3.481   bursts alive at the end: 1
+B1, eight lamp volumes            1.443    1.434-1.453       0.376    1.747    3.379   lamp volumes shown and raining: 8
+B2, full throttle                 1.493    1.443-1.576       0.463    3.264    6.608   exhaust amount_ratio 0.80, emitting true, amount 300
+empty scene, last (control)       0.003    0.003-0.003       0.001    0.003    0.005   
+A1, two bursts alive against every effect off: +0.014 ms; the rounds vary by up to 0.089 ms (reads the same as every effect off)
+A2, one burst alive against every effect off: -0.008 ms; the rounds vary by up to 0.089 ms (reads the same as every effect off)
+B1, eight lamp volumes against every effect off: -0.017 ms; the rounds vary by up to 0.089 ms (reads the same as every effect off)
+B2, full throttle against every effect off: +0.033 ms; the rounds vary by up to 0.134 ms (reads the same as every effect off)
+The controls read 0.002 and 0.003 ms; the game with every effect off reads 1.460 ms.
+COST RESULT: 7 cases measured
+WARNING: 88 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 25 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

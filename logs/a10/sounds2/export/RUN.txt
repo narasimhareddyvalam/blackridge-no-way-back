@@ -1,0 +1,10 @@
+pack start 2026-12-18T20:56:19Z, revision 35802661
+export-pack exit 0
+release start 2026-12-18T20:56:45Z
+export-release exit 0
+end 2026-12-18T20:57:22Z
+-rw-r--r--@ 1 narasimhareddyvalam  staff  835844754 Dec 18 15:57 builds/macos/Blackridge.zip
+-rw-r--r--@ 1 narasimhareddyvalam  staff  775693940 Dec 18 15:56 builds/pack/blackridge_pack.zip
+c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72  builds/macos/Blackridge.zip
+e86e591e8092eb30d6ff064191dcad517e5d6ee62b5ddbda2df2a4c33adb69b6  builds/pack/blackridge_pack.zip
+exported app exit 0

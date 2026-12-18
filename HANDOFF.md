@@ -28,7 +28,12 @@ how many ever we get do them").**
   (`LOG_DIR=logs/a10/sounds2/suite scripts/run-all-tests.sh --workers 3`): 178 of 178, 3,231 of
   3,231 checks, "ALL CHECKS: 0 not as they should be"; playthrough to the title screen (its
   transcript moved to `logs/a10/sounds2/playthrough/` and the committed one restored).
-- **Next:** the export and the frame budget, taken again on this build.
+- **Export at `3580266`** (`logs/a10/sounds2/export/`): pack 2,326 files, none from tests,
+  experiments or previews; `Blackridge.zip` 835.8 MB, SHA-256
+  `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`; the exported app 600 frames
+  headless, exit 0, no error lines. Cost scripts (`logs/a10/sounds2/cost/`): a guard's step 0.0074
+  ms, effects unmeasurable, the game 1.46 ms. README, TEST-REPORT, PERFORMANCE and CHANGE-BRIEF
+  carry them.
 - **Unverified:** how any of it sounds (the author listens); the levels in a windowed run.
 - **Watch out:** the new loops loop because their `.import` files set `loop_mode=2`. A new loop
   needs the same.

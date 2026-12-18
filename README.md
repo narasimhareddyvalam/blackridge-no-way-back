@@ -139,12 +139,13 @@ The suites are listed in `scripts/tests.txt`; results and what they cannot show 
 
 **State claimed: export-ready, for macOS.** The preset `macOS` in `game/export_presets.cfg` (a
 universal app, ad-hoc signed, not notarized) leaves out `tests/`, `experiments/`, `previews/` and
-the benchmark scene, and carries no credentials. Evidence (`logs/a10/props/export/`, re-exported
-at `f3656fd` after the props made for the game, C84; the first export is in `logs/a10/export/`):
+the benchmark scene, and carries no credentials. Evidence (`logs/a10/sounds2/export/`, re-exported
+at `3580266` after the 57 more sound effects, C85; the earlier exports are in `logs/a10/export/`
+and `logs/a10/props/export/`):
 
-- `--export-pack` listing: 2,210 files, none of them tests or development scenes;
-- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 832.9 MB, SHA-256
-  `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0`;
+- `--export-pack` listing: 2,326 files, none of them tests or development scenes;
+- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 835.8 MB, SHA-256
+  `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`;
 - the exported app ran its main scene headless for 600 frames, exit 0, no error lines.
 
 The author's play of the exported build is the human check still to record. Because the app is
@@ -165,7 +166,7 @@ exported build are stored in the course media storage, not in Git:
 | --- | --- | --- | --- |
 | Film 1, godot-walkthrough: what the finished game does | to come | to come | to come |
 | Film 2, godot-gdd: why it is specified that way | to come | to come | to come |
-| The macOS build | `Blackridge.zip` | `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0` | to come |
+| The macOS build | `Blackridge.zip` | `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72` | to come |
 
 ## Pitch ledger
 

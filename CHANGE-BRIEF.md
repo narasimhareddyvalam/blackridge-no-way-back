@@ -150,6 +150,8 @@ reload; the takedown and a body falling; the menus' and the play screen's cues; 
 switches; vehicles heard on the road; the places' ambience; the cutscenes' events; and the ending's
 afternoon, which falls silent at the black. Nothing above changes: no sound reads or writes game
 state, the guards decide as before, and the world's light budget holds. `test_more_sounds` (11/11)
-pins them; the full suite passed 178 of 178. The export and the frame budget are taken again on the
-build with them (see the next revision or `TEST-REPORT.md`).
+pins them; the full suite passed 178 of 178. The export was made again on the build with them
+(`3580266`): a pack listing of 2,326 files with no test or development file, `Blackridge.zip` with
+SHA-256 `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`, the exported app 600
+frames headless, exit 0; the frame budget held (a guard's own step 0.0074 ms, as at `a9`).
 

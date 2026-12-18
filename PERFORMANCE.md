@@ -49,6 +49,12 @@ Two lessons stand: a cost number needs the machine's state beside it, and the sp
 processes is wide enough that a range, not one run, is the reading. The GPU's share still needs a
 windowed run.
 
+**Again with the 57 more sound effects (C85), 2026-12-18 at 20:57 UTC (`3580266`).** Per man per
+frame 0.0229, 0.0209, 0.0290 ms at 3 men and 0.0262, 0.0270, 0.0262 ms at 24; one man's own step
+0.0074 ms in each run; the four effect cases within the rounds' spread (+0.033 ms at most against
+up to 0.134 ms of spread); the game with every effect off 1.460 ms. The sounds cost the CPU nothing
+these scripts can measure; the reading above stands (`logs/a10/sounds2/cost/`).
+
 **The morning's run, as taken.**
 
 The brief asks for Assignment 6's particle cost script and Assignment 9's AI cost script on the
