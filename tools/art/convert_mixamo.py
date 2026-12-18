@@ -56,8 +56,8 @@ UPPER_BODY = {"PistolIdle", "PistolReload", "PistolAim", "RifleIdleA", "RifleIdl
               "RifleFire", "RifleAimDown", "RifleReload", "RifleHit", "RifleGrab", "RifleAway"}
 ## The rifle's gaits (the Basic Shooter Pack): walked in place like his own walk, but looped by
 ## ethan.glb.import, not by a name suffix (Assignment 7, #396).
-RIFLE_GAITS = {"RifleWalk", "RifleWalkBack", "RifleRun", "RifleRunBack", "RifleStrafe",
-               "RifleStrafeLeft", "RifleStrafeRight", "RifleStrafe2"}
+RIFLE_GAITS = {"RifleWalk", "RifleWalkBack", "RifleRun", "RifleRunBack", "RifleQuickStrafeRight",
+               "RifleStrafeLeft", "RifleStrafeRight", "RifleQuickStrafeLeft"}
 UPPER_BONES = ("Spine", "Neck", "Head", "Shoulder", "Arm", "Hand")
 FPS = 30.0
 CHARACTERS = {
@@ -79,10 +79,10 @@ CHARACTERS = {
         ("basic_shooter_pack/walking backwards.fbx", "RifleWalkBack"),
         ("basic_shooter_pack/rifle run.fbx", "RifleRun"),
         ("basic_shooter_pack/run backwards.fbx", "RifleRunBack"),
-        ("basic_shooter_pack/strafe.fbx", "RifleStrafe"),
+        ("basic_shooter_pack/strafe.fbx", "RifleQuickStrafeRight"),
         ("basic_shooter_pack/strafe left.fbx", "RifleStrafeLeft"),
         ("basic_shooter_pack/strafe right.fbx", "RifleStrafeRight"),
-        ("basic_shooter_pack/strafe (2).fbx", "RifleStrafe2"),
+        ("basic_shooter_pack/strafe (2).fbx", "RifleQuickStrafeLeft"),
         ("basic_shooter_pack/turn left.fbx", "RifleTurnLeft"),
         ("basic_shooter_pack/turning right 45 degrees.fbx", "RifleTurnRight"),
         ("Male Sitting Pose.fbx", "Sit")]),

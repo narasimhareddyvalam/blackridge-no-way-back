@@ -2,21 +2,21 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cga5j4rm8ybcd"
-path.s3tc="res://.godot/imported/ethan_Ch33_1001_Diffuse.webp-de709e2d7675cfcd6517d1fd4bf44a47.s3tc.ctex"
-path.etc2="res://.godot/imported/ethan_Ch33_1001_Diffuse.webp-de709e2d7675cfcd6517d1fd4bf44a47.etc2.ctex"
+uid="uid://dpw8ltwemi77b"
+path.s3tc="res://.godot/imported/ethan_body_normal.webp-2e9908350e97ea8fe3ef02732e77282a.s3tc.ctex"
+path.etc2="res://.godot/imported/ethan_body_normal.webp-2e9908350e97ea8fe3ef02732e77282a.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "6f3f01ea21bf71c71e01ff20a1915a51"
+"md5": "098f9438368b35d41f53d3b421329c7e"
 }
 
 [deps]
 
-source_file="res://features/characters/ethan/ethan_Ch33_1001_Diffuse.webp"
-dest_files=["res://.godot/imported/ethan_Ch33_1001_Diffuse.webp-de709e2d7675cfcd6517d1fd4bf44a47.s3tc.ctex", "res://.godot/imported/ethan_Ch33_1001_Diffuse.webp-de709e2d7675cfcd6517d1fd4bf44a47.etc2.ctex"]
+source_file="res://features/characters/ethan/ethan_body_normal.webp"
+dest_files=["res://.godot/imported/ethan_body_normal.webp-2e9908350e97ea8fe3ef02732e77282a.s3tc.ctex", "res://.godot/imported/ethan_body_normal.webp-2e9908350e97ea8fe3ef02732e77282a.etc2.ctex"]
 
 [params]
 
@@ -26,7 +26,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
