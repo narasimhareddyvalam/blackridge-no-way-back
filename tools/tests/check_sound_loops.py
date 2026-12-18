@@ -5,7 +5,15 @@ part 4; C4's final review heard the PC-12's whine click and step every 2 s at it
 Each loop's last sample to its first must step no more than twice the loop's own 95th-percentile
 sample-to-sample step. The bell and the rumble loop whole; the whine from 6.0 s to its end (as
 airfield.gd plays it). The places' loops (rework Plan E part 3, game/features/audio/life) loop
-whole. Run from the repository root: python3 tools/tests/check_sound_loops.py
+whole. The game's own loops in game/features/audio/first_drive, generated with ElevenLabs
+(tools/make_sounds_elevenlabs.py, 2026-12-18), loop whole too, and their steady ones must not sag
+across the 0.5 s cross-fade the finishing step puts at each loop's end: these sounds vary on their
+own (an engine labours, rain gusts), so the cross-fade's mean level is set against the loop's
+median 0.5 s stretch, which a linear cross-fade on noise (-1.8 dB) or a faded edge fails, and the
+cross-fade's quietest 50 ms may be no more than 3 dB under the loop's own quietest tenth (a hole).
+A steady loop also holds its level all the way round: no 50 ms window more than 10 dB under its
+median (the first horn ElevenLabs gave was two honks with silence between, so a held horn pulsed).
+Run from the repository root: python3 tools/tests/check_sound_loops.py
 """
 
 import math
@@ -20,6 +28,12 @@ LOOPS = [("crossing_bell.wav", 0.0), ("train_rumble.wav", 0.0), ("prop_whine.wav
     (os.path.join("..", "life", name), 0.0) for name in ("tin_roof_rain.wav", "canopy_rain.wav",
                                                        "station_radio.wav", "depot_radio.wav",
                                                        "reefer_hum.wav")]
+FIRST_DRIVE = ("engine.wav", "rain.wav", "cabin_rain.wav", "tires.wav", "wind.wav", "skid.wav",
+               "horn.wav", "phone_ring.wav", "breathing.wav")
+LOOPS += [(os.path.join("..", "first_drive", name), 0.0) for name in FIRST_DRIVE]
+STEADY = ("engine.wav", "rain.wav", "cabin_rain.wav", "tires.wav", "wind.wav", "skid.wav",
+          "horn.wav")
+CROSSFADE = 0.5
 
 
 def samples(path):
@@ -37,6 +51,37 @@ def dip(values, rate):
     levels = [(sum(v * v for v in window) / size) ** 0.5 + 1e-9 for window in windows]
     middle = sorted(levels)[len(levels) // 2]
     return 20 * math.log10(min(levels[:5]) / middle)
+
+
+def seam_sag(values, rate):
+    """The mean level of a loop's last CROSSFADE seconds (its cross-fade) against the median mean
+    level of every CROSSFADE-long stretch of the loop, in dB."""
+    size = int(0.05 * rate)
+    powers = [sum(v * v for v in values[i:i + size]) / size + 1e-9
+              for i in range(0, len(values) - size, size)]
+    span = int(round(CROSSFADE / 0.05))
+    stretches = [sum(powers[i:i + span]) / span for i in range(len(powers) - span + 1)]
+    middle = sorted(stretches)[len(stretches) // 2]
+    return 10 * math.log10(stretches[-1] / middle)
+
+
+def steadiness(values, rate):
+    """The quietest 50 ms window of a whole loop against its median window, in dB."""
+    size = int(0.05 * rate)
+    powers = sorted(sum(v * v for v in values[i:i + size]) / size + 1e-9
+                    for i in range(0, len(values) - size, size))
+    return 10 * math.log10(powers[0] / powers[len(powers) // 2])
+
+
+def seam_hole(values, rate):
+    """The quietest 50 ms window of a loop's cross-fade against the loop's 10th-percentile window,
+    in dB: a hole there is a click or a gap every time the loop comes round."""
+    size = int(0.05 * rate)
+    powers = [sum(v * v for v in values[i:i + size]) / size + 1e-9
+              for i in range(0, len(values) - size, size)]
+    span = int(round(CROSSFADE / 0.05))
+    quiet = sorted(powers)[len(powers) // 10]
+    return 10 * math.log10(min(powers[-span:]) / quiet)
 
 
 def main():
@@ -58,6 +103,17 @@ def main():
         failures += 0 if good else 1
         print("%s: %s seam level %.1f dB against the loop's median (no lower than -1.5)" % (
             "PASS" if good else "FAIL", name, sag))
+    for name in STEADY:
+        rate, values = samples(os.path.join(ROOT, "..", "first_drive", name))
+        sag = seam_sag(values, rate)
+        hole = seam_hole(values, rate)
+        held = steadiness(values, rate)
+        good = sag >= -1.5 and hole >= -3.0 and held >= -10.0
+        failures += 0 if good else 1
+        print("%s: %s cross-fade level %.1f dB against the loop's median 0.5 s (no lower than "
+              "-1.5), its quietest 50 ms %.1f dB against the loop's quietest tenth (no lower than "
+              "-3), the loop's quietest 50 ms %.1f dB against its median (no lower than -10)"
+              % ("PASS" if good else "FAIL", name, sag, hole, held))
     print("SOUND LOOPS RESULT: %d failures" % failures)
     return 1 if failures else 0
 
