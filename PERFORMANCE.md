@@ -23,6 +23,54 @@ effect kept (C21; prediction P9 in `CHANGE-BRIEF.md`).
 The Air slows itself down when hot. The same unchanged scene measured 21 FPS cool, and
 10–14 FPS after many back-to-back runs. Compare only numbers taken in one sitting.
 
+## 2026-12-18: the final project's frame budget (Assignment 10)
+
+The brief asks for Assignment 6's particle cost script and Assignment 9's AI cost script on the
+final build, against their `a6` and `a9` numbers. Both ran on `d522923` (the final game's code;
+the commits after it change documents, tests, the HUD's weapon card and the sounds), headless at
+`--fixed-fps 60`, through `scripts/run-test.sh`, by `bash logs/a10/cost/run_cost.sh`: the AI
+script in three fresh processes one after another, as at `a9`, then the particle script once, as
+at `a6` (it alternates its own three rounds). Headless, nothing is drawn, so every number is the
+CPU's share only; the GPU's share needs a windowed run, still to do.
+
+**The guards (`game/tests/cost_ai.gd`, Mission 4's airfield, Last Run stage 3).** Per man per
+frame = (thinking − frozen) ÷ men. Budget: 0.1 ms per man per frame (Assignment 9's
+CHANGE-BRIEF §4.4).
+
+| | `a9` (run 1, 2, 3) | Final build (run 1, 2, 3) |
+| :-- | --: | --: |
+| Per man per frame, 3 men | 0.0300, 0.0247, 0.0132 ms | 0.0400, 0.0774, 0.0643 ms |
+| Per man per frame, 24 men | 0.0275, 0.0291, 0.0258 ms | 0.0487, 0.0924, 0.0463 ms |
+| One man's own step, timed directly (mean) | 0.0074, 0.0074, 0.0072 ms | 0.0143, 0.0149, 0.0142 ms |
+| Within the 0.1 ms budget | every run | every run |
+
+Every run is still within the budget, but a man costs about twice what he did at `a9`: his own
+step went from 0.0074 to 0.0145 ms. Since `a9` the rework gave the armed men more to do each tick:
+sight that shortens in the dark (`sight_reach`), the takedown checks, the stall check when a man
+cannot get through, and the three meters. The worst run, 24 men at 0.0924 ms, is 92% of the
+budget; the design never has more than 3 men at once, the worst of which ran at 0.0774 ms. The
+runs vary between processes by more than at `a9` (0.040 to 0.077 ms for the same 3 men), so read
+the range, not one number.
+
+**The particle effects (`game/tests/cost_effects.gd`, Mission 1's first drive).**
+
+| | `a6` | Final build |
+| :-- | --: | --: |
+| The game with every effect off | 0.459 ms | 2.793 ms |
+| A1 (two bursts) against it | −0.001 ms | −0.004 ms |
+| A2 (one burst) | −0.002 ms | −0.038 ms |
+| B1 (eight lamp volumes) | −0.005 ms | −0.075 ms |
+| B2 (full throttle) | +0.013 ms | −0.058 ms |
+| How much the rounds vary | up to 0.039 ms | up to 0.237 ms |
+
+The effects still cost nothing the CPU can measure: each reads the same as every effect off,
+inside the rounds' spread. The game itself costs six times what it did at `a6`, 2.8 ms a frame
+headless, because the world grew from one drive to four missions with workers, traffic, guards and
+places; 2.8 ms is 17% of a 60 FPS frame on the CPU. A headless run processes no GPU particles, as
+at `a6`, so what the effects cost the GPU is not in these numbers.
+
+Logs: `logs/a10/cost/` (`RUN.txt`, `ai_run1` to `ai_run3`, `effects`).
+
 ## 2026-10-31: performance pass (Run 9)
 
 **Before:** 20.8 FPS parked (48 ms per frame), with 5,319 draw calls and 15.2M triangles
@@ -211,3 +259,6 @@ So the driver's mirror updates 30 times a second. In the final build `capture_mi
 - A 10-minute windowed drive on a warm Mac (P9). The slowest 5% of frames (17–19 ms) sit
   just above the 16.7 ms budget for 60 FPS, so a hot machine may show occasional drops.
 - Other hardware, and an exported build.
+- The final build's GPU frame time, windowed, on power and on battery (the Assignment 8 pitch's
+  "measured on power and battery"): the CPU's share is above (2026-12-18); the GPU's waits for a
+  windowed run with the author's OK.

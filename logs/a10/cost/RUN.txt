@@ -1,0 +1,24 @@
+start 2026-12-18T15:30:28Z, revision d522923b
+cost_ai run 1 exit 0
+cost_ai run 2 exit 0
+cost_ai run 3 exit 0
+cost_effects exit 0
+end 2026-12-18T15:31:36Z
+PER MAN, 3 men: 0.0400 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0487 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0148, 0.0140, 0.0141 ms; mean 0.0143 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+PER MAN, 3 men: 0.0774 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0924 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0154, 0.0147, 0.0146 ms; mean 0.0149 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+PER MAN, 3 men: 0.0643 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0463 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0148, 0.0139, 0.0138 ms; mean 0.0142 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+case                            mean ms     rounds' means       sd      p95      max
+A1, two bursts alive against every effect off: -0.004 ms; the rounds vary by up to 0.237 ms (reads the same as every effect off)
+A2, one burst alive against every effect off: -0.038 ms; the rounds vary by up to 0.237 ms (reads the same as every effect off)
+B1, eight lamp volumes against every effect off: -0.075 ms; the rounds vary by up to 0.237 ms (reads the same as every effect off)
+B2, full throttle against every effect off: -0.058 ms; the rounds vary by up to 0.237 ms (reads the same as every effect off)
+The controls read 0.004 and 0.005 ms; the game with every effect off reads 2.793 ms.
