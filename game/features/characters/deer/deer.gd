@@ -51,7 +51,7 @@ func _ready() -> void:
 	_player.callback_mode_process = AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_MANUAL
 	var root := NodePath(String(_player.get_node(_player.root_node).get_path_to(_skeleton))
 		+ ":" + ROOT_BONE)
-	var standing := _player.get_animation("Stand_Idle_02")
+	var standing := _player.get_animation("Idle")
 	_root_turn = standing.rotation_track_interpolate(standing.find_track(root,
 		Animation.TYPE_ROTATION_3D), 0.0)
 	_root_bone = _skeleton.find_bone(ROOT_BONE)
@@ -68,7 +68,7 @@ func place(spot: Vector3, across: Vector3) -> void:
 	set_physics_process(true)
 	if vehicle != null:
 		_ray.exclude = [vehicle.get_rid()]
-	_player.play("Stand_Eating_01")
+	_player.play("Graze")
 	_advance(0.0)
 	_to_ground()
 
@@ -87,7 +87,7 @@ func _physics_process(delta: float) -> void:
 	elif phase == "stepping" and (global_position - _start).length() >= WALK_OUT:
 		phase = "frozen"
 		_frozen_for = 0.0
-		_player.play("Stand_Idle_02", BLEND)
+		_player.play("Idle", BLEND)
 	elif phase == "frozen":
 		_frozen_for += delta
 		if eta <= BOUND_ETA or _frozen_for >= FREEZE_MAX:
@@ -115,7 +115,7 @@ func _seen() -> bool:
 
 func _bound() -> void:
 	phase = "bounding"
-	_player.play("Trans_Stand_to_Sprint", BLEND * 0.5)
+	_player.play("SprintStart", BLEND * 0.5)
 	_player.queue("Sprint")
 
 

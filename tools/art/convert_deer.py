@@ -7,11 +7,13 @@ What it changes:
   round, a flip from left to right that would turn her winding inside out in Godot. She is
   symmetric, and her triangles face outward without it;
 - a stray, hidden 2 m icosphere at the origin is dropped (every mesh not on her rig);
-- she is scaled to a real white-tailed doe's 0.90 m at the withers, standing (Stand_Idle_02), her
+- she is scaled to a real white-tailed doe's 0.90 m at the withers, standing (Idle), her
   hooves on the ground at the origin, facing -Y (a glTF model's front);
-- twelve of her clips are kept, named as Godot imports them. The cycles end in "-loop" (WalkSlow,
-  Walk, Trot, Run, Sprint, Stand_Idle_02, Stand_Breathing_01, Stand_Eating_01); JumpStand,
-  Trans_Stand_to_Sprint, Trans_TurnL and Trans_TurnR play once. Their travel stays on RigRoot_01,
+- twelve of her clips are kept, each named for what she does (the pack's "Stand_Idle_02" becomes
+  Idle, "Stand_Breathing_01" Breathe, "Stand_Eating_01" Graze, "Trans_Stand_to_Sprint"
+  SprintStart, "Trans_TurnL" and "Trans_TurnR" TurnLeft and TurnRight). The cycles end in "-loop"
+  (WalkSlow, Walk, Trot, Run, Sprint, Idle, Breathe, Graze); JumpStand, SprintStart, TurnLeft and
+  TurnRight play once. Their travel stays on RigRoot_01,
   her root-motion bone: the game moves her by it, so her hooves never slide. That bone's rest (from
   Blender's guess at her bind pose) is a half turn from the turn every clip gives it; root motion
   leaves the bone at its rest, so deer.gd holds it at the clips' turn;
@@ -31,13 +33,15 @@ SOURCE = pathlib.Path("source_assets/sketchfab/35_doe/scene.gltf")
 TARGET = pathlib.Path("game/features/characters/deer/deer.glb")
 WITHERS = 0.90
 STANDING = "Stand_Idle_02"
+STANDING_CLIP = "Idle"
 CHEST = "RigChest_013"
 ROOT = "RigRoot_01"
 QUALITY = 90
-CLIPS = {"WalkSlow": True, "Walk": True, "Trot": True, "Run": True, "Sprint": True,
-         "Stand_Idle_02": True, "Stand_Breathing_01": True, "Stand_Eating_01": True,
-         "JumpStand": False, "Trans_Stand_to_Sprint": False, "Trans_TurnL": False,
-         "Trans_TurnR": False}
+CLIPS = {"WalkSlow": ("WalkSlow", True), "Walk": ("Walk", True), "Trot": ("Trot", True),
+         "Run": ("Run", True), "Sprint": ("Sprint", True), "Stand_Idle_02": ("Idle", True),
+         "Stand_Breathing_01": ("Breathe", True), "Stand_Eating_01": ("Graze", True),
+         "JumpStand": ("JumpStand", False), "Trans_Stand_to_Sprint": ("SprintStart", False),
+         "Trans_TurnL": ("TurnLeft", False), "Trans_TurnR": ("TurnRight", False)}
 
 
 def evaluated_points(body):
@@ -103,17 +107,16 @@ def main():
         if action.name not in CLIPS:
             bpy.data.actions.remove(action)
     travel = {}
-    for name, loops in CLIPS.items():
-        action = bpy.data.actions[name]
+    for source, (name, loops) in CLIPS.items():
+        action = bpy.data.actions[source]
         armature.animation_data.action = action
         first, last = int(action.frame_range[0]), int(action.frame_range[1])
         bpy.context.scene.frame_set(first)
         start = (armature.matrix_world @ armature.pose.bones[ROOT].head).copy()
         bpy.context.scene.frame_set(last)
         travel[name] = ((armature.matrix_world @ armature.pose.bones[ROOT].head) - start).length
-        if loops:
-            action.name = name + "-loop"
-    stand_action = bpy.data.actions.get(STANDING + "-loop")
+        action.name = name + "-loop" if loops else name
+    stand_action = bpy.data.actions.get(STANDING_CLIP + "-loop")
     armature.animation_data.action = stand_action
     bpy.context.scene.frame_set(0)
     TARGET.parent.mkdir(parents=True, exist_ok=True)

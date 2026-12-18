@@ -249,8 +249,8 @@ Claude Code converted it with `tools/art/convert_deer.py` on 2026-12-17, at the 
   icosphere dropped.
 - **Her size:** scaled to a white-tailed doe's 0.90 m at the withers, her hooves at the origin,
   facing -Y (a glTF model's front).
-- **The clips:** twelve of her 55 kept: WalkSlow, Walk, Trot, Run, Sprint, three idles and eating
-  looping; JumpStand, Trans_Stand_to_Sprint and the two turns once. Their travel stays on her root
+- **The clips:** twelve of her 55 kept: WalkSlow, Walk, Trot, Run, Sprint, Idle, Breathe and Graze
+  looping; JumpStand, SprintStart and the two turns once. Their travel stays on her root
   bone, RigRoot_01, and the game moves her by it.
 - **Textures:** written as WebP, compressed for the GPU in Godot.
 - **In the game:** `deer/deer.gd`, placed by Mission 1 (`night_freight/first_drive.gd`).
