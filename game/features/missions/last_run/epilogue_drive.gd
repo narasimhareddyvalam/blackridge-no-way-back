@@ -7,7 +7,9 @@ extends Node3D
 ## while the epilogue's music plays. At the road's end (ROAD_END), or after LIMIT seconds, the
 ## picture fades and it is `done`: the epilogue goes back to the house.
 ## The van is driven here, not by the game's van: a short, gentle drive on a straight road, its
-## edges holding it (EDGE). Built when the drive starts, freed after.
+## edges holding it (EDGE: its middle 3.2 m at most from the road's, so nothing standing beside the
+## street or the road is in its reach); S held at a standstill backs it up, so a player can always
+## back off and go round. Built when the drive starts, freed after.
 
 signal finished
 
@@ -45,7 +47,10 @@ const COAST := 0.35
 const WHEELBASE := 3.5
 const STEER_MAX := 0.5
 const STEER_RATE := 1.6
-const EDGE := 5.6
+const EDGE := 3.2
+## Backing up: how fast at most, and how quickly it gathers.
+const REVERSE_TOP := 3.0
+const REVERSE_ACCEL := 1.8
 ## It never turns more than this from the road's way (no turning back on a drive out of town).
 const TURN_LIMIT := 0.6
 const ROAD_END := 650.0
@@ -60,8 +65,11 @@ const LAST_POLE := 50.0
 const WIRE_HIGH := 5.85
 const WIRE_SAG := 0.8
 const DASH := Vector2(3.0, 12.0)
-## How far the drive's cameras see: the hills along the horizon (`road/road_life.gd`).
+## How far the drive's cameras see: the hills along the horizon (`road/road_life.gd`); the trees
+## along the road drawn within TREES_SEEN, fading out over their last 100 m (the haze has most of
+## them by then).
 const SEEN_TO := 2500.0
+const TREES_SEEN := 650.0
 const SHOULDER := 1.5
 
 ## Driving (until its end), then done.
@@ -109,18 +117,20 @@ class Seated extends SkeletonModifier3D:
 
 ## Starts the drive: the road out of town and the van at `start` (on the street, facing along it),
 ## its cameras (the one behind it current), the hint on `layer`. `trees`: the epilogue's tree kinds.
-func begin(start: Transform3D, street_z: float, layer: CanvasLayer, trees: Array) -> void:
+func begin(start: Transform3D, street_z: float, layer: CanvasLayer, trees: Array,
+		parked: Array[Rect2] = []) -> void:
 	road_z = street_z
 	_layer = layer
 	life = RoadLife.new()
 	life.name = "Life"
 	add_child(life)
+	life.parked = parked
 	life.build(road_z, ROAD_FROM, ROAD_END)
 	_open_road(trees)
 	_build_van(start)
 	_overlay()
 	_engine = AudioStreamPlayer.new()
-	_engine.stream = ENGINE
+	_engine.stream = RoadLife.looped(ENGINE)
 	_engine.volume_db = -20.0
 	add_child(_engine)
 	_engine.play()
@@ -143,7 +153,7 @@ func _process(delta: float) -> void:
 			_finish()
 		return
 	_drive(delta)
-	life.step(delta, van)
+	life.step(delta, van, Vector3(-sin(_yaw), 0.0, -cos(_yaw)) * _speed)
 	_follow(delta)
 	if Input.is_action_just_pressed("switch_view"):
 		_switch_view()
@@ -164,16 +174,22 @@ func _drive(delta: float) -> void:
 	var throttle := Input.get_action_strength("accelerate")
 	var braking := Input.get_action_strength("brake")
 	var turn := Input.get_action_strength("steer_left") - Input.get_action_strength("steer_right")
-	_speed += (throttle * ACCEL - braking * BRAKE) * delta
-	if throttle == 0.0:
-		_speed -= COAST * delta
-	_speed = clampf(_speed, 0.0, TOP_SPEED)
-	var reach := STEER_MAX / (1.0 + _speed * 0.12)
+	if _speed > 0.0 or (_speed == 0.0 and braking == 0.0):
+		_speed += (throttle * ACCEL - braking * BRAKE) * delta
+		if throttle == 0.0:
+			_speed -= COAST * delta
+		_speed = clampf(_speed, 0.0, TOP_SPEED)
+	else:
+		_speed += (throttle * BRAKE - braking * REVERSE_ACCEL) * delta
+		if braking == 0.0:
+			_speed += COAST * delta
+		_speed = clampf(_speed, -REVERSE_TOP, 0.0)
+	var reach := STEER_MAX / (1.0 + absf(_speed) * 0.12)
 	_steer = move_toward(_steer, turn * reach, STEER_RATE * delta)
 	_yaw += _speed / WHEELBASE * tan(_steer) * delta
 	_yaw = clampf(_yaw, -PI / 2.0 - TURN_LIMIT, -PI / 2.0 + TURN_LIMIT)
 	var ahead := Vector3(-sin(_yaw), 0.0, -cos(_yaw))
-	if _speed > 0.0 and life.blocks(van.position + ahead * _speed * delta, ahead):
+	if _speed != 0.0 and life.blocks(van.position + ahead * _speed * delta, ahead * signf(_speed)):
 		_speed = 0.0
 	van.position += ahead * _speed * delta
 	var off := van.position.z - road_z
@@ -186,7 +202,7 @@ func _drive(delta: float) -> void:
 		_wheels[index].rotation.x -= _speed / TYRE * delta
 		if index < 2:
 			_wheels[index].rotation.y = _steer
-	_engine.pitch_scale = 0.8 + _speed / TOP_SPEED * 0.9
+	_engine.pitch_scale = 0.8 + absf(_speed) / TOP_SPEED * 0.9
 
 
 func _follow(delta: float) -> void:
@@ -458,8 +474,12 @@ func _kept_clear(spot: Vector2) -> bool:
 
 
 ## A tree file holds a far stand-in and, for some kinds, several trees side by side: one tree kept,
-## near or far.
+## near or far, drawn within TREES_SEEN.
 static func _keep_one(tree: Node3D, far: bool) -> void:
+	for part: GeometryInstance3D in tree.find_children("*", "GeometryInstance3D", true, false):
+		part.visibility_range_end = TREES_SEEN
+		part.visibility_range_end_margin = 100.0
+		part.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	var kept := false
 	for mesh: MeshInstance3D in tree.find_children("*", "MeshInstance3D", true, false):
 		var is_far := String(mesh.name).ends_with("Far")

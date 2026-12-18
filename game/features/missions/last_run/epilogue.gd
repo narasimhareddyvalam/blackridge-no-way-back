@@ -8,8 +8,10 @@ extends Node
 ##
 ## The scene, as GAME_STORY writes it: they finish unpacking; Maya tells Ethan he no longer has to
 ## look after her, and he answers in the story's words; Lily interrupts in hers; he takes the keys
-## and they leave laughing, the drive's own music under the van as it goes down the road. The
-## camera stays on the empty driveway longer than expected and the music fades; slowly the frame
+## and they leave laughing, and the player drives the van down the street and out on the open
+## road with Maya and Lily beside him (`epilogue_drive.gd`, C80), the drive's own music looping
+## under it, the letterbox gone while he drives. Back at the house the camera stays on the empty
+## driveway longer than expected and the music fades; slowly the frame
 ## finds a black sedan across the street and, through its windshield, a man photographing the
 ## house, his phone held up before his face and the glass's daylight glare over him (his face
 ## never seen); his phone's four messages, word for word; he lowers it,
@@ -69,6 +71,7 @@ const HAZE := 0.0016
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const HomeDressing = preload("home_dressing.gd")
 const EpilogueDrive = preload("epilogue_drive.gd")
+const RoadLife = preload("road/road_life.gd")
 ## The watcher's shoulders as he sits, and his arms raised to hold the phone before his face.
 const SEATED_SHOULDERS := 1.12
 const PHONE_UP := 0.22
@@ -125,6 +128,9 @@ var _sedan: Node3D
 var _screen: MeshInstance3D
 var _arms: Node3D
 var _music: AudioStreamPlayer
+## The letterbox's two bars, away while the player drives (rework spec §7.2: they "slide away when
+## control returns").
+var _bars: Array[Control] = []
 var _engine: AudioStreamPlayer
 var _texts: Array[String] = []
 var _shown: Array[String] = []
@@ -406,7 +412,7 @@ func _lay_out() -> void:
 	_maya = _person(MAYA)
 	_lily = _person(LILY)
 	_music = AudioStreamPlayer.new()
-	_music.stream = MUSIC
+	_music.stream = RoadLife.looped(MUSIC)
 	_music.volume_db = -10.0
 	add_child(_music)
 	_engine = AudioStreamPlayer.new()
@@ -515,6 +521,7 @@ func _overlay() -> void:
 			bar.anchor_bottom = 1.0
 			bar.offset_top = -132.0
 		_layer.add_child(bar)
+		_bars.append(bar)
 	_subtitle = _label(24, Color(0.95, 0.95, 0.92))
 	_subtitle.anchor_left = 0.0
 	_subtitle.anchor_right = 1.0
@@ -672,7 +679,8 @@ func _note(text: String) -> void:
 		_shown.append(text)
 
 
-## The van down the drive and away along the street, the drive's music under it; the cast in it.
+## At "They leave laughing" (27 s) the cast leave the scene for the drive and its music begins,
+## looping through the drive; back at the empty driveway it fades (39-43 s).
 func _drive(delta: float) -> void:
 	if _clock >= 27.0 and _ethan.visible:
 		for person in [_ethan, _maya, _lily]:
@@ -682,24 +690,6 @@ func _drive(delta: float) -> void:
 		_music.volume_db = lerpf(-10.0, -60.0, (_clock - 39.0) / 4.0)
 	elif _clock >= 43.0 and _music.playing:
 		_music.stop()
-
-
-func _follow(car: Node3D, path: Array[Vector3], step: float) -> void:
-	var best := 1
-	for index in range(1, path.size()):
-		var a := path[index - 1]
-		var b := path[index]
-		var along := (car.position - a).dot((b - a).normalized())
-		if along < a.distance_to(b) - 0.2:
-			best = index
-			break
-	var target := path[best]
-	var to := Vector3(target.x - car.position.x, 0.0, target.z - car.position.z)
-	if to.length() < 0.01:
-		return
-	car.position += to.normalized() * minf(step, to.length())
-	var yaw := atan2(-to.x, -to.z)
-	car.rotation.y = lerp_angle(car.rotation.y, yaw, 0.12)
 
 
 ## The drive begins: the house's van gone from the drive, the van on the street with the three of
@@ -712,7 +702,33 @@ func _start_drive() -> void:
 	road_drive.name = "TheDrive"
 	world.add_child(road_drive)
 	road_drive.call("begin", Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(DRIVE_X + 6.0, 0.0,
-		STREET_Z + 1.9)), STREET_Z, _layer, [CEDAR, FIR, HEMLOCK, ALDER, CEDAR])
+		STREET_Z + 1.9)), STREET_Z, _layer, [CEDAR, FIR, HEMLOCK, ALDER, CEDAR], _parked())
+	for bar in _bars:
+		bar.visible = false
+
+
+## The cars parked beside the street (x, z): the watcher's sedan and the neighbours' cars at the
+## kerbs, from their meshes.
+func _parked() -> Array[Rect2]:
+	var cars: Array[Node3D] = [_sedan]
+	var dressing := world.get_node_or_null("Dressing")
+	if dressing != null:
+		for child: Node in dressing.get_children():
+			if String(child.name).begins_with("Car") \
+					and absf((child as Node3D).global_position.z - STREET_Z) < 6.0:
+				cars.append(child as Node3D)
+	var rects: Array[Rect2] = []
+	for car in cars:
+		var first := true
+		var rect := Rect2()
+		for mesh: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+			var box := mesh.global_transform * mesh.get_aabb()
+			var flat := Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+			rect = flat if first else rect.merge(flat)
+			first = false
+		if not first:
+			rects.append(rect)
+	return rects
 
 
 ## Back at the house after the drive, at the empty driveway's shot.
@@ -721,6 +737,8 @@ func _back_from_drive() -> void:
 	road_drive = null
 	_camera.make_current()
 	_clock = BACK_AT
+	for bar in _bars:
+		bar.visible = true
 
 
 ## The man photographing the house (his phone's glow at his face), then the engine, and away.

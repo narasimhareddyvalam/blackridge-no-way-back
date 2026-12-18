@@ -9,11 +9,17 @@ extends Node3D
 ## - a planted bed along the front, pots and a planter by the porch, a chair, Lily's scooter;
 ## - two neighbours' houses, wooden power poles with their wires, a hydrant, street trees and a
 ##   tree line across the street.
-## Nothing stands in the van's way down the drive and along the street, nor the watcher's sedan's
-## (`epilogue.gd`'s _drive and _watch). Models: Poly Haven (CC0) and Sketchfab (CC BY 4.0) in
-## art/home/, credited in its ATTRIBUTION.md and the game's credits.
+## Nothing stands within the reach of the van the player drives down the street (`epilogue_drive.gd`
+## keeps it to the road) nor in the watcher's sedan's way (`epilogue.gd`'s _watch). The small props
+## are drawn within SMALL_SEEN. Models: Poly Haven (CC0) and Sketchfab (CC BY 4.0) in art/home/,
+## credited in its ATTRIBUTION.md and the game's credits.
 
 const ART := "res://features/missions/last_run/art/home/"
+## The small props (pots, plants, toys, the hose, hydrant, bins, mailbox) drawn within this, fading
+## out over its last FADE_OVER metres (the final review: thousands of triangles each, seen far off).
+const SMALL_SEEN := 70.0
+const FADE_OVER := 10.0
+const SMALL: Array[String] = ["Garden", "Porch", "Toy", "Hose", "Hydrant", "Bin", "Mailbox"]
 const LawnGrass = preload("lawn_grass.gd")
 const HOUSE = preload("res://features/missions/last_run/art/house/built_house.glb")
 const HouseLook = preload("house/house_look.gd")
@@ -166,7 +172,7 @@ func _lawns(kerb_near: float, kerb_far: float) -> void:
 func _cars(kerb_near: float, kerb_far: float) -> void:
 	var maya := _place("Car", SEDAN.instantiate() as Node3D, Vector3(-16.5, 0.0, kerb_near - 1.05))
 	maya.rotation.y = PI / 2.0
-	var suv := _place("Car", SUV.instantiate() as Node3D, Vector3(_garage_x(NEIGHBOURS[0]), 0.0,
+	var suv := _place("Car", SUV.instantiate() as Node3D, Vector3(_garage_x(NEIGHBOURS[0]), 0.07,
 		-7.5))
 	suv.rotation.y = PI
 	var parked := _place("Car", SEDAN.instantiate() as Node3D, Vector3(-27.0, 0.0,
@@ -339,6 +345,11 @@ func _model(kind: String, file: String, at: Vector3, turn: float) -> Node3D:
 	var scene := load(ART + file + ".glb") as PackedScene
 	var node := _place(kind, scene.instantiate() as Node3D, at)
 	node.rotation.y = turn
+	if SMALL.has(kind):
+		for part: GeometryInstance3D in node.find_children("*", "GeometryInstance3D", true, false):
+			part.visibility_range_end = SMALL_SEEN
+			part.visibility_range_end_margin = FADE_OVER
+			part.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
 	return node
 
 

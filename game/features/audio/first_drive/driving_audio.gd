@@ -71,8 +71,10 @@ var _door_open_sound: AudioStream
 var _door_shut_sound: AudioStream
 var _muffle: AudioEffectLowPassFilter
 var _inside: float = 1.0
-var _door_was: float = 0.0
+var _door_open: bool = false
 var _pulled: bool = false
+## On the title the rain is the open rain, whatever the van is doing.
+var _title: bool = false
 
 
 func configure(van: CharacterBody3D) -> void:
@@ -210,7 +212,8 @@ func _process(delta: float) -> void:
 	if not is_instance_valid(vehicle):
 		return
 	var door := clampf(vehicle.driver_door, 0.0, 1.0)
-	var opening: float = maxf(vehicle.get_window_openness(), door) if vehicle.occupied else 1.0
+	var opening: float = maxf(vehicle.get_window_openness(), door) \
+		if vehicle.occupied and not _title else 1.0
 	var speed: float = absf(vehicle.speed) / vehicle.maximum_speed
 	var hush := linear_to_db(maxf(_hush, 0.0001))
 	_inside = move_toward(_inside, 1.0 if vehicle.occupied else 0.0, delta * INSIDE_RATE)
@@ -226,13 +229,14 @@ func _process(delta: float) -> void:
 		+ hush + outside_db
 	_roof_rain.volume_db = ROOF_RAIN_DB + hush + outside_db
 	_muffle.cutoff_hz = SHUT_CUTOFF * pow(OPEN_CUTOFF / SHUT_CUTOFF, opening)
-	if door > 0.02 and _door_was <= 0.02:
+	if door > 0.02 and not _door_open:
+		_door_open = true
 		_cab_door.stream = _door_open_sound
 		_sound(_cab_door, "cab_door_open")
-	elif door <= 0.001 and _door_was > 0.05:
+	elif door <= 0.001 and _door_open:
+		_door_open = false
 		_cab_door.stream = _door_shut_sound
 		_sound(_cab_door, "cab_door_shut")
-	_door_was = door
 	var pulled: bool = vehicle.handbrake_pulled
 	if pulled and not _pulled:
 		_sound(_handbrake, "handbrake")
@@ -342,6 +346,9 @@ func play_music() -> void:
 
 
 func title_ambience(value: bool) -> void:
+	_title = value
+	if value and _muffle != null:
+		_muffle.cutoff_hz = OPEN_CUTOFF
 	var mode := Node.PROCESS_MODE_ALWAYS if value else Node.PROCESS_MODE_INHERIT
 	_rain.process_mode = mode
 	_music.process_mode = mode

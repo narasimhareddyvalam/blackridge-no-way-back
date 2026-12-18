@@ -40,6 +40,9 @@ const TEXT_WIDTH := 380.0
 const TEXT_SECONDS := 10.0
 ## The help box (C83, after GTA's instructions): a short sentence at the upper left, its keys drawn
 ## as key caps ("[ESC]"), fading in and out over HELP_FADE seconds; at most HELP_WIDTH wide.
+## The HUD's layer: at play, and with its menu up, over everything (the ending's own world too).
+const PLAY_LAYER := 1
+const MENU_LAYER := 30
 const HELP_AT := Vector2(28.0, 26.0)
 const HELP_WIDTH := 430.0
 const HELP_FADE := 0.25
@@ -520,6 +523,7 @@ func _process(delta: float) -> void:
 
 
 func show_title(place: String, saved: String) -> void:
+	layer = MENU_LAYER
 	menu_visible = true
 	menu.show_title(place, saved)
 	_refresh_overlays()
@@ -530,6 +534,7 @@ func set_mission(mission: String) -> void:
 
 
 func show_pause(mission: String, next: String, last: String) -> void:
+	layer = MENU_LAYER
 	menu_visible = true
 	menu.show_pause(mission, _objective.text, _detail.text, next, last)
 	_refresh_overlays()
@@ -539,6 +544,7 @@ func set_menu(value: bool) -> void:
 	if value:
 		show_pause("", "", "")
 		return
+	layer = PLAY_LAYER
 	menu_visible = false
 	menu.close()
 	save_settings()

@@ -4,11 +4,13 @@ extends Node3D
 ## create props if you want to add in blender"). Built by `epilogue_drive.gd` beside its road and
 ## stepped by it while the drive plays; each prop named by its kind and a number (Barn1, Bale7...).
 ## - Traffic the other way (`cars`): sedans in everyday paints, box trucks, white vans and semis
-##   with their trailers, out of the haze ahead every few seconds at a country road's speeds, each
-##   one's engine heard as it passes (a 3D sound whose pitch drops as it goes by). Each keeps
-##   STOP_GAP behind whatever is in its lane ahead (the vehicle before it, or the van when the van
-##   is on the wrong side), stops short and waits, and goes on when the way clears; the van stops
-##   short of any of them (`blocks`).
+##   with their trailers, out of the haze ahead every few seconds once the van is out on the open
+##   road, at a country road's speeds, each one's engine heard as it passes (a looping 3D sound
+##   whose pitch drops as it goes by). Each keeps STOP_GAP behind whatever is in its lane ahead (the
+##   vehicle before it, or the van when the van is on the wrong side, braking for the van's own
+##   approach too), never comes within MIN_GAP of the van, stops short and waits, and goes on when
+##   the way clears; it eases out round a car parked on its side. The van stops short of any of
+##   them and of the parked cars (`blocks`).
 ## - Two farms on the open road, each a farmhouse (the family's house built again, C82, in a farm's
 ##   paint) with its gravel drive through a gap in the fence (`gates`) and its mailbox at the road,
 ##   a red barn built for the game (`tools/art/build_farm.py`), the first a silo, hay bales; fields
@@ -36,6 +38,7 @@ const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-S
 ## and the least gap the van keeps to a car ahead of it; the van's half length and half width.
 const LANE := 1.9
 const STOP_GAP := 6.0
+const MIN_GAP := 1.0
 const VAN_GAP := 1.5
 const VAN_HALF := 2.95
 const VAN_HALF_WIDE := 1.0
@@ -47,6 +50,11 @@ const FIRST := 2.0
 const EVERY := Vector2(5.0, 11.0)
 const BRAKE_HARD := 6.5
 const GATHER := 2.2
+## How far a passing engine is heard (past where the traffic starts); how fast a car eases out
+## round a parked car, and the room it leaves it.
+const HEARD_TO := 320.0
+const EASE := 1.5
+const PARKED_ROOM := 0.25
 ## The kinds: [half length, half width, slowest and fastest cruise (m/s), engine pitch, share].
 const SEDAN_KIND := 0
 const KINDS: Array = [[2.5, 0.92, Vector2(15.0, 20.0), 1.7, 0.45], [3.01, 1.14,
@@ -85,7 +93,11 @@ const FIELDS: Array = [[280.0, 440.0, -1.0, 13.0, 137.0, 0], [150.0, 410.0, 1.0,
 	[545.0, 690.0, 1.0, 13.0, 127.0, 2], [470.0, 660.0, -1.0, 13.0, 107.0, 0]]
 
 var cars: Array[Node3D] = []
+## The cars parked beside the street (x, z), which the traffic passes and the van stops short of.
+var parked: Array[Rect2] = []
 var _road_z := 0.0
+var _road_from := 0.0
+var _engine_loop: AudioStreamWAV
 var _road_end := 0.0
 var _next_in := FIRST
 var _random := RandomNumberGenerator.new()
@@ -112,8 +124,10 @@ class Vehicle extends Node3D:
 ## `road_z`.
 func build(road_z: float, road_from: float, road_end: float) -> void:
 	_road_z = road_z
+	_road_from = road_from
 	_road_end = road_end
 	_random.seed = 81024
+	_engine_loop = looped(ENGINE)
 	_traffic = Node3D.new()
 	_traffic.name = "Traffic"
 	add_child(_traffic)
@@ -143,16 +157,25 @@ func gates() -> Dictionary:
 	return _gates
 
 
-## Runs the traffic for `delta` seconds round `van`.
-func step(delta: float, van: Node3D) -> void:
+## A WAV made to loop from its start to its end (the engines' own files play once).
+static func looped(source: AudioStreamWAV) -> AudioStreamWAV:
+	var stream := source.duplicate() as AudioStreamWAV
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	return stream
+
+
+## Runs the traffic for `delta` seconds round `van`, moving at `velocity`.
+func step(delta: float, van: Node3D, velocity := Vector3.ZERO) -> void:
 	_van_at = van.position
 	_next_in -= delta
 	if _next_in <= 0.0:
 		_next_in = _random.randf_range(EVERY.x, EVERY.y)
-		if _van_at.x + AHEAD < _road_end + 40.0:
+		if _van_at.x >= _road_from and _van_at.x + AHEAD < _road_end + 40.0:
 			send(_pick_kind(), AHEAD)
 	cars.sort_custom(func(a: Node3D, b: Node3D) -> bool: return a.position.x < b.position.x)
-	var in_lane := absf(_van_at.z - (_road_z - LANE)) < VAN_HALF_WIDE + 1.4
+	var closing := maxf(0.0, velocity.x)
 	for index in range(cars.size()):
 		var car := cars[index] as Vehicle
 		var front := car.position.x - car.half_length
@@ -160,14 +183,24 @@ func step(delta: float, van: Node3D) -> void:
 		if index > 0:
 			var before := cars[index - 1] as Vehicle
 			room = front - (before.position.x + before.half_length)
-		if in_lane and _van_at.x < car.position.x:
-			room = minf(room, front - (_van_at.x + VAN_HALF))
+		var to_van := INF
+		if _van_at.x < car.position.x \
+				and absf(_van_at.z - car.position.z) < VAN_HALF_WIDE + car.half_width + 0.3:
+			to_van = front - (_van_at.x + VAN_HALF)
+			var meeting := closing * car.speed / BRAKE_HARD
+			room = minf(room, to_van - meeting)
 		var want := minf(car.cruise, sqrt(maxf(0.0, 2.0 * BRAKE_HARD * (room - STOP_GAP))))
 		if want < car.speed:
 			car.speed = maxf(want, car.speed - BRAKE_HARD * 1.5 * delta)
 		else:
 			car.speed = minf(want, car.speed + GATHER * delta)
-		car.position.x -= car.speed * delta
+		var move := car.speed * delta
+		if to_van < INF:
+			move = minf(move, maxf(0.0, to_van - MIN_GAP))
+			if move < car.speed * delta:
+				car.speed = move / maxf(delta, 0.0001)
+		car.position.x -= move
+		car.position.z = move_toward(car.position.z, _lane_for(car), EASE * delta)
 		for wheel: Node3D in car.wheels:
 			wheel.rotation.x -= car.speed / VAN_TYRE * delta
 	for car: Node3D in cars.duplicate():
@@ -176,8 +209,26 @@ func step(delta: float, van: Node3D) -> void:
 			car.queue_free()
 
 
-## Whether the van at `at`, heading `ahead`, would come within VAN_GAP of a vehicle before it.
+## Where a car keeps across the road: its lane, eased out toward the middle round a car parked on
+## its side beside it.
+func _lane_for(car: Vehicle) -> float:
+	var keep := _road_z - LANE
+	for rect in parked:
+		if rect.get_center().y < _road_z and absf(rect.get_center().x - car.position.x) \
+				< rect.size.x / 2.0 + car.half_length + 8.0:
+			keep = maxf(keep, rect.end.y + car.half_width + PARKED_ROOM)
+	return keep
+
+
+## Whether the van at `at`, going `ahead` (backing up, it points behind), would come within VAN_GAP
+## of a vehicle before it, or touch a parked car.
 func blocks(at: Vector3, ahead: Vector3) -> bool:
+	var side := Vector3(-ahead.z, 0.0, ahead.x) * VAN_HALF_WIDE
+	for corner: Vector3 in [at + ahead * (VAN_HALF + 0.3) + side, at + ahead * (VAN_HALF + 0.3)
+			- side, at + ahead * (VAN_HALF + 0.3), at + side, at - side]:
+		for rect in parked:
+			if rect.grow(0.2).has_point(Vector2(corner.x, corner.z)):
+				return true
 	for node: Node3D in cars:
 		var car := node as Vehicle
 		var offset := car.position - at
@@ -216,10 +267,10 @@ func send(kind: int, ahead: float) -> Node3D:
 		3:
 			_semi(car)
 	var engine := AudioStreamPlayer3D.new()
-	engine.stream = ENGINE
+	engine.stream = _engine_loop
 	engine.pitch_scale = float(spec[3]) * _random.randf_range(0.92, 1.08)
 	engine.unit_size = 7.0
-	engine.max_distance = 200.0
+	engine.max_distance = HEARD_TO
 	engine.volume_db = 2.0 if kind == 3 else -2.0
 	engine.doppler_tracking = AudioStreamPlayer3D.DOPPLER_TRACKING_IDLE_STEP
 	car.add_child(engine)

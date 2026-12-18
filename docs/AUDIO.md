@@ -162,8 +162,53 @@ with ffmpeg: `tools/audio/make_placeholder_foley.py` writes them to `game/featur
 - 40 sounds: the van's 19 prototype sounds, the three new events, and three takes of each of the
   six footsteps;
 - under the names the game already plays, so nothing else changes;
-- each prompt is listed by `python3 tools/make_sounds_elevenlabs.py --list` and recorded in the
-  script's table.
+- each prompt is listed in the table below (the script's own table; `python3
+  tools/make_sounds_elevenlabs.py --list` prints the same).
+
+The prompts (files under `game/features/audio/`):
+
+| Sound | File | Seconds asked | Plays | Prompt |
+| --- | --- | --- | --- | --- |
+| `engine` | `first_drive/engine.wav` | 8.0 | loop | Diesel delivery van engine idling steadily, heard from inside the closed cab, low even rumble, no revving, constant |
+| `rain` | `first_drive/rain.wav` | 12.0 | loop | Heavy steady rain falling on a wet asphalt road at night, outdoors, no thunder, no wind gusts, constant |
+| `cabin_rain` | `first_drive/cabin_rain.wav` | 12.0 | loop | Heavy rain drumming on the metal roof of a van, heard from inside the closed cab, muffled, constant |
+| `tires` | `first_drive/tires.wav` | 8.0 | loop | Van tyres rolling on a wet road, steady hiss and spray, heard from inside the cab, constant |
+| `wind` | `first_drive/wind.wav` | 8.0 | loop | Wind rushing past a moving van at road speed, steady, no gusts |
+| `skid` | `first_drive/skid.wav` | 4.0 | loop | Van tyres skidding on wet asphalt, a sustained screech |
+| `horn` | `first_drive/horn.wav` | 3.0 | loop | A delivery van's horn held down, one steady mid-pitched tone |
+| `wiper` | `first_drive/wiper.wav` | 1.0 | once | One windshield wiper sweep across wet glass, rubber squeak and a soft motor whir |
+| `window` | `first_drive/window.wav` | 2.5 | once | A van's electric window motor running as the glass slides down |
+| `indicator_on` | `first_drive/indicator_on.wav` | 0.5 | once | One click of a car's turn signal relay, a single crisp tick |
+| `indicator_off` | `first_drive/indicator_off.wav` | 0.5 | once | One softer tock of a car's turn signal relay |
+| `door_latch` | `first_drive/door_latch.wav` | 1.0 | once | A van's steel door shut firmly, a solid clunk as the latch catches |
+| `door_stay` | `first_drive/door_stay.wav` | 0.8 | once | A metal door stay catching a van's rear door folded back, a hollow knock |
+| `collision` | `first_drive/collision.wav` | 1.5 | once | A van bumping hard into a metal barrier, a crunch and a thud |
+| `engine_tick` | `first_drive/engine_tick.wav` | 0.5 | once | One metallic tick of a hot engine cooling down |
+| `phone_ring` | `first_drive/phone_ring.wav` | 4.0 | loop | A basic mobile phone ringing, a simple repeating electronic ring |
+| `call_connect` | `first_drive/call_connect.wav` | 0.6 | once | A phone call connecting, a short electronic beep |
+| `call_end` | `first_drive/call_end.wav` | 0.8 | once | A phone call ending, two short electronic beeps |
+| `breathing` | `first_drive/breathing.wav` | 6.0 | loop | A man breathing hard after running, close, steady |
+| `ignition` | `foley/ignition.wav` | 3.0 | once | A diesel van starting: the starter motor cranks briefly, then the engine catches and settles to idle |
+| `handbrake` | `foley/handbrake.wav` | 1.0 | once | A car's handbrake lever pulled up, a quick run of ratchet clicks |
+| `cab_door_open` | `foley/cab_door_open.wav` | 1.0 | once | A van's driver door handle pulled and the door opening, latch click and a little hinge creak |
+| `step_wet` | `foley/step_wet.wav` | 0.6 | once | One footstep of a work boot on wet asphalt in the rain, a small splash |
+| `step_wet_2` | `foley/step_wet_2.wav` | 0.6 | once | One footstep of a work boot on wet asphalt in the rain, a small splash |
+| `step_wet_3` | `foley/step_wet_3.wav` | 0.6 | once | One footstep of a work boot on wet asphalt in the rain, a small splash |
+| `step_concrete` | `foley/step_concrete.wav` | 0.6 | once | One footstep of a work boot on a dry concrete floor, close |
+| `step_concrete_2` | `foley/step_concrete_2.wav` | 0.6 | once | One footstep of a work boot on a dry concrete floor, close |
+| `step_concrete_3` | `foley/step_concrete_3.wav` | 0.6 | once | One footstep of a work boot on a dry concrete floor, close |
+| `step_metal` | `foley/step_metal.wav` | 0.6 | once | One footstep of a work boot on a van's metal floor, a hollow clang |
+| `step_metal_2` | `foley/step_metal_2.wav` | 0.6 | once | One footstep of a work boot on a van's metal floor, a hollow clang |
+| `step_metal_3` | `foley/step_metal_3.wav` | 0.6 | once | One footstep of a work boot on a van's metal floor, a hollow clang |
+| `step_gravel` | `foley/step_gravel.wav` | 0.6 | once | One footstep of a work boot on loose wet gravel, a crunch |
+| `step_gravel_2` | `foley/step_gravel_2.wav` | 0.6 | once | One footstep of a work boot on loose wet gravel, a crunch |
+| `step_gravel_3` | `foley/step_gravel_3.wav` | 0.6 | once | One footstep of a work boot on loose wet gravel, a crunch |
+| `step_grass` | `foley/step_grass.wav` | 0.6 | once | One footstep of a work boot on wet grass, a soft swish |
+| `step_grass_2` | `foley/step_grass_2.wav` | 0.6 | once | One footstep of a work boot on wet grass, a soft swish |
+| `step_grass_3` | `foley/step_grass_3.wav` | 0.6 | once | One footstep of a work boot on wet grass, a soft swish |
+| `step_wood` | `foley/step_wood.wav` | 0.6 | once | One footstep of a work boot on a wooden porch deck, a hollow knock |
+| `step_wood_2` | `foley/step_wood_2.wav` | 0.6 | once | One footstep of a work boot on a wooden porch deck, a hollow knock |
+| `step_wood_3` | `foley/step_wood_3.wav` | 0.6 | once | One footstep of a work boot on a wooden porch deck, a hollow knock |
 
 It reads the key from `~/.elevenlabs_key` (never printed, never in the repository). It keeps each
 sound as generated in `source_assets/audio/elevenlabs/`. It readies each one with ffmpeg: mono
