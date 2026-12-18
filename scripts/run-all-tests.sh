@@ -3,8 +3,8 @@
 #   1. every game suite in scripts/tests.txt (one "<test>.gd:<fps>" a line) through
 #      scripts/run-test.sh: Godot headless at that many fixed frames a second (60, the
 #      frame-counted mode every suite uses; the night-dimming test also at 30 and 144);
-#   2. the tools checks: tools/tests/check_first_drive_art.py, check_names.py and
-#      check_sound_loops.py;
+#   2. the tools checks: tools/tests/check_first_drive_art.py, check_names.py,
+#      check_sound_loops.py and check_assets.py;
 #   3. Assignment 9's exercise checks: each teach/solution/tests/check_*.gd must pass, and each
 #      teach/starter/tests/check_*.gd must fail on an assertion, never on a script error.
 # Logs go under $LOG_DIR (default logs/all); SUMMARY.txt there lists every result. The script
@@ -70,7 +70,7 @@ for entry in "${tests[@]}"; do
 	printf "%-34s %-4s exit %s   %s | bad lines %s\n" "$name" "$fps" "$status" "$result" \
 		"$bad" >> "$summary"
 done
-for check in check_first_drive_art.py check_names.py check_sound_loops.py; do
+for check in check_first_drive_art.py check_names.py check_sound_loops.py check_assets.py; do
 	python3 -I "tools/tests/$check" > "$out/${check%.py}.log" 2>&1
 	status=$?
 	[ "$status" = "0" ] || failed=$((failed + 1))
