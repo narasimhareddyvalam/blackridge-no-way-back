@@ -18,7 +18,8 @@ extends SceneTree
 const Epilogue = preload("res://features/missions/last_run/epilogue.gd")
 const LEAST := {"Tree": 8, "Drive": 1, "Car": 2, "Mailbox": 1, "Bin": 2, "Fence": 2, "Garden": 6,
 	"Porch": 3, "Toy": 1, "Neighbour": 2, "Pole": 2, "Wire": 2, "Hydrant": 1, "Sidewalk": 2}
-const SURFACES: Array[float] = [0.0, 0.04, 0.06, 0.07]
+## The lawn, the street, the sidewalks, the drives, the porch's deck.
+const SURFACES: Array[float] = [0.0, 0.04, 0.06, 0.07, 0.45]
 const HUNG: Array[String] = ["Hose", "Wire"]
 const ROOTED: Array[String] = ["Tree", "Neighbour"]
 const NEAR := 25.0
