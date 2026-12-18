@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: S1: on foot the rain is open (low-pass 20000 Hz), -7.0 dB against the cab's -28.0; the van's roof drums beside him true
+PASS: S2: walking 3 s he stepped 6 times, feet taking turns true, never two within 0.35 s; out in the rain on ["wet", "wet", "wet", "wet", "wet", "wet"]; under a roof concrete, on the van metal, on marked ground gravel
+PASS: S3: in the van true; the door's latch opened 1, its clunk shut 1 (at the door true); door shut, the outside rain muffled to 750 Hz and 18.0 dB under the roof's drumming at -6.0; the starter turned 1 (the engine already running false)
+PASS: S4: the handbrake's ratchet 1; the door opened the rain from 750 Hz to 10371 Hz, shut it back to 750 Hz
+PASS: S5: out of the van, its engine running true, heard from the van true (the cab's own -95 dB); 3 m off -4.0 dB, 30 m off -24.0 dB
+SOUND STATES RESULT: 5/5 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

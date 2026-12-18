@@ -20,6 +20,9 @@ const REACH := 0.7
 const GROUND_LAYERS := 3
 const LOUDNESS := -10.0
 const RUNNING_LOUDER := 3.0
+## The takes of each surface's step there may be (step_wet.wav, step_wet_2.wav, ...), one picked
+## at random each step.
+const TAKES := 3
 ## The most steps remembered (`feet`, `times`, `surfaces`), the oldest let go.
 const REMEMBERED := 200
 
@@ -46,7 +49,12 @@ func setup(driver: CharacterBody3D) -> void:
 	_driver = driver
 	_random.seed = 4417
 	for surface in SURFACES:
-		_sounds[surface] = load(ROOT + "step_" + surface + ".wav")
+		var takes: Array[AudioStream] = [load(ROOT + "step_" + surface + ".wav")]
+		for take in range(2, TAKES + 1):
+			var path := ROOT + "step_%s_%d.wav" % [surface, take]
+			if ResourceLoader.exists(path):
+				takes.append(load(path))
+		_sounds[surface] = takes
 	for side in range(2):
 		var player := AudioStreamPlayer3D.new()
 		player.name = "Step%d" % side
@@ -118,7 +126,8 @@ func _step(side: int, at: Vector3, collider: Object) -> void:
 	var running := Vector2(_driver.velocity.x, _driver.velocity.z).length() > 3.0
 	var player := _players[side]
 	player.global_position = at
-	player.stream = _sounds.get(surface, _sounds["wet"])
+	var takes: Array = _sounds.get(surface, _sounds["wet"])
+	player.stream = takes[_random.randi() % takes.size()]
 	player.pitch_scale = _random.randf_range(0.9, 1.1)
 	player.volume_db = LOUDNESS + _random.randf_range(-2.5, 1.0) \
 		+ (RUNNING_LOUDER if running else 0.0)

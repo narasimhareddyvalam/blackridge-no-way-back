@@ -128,3 +128,49 @@ python3 source_assets/audio/first_drive/synthesize.py
 ```
 
 It requires Python 3's standard library and is not needed to run the game.
+
+## Rework Plan G: the sound's wiring and the ElevenLabs sounds (C80, 2026-12-17)
+
+The author, 2026-12-17: "i dont want to just hear rain in the game. the rain sound should be
+different when on foot, and when in the van. i need minute details like that alot", and for the
+source, "ElevenLabs, as you planned". Built by Claude Code for the author.
+
+**The wiring** (`driving_audio.gd`, `driver/footsteps.gd`; checked by `test_sound_states.gd`):
+
+- The outside rain plays through its own bus, `RainOutside`, made at run time and sent to
+  `Ambience`. Its low-pass closes to 750 Hz in the cab with the door and windows shut, and opens to
+  20 kHz as the driver's door or a window opens, and on foot. The roof's drumming is loud inside.
+  On foot, the rain drumming on the van's roof is heard beside it, from a 3D sound on its roof.
+- On foot, the engine is heard from the van itself: a 3D sound at its engine bay, 20 dB down
+  between 3 m and 30 m. The cab's own engine sound fades out as Ethan gets out and back in as he
+  gets in.
+- The driver's door: its latch as it opens, its clunk as it shuts, at the door. The starter as the
+  engine starts. The handbrake's ratchet as it is pulled.
+- Footsteps: one each time a foot comes down (walking, running, stairs, stepping out of the van),
+  at that foot. The sound follows what the foot lands on:
+  - a ground's own `surface` meta where it has one (gravel, grass, wood, metal);
+  - the van's body: metal;
+  - under a roof: dry concrete;
+  - out in the rain: wet ground.
+  Each step is a little different in pitch and loudness, louder when running. Up to three takes
+  per surface (`step_wet.wav`, `step_wet_2.wav`, `step_wet_3.wav`), one picked at random.
+
+**The placeholders.** Until the ElevenLabs sounds arrive, the new events play sounds synthesised
+with ffmpeg: `tools/audio/make_placeholder_foley.py` writes them to `game/features/audio/foley/`.
+
+**The ElevenLabs sounds.** `tools/make_sounds_elevenlabs.py` generates them:
+- 40 sounds: the van's 19 prototype sounds, the three new events, and three takes of each of the
+  six footsteps;
+- under the names the game already plays, so nothing else changes;
+- each prompt is listed by `python3 tools/make_sounds_elevenlabs.py --list` and recorded in the
+  script's table.
+
+It reads the key from `~/.elevenlabs_key` (never printed, never in the repository). It keeps each
+sound as generated in `source_assets/audio/elevenlabs/`. It readies each one with ffmpeg: mono
+44.1 kHz WAV, one-shots trimmed and faded, loops crossfaded end into start, peaks at -3 dBFS.
+
+It has not been run: the key was not there on 2026-12-17. After it runs:
+1. Import (`Godot --headless --path game --import`).
+2. Run the sound checks.
+3. The author listens: a generated sound is not final until the author says so. The music and the
+   body's impact are not in the list, so they stay as they are.
