@@ -43,3 +43,9 @@ nothing in them is downloaded (`docs/superpowers/specs/2026-12-18-made-props-des
   Its clip, `game/animations/channel_buoy_ride.tres`, is written by
   `tools/art/make_harbour_clips.py`. On the same day the mouth's two pile beacons were swapped to
   "red right returning" (red on the right of a ship coming in), so the buoy and the piles agree.
+- `traffic_cone/traffic_cone.glb`: the eight traffic cones round the harbour crane, a cone for
+  night work as the MUTCD (11th edition, sec. 6K.03) has it: 28 in high, its 6 in white band 3.5 in
+  from the top and its 4 in band 2 in below, on a black base 13.875 in square with a 1.25 in top
+  opening, as JBC's 28 in cone: made in Blender by `tools/art/build_harbour_props.py`, which cites
+  its sources; set round the crane's working area by `waterfront.gd`. It is not the downloaded
+  cone by MaX3Dd kept outside the game (`ASSETS.md`, section 11).

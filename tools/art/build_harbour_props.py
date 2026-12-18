@@ -34,13 +34,23 @@ in it is downloaded.
   the waterline on the hull's axis), which its clip heaves and rolls; "BuoyLensLit" is the lens
   lit, shown only while it flashes.
 
+- traffic_cone/traffic_cone.glb: a traffic cone for night work, as the MUTCD (11th edition, sec.
+  6K.03, read in Indiana's adoption, https://www.in.gov/dA/b44cff10b1/IMUTCD-Part-6-11th-ed.pdf)
+  has it: 28 in (0.711 m) high, predominantly orange, with "a 6-inch wide white band located 3 to
+  4 inches from the top of the cone and an additional 4-inch wide white band located
+  approximately 2 inches below" (here 3.5 in). Its body fluorescent orange PVC on a black base
+  13.875 in (0.352 m) square, its top's opening 1.25 in, as JBC's 28 in cone
+  (https://zips.com/files/attachments/attachment_2108.pdf). One mesh ("TrafficCone"), its bands
+  built into the body as rings of their own material, so none floats over the orange.
+
 Units are metres; z is up here (glTF's y in Godot), x stays x. The windsock's sock flies toward +x
-and its origin is on the ground at the mast's foot; the buoy's origin is at its waterline.
+and its origin is on the ground at the mast's foot; the buoy's origin is at its waterline; the
+cone's is on the ground under its middle.
 
 Run from the repository root (writes game/features/environments/harbour_flats/art/<prop>/; with
 names after "--", only those props):
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \\
-        --python tools/art/build_harbour_props.py [-- windsock channel_buoy]
+        --python tools/art/build_harbour_props.py [-- windsock channel_buoy traffic_cone]
 """
 
 import math
@@ -76,6 +86,17 @@ TOWER_TOP = 3.27 - DRAFT
 FOCAL = 2.44
 TOWER_FOOT = 0.42
 TOWER_HEAD = 0.14
+# The cone: its height, its base's side and thickness, the body's radius at the base and at the top,
+# the top's opening; its two white bands as (top, bottom) heights.
+INCH = 0.0254
+CONE_TALL = 28.0 * INCH
+CONE_BASE = 13.875 * INCH
+BASE_THICK = 0.03
+BODY_FOOT = 0.137
+BODY_TOP = 0.029
+OPENING = 1.25 * INCH / 2.0
+BANDS = ((CONE_TALL - 3.5 * INCH, CONE_TALL - 9.5 * INCH),
+         (CONE_TALL - 11.5 * INCH, CONE_TALL - 15.5 * INCH))
 
 
 def linear(colour):
@@ -384,6 +405,39 @@ def buoy(collection):
     lit.finish(collection, body)
 
 
+def cone_radius(z):
+    return BODY_FOOT + (BODY_TOP - BODY_FOOT) * (z - BASE_THICK) / (CONE_TALL - BASE_THICK)
+
+
+def traffic_cone(collection):
+    orange = material("ConeOrange", (1.0, 0.36, 0.04), 0.5)
+    collar = material("ConeCollar", (0.92, 0.92, 0.9), 0.3)
+    base = material("ConeBase", (0.03, 0.03, 0.03), 0.8)
+    cone = Mesh("TrafficCone")
+    half, cut = CONE_BASE / 2.0, 0.03
+    outline = [(half, -half + cut), (half, half - cut), (half - cut, half), (-half + cut, half),
+               (-half, half - cut), (-half, -half + cut), (-half + cut, -half), (half - cut, -half)]
+    bottom = [cone.bm.verts.new((x, y, 0.0)) for x, y in outline]
+    top = [cone.bm.verts.new((x, y, BASE_THICK)) for x, y in outline]
+    cone.face(list(reversed(bottom)), base)
+    cone.face(top, base)
+    for i in range(len(outline)):
+        j = (i + 1) % len(outline)
+        cone.face([bottom[i], bottom[j], top[j], top[i]], base)
+    marks = [BASE_THICK] + sorted(z for band in BANDS for z in band) + [CONE_TALL]
+    white = {band[1] for band in BANDS}
+    for z0, z1 in zip(marks, marks[1:]):
+        cone.tube((0.0, 0.0, z0), (0.0, 0.0, z1), cone_radius(z0), cone_radius(z1),
+                  collar if z0 in white else orange, 32)
+    rim = cone.ring((0.0, 0.0, CONE_TALL), cone_radius(CONE_TALL), 32, (0.0, 0.0, 1.0))
+    hole = cone.ring((0.0, 0.0, CONE_TALL), OPENING, 32, (0.0, 0.0, 1.0))
+    for i in range(32):
+        j = (i + 1) % 32
+        cone.face([rim[i], rim[j], hole[j], hole[i]], orange)
+    cone.tube((0.0, 0.0, CONE_TALL - 0.04), (0.0, 0.0, CONE_TALL), OPENING, OPENING, base, 16)
+    cone.finish(collection)
+
+
 def export(collection, folder, name):
     out = ART / folder
     out.mkdir(parents=True, exist_ok=True)
@@ -401,6 +455,7 @@ def export(collection, folder, name):
 PROPS = {
     "windsock": (windsock, "windsock", "windsock.glb"),
     "channel_buoy": (buoy, "channel_buoy", "channel_buoy.glb"),
+    "traffic_cone": (traffic_cone, "traffic_cone", "traffic_cone.glb"),
 }
 
 

@@ -26,6 +26,10 @@ extends SceneTree
 ##    ("Fl G 4s": Bowditch, "0.4 second period of light followed by a 3.6 second eclipse"),
 ##    sampled forward from the clip's start as it plays (a seek backward across a discrete key
 ##    applies the key it crossed).
+## P7 eight traffic cones made for the game ring the harbour crane, as a port marks off a crane's
+##    working area: MUTCD 28 in (0.711 m) cones on a 13.875 in (0.352 m) base, each standing on
+##    the slab, 1.5-4 m outside the crane's base, 18 m or more from berth 2, none with a collider
+##    (as the roadworks' drums), each with its white retroreflective collars.
 
 const WINDSOCK_GLB := "res://features/environments/harbour_flats/art/windsock/windsock.glb"
 const WINDSOCK_CLIPS := "res://animations/windsock_fly.tres"
@@ -41,6 +45,12 @@ const QUAY_X := 1000.0
 const HULL := 1.52
 const FOCAL := 2.44
 const CHANNEL_Z := 210.0
+const CONE_GLB := "res://features/environments/harbour_flats/art/traffic_cone/traffic_cone.glb"
+const CONE_TALL := 0.711
+const CONE_BASE := 0.352
+const SLAB_TOP := -0.1
+const CRANE_BASE := Rect2(977.5, 257.5, 9.0, 9.0)
+const BERTH := Rect2(990.3, 228.0, 3.4, 8.0)
 const SEGMENTS := 5
 
 var _checks: int = 0
@@ -69,6 +79,7 @@ func _run() -> void:
 	var field := flats.get("airfield") as Node3D if flats != null else null
 	_check_windsock(field)
 	_check_buoy(flats)
+	_check_cones(flats.get("waterfront") as Node3D if flats != null else null)
 	_finish()
 
 
@@ -191,7 +202,8 @@ func _check_flight(player: AnimationPlayer, swivel: Node3D,
 
 
 func _check_buoy(flats: Node3D) -> void:
-	var beacons: Array = flats.get("_beacons") if flats != null else []
+	var listed: Variant = flats.get("_beacons") if flats != null else null
+	var beacons: Array = listed if listed is Array else []
 	var red_z := INF
 	var green_z := INF
 	for light: OmniLight3D in beacons:
@@ -264,6 +276,61 @@ func _check_ride(player: AnimationPlayer, body: Node3D) -> void:
 		player.current_animation, library.resource_path, clip.length,
 		clip.loop_mode == Animation.LOOP_LINEAR, seam, heave.y - heave.x, rad_to_deg(roll), lit,
 		together])
+
+
+func _check_cones(waterfront: Node3D) -> void:
+	var found: Variant = waterfront.get("cones") if waterfront != null else null
+	var cones: Array = found if found is Array else []
+	if cones.size() != 8:
+		_check(false, "P7: eight cones round the crane (%d)" % cones.size())
+		return
+	var space := _app.get_world_3d().direct_space_state
+	var made := 0
+	var sized := 0
+	var standing := 0
+	var placed := 0
+	var clear := 0
+	var loose := 0
+	var collared := 0
+	var report: Array[String] = []
+	for cone: Node3D in cones:
+		if cone.scene_file_path == CONE_GLB:
+			made += 1
+		var meshes := cone.find_children("*", "MeshInstance3D", true, false)
+		var mesh := meshes[0] as MeshInstance3D if not meshes.is_empty() else null
+		if mesh != null:
+			var box := mesh.get_aabb()
+			if absf(box.size.y - CONE_TALL) <= 0.01 and absf(maxf(box.size.x, box.size.z)
+					- CONE_BASE) <= 0.01:
+				sized += 1
+			for index in range(mesh.mesh.get_surface_count()):
+				var surface := mesh.mesh.surface_get_material(index)
+				if surface != null and surface.resource_name == "ConeCollar":
+					collared += 1
+		var at := cone.global_position
+		var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 2.0,
+			at + Vector3.DOWN * 2.0, 1))
+		if not hit.is_empty() and absf((hit.position as Vector3).y - SLAB_TOP) <= 0.03 \
+				and absf(at.y - SLAB_TOP) <= 0.001:
+			standing += 1
+		var flat := Vector2(at.x, at.z)
+		var outside := maxf(maxf(CRANE_BASE.position.x - flat.x, flat.x - CRANE_BASE.end.x),
+			maxf(CRANE_BASE.position.y - flat.y, flat.y - CRANE_BASE.end.y))
+		if outside >= 1.5 and outside <= 4.0:
+			placed += 1
+		var gap := Vector2(maxf(maxf(BERTH.position.x - flat.x, 0.0), flat.x - BERTH.end.x),
+			maxf(maxf(BERTH.position.y - flat.y, 0.0), flat.y - BERTH.end.y)).length()
+		if gap >= 18.0:
+			clear += 1
+		if not cone is CollisionObject3D and cone.find_children("*", "CollisionObject3D", true,
+				false).is_empty():
+			loose += 1
+		report.append("(%.1f, %.1f) %.1f m out" % [flat.x, flat.y, outside])
+	_check(made == 8 and sized == 8 and standing == 8 and placed == 8 and clear == 8
+		and loose == 8 and collared == 8, ("P7: cones made for the game %d of 8, sized %d, "
+		+ "standing on the slab %d, 1.5-4 m outside the crane's base %d, 18 m or more from the "
+		+ "berth %d, with no collider %d, collared %d: %s") % [made, sized, standing, placed,
+		clear, loose, collared, report])
 
 
 ## Game scripts (outside tests) whose source contains any of `needles`.

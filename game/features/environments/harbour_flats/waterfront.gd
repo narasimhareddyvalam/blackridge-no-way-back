@@ -66,6 +66,14 @@ const ROW_PITCH := 2.84
 const BOX_GAP := 0.3
 const CRANE_AT := Vector3(982.0, 0.0, 262.0)
 const CRANE_BASE := Vector3(9.0, 3.0, 9.0)
+## The crane's cordon (2026-12-18): eight traffic cones made for the game
+## (tools/art/build_harbour_props.py: MUTCD 28 in, two retroreflective collars) at the corners and
+## the middles of the sides of a rectangle 2 m outside the crane's base and the machinery house
+## over it (east to x 988.2), as a port marks off a crane's working area. They have no collider,
+## as the roadworks' drums have none; each stands a little turned, as cones set down by hand.
+const CONE = preload("art/traffic_cone/traffic_cone.glb")
+const CORDON := Rect2(975.5, 255.5, 14.7, 13.0)
+const CORDON_TURNS: Array[float] = [0.3, 1.1, 2.4, 0.7, 1.9, 2.8, 0.2, 1.4]
 const MASTS: Array[Vector3] = [Vector3(868.0, 0.0, 230.0), Vector3(930.0, 0.0, 230.0),
 	Vector3(985.0, 0.0, 180.0), Vector3(985.0, 0.0, 290.0)]
 const MAST_TALL := 30.0
@@ -86,6 +94,7 @@ var stacks: Array = []
 var crane: Node3D
 ## Where the crane's base stands on the apron.
 var crane_base := CRANE_AT
+var cones: Array[Node3D] = []
 var masts: Array[Node3D] = []
 ## The masts' floodlights, MAST_FLOODS to a mast in order, and each mast's rain in its light.
 var floods: Array[SpotLight3D] = []
@@ -113,6 +122,7 @@ func build(slab: Material, asphalt: Material, concrete: Material, metal: Materia
 	_reefers(yard, metal)
 	_cameras(metal)
 	_crane()
+	_cordon()
 	_masts(metal, rain)
 	_quay_edge(metal)
 	_berth()
@@ -410,6 +420,22 @@ func _crane() -> void:
 		warning.omni_range = 4.0
 		add_child(warning)
 		warning.position = CRANE_AT + Vector3(0.0, height, 0.0)
+
+
+func _cordon() -> void:
+	var a := CORDON.position
+	var b := CORDON.end
+	var middle := CORDON.get_center()
+	var spots: Array[Vector2] = [a, Vector2(middle.x, a.y), Vector2(b.x, a.y),
+		Vector2(b.x, middle.y), b, Vector2(middle.x, b.y), Vector2(a.x, b.y),
+		Vector2(a.x, middle.y)]
+	for index in range(spots.size()):
+		var cone := CONE.instantiate() as Node3D
+		cone.name = "TrafficCone"
+		add_child(cone)
+		cone.position = Vector3(spots[index].x, SLAB_TOP, spots[index].y)
+		cone.rotation.y = CORDON_TURNS[index]
+		cones.append(cone)
 
 
 ## The world box of the crane's part painted with `material` (its machinery house), to stand it by.

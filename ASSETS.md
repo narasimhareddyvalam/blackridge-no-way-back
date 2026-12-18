@@ -33,7 +33,7 @@ models' `.bin` buffers.
 
 | Origin | Models | Images | Sounds | Skies | Fonts | Shaders | Clip libraries | All files |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Made | 22 | 75 | 30 | 0 | 0 | 38 | 5 | 170 |
+| Made | 23 | 75 | 30 | 0 | 0 | 38 | 5 | 171 |
 | Generated | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 40 |
 | Downloaded and changed | 77 | 406 | 0 | 0 | 0 | 1 | 2 | 490 |
 | Downloaded as-is | 36 | 232 | 0 | 2 | 1 | 1 | 0 | 308 |
@@ -42,11 +42,11 @@ In words:
 
 - **Made for this game:** all the code, scenes and tests; 38 of the 40 shaders (3 written by the
   author by hand); 30 of the 70 sounds, synthesized in code; the family house and its neighbours,
-  the barn and silo, the airfield's windsock, the channel buoy, the containers, the racking, the
-  shed's fit-out, the site office, the street lights, the red alders and the van's hinges; every
-  sign, label, container marking, number plate, headlight pattern and particle texture; five
-  animation clips keyed by script; everything that moves without a clip; and the parts 60 scripts
-  build in code as the game runs (section 12).
+  the barn and silo, the airfield's windsock, the channel buoy, the traffic cones, the containers,
+  the racking, the shed's fit-out, the site office, the street lights, the red alders and the van's
+  hinges; every sign, label, container marking, number plate, headlight pattern and particle
+  texture; five animation clips keyed by script; everything that moves without a clip; and the
+  parts 60 scripts build in code as the game runs (section 12).
 - **Generated:** 40 sounds (ElevenLabs).
 - **Downloaded and changed:** every character and its motion-captured animations (Adobe Mixamo,
   Microsoft Rocketbox, Sketchfab), the van (an Iveco Daily from Sketchfab), the other vehicles, the
@@ -174,6 +174,7 @@ Nothing downloaded is in these; each is built in Blender or in code by the scrip
 | `environments/industrial_loop/art/office/` | The lumber yard's site office | Made | `tools/art/build_site_office.py` |
 | `environments/industrial_loop/art/streetlight/` | The street lamps | Made | `tools/art/build_streetlight.py` |
 | `environments/harbour_flats/art/channel_buoy/channel_buoy.glb` | The harbour's green channel buoy "3", a USCG 5x11 lighted buoy: hull, tower, number panels, radar reflector, LED lantern | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
+| `environments/harbour_flats/art/traffic_cone/traffic_cone.glb` | The traffic cones round the harbour crane: MUTCD 28 in, fluorescent orange with two white retroreflective bands, on a black base | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
 | `environments/harbour_flats/art/windsock/windsock.glb` | The airfield's windsock, an FAA L-807 size 2 wind cone: mast, frame, floodlights, obstruction light and sock | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
 | `environments/industrial_loop/art/trees/red_alder.glb` | Bare red alders | Made | `tools/art/build_red_alder.py`; its bark is derived (section 6) |
 | `environments/industrial_loop/art/bollard.glb`, `environments/industrial_loop/art/crate.glb`, `environments/industrial_loop/art/pallet.glb` | The depot's bollards, crates and wooden pallets | Made | `tools/art/build_first_drive_art.py` |
@@ -344,9 +345,9 @@ Not counted above, all made for this game:
 raw files: the Sketchfab models before our changes (`source_assets/sketchfab/`), the Rocketbox
 avatars and clips (`source_assets/rocketbox/`), the Mixamo characters and clips
 (`source_assets/mixamo/`) and the ElevenLabs originals (`source_assets/audio/elevenlabs/`). Two
-downloads are not in the game: a traffic cone (MaX3Dd, CC BY 4.0), and the
-ending's first house ("Suburban House V2" by strielecki, CC BY 4.0), replaced on 2026-12-17 by the
-house built for the game and removed on 2026-12-18.
+downloads are not in the game: a traffic cone (MaX3Dd, CC BY 4.0; the game's cones are built for
+it, section 5), and the ending's first house ("Suburban House V2" by strielecki, CC BY 4.0),
+replaced on 2026-12-17 by the house built for the game and removed on 2026-12-18.
 
 ## 12. Parts the game's scripts build
 

@@ -3,7 +3,8 @@
 (or, with "water", a dark sea at its origin, the waterline), a 1.8 m grey post beside it for scale,
 under a sun and a grey-blue sky, seen from three-quarters in front, 1280 x 800. With
 "close=<object>", the view frames that object and what hangs under it; with "turn=<degrees>",
-the camera stands that far round from its usual place (-60 degrees, front right).
+the camera stands that far round from its usual place (-60 degrees, front right). Without
+"close", the view frames the prop and the post together.
 
 Run from the repository root:
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \\
@@ -69,7 +70,13 @@ def main():
     full_lo, full_hi = bounds(meshes)
     bpy.ops.mesh.primitive_cylinder_add(radius=0.05, depth=1.8, location=(
         full_hi.x + 0.8, (full_lo.y + full_hi.y) / 2.0, 0.9))
-    bpy.context.active_object.data.materials.append(material("Post", (0.5, 0.5, 0.5), 0.6))
+    post = bpy.context.active_object
+    post.data.materials.append(material("Post", (0.5, 0.5, 0.5), 0.6))
+    if not close:
+        lo, hi = bounds(meshes + [post])
+        lo.z = min(lo.z, 0.0)
+        size = hi - lo
+        centre = (lo + hi) / 2.0
 
     sun = bpy.data.objects.new("Sun", bpy.data.lights.new("Sun", "SUN"))
     sun.data.energy = 3.5
