@@ -574,7 +574,7 @@ func _loading() -> Array[String]:
 			+ "ring, throws it over, hooks the far ring and ratchets it tight."]
 	if bool(jack.get("held")):
 		return ["ROLL THE PALLET IN",
-			"W and S push and pull the jack, A and D steer; E sets it down at the bulkhead."]
+			"Push the jack up the ramp into the hold; E sets it down at the bulkhead."]
 	if jack.call("on_lift") != null:
 		if bool(lift.call("at_bottom")):
 			return ["ROLL THE PALLET IN",

@@ -20,7 +20,6 @@ const OBJECTIVE_LEFT := 392.0
 const OBJECTIVE_FOOT := 30.0
 const SUBTITLE_FOOT := 82.0
 const COMBAT_FOOT := 64.0
-const HEALTH_WIDTH := 160.0
 ## The three meters on foot in danger (spec §9.3), right of the map: each bar's width, the gap
 ## from the map, their names and colours.
 const METER_WIDTH := 150.0
@@ -39,6 +38,18 @@ const BACKING := Vector2(900.0, 240.0)
 const PROMPT_FOOT := 178.0
 const TEXT_WIDTH := 380.0
 const TEXT_SECONDS := 10.0
+## The help box (C83, after GTA's instructions): a short sentence at the upper left, its keys drawn
+## as key caps ("[ESC]"), fading in and out over HELP_FADE seconds; at most HELP_WIDTH wide.
+const HELP_AT := Vector2(28.0, 26.0)
+const HELP_WIDTH := 430.0
+const HELP_FADE := 0.25
+const HELP_WORDS := 19
+const HELP_KEYS := 16
+## The pistol's card at the upper right (C83), and his health along the map's foot, GTA's green.
+const CARD_TOP := 26.0
+const HEALTH_GAP := 6.0
+const HEALTH_HIGH := 6.0
+const HEALTH_GREEN := Color("62c16f")
 
 var menu_visible: bool = true
 var settings_path: String = ""
@@ -74,7 +85,11 @@ var _subtitle_holder: CenterContainer
 var _subtitle_layer: CanvasLayer
 ## Armed on foot (Mission 3's step 6): rounds in the magazine and spare, health, the crosshair,
 ## and a brief red wash over the screen when he is hit.
-var _combat: VBoxContainer
+var _combat: PanelContainer
+var _pistol: Control
+var _help_box: PanelContainer
+var _help_flow: HFlowContainer
+var _help_text := ""
 ## The van's speed and gear, in third person at the wheel (design §9.1).
 var _readout: Label
 var _ammo: Label
@@ -186,6 +201,7 @@ func _ready() -> void:
 	_build_combat(root)
 	_build_meters(root)
 	_build_readout(root)
+	_build_help(root)
 	_build_document(root)
 	menu = FrontMenu.new()
 	menu.name = "FrontMenu"
@@ -496,6 +512,9 @@ func _process(delta: float) -> void:
 			_notice.text = ""
 	if _subtitles.visible:
 		_place_subtitles()
+	var helping := 1.0 if _help_text != "" and not _cinematic and not menu_visible else 0.0
+	_help_box.modulate.a = move_toward(_help_box.modulate.a, helping, delta / HELP_FADE)
+	_help_box.visible = _help_box.modulate.a > 0.01
 	if _hit_edge.color.a > 0.0:
 		_hit_edge.color.a = maxf(0.0, _hit_edge.color.a - delta * 0.9)
 
@@ -528,7 +547,7 @@ func set_menu(value: bool) -> void:
 
 func _refresh_overlays() -> void:
 	var shown := not _cinematic and not menu_visible
-	_heading.visible = shown
+	_heading.visible = shown and not (_subtitles != null and _subtitles.visible)
 	var keyed := _keyed(_hint.text)
 	_hint.visible = shown and keyed.is_empty()
 	prompt.visible = shown and not keyed.is_empty()
@@ -622,33 +641,60 @@ func _build_combat(root: Control) -> void:
 	_hit_edge.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_hit_edge.color = Color(0.55, 0.0, 0.0, 0.0)
 	root.add_child(_hit_edge)
-	_combat = VBoxContainer.new()
-	_combat.name = "Combat"
+	_combat = PanelContainer.new()
+	_combat.name = "WeaponCard"
 	_combat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var card := StyleBoxFlat.new()
+	card.bg_color = Color(0.02, 0.025, 0.03, 0.72)
+	card.set_corner_radius_all(10)
+	card.content_margin_left = 16.0
+	card.content_margin_right = 20.0
+	card.content_margin_top = 8.0
+	card.content_margin_bottom = 8.0
+	_combat.add_theme_stylebox_override("panel", card)
 	_combat.anchor_left = 1.0
 	_combat.anchor_right = 1.0
-	_combat.anchor_top = 1.0
-	_combat.anchor_bottom = 1.0
 	_combat.offset_right = -HINT_MARGIN
-	_combat.offset_bottom = -COMBAT_FOOT
+	_combat.offset_top = CARD_TOP
 	_combat.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	_combat.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_combat.alignment = BoxContainer.ALIGNMENT_END
 	root.add_child(_combat)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 14)
+	_combat.add_child(row)
+	_pistol = PistolShape.new()
+	_pistol.name = "PistolShape"
+	_pistol.custom_minimum_size = Vector2(64.0, 36.0)
+	_pistol.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_pistol)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", -6)
+	row.add_child(column)
 	_ammo = _lettered(_label("", 30))
 	_ammo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_combat.add_child(_ammo)
-	_health_bar = ColorRect.new()
-	_health_bar.custom_minimum_size = Vector2(HEALTH_WIDTH, 6.0)
-	_health_bar.color = Color(0.0, 0.0, 0.0, 0.5)
-	_health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_combat.add_child(_health_bar)
-	_health_fill = ColorRect.new()
-	_health_fill.color = Color("e3c799")
-	_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_health_fill.size = Vector2(HEALTH_WIDTH, 6.0)
-	_health_bar.add_child(_health_fill)
+	column.add_child(_ammo)
+	var kind := _lettered(_label("PISTOL", 13, Color("9aa0a3")))
+	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	column.add_child(kind)
 	_combat.visible = false
+	_health_bar = ColorRect.new()
+	_health_bar.name = "HealthBar"
+	_health_bar.color = Color(0.0, 0.0, 0.0, 0.55)
+	_health_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_health_bar.anchor_top = 1.0
+	_health_bar.anchor_bottom = 1.0
+	_health_bar.offset_left = MissionMap.MARGIN
+	_health_bar.offset_right = MissionMap.MARGIN + MissionMap.MAP_SIZE.x
+	_health_bar.offset_top = -MissionMap.MARGIN + HEALTH_GAP
+	_health_bar.offset_bottom = -MissionMap.MARGIN + HEALTH_GAP + HEALTH_HIGH
+	root.add_child(_health_bar)
+	_health_fill = ColorRect.new()
+	_health_fill.color = HEALTH_GREEN
+	_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_health_fill.size = Vector2(MissionMap.MAP_SIZE.x, HEALTH_HIGH)
+	_health_bar.add_child(_health_fill)
+	_health_bar.visible = false
 	_crosshair = Control.new()
 	_crosshair.name = "Crosshair"
 	_crosshair.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -719,7 +765,7 @@ func show_meters(health: float, stealth: float, strength: float) -> void:
 
 func hide_meters() -> void:
 	_meters.visible = false
-	_health_bar.visible = true
+	_health_bar.visible = _combat.visible
 
 
 ## The meters shown (health, stealth, strength), or (-1, -1, -1) while they are hidden.
@@ -731,9 +777,11 @@ func meters() -> Vector3:
 ## over the screen a moment each time his health falls.
 func show_combat(magazine: int, reserve: int, health: float, aiming: bool,
 		reloading: bool) -> void:
-	_combat.visible = true
+	_combat.visible = not _cinematic and not menu_visible
+	_health_bar.visible = _combat.visible and not _meters.visible
 	_ammo.text = "RELOADING" if reloading else "%d / %d" % [magazine, reserve]
-	_health_fill.size = Vector2(HEALTH_WIDTH * clampf(health / 100.0, 0.0, 1.0), 6.0)
+	_health_fill.size = Vector2(MissionMap.MAP_SIZE.x * clampf(health / 100.0, 0.0, 1.0),
+		HEALTH_HIGH)
 	_crosshair.visible = aiming
 	if health < _last_health - 0.01:
 		_hit_edge.color.a = 0.35
@@ -741,9 +789,10 @@ func show_combat(magazine: int, reserve: int, health: float, aiming: bool,
 
 
 func hide_combat() -> void:
-	if _combat.visible or _crosshair.visible:
+	if _combat.visible or _crosshair.visible or _health_bar.visible:
 		_combat.visible = false
 		_crosshair.visible = false
+		_health_bar.visible = false
 	_last_health = 100.0
 
 
@@ -756,10 +805,12 @@ func show_subtitle(speaker: String, words: String) -> void:
 	_speaker.text = speaker
 	_words.text = words
 	_subtitles.visible = true
+	_refresh_overlays()
 	_place_subtitles()
 
 
-## Above the objective when it shows (its height follows its lines), at the foot when it does not.
+## Above the objective when it shows (its height follows its lines), at the foot when it does not
+## (while someone talks the objective gives way to the subtitle, C83).
 func _place_subtitles() -> void:
 	var foot := SUBTITLE_FOOT
 	if _heading.is_visible_in_tree():
@@ -770,6 +821,7 @@ func _place_subtitles() -> void:
 
 func clear_subtitle() -> void:
 	_subtitles.visible = false
+	_refresh_overlays()
 
 
 func subtitle() -> String:
@@ -836,3 +888,114 @@ func reveal(seconds: float) -> Tween:
 func notify(words: String) -> void:
 	_notice.text = words
 	_notice_timer = 4.0
+
+
+## The help box at the upper left (C83): built empty, filled by `set_help`.
+func _build_help(root: Control) -> void:
+	_help_box = PanelContainer.new()
+	_help_box.name = "HelpBox"
+	_help_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color(0.02, 0.025, 0.03, 0.8)
+	panel.set_corner_radius_all(10)
+	panel.border_width_left = 3
+	panel.border_color = Color(1.0, 0.72, 0.3, 0.95)
+	panel.content_margin_left = 18.0
+	panel.content_margin_right = 18.0
+	panel.content_margin_top = 12.0
+	panel.content_margin_bottom = 12.0
+	panel.shadow_color = Color(0.0, 0.0, 0.0, 0.3)
+	panel.shadow_size = 10
+	_help_box.add_theme_stylebox_override("panel", panel)
+	_help_box.position = HELP_AT
+	_help_box.custom_minimum_size = Vector2(HELP_WIDTH, 0.0)
+	root.add_child(_help_box)
+	_help_flow = HFlowContainer.new()
+	_help_flow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_help_flow.add_theme_constant_override("h_separation", 6)
+	_help_flow.add_theme_constant_override("v_separation", 6)
+	_help_box.add_child(_help_flow)
+	_help_box.modulate.a = 0.0
+	_help_box.visible = false
+
+
+## A short instruction in the help box, its keys in brackets drawn as key caps ("Press [ESC] for
+## the pause menu."); "" fades the box away.
+func set_help(words: String) -> void:
+	if words == _help_text:
+		return
+	_help_text = words
+	if words == "":
+		return
+	for child in _help_flow.get_children():
+		_help_flow.remove_child(child)
+		child.queue_free()
+	var keys := RegEx.new()
+	keys.compile("\\[([^\\]]+)\\]")
+	var at := 0
+	for found in keys.search_all(words):
+		_help_words(words.substr(at, found.get_start() - at))
+		_help_flow.add_child(_keycap(found.get_string(1), HELP_KEYS))
+		at = found.get_end()
+	_help_words(words.substr(at))
+
+
+## The help box's sentence as read, keys and all ("" while it shows none).
+func help_text() -> String:
+	return _help_text.replace("[", "").replace("]", "")
+
+
+func _help_words(words: String) -> void:
+	for word in words.split(" ", false):
+		var label := _lettered(_label(word, HELP_WORDS, Color("e8e9e4")))
+		label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		_help_flow.add_child(label)
+
+
+## A key drawn as a key cap, as the prompt's.
+func _keycap(key: String, font_size: int) -> PanelContainer:
+	var cap := PanelContainer.new()
+	cap.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var keycap := StyleBoxFlat.new()
+	keycap.bg_color = Color(0.91, 0.91, 0.89)
+	keycap.set_corner_radius_all(5)
+	keycap.border_width_bottom = 3
+	keycap.border_color = Color(0.55, 0.56, 0.55)
+	keycap.content_margin_left = 8.0
+	keycap.content_margin_right = 8.0
+	keycap.content_margin_top = 0.0
+	keycap.content_margin_bottom = 0.0
+	cap.add_theme_stylebox_override("panel", keycap)
+	cap.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var letter := _lettered(_label(key, font_size, Color(0.06, 0.07, 0.08)))
+	letter.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
+	letter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	cap.add_child(letter)
+	return cap
+
+
+## The pistol's shape on its card (C83): a semi-automatic pistol in profile, muzzle to the right,
+## drawn to its box.
+class PistolShape extends Control:
+	const SLIDE := [Vector2(5, 7), Vector2(60, 7), Vector2(60, 16), Vector2(5, 16)]
+	const GRIP := [Vector2(7, 16), Vector2(23, 16), Vector2(20, 23), Vector2(17, 34),
+		Vector2(6, 34), Vector2(10, 23)]
+	const GUARD := [Vector2(23, 16), Vector2(23, 23), Vector2(31, 23), Vector2(34, 16)]
+	const SIGHTS := [[Vector2(7, 4), Vector2(11, 4), Vector2(11, 7), Vector2(7, 7)],
+		[Vector2(55, 4), Vector2(58, 4), Vector2(58, 7), Vector2(55, 7)]]
+
+	func _draw() -> void:
+		var scale := size / Vector2(64.0, 36.0)
+		var steel := Color(0.9, 0.9, 0.88)
+		for part: Array in [SLIDE, GRIP] + SIGHTS:
+			var points := PackedVector2Array()
+			for point: Vector2 in part:
+				points.append(point * scale)
+			draw_colored_polygon(points, steel)
+		var guard := PackedVector2Array()
+		for point: Vector2 in GUARD:
+			guard.append(point * scale)
+		draw_polyline(guard, steel, 2.0 * scale.y, true)
+		draw_line(Vector2(26, 16) * scale, Vector2(27, 21) * scale, steel, 1.5 * scale.y, true)
+		draw_line(Vector2(8, 11.5) * scale, Vector2(56, 11.5) * scale, Color(0.45, 0.46, 0.46),
+			1.0, true)

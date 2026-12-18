@@ -25,7 +25,6 @@ const GRASS = preload("res://features/environments/industrial_loop/polyhaven/tex
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
 const RoadLife = preload("road/road_life.gd")
 const OBJECTIVE := "THE DRIVE LILY WAS PROMISED"
-const HINT := "W  Drive     A D  Steer     S  Brake     B  View"
 ## The van, as the game's van is built (`van_presentation.gd`): its models' place in it, the
 ## driver's eye, the tyres' radius; where each of them sits (their heads, in the van), Ethan's
 ## head this far under the eye.
@@ -490,7 +489,7 @@ func _slab(at: Vector3, size: Vector3, surface: Material) -> void:
 ## The task and its keys on screen for the drive's first seconds; the shade it fades out under.
 func _overlay() -> void:
 	_hint = Label.new()
-	_hint.text = OBJECTIVE + "\n" + HINT
+	_hint.text = OBJECTIVE
 	_hint.add_theme_font_override("font", LETTERING)
 	_hint.add_theme_font_size_override("font_size", 24)
 	_hint.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 0.92))

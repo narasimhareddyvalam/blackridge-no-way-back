@@ -1,16 +1,19 @@
 extends RefCounted
 
+## The instructions the help box gives, each once in a new game when it first matters (C83, the
+## author: "dont add w to drive s to brake and a d to steer on everyscreen ... clean meaning like
+## gta 6 instructions"): a short sentence, its keys in brackets (drawn as key caps). Walking,
+## driving and looking are left to the player and the pause menu's Controls.
 const TEXT := {
-	"walk": "WASD  Walk     SHIFT  Run     MOUSE  Look",
-	"drive": "W / S  Accelerate / brake     A / D  Steer",
-	"pause": "ESC  Pause and all controls",
-	"high_beams": "L  High beams     L again  Lights off     L again  Low beams",
-	"wipers": "V  Wipers: fast, off, slow",
-	"look": "MOUSE  Look around",
-	"recover": "R  Recover the van to the last checkpoint",
+	"view": "Press [B] to switch between the view behind the van and the driver's seat.",
+	"pause": "Press [ESC] at any time for the pause menu and every control.",
+	"high_beams": "Press [L] for the high beams; [L] again turns the lights off, then low again.",
+	"wipers": "The rain is heavy at speed: press [V] to change the wipers.",
+	"crouch": "Hold [C] to crouch and keep out of their sight.",
+	"aim": "Hold [RIGHT MOUSE] to aim, [LEFT MOUSE] to fire. [R] reloads.",
 }
-const LONGEST := {"walk": 30.0, "drive": 15.0, "pause": 5.0, "high_beams": 8.0, "wipers": 6.0,
-	"look": 8.0, "recover": 6.0}
+const LONGEST := {"view": 8.0, "pause": 7.0, "high_beams": 8.0, "wipers": 7.0, "crouch": 8.0,
+	"aim": 9.0}
 
 var _done := {}
 var _current: String = ""

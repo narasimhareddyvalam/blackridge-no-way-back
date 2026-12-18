@@ -26,10 +26,11 @@ const SHEET_RANGE := 1.6
 const SIGN_DELAY := 1.2
 const SHEET_HOLD := 6.0
 const SHEET_WALK_AWAY := 1.5
-const WALK_LESSON := 3.0
-const DRIVE_LESSON := 25.0
+## The help box's view lesson waits for the van's first VIEW_LESSON metres; the prompt to recover a
+## van stuck under W for STUCK_HINT seconds shows RECOVER_SHOWN seconds.
+const VIEW_LESSON := 25.0
+const RECOVER_SHOWN := 6.0
 const FAST := 12.5
-const VIEWPOINT_NEAR := 40.0
 const STUCK_HINT := 3.0
 const BOARD_SPOT := Vector3(-2.02, 0.0, -0.51)
 const BOARD_RANGE := 4.5
@@ -128,10 +129,10 @@ var _ending_token: int = 0
 var _signed: bool = false
 var _sheet_token: int = 0
 var _lessons := DriveLessons.new()
-var _walk_from := Vector3.ZERO
 var _document_at := Vector3.ZERO
 var _odometer: float = 0.0
 var _stuck_for: float = 0.0
+var _recover_left: float = 0.0
 var _call_done: bool = false
 var _mission: Node
 ## The guards' debug view (Assignment 9; F3).
@@ -393,7 +394,6 @@ func _reset_session() -> void:
 	_call_done = false
 	_odometer = 0.0
 	_stuck_for = 0.0
-	_lessons.reset()
 	hud.set_cinematic(false)
 	if cutscene != null:
 		cutscene.call("stop")
@@ -490,6 +490,8 @@ func _resume() -> void:
 ## the ending) a restart, straight back to the office as a game's restart skips its intro.
 func _new_drive() -> void:
 	var new_game := _on_title
+	if new_game:
+		_lessons.reset()
 	_begun = true
 	_leave_title()
 	_ending_token += 1
@@ -717,7 +719,6 @@ func _begin_on_foot() -> void:
 	_call_done = false
 	_odometer = 0.0
 	_stuck_for = 0.0
-	_lessons.reset()
 	hud.set_objective("SIGN THE RUN SHEET", "Take the run sheet from the clipboard by the office door.")
 	driver.global_position = _on_ground(world.run_sheet_spot)
 	driver.velocity = Vector3.ZERO
@@ -726,7 +727,6 @@ func _begin_on_foot() -> void:
 	facing = Vector3(facing.x, 0.0, facing.z).normalized()
 	driver.face(facing)
 	driver.look_toward(facing)
-	_walk_from = driver.global_position
 
 
 func _sign_run_sheet() -> void:
@@ -739,7 +739,6 @@ func _sign_run_sheet() -> void:
 		return
 	hud.sign_document(Mission.RUN_SHEET_SIGNATURE)
 	_signed = true
-	_walk_from = driver.global_position
 	hud.set_objective("GET IN THE VAN", "Walk to the driver's door, on the left, and press E.")
 	await get_tree().create_timer(SHEET_HOLD, false).timeout
 	if token == _sheet_token:
@@ -841,6 +840,7 @@ func _checkpoint_save_failed(_error: int) -> void:
 func _toggle_pause() -> void:
 	if _ended or _on_title or _changing:
 		return
+	_lessons.learn("pause")
 	_set_paused(not get_tree().paused)
 
 
@@ -1139,6 +1139,7 @@ func _switch_view_key(pressed: bool) -> void:
 	_view_held = -1.0
 	if held < 0.0 or held >= VIEW_TAP or not _can_switch_view():
 		return
+	_lessons.learn("view")
 	set_view("first" if view_mode == "third" else "third")
 
 
@@ -1426,6 +1427,7 @@ func _process(delta: float) -> void:
 			> SHEET_WALK_AWAY + SHEET_RANGE and (_signed or _mission != route):
 		_close_run_sheet()
 	hud.set_hint(_hint(0.2))
+	hud.set_help(_help(0.2))
 
 
 ## The mission map follows the player: the van while he drives, Ethan on foot (#356).
@@ -1509,6 +1511,8 @@ func _guide_to_van() -> void:
 		hud.van_guide.hide_guide()
 
 
+## What can be done just now, as a key and its action for the prompt ("E  Get in the van"); "" for
+## nothing. The van stuck under W asks for R.
 func _hint(delta: float) -> String:
 	if _boarding or _ending or _ended or hud.document_visible():
 		return ""
@@ -1525,18 +1529,40 @@ func _hint(delta: float) -> String:
 		if driver.global_position.distance_to(van.global_position) < BOARD_RANGE and not (
 				_mission == cargo and bool(cargo.call("boarding_blocked", driver.global_position))):
 			return "E  Get in the van"
-		if driver.global_position.distance_to(_walk_from) > WALK_LESSON:
-			_lessons.learn("walk")
-		_lessons.offer("walk")
-		return _lessons.tick(delta)
-	_lessons.learn("walk")
+		return ""
 	if _mission != route and _mission.wants_interact():
 		return "E  " + _mission.interact_label()
 	if route.phone_call.can_answer() and not route.phone_call.answers_itself():
 		return "T  Answer the call"
 	if not van.engine_on or van.scripted or van.held or route.fleeing:
 		return ""
-	_teach_driving(delta)
+	var pushing := Input.is_action_pressed("accelerate") and absf(van.speed) < 0.5
+	_stuck_for = _stuck_for + delta if pushing else 0.0
+	if _stuck_for > STUCK_HINT:
+		_recover_left = RECOVER_SHOWN
+		_stuck_for = 0.0
+	_recover_left = maxf(0.0, _recover_left - delta)
+	return "R  Recover the van to the last checkpoint" if _recover_left > 0.0 else ""
+
+
+## The help box's instruction just now, each once in a new game when it first matters (C83): at
+## the wheel the view and the pause menu, the high beams on the dark climb after the call, the
+## wipers at speed; on foot among armed men crouching, and with the pistol aiming and firing.
+func _help(delta: float) -> String:
+	if _boarding or _ending or _ended or hud.document_visible() or _on_title:
+		return ""
+	if van.occupied:
+		if van.engine_on and not van.scripted and not van.held and not route.fleeing:
+			_teach_driving(delta)
+	elif driver.active:
+		if _armed_on_foot():
+			if Input.is_action_pressed("aim"):
+				_lessons.learn("aim")
+			_lessons.offer("aim")
+		elif not _guards_about().is_empty():
+			if bool(driver.get("crouched")):
+				_lessons.learn("crouch")
+			_lessons.offer("crouch")
 	return _lessons.tick(delta)
 
 
@@ -1629,11 +1655,10 @@ func _show_meters() -> void:
 
 func _teach_driving(delta: float) -> void:
 	_odometer += absf(van.speed) * delta
-	if not _lessons.done("drive"):
-		if _odometer > DRIVE_LESSON:
-			_lessons.learn("drive")
-		_lessons.offer("drive")
-	_lessons.offer("pause")
+	if _odometer > VIEW_LESSON:
+		_lessons.offer("view")
+	if _lessons.done("view"):
+		_lessons.offer("pause")
 	if van.high_beams:
 		_lessons.learn("high_beams")
 	if _call_done and van.headlights_on:
@@ -1642,12 +1667,3 @@ func _teach_driving(delta: float) -> void:
 		if _lessons.showing() == "wipers" and van.wiper_setting != 1:
 			_lessons.learn("wipers")
 		_lessons.offer("wipers")
-	var viewpoint: Vector3 = Mission.TARGETS[1]
-	if route.stage == 1 and van.global_position.distance_to(viewpoint) < VIEWPOINT_NEAR:
-		_lessons.offer("look")
-	var pushing := Input.is_action_pressed("accelerate") and absf(van.speed) < 0.5
-	_stuck_for = _stuck_for + delta if pushing else 0.0
-	if _stuck_for > STUCK_HINT:
-		_stuck_for = 0.0
-		_lessons.again("recover")
-		_lessons.offer("recover")
