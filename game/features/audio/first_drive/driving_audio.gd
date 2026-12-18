@@ -13,6 +13,23 @@ const TICK_GAP := Vector2(0.5, 1.8)
 const SKID_DB := -6.0
 const SKID_FULL := 10.0
 const TITLE_RAIN_DB := -7.0
+## The sound's wiring through the van's body (rework Plan G, task 3; C80, the author: "the rain
+## sound should be different when on foot, and when in the van"): the outside rain on its own bus,
+## RAIN_BUS, its low-pass closed to SHUT_CUTOFF in the cab with the door and windows shut, open to
+## OPEN_CUTOFF as they open and on foot; on foot the engine, the roof's drumming and the driver's
+## door heard from the van itself (3D sounds at its engine bay, roof and door), the cab's own
+## engine sound faded out; the starter's turn, the handbrake's ratchet, the door's latch and clunk.
+const RAIN_BUS := "RainOutside"
+const SHUT_CUTOFF := 750.0
+const OPEN_CUTOFF := 20000.0
+const FOLEY := "res://features/audio/foley/"
+const ROOF_RAIN := "res://features/audio/life/tin_roof_rain.wav"
+const ENGINE_BAY := Vector3(0.0, 0.8, -2.2)
+const ROOF := Vector3(0.0, 2.6, 0.6)
+const CAB_DOOR := Vector3(-0.95, 1.0, -0.9)
+const INSIDE_RATE := 3.0
+const OUTSIDE_ENGINE_DB := -4.0
+const ROOF_RAIN_DB := -10.0
 var vehicle: CharacterBody3D
 var _engine: AudioStreamPlayer
 var _rain: AudioStreamPlayer
@@ -43,6 +60,19 @@ var _breath: float = 0.0
 var _ticks_left: int = 0
 var _tick_wait: float = 0.0
 var _rng := RandomNumberGenerator.new()
+## How many times each of the wiring's sounds has played, by name (for the checks).
+var played := {}
+var _engine_outside: AudioStreamPlayer3D
+var _roof_rain: AudioStreamPlayer3D
+var _cab_door: AudioStreamPlayer3D
+var _ignition: AudioStreamPlayer
+var _handbrake: AudioStreamPlayer
+var _door_open_sound: AudioStream
+var _door_shut_sound: AudioStream
+var _muffle: AudioEffectLowPassFilter
+var _inside: float = 1.0
+var _door_was: float = 0.0
+var _pulled: bool = false
 
 
 func configure(van: CharacterBody3D) -> void:
@@ -71,6 +101,16 @@ func configure(van: CharacterBody3D) -> void:
 	_door_latch = _player("door_latch", "Vehicle", -6)
 	_door_stay = _player("door_stay", "Vehicle", -8)
 	_rng.seed = 7
+	_rain.bus = _rain_bus()
+	_engine_outside = _on_van(_engine.stream, ENGINE_BAY, OUTSIDE_ENGINE_DB, "Vehicle", 3.0)
+	_roof_rain = _on_van(_looped(load(ROOF_RAIN) as AudioStreamWAV), ROOF, ROOF_RAIN_DB,
+		"Ambience", 2.5)
+	_cab_door = _on_van(null, CAB_DOOR, -4.0, "Vehicle", 2.0)
+	_door_open_sound = load(FOLEY + "cab_door_open.wav")
+	_door_shut_sound = load(ROOT + "door_latch.wav")
+	_ignition = _event(FOLEY + "ignition.wav", -6.0)
+	_handbrake = _event(FOLEY + "handbrake.wav", -9.0)
+	vehicle.engine_started.connect(func() -> void: _sound(_ignition, "ignition"))
 	vehicle.indicator_clicked.connect(_indicator)
 	vehicle.switch_operated.connect(func() -> void: _click.play())
 	vehicle.wiper_swept.connect(func() -> void: _wiper.play())
@@ -86,6 +126,65 @@ func _door_sound(kind: String) -> void:
 	var player := _door_latch if latch else _door_stay
 	player.volume_db = -6.0 if kind == "latch" else (-8.0 if kind == "stay" else -16.0)
 	player.play()
+
+
+## The outside rain's bus (made once): sent to the ambience through its low-pass.
+func _rain_bus() -> String:
+	var index := AudioServer.get_bus_index(RAIN_BUS)
+	if index < 0:
+		AudioServer.add_bus()
+		index = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(index, RAIN_BUS)
+		AudioServer.set_bus_send(index, "Ambience")
+		var muffle := AudioEffectLowPassFilter.new()
+		muffle.cutoff_hz = OPEN_CUTOFF
+		AudioServer.add_bus_effect(index, muffle)
+	_muffle = AudioServer.get_bus_effect(index, 0) as AudioEffectLowPassFilter
+	return RAIN_BUS
+
+
+## The outside rain's low-pass just now, in hertz.
+func rain_cutoff() -> float:
+	return _muffle.cutoff_hz if _muffle != null else OPEN_CUTOFF
+
+
+func _looped(source: AudioStreamWAV) -> AudioStreamWAV:
+	var stream := source.duplicate() as AudioStreamWAV
+	stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	stream.loop_begin = 0
+	stream.loop_end = roundi(stream.get_length() * stream.mix_rate)
+	return stream
+
+
+## A sound on the van at `at` (in its frame), falling off from `unit` metres; a looping `stream`
+## plays from the start.
+func _on_van(stream: AudioStream, at: Vector3, volume: float, bus: String,
+		unit: float) -> AudioStreamPlayer3D:
+	var player := AudioStreamPlayer3D.new()
+	player.stream = stream
+	player.bus = bus
+	player.volume_db = volume
+	player.unit_size = unit
+	player.max_distance = 120.0
+	vehicle.add_child(player)
+	player.position = at
+	if stream != null:
+		player.play()
+	return player
+
+
+func _event(path: String, volume: float) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.stream = load(path)
+	player.bus = "Vehicle"
+	player.volume_db = volume
+	add_child(player)
+	return player
+
+
+func _sound(player: Node, name: String) -> void:
+	player.call("play")
+	played[name] = int(played.get(name, 0)) + 1
 
 
 func _player(
@@ -110,14 +209,34 @@ func _player(
 func _process(delta: float) -> void:
 	if not is_instance_valid(vehicle):
 		return
-	var opening: float = vehicle.get_window_openness() if vehicle.occupied else 1.0
+	var door := clampf(vehicle.driver_door, 0.0, 1.0)
+	var opening: float = maxf(vehicle.get_window_openness(), door) if vehicle.occupied else 1.0
 	var speed: float = absf(vehicle.speed) / vehicle.maximum_speed
 	var hush := linear_to_db(maxf(_hush, 0.0001))
+	_inside = move_toward(_inside, 1.0 if vehicle.occupied else 0.0, delta * INSIDE_RATE)
+	var inside_db := linear_to_db(maxf(_inside, 0.0001))
+	var outside_db := linear_to_db(maxf(1.0 - _inside, 0.0001))
 	_engine_level = move_toward(_engine_level, 1.0 if vehicle.engine_on else 0.0,
 		delta * ENGINE_RUN_DOWN)
 	_engine.pitch_scale = (0.78 + speed * 1.05) * lerpf(0.6, 1.0, _engine_level)
 	_engine.volume_db = -18.0 + speed * 5.0 + opening * 3.0 \
-		+ linear_to_db(maxf(_engine_level, 0.0001)) + hush
+		+ linear_to_db(maxf(_engine_level, 0.0001)) + hush + inside_db
+	_engine_outside.pitch_scale = _engine.pitch_scale
+	_engine_outside.volume_db = OUTSIDE_ENGINE_DB + linear_to_db(maxf(_engine_level, 0.0001)) \
+		+ hush + outside_db
+	_roof_rain.volume_db = ROOF_RAIN_DB + hush + outside_db
+	_muffle.cutoff_hz = SHUT_CUTOFF * pow(OPEN_CUTOFF / SHUT_CUTOFF, opening)
+	if door > 0.02 and _door_was <= 0.02:
+		_cab_door.stream = _door_open_sound
+		_sound(_cab_door, "cab_door_open")
+	elif door <= 0.001 and _door_was > 0.05:
+		_cab_door.stream = _door_shut_sound
+		_sound(_cab_door, "cab_door_shut")
+	_door_was = door
+	var pulled: bool = vehicle.handbrake_pulled
+	if pulled and not _pulled:
+		_sound(_handbrake, "handbrake")
+	_pulled = pulled
 	var covered := 0.0
 	var listener := get_viewport().get_camera_3d()
 	if shelter.is_valid() and listener != null:

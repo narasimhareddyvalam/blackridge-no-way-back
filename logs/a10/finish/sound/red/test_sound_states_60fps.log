@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: S1: on foot the rain is open (low-pass -1 Hz), -7.0 dB against the cab's -28.0; the van's roof drums beside him false
+FAIL: S2: Ethan has his footsteps: none
+FAIL: S3: in the van true; the door's latch opened 0, its clunk shut 0 (at the door false); door shut, the outside rain muffled to -1 Hz and 18.0 dB under the roof's drumming at -6.0; the starter turned 0 (the engine already running false)
+FAIL: S4: the handbrake's ratchet 0; the door opened the rain from -1 Hz to -1 Hz, shut it back to -1 Hz
+FAIL: S5: out of the van, its engine running true, heard from the van false (the cab's own -15 dB); 3 m off -80.0 dB, 30 m off -80.0 dB
+SOUND STATES RESULT: 0/5 passed; 5 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

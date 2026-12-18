@@ -2,6 +2,7 @@ extends Node3D
 
 const Driver = preload("res://features/characters/driver/driver.gd")
 const Audio = preload("res://features/audio/first_drive/driving_audio.gd")
+const Footsteps = preload("res://features/characters/driver/footsteps.gd")
 const ShedSounds = preload("res://features/environments/industrial_loop/shed_sounds.gd")
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
 const WrongCargo = preload("res://features/missions/the_wrong_cargo/the_wrong_cargo.gd")
@@ -108,6 +109,7 @@ var cutscene: Node
 ## The cinematic camera while B is held at the wheel (spec §9.1, Plan E part 5).
 var drive_camera: Camera3D
 var _audio: Node
+var _footsteps: Footsteps
 var _on_title: bool = false
 var _changing: bool = false
 var _exit_query := PhysicsShapeQueryParameters3D.new()
@@ -164,6 +166,11 @@ func _ready() -> void:
 	_audio = Audio.new()
 	add_child(_audio)
 	_audio.configure(van)
+	_footsteps = Footsteps.new()
+	_footsteps.name = "Footsteps"
+	driver.add_child(_footsteps)
+	_footsteps.setup(driver)
+	_footsteps.van = van
 	route.objective_changed.connect(_route_objective)
 	route.checkpoint_saved.connect(func() -> void: hud.notify("Checkpoint saved"))
 	route.checkpoint_save_failed.connect(_checkpoint_save_failed)
@@ -231,6 +238,7 @@ func _ready() -> void:
 	(world.transfer_shed.get("pallet_jack") as Node).set("driver", driver)
 	(world.transfer_shed.get("forklift") as Node).set("walker", driver)
 	_audio.set("shelter", func(at: Vector3) -> float: return ShedSounds.shelter(at))
+	_footsteps.shelter = func(at: Vector3) -> float: return ShedSounds.shelter(at)
 	var stairs: Array[Dictionary] = [(world.transfer_shed.get("side_door") as Node).call("stair")]
 	for stair: Dictionary in (world.compound.get("office_block") as Node).call("stairs"):
 		stairs.append(stair)

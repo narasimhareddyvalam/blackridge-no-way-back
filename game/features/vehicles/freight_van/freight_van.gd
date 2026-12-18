@@ -87,6 +87,8 @@ var indicator: int = 0
 var hazards_on: bool = false
 var indicator_lit: bool = false
 var braking: bool = false
+## Whether the player holds the handbrake up just now (its ratchet, `driving_audio.gd`).
+var handbrake_pulled: bool = false
 var horn_on: bool = false
 var input_enabled: bool = false
 
@@ -148,6 +150,7 @@ func _physics_process(delta: float) -> void:
 	var brake := Input.get_action_strength("brake") if active else 0.0
 	var handbrake := Input.is_action_pressed("handbrake") if active \
 		else not scripted and not holding_line
+	handbrake_pulled = active and handbrake
 	var requested_steer := Input.get_axis("steer_right", "steer_left") if active else 0.0
 	if scripted:
 		throttle = scripted_throttle
