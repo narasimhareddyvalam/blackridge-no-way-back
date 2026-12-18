@@ -1,6 +1,23 @@
 # Last Run's ending: attribution
 
-- `house/family_house.glb`: "Suburban House V2" by strielecki,
+## The family home (C82)
+
+- `house/built_house.glb`: built for this game by Claude Code for the author, 2026-12-17, at the
+  author's word ("maybe the new house we should build it manually ... you should write own
+  asssts, shaders and props as well"): made in Blender by `tools/art/build_family_house.py`, run
+  from the repository root as its docstring says; nothing in it was downloaded. The house six
+  months later and, in their own paint (the right one built the other way round), its neighbours.
+- `../house/painted_wood.gdshader`, `../house/asphalt_shingles.gdshader` and
+  `../house/window_interior.gdshader`: written for this game by Claude Code for the author, with
+  the house (not in `game/shaders/`, which holds the author's own); `../house/house_look.gd` puts
+  them on a built house.
+
+## No longer used
+
+- `house/family_house.glb` (with its textures beside it) is kept in the repository but no longer
+  shown: the ending's house was this model until C82 replaced it with the house built for the game.
+  It is no longer credited in the game. Its record, as fetched:
+  "Suburban House V2" by strielecki,
   https://sketchfab.com/3d-models/92b305cf37ad4b0daec1630028e4499c, licensed CC BY 4.0
   (https://creativecommons.org/licenses/by/4.0/). Fetched 2026-11-22 through the Blender MCP
   add-on's Sketchfab import by Claude Code, at the author's word to finish Mission 3 (#359), as a
@@ -16,16 +33,11 @@ Fetched 2026-12-17 through the Blender MCP add-on by Claude Code, at the author'
 more realistic add lot of realistic props around the house like trees, drive way, car fill it with
 props"). Each was exported to `home/` as one GLB with its base at its origin, its textures cut to
 1024 pixels as WebP, and placed by `home_dressing.gd`. Credited in the game's credits ("THE FAMILY
-HOME"). The raw downloads were not kept.
+HOME"). The raw downloads were not kept. Two neighbours' houses fetched the same day ("Suburban
+House" by strielecki and by mbuannoart) were removed when C82 built the neighbours for the game.
 
 From Sketchfab, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/):
 
-- `home/home_house_yellow.glb`: "Suburban House" by strielecki,
-  https://sketchfab.com/models/efcc220c62f641d29a1480e8b221c7b3: the left neighbour's house. Scaled
-  to 17 m across; its ground set at its deck's foot.
-- `home/home_house_blue.glb`: "Suburban House" by mbuannoart,
-  https://sketchfab.com/models/b8375c5e5e6b40639fc06492fbd95fcb: the right neighbour's house.
-  Scaled to 11.5 m; its ground set at its porch steps' foot.
 - `home/home_mailbox.glb`: "Home US Mailbox" by glowbox3d,
   https://sketchfab.com/models/132c790ac74c42a0bb1a5fc7e3d43d7e: the mailbox at the drive's end,
   1.25 m to the top of its post.
