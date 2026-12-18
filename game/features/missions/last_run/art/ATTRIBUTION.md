@@ -24,20 +24,12 @@
   fields, the signs, the hills and the traffic along the road. The farmhouses are the family's
   house built again in farm paint; the traffic is the game's own vehicles.
 
-## No longer used
+## Removed
 
-- `house/family_house.glb` (with its textures beside it) is kept in the repository but no longer
-  shown: the ending's house was this model until C82 replaced it with the house built for the game.
-  It is no longer credited in the game. Its record, as fetched:
-  "Suburban House V2" by strielecki,
-  https://sketchfab.com/3d-models/92b305cf37ad4b0daec1630028e4499c, licensed CC BY 4.0
-  (https://creativecommons.org/licenses/by/4.0/). Fetched 2026-11-22 through the Blender MCP
-  add-on's Sketchfab import by Claude Code, at the author's word to finish Mission 3 (#359), as a
-  white clapboard family house with a dark shingle roof, dormers, a covered porch and a back deck,
-  the modest home on Blackridge's outskirts of the story's ending. Changed: scaled to 14 m across,
-  textures halved to 1024 pixels as WebP; in the ending's own sunlit world (`epilogue.gd`).
-  Credited in the game's credits ("THE FAMILY HOME"). Raw file:
-  `source_assets/sketchfab/34_family_house/` (not in Git).
+- The ending's earlier house, "Suburban House V2" by strielecki (Sketchfab, CC BY 4.0, fetched
+  2026-11-22), was removed from the repository at the author's word on 2026-12-18, after C82
+  replaced it with the house built for the game. Its raw download stays outside Git in
+  `source_assets/sketchfab/34_family_house/`.
 
 ## The street round the house (rework Plan G, task 1; C80)
 

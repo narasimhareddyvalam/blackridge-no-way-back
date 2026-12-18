@@ -152,16 +152,6 @@ JOBS = {
         "target": pathlib.Path(
             "game/features/characters/compound_guard/compound_guard.glb"),
     },
-    "clerk": {
-        "character": SOURCE / "Female_Adult_02",
-        "fbx": "Female_Adult_02.fbx",
-        "prefix": "f002",
-        "clips": [("Idle-loop", CLIPS / "f_idle_breathe_01.max.fbx")],
-        "roughness": {"head": 0.5, "body": 0.72, "opacity": 0.6},
-        "turn": False,
-        "names": ("Clerk", "ClerkBody"),
-        "target": pathlib.Path("game/features/characters/clerk/clerk.glb"),
-    },
     "customer": {
         "character": SOURCE / "Male_Adult_04",
         "fbx": "Male_Adult_04.fbx",
