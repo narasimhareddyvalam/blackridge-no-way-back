@@ -1,5 +1,47 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, night: the ElevenLabs sounds (C80, "ElevenLabs, as you planned"; the
+author created the key that night).**
+
+- **What a player hears now:** the van, its doors, the starter, the handbrake, the phone, the
+  breathing and the footsteps are real recorded-style sounds generated with ElevenLabs. They
+  replace the synthesized placeholders, under the names the game already plays. That is 40 sounds:
+  the van's 19, the three new events, and three takes of each of the six footsteps.
+  - Each original is kept in `source_assets/audio/elevenlabs/` (1.5 MB).
+  - The music and the body's impact were not in the list and are unchanged.
+- **Fixed on the way:**
+  - **The horn** came back from ElevenLabs as two honks with silence between, so a held horn would
+    have pulsed. It was asked for again, once, with a firmer prompt, and is now one unbroken tone.
+  - **The steady loops** sagged where they wrap: the wind by 22 dB and the skid by 36 dB, because
+    the clip's own fade-out was crossfaded into its fade-in. The engine's firing pulse also
+    cancelled itself in the join. `tools/make_sounds_elevenlabs.py` now finishes each steady loop
+    in four steps: levelled, cut from the clip's steady middle, its end set in step with its head,
+    and an equal-power cross-fade.
+  - **Re-running is safe:** the tool asks for no sound twice (`--again` asks again).
+  - **The footsteps' second and third takes** are numbered (`step_wet_2.wav`), as game audio
+    numbers its variations. The name check allows a take's number only beside its first take.
+- **Built** (on `develop`, nothing pushed): the loop check 56885e7, the take rule 67c6768, the
+  sounds 374b3ee and their logs 11c990c.
+- **Tests (real results):**
+  - `tools/tests/check_sound_loops.py` now covers the game's nine loops: no jump at the wrap, no sag
+    or hole at the join, and the steady ones hold their level all the way round. Results: RED 7
+    failures on the first finish and on the first horn, then 0
+    (`logs/a10/sounds/red_loops`, `red_horn`, `green_horn`).
+  - `test_sound_states`: 7/7.
+  - Full suite with the new sounds: 177 of 177 exit 0, that is 175 Godot tests with no script or
+    shader errors, the art check and the name check (`logs/a10/sounds/suites`).
+  - Menus after the credits change: `test_menus` 20/20 and `test_mouse_menus` 5/5
+    (`logs/a10/sounds/menus`).
+- **For the author:**
+  - **Listen:** a generated sound isn't final until you say so (`docs/AUDIO.md`). The likeliest to
+    want another try are the horn, the phone ring and the breathing.
+  - **Licence:** commercial use depends on your ElevenLabs plan. Its terms give the free plan no
+    commercial licence and ask it to credit ElevenLabs; the credits now do.
+  - **The key** has Sound Effects access only (no User read), so Claude Code can't see your
+    remaining credits. Each sound's prompt and length are in `docs/AUDIO.md`.
+- **Unverified:** how the sounds sound. Only levels, lengths, seams and the game's wiring were
+  measured; nothing was heard.
+
 **Continued 2026-12-17, evening, to 12-18, night (building under C77 and the author's asks
 C80-C83): Rework Plan G finished and reviewed, Plan H (the play screen polished), the unused house
 and clerk deleted, the naming pass and the top level tidied.** The plan:
