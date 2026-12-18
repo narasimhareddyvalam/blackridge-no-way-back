@@ -58,6 +58,7 @@ func _run() -> void:
 	_check_paint()
 	_check_signs()
 	_check_path_and_clearing()
+	_check_pull_off()
 	_check_dark()
 	await _check_parked()
 	await _check_crawl()
@@ -173,6 +174,44 @@ func _check_path_and_clearing() -> void:
 	_check(outside == 0 and standing == 0,
 		"No tree or plant grows in the shelter or on the path (%d inside; %d path points uncleared)"
 		% [standing, outside])
+
+
+## The shelter's first place, before it moved past the crossing (C79), is a gravel pull-off (rework
+## Plan G, task 5, the pick the author left to Claude Code): gravel laid on the ground beside the
+## road from its asphalt's edge outward, along it, all within that place's clearing.
+func _check_pull_off() -> void:
+	var pull_off := _crossing.get_node_or_null("PullOff") as MeshInstance3D
+	if pull_off == null:
+		_check(false, "The shelter's first place is a gravel pull-off: none")
+		return
+	var terrain: Node3D = _world.get("terrain")
+	var points: PackedVector3Array = _road.points
+	var at := posmod(int(_crossing.index) - int(_crossing.get("FIRST_BACK")), points.size())
+	var centre := points[at]
+	var right: Vector3 = (_crossing.call("_frame", points, at) as Array)[1]
+	var half: float = _road.half_widths[at]
+	var vertices: PackedVector3Array = pull_off.mesh.surface_get_arrays(0)[Mesh.ARRAY_VERTEX]
+	var off_ground := 0.0
+	var nearest := INF
+	var farthest := 0.0
+	var outside := 0
+	var clearings: Array = _crossing.get("clearings")
+	for vertex in vertices:
+		var point := pull_off.global_transform * vertex
+		off_ground = maxf(off_ground, absf(point.y - float(terrain.call("height_at", point.x,
+			point.z)) - 0.03))
+		var side := (point - centre).dot(right)
+		nearest = minf(nearest, side)
+		farthest = maxf(farthest, side)
+		var inside := false
+		for rect: Rect2 in clearings:
+			inside = inside or rect.has_point(Vector2(point.x, point.z))
+		outside += 0 if inside else 1
+	_check(off_ground < 0.05 and nearest >= half and nearest < half + 0.5 and farthest > half + 3.0
+		and outside == 0 and pull_off.material_override != null, ("The shelter's first place is "
+		+ "a gravel pull-off: on the ground (at most %.2f m off it), from %.1f m to %.1f m out from "
+		+ "the road's middle (its asphalt %.1f m), %d points outside its clearing") % [off_ground,
+		nearest, farthest, half, outside])
 
 
 func _check_dark() -> void:
