@@ -1,0 +1,27 @@
+PASS: crossing_bell.wav seam step 2869, the loop's 95th-percentile step 7017
+PASS: train_rumble.wav seam step 4223, the loop's 95th-percentile step 2650
+PASS: prop_whine.wav seam step 11418, the loop's 95th-percentile step 12212
+PASS: ../life/tin_roof_rain.wav seam step 9038, the loop's 95th-percentile step 21709
+PASS: ../life/canopy_rain.wav seam step 5610, the loop's 95th-percentile step 7617
+PASS: ../life/station_radio.wav seam step 64, the loop's 95th-percentile step 597
+PASS: ../life/depot_radio.wav seam step 113, the loop's 95th-percentile step 282
+PASS: ../life/reefer_hum.wav seam step 2400, the loop's 95th-percentile step 6075
+PASS: ../first_drive/engine.wav seam step 43, the loop's 95th-percentile step 91
+PASS: ../first_drive/rain.wav seam step 2048, the loop's 95th-percentile step 2710
+PASS: ../first_drive/cabin_rain.wav seam step 1205, the loop's 95th-percentile step 666
+PASS: ../first_drive/tires.wav seam step 35, the loop's 95th-percentile step 3023
+PASS: ../first_drive/wind.wav seam step 243, the loop's 95th-percentile step 1273
+PASS: ../first_drive/skid.wav seam step 2331, the loop's 95th-percentile step 3527
+PASS: ../first_drive/horn.wav seam step 2489, the loop's 95th-percentile step 2615
+PASS: ../first_drive/phone_ring.wav seam step 1179, the loop's 95th-percentile step 1715
+PASS: ../first_drive/breathing.wav seam step 9, the loop's 95th-percentile step 3464
+PASS: tin_roof_rain.wav seam level -0.2 dB against the loop's median (no lower than -1.5)
+PASS: canopy_rain.wav seam level -0.3 dB against the loop's median (no lower than -1.5)
+FAIL: engine.wav seam level -5.9 dB against the loop's median (no lower than -1.5)
+FAIL: rain.wav seam level -2.6 dB against the loop's median (no lower than -1.5)
+FAIL: cabin_rain.wav seam level -6.6 dB against the loop's median (no lower than -1.5)
+FAIL: tires.wav seam level -21.1 dB against the loop's median (no lower than -1.5)
+FAIL: wind.wav seam level -22.3 dB against the loop's median (no lower than -1.5)
+FAIL: skid.wav seam level -36.4 dB against the loop's median (no lower than -1.5)
+FAIL: horn.wav seam level -34.7 dB against the loop's median (no lower than -1.5)
+SOUND LOOPS RESULT: 7 failures
