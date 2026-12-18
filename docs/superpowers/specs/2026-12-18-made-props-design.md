@@ -42,7 +42,7 @@ The professor asked for a file that separates what we made from what we download
    - **How it moves:** the sock is five segments chained from the throat. The clip "fly" (`windsock_fly.tres`) loops without a seam. It swings the frame with the gusts and sends a wave down the segments, so the tail flutters.
    - **The airfield script** keeps its `windsock` property, which `test_airfield` F2 checks. The mast gets a thin collider, so the van can't drive through a pole.
 2. **The channel buoy in the harbour.**
-   - **The model:** a USCG 5x11 lighted buoy: a 1.52 m hull and the light 3.35 m above the water. It is green and numbered 3, with a lattice tower, a radar reflector and an LED lantern.
+   - **The model:** a USCG 5x11 lighted buoy: a 1.52 m hull, about 11 ft (3.27 m) long overall, with the light 8 ft (2.44 m) above the water. (Corrected 2026-12-18 from the USCG's table: "5x11" is the hull's diameter by the overall length, not the light's height.) It is green and numbered 3, with a lattice tower, a radar reflector and an LED lantern.
    - **Where:** about (1045, `SEA_LEVEL`, 250), on the green side of the channel inside the mouth beacons. That is 45 m off the quay, where it can be seen from berth 2.
    - **How it moves:** the clip "ride" (`channel_buoy_ride.tres`, an 8 s loop) heaves and rolls it on the chop. The light flashes "Fl G 4s": one green flash every 4 s, for as long as the USCG flash lasts.
    - **Finding:** the harbour mouth's two pile beacons are swapped. A ship coming in from the east has the red one on its left, but the US rule (IALA B, "red right returning") puts red on its right. Proposal: swap their colours in the same step, so the buoy and the beacons agree. No test pins the beacons.

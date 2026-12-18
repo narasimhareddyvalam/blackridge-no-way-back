@@ -21,13 +21,26 @@ in it is downloaded.
   ones makes the sock fly and its tail flutter while the framed part holds. The fabric is one
   surface seen from both sides.
 
-Units are metres; z is up here (glTF's y in Godot), x stays x, and the sock flies toward +x. The
-origin is on the ground at the mast's foot.
+- channel_buoy/channel_buoy.glb: the harbour's green channel buoy, a USCG 5x11 lighted buoy.
+  The USCG's table (COMDTINST M16500.3A, as copied in a USCG Auxiliary workshop,
+  https://www.uscga-district-7.org/pdf/navigation/D7NS%2030001%20%20%20%20%20%20NS%20Workshop%20ATON.pdf)
+  gives a 5 ft (1.52 m) hull, 10 ft 8 5/8 in (3.27 m) overall without the lantern, a 3 ft 9 in
+  (1.14 m) draft, the light 8 ft (2.44 m) above the water, 3,000 lb. Green for the left side
+  coming in from sea, its number odd (33 CFR 62.43), white and reflective; its counterweight
+  "completely below the water surface" and its LED lantern self-contained (Bowditch, ch. 7). The
+  four-legged tower, its number panels, the radar reflector's corner plates, the lantern's solar
+  block and bird spikes, and the black boot below the waterline are Claude Code's reading of
+  such buoys; the sources give only the sizes. All of it hangs under one empty ("BuoyBody", at
+  the waterline on the hull's axis), which its clip heaves and rolls; "BuoyLensLit" is the lens
+  lit, shown only while it flashes.
+
+Units are metres; z is up here (glTF's y in Godot), x stays x. The windsock's sock flies toward +x
+and its origin is on the ground at the mast's foot; the buoy's origin is at its waterline.
 
 Run from the repository root (writes game/features/environments/harbour_flats/art/<prop>/; with
 names after "--", only those props):
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \\
-        --python tools/art/build_harbour_props.py [-- windsock]
+        --python tools/art/build_harbour_props.py [-- windsock channel_buoy]
 """
 
 import math
@@ -54,6 +67,15 @@ MAST = 0.114
 PAD = 0.6
 HINGE = 1.8
 OVERLAP = 0.02
+# The buoy: its hull, its freeboard and draft, the tower's top above the water (overall less the
+# draft), the light's focal height, the tower's half-width at the deck and at the top.
+HULL = 1.52
+FREEBOARD = 0.35
+DRAFT = 1.14
+TOWER_TOP = 3.27 - DRAFT
+FOCAL = 2.44
+TOWER_FOOT = 0.42
+TOWER_HEAD = 0.14
 
 
 def linear(colour):
@@ -245,6 +267,123 @@ def windsock(collection):
         parent = segment.finish(collection, parent, (RIGID if index == 0 else step, 0.0, 0.0))
 
 
+def figure_three(mesh, centre, out, across, mat):
+    """A block figure "3" on a panel facing `out`, as white bars: `across` is the viewer's right
+    (up x out), the upright on that side, the middle bar shorter and joined to it."""
+    centre, out, across = Vector(centre), Vector(out), Vector(across)
+    up = Vector((0.0, 0.0, 1.0))
+    wide, high, stroke = 0.28, 0.45, 0.065
+
+    def bar(middle, w, h):
+        a = centre + across * middle[0] + up * middle[1]
+        corners = [a + across * dx + up * dz for dx, dz in ((-w / 2, -h / 2), (w / 2, -h / 2),
+                                                             (w / 2, h / 2), (-w / 2, h / 2))]
+        face = [mesh.bm.verts.new(c + out * 0.006) for c in corners]
+        mesh.face(face, mat)
+
+    for z in (high / 2.0 - stroke / 2.0, -high / 2.0 + stroke / 2.0):
+        bar((0.0, z), wide, stroke)
+    bar((wide * 0.15, 0.0), wide * 0.7, stroke)
+    bar((wide / 2.0 - stroke / 2.0, 0.0), stroke, high)
+
+
+def buoy(collection):
+    green = material("BuoyGreen", (0.06, 0.36, 0.17), 0.55)
+    black = material("BuoyBlack", (0.04, 0.04, 0.045), 0.7)
+    white = material("BuoyNumber", (0.95, 0.95, 0.93), 0.35)
+    rubber = material("BuoyRubber", (0.03, 0.03, 0.03), 0.9)
+    aluminium = material("BuoyAluminium", (0.7, 0.72, 0.74), 0.35, 0.8)
+    solar = material("BuoySolar", (0.04, 0.05, 0.09), 0.2, 0.3)
+    glass = material("BuoyGlass", (0.05, 0.25, 0.1), 0.1)
+    light = material("BuoyLight", (0.2, 0.9, 0.4), 0.2, glow=(0.1, 1.0, 0.3), strength=6.0)
+
+    body = bpy.data.objects.new("BuoyBody", None)
+    collection.objects.link(body)
+    r = HULL / 2.0
+    hull = Mesh("BuoyHull")
+    hull.tube((0.0, 0.0, -0.55), (0.0, 0.0, 0.0), r, r, black, 40)
+    hull.tube((0.0, 0.0, 0.0), (0.0, 0.0, FREEBOARD), r, r, green, 40, (False, True))
+    hull.tube((0.0, 0.0, -0.8), (0.0, 0.0, -0.55), 0.18, r, black, 40, (True, False))
+    for quarter in range(3):
+        a = math.radians(30.0 + 120.0 * quarter)
+        x, y = math.cos(a) * 0.62, math.sin(a) * 0.62
+        hull.box((x - 0.03, y - 0.01, FREEBOARD), (x + 0.03, y + 0.01, FREEBOARD + 0.07), green)
+    hull.finish(collection, body)
+    fender = Mesh("BuoyFender")
+    fender.torus((0.0, 0.0, 0.16), (0.0, 0.0, 1.0), r + 0.005, 0.03, rubber, 48, 8)
+    fender.finish(collection, body)
+    weight = Mesh("BuoyCounterweight")
+    weight.tube((0.0, 0.0, -1.1), (0.0, 0.0, -0.8), 0.1, 0.1, black, 16)
+    weight.tube((0.0, 0.0, -DRAFT), (0.0, 0.0, -1.1), 0.18, 0.18, black, 24, (True, True))
+    weight.finish(collection, body)
+
+    tower = Mesh("BuoyTower")
+    corners = [(1, 1), (-1, 1), (-1, -1), (1, -1)]
+    foot = [Vector((sx * TOWER_FOOT, sy * TOWER_FOOT, FREEBOARD)) for sx, sy in corners]
+    head = [Vector((sx * TOWER_HEAD, sy * TOWER_HEAD, TOWER_TOP)) for sx, sy in corners]
+    for a, b in zip(foot, head):
+        tower.rod(a, b, 0.03, green)
+
+    def leg(i, z):
+        t = (z - FREEBOARD) / (TOWER_TOP - FREEBOARD)
+        return foot[i].lerp(head[i], t)
+
+    for z in (0.95, 1.7, TOWER_TOP - 0.02):
+        for i in range(4):
+            tower.rod(leg(i, z), leg((i + 1) % 4, z), 0.018, green)
+    for i in range(4):
+        tower.rod(leg(i, 0.95), leg((i + 1) % 4, 1.7), 0.012, green)
+    tower.tube((0.0, 0.0, TOWER_TOP - 0.03), (0.0, 0.0, TOWER_TOP), 0.24, 0.24, green, 24,
+               (True, True))
+    numbers = Mesh("BuoyNumber")
+    for out, across in (((1, 0, 0), (0, 1, 0)), ((-1, 0, 0), (0, -1, 0)), ((0, 1, 0), (-1, 0, 0)),
+                        ((0, -1, 0), (1, 0, 0))):
+        o, c = Vector(out), Vector(across)
+        middle = o * 0.31 + Vector((0.0, 0.0, 1.32))
+        panel = [middle + c * dx + Vector((0.0, 0.0, dz)) for dx, dz in
+                 ((-0.26, -0.32), (0.26, -0.32), (0.26, 0.32), (-0.26, 0.32))]
+        verts = [tower.bm.verts.new(p) for p in panel]
+        back = [tower.bm.verts.new(p - o * 0.02) for p in panel]
+        tower.face(verts, green)
+        tower.face(list(reversed(back)), green)
+        for k in range(4):
+            m = (k + 1) % 4
+            tower.face([back[k], back[m], verts[m], verts[k]], green)
+        figure_three(numbers, middle, o, c, white)
+    tower.finish(collection, body)
+    numbers.finish(collection, body)
+
+    reflector = Mesh("BuoyReflector")
+    centre = Vector((0.0, 0.0, 1.98))
+    half = 0.13
+    for a, b in (((0, 1, 0), (0, 0, 1)), ((1, 0, 0), (0, 0, 1)), ((1, 0, 0), (0, 1, 0))):
+        a, b = Vector(a), Vector(b)
+        quad = [reflector.bm.verts.new(centre + a * sa * half + b * sb * half)
+                for sa, sb in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        reflector.face(quad, aluminium)
+    reflector.finish(collection, body)
+
+    lantern = Mesh("BuoyLantern")
+    lantern.box((-0.15, -0.15, TOWER_TOP), (0.15, 0.15, TOWER_TOP + 0.18), solar)
+    lantern.box((-0.155, -0.155, TOWER_TOP), (0.155, 0.155, TOWER_TOP + 0.02), black)
+    lantern.tube((0.0, 0.0, FOCAL + 0.13), (0.0, 0.0, FOCAL + 0.16), 0.11, 0.11, black, 20,
+                 (True, True))
+    for spike in range(6):
+        a = math.radians(60.0 * spike)
+        base = Vector((math.cos(a) * 0.07, math.sin(a) * 0.07, FOCAL + 0.16))
+        lantern.rod(base, base + Vector((math.cos(a) * 0.04, math.sin(a) * 0.04, 0.12)), 0.003,
+                    aluminium, 4)
+    lantern.finish(collection, body)
+    lens = Mesh("BuoyLens")
+    lens.tube((0.0, 0.0, TOWER_TOP + 0.18), (0.0, 0.0, FOCAL + 0.13), 0.1, 0.1, glass, 24,
+              (True, True))
+    lens.finish(collection, body)
+    lit = Mesh("BuoyLensLit")
+    lit.tube((0.0, 0.0, FOCAL - 0.11), (0.0, 0.0, FOCAL + 0.11), 0.104, 0.104, light, 24,
+             (True, True))
+    lit.finish(collection, body)
+
+
 def export(collection, folder, name):
     out = ART / folder
     out.mkdir(parents=True, exist_ok=True)
@@ -261,6 +400,7 @@ def export(collection, folder, name):
 
 PROPS = {
     "windsock": (windsock, "windsock", "windsock.glb"),
+    "channel_buoy": (buoy, "channel_buoy", "channel_buoy.glb"),
 }
 
 

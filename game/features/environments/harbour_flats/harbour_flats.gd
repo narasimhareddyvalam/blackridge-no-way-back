@@ -58,10 +58,20 @@ const BANK_CLEAR := 14.0
 const BANK_RANGE := 420.0
 ## The harbour mouth's pile beacons, as charted: red to the right coming in from sea ("red right
 ## returning", IALA B), green to the left; each flashing once every BEACON_PERIOD seconds.
-const BEACONS: Array = [[Vector3(1085.0, 0.0, 250.0), Color(1.0, 0.1, 0.06)],
-	[Vector3(1085.0, 0.0, 170.0), Color(0.1, 1.0, 0.3)]]
+const BEACONS: Array = [[Vector3(1085.0, 0.0, 170.0), Color(1.0, 0.1, 0.06)],
+	[Vector3(1085.0, 0.0, 250.0), Color(0.1, 1.0, 0.3)]]
 const BEACON_PERIOD := 4.0
 const BEACON_FLASH := 0.5
+## The channel's green buoy made for the game (tools/art/build_harbour_props.py: a USCG 5x11
+## lighted buoy, "Fl G 4s"), inside the mouth on its green side, 45 m off the quay; its clip
+## ("ride", tools/art/make_harbour_clips.py) starts BUOY_PHASE s in, so it does not flash with the
+## piles; its lamp hangs at the light's focal height, 8 ft above the water.
+const BUOY = preload("art/channel_buoy/channel_buoy.glb")
+const BUOY_CLIPS = preload("res://animations/channel_buoy_ride.tres")
+const BUOY_AT := Vector3(1045.0, SEA_LEVEL, 250.0)
+const BUOY_PHASE := 1.3
+const BUOY_FOCAL := 2.44
+const BUOY_GREEN := Color(0.1, 1.0, 0.3)
 const LAMP_EVERY := 40.0
 const LAMP_OUT := ROAD_HALF + 1.6
 ## Where the flats count as playable, the cut through the rim with them.
@@ -77,6 +87,7 @@ var port_line: Node3D
 ## The back lots (`back_lots.gd`) and the narrow stretch's roadworks (`roadworks.gd`).
 var back_lots: Node3D
 var roadworks: Node3D
+var channel_buoy: Node3D
 var _terrain: Node3D
 var sea_reach := SEA_REACH
 var lamps: Array[Node3D] = []
@@ -106,6 +117,7 @@ func build(terrain: Node3D, asphalt: Material, ground: Material, concrete: Mater
 	_lamps(lamp_post)
 	_sea()
 	_beacon_piles(concrete)
+	_channel_buoy()
 
 
 func _land(ground: Material) -> void:
@@ -451,6 +463,30 @@ func _beacon_piles(concrete: Material) -> void:
 		light.position = top + Vector3.UP * 0.3
 		_beacons.append(light)
 		_beacon_glass.append(glass)
+
+
+## The buoy rides its own clip, which alone keys its body, lens and lamp; nothing here moves it.
+func _channel_buoy() -> void:
+	channel_buoy = Node3D.new()
+	channel_buoy.name = "ChannelBuoy"
+	add_child(channel_buoy)
+	channel_buoy.position = BUOY_AT
+	var model := BUOY.instantiate() as Node3D
+	model.name = "Model"
+	channel_buoy.add_child(model)
+	var lamp := OmniLight3D.new()
+	lamp.name = "BuoyLamp"
+	lamp.light_color = BUOY_GREEN
+	lamp.light_energy = 0.0
+	lamp.omni_range = 12.0
+	model.get_node("BuoyBody").add_child(lamp)
+	lamp.position = Vector3.UP * BUOY_FOCAL
+	var ride := AnimationPlayer.new()
+	ride.name = "BuoyAnimation"
+	ride.add_animation_library("", BUOY_CLIPS)
+	model.add_child(ride)
+	ride.play("ride")
+	ride.seek(BUOY_PHASE, true)
 
 
 func _process(delta: float) -> void:

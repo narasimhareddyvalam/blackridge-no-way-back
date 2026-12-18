@@ -1,7 +1,8 @@
 extends SceneTree
 ## The props and clips made for the game (docs/superpowers/specs/2026-12-18-made-props-design.md;
 ## the author, 2026-12-18: "lets do ourselves few things and add them"): each model built in
-## Blender by tools/art/build_harbour_props.py, each clip written by tools/art/make_harbour_clips.py.
+## Blender by tools/art/build_harbour_props.py, each clip written by
+## tools/art/make_harbour_clips.py.
 ## P1 the airfield's windsock is the model made for it, where the old one stood: an FAA L-807 size
 ##    2 wind cone (AC 150/5345-27F), its sock 3.66 m long with a 0.91 m throat, its first
 ##    three-eighths held in the frame (the free sock begins 1.37 m back), its swivel 4.5-6.5 m up.
@@ -13,6 +14,18 @@ extends SceneTree
 ## P3 it moves as a wind cone in a storm: the frame swings 3-10 degrees either side with the gusts,
 ##    the tail more than the first free segment, and the tail never more than 0.6 m below the
 ##    throat.
+## P4 the channel buoy is the model made for it, afloat in the harbour on the channel's green side:
+##    a USCG 5x11 lighted buoy (COMDTINST M16500.3A's table: a 5 ft hull, its light 8 ft above the
+##    water), at BUOY_AT, 20 m or more off the quay, its hull 1.52 m across, its lens 2.44 m up,
+##    on the same side of the channel as the green pile beacon.
+## P5 the harbour mouth's pile beacons as charted ("red right returning", IALA B): a ship coming
+##    in from the east (heading -x) has the red beacon on its right, at the smaller z.
+## P6 the buoy rides its own clip: an AnimationPlayer under it plays "ride" from
+##    res://animations/channel_buoy_ride.tres, 8 s, looping without a jump; it heaves 0.1-0.6 m
+##    and rolls no more than 8 degrees; its lamp and lens light together for 0.4 s in every 4 s
+##    ("Fl G 4s": Bowditch, "0.4 second period of light followed by a 3.6 second eclipse"),
+##    sampled forward from the clip's start as it plays (a seek backward across a discrete key
+##    applies the key it crossed).
 
 const WINDSOCK_GLB := "res://features/environments/harbour_flats/art/windsock/windsock.glb"
 const WINDSOCK_CLIPS := "res://animations/windsock_fly.tres"
@@ -21,6 +34,13 @@ const SOCK_LENGTH := 3.66
 const THROAT := 0.91
 const RIGID := SOCK_LENGTH * 3.0 / 8.0
 const SWIVEL := "WindsockSwivel"
+const BUOY_GLB := "res://features/environments/harbour_flats/art/channel_buoy/channel_buoy.glb"
+const BUOY_CLIPS := "res://animations/channel_buoy_ride.tres"
+const BUOY_AT := Vector3(1045.0, -2.6, 250.0)
+const QUAY_X := 1000.0
+const HULL := 1.52
+const FOCAL := 2.44
+const CHANNEL_Z := 210.0
 const SEGMENTS := 5
 
 var _checks: int = 0
@@ -48,6 +68,7 @@ func _run() -> void:
 	var flats := _app.get_node("IndustrialLoop").get("harbour_flats") as Node3D
 	var field := flats.get("airfield") as Node3D if flats != null else null
 	_check_windsock(field)
+	_check_buoy(flats)
 	_finish()
 
 
@@ -167,6 +188,82 @@ func _check_flight(player: AnimationPlayer, swivel: Node3D,
 		+ "either side; the tail turns through %.1f degrees, the first free segment %.1f; the tail "
 		+ "at most %.2f m below the throat") % [half_swing, rad_to_deg(tail_turn.y - tail_turn.x),
 		rad_to_deg(first_turn.y - first_turn.x), -lowest])
+
+
+func _check_buoy(flats: Node3D) -> void:
+	var beacons: Array = flats.get("_beacons") if flats != null else []
+	var red_z := INF
+	var green_z := INF
+	for light: OmniLight3D in beacons:
+		if light.light_color.r > light.light_color.g:
+			red_z = light.position.z
+		else:
+			green_z = light.position.z
+	var holder := flats.get("channel_buoy") as Node3D if flats != null else null
+	var model := holder.get_node_or_null("Model") as Node3D if holder != null else null
+	var body := model.get_node_or_null("BuoyBody") as Node3D if model != null else null
+	var hull := body.get_node_or_null("BuoyHull") as MeshInstance3D if body != null else null
+	var lit := body.get_node_or_null("BuoyLensLit") as MeshInstance3D if body != null else null
+	if hull == null or lit == null:
+		_check(false, "P4: the channel buoy made for the game (model %s, hull %s, lens %s)" % [
+			model != null, hull != null, lit != null])
+	else:
+		var across := hull.get_aabb().size
+		var focal := lit.get_aabb().get_center().y
+		_check(model.scene_file_path == BUOY_GLB and holder.position.distance_to(BUOY_AT) < 0.01
+			and holder.position.x >= QUAY_X + 20.0 and absf(across.x - HULL) <= 0.05
+			and absf(across.z - HULL) <= 0.05 and absf(focal - FOCAL) <= 0.1
+			and signf(holder.position.z - CHANNEL_Z) == signf(green_z - CHANNEL_Z), ("P4: the "
+			+ "channel buoy made for the game (%s) at %s, its hull %.2f x %.2f m, its lens %.2f m "
+			+ "up, the green beacon at z %.0f") % [model.scene_file_path, holder.position,
+			across.x, across.z, focal, green_z])
+	_check(beacons.size() == 2 and red_z < green_z, ("P5: the mouth's beacons as charted: red at "
+		+ "z %.0f, green at z %.0f (red on the right of a ship heading -x is the smaller z)") % [
+		red_z, green_z])
+	var player := model.get_node_or_null("BuoyAnimation") as AnimationPlayer if model != null \
+		else null
+	_check_ride(player, body)
+
+
+func _check_ride(player: AnimationPlayer, body: Node3D) -> void:
+	if player == null or body == null or not player.has_animation_library(""):
+		_check(false, "P6: the buoy's own clip (no BuoyAnimation with a library)")
+		return
+	var library := player.get_animation_library("")
+	var clip := library.get_animation("ride") if library.has_animation("ride") else null
+	var lens := body.get_node_or_null("BuoyLensLit") as MeshInstance3D
+	var lamp := body.get_node_or_null("BuoyLamp") as OmniLight3D
+	if clip == null or lens == null or lamp == null:
+		_check(false, "P6: the buoy's own clip (clip %s, lens %s, lamp %s)" % [clip != null,
+			lens != null, lamp != null])
+		return
+	var seam := 0.0
+	for track in range(clip.get_track_count()):
+		if clip.track_get_key_count(track) > 4:
+			seam = maxf(seam, _seam(clip, track))
+	var heave := Vector2(INF, -INF)
+	var roll := 0.0
+	var lit := 0
+	var together := true
+	player.seek(0.0, true)
+	for step in range(160):
+		player.seek((step + 0.5) * 0.05, true)
+		heave = Vector2(minf(heave.x, body.position.y), maxf(heave.y, body.position.y))
+		roll = maxf(roll, maxf(absf(body.rotation.x), absf(body.rotation.z)))
+		var on := lamp.light_energy > 0.0
+		if on:
+			lit += 1
+		together = together and on == lens.visible
+	_check(player.is_playing() and player.current_animation == "ride"
+		and library.resource_path == BUOY_CLIPS and clip.loop_mode == Animation.LOOP_LINEAR
+		and is_equal_approx(clip.length, 8.0) and seam <= 1.5 and heave.y - heave.x >= 0.1
+		and heave.y - heave.x <= 0.6 and rad_to_deg(roll) <= 8.0 and lit == 16 and together,
+		("P6: the buoy plays \"%s\" from %s, %.1f s, looping (%s), its wrap %.2f times its "
+		+ "largest step; it heaves %.2f m and rolls up to %.1f degrees; lit on %d of 160 "
+		+ "samples (16 is 0.4 s in every 4 s), lamp and lens together (%s)") % [
+		player.current_animation, library.resource_path, clip.length,
+		clip.loop_mode == Animation.LOOP_LINEAR, seam, heave.y - heave.x, rad_to_deg(roll), lit,
+		together])
 
 
 ## Game scripts (outside tests) whose source contains any of `needles`.

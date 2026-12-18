@@ -188,7 +188,7 @@
     - tracks `BuoyBody/BuoyLensLit:visible` and `BuoyBody/BuoyLamp:light_energy` (discrete, `update = 1`, keys at 0, 0.4, 4.0 and 4.4 s: on 2.0, off 0).
 - **Real sizes** (USCG 5x11 lighted buoy, confirmed against the research report):
   - a hull 1.52 m across;
-  - the focal plane 3.35 m above the waterline;
+  - the focal plane 2.44 m (8 ft) above the waterline, a 3.27 m overall length without the lantern, a 1.14 m draft (corrected from 3.35 m by the USCG's table: "5x11" is diameter by length);
   - green sRGB (0.05, 0.42, 0.18);
   - a white block figure "3" on two panels;
   - a lattice tower, a radar reflector and an LED lantern;
@@ -205,7 +205,7 @@
     - `Model.scene_file_path` is `…/art/channel_buoy/channel_buoy.glb`;
     - the holder's position is within 0.01 of `BUOY_AT`, and its x is at least 20 m past `QUAY_X` (1000);
     - `BuoyHull`'s AABB is 1.52 ± 0.05 across in x and z;
-    - `BuoyLensLit`'s AABB centre is 3.35 ± 0.10 above `BuoyBody` at rest;
+    - `BuoyLensLit`'s AABB centre is 2.44 ± 0.10 above `BuoyBody` at rest;
     - the holder's z is on the green beacon's side of z = 210.
   - **P5, the mouth beacons as charted:** the beacon whose `light_color.r > light_color.g` has the smaller z of the two in `flats.get("_beacons")`. That is red on the right of a ship heading −x.
   - **P6, its own looping clip:**

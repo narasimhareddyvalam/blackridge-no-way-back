@@ -2,11 +2,13 @@
 (2026-12-18, docs/superpowers/specs/2026-12-18-made-props-design.md). The GLB stands on a grey ground
 (or, with "water", a dark sea at its origin, the waterline), a 1.8 m grey post beside it for scale,
 under a sun and a grey-blue sky, seen from three-quarters in front, 1280 x 800. With
-"close=<object>", the view frames that object and what hangs under it.
+"close=<object>", the view frames that object and what hangs under it; with "turn=<degrees>",
+the camera stands that far round from its usual place (-60 degrees, front right).
 
 Run from the repository root:
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 \\
-        --python tools/art/render_prop_still.py -- <model.glb> <still.png> [water] [close=<object>]
+        --python tools/art/render_prop_still.py -- <model.glb> <still.png> [water] [close=<object>] \\
+        [turn=<degrees>]
 """
 
 import math
@@ -47,6 +49,7 @@ def main():
     model, still = args[0], args[1]
     water = "water" in args[2:]
     close = next((a.split("=", 1)[1] for a in args[2:] if a.startswith("close=")), None)
+    turn = float(next((a.split("=", 1)[1] for a in args[2:] if a.startswith("turn=")), -60.0))
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene = bpy.context.scene
     bpy.ops.import_scene.gltf(filepath=model)
@@ -83,7 +86,7 @@ def main():
     camera.data.lens = 50.0
     scene.collection.objects.link(camera)
     scene.camera = camera
-    look = Vector((math.cos(math.radians(-60.0)), math.sin(math.radians(-60.0)), 0.32))
+    look = Vector((math.cos(math.radians(turn)), math.sin(math.radians(turn)), 0.32))
     radius = size.length / 2.0
     distance = radius / math.sin(math.radians(17.0)) * 1.05
     camera.location = centre + look.normalized() * distance

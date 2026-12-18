@@ -34,3 +34,12 @@ nothing in them is downloaded (`docs/superpowers/specs/2026-12-18-made-props-des
   made in Blender by `tools/art/build_harbour_props.py`, which cites its sources; placed where the
   code-built one stood by `airfield.gd`. Its clip, `game/animations/windsock_fly.tres`, is written
   by `tools/art/make_harbour_clips.py`.
+- `channel_buoy/channel_buoy.glb`: the harbour's green channel buoy "3", a USCG 5x11 lighted buoy
+  after the USCG's table (a 5 ft hull, 10 ft 8 5/8 in overall without the lantern, a 3 ft 9 in
+  draft, the light 8 ft above the water) and Bowditch (counterweight below the water, a
+  self-contained LED lantern, "Fl G 4s"); its tower, number panels and reflector plates are
+  Claude Code's reading of such buoys: made in Blender by `tools/art/build_harbour_props.py`,
+  which cites its sources; set inside the harbour mouth on its green side by `harbour_flats.gd`.
+  Its clip, `game/animations/channel_buoy_ride.tres`, is written by
+  `tools/art/make_harbour_clips.py`. On the same day the mouth's two pile beacons were swapped to
+  "red right returning" (red on the right of a ship coming in), so the buoy and the piles agree.
