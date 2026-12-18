@@ -1,5 +1,192 @@
 # HANDOFF.md
 
+**Continued 2026-12-17, evening, to 12-18, night (building under C77 and the author's asks
+C80-C83): Rework Plan G finished and reviewed, Plan H (the play screen polished), the unused house
+and clerk deleted, the naming pass and the top level tidied.** The plan:
+`docs/superpowers/plans/2026-12-17-rework-g-finish.md` (its ledger, with every ruling and the final
+review's lines:
+`.superpowers/sdd/2026-12-17-rework-g-finish/progress.md`). Plan H and the naming pass followed the
+author's asks that night directly; their steps are in the commits below.
+
+- **The author's deadline (2026-12-17, night):** everything finished by **December 18 evening
+  EST**; the video on the nights of the 18th and 19th; submission **December 20, 11:59 PM**.
+  The professor will test the game with AI agents and gave a tool to validate the project (its
+  location not given yet), and will check how the files are structured and named.
+- **The naming pass. The author asked:** "professor told he will check the way we structure our
+  files and name our files. everything should be professional and best practices. for example it
+  cant be animation 1, animation 2 etc. it should be run_animation, walk_animation etc".
+  - **The rule** (`docs/DEVELOPMENT.md`, Naming): every file under `game/` is lowercase snake_case
+    and says what it holds; no vendor IDs, default names or bare numbers; a model's textures are
+    `<model>_<surface>_<channel>`; clips are PascalCase verb phrases.
+  - **The check:** `python3 tools/tests/check_names.py` reads every file under `game/` and every
+    image and clip inside its models. At 0546c1f it found 1,398 failures
+    (`logs/a10/naming/red/check_names.log`).
+  - **The textures inside the downloaded models:** 371, in 67 models, were named by their vendors
+    (`suburban_Material__12163_baseColor.png`, `ethan_Ch33_1001_Diffuse.webp`,
+    `patrol_guard_Material_2.webp`). Each is now named for the surface it covers and the channel it
+    holds (`suburban_grille_mesh_base_color.png`, `ethan_body_base_color.webp`,
+    `patrol_guard_uniform_base_color.webp`), the unclear ones named after looking at them, the
+    hemlock's look-alike variants by their measured colour. `tools/art/name_model_images.py` renames
+    the image inside each `.glb` (only its JSON chunk changes: geometry, clips and image bytes
+    proved identical) and moves the extracted file with `git mv`, so all 371 kept their import
+    settings and uids (compared one by one). Its table, `tools/art/model_image_names.json`, keeps
+    every source name beside the new one.
+  - **The Poly Haven assets:** the 17 with catalog numbers took plain names (`barrel_03` is
+    `steel_drum`, `fern_02` `fern`, `concrete_floor_worn_001` `worn_concrete_floor`,
+    `security_camera_01` `security_camera`), and the aircon unit's texture sets, the wine labels and
+    the home's gravel concrete followed. `tools/assets/name_polyhaven_assets.py` moved them and
+    pointed the `.gltf` files and 15 scripts at the new names. The catalog IDs stay in the fetch
+    lists and in each `POLYHAVEN.md`, which now has a table of the local names. The gravel concrete
+    gained its own `POLYHAVEN.md`.
+  - **The deer's clips** were the pack's (`Stand_Idle_02`, `Stand_Eating_01`,
+    `Trans_Stand_to_Sprint`, `Trans_TurnL`). They are now `Idle`, `Graze`, `Breathe`,
+    `SprintStart`, `TurnLeft` and `TurnRight`, in the model, `deer.gd`, `convert_deer.py` and the
+    credits.
+  - **The HUD's font** is `barlow_condensed_semibold.ttf`.
+  - **Ethan's two quick strafes** (Assignment 7's clips, renamed at the author's word,
+    2026-12-18): `RifleStrafe` and `RifleStrafe2` are `RifleQuickStrafeRight` and
+    `RifleQuickStrafeLeft`, measured by how his planted feet slide (right at 2.9 m/s, left at
+    1.8 m/s). Neither plays in the game; their loop modes in `ethan.glb.import` were kept.
+- **What a player gets from the night's earlier work** (Plan G's finish and Plan H):
+  - **The ending's home:**
+    - the house built for the game (`tools/art/build_family_house.py`), dressed by three shaders
+      written for it (painted wood, shingles, windows with a dim room, curtains, blinds and
+      screens);
+    - the neighbours in their own paint;
+    - the walk leads to the porch steps.
+  - **The drive Lily was promised:**
+    - oncoming traffic (sedans, box trucks, white vans, semis), only once out on the open road,
+      easing round parked cars, braking for the van, never into it;
+    - farms with a barn and silo built for the game, crop fields, signs and hazy ridges;
+    - the van kept to the road; S at a standstill backs it up, so the player can always get
+      round;
+    - the engine and the music loop, and the music fades at the empty driveway;
+    - the letterbox away while driving; Esc shows the pause menu over it.
+  - **The sound's wiring:**
+    - the outside rain muffled in the cab, opening with the door or a window and on foot;
+    - the roof drums inside, and outside the rain drums on the van's roof;
+    - on foot the engine comes from the van and fades with distance;
+    - the door's latch and clunk, the starter, the handbrake's ratchet;
+    - footsteps on what he walks on: even, softer crouched, never doubled.
+    - The sounds are ffmpeg placeholders; the ElevenLabs generator is ready.
+  - **The play screen (C83):**
+    - no lists of keys on the screen: instructions are short sentences in a dark rounded help box
+      at the upper left, with key caps, once in a new game when they first matter (B's view,
+      Esc's menu, the high beams, the wipers, crouching, the pistol);
+    - prompts for what can be done just now (E, T, R when stuck) at the bottom centre;
+    - while someone talks, the subtitle takes the objective's place;
+    - the pistol's card (its shape and rounds) at the upper right, health in green along the
+      map's foot, the escape's meters above the map;
+    - the speed as a large number with the gear in a key cap;
+    - **a GPS route on the map:** a narrow orange line along the roads (the author: "orange ... as
+      wider as the icon ... smooth ... shouldnt be wider than the road on the map"), its length in
+      the map's corner and beside the objective;
+    - **every menu works by mouse:** BACK buttons on Settings and Credits, the wheel scrolls the
+      credits.
+  - **The picks:**
+    - the controls list (B, crouch, aim, fire, reload);
+    - a gravel pull-off at the shelter's first place;
+    - Pilot_Male_01 kept;
+    - the people at work credited.
+- **The top level** (the author, 2026-12-18: "Tidy now, history in tags", then the corrected
+  list):
+  - `docs/ROADMAP.md` lists what the course wants at the top level, so these stay: the course's
+    documents (CHANGE-BRIEF, FRICTIONAL, HANDOFF, PERFORMANCE, SOURCES, SUBMISSION, TEST-REPORT);
+    `logs/`, `captures/` and `evidence/`, which those documents cite (HANDOFF cites `logs/` 330
+    times); and `youtube/`, the film workflow.
+  - `ROADMAP.md`, `fractional.md` (now `docs/DEVELOPMENT_LOG.md`, the roadmap's own §5.1
+    plan), `TUNING.md` and `LANGUAGE-NOTES.md` (now `docs/LANGUAGE_NOTES.md`) moved into `docs/`
+    unchanged, with every link updated. No relative link in the repository's documents is broken.
+  - `pitch/` and `prompts/` left `develop`; tags `a8` and `a5` keep them.
+  - The README's folder map shows the real layout. The top level went from 27 entries to 21.
+  - Left as written on purpose: HANDOFF's dated entries, `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`,
+    the tests' comments that name `TUNING.md`, and CHANGE-BRIEF §3 and §6.
+- **Deleted at the author's word:**
+  - the unused house (strielecki's `family_house.glb` and its six textures) and the clerk avatar
+    (0546c1f);
+  - the crane's orphaned `harbour_crane_Crane_Spreader_4K_emissive.webp` and the empty
+    `game/app/.gitkeep` (064125b).
+- **Built** (on `develop`; nothing pushed):
+  - Plan G's last task and final review: 5dd994a, 03dcbf2 and dd1f01b.
+  - Plan H, the play screen:
+    - C83 recorded: a1be774;
+    - step 1, the instructions: 7db88ff and b0ae3e0;
+    - step 2, the GPS route: 8ae9c53 and 66290b7;
+    - step 3, clickable menus: 498f63a and 997bbb6.
+  - The house and clerk: b20ea03 and 0546c1f.
+  - The naming pass:
+    - the check: 1881794;
+    - tests following the renames: 749b02e, 0831df3 and 6fd7988;
+    - the models' textures: 49f820a;
+    - Poly Haven and the font: 9c04055;
+    - the deer: c4dd969;
+    - Ethan: 0815200;
+    - the leftovers: 064125b;
+    - `docs/DEVELOPMENT.md`: 2f3b9d1;
+    - three tests' `.uid` files: 5091991;
+    - the case-only renames, which macOS's case-blind file system had kept out of Git: ca84874.
+  - The top level: 24d7f6e.
+- **Tests (real results):**
+  - **Full suite before the naming pass**, at 997bbb6: 176 of 176 exit 0
+    (`logs/a10/polish/suites`). The playthrough reached the title.
+  - **Full suite on the renamed tree** (clones of the working tree on 0546c1f, taken before the
+    rifle rename and the leftovers): 175 Godot tests, the art check and the name check, 177 of 177
+    exit 0, no script or shader errors (`logs/a10/naming/suites`). The playthrough reached the
+    title screen (`logs/a10/naming/playthrough`).
+  - **Final full suite at 24d7f6e** (the later commits change only `logs/` and `HANDOFF.md`): 177
+    of 177 exit 0. That is 175 Godot tests with no script or shader errors, the art check at 0
+    failures, and the name check at 0 failures over 2,636 files (`logs/a10/naming/final`).
+  - **The clean-clone check** (`docs/ROADMAP.md` §4: "a clean clone ... imports and passes every
+    check"): `game/`, `tools/` and `scripts/` exported from 57df14d with `git archive` (tracked
+    files only, no Godot cache), imported by Godot from nothing (exit 0), then every suite run from
+    that copy: 177 of 177 exit 0, no script or shader errors (`logs/a10/naming/clean`).
+  - **RED, then GREEN:**
+    - `check_names` 1,398 failures at 0546c1f, then 0 failures over 2,632 files;
+    - `test_deer` 5/6, then 6/6;
+    - `check_first_drive_art` 1 failure, then 0.
+    - Logs: `logs/a10/naming/red*` and `green*`.
+  - **Proved, not assumed:**
+    - every renamed model differs only in its image (and, for the deer and Ethan, clip) names, with
+      geometry and image bytes identical;
+    - all 371 moved textures kept their import settings and uids after Godot's import.
+- **For the author:**
+  - **The final project's `SUBMISSION.md`** is still Assignment 9's text. Your roadmap says the
+    final project's `SUBMISSION.md` and `TEST-REPORT.md` start fresh at the root. The submission
+    text is yours to write; Claude Code can draft the test report's final section if you say so.
+  - **The professor's validation tool:** tell Claude Code where it is, and whether the game runs
+    from the project or an exported app, so it can be run before the 18th evening.
+  - **ElevenLabs:** put the key in `~/.elevenlabs_key`
+    (`! pbpaste > ~/.elevenlabs_key && chmod 600 ~/.elevenlabs_key`).
+    - Then `python3 tools/make_sounds_elevenlabs.py` generates 40 sounds; every prompt is in
+      `docs/AUDIO.md`.
+    - Then import, run `test_sound_states`, and listen.
+  - **Looks:**
+    - the house, the drive's farms and traffic, and the HUD (help box, weapon card, route) in play;
+    - the pull-off (unseen, because the crossing is dark).
+  - **Kept as built** (say if they should change):
+    - Ethan's `RifleIdleA` and `RifleIdleB`, Assignment 7's two alternating rifle idles in
+      `game/animations/ethan_rifle.tres`. They are lettered, not numbered.
+    - `game/experiments/`, Assignment 5's trials, which `test_materials` still reads.
+- **Unverified:**
+  - GPU frame time on the M4 with the drive's traffic, farms and 2.5 km view (no priced run);
+  - the sound mix by ear (the sounds are placeholders);
+  - how the route looks across the harbour flats (outside the baked map image);
+  - the AI agents' own way of playing;
+  - no windowed look since the renames. Only names changed, and the bytes were proved identical;
+  - the converters and the Poly Haven fetcher with the new names were not re-run
+    (`convert_deer.py`, `convert_mixamo.py`, `build_red_alder.py`, a fresh fetch). Both naming
+    tools skip what is already named, and `check_names` would catch a slip.
+- **What the next run may rely on:**
+  - every suite green at 24d7f6e, from the working copy and from a clean export; the playthrough
+    reaching the title;
+  - `python3 tools/tests/check_names.py` at 0 failures; run it after adding any asset;
+  - for a downloaded model, run `python3 tools/art/name_model_images.py` (add its rows to
+    `tools/art/model_image_names.json`); for a Poly Haven fetch, run
+    `python3 tools/assets/name_polyhaven_assets.py`. Then run
+    `Godot --headless --path game --import`;
+  - `tools/tests/show_home.gd`, `show_drive.gd` and `show_hud.gd` for windowed looks (each with
+    `--always-on-top`, or macOS stops redrawing a hidden window).
+
 **Continued 2026-12-17, midday to afternoon (building under C77, and the author's own asks): Plan E
 part 6, Mission 1's hit replayed by the shelter camera (C79), and part 7, the deer on the hill
 road.** The plans: `docs/superpowers/plans/2026-12-17-rework-e6-hit-replay.md` (task 4 is the
