@@ -25,7 +25,10 @@ follows with its text unchanged; its graded copy is at tag `a5`.
 
 ## Assets
 
-Every downloaded or generated asset is credited beside it, with its source and licence:
+[ASSETS.md](ASSETS.md) sorts every asset in the game by origin (made for this game, generated,
+downloaded and changed, downloaded as-is), with its source and licence;
+`tools/tests/check_assets.py` checks that it covers every file in `game/`. Every downloaded or
+generated asset is also credited beside it, with its source and licence:
 `game/features/characters/ATTRIBUTION.md` (the cast: Mixamo animations, Microsoft Rocketbox avatars
 under MIT, Sketchfab models under CC BY 4.0), the `ATTRIBUTION.md` files in
 `game/features/environments/*/art/`, `game/features/missions/last_run/art/`,

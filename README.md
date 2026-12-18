@@ -118,10 +118,11 @@ also runs at 30 and 144. A run fails on any `SCRIPT ERROR`, `SHADER ERROR` or
 scripts/run-all-tests.sh --workers 3
 # one suite, for example the guards
 scripts/run-test.sh test_ai_stealth.gd 60
-# the tools checks: the van's art, every file's name, the sound loops
+# the tools checks: the van's art, every file's name, the sound loops, every asset's origin
 python3 tools/tests/check_first_drive_art.py
 python3 tools/tests/check_names.py
 python3 tools/tests/check_sound_loops.py
+python3 tools/tests/check_assets.py
 # Assignment 9's exercises: each passes on the solution and fails on an assertion on the starter
 GODOT_PROJECT=teach/solution scripts/run-test.sh check_tree.gd 60
 GODOT_PROJECT=teach/starter scripts/run-test.sh check_tree.gd 60
@@ -198,8 +199,11 @@ How the earlier layers are carried:
 - **A shader and a material, particle effects, animation wired to player actions, the game-AI
   technique:** tags `a5`, `a6`, `a7` and `a9`, all still in the game and tested.
 
-Every asset, model, tool and source is credited in [SOURCES.md](SOURCES.md), with the
-`ATTRIBUTION.md` and `POLYHAVEN.md` files beside the assets.
+[ASSETS.md](ASSETS.md) sorts every asset in the game by where it came from: made for this game,
+generated for it (the ElevenLabs sounds), downloaded and changed, or downloaded as-is, each with
+its source and licence; `tools/tests/check_assets.py` checks that it covers every file. Every
+tool and source is credited in [SOURCES.md](SOURCES.md), and each downloaded asset in the
+`ATTRIBUTION.md` and `POLYHAVEN.md` files beside it.
 
 ## What's where
 
@@ -214,6 +218,7 @@ Every asset, model, tool and source is credited in [SOURCES.md](SOURCES.md), wit
 | [`docs/ROADMAP.md`](docs/ROADMAP.md) | The plan to finish the game |
 | [`docs/DEVELOPMENT_LOG.md`](docs/DEVELOPMENT_LOG.md) | Dated development record: requests, approvals, problems and fixes |
 | [`SUBMISSION.md`](SUBMISSION.md), [`HANDOFF.md`](HANDOFF.md), [`CHANGE-BRIEF.md`](CHANGE-BRIEF.md), [`FRICTIONAL.md`](FRICTIONAL.md), [`TEST-REPORT.md`](TEST-REPORT.md), [`PERFORMANCE.md`](PERFORMANCE.md), [`SOURCES.md`](SOURCES.md) | Course records: the latest submission, handoffs, the design brief, the honest log, test results, frame times and sources |
+| [`ASSETS.md`](ASSETS.md) | Every asset in the game: made for it or downloaded, with its source and licence |
 | [`docs/TUNING.md`](docs/TUNING.md), [`docs/LANGUAGE_NOTES.md`](docs/LANGUAGE_NOTES.md) | Assignment 6's tuning record and Assignment 5's shader language notes |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Instructions for AI coding assistants working in this repo |
 
@@ -223,7 +228,7 @@ Start with [`docs/GAME_STORY.md`](docs/GAME_STORY.md) and [`docs/GAME_DESIGN.md`
 
 Copyright (c) 2026 Narasimha Reddy Valam. All rights reserved: the author's own contributions,
 see [LICENSE](LICENSE). The teaching package in `teach/` is MIT (`teach/LICENSE`). Third-party
-assets keep their own licences, listed in [SOURCES.md](SOURCES.md).
+assets keep their own licences, listed in [ASSETS.md](ASSETS.md) and [SOURCES.md](SOURCES.md).
 
 ## AI use
 
@@ -577,6 +582,7 @@ Blackridge_No_Way_Back/
 ├── AGENTS.md, CLAUDE.md    instructions for the coding agents
 ├── CHANGE-BRIEF.md, FRICTIONAL.md, HANDOFF.md, PERFORMANCE.md,
 │   SOURCES.md, SUBMISSION.md, TEST-REPORT.md     the course's documents
+├── ASSETS.md               every asset: made for the game or downloaded, and from where
 ├── docs/                   story, design, decisions, architecture, development guide,
 │                           roadmap, development log, plans and specs
 ├── game/                   the Godot project (res://)
