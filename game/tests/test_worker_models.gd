@@ -12,8 +12,10 @@ extends SceneTree
 ## Q4 the new models' colour maps are compressed for the GPU as the named characters' are.
 ## Q1 also: the pilot has SitIdle, for the PC-12's seat.
 
-const ROLES := {"clerk": "Idle", "customer": "Idle", "mechanic": "CrouchIn",
-	"loader": "Check", "watchman": "SitIdle", "pilot": "SitIdle"}
+## The background people the game places (the clerk, never placed, was removed at the author's
+## word, 2026-12-18).
+const ROLES := {"customer": "Idle", "mechanic": "CrouchIn", "loader": "Check",
+	"watchman": "SitIdle", "pilot": "SitIdle"}
 const CHARACTERS := "res://features/characters/"
 
 var _checks: int = 0
