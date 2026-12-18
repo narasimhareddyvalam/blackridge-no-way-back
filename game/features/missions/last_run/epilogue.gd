@@ -20,6 +20,7 @@ extends Node
 
 signal finished
 
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 ## The family home, built for this game (C82, `tools/art/build_family_house.py`), dressed in the
 ## game's own shaders in its own paint (`house/house_look.gd`).
 const HOUSE = preload("art/house/built_house.glb")
@@ -85,6 +86,22 @@ const STREET_WIDE := 7.5
 const DRIVE_X := -9.5
 const VAN_AT := Vector3(-9.5, 0.0, -6.5)
 const PORCH := Vector3(4.6, 0.0, -1.7)
+## The street's own afternoon (C85): birds in the yard's trees, a mower and children far off, the
+## porch's chimes, the east neighbour's screen door and the west neighbour's dog now and then. On
+## the Master bus (the ending mutes the night's buses), and gone at the black, which holds in
+## silence before the title. Each: name, file, level, place, unit, reach, repeat, first, seed.
+const AFTERNOON: Array = [
+	["Birds", "birds_afternoon", -12.0, Vector3(-6.0, 5.0, 8.0), 12.0, 60.0, Vector2.ZERO, 0.0, 0],
+	["Mower", "mower_distant", -16.0, Vector3(70.0, 1.0, 30.0), 25.0, 220.0, Vector2.ZERO, 0.0,
+		0],
+	["Children", "kids_distant", -18.0, Vector3(-80.0, 1.2, -40.0), 25.0, 220.0, Vector2.ZERO,
+		0.0, 0],
+	["WindChimes", "wind_chimes", -16.0, PORCH + Vector3(0.0, 2.4, 0.0), 3.0, 25.0,
+		Vector2(9.0, 22.0), 3.0, 8541],
+	["ScreenDoor", "screen_door", -14.0, Vector3(34.0, 1.2, 0.0), 6.0, 80.0, Vector2(35.0, 80.0),
+		14.0, 8542],
+	["NeighbourDog", "dog_bark_suburb", -12.0, Vector3(-38.0, 1.0, 12.0), 8.0, 120.0,
+		Vector2(30.0, 75.0), 22.0, 8543]]
 const SEDAN_AT := Vector3(16.0, 0.0, -26.6)
 ## The watcher in the sedan's driver's seat (the car's left, the model facing its +z), from the
 ## car.
@@ -132,6 +149,7 @@ var _music: AudioStreamPlayer
 ## control returns").
 var _bars: Array[Control] = []
 var _engine: AudioStreamPlayer
+var _afternoon: Array[AudioStreamPlayer3D] = []
 var _texts: Array[String] = []
 var _shown: Array[String] = []
 var _moves: Array = []
@@ -185,6 +203,7 @@ func _build(size: Vector2i) -> void:
 	_viewport.add_child(world)
 	_light_the_world()
 	_lay_out()
+	_afternoon_sounds()
 	_camera = Camera3D.new()
 	_camera.fov = 40.0
 	_camera.far = 900.0
@@ -192,6 +211,14 @@ func _build(size: Vector2i) -> void:
 	_camera.make_current()
 	_shots = _shot_list()
 	_overlay()
+
+
+func _afternoon_sounds() -> void:
+	for entry: Array in AFTERNOON:
+		var sound := PlaceSound.place(world, entry[0], entry[1], entry[2], entry[3], entry[4],
+			entry[5], entry[6], entry[7], entry[8])
+		sound.bus = &"Master"
+		_afternoon.append(sound)
 
 
 ## The late afternoon (C81, the author: "the lighting and the sky is not realistic"): a photographed
@@ -585,6 +612,10 @@ func _process(delta: float) -> void:
 		_back_from_drive()
 	_clock += delta
 	_black.visible = _clock < 0.8 or _clock >= BLACK_AT
+	if _clock >= BLACK_AT and not _afternoon.is_empty():
+		for sound in _afternoon:
+			sound.queue_free()
+		_afternoon.clear()
 	_frame_camera()
 	_walk(delta)
 	_say()

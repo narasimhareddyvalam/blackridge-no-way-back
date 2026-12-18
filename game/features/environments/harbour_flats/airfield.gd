@@ -17,6 +17,7 @@ const Fence = preload("res://features/environments/industrial_loop/chain_link_fe
 const SlidingGate = preload("res://features/environments/industrial_loop/sliding_gate.gd")
 const PLANE = preload("art/pc12/pc12.glb")
 const RotatingBeacon = preload("rotating_beacon.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const Worker = preload("res://features/characters/worker/worker.gd")
 const PILOT = preload("res://features/characters/pilot/pilot.glb")
 ## The charter pilot in the PC-12's left seat while its engine runs (rework Plan E part 4; spec
@@ -72,6 +73,17 @@ const WINDSOCK_CLIPS = preload("res://animations/windsock_fly.tres")
 ## The windsock's bearing above its foot (the model's swivel) and its floodlights' light.
 const WINDSOCK_TOP := 4.88
 const WINDSOCK_FLOOD := 2.0
+## The airfield's own sounds (C85) and their levels.
+const FLUTTER_DB := -14.0
+const BEACON_MOTOR_DB := -22.0
+const FIELD_WIND_DB := -16.0
+const RATTLE_DB := -16.0
+## Maya's code keyed in at the service gate (C85): four quick beeps as the gate starts; each gate's
+## motor heard while its leaf moves.
+const KEY_BEEP = preload("res://features/audio/scenes/keypad_beep.wav")
+const GATE_MOTOR = preload("res://features/audio/scenes/gate_motor.wav")
+const CODE_LENGTH := 4
+const BEEP_EVERY := 0.2
 const WHITE := Color(1.0, 0.95, 0.85)
 const GREEN := Color(0.2, 1.0, 0.45)
 
@@ -104,6 +116,12 @@ var service_gate := SERVICE_GATE
 var keypad: Node3D
 var _body: StaticBody3D
 var _gates := {}
+## How many times each of the airfield's event sounds has played, by name (the tests read it).
+var played := {}
+var _gate_motors := {}
+var _keypad_sound: AudioStreamPlayer3D
+var _beeps_left := 0
+var _beep_in := 0.0
 ## The freight track from the coastal road along the flats to the service gate (step 5).
 const TRACK: Array[Vector3] = [Vector3(726.0, 0.0, -40.0), Vector3(990.0, 0.0, -40.0),
 	Vector3(990.0, 0.0, -78.0)]
@@ -134,6 +152,20 @@ func build(asphalt: Material, slab: Material, cladding: Material, metal: Materia
 	_plane()
 	_fence(concrete, metal)
 	_access(asphalt, lamp_post)
+	_airfield_sounds()
+
+
+## The airfield's own sounds (C85): the windsock's fabric flapping at the sock, the beacon's motor
+## on the hangar's ridge, the wind across the open field, the fence rattling by the gate.
+func _airfield_sounds() -> void:
+	PlaceSound.place(self, "WindsockFlutter", "windsock_flutter", FLUTTER_DB, windsock.to_global(
+		Vector3(2.2, WINDSOCK_TOP, 0.0)), 3.0, 35.0)
+	PlaceSound.place(self, "BeaconMotor", "beacon_motor", BEACON_MOTOR_DB, to_global(BEACON_AT),
+		2.0, 15.0)
+	PlaceSound.place(self, "FieldWind", "airfield_wind", FIELD_WIND_DB, to_global(Vector3(
+		AREA.get_center().x, 2.0, AREA.get_center().y)), 60.0, 300.0)
+	PlaceSound.place(self, "FenceRattle", "fence_rattle", RATTLE_DB, to_global(GATE
+		+ Vector3(0.0, 1.2, 8.0)), 3.0, 30.0, Vector2(14.0, 35.0), 9.0, 8511)
 
 
 ## The aerodrome's rotating beacon on the hangar's ridge (spec §9.4).
@@ -548,6 +580,25 @@ func _fence(concrete: Material, metal: Material) -> void:
 		sliding.rotation.y = -PI / 2.0 if opening[2] == Vector3.FORWARD else 0.0
 		sliding.call("build", wide, GATE_TAIL, concrete)
 		_gates[at] = [sliding, 0.0, 0.0, wide]
+		var motor := AudioStreamPlayer3D.new()
+		motor.name = "GateMotor"
+		motor.stream = GATE_MOTOR
+		motor.bus = &"Ambience"
+		motor.volume_db = -12.0
+		motor.unit_size = 3.0
+		sliding.add_child(motor)
+		var housing := sliding.find_child("Motor", true, false) as Node3D
+		motor.global_position = (housing.global_position if housing != null
+			else sliding.global_position) + Vector3.UP * 0.25
+		_gate_motors[at] = motor
+	_keypad_sound = AudioStreamPlayer3D.new()
+	_keypad_sound.name = "ServiceKeypad"
+	_keypad_sound.stream = KEY_BEEP
+	_keypad_sound.bus = &"Ambience"
+	_keypad_sound.volume_db = -6.0
+	_keypad_sound.unit_size = 2.0
+	add_child(_keypad_sound)
+	_keypad_sound.position = SERVICE_GATE + Vector3(-SERVICE_WIDE / 2.0 - 0.6, 1.3, 0.0)
 	keypad = Node3D.new()
 	keypad.name = "Keypad"
 	add_child(keypad)
@@ -576,6 +627,8 @@ func gate_open() -> bool:
 
 
 func open_service() -> void:
+	_beeps_left = CODE_LENGTH
+	_beep_in = 0.0
 	_slide(SERVICE_GATE, true)
 
 
@@ -601,8 +654,16 @@ func _move_gates(delta: float) -> void:
 		var was: float = entry[1]
 		entry[1] = move_toward(was, float(entry[2]), GATE_SPEED * delta)
 		var sliding := entry[0] as Node3D
-		sliding.call("moving_now", not is_equal_approx(was, float(entry[1])))
+		var moving := not is_equal_approx(was, float(entry[1]))
+		sliding.call("moving_now", moving)
 		sliding.call("set_open", float(entry[1]))
+		var motor := _gate_motors.get(at) as AudioStreamPlayer3D
+		if motor != null and moving != motor.playing:
+			if moving:
+				motor.play()
+				played["gate_motor"] = int(played.get("gate_motor", 0)) + 1
+			else:
+				motor.stop()
 
 
 func _access(asphalt: Material, lamp_post: Callable) -> void:
@@ -618,6 +679,13 @@ func _access(asphalt: Material, lamp_post: Callable) -> void:
 
 func _physics_process(delta: float) -> void:
 	_move_gates(delta)
+	if _beeps_left > 0:
+		_beep_in -= delta
+		if _beep_in <= 0.0:
+			_keypad_sound.play()
+			played["keypad_beep"] = int(played.get("keypad_beep", 0)) + 1
+			_beeps_left -= 1
+			_beep_in = BEEP_EVERY
 
 
 func _process(delta: float) -> void:

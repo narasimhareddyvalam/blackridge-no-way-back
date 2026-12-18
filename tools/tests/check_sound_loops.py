@@ -13,6 +13,9 @@ median 0.5 s stretch, which a linear cross-fade on noise (-1.8 dB) or a faded ed
 cross-fade's quietest 50 ms may be no more than 3 dB under the loop's own quietest tenth (a hole).
 A steady loop also holds its level all the way round: no 50 ms window more than 10 dB under its
 median (the first horn ElevenLabs gave was two honks with silence between, so a held horn pulsed).
+The second batch's loops (C85, 2026-12-18) are held to the same tests: each joins without a jump,
+and its steady ones (an engine on the road, hums, buzzes, a gate's motor, a distant mower) neither
+sag nor hole at the cross-fade and hold their level.
 Run from the repository root: python3 tools/tests/check_sound_loops.py
 """
 
@@ -31,8 +34,19 @@ LOOPS = [("crossing_bell.wav", 0.0), ("train_rumble.wav", 0.0), ("prop_whine.wav
 FIRST_DRIVE = ("engine.wav", "rain.wav", "cabin_rain.wav", "tires.wav", "wind.wav", "skid.wav",
                "horn.wav", "phone_ring.wav", "breathing.wav")
 LOOPS += [(os.path.join("..", "first_drive", name), 0.0) for name in FIRST_DRIVE]
-STEADY = ("engine.wav", "rain.wav", "cabin_rain.wav", "tires.wav", "wind.wav", "skid.wav",
-          "horn.wav")
+SECOND = [os.path.join("..", "life", name) for name in (
+    "vehicle_wet_road.wav", "water_lapping.wav", "crane_hum.wav", "sodium_buzz.wav",
+    "windsock_flutter.wav", "beacon_motor.wav", "airfield_wind.wav", "gutter_drip.wav",
+    "drain_gurgle.wav", "forest_night.wav", "power_hum.wav", "fluorescent_buzz.wav",
+    "coffee_machine.wav", "birds_afternoon.wav", "mower_distant.wav", "kids_distant.wav")] + [
+    os.path.join("..", "scenes", "gate_motor.wav")]
+LOOPS += [(name, 0.0) for name in SECOND]
+STEADY = tuple(os.path.join("..", "first_drive", name) for name in (
+    "engine.wav", "rain.wav", "cabin_rain.wav", "tires.wav", "wind.wav", "skid.wav",
+    "horn.wav")) + tuple(os.path.join("..", "life", name) for name in (
+        "vehicle_wet_road.wav", "crane_hum.wav", "sodium_buzz.wav", "beacon_motor.wav",
+        "power_hum.wav", "fluorescent_buzz.wav", "mower_distant.wav")) + (
+    os.path.join("..", "scenes", "gate_motor.wav"),)
 CROSSFADE = 0.5
 
 
@@ -104,7 +118,7 @@ def main():
         print("%s: %s seam level %.1f dB against the loop's median (no lower than -1.5)" % (
             "PASS" if good else "FAIL", name, sag))
     for name in STEADY:
-        rate, values = samples(os.path.join(ROOT, "..", "first_drive", name))
+        rate, values = samples(os.path.join(ROOT, name))
         sag = seam_sag(values, rate)
         hole = seam_hole(values, rate)
         held = steadiness(values, rate)

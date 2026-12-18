@@ -54,6 +54,10 @@ const HEALTH_GAP := 6.0
 const HEALTH_HIGH := 6.0
 const HEALTH_GREEN := Color("62c16f")
 
+## The cues' sounds (C85) and their levels, set under the rain and the engine.
+const CUES := "res://features/audio/ui/"
+const CUE_DB := {"objective_chime": -12.0, "text_message": -10.0, "checkpoint_saved": -14.0,
+	"mission_complete": -8.0, "caught_sting": -6.0}
 var menu_visible: bool = true
 var settings_path: String = ""
 var van_guide := VanGuide.new()
@@ -77,6 +81,9 @@ var menu: Control
 var _heading: VBoxContainer
 var _eyebrow: Label
 var _objective: Label
+## How many times each cue has played, by name (the tests read it).
+var played := {}
+var _cue: AudioStreamPlayer
 var _detail: Label
 var _hint: Label
 var _notice: Label
@@ -309,6 +316,7 @@ func _build_text_card(root: Control) -> void:
 
 
 func show_text_message(sender: String, words: String) -> void:
+	cue("text_message")
 	_text_sender.text = "TEXT  ·  " + sender
 	_text_words.text = words
 	_text_timer = TEXT_SECONDS
@@ -575,6 +583,8 @@ func _refresh_overlays() -> void:
 
 
 func set_objective(title: String, detail: String) -> void:
+	if title != "" and title != _objective.text:
+		cue("objective_chime")
 	_objective.text = title
 	_detail.text = detail
 
@@ -921,6 +931,21 @@ func reveal(seconds: float) -> Tween:
 	var tween := create_tween()
 	tween.tween_property(_fade, "modulate:a", 0.0, seconds).from(1.0)
 	return tween
+
+
+## Plays the play screen's cue `name` (C85, `game/features/audio/ui/`): a new objective's chime, a
+## text's tone, a checkpoint saved, a mission complete, being caught. On the Master bus, heard while
+## paused, as the screen is.
+func cue(name: String) -> void:
+	if _cue == null:
+		_cue = AudioStreamPlayer.new()
+		_cue.name = "CueSound"
+		_cue.max_polyphony = 2
+		add_child(_cue)
+	_cue.stream = load(CUES + name + ".wav") as AudioStream
+	_cue.volume_db = float(CUE_DB.get(name, -10.0))
+	_cue.play()
+	played[name] = int(played.get(name, 0)) + 1
 
 
 func notify(words: String) -> void:

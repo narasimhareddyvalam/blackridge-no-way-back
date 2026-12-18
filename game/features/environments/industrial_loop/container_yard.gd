@@ -21,8 +21,10 @@ const PARTS := preload(
 	"res://features/environments/industrial_loop/art/container_yard/containers.glb")
 const IVECO := preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
 const ART := "res://features/environments/industrial_loop/art/fitout/"
-const BEEP := preload("res://features/audio/shed/scanner_beep.wav")
-const MOTOR := preload("res://features/audio/shed/forklift_pump.wav")
+## The keypad's beep and the gate's motor (C85, generated for them; a scanner's beep and a
+## forklift's pump, pitched down, stood in before).
+const BEEP := preload("res://features/audio/scenes/keypad_beep.wav")
+const MOTOR := preload("res://features/audio/scenes/gate_motor.wav")
 const GROUND := 0.0
 const PAVING_TOP := 0.02
 const YARD := Rect2(64.0, 132.0, 72.0, 26.0)
@@ -488,7 +490,6 @@ func _gate_and_keypad() -> void:
 	_beep = AudioStreamPlayer3D.new()
 	_beep.name = "KeypadBeep"
 	_beep.stream = BEEP
-	_beep.pitch_scale = 0.6
 	_beep.bus = "Ambience"
 	_beep.volume_db = -6.0
 	add_child(_beep)
@@ -496,9 +497,8 @@ func _gate_and_keypad() -> void:
 	_motor = AudioStreamPlayer3D.new()
 	_motor.name = "GateMotor"
 	_motor.stream = MOTOR
-	_motor.pitch_scale = 0.55
 	_motor.bus = "Ambience"
-	_motor.volume_db = -14.0
+	_motor.volume_db = -12.0
 	add_child(_motor)
 	_motor.global_position = (_sliding.find_child("Motor", true, false) as Node3D).global_position \
 		+ Vector3.UP * 0.25

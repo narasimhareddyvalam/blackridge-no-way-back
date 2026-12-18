@@ -2,6 +2,14 @@ extends Node3D
 
 const GhatRoad = preload("ghat_road.gd")
 const BusStop = preload("bus_stop.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The forest at night along the ghat road (C85): the wet trees dripping, frogs and insects, heard
+## from the woods at these shares of the road's length, each in the trees on alternate sides; an
+## owl now and then from deeper in, near the top.
+const FOREST_AT: Array[float] = [0.2, 0.45, 0.7, 0.9]
+const FOREST_DB := -12.0
+const OWL_AT := 0.55
+const OWL_DB := -10.0
 const SIGNS = preload("art/road_signs.png")
 const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/mossy_rocks/" \
 	+ "mossy_rocks.gltf"
@@ -143,6 +151,18 @@ func build(road: RefCounted, terrain: Node3D, concrete: Material, landslide_at: 
 	_branches()
 	_litter()
 	_layby_bin()
+	_forest_sounds()
+
+
+func _forest_sounds() -> void:
+	for index in range(FOREST_AT.size()):
+		var sample := clampi(roundi(FOREST_AT[index] * (_points.size() - 1)), 0, _points.size() - 1)
+		var side := 1.0 if index % 2 == 0 else -1.0
+		PlaceSound.place(self, "ForestNight%d" % (index + 1), "forest_night", FOREST_DB,
+			_beside(sample, side, 9.0) + Vector3.UP * 2.0, 15.0, 90.0)
+	var top := clampi(roundi(OWL_AT * (_points.size() - 1)), 0, _points.size() - 1)
+	PlaceSound.place(self, "Owl", "owl_hoot", OWL_DB, _beside(top, -1.0, 28.0) + Vector3.UP * 9.0,
+		12.0, 160.0, Vector2(50.0, 120.0), 20.0, 8531)
 
 
 func _drops(landslide: int, outside_rails: Array[Vector2]) -> Array[PackedByteArray]:

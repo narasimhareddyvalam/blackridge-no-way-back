@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: K1: the doe's clips ["Walk", "Sprint", "SprintStart", "Idle", "Graze"]; her chest 0.78 m up, her ears 1.10 m; her head 0.63 m ahead (+Z)
+PASS: K2: placed on the right verge (true); stepped into the lane with the van 41.5 m off (true); gone (true, resting: true) -13.2 m left of the road's middle; sprinting 11.5 m/s; out of true: 
+PASS: K3: never meeting the van (closest 4.24 m outside its grown body); in its lane with it 8.2 m off; clear of the lane before it was 6 m from her (true)
+PASS: K4: at 19 m/s she never meets the van (closest 5.24 m outside its grown body) and is gone (true)
+PASS: K5: with the van stopped 30 m short she steps out (true), freezes 1.20 s and is gone (gone)
+PASS: K6: after she has gone, R brings back no deer (true); none after a Continue from stage 1 (true)
+DEER RESULT: 6/6 passed; 0 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

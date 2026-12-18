@@ -8,6 +8,7 @@ const PLATE = preload("art/number_plate.png")
 const LOW_BEAM = preload("res://features/vehicles/freight_van/art/low_beam_pattern.png")
 const HIGH_BEAM = preload("res://features/vehicles/freight_van/art/high_beam_pattern.png")
 const VanPresentation = preload("res://features/vehicles/freight_van/van_presentation.gd")
+const RoadSound = preload("res://shared/components/road_sound.gd")
 const IVECO_PLACE := Vector3(0.0, 0.01, 0.5)
 const PAINTED: Array[String] = ["Back_door", "Body_exterior_1", "Lateral_door", "Front_door"]
 const PAINT := Color("4a545e")
@@ -77,6 +78,10 @@ func meet(at_distance: float, in_seconds: float) -> void:
 
 
 func _build() -> void:
+	var road := RoadSound.new()
+	road.name = "RoadSound"
+	add_child(road)
+	road.position = Vector3(0.0, 0.8, -1.5)
 	var collision := CollisionShape3D.new()
 	var box := BoxShape3D.new()
 	box.size = Vector3(2.0, 2.091, 5.533)

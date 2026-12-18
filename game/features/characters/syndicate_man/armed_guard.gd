@@ -39,6 +39,9 @@ const Action = preload("res://shared/ai/behaviour_tree/action.gd")
 const Wait = preload("res://shared/ai/behaviour_tree/wait.gd")
 const Meter = preload("res://shared/ai/suspicion_meter.gd")
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
+## His body striking the ground as the Fall clip lays him down (C85), FALL_THUD seconds in.
+const FALL = preload("res://features/audio/combat/body_fall.wav")
+const FALL_THUD := 0.7
 ## The layer a round stops at him on (`handgun.gd`'s STOPS).
 const TARGETS := 16
 const SOLID := 1 | 2
@@ -113,6 +116,10 @@ var _player: AnimationPlayer
 var _body: AnimatableBody3D
 var _aim: Node3D
 var _sound: AudioStreamPlayer3D
+## How many times each of his sounds has played, by name (the tests read it).
+var played := {}
+var _fall_sound: AudioStreamPlayer3D
+var _thud_in := 0.0
 var _flash: OmniLight3D
 var _flash_left := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -151,6 +158,11 @@ func _ready() -> void:
 	_sound.stream = SHOT
 	_sound.unit_size = 30.0
 	add_child(_sound)
+	_fall_sound = AudioStreamPlayer3D.new()
+	_fall_sound.stream = FALL
+	_fall_sound.unit_size = 6.0
+	_fall_sound.volume_db = -2.0
+	add_child(_fall_sound)
 	_flash = OmniLight3D.new()
 	_flash.light_color = Color(1.0, 0.78, 0.45)
 	_flash.light_energy = 0.0
@@ -294,9 +306,16 @@ func _fall() -> void:
 	(_body.get_child(0) as CollisionShape3D).set_deferred("disabled", true)
 	_player.speed_scale = 1.0
 	_player.play("Fall", BLEND)
+	_thud_in = FALL_THUD
 
 
 func _physics_process(delta: float) -> void:
+	if _thud_in > 0.0:
+		_thud_in -= delta
+		if _thud_in <= 0.0:
+			_fall_sound.global_position = global_position + Vector3.UP * 0.3
+			_fall_sound.play()
+			played["body_fall"] = int(played.get("body_fall", 0)) + 1
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:

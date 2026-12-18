@@ -244,3 +244,97 @@ below), peaks at -3 dBFS.
   credits name ElevenLabs.
 - **Re-running:** a sound whose original is already in `source_assets/audio/elevenlabs/` is not
   asked for again (`--again` asks again); it is only finished again from that original.
+
+## The second batch: 57 more sound effects (C85, 2026-12-18)
+
+The author, 2026-12-18: "add another 50-60 more sound effects. make sure they are nice and
+professional", and on the list, "alright go ahead. do till our credits are over, how many ever we
+get do them". The credits held: all 57 were generated in one run of
+`python3 -I tools/make_sounds_elevenlabs.py --new` and finished as the first 40 were. Design:
+`docs/superpowers/specs/2026-12-18-more-sounds-design.md`.
+
+**Where they play.**
+- **The world's sounds** are placed with `life/place_sound.gd` on the Ambience bus: loops all the
+  time, one-shots at seeded random intervals.
+- **Event sounds** play from the script that owns each event.
+- **The ending's sounds** play on the Master bus, because the ending mutes the night's buses. They
+  are removed at the black, so the black and the title stay silent.
+- **Borrowed sounds replaced:** the yard's and compound's gates used a forklift's pump pitched down,
+  and the yard's keypad used a scanner's beep. Both now play the gate motor and keypad beep made for
+  them. Ethan's M16 played the pistol's shot, and now has its own.
+- **New loops** are set to loop on import (`loop_mode=2`), and `check_sound_loops.py` checks every
+  one of them.
+
+**Checked:**
+- `game/tests/test_more_sounds.gd` (M1-M11): each sound loads, and each placed or hooked sound is
+  where it belongs and plays on its event. The failure stings, the mission-complete sting and the
+  crossing's tarp are checked by reading the app's source.
+- `check_sound_loops.py`, `check_assets.py` and `check_names.py` pass.
+
+**Claude Code's calls:**
+- **The window's scene** shows the pallet already opened, so its wrap and crate are heard as the
+  scene opens: what the men have just done.
+- **The coffee machine** brews when Ethan gets his coffee, not on a timer.
+- **The levels and reaches** are set by ear from the existing sounds.
+- **Still open:** the author listens. As with the first batch, whether the sounds may be used
+  commercially depends on the author's ElevenLabs plan.
+
+| Sound | File (under `game/features/audio/`) | Seconds asked | Plays | Where | Prompt |
+| --- | --- | --- | --- | --- | --- |
+| `rifle_shot` | `combat/rifle_shot.wav` | 1.5 | once | Ethan's M16 (`handgun.gd`), the two takes in turn | A single M16 rifle shot fired outdoors at night, a sharp loud crack with a short echo off concrete warehouses, close |
+| `rifle_shot_2` | `combat/rifle_shot_2.wav` | 1.5 | once | as above | A single M16 rifle shot fired outdoors at night, a sharp loud crack with a short echo off concrete warehouses, close |
+| `rifle_empty` | `combat/rifle_empty.wav` | 0.5 | once | the trigger pulled on an empty magazine | The dry click of a rifle's trigger pulled on an empty chamber, one small metallic click, close |
+| `rifle_mag_out` | `combat/rifle_mag_out.wav` | 1.0 | once | the reload, frame 14 (`rifle_carry.gd`) | A rifle's magazine release pressed and the empty magazine sliding out, a metallic click and scrape, close |
+| `rifle_mag_in` | `combat/rifle_mag_in.wav` | 1.0 | once | the reload, frame 47 | A full rifle magazine pushed up into the magazine well and locking with a firm metallic click, close |
+| `rifle_charge` | `combat/rifle_charge.wav` | 1.0 | once | the reload, frame 65 | A rifle's charging handle pulled back and released, the bolt slamming forward with a sharp metallic clack, close |
+| `casing_drop` | `combat/casing_drop.wav` | 1.0 | once | 0.35 s after each shot, under the muzzle | A few brass bullet casings falling and tinkling on wet concrete, small bright metallic bounces |
+| `impact_concrete` | `combat/impact_concrete.wav` | 0.8 | once | where a round strikes the world | A bullet striking a concrete wall, a sharp chip and crack with a little debris falling |
+| `impact_metal` | `combat/impact_metal.wav` | 0.8 | once | where a round strikes the van or metal | A bullet striking a steel shipping container, a sharp metallic ping and clang |
+| `takedown_struggle` | `combat/takedown_struggle.wav` | 2.0 | once | a takedown from behind (`first_drive.gd`) | A brief violent struggle from behind: clothing rustling, a body pulled backwards and held tight, heavy movement, no voices |
+| `body_fall` | `combat/body_fall.wav` | 1.0 | once | an armed man's fall, 0.7 s in (`armed_guard.gd`) | A man's body collapsing onto wet concrete, a heavy dull thud with a slap of clothing, no voice |
+| `menu_move` | `ui/menu_move.wav` | 0.5 | once | the focus moving in a menu (`front_menu.gd`) | A soft subtle user interface tick for moving between menu items, a short clean digital click |
+| `menu_select` | `ui/menu_select.wav` | 0.6 | once | a menu button pressed | A clean user interface confirm sound, a short soft digital chime |
+| `menu_back` | `ui/menu_back.wav` | 0.5 | once | going back in a menu | A short soft user interface back sound, a gentle low digital click |
+| `pause_open` | `ui/pause_open.wav` | 0.8 | once | the pause menu opening | A soft muffled whoosh for opening a pause menu in a game, low and smooth |
+| `objective_chime` | `ui/objective_chime.wav` | 1.2 | once | a new objective (`driving_hud.gd`) | A subtle tense notification tone for a new objective in a crime thriller game, two soft low synth notes |
+| `checkpoint_saved` | `ui/checkpoint_saved.wav` | 0.8 | once | a checkpoint saved | A gentle quiet confirmation tone for a game checkpoint saved, a soft single synth ping |
+| `mission_complete` | `ui/mission_complete.wav` | 3.0 | once | a drive's mission completed | A short dark cinematic sting for completing a mission in a crime thriller game, a low synth swell and a soft impact |
+| `caught_sting` | `ui/caught_sting.wav` | 2.0 | once | every failure, before its fade | A sudden tense cinematic sting for being caught in a stealth game, a sharp dissonant synth hit fading out |
+| `text_message` | `ui/text_message.wav` | 0.8 | once | a text message shown | A simple mobile phone text message notification, two short soft electronic tones |
+| `gear_shift` | `foley/gear_shift.wav` | 0.8 | once | the gear lever (`freight_van.gd`, `driving_audio.gd`) | A delivery van's manual gear lever moved into gear, a firm mechanical clunk through the gate, inside the cab |
+| `cabin_light_click` | `foley/cabin_light_click.wav` | 0.5 | once | the cabin light switched | A car's interior dome light switch pressed, a small plastic click, inside the cab |
+| `rear_door_open` | `foley/rear_door_open.wav` | 1.5 | once | a rear door let go | The rear barn door of a cargo van unlatched and swung open, a metal handle clunk and a hinge creak |
+| `rear_door_close` | `foley/rear_door_close.wav` | 1.2 | once | a rear door shut | The rear barn door of a cargo van swung shut and latched, a heavy metal slam |
+| `engine_off` | `foley/engine_off.wav` | 2.0 | once | the engine switched off | A diesel van engine switched off, the idle shudders to a stop with a short rattle, then silence |
+| `vehicle_wet_road` | `life/vehicle_wet_road.wav` | 6.0 | loop | the oncoming van and the black SUVs while they move (`road_sound.gd`) | A delivery van driving on a wet road at night heard from outside, steady engine and tyre spray hiss, constant |
+| `water_lapping` | `life/water_lapping.wav` | 10.0 | loop | three points along the quay wall (`waterfront.gd`) | Small waves lapping against a concrete harbour quay wall at night, gentle splashes and sloshing, constant, no gulls |
+| `fender_creak` | `life/fender_creak.wav` | 2.5 | once | a fender by berth 2, now and then | A large rubber dock fender squeaking and creaking as it rubs against a quay wall, one slow creak |
+| `crane_hum` | `life/crane_hum.wav` | 8.0 | loop | the harbour crane's house | The low electric hum of a large harbour crane's machinery house idling at night, steady, constant |
+| `sodium_buzz` | `life/sodium_buzz.wav` | 6.0 | loop | each high mast's foot | The faint electrical buzz of a high-pressure sodium floodlight's ballast, a steady hum, close, constant |
+| `container_clank` | `life/container_clank.wav` | 3.0 | once | beyond the terminal's north fence, now and then | A steel shipping container set down in a distant container yard at night, a heavy metallic boom echoing |
+| `fence_rattle` | `life/fence_rattle.wav` | 2.0 | once | the terminal's and the airfield's fences by their gates, now and then | A chain-link security fence rattling in a gust of wind, brief metallic jangling |
+| `windsock_flutter` | `life/windsock_flutter.wav` | 8.0 | loop | the windsock (`airfield.gd`) | A fabric windsock flapping and fluttering in strong wind at an airfield, continuous fabric snapping, constant |
+| `beacon_motor` | `life/beacon_motor.wav` | 6.0 | loop | the rotating beacon on the hangar | The low whirring hum of an airport rotating beacon's electric motor, a steady mechanical whir, constant |
+| `airfield_wind` | `life/airfield_wind.wav` | 10.0 | loop | the middle of the airfield | Strong wind blowing across an open airfield at night in the rain, gusting, no thunder, constant |
+| `thunder_distant` | `life/thunder_distant.wav` | 6.0 | once | far off to the north-west, now and then (`industrial_loop.gd`) | A distant rolling thunder rumble in a night rainstorm, low and long, no rain |
+| `thunder_distant_2` | `life/thunder_distant_2.wav` | 6.0 | once | far off to the south-east, now and then | A distant rolling thunder rumble in a night rainstorm, low and long, no rain |
+| `dog_bark_distant` | `life/dog_bark_distant.wav` | 2.5 | once | behind the town, now and then | A dog barking a few times in the distance at night in a small town, echoing |
+| `gutter_drip` | `life/gutter_drip.wav` | 8.0 | loop | the compound warehouses' downpipes (`warehouse.gd`) | Rainwater spilling from a roof gutter downpipe onto concrete, a steady splashing trickle, constant |
+| `drain_gurgle` | `life/drain_gurgle.wav` | 8.0 | loop | the transfer yard's slot drain | Rainwater gurgling and rushing into a street storm drain, steady flowing water, constant |
+| `forest_night` | `life/forest_night.wav` | 12.0 | loop | four points along the ghat road (`ghat_dressing.gd`) | A wet forest at night after rain, water dripping from leaves, faint frogs and insects, no wind, constant |
+| `owl_hoot` | `life/owl_hoot.wav` | 3.0 | once | deep in the woods near the top, now and then | A barred owl hooting in a forest at night, distant, a few hoots |
+| `power_hum` | `life/power_hum.wav` | 6.0 | loop | the gas station's utility box (`town_station.gd`) | The steady electric hum of a utility transformer on a pole, close, constant |
+| `fluorescent_buzz` | `life/fluorescent_buzz.wav` | 6.0 | loop | each of the office's ceiling fixtures (`office_block.gd`) | The steady buzz of fluorescent tube lights in a quiet office at night, constant |
+| `coffee_machine` | `life/coffee_machine.wav` | 8.0 | loop | the office's coffee machine, as Ethan gets a coffee | An office coffee machine brewing, gurgling water and a low pump hum, constant |
+| `fire_door_bar` | `scenes/fire_door_bar.wav` | 1.5 | once | the office's fire door opened | A heavy steel fire exit door's push bar pressed, a loud metallic clunk as the latch releases and the door swings |
+| `keypad_beep` | `scenes/keypad_beep.wav` | 0.5 | once | Maya's code at the service gate (four beeps); also the container yard's keypad, which no mission uses yet | One short beep of an electronic security keypad button press |
+| `gate_motor` | `scenes/gate_motor.wav` | 6.0 | loop | the sliding gates while they move (yard, compound, airfield) | An electric sliding security gate's motor running, a steady mechanical hum with rollers rolling on a steel track, constant |
+| `crate_pry` | `scenes/crate_pry.wav` | 3.0 | once | the window's scene, 1.2 s in, through the glass (`window_scene.gd`) | A crowbar prying open the lid of a wooden crate, nails squeaking and wood creaking and cracking |
+| `wrap_cut` | `scenes/wrap_cut.wav` | 1.5 | once | the window's scene, 0.3 s in | A utility knife slicing through tight plastic stretch wrap on a pallet, a quick tearing slice |
+| `tarp_rustle` | `scenes/tarp_rustle.wav` | 2.0 | once | the crossing, as the tarp is laid (`crossing_cleanup.gd`) | A plastic tarp thrown over something on the ground in the rain, rustling and flapping, then settling |
+| `birds_afternoon` | `life/birds_afternoon.wav` | 12.0 | loop | the ending's yard (`epilogue.gd`, Master bus) | Songbirds chirping in a quiet suburban neighbourhood on a warm late afternoon, gentle and varied, constant |
+| `mower_distant` | `life/mower_distant.wav` | 8.0 | loop | the ending, far off | A lawn mower running far away in a suburban neighbourhood, a faint steady engine drone, constant |
+| `kids_distant` | `life/kids_distant.wav` | 10.0 | loop | the ending, far off | Children playing and laughing far away in a suburban street on a sunny afternoon, indistinct, constant |
+| `wind_chimes` | `life/wind_chimes.wav` | 4.0 | once | the ending's porch, now and then | Metal wind chimes on a porch ringing gently in a light breeze |
+| `screen_door` | `life/screen_door.wav` | 2.0 | once | the ending's east neighbour, now and then | A wooden screen door creaking open and slapping shut on a house porch |
+| `dog_bark_suburb` | `life/dog_bark_suburb.wav` | 2.0 | once | the ending's west neighbour, now and then | A friendly dog barking twice in a neighbour's backyard on a sunny afternoon |

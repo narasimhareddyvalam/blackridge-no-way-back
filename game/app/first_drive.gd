@@ -50,6 +50,8 @@ const CAUGHT_FADE := 0.5
 ## near a guard must be for the meters to show (§9.3).
 const TAKE_DOWN := "Take him down"
 const TAKEDOWN_SHOT := 1.0
+## The takedown's struggle (C85), heard where the two men are.
+const TAKEDOWN_STRUGGLE = preload("res://features/audio/combat/takedown_struggle.wav")
 const DANGER_NEAR := 40.0
 const FADE_IN := 0.5
 const IGNITION_DELAY := 0.6
@@ -99,6 +101,8 @@ const MONTHS: Array[String] = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", 
 @onready var hud: CanvasLayer = $DrivingHud
 @onready var world: Node3D = $IndustrialLoop
 var driver: CharacterBody3D
+## How many times each of the app's own sounds has played, by name (the tests read it).
+var played := {}
 var cargo: Node
 ## Mission 3, Last Run (#359): driven through the same calls as Mission 2.
 var run: Node
@@ -173,7 +177,9 @@ func _ready() -> void:
 	_footsteps.setup(driver)
 	_footsteps.van = van
 	route.objective_changed.connect(_route_objective)
-	route.checkpoint_saved.connect(func() -> void: hud.notify("Checkpoint saved"))
+	route.checkpoint_saved.connect(func() -> void:
+		hud.notify("Checkpoint saved")
+		hud.cue("checkpoint_saved"))
 	route.checkpoint_save_failed.connect(_checkpoint_save_failed)
 	route.drive_completed.connect(_drive_completed)
 	route.struck.connect(_struck)
@@ -670,6 +676,7 @@ func _navigation() -> Control:
 
 
 func _drive_completed() -> void:
+	hud.cue("mission_complete")
 	_ending_token += 1
 	var token := _ending_token
 	_ending = true
@@ -943,6 +950,7 @@ func _recover() -> void:
 ## Caught in the escape (Mission 2's step 6): the screen fades and all is as at its start, Ethan
 ## in the van at door 3, the guards where they came from, the warning unsent.
 func _caught_escaping() -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	hud.clear_text_message()
@@ -963,6 +971,7 @@ func _caught_escaping() -> void:
 ## Shot down in Mission 2's chase (spec §9.2: at 0 he retries from the checkpoint): a fade, the
 ## van at the gate again with two SUVs behind it. The words are a draft (C03).
 func _down_in_chase() -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	_enter_van()
@@ -1030,6 +1039,7 @@ func _seat_ethan() -> void:
 ## The race lost (Mission 4's step 5: seen, the convoy through, or the train), or caught at the
 ## roadblock (step 7): back where it begins again (the mission's), `words` the mission's, drafts.
 func _intercept_failed(words: String) -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	_enter_van()
@@ -1041,6 +1051,7 @@ func _intercept_failed(words: String) -> void:
 ## Down in the hangar's encounter, or the van heard on the airfield (Mission 3's step 6): the
 ## screen fades, Ethan on foot just inside the service gate, the van outside, every man at his post.
 func _lost_in_hangar(heard: bool) -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	run.call("retry_hangar")
@@ -1052,6 +1063,7 @@ func _lost_in_hangar(heard: bool) -> void:
 ## Too slow in the standoff (spec §6.4, task 12): Adrian fired first; the screen fades and the
 ## standoff begins again, the gate scene not played twice.
 func _lost_standoff() -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	run.call("retry_standoff")
 	hud.fade(0.0, CAUGHT_FADE * 1.5)
@@ -1104,6 +1116,7 @@ func _show_combat() -> void:
 ## Caught in the ambush (Mission 3's step 3): the screen fades, the van is back in berth 2 and the
 ## escape begins again, the cutscene not played twice.
 func _caught_in_ambush() -> void:
+	hud.cue("caught_sting")
 	await hud.fade(1.0, CAUGHT_FADE).finished
 	_cancel_boarding()
 	_enter_van()
@@ -1591,12 +1604,26 @@ func _takedown_target() -> Node3D:
 
 ## The takedown: Ethan's strike (his own clip) and the man's fall (his), under a one-second close
 ## shot from beside them (§7.1).
+## A one-shot heard at `at` in the world, freed when it ends (C85): the takedown's struggle.
+func _sound_at(stream: AudioStream, at: Vector3, volume: float, label: String) -> void:
+	var player := AudioStreamPlayer3D.new()
+	player.stream = stream
+	player.volume_db = volume
+	player.unit_size = 5.0
+	add_child(player)
+	player.global_position = at
+	player.finished.connect(player.queue_free)
+	player.play()
+	played[label] = int(played.get(label, 0)) + 1
+
+
 func _take_down(guard: Node3D) -> void:
 	if guard == null:
 		return
 	driver.call("take_down", guard)
 	guard.call("taken_down")
 	var middle := driver.global_position.lerp(guard.global_position, 0.5) + Vector3.UP * 1.1
+	_sound_at(TAKEDOWN_STRUGGLE, middle, 0.0, "takedown_struggle")
 	var across := guard.global_position - driver.global_position
 	across.y = 0.0
 	var side := across.normalized().cross(Vector3.UP) if across.length() > 0.01 else Vector3.RIGHT

@@ -8,6 +8,7 @@ extends Node3D
 ## wheel chock on a holder on the dock face.
 
 const Build = preload("res://shared/components/mesh_builder.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const PLATFORM := Rect2(-92.0, -13.0, 66.0, 68.0)
 const SHED := Rect2(-90.0, -10.0, 50.0, 30.0)
 const APRON := Rect2(-90.0, 20.0, 50.0, 15.0)
@@ -75,6 +76,8 @@ func build(asphalt: Material) -> void:
 	Build.box(self, Vector3(APRON.get_center().x, SURFACE + 0.003, APRON.end.y),
 		Vector3(APRON.size.x, 0.006, 0.12), Build.material(Color(0.05, 0.05, 0.055), 0.35)) \
 		.name = "SlotDrain"
+	PlaceSound.place(self, "DrainGurgle", "drain_gurgle", -16.0, to_global(Vector3(
+		APRON.get_center().x, SURFACE + 0.2, APRON.end.y)), 2.5, 18.0)
 	_bay_markings()
 	_keep_clear()
 	_arrow(Vector3(-70.0, 0.0, 54.9), PI / 2.0, 2.9)

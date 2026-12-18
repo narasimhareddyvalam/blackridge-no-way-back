@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: 57 of 57 sounds of the batch load (missing [])
+FAIL: M2: the harbour: water at the quay 0 of 3, a fender 0, the crane's hum 0, the masts' ballasts 0 of 4, a container clank 0, the fence 0, the one-shots repeating (false)
+FAIL: M3: the airfield: the windsock's flutter at the sock (false), the beacon's motor at the beacon (false), the field's wind 0, the fence 0
+MORE SOUNDS RESULT: 1/3 passed; 2 failed
+WARNING: 14 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

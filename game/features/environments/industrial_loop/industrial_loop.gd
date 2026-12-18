@@ -99,6 +99,14 @@ const WORK_LAMP := Vector3(-46.45, 0.0, 106.1)
 const LOADER_AT := Vector3(-25.5, 0.0, 111.3)
 const VAN_RANGE := 90.0
 const YARD_BEEPER := Vector3(-40.0, 1.5, 128.0)
+## The storm's distant thunder now and then from two sides, heard across the whole map, and a dog
+## barking somewhere behind the town (C85).
+const THUNDER: Array = [[Vector3(-800.0, 400.0, -1200.0), "thunder_distant", Vector2(45.0, 110.0),
+	25.0, 8521], [Vector3(1700.0, 400.0, 900.0), "thunder_distant_2", Vector2(60.0, 140.0), 75.0,
+	8522]]
+const THUNDER_DB := -4.0
+const DOG_AT := Vector3(40.0, 4.0, 240.0)
+const DOG_DB := -8.0
 const SHEET_STAND := 0.7
 const OFFICE_TEXTURES := {
 	"siding": ["weathered_plank_siding", 1.57, "2k"],
@@ -593,6 +601,12 @@ func _depot() -> void:
 	_depot_workers()
 	PlaceSound.place(self, "YardBeeper", "reversing_beeper", BEEPER_DB, to_global(YARD_BEEPER),
 		6.0, 45.0, Vector2(20.0, 40.0), 8.0, 4101)
+	for index in range(THUNDER.size()):
+		var storm: Array = THUNDER[index]
+		PlaceSound.place(self, "Thunder%d" % (index + 1), storm[1], THUNDER_DB, to_global(storm[0]),
+			900.0, 6000.0, storm[2], storm[3], storm[4])
+	PlaceSound.place(self, "DistantDog", "dog_bark_distant", DOG_DB, to_global(DOG_AT), 10.0,
+		250.0, Vector2(40.0, 95.0), 30.0, 8523)
 	for x in [-45, -30, -15]:
 		Build.box(self, Vector3(x, 2.4, 112.45), Vector3(9, 4.8, 0.15), _metal)
 		for y in range(1, 10):

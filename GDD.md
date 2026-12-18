@@ -224,6 +224,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | A15.2 | Rain muffled in the cab and open on foot; the engine from the van on foot; footsteps by surface | **tested** (`test_sound_states`) |
 | A15.3 | Ambience and machines of each place, the music: made in code for this game | **tested** (`test_place_sounds`, `test_place_machines`) |
 | A15.4 | How it all sounds | **human decision pending**: the author listens; commercial use depends on the author's ElevenLabs plan |
+| A15.5 | The second batch (C85): 57 more sounds generated with ElevenLabs: the M16, the fight, the menus and cues, the van's switches, vehicles on the road, the places' ambience, the scenes' events, the ending's afternoon (`docs/AUDIO.md`) | **tested** (`test_more_sounds` 11/11, `check_sound_loops.py` 0 failures) |
 
 ## 16. Technical description
 

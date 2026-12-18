@@ -25,6 +25,12 @@ extends Node3D
 ## Code's draft for the author's look.
 
 const Build = preload("res://shared/components/mesh_builder.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The office's sounds (C85): each ceiling fixture's tubes buzzing, the fire door's push bar as it
+## is opened, the coffee machine brewing when Ethan gets a coffee.
+const FIRE_BAR = preload("res://features/audio/scenes/fire_door_bar.wav")
+const BREWING = preload("res://features/audio/life/coffee_machine.wav")
+const BUZZ_DB := -24.0
 const Racking = preload("racking.gd")
 const DOCK_FLOOR := 1.22
 const UPPER := 4.62
@@ -90,6 +96,10 @@ const STOCK_SEED := 2602
 const LIGHT := Color(0.98, 0.97, 0.92)
 
 var fire_door_open := false
+## How many times each of the office's event sounds has played, by name (the tests read it).
+var played := {}
+var _office_sound: AudioStreamPlayer3D
+var _coffee_at := Vector3.ZERO
 
 var _body: StaticBody3D
 var _escape_body: StaticBody3D
@@ -127,6 +137,7 @@ func build(concrete: Material, metal: Material) -> void:
 	_racking()
 	_fire_escape()
 	_lights()
+	_office_sounds()
 	for node in find_children("*", "GeometryInstance3D", true, false):
 		(node as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	set_physics_process(false)
@@ -154,6 +165,34 @@ func near_fire_door(at: Vector3) -> bool:
 func open_fire_door() -> void:
 	fire_door_open = true
 	set_physics_process(true)
+	_sounded(FIRE_BAR, FIRE_DOOR + Vector3.UP * 1.0, -4.0, "fire_door_bar")
+
+
+## The coffee machine brewing as Ethan gets a coffee (the mission asks).
+func brew_coffee() -> void:
+	_sounded(BREWING, _coffee_at, -12.0, "coffee_machine")
+
+
+## Each ceiling fixture's tubes buzzing, heard a few metres off.
+func _office_sounds() -> void:
+	var index := 0
+	for child in get_children():
+		if String(child.name).contains("CeilingFixture"):
+			index += 1
+			PlaceSound.place(self, "FixtureBuzz%d" % index, "fluorescent_buzz", BUZZ_DB,
+				(child as Node3D).global_position, 2.0, 12.0)
+	_office_sound = AudioStreamPlayer3D.new()
+	_office_sound.name = "OfficeSound"
+	_office_sound.unit_size = 4.0
+	add_child(_office_sound)
+
+
+func _sounded(stream: AudioStream, at: Vector3, volume: float, name: String) -> void:
+	_office_sound.stream = stream
+	_office_sound.volume_db = volume
+	_office_sound.global_position = at
+	_office_sound.play()
+	played[name] = int(played.get(name, 0)) + 1
 
 
 ## As it stands before the night: the fire door shut.
@@ -193,6 +232,7 @@ func _drivers_room() -> void:
 		+ NORTH_IN) / 2.0), Vector3(DRIVERS_ROOM.end.x - WEST_IN, 0.08, NORTH_IN
 		- DRIVERS_ROOM.position.y), _board, "DriversRoomCeiling")
 	var machine := Vector3(DRIVERS_ROOM.end.x - PARTITION - 0.27, DOCK_FLOOR, 127.67)
+	_coffee_at = machine + Vector3.UP * 1.0
 	_solid_box(machine + Vector3.UP * 0.85, Vector3(0.5, 1.7, 0.55), _dark, "CoffeeMachine")
 	Build.box(self, machine + Vector3(-0.26, 1.25, 0.0), Vector3(0.01, 0.3, 0.36),
 		Build.luminous(Color(0.95, 0.55, 0.2), 1.2)).name = "CoffeeMachinePanel"

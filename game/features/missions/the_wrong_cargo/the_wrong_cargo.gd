@@ -481,6 +481,7 @@ func do_foot_action(at: Vector3) -> String:
 			return "You push the side door open."
 		"Get a coffee":
 			_coffee = true
+			office.call("brew_coffee")
 			_room_for = 0.0
 			_update_objective()
 			return "You get a coffee from the machine and stand at the window with it."

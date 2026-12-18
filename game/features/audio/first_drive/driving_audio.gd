@@ -49,8 +49,12 @@ var _call_connect: AudioStreamPlayer
 var _call_end: AudioStreamPlayer
 var _breathing: AudioStreamPlayer
 var _tick: AudioStreamPlayer
-var _door_latch: AudioStreamPlayer
 var _door_stay: AudioStreamPlayer
+var _rear_open: AudioStreamPlayer
+var _rear_close: AudioStreamPlayer
+var _gear: AudioStreamPlayer
+var _dome: AudioStreamPlayer
+var _engine_off: AudioStreamPlayer
 var _engine_level: float = 1.0
 var _hush: float = 1.0
 ## How sheltered a place is from the rain, 0 outside to 1 under a roof (the transfer shed's,
@@ -100,7 +104,6 @@ func configure(van: CharacterBody3D) -> void:
 	_breathing = _player("breathing", "Vehicle", BREATH_DB, true)
 	_breathing.stop()
 	_tick = _player("engine_tick", "Vehicle", -18)
-	_door_latch = _player("door_latch", "Vehicle", -6)
 	_door_stay = _player("door_stay", "Vehicle", -8)
 	_rng.seed = 7
 	_rain.bus = _rain_bus()
@@ -112,6 +115,14 @@ func configure(van: CharacterBody3D) -> void:
 	_door_shut_sound = load(ROOT + "door_latch.wav")
 	_ignition = _event(FOLEY + "ignition.wav", -6.0)
 	_handbrake = _event(FOLEY + "handbrake.wav", -9.0)
+	_rear_open = _event(FOLEY + "rear_door_open.wav", -8.0)
+	_rear_close = _event(FOLEY + "rear_door_close.wav", -6.0)
+	_gear = _event(FOLEY + "gear_shift.wav", -10.0)
+	_dome = _event(FOLEY + "cabin_light_click.wav", -12.0)
+	_engine_off = _event(FOLEY + "engine_off.wav", -14.0)
+	vehicle.gear_changed.connect(func() -> void: _sound(_gear, "gear_shift"))
+	vehicle.cabin_light_switched.connect(func() -> void: _sound(_dome, "cabin_light_click"))
+	vehicle.engine_stopped.connect(func() -> void: _sound(_engine_off, "engine_off"))
 	vehicle.engine_started.connect(func() -> void: _sound(_ignition, "ignition"))
 	vehicle.indicator_clicked.connect(_indicator)
 	vehicle.switch_operated.connect(func() -> void: _click.play())
@@ -121,13 +132,17 @@ func configure(van: CharacterBody3D) -> void:
 	vehicle.rear_door_sounded.connect(_door_sound)
 
 
-## The rear doors as Ethan works them: the latch's clunk as one shuts, softer as its handle frees
-## it; the stay's knock as it catches one folded back, softer as he tugs one off it.
+## The rear doors as Ethan works them (C85): the handle's clunk and the hinge as one is let go,
+## the slam as one shuts; the stay's knock as it catches one folded back, softer as he tugs one
+## off it.
 func _door_sound(kind: String) -> void:
-	var latch := kind == "latch" or kind == "release"
-	var player := _door_latch if latch else _door_stay
-	player.volume_db = -6.0 if kind == "latch" else (-8.0 if kind == "stay" else -16.0)
-	player.play()
+	if kind == "release":
+		_sound(_rear_open, "rear_door_open")
+	elif kind == "latch":
+		_sound(_rear_close, "rear_door_close")
+	else:
+		_door_stay.volume_db = -8.0 if kind == "stay" else -16.0
+		_door_stay.play()
 
 
 ## The outside rain's bus (made once): sent to the ambience through its low-pass.

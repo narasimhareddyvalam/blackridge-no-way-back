@@ -6,6 +6,10 @@ signal wiper_swept
 signal collided(strength: float)
 signal window_operated
 signal engine_started
+## The gear lever moved, the cabin light switched, the engine switched off (C85: each heard).
+signal gear_changed
+signal cabin_light_switched
+signal engine_stopped
 ## A rear door's sound as Ethan works it (part B): "release" as its handle frees the latch,
 ## "stay" as the stay on the side catches it, "unhook" as he tugs it off, "latch" as it shuts.
 signal rear_door_sounded(kind: String)
@@ -259,7 +263,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("change_gear") and absf(speed) < 0.4:
 		gear *= -1
-		switch_operated.emit()
+		gear_changed.emit()
 	elif event.is_action_pressed("headlights"):
 		_cycle_headlights()
 		switch_operated.emit()
@@ -268,7 +272,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		switch_operated.emit()
 	elif event.is_action_pressed("cabin_light"):
 		cabin_light = not cabin_light
-		switch_operated.emit()
+		cabin_light_switched.emit()
 	elif event.is_action_pressed("indicator_left"):
 		_set_indicator(-1)
 	elif event.is_action_pressed("indicator_right"):
@@ -309,6 +313,8 @@ func _restart_blink() -> void:
 
 
 func switch_off() -> void:
+	if engine_on:
+		engine_stopped.emit()
 	engine_on = false
 	_ignition = -1.0
 	headlights_on = false

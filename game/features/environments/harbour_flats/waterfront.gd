@@ -88,6 +88,17 @@ const MAST_FLOODS := 3
 const RAIN_FROM := 9.0
 const BOLLARD_EVERY := 15.0
 const SEA_LEVEL := -2.6
+## The harbour's own sounds (C85): where the water laps along the quay wall, the container set down
+## beyond the terminal's north fence, the fence rattling by the gate, and their levels.
+const WATER_AT: Array[float] = [200.0, 245.0, 290.0]
+const WATER_DB := -10.0
+const FENDER_DB := -14.0
+const CRANE_HUM_DB := -14.0
+const MAST_BUZZ_DB := -24.0
+const CLANK_AT := Vector3(900.0, 4.0, 330.0)
+const CLANK_DB := -6.0
+const RATTLE_AT := Vector3(840.0, 1.2, 214.0)
+const RATTLE_DB := -16.0
 
 var gate := GATE
 var berth := BERTH
@@ -132,6 +143,27 @@ func build(slab: Material, asphalt: Material, concrete: Material, metal: Materia
 		+ Vector3(6.4, 1.5, 0.0)), 3.0, 25.0)
 	PlaceSound.place(self, "Foghorn", "foghorn", FOGHORN_DB, to_global(FOGHORN), 60.0, 900.0,
 		Vector2(70.0, 110.0), 25.0, 4102)
+	_harbour_sounds()
+
+
+## The harbour's own sounds (C85): the water at the quay wall, a fender creaking now and then by
+## berth 2, the crane's machinery humming at its house, each high mast's ballast buzzing at its
+## foot, a container set down beyond the north fence now and then, the fence rattling in the gusts.
+func _harbour_sounds() -> void:
+	for index in range(WATER_AT.size()):
+		PlaceSound.place(self, "WaterLapping%d" % (index + 1), "water_lapping", WATER_DB,
+			to_global(Vector3(QUAY_X + 0.6, SEA_LEVEL + 0.4, WATER_AT[index])), 4.0, 30.0)
+	PlaceSound.place(self, "FenderCreak", "fender_creak", FENDER_DB, to_global(Vector3(QUAY_X
+		+ 0.6, SLAB_TOP - 1.3, BERTH.z - 1.0)), 3.0, 25.0, Vector2(9.0, 21.0), 4.0, 8501)
+	PlaceSound.place(self, "CraneHum", "crane_hum", CRANE_HUM_DB, to_global(CRANE_AT
+		+ Vector3.UP * 6.0), 6.0, 60.0)
+	for index in range(MASTS.size()):
+		PlaceSound.place(self, "MastBuzz%d" % (index + 1), "sodium_buzz", MAST_BUZZ_DB,
+			to_global(MASTS[index] + Vector3.UP * 1.5), 1.5, 8.0)
+	PlaceSound.place(self, "ContainerClank", "container_clank", CLANK_DB, to_global(CLANK_AT),
+		30.0, 400.0, Vector2(35.0, 80.0), 12.0, 8502)
+	PlaceSound.place(self, "FenceRattle", "fence_rattle", RATTLE_DB, to_global(RATTLE_AT), 3.0,
+		30.0, Vector2(12.0, 30.0), 6.0, 8503)
 
 
 ## The reefers' row (spec §9.4's "humming reefer containers with cables and lights"): four white

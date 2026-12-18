@@ -24,7 +24,8 @@ const FORKLIFT := preload("res://features/environments/industrial_loop/art/depot
 const DUMPSTERS := preload("res://features/environments/industrial_loop/art/depot/dumpsters.glb")
 const PALLET := preload("res://features/environments/industrial_loop/art/depot/pallet.glb")
 const Guard = preload("res://features/characters/compound_guard/compound_guard.glb")
-const MOTOR := preload("res://features/audio/shed/forklift_pump.wav")
+## The gate's motor (C85, generated for it; a forklift's pump, pitched down, stood in before).
+const MOTOR := preload("res://features/audio/scenes/gate_motor.wav")
 const GROUND := 0.0
 const PAVING_TOP := 0.02
 ## The fence's outline on the ground (x, z), clockwise from the step's north-east corner.
@@ -618,9 +619,8 @@ func _gate_leaf() -> void:
 	_motor = AudioStreamPlayer3D.new()
 	_motor.name = "GateMotor"
 	_motor.stream = MOTOR
-	_motor.pitch_scale = 0.55
 	_motor.bus = "Ambience"
-	_motor.volume_db = -14.0
+	_motor.volume_db = -12.0
 	add_child(_motor)
 	_motor.global_position = (_sliding.find_child("Motor", true, false) as Node3D).global_position \
 		+ Vector3.UP * 0.25

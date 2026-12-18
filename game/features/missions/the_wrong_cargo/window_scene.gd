@@ -18,6 +18,11 @@ extends Node3D
 const Build = preload("res://shared/components/mesh_builder.gd")
 const Staging = preload("res://features/environments/industrial_loop/dock_staging.gd")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
+## What the men have just done to his pallet, heard through the glass as the scene opens (C85):
+## the stretch wrap slit, then the case's lid levered off. Times from the scene's start.
+const CUES: Array = [[0.3, "wrap_cut", preload("res://features/audio/scenes/wrap_cut.wav")],
+	[1.2, "crate_pry", preload("res://features/audio/scenes/crate_pry.wav")]]
+const THROUGH_GLASS_DB := -10.0
 const MAN = preload("res://features/characters/syndicate_man/syndicate_man.glb")
 const RIFLE = preload("res://features/weapons/rifle/m16.glb")
 const ART := "res://features/environments/industrial_loop/art/depot/"
@@ -52,6 +57,10 @@ var _aims: Array[Node3D] = []
 var _rifle_rest := Transform3D.IDENTITY
 var _faced: Array[float] = []
 var _clock := -1.0
+## How many times each of the scene's sounds has played, by name (the tests read it).
+var played := {}
+var _cue := 0
+var _scene_sound: AudioStreamPlayer3D
 
 
 ## The scene staged: his pallet opened at the bay, the two men at it, the cup on the sill.
@@ -106,6 +115,14 @@ func shots() -> Array:
 ## Starts the scene's clock, with the shots.
 func follow() -> void:
 	_clock = 0.0
+	_cue = 0
+	if _scene_sound == null:
+		_scene_sound = AudioStreamPlayer3D.new()
+		_scene_sound.name = "SceneSound"
+		_scene_sound.volume_db = THROUGH_GLASS_DB
+		_scene_sound.unit_size = 4.0
+		add_child(_scene_sound)
+		_scene_sound.global_position = PALLET + Vector3.UP * 0.8
 
 
 ## The opened pallet, out of the staging, for the mission to keep where it stands, its rifle back
@@ -127,6 +144,11 @@ func _process(delta: float) -> void:
 	if _clock < 0.0:
 		return
 	_clock += delta
+	while _cue < CUES.size() and _clock >= float(CUES[_cue][0]):
+		_scene_sound.stream = CUES[_cue][2]
+		_scene_sound.play()
+		played[CUES[_cue][1]] = int(played.get(CUES[_cue][1], 0)) + 1
+		_cue += 1
 	var lift := clampf((_clock - LIFT_FROM) / (LIFT_TO - LIFT_FROM), 0.0, 1.0)
 	if _clock >= LIFT_TO + 0.2:
 		lift = 0.0

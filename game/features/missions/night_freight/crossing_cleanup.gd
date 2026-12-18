@@ -35,6 +35,8 @@ const SHOTS: Array = [["far", 7.0], ["boots", 6.0], ["through_glass", 8.0], ["do
 const STOPS_AT := 7.0
 const OUT_AT := 7.0
 const TARP_AT := 13.0
+## The tarp thrown over him and settling in the rain as it is laid (C85).
+const TARP_SOUND = preload("res://features/audio/scenes/tarp_rustle.wav")
 const TAKEN_AT := 21.0
 const LIGHT_OUT_AT := 29.0
 const PHONE_AT := 31.0
@@ -60,6 +62,8 @@ const HEAD := 1.5
 var van: Node3D
 var men: Array[Node3D] = []
 var tarp: MeshInstance3D
+## How many times each of the scene's sounds has played, by name (the tests read it).
+var played := {}
 var glow: OmniLight3D
 var crossing: Node3D
 var body: Node3D
@@ -244,6 +248,16 @@ func _process(delta: float) -> void:
 		for index in range(2):
 			_place_man(index, _spots[index], "Idle", _lying_at())
 		_cover()
+		var rustle := AudioStreamPlayer3D.new()
+		rustle.name = "TarpSound"
+		rustle.stream = TARP_SOUND
+		rustle.volume_db = -6.0
+		rustle.unit_size = 4.0
+		add_child(rustle)
+		rustle.global_position = tarp.global_position
+		rustle.finished.connect(rustle.queue_free)
+		rustle.play()
+		played["tarp_rustle"] = int(played.get("tarp_rustle", 0)) + 1
 	if _beat == 2 and _clock >= TAKEN_AT:
 		_beat = 3
 		tarp.visible = false

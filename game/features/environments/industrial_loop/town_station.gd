@@ -164,6 +164,10 @@ func _sounds() -> void:
 	var deck := CANOPY.get_center()
 	PlaceSound.place(self, "CanopyRain", "canopy_rain", -8.0, to_global(Vector3(deck.x,
 		_height(deck.x, deck.y) + CANOPY_UNDER + FASCIA, deck.y)), 4.0, 11.8)
+	var box := find_child("UtilityBox", false, false) as Node3D
+	if box != null:
+		PlaceSound.place(self, "UtilityHum", "power_hum", -22.0, box.global_position
+			+ Vector3.UP * 0.8, 1.5, 10.0)
 
 
 func _ground() -> void:

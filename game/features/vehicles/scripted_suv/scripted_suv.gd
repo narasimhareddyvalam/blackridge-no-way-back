@@ -9,6 +9,7 @@ extends AnimatableBody3D
 ## vehicles do. Hidden, it is not solid (the convoy waits hidden on the coastal road, #448).
 
 const MODEL = preload("res://features/environments/harbour_flats/art/suburban/suburban.glb")
+const RoadSound = preload("res://shared/components/road_sound.gd")
 const SIZE := Vector3(2.04, 1.89, 5.7)
 const HEADLIGHT_AT := Vector3(0.72, 0.86, -2.78)
 const TAIL_AT := Vector3(0.78, 1.0, 2.84)
@@ -42,6 +43,10 @@ var _collision: CollisionShape3D
 
 func _ready() -> void:
 	sync_to_physics = false
+	var road := RoadSound.new()
+	road.name = "RoadSound"
+	add_child(road)
+	road.position = Vector3(0.0, 0.8, -1.5)
 	var model := MODEL.instantiate() as Node3D
 	model.name = "Model"
 	add_child(model)

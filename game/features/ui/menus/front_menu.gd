@@ -56,8 +56,20 @@ const HINTS := {
 	"confirm": [[["←", "→"], "Select"], [["Enter"], "Confirm"], [["Esc"], "Cancel"]],
 }
 
+## The menus' sounds (C85, `game/features/audio/ui/`): a tick as the focus moves (not when a screen
+## opens and takes the focus itself), a chime as a button is pressed, a softer click going back, a
+## low whoosh as the pause menu opens. On the Master bus; the menus run while the game is paused.
+const UI_SOUNDS := {
+	"menu_move": [preload("res://features/audio/ui/menu_move.wav"), -16.0],
+	"menu_select": [preload("res://features/audio/ui/menu_select.wav"), -11.0],
+	"menu_back": [preload("res://features/audio/ui/menu_back.wav"), -13.0],
+	"pause_open": [preload("res://features/audio/ui/pause_open.wav"), -10.0]}
 var _screen: String = ""
 var _origin: String = "title"
+## How many times each menu sound has played, by name (the tests read it).
+var played := {}
+var _menu_sound: AudioStreamPlayer
+var _opened_frame := -10
 var _screens: Dictionary = {}
 var _return_focus: Control
 var _confirmed := Callable()
@@ -151,6 +163,7 @@ func show_pause(mission: String, objective: String, detail: String, next: String
 	_last.text = last
 	_last_saved = last
 	_origin = "pause"
+	_sound("pause_open")
 	_open("pause", _resume)
 
 
@@ -172,9 +185,11 @@ func back() -> bool:
 	match _screen:
 		"settings":
 			settings_left.emit()
+			_sound("menu_back")
 			_open(_origin, _return_focus)
 			return true
 		"credits", "confirm":
+			_sound("menu_back")
 			_open(_origin, _return_focus)
 			return true
 		"title":
@@ -228,8 +243,29 @@ func _open(name: String, focus: Control) -> void:
 	_blur.visible = name != "title"
 	visible = true
 	_hints(HINTS[name])
+	_opened_frame = Engine.get_process_frames()
 	if focus != null and focus.is_visible_in_tree():
 		focus.grab_focus.call_deferred()
+
+
+## Plays the menu sound `name`.
+func _sound(name: String) -> void:
+	if _menu_sound == null:
+		_menu_sound = AudioStreamPlayer.new()
+		_menu_sound.name = "MenuSound"
+		_menu_sound.max_polyphony = 2
+		add_child(_menu_sound)
+	var entry: Array = UI_SOUNDS[name]
+	_menu_sound.stream = entry[0]
+	_menu_sound.volume_db = entry[1]
+	_menu_sound.play()
+	played[name] = int(played.get(name, 0)) + 1
+
+
+## The focus moved to a button: a tick, unless a screen has just opened and taken the focus.
+func _moved() -> void:
+	if Engine.get_process_frames() - _opened_frame > 2:
+		_sound("menu_move")
 
 
 func _open_settings(from: Control) -> void:
@@ -733,6 +769,8 @@ func _item(name: String, words: String, spoken: String) -> Button:
 	for state in ["font_hover_color", "font_focus_color", "font_pressed_color",
 			"font_hover_pressed_color"]:
 		button.add_theme_color_override(state, WHITE)
+	button.focus_entered.connect(_moved)
+	button.pressed.connect(_sound.bind("menu_select"))
 	return button
 
 
@@ -761,6 +799,8 @@ func _tab(name: String, words: String, spoken: String, group: ButtonGroup) -> Bu
 	for state in ["font_hover_color", "font_focus_color", "font_pressed_color",
 			"font_hover_pressed_color"]:
 		tab.add_theme_color_override(state, WHITE)
+	tab.focus_entered.connect(_moved)
+	tab.pressed.connect(_sound.bind("menu_select"))
 	return tab
 
 

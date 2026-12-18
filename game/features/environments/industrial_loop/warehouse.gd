@@ -21,6 +21,7 @@ extends Node3D
 ## clear of it.
 
 const Build = preload("res://shared/components/mesh_builder.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const Staging = preload("dock_staging.gd")
 const Dressing = preload("dock_dressing.gd")
 const DockDoor = preload("res://features/environments/industrial_loop/art/depot/dock_door.glb")
@@ -669,6 +670,10 @@ func _drains() -> void:
 		[Vector3(rect.position.x, 0.0, rect.position.y + 4.0), Vector3.LEFT],
 		[Vector3(rect.end.x, 0.0, rect.position.y + 4.0), Vector3.RIGHT]]
 	var block := Build.material(Color(0.5, 0.5, 0.48), 0.9)
+	for index in range(2):
+		var spill: Vector3 = places[index][0] + (places[index][1] as Vector3) * 0.55
+		PlaceSound.place(self, "GutterDrip%d" % (index + 1), "gutter_drip", -18.0, to_global(spill
+			+ Vector3.UP * 0.3), 1.5, 10.0)
 	for place in places:
 		var at: Vector3 = place[0]
 		var out: Vector3 = place[1]
