@@ -65,13 +65,11 @@ const BEACON_FLASH := 0.5
 ## The channel's green buoy made for the game (tools/art/build_harbour_props.py: a USCG 5x11
 ## lighted buoy, "Fl G 4s"), inside the mouth on its green side, 45 m off the quay; its clip
 ## ("ride", tools/art/make_harbour_clips.py) starts BUOY_PHASE s in, so it does not flash with the
-## piles; its lamp hangs at the light's focal height, 8 ft above the water.
+## piles. Its flash is its lens lit by emission, no light, as the airfield's rotating beacon's.
 const BUOY = preload("art/channel_buoy/channel_buoy.glb")
 const BUOY_CLIPS = preload("res://animations/channel_buoy_ride.tres")
 const BUOY_AT := Vector3(1045.0, SEA_LEVEL, 250.0)
 const BUOY_PHASE := 1.3
-const BUOY_FOCAL := 2.44
-const BUOY_GREEN := Color(0.1, 1.0, 0.3)
 const LAMP_EVERY := 40.0
 const LAMP_OUT := ROAD_HALF + 1.6
 ## Where the flats count as playable, the cut through the rim with them.
@@ -465,7 +463,7 @@ func _beacon_piles(concrete: Material) -> void:
 		_beacon_glass.append(glass)
 
 
-## The buoy rides its own clip, which alone keys its body, lens and lamp; nothing here moves it.
+## The buoy rides its own clip, the one writer of its body and lit lens.
 func _channel_buoy() -> void:
 	channel_buoy = Node3D.new()
 	channel_buoy.name = "ChannelBuoy"
@@ -474,13 +472,6 @@ func _channel_buoy() -> void:
 	var model := BUOY.instantiate() as Node3D
 	model.name = "Model"
 	channel_buoy.add_child(model)
-	var lamp := OmniLight3D.new()
-	lamp.name = "BuoyLamp"
-	lamp.light_color = BUOY_GREEN
-	lamp.light_energy = 0.0
-	lamp.omni_range = 12.0
-	model.get_node("BuoyBody").add_child(lamp)
-	lamp.position = Vector3.UP * BUOY_FOCAL
 	var ride := AnimationPlayer.new()
 	ride.name = "BuoyAnimation"
 	ride.add_animation_library("", BUOY_CLIPS)

@@ -22,8 +22,9 @@ extends SceneTree
 ##    in from the east (heading -x) has the red beacon on its right, at the smaller z.
 ## P6 the buoy rides its own clip: an AnimationPlayer under it plays "ride" from
 ##    res://animations/channel_buoy_ride.tres, 8 s, looping without a jump; it heaves 0.1-0.6 m
-##    and rolls no more than 8 degrees; its lamp and lens light together for 0.4 s in every 4 s
-##    ("Fl G 4s": Bowditch, "0.4 second period of light followed by a 3.6 second eclipse"),
+##    and rolls no more than 8 degrees; its lens lights for 0.4 s in every 4 s ("Fl G 4s":
+##    Bowditch, "0.4 second period of light followed by a 3.6 second eclipse"), by emission with no
+##    light, as the airfield's rotating beacon (test_place_machines K4 holds the world's lights),
 ##    sampled forward from the clip's start as it plays (a seek backward across a discrete key
 ##    applies the key it crossed).
 ## P7 eight traffic cones made for the game ring the harbour crane, as a port marks off a crane's
@@ -244,10 +245,8 @@ func _check_ride(player: AnimationPlayer, body: Node3D) -> void:
 	var library := player.get_animation_library("")
 	var clip := library.get_animation("ride") if library.has_animation("ride") else null
 	var lens := body.get_node_or_null("BuoyLensLit") as MeshInstance3D
-	var lamp := body.get_node_or_null("BuoyLamp") as OmniLight3D
-	if clip == null or lens == null or lamp == null:
-		_check(false, "P6: the buoy's own clip (clip %s, lens %s, lamp %s)" % [clip != null,
-			lens != null, lamp != null])
+	if clip == null or lens == null:
+		_check(false, "P6: the buoy's own clip (clip %s, lens %s)" % [clip != null, lens != null])
 		return
 	var seam := 0.0
 	for track in range(clip.get_track_count()):
@@ -256,26 +255,24 @@ func _check_ride(player: AnimationPlayer, body: Node3D) -> void:
 	var heave := Vector2(INF, -INF)
 	var roll := 0.0
 	var lit := 0
-	var together := true
 	player.seek(0.0, true)
 	for step in range(160):
 		player.seek((step + 0.5) * 0.05, true)
 		heave = Vector2(minf(heave.x, body.position.y), maxf(heave.y, body.position.y))
 		roll = maxf(roll, maxf(absf(body.rotation.x), absf(body.rotation.z)))
-		var on := lamp.light_energy > 0.0
-		if on:
+		if lens.visible:
 			lit += 1
-		together = together and on == lens.visible
+	var lights := body.find_children("*", "Light3D", true, false)
 	_check(player.is_playing() and player.current_animation == "ride"
 		and library.resource_path == BUOY_CLIPS and clip.loop_mode == Animation.LOOP_LINEAR
 		and is_equal_approx(clip.length, 8.0) and seam <= 1.5 and heave.y - heave.x >= 0.1
-		and heave.y - heave.x <= 0.6 and rad_to_deg(roll) <= 8.0 and lit == 16 and together,
-		("P6: the buoy plays \"%s\" from %s, %.1f s, looping (%s), its wrap %.2f times its "
-		+ "largest step; it heaves %.2f m and rolls up to %.1f degrees; lit on %d of 160 "
-		+ "samples (16 is 0.4 s in every 4 s), lamp and lens together (%s)") % [
+		and heave.y - heave.x <= 0.6 and rad_to_deg(roll) <= 8.0 and lit == 16
+		and lights.is_empty(), ("P6: the buoy plays \"%s\" from %s, %.1f s, looping (%s), its "
+		+ "wrap %.2f times its largest step; it heaves %.2f m and rolls up to %.1f degrees; its "
+		+ "lens lit on %d of 160 samples (16 is 0.4 s in every 4 s); lights in it %d") % [
 		player.current_animation, library.resource_path, clip.length,
 		clip.loop_mode == Animation.LOOP_LINEAR, seam, heave.y - heave.x, rad_to_deg(roll), lit,
-		together])
+		lights.size()])
 
 
 func _check_cones(waterfront: Node3D) -> void:

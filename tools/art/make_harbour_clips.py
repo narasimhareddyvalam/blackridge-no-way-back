@@ -15,10 +15,9 @@ animations, props, lets do ourselves few things"; docs/superpowers/specs/2026-12
   4 s swell and 0.04 m on an 8/3 s one, rolls 3.5 degrees a quarter period behind the heave (as a
   small buoy follows the waves' slope), pitches 2.5 degrees on the shorter swell and swings 4
   degrees on its mooring each 8 s. Its light shows "Fl G 4s" as Bowditch gives it, "0.4 second
-  period of light followed by a 3.6 second eclipse": the lit lens (BuoyLensLit) and the lamp
-  harbour_flats.gd hangs at the focal height (BuoyLamp) switch on at 0 and 4 s and off 0.4 s
-  later, discrete, an LED's crisp flash. The source gives no periods for the motion; they are
-  Claude Code's, sized for a sheltered harbour.
+  period of light followed by a 3.6 second eclipse": the lit lens (BuoyLensLit, lit by emission,
+  no light) shows at 0 and 4 s and hides 0.4 s later, discrete, an LED's crisp flash. The source
+  gives no periods for the motion; they are Claude Code's, sized for a sheltered harbour.
 
 Every motion is a sum of sines whose periods divide the clip's length, so the loop closes on itself.
 Keys every 1/15 s, cubic. The tracks key `rotation` on the model's own nodes, relative to the
@@ -100,15 +99,12 @@ ROLL = 3.5
 PITCH = 2.5
 SWING_ON_MOORING = 4.0
 FLASH = ((0.0, True), (0.4, False), (4.0, True), (4.4, False))
-LAMP_ON = 2.0
 
 
 def buoy_ride():
     w = 2.0 * math.pi / RIDE
     lens = track(2, "BuoyBody/BuoyLensLit:visible", [t for t, _ in FLASH],
                  ["true" if on else "false" for _, on in FLASH], NEAREST, DISCRETE)
-    lamp = track(3, "BuoyBody/BuoyLamp:light_energy", [t for t, _ in FLASH],
-                 ["%.6g" % (LAMP_ON if on else 0.0) for _, on in FLASH], NEAREST, DISCRETE)
     return library("ride", RIDE, [
         sampled(0, "BuoyBody:position", RIDE, lambda t: (
             0.0, HEAVE[0] * math.sin(2.0 * w * t) + HEAVE[1] * math.sin(3.0 * w * t + 1.1), 0.0)),
@@ -116,12 +112,12 @@ def buoy_ride():
             deg(ROLL) * math.sin(2.0 * w * t + math.pi / 2.0),
             deg(SWING_ON_MOORING) * math.sin(w * t),
             deg(PITCH) * math.sin(3.0 * w * t + 2.0))),
-        lens, lamp])
+        lens])
 
 
 CLIPS = {
     "game/animations/windsock_fly.tres": (windsock_fly, "'fly', 6 s, 5 tracks"),
-    "game/animations/channel_buoy_ride.tres": (buoy_ride, "'ride', 8 s, 4 tracks"),
+    "game/animations/channel_buoy_ride.tres": (buoy_ride, "'ride', 8 s, 3 tracks"),
 }
 
 
