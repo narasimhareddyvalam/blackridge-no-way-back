@@ -31,6 +31,12 @@ const KERB_OUT := 0.35
 const PATH_WIDTH := 1.3
 const PATH_LENGTH := 26.0
 const PATH_STEP := 1.0
+## The pull-off at the shelter's first place (rework Plan G, task 5): gravel from the asphalt's edge
+## PULL_OFF_IN out to PULL_OFF_OUT, PULL_OFF_REACH road samples either way along it (inside the
+## place's clearing, so no tree stands on it and the forest's draws are as they were).
+const PULL_OFF_IN := 0.05
+const PULL_OFF_OUT := 4.0
+const PULL_OFF_REACH := 2
 const TIMETABLE := "BLACKRIDGE TRANSIT\nROUTE 4  HILL ROAD - TOWN\n\nWEEKDAYS\n" \
 	+ "5:40  6:40  7:40  8:40\n12:10  3:10  5:10\n7:10  9:10  11:40"
 
@@ -71,6 +77,7 @@ func build(road: RefCounted, terrain: Node3D, near: Vector2, concrete: Material,
 	_shelter(road, terrain, concrete)
 	_aim_camera()
 	_path(terrain, gravel)
+	_pull_off(road, terrain, gravel)
 
 
 func paint(asphalt: ShaderMaterial) -> void:
@@ -288,6 +295,49 @@ func _path(terrain: Node3D, gravel: Material) -> void:
 	path.material_override = gravel
 	path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(path)
+
+
+## A gravel pull-off where the shelter first stood, before it moved past the crossing (C79): the
+## road's right side widened with gravel laid on the ground, following the road's curve, where a
+## car can stop off the road.
+func _pull_off(road: RefCounted, terrain: Node3D, gravel: Material) -> void:
+	var points: PackedVector3Array = road.points
+	var count := points.size()
+	var first := index - FIRST_BACK
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var across := int(ceil(PULL_OFF_OUT - PULL_OFF_IN))
+	var previous: Array[Vector3] = []
+	for step in range(-PULL_OFF_REACH * 2, PULL_OFF_REACH * 2 + 1):
+		var t := step * 0.5
+		var k := t - floorf(t)
+		var a := posmod(first + floori(t), count)
+		var b := posmod(first + floori(t) + 1, count)
+		var middle: Vector3 = points[a].lerp(points[b], k)
+		var side: Vector3 = (_frame(points, a)[1] as Vector3).lerp(_frame(points, b)[1],
+			k).normalized()
+		var half: float = lerpf(road.half_widths[a], road.half_widths[b], k)
+		var row: Array[Vector3] = []
+		for column in range(across + 1):
+			var out := half + lerpf(PULL_OFF_IN, PULL_OFF_OUT, float(column) / across)
+			var point: Vector3 = middle + side * out
+			point.y = terrain.height_at(point.x, point.z) + 0.03
+			row.append(point)
+		if not previous.is_empty():
+			for column in range(across):
+				for vertex: Vector3 in [previous[column], row[column + 1], previous[column + 1],
+						previous[column], row[column], row[column + 1]]:
+					tool.set_normal(Vector3.UP)
+					tool.set_uv(Vector2(vertex.x, vertex.z))
+					tool.add_vertex(vertex)
+		previous = row
+	tool.generate_tangents()
+	var pull_off := MeshInstance3D.new()
+	pull_off.name = "PullOff"
+	pull_off.mesh = tool.commit()
+	pull_off.material_override = gravel
+	pull_off.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pull_off)
 
 
 func _rect_around(at: Vector3, reach: float) -> Rect2:
