@@ -1,5 +1,36 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, evening: ASSETS.md, at the author's word: "my professor told we should add
+a file which differentiates everything we did vs assets we downloaded online / when i say assets i
+mean audio,animations,props etc etc".**
+
+- **Files changed:** `ASSETS.md` (new, at the root), `tools/tests/check_assets.py` (new),
+  `scripts/run-all-tests.sh` (runs the new check), `README.md` and `SOURCES.md` (link it),
+  `game/features/characters/ATTRIBUTION.md` and `game/features/missions/last_run/art/ATTRIBUTION.md`
+  (two missing credits); commits `9105815`, `b4b8135`, `9016d96` on `develop`, not pushed.
+- **What ASSETS.md says:** 1,004 asset files in `game/`: 166 made for the game, 40 generated
+  (ElevenLabs), 490 downloaded and changed (every character and its motion-captured clips, the
+  van, the other vehicles, the weapons, the Sketchfab props, a few derived textures, one shader's
+  adapted functions), 308 downloaded as-is (Poly Haven's models, textures and skies, the font,
+  one trial shader). No sound was downloaded.
+- **Found while writing it:** the booth guard (Rocketbox Security_Female_01) and the ending's
+  afternoon sky (Poly Haven) had no entry in their `ATTRIBUTION.md` (now added; the game's
+  credits already named both); the first built van and the Honda e cockpit are still in the
+  repository but not drawn (`test_cockpit` checks it; ASSETS.md says so); the Rain Puddles V3
+  shader in `game/experiments/` is a download (MIT), outside the export; `docs/AUDIO.md` does
+  not describe the `intercept/`, `life/` and `last_run/` sounds (ASSETS.md does; AUDIO.md
+  unchanged).
+- **Tests (real results):** `python3 -I tools/tests/check_assets.py`: seen failing on a removed
+  row, a misspelt path, a contradicted origin and a zeroed summary, then `ASSETS RESULT: 1004
+  assets checked, 0 failures`; the other tools checks after the change: art 0 failures, names
+  2,664 files 0 failures, sound loops 0 failures (`logs/a10/assets/`). No game code changed, so
+  the suites were not rerun.
+- **The next run may rely on:** `check_assets.py` failing whenever an asset is added to `game/`
+  without a row in ASSETS.md; its summary counts are checked, so a new asset also means updating
+  the summary table.
+- **Unverified:** the authors named for the afternoon sky come from Poly Haven's API, not its
+  page; whether each Sketchfab model's page still shows the same licence today was not rechecked.
+
 **Continued 2026-12-18, morning to afternoon: the final project's submission work (Assignment 10),
 at the author's word: "make sure everything is fixed and make sure i get full marks", with the
 brief pasted in full.**
