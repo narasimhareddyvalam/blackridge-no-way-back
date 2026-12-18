@@ -1,5 +1,74 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, later in the evening: props and clips made for the game (C84), at the
+author's word: "i feel like we just add few more animations, props ourselves in the game. like
+small animations, props, lets do ourselves few things and add them so that it will look we did
+alot". Of four offered the author picked all four, then "okay proceed"; told the harbour mouth's
+lights stood swapped, "yes go ahead".**
+
+- **Design and plan:** `docs/superpowers/specs/2026-12-18-made-props-design.md` and
+  `docs/superpowers/plans/2026-12-18-made-props.md` (both corrected where the research and the
+  review showed them wrong).
+- **Claude Code's calls in building it:** the windsock rebuilt to the FAA's figures before its
+  first commit (the framed three-eighths never keyed; the bearing 4.88 m, not the plan's 5.5); the
+  buoy's light 8 ft up from the USCG's table (the plan's 3.35 m misread "5x11", which is diameter by
+  length); the cone's base 13.875 in and opening 1.25 in from JBC's drawing; the buoy's tower,
+  panels, reflector and lantern details, the colours, the floodlights' height and the spot's range
+  and angle chosen against the stills; the loop test compares the wrap to the clip's largest step
+  (loop wrap makes the plan's check always pass); P6 samples the flash forward, as play runs.
+- **What was built, each test first:**
+  - `ASSETS.md` section 12: the 60 scripts that build meshes at run time, each with what it
+    builds; `tools/tests/check_assets.py` checks each listed script constructs a mesh.
+  - The airfield's windsock (`game/features/environments/harbour_flats/art/windsock/`): an FAA
+    L-807 size 2 wind cone after AC 150/5345-27F (12 ft sock, 36 in throat, its first
+    three-eighths in a frame of three rings, the bearing 16 ft up, floodlights, a red light on
+    top), with its clip `game/animations/windsock_fly.tres` (6 s loop: the frame swings with the
+    gusts, the free sock flutters to its tail). `airfield.gd` places it where the code-built one
+    stood, keeps `windsock`, adds a spot on the sock and a collider on the mast.
+  - The channel buoy (`art/channel_buoy/`): a USCG 5x11 lighted buoy, green "3", its light 8 ft
+    up, with `game/animations/channel_buoy_ride.tres` (8 s loop: heave, roll, swing; the lens lit
+    0.4 s in every 4 s, emission only). `harbour_flats.gd` sets it at (1045, -2.6, 250), inside
+    the mouth on its green side.
+  - Eight traffic cones (`art/traffic_cone/`): MUTCD 28 in with the two white bands, on JBC's
+    base, on three sides of the harbour crane's working area (`waterfront.gd`'s `_cordon`), the
+    side behind the base left open for Mission 3's cover.
+  - `tools/art/build_harbour_props.py` (Blender, cites its sources), `make_harbour_clips.py`,
+    `render_prop_still.py`; `game/tests/test_made_props.gd` (P1-P7) added to `scripts/tests.txt`.
+- **Found and fixed on the way:** the harbour mouth's pile beacons stood swapped (red on a
+  returning ship's left); swapped to red right returning (P5 failed first). The first full suite
+  (`logs/a10/props/suite`, at `69b2c1f`) failed `test_place_machines` K4 (198 lights of 197): the
+  buoy's lamp was dropped, its flash emission only, as the rotating beacon's (`ba70557`). The
+  branch review (a fresh reviewer, read-only) found a cone 0.85 m from Mission 3's cover
+  (`ambush.gd`'s `COVER_AT`): the cordon was opened on that side and P7 now reads the cover, the
+  men's walks and the SUVs' swing from `ambush.gd` (`f3656fd`).
+- **Tests (real results):** `test_made_props` 7/7; `test_airfield` 5/5; `test_harbour_flats` 8/8;
+  `test_place_machines` 5/5. **Full suite at `f3656fd`** (`LOG_DIR=logs/a10/props/suite_final
+  scripts/run-all-tests.sh --workers 3`): 177 of 177 suites exit 0, 3,220 of 3,220 checks, no
+  `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource`; art 0 failures, names 2,674 files 0
+  failures, sound loops 0, assets 1,009 assets 0 failures; every teaching check as it should be;
+  "ALL CHECKS: 0 not as they should be". **Playthrough** (`LOG_DIR=logs/a10/props/playthrough
+  scripts/run-test.sh playthrough.gd 60 2400`): exit 0, "reached the title screen", the bot
+  placed behind the crane's base at the cover beat; its one ERROR line ("material is null")
+  appears in earlier runs too.
+- **Export at `f3656fd`** (`logs/a10/props/export/`): pack 2,210 files, none from tests,
+  experiments or previews; `Blackridge.zip` 832.9 MB, SHA-256
+  `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0`; the exported app ran 600
+  frames headless, exit 0, no error lines. README and TEST-REPORT carry the new counts and checksum.
+- **The next run may rely on:** `test_made_props` failing if a prop's model, size, clip, loop or
+  place changes, or if a cone comes within 2.5 m of the cover; `make_harbour_clips.py` and
+  `build_harbour_props.py` regenerating the clips and models exactly (rerun Godot's import after a
+  model changes); `check_assets.py` counting 23 made models and 5 made clip libraries.
+- **Watch out:** `playthrough.gd` writes its transcript to `logs/a10/playthrough/playthrough.md`
+  whatever `LOG_DIR` says, overwriting the committed one; this run's copy was moved to
+  `logs/a10/props/playthrough/` and the committed file restored.
+- **Unverified:** the author's look at the stills (`logs/a10/props/windsock.png`,
+  `windsock_sock.png`, `channel_buoy.png`, `traffic_cone.png`); the props in a windowed run (none
+  was made); the windsock's site, which predates this work, may stand inside the runway's
+  object-free area. Deferred from the review: no test pins the mast's collider or the buoy having
+  none; the sock's joints may open about 7 mm at peak flutter (a 0.04 m overlap would close it);
+  `WINDSOCK_TOP` in `airfield.gd` repeats the model's bearing height. Commits on `develop`, not
+  pushed.
+
 **Continued 2026-12-18, evening: ASSETS.md, at the author's word: "my professor told we should add
 a file which differentiates everything we did vs assets we downloaded online / when i say assets i
 mean audio,animations,props etc etc".**

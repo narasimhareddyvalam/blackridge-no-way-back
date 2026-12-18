@@ -56,7 +56,7 @@ temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
 - Stealth past patrol guards, fights with a rifle, takedowns from behind, a GPS route on the map.
 
 **Engineering**
-- **3,210 automated headless checks in 176 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
+- **3,220 automated headless checks in 177 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
 - Checkpoint saving under rules written before any code; a macOS export that builds and runs.
 - Each course milestone is tagged (`a5` to `a9`, then `a10`).
 
@@ -114,7 +114,7 @@ also runs at 30 and 144. A run fails on any `SCRIPT ERROR`, `SHADER ERROR` or
 `HOME` at a scratch folder).
 
 ```sh
-# every documented check: the 176 suites, the tools checks, Assignment 9's teaching checks
+# every documented check: the 177 suites, the tools checks, Assignment 9's teaching checks
 scripts/run-all-tests.sh --workers 3
 # one suite, for example the guards
 scripts/run-test.sh test_ai_stealth.gd 60
@@ -139,12 +139,13 @@ The suites are listed in `scripts/tests.txt`; results and what they cannot show 
 
 **State claimed: export-ready, for macOS.** The preset `macOS` in `game/export_presets.cfg` (a
 universal app, ad-hoc signed, not notarized) leaves out `tests/`, `experiments/`, `previews/` and
-the benchmark scene, and carries no credentials. Evidence (`logs/a10/export/`, TEST-REPORT.md):
+the benchmark scene, and carries no credentials. Evidence (`logs/a10/props/export/`, re-exported
+at `f3656fd` after the props made for the game, C84; the first export is in `logs/a10/export/`):
 
-- `--export-pack` listing: 2,200 files, none of them tests or development scenes;
-- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 832.8 MB, SHA-256
-  `fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a`;
-- the exported app ran its main scene headless for 600 frames, exit 0, no script errors.
+- `--export-pack` listing: 2,210 files, none of them tests or development scenes;
+- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 832.9 MB, SHA-256
+  `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0`;
+- the exported app ran its main scene headless for 600 frames, exit 0, no error lines.
 
 The author's play of the exported build is the human check still to record. Because the app is
 not notarized, macOS on another Mac asks before opening it (right-click → Open).
@@ -164,7 +165,7 @@ exported build are stored in the course media storage, not in Git:
 | --- | --- | --- | --- |
 | Film 1, godot-walkthrough: what the finished game does | to come | to come | to come |
 | Film 2, godot-gdd: why it is specified that way | to come | to come | to come |
-| The macOS build | `Blackridge.zip` | `fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a` | to come |
+| The macOS build | `Blackridge.zip` | `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0` | to come |
 
 ## Pitch ledger
 
