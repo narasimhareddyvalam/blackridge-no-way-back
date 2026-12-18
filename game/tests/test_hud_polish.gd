@@ -7,8 +7,9 @@ extends SceneTree
 ## P2 instructions are sentences in a help box at the top left, each key in it a key cap: a dark
 ##    rounded panel in the screen's upper left whose keys ("[ESC]") are caps reading ESC and the
 ##    rest plain words; nothing written in the lower right corner; with no help it fades away.
-## P3 armed, the pistol's card at the upper right: the pistol's shape beside its rounds ("9 / 24");
-##    his health a bar along the foot of the map.
+## P3 armed, the rifle's card at the upper right (his gun is an M16 since C68): a rifle's long
+##    shape, at least 2.5 times as wide as it is tall, beside its rounds ("9 / 24"); his health a bar
+##    along the foot of the map.
 
 const DrivingHud = preload("res://features/ui/driving_hud/driving_hud.gd")
 const HELP := "Press [ESC] for the pause menu and every control."
@@ -112,8 +113,9 @@ func _check_weapon() -> void:
 	var shown := card != null and card.is_visible_in_tree()
 	var rect := card.get_global_rect() if card != null else Rect2()
 	var corner := rect.end.x > _screen().x * 0.7 and rect.position.y < _screen().y * 0.3
-	var shape := card.find_child("PistolShape", true, false) as Control if card != null else null
-	var drawn := shape != null and shape.is_visible_in_tree() and shape.size.x > 30.0
+	var shape := card.find_child("RifleShape", true, false) as Control if card != null else null
+	var drawn := shape != null and shape.is_visible_in_tree() and shape.size.x > 30.0 \
+		and shape.size.x >= 2.5 * shape.size.y
 	var rounds := String(_hud.call("ammo_text"))
 	var map: Control = _hud.get("mission_map")
 	var map_rect: Rect2 = map.call("map_rect")
@@ -126,6 +128,6 @@ func _check_weapon() -> void:
 	await _frames(2)
 	var hidden := card == null or not card.is_visible_in_tree()
 	_check(shown and corner and drawn and rounds == "9 / 24" and under and hidden, ("P3: armed, "
-		+ "the pistol's card %s at the upper right %s (%s), its shape drawn %s beside \"%s\"; health "
+		+ "the rifle's card %s at the upper right %s (%s), its long shape drawn %s beside \"%s\"; health "
 		+ "along the map's foot %s; put away, the card goes %s") % [shown, corner, rect, drawn,
 		rounds, under, hidden])
