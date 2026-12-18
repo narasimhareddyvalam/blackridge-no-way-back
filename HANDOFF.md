@@ -1,5 +1,82 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, morning to afternoon: the final project's submission work (Assignment 10),
+at the author's word: "make sure everything is fixed and make sure i get full marks", with the
+brief pasted in full.**
+
+- **The course's audit tool:** cloned from github.com/nikbearbrown/frictional to
+  `~/Desktop/frictional` (outside this repository), identical to its `origin/main` (`ad1df6f`). It is
+  a static audit: it reads the folder, never runs it, and reports next steps. Run on this
+  repository it first flagged the README's missing headings, no licence, and four FRICTIONAL.md
+  rows; now only the FRICTIONAL.md rows remain, and those are the author's to write. Its scan
+  stops at 30,000 files (this repository tracks about 35,000, mostly `logs/`), and it reads the
+  last 250 commits only.
+- **The author's decisions (2026-12-18):** a copyright licence, all rights reserved; the final
+  CHANGE-BRIEF.md drafted for review, not committed; FRICTIONAL.md organised by Claude Code and
+  written by the author; `develop` pushed.
+- **What changed:**
+  - **GitHub's `develop` had the author's README commit of Dec 14** (`4d86b3f`, from the other
+    account): merged, not overwritten (`e0528c1`), and pushed.
+  - **The guards' audit** (the final project's own audit, `game/tests/audit_guard_search.gd`): in
+    Mission 2 the patrol guards walked through the warehouse when they searched (634 ticks inside
+    it in 5 searches). Rule R8 revised: a guard walks only as far as his body can go
+    (`_reachable`, a capsule swept with `cast_motion`); `test_guard_search_clearance` RED 2/3,
+    then 3/3; the audit then finds 0 ticks inside anything; Assignment 9's guard tests unchanged
+    and passing (`604f100`, `d522923`).
+  - **The HUD's weapon card** drew a pistol while Ethan carries the M16 (C68): it draws the rifle
+    (`8c31261`, `cb45726`).
+  - **`scripts/run-all-tests.sh`** and `scripts/tests.txt`: every documented check in one command,
+    the teaching checks included (`04ac2d7`).
+  - **LICENSE, GDD.md** (the October GDD's twenty sections, every feature with a status and its
+    evidence), **the README's front page** (every section the brief lists), **PERFORMANCE.md**
+    (the frame budget against `a6` and `a9`), **SOURCES.md** (the final project's tools and
+    contributions), **TEST-REPORT.md** (the final project's evidence table, the inspect-and-revise
+    cycles, the pitch ledger).
+  - **The export:** the pack listing and the release export with the installed templates
+    (`Blackridge.zip`, 832.8 MB, SHA-256 `fb558c4f…f85a`, git-ignored in `builds/`); the exported
+    app run headless.
+  - **The ElevenLabs MP3 originals left Git** (the brief keeps MP3 files out of GitHub); they stay
+    on the author's disk, git-ignored (`0bf96fc`).
+  - **Two `.uid` files** the clean clone's import created, committed (`7e27dac`).
+- **Tests (real results):**
+  - the guards: `test_guard_search_clearance` 3/3 (from 2/3), `test_ai_stealth` 9/9,
+    `test_ai_meter` 8/8, `test_ai_structure` 6/6, `test_escape` 12/12, `test_escape_route` 1/1,
+    `test_ai_combat` 5/5, `test_takedown` 4/4 (`logs/a10/audit/green`);
+  - `test_hud_polish` 3/3 (from 2/3, `logs/a10/hud_rifle/`);
+  - the export: pack 2,200 files, none of them tests; release exit 0 with the templates; the
+    exported app's headless run exit 0, 600 frames, no script errors (`logs/a10/export/`);
+  - the cost scripts: within budget, the guards twice `a9`'s cost (`logs/a10/cost/`);
+  - the clean clone (a sparse clone of `04ac2d7` from Git, imported from nothing): 176 of 176
+    suites, 3,213 of 3,213 checks, the tools checks passing, each teaching check passing on the
+    solution and failing on the starter on assertions only; two `.uid` files found and committed
+    (`logs/a10/clean_clone/`, TEST-REPORT.md);
+  - the course's audit after the work: only FRICTIONAL.md's rows remain.
+- **For the author, before Dec 20 11:59 PM:**
+  - **Review and approve the final CHANGE-BRIEF.md**, drafted at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/CHANGE-BRIEF.draft.md`;
+    once approved it replaces CHANGE-BRIEF.md and CLAUDE.md's "Current change" follows.
+  - **Write FRICTIONAL.md's final entries and the five capacities**, from the skeleton at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/FRICTIONAL.final-project-skeleton.md`,
+    and SOURCES.md's labor-separation disclosure.
+  - **The human checks:** play against the guards (stand at the edge of sight, hide, reappear while
+    he searches); quit, relaunch and Continue; menus by keyboard; play the exported build; one full
+    session from launch to the end.
+  - **The two films** (godot-walkthrough, godot-gdd) with the Brutalist workflows, then their
+    links, filenames and SHA-256 in the README and SUBMISSION.md (draft at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/SUBMISSION.draft.md`).
+  - **Then:** a pull request `develop` → `main` for the author to approve, the tag `a10`, a clean
+    clone of `a10`, the source ZIP and Canvas.
+- **Unverified:**
+  - the GPU's frame time, windowed, on power and battery (the pitch's "measured on power and
+    battery");
+  - the exported app on another Mac (not notarized);
+  - how the sounds, the house and the HUD look and sound in play;
+  - a full (not sparse) clone of `a10`, which needs about 15 GB free.
+- **What the next run may rely on:**
+  - every suite green, from this tree and from a clean clone;
+  - `scripts/run-all-tests.sh --workers 3` runs every documented check, with its SUMMARY.txt;
+  - the course's audit: `~/Desktop/frictional/frictional audit <repo> --out <new folder>`.
+
 **Continued 2026-12-18, night: the ElevenLabs sounds (C80, "ElevenLabs, as you planned"; the
 author created the key that night).**
 
