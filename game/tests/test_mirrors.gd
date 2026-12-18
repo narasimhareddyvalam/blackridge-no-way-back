@@ -2,7 +2,7 @@ extends SceneTree
 
 const MirrorGlass = preload("res://features/vehicles/freight_van/mirror_glass.gd")
 const MIRROR_SHADER := "res://features/vehicles/freight_van/mirror_glass.gdshader"
-const SHINE := "res://features/vehicles/freight_van/art/iveco/iveco_exterior_Front_door_metallicRoughness.webp"
+const SHINE := "res://features/vehicles/freight_van/art/iveco/iveco_exterior_front_doors_metallic_roughness.webp"
 const DOORS: Array[String] = ["DriverDoor", "PassengerDoor"]
 const HEADS: Array[String] = ["DriverMirrorHead", "PassengerMirrorHead"]
 const PASSENGER_IN_SIGHT := 58

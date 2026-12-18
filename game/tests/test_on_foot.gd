@@ -12,7 +12,7 @@ const RUN_SHEET := "BLACKRIDGE FREIGHT DEPOT\nRUN SHEET - NIGHT\n\n" \
 const OFFICE_TEXTURES := {
 	"siding": ["weathered_plank_siding", 1.57], "roof": ["corrugated_iron", 1.12],
 	"door": ["rough_pine_door", 2.0], "deck": ["stair_planks", 1.2],
-	"concrete": ["brushed_concrete_03", 2.0],
+	"concrete": ["brushed_concrete", 2.0],
 }
 const OFFICE_FRONT := 1.8
 const ROUND_THE_FRONT: Array[Vector3] = [Vector3(1.9, 0.0, -3.3), Vector3(-1.9, 0.0, -3.3),
