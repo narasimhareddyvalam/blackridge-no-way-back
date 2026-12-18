@@ -14,7 +14,9 @@ extends Node3D
 ##   notice: Ethan in sight: he stops and turns to him;
 ##   investigate: Ethan gone after a good look (the meter at INVESTIGATE_AT), or heard running
 ##     near: he walks to where Ethan was, looks left and right for SEARCH_SECONDS, then walks
-##     back to where he left his round;
+##     back to where he left his round. Where he saw Ethan, he walks only as far as his body
+##     can go in a straight line without meeting anything solid (`_reachable`; R8 as revised in
+##     Assignment 10, after audit_guard_search.gd found him walking through the warehouse);
 ##   patrol: he walks his `route`, pausing at each end and turning there; standing, he looks side
 ##     to side (`scan`).
 ## He only decides what he does. The escape (`escape.gd`) reads his meter (`sight`) and decides
@@ -50,6 +52,12 @@ const SEARCH_SECONDS := 4.0
 const LOOK_SWING := deg_to_rad(60.0)
 ## The tree's top branches, in priority order, by the `state` each names.
 const BRANCHES := ["notice", "investigate", "patrol"]
+## His body, for the way he can walk: a man-sized capsule, its foot BODY_FOOT above his feet.
+const BODY_RADIUS := 0.25
+const BODY_HEIGHT := 1.6
+const BODY_FOOT := 0.05
+## How far short of something solid he stops.
+const REACH_MARGIN := 0.1
 
 var model_path := MODEL.resource_path
 var start := Transform3D.IDENTITY
@@ -84,11 +92,14 @@ var _scan_time := 0.0
 var _yaw := 0.0
 var _looked := 0.0
 var _look_from := 0.0
+var _body := CapsuleShape3D.new()
 var _model: Node3D
 var _player: AnimationPlayer
 
 
 func _ready() -> void:
+	_body.radius = BODY_RADIUS
+	_body.height = BODY_HEIGHT
 	_model = MODEL.instantiate() as Node3D
 	_model.name = "Model"
 	_model.rotation.y = PI
@@ -248,12 +259,33 @@ func _perceive(delta: float) -> bool:
 	board["distance"] = distance
 	if seen:
 		if meter.value >= INVESTIGATE_AT:
-			_mark(target.global_position)
+			_mark(_reachable(target.global_position))
 	elif speed > Meter.RUNNING_SPEED and distance <= HEARING:
 		meter.value = maxf(meter.value, INVESTIGATE_AT)
 		_mark(target.global_position if _clear_to(target.global_position)
 			else global_position)
 	return seen
+
+
+## How far toward `point` he can walk: the point itself when his body can go straight there
+## without meeting anything solid (the world, layer 1, or a van, layer 2), else REACH_MARGIN short
+## of the first solid thing on the way (R8, revised in Assignment 10).
+func _reachable(point: Vector3) -> Vector3:
+	var way := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
+	if way.length() < 0.01:
+		return point
+	var query := PhysicsShapeQueryParameters3D.new()
+	query.shape = _body
+	query.collision_mask = SOLID
+	query.transform = Transform3D(Basis.IDENTITY,
+		global_position + Vector3.UP * (BODY_FOOT + BODY_HEIGHT / 2.0))
+	query.motion = way
+	if target is CollisionObject3D:
+		query.exclude = [(target as CollisionObject3D).get_rid()]
+	var safe := get_world_3d().direct_space_state.cast_motion(query)[0]
+	if safe >= 1.0:
+		return point
+	return global_position + way.normalized() * maxf(way.length() * safe - REACH_MARGIN, 0.0)
 
 
 func _mark(point: Vector3) -> void:
