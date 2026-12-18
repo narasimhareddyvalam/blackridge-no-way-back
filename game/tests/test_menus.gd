@@ -5,7 +5,12 @@ const PROGRESS := "user://progress.cfg"
 const SETTINGS := "user://settings.cfg"
 const OLD_WORDS: Array[String] = ["PROTOTYPE", "prototype", "freight loop", "industrial loop",
 	"Begin / continue drive", "Drive again", "First drive"]
-const KEYS: Array[String] = ["W / S", "A / D", "SPACE", "Z / C", "J / K", "MOUSE", "SHIFT", "ESC"]
+const KEYS: Array[String] = ["W / S", "A / D", "SPACE", "Z / C", "J / K", "MOUSE", "SHIFT", "ESC",
+	"LEFT MOUSE", "RIGHT MOUSE"]
+## What the keys added since do (rework Plan G, task 5): B's view, crouching, the pistol's fire,
+## aim and reload.
+const ACTIONS: Array[String] = ["Behind the van / driver's seat", "Crouch", "Fire", "Aim",
+	"Reload"]
 const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", "Poly Haven",
 	"Alex Murias", "Microsoft Rocketbox", "Construction_Male_08", "Construction_Male_07",
 	"Security_Female_01",
@@ -161,7 +166,7 @@ func _check_settings() -> void:
 	var listed := _shown("ControlsList") and not _shown("Master")
 	var missing: Array[String] = []
 	var controls := _text_of("ControlsList")
-	for key in KEYS:
+	for key in KEYS + ACTIONS:
 		if not controls.contains(key):
 			missing.append(key)
 	_check(on_audio == "AudioTab" and _focus() == "ControlsTab" and listed and missing.is_empty(),
