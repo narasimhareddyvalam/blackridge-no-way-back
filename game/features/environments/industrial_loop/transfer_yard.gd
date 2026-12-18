@@ -15,7 +15,7 @@ const SURFACE := 0.02
 const WetGround = preload("res://features/environments/industrial_loop/wet_ground.gdshader")
 const RIPPLES := "res://features/environments/industrial_loop/art/wet_ground/ripple_data.png"
 const CONCRETE := ("res://features/environments/depot_yard/polyhaven/textures/"
-	+ "concrete_floor_worn_001/concrete_floor_worn_001_%s_2k.jpg")
+	+ "worn_concrete_floor/worn_concrete_floor_%s_2k.jpg")
 const CONCRETE_TILE := 2.5
 const CONCRETE_POROSITY := 0.5
 const DRAIN_REACH := 4.0

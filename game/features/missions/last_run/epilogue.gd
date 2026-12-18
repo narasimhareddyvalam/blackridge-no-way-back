@@ -48,15 +48,15 @@ const ENGINE = preload("res://features/audio/first_drive/engine.wav")
 const GRASS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "leafy_grass/leafy_grass_diff_1k.jpg")
 const ASPHALT = preload(
-	"res://features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg")
+	"res://features/environments/depot_yard/polyhaven/textures/asphalt/asphalt_diff_2k.jpg")
 const CONCRETE = preload("res://features/environments/depot_yard/polyhaven/textures/"
-	+ "concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg")
-const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+	+ "worn_concrete_floor/worn_concrete_floor_diff_2k.jpg")
+const LETTERING = preload("res://features/ui/driving_hud/fonts/barlow_condensed_semibold.ttf")
 const SKY = preload("art/sky/lonely_road_afternoon_puresky_2k.hdr")
 ## "Gravel Concrete 03" (Poly Haven, CC0), 2.1 m across: the drive, the paths, the sidewalks.
-const WORN = preload("art/home/textures/gravel_concrete_03_diff_1k.jpg")
-const WORN_NORMAL = preload("art/home/textures/gravel_concrete_03_nor_gl_1k.jpg")
-const WORN_ROUGH = preload("art/home/textures/gravel_concrete_03_rough_1k.jpg")
+const WORN = preload("art/home/textures/gravel_concrete_diff_1k.jpg")
+const WORN_NORMAL = preload("art/home/textures/gravel_concrete_nor_gl_1k.jpg")
+const WORN_ROUGH = preload("art/home/textures/gravel_concrete_rough_1k.jpg")
 ## The sky's sun: its height, and where across its picture it is; where it is to stand (from the
 ## house, toward the street and the drive's side); the light's colour, strength and the haze.
 const SKY_SUN := deg_to_rad(9.05)

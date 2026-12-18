@@ -8,7 +8,7 @@ extends CanvasLayer
 ## the camera's name, a blinking REC and its time.
 
 const GRADE = preload("film_grade.gdshader")
-const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+const LETTERING = preload("res://features/ui/driving_hud/fonts/barlow_condensed_semibold.ttf")
 const RATIO := 2.39
 const RED := Color(0.78, 0.12, 0.12)
 const INK := Color(0.96, 0.96, 0.96)

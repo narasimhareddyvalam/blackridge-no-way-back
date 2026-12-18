@@ -698,7 +698,7 @@ func _solid(centre: Vector3, size: Vector3) -> void:
 
 func _surface(tint: Color) -> ORMMaterial3D:
 	var material := ORMMaterial3D.new()
-	var path := TEXTURES + "concrete_wall_006/concrete_wall_006_%s_2k.jpg"
+	var path := TEXTURES + "concrete_wall/concrete_wall_%s_2k.jpg"
 	material.albedo_texture = load(path % "diff")
 	material.albedo_color = tint
 	material.normal_enabled = true

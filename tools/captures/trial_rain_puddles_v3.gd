@@ -18,11 +18,11 @@ const BLOCK := 1.0
 const SKIP := 0.3
 ## Each place: the view (from, at, field), a point on its ground, and the ground's texture.
 const PLACES := {"A": [Vector3(-58.0, 1.7, 30.0), Vector3(-54.0, 0.2, 22.0), 55.0,
-		Vector2(-54.0, 24.0), "concrete_floor_worn_001"],
+		Vector2(-54.0, 24.0), "worn_concrete_floor"],
 	"R": [Vector3(-26.0, 1.6, 70.5), Vector3(-12.0, 0.0, 66.0), 55.0, Vector2(-15.0, 66.0),
-		"asphalt_02"],
+		"asphalt"],
 	"D": [Vector3(-24.0, 1.7, 92.0), Vector3(-30.0, 0.0, 104.0), 60.0, Vector2(-30.0, 100.0),
-		"asphalt_02"]}
+		"asphalt"]}
 
 var _app: Node3D
 var _camera: Camera3D

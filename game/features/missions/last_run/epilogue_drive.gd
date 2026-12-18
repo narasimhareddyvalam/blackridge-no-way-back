@@ -24,7 +24,7 @@ const GRAVEL = preload("res://features/environments/industrial_loop/polyhaven/te
 	+ "leaf_scattered_gravel/leaf_scattered_gravel_diff_2k.jpg")
 const GRASS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "leafy_grass/leafy_grass_diff_1k.jpg")
-const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+const LETTERING = preload("res://features/ui/driving_hud/fonts/barlow_condensed_semibold.ttf")
 const RoadLife = preload("road/road_life.gd")
 const OBJECTIVE := "THE DRIVE LILY WAS PROMISED"
 ## The van, as the game's van is built (`van_presentation.gd`): its models' place in it, the

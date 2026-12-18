@@ -295,7 +295,7 @@ func _store() -> void:
 	spill.omni_range = 7.0
 	spill.shadow_enabled = false
 	store.add_child(spill)
-	var box := (load(LOOP_MODELS % ["utility_box_02", "utility_box_02"]) as PackedScene) \
+	var box := (load(LOOP_MODELS % ["green_utility_box", "green_utility_box"]) as PackedScene) \
 		.instantiate() as Node3D
 	box.name = "UtilityBox"
 	add_child(box)

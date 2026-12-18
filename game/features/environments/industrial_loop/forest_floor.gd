@@ -3,19 +3,19 @@ extends Node3D
 const MODELS := "res://features/environments/industrial_loop/polyhaven/models/%s/%s.gltf"
 const SHADOW_RANGE := 30.0
 const PROPS: Array[Dictionary] = [
-	{"model": "fern_02", "count": 9500, "near": 3.5, "far": 22.0, "scale": Vector2(1.6, 2.4),
+	{"model": "fern", "count": 9500, "near": 3.5, "far": 22.0, "scale": Vector2(1.6, 2.4),
 		"visible": 55.0, "tile": 24.0, "shadows": false},
-	{"model": "dry_branches_medium_01", "count": 1500, "near": 3.6, "far": 24.0,
+	{"model": "dry_branches", "count": 1500, "near": 3.6, "far": 24.0,
 		"scale": Vector2(0.8, 1.3), "visible": 45.0, "tile": 24.0, "shadows": false},
-	{"model": "tree_stump_01", "count": 140, "near": 4.6, "far": 60.0, "scale": Vector2(0.8, 1.2),
+	{"model": "tree_stump", "count": 140, "near": 4.6, "far": 60.0, "scale": Vector2(0.8, 1.2),
 		"visible": 90.0, "tile": 24.0, "shadows": true},
-	{"model": "rock_moss_set_02", "count": 160, "near": 4.6, "far": 60.0,
+	{"model": "mossy_rocks", "count": 160, "near": 4.6, "far": 60.0,
 		"scale": Vector2(0.6, 1.4), "visible": 90.0, "tile": 24.0, "shadows": true},
 	{"model": "dead_tree_trunk", "count": 30, "near": 6.5, "far": 60.0, "scale": Vector2(0.9, 1.1),
 		"visible": 110.0, "tile": 24.0, "shadows": true},
-	{"model": "fern_02", "count": 2600, "near": 22.0, "far": 70.0, "scale": Vector2(1.4, 2.2),
+	{"model": "fern", "count": 2600, "near": 22.0, "far": 70.0, "scale": Vector2(1.4, 2.2),
 		"visible": 55.0, "tile": 24.0, "shadows": false, "clump": true},
-	{"model": "dry_branches_medium_01", "count": 500, "near": 22.0, "far": 70.0,
+	{"model": "dry_branches", "count": 500, "near": 22.0, "far": 70.0,
 		"scale": Vector2(0.8, 1.3), "visible": 40.0, "tile": 24.0, "shadows": false,
 		"clump": true},
 ]

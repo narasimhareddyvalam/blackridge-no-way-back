@@ -105,7 +105,7 @@ const OFFICE_TEXTURES := {
 	"roof": ["corrugated_iron", 1.12, "1k"],
 	"door": ["rough_pine_door", 2.0, "1k"],
 	"deck": ["stair_planks", 1.2, "1k"],
-	"concrete": ["brushed_concrete_03", 2.0, "1k"],
+	"concrete": ["brushed_concrete", 2.0, "1k"],
 }
 const OFFICE_PAINT := {
 	"trim": Color("8e897d"), "sign": Color("0b3321"), "letters": Color("ddd6c0"),
@@ -453,7 +453,7 @@ func _edge_at(line: PackedVector3Array, x: float, area: Rect2) -> Vector3:
 func _hill_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = GROUND
-	for pair: Array in [["ground", "forest_leaves_04"], ["rock", "rock_wall_02"]]:
+	for pair: Array in [["ground", "forest_leaves"], ["rock", "rock_wall"]]:
 		material.set_shader_parameter(pair[0] + "_color", _texture(pair[1], "diff"))
 		material.set_shader_parameter(pair[0] + "_normal", _texture(pair[1], "nor_gl"))
 		material.set_shader_parameter(pair[0] + "_arm", _texture(pair[1], "arm"))

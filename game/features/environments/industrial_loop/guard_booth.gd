@@ -78,7 +78,7 @@ const HandTurn = preload("res://shared/components/hand_turn.gd")
 ## The kit, real models (Poly Haven, CC0, `art/booth/POLYHAVEN.md`; the pencil cup the dock desk's).
 const ART := "res://features/environments/industrial_loop/art/booth/models/"
 const AIRCON = preload(ART + "exterior_aircon_unit/exterior_aircon_unit.gltf")
-const CAMERA = preload(ART + "security_camera_01/security_camera_01.gltf")
+const CAMERA = preload(ART + "security_camera/security_camera.gltf")
 const CLOCK = preload(ART + "wall_clock/wall_clock.gltf")
 const NOTEPADS = preload(ART + "office_notepads/office_notepads.gltf")
 const THERMOS = preload(ART + "modified_thermos/modified_thermos.gltf")

@@ -33,7 +33,7 @@ const VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterio
 const ENGINE = preload("res://features/audio/first_drive/engine.wav")
 const GRAVEL = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "leaf_scattered_gravel/leaf_scattered_gravel_diff_2k.jpg")
-const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+const LETTERING = preload("res://features/ui/driving_hud/fonts/barlow_condensed_semibold.ttf")
 ## The other lane's middle from the road's; the gap a car leaves before what stands in its lane,
 ## and the least gap the van keeps to a car ahead of it; the van's half length and half width.
 const LANE := 1.9

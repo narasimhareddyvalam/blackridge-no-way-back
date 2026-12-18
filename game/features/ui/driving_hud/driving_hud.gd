@@ -13,7 +13,7 @@ const MissionMap = preload("mission_map.gd")
 const ObjectiveMarker = preload("objective_marker.gd")
 const SeenMarks = preload("seen_marks.gd")
 ## The HUD's lettering, Barlow Condensed SemiBold (SIL Open Font License 1.1, `fonts/OFL.txt`).
-const LETTERING = preload("fonts/BarlowCondensed-SemiBold.ttf")
+const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 ## The objective beside the mission map (#356): its left edge clear of the map, its foot level
 ## with the map's.
 const OBJECTIVE_LEFT := 392.0

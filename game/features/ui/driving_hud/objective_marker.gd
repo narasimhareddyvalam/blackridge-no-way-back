@@ -11,7 +11,7 @@ const EDGE := 60.0
 const SIZE := 11.0
 const NEAR_DRIVING := Vector2(10.0, 22.0)
 const NEAR_ON_FOOT := Vector2(1.5, 4.0)
-const LETTERING = preload("fonts/BarlowCondensed-SemiBold.ttf")
+const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 
 var screen_at := Vector2.INF
 var on_edge := false

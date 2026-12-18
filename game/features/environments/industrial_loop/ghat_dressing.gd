@@ -3,8 +3,8 @@ extends Node3D
 const GhatRoad = preload("ghat_road.gd")
 const BusStop = preload("bus_stop.gd")
 const SIGNS = preload("art/road_signs.png")
-const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/" \
-	+ "rock_moss_set_02.gltf"
+const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/mossy_rocks/" \
+	+ "mossy_rocks.gltf"
 const STONE := "res://features/environments/industrial_loop/polyhaven/textures/" \
 	+ "rustic_stone_wall/rustic_stone_wall_%s_1k.jpg"
 const CELLS := {"hairpin_left": 0, "hairpin_right": 1, "curve_left": 2, "curve_right": 3,
@@ -76,7 +76,7 @@ const BIN_BASE := 0.072
 const BRANCHES := [[150, -1.0, 1.1], [470, 1.0, 0.68], [900, -1.0, 1.2]]
 ## Each piece of litter: model, sample, side, out from the asphalt's edge, lying on its side.
 const LITTER := [["can_rusted", 1000, -1.0, 0.7, true], ["plastic_bottle_gallon", 1025, 1.0, 0.9,
-	true], ["wine_bottles_01", 1040, -1.0, 0.6, true], ["old_tyre", 600, -1.0, 1.0, true],
+	true], ["wine_bottles", 1040, -1.0, 0.6, true], ["old_tyre", 600, -1.0, 1.0, true],
 	["can_rusted", 407, 1.0, 0.4, true]]
 const LAYBY_APEX := 405
 ## The lay-by's bin stands on its open side, the view's, away from the walls on its inner side.
@@ -343,7 +343,7 @@ func _branches() -> void:
 		var index := _clear_of_barriers(int(branch[0]), side)
 		var at := _beside(index, side, float(branch[2]))
 		var turn: float = _road.heading_at(index) + deg_to_rad(8.0 * side)
-		_place(POLYHAVEN % ["dry_branches_medium_01", "dry_branches_medium_01"], "Branch",
+		_place(POLYHAVEN % ["dry_branches", "dry_branches"], "Branch",
 			Transform3D(Basis(Vector3.UP, turn), at), {"kind": "branch", "index": index})
 
 
@@ -361,7 +361,7 @@ func _litter() -> void:
 		var path := TYRE if asset == "old_tyre" else POLYHAVEN % [asset, asset]
 		var placed := _place(path, "Litter", Transform3D(turn * lying, at), {"kind": "litter",
 			"asset": asset, "index": index})
-		if asset == "wine_bottles_01":
+		if asset == "wine_bottles":
 			for bottle in placed.get_children():
 				if not String(bottle.name).ends_with("bordeaux"):
 					bottle.queue_free()

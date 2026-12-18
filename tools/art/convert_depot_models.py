@@ -48,8 +48,8 @@ from mathutils import Matrix, Vector
 ROOT = pathlib.Path.cwd()
 SOURCE = ROOT / "source_assets/sketchfab"
 TARGET = ROOT / "game/features/environments/industrial_loop/art/depot"
-CARTON = ROOT / ("game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/"
-                 "cardboard_box_01.gltf")
+CARTON = ROOT / ("game/features/environments/depot_yard/polyhaven/models/cardboard_box/"
+                 "cardboard_box.gltf")
 HARDWARE = 2.35
 OPENING = (2.74, 3.05)
 SEAL_GAP = 2.80
