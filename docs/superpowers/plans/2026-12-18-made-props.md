@@ -52,7 +52,7 @@
 2. **The missions' playthroughs.** The new parts must not change them:
    - the buoy and the cones have no collider;
    - the windsock's mast collider stands 15 m from the runway edge, away from every path.
-   The new test P7 checks the cones' colliders. The playthrough itself is covered only by the full suite in Task 5 (`playthrough.gd`, `test_last_run.gd`, `test_hangar.gd`, `test_airfield.gd`).
+   The new test P7 checks the cones' colliders. The full suite in Task 5 covers `test_last_run.gd`, `test_hangar.gd` and `test_airfield.gd`; `playthrough.gd` is not in `scripts/tests.txt` and runs on its own (corrected 2026-12-18 on review).
 3. **The flash at any frame rate.** The buoy's lamp and lens must come on and go off together, for 0.4 s in every 4 s. P6 checks this by seeking, not by waiting on frames.
 4. **The scene loading on a clean clone.** Every new GLB is imported and its `.import` file committed, so `Failed loading resource` never appears (`scripts/run-test.sh` fails on it). The task steps cover it with an import before each first load and with Task 5's full suite.
 5. **The beacons as charted.** After the swap, a ship coming in from the east has the red pile beacon on its right. P5 checks it.

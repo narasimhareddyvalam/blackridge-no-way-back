@@ -27,10 +27,12 @@ extends SceneTree
 ##    light, as the airfield's rotating beacon (test_place_machines K4 holds the world's lights),
 ##    sampled forward from the clip's start as it plays (a seek backward across a discrete key
 ##    applies the key it crossed).
-## P7 eight traffic cones made for the game ring the harbour crane, as a port marks off a crane's
-##    working area: MUTCD 28 in (0.711 m) cones on a 13.875 in (0.352 m) base, each standing on
-##    the slab, 1.5-4 m outside the crane's base, 18 m or more from berth 2, none with a collider
-##    (as the roadworks' drums), each with its white retroreflective collars.
+## P7 eight traffic cones made for the game mark off the harbour crane's working area: MUTCD 28 in
+##    (0.711 m) cones on a 13.875 in (0.352 m) base, each standing on the slab, 1.5-4 m outside the
+##    crane's base, 18 m or more from berth 2, none with a collider (as the roadworks' drums), each
+##    with its white retroreflective collars; and none in Mission 3's way (ambush.gd): 2.5 m or
+##    more from COVER_AT, where Ethan hides behind the base, 1.5 m or more from every man's walk
+##    (POSTS) and 2.5 m or more from the SUVs' swing (ROUTE_A, ROUTE_B).
 
 const WINDSOCK_GLB := "res://features/environments/harbour_flats/art/windsock/windsock.glb"
 const WINDSOCK_CLIPS := "res://animations/windsock_fly.tres"
@@ -51,6 +53,7 @@ const CONE_TALL := 0.711
 const CONE_BASE := 0.352
 const SLAB_TOP := -0.1
 const CRANE_BASE := Rect2(977.5, 257.5, 9.0, 9.0)
+const Ambush = preload("res://features/missions/last_run/ambush.gd")
 const BERTH := Rect2(990.3, 228.0, 3.4, 8.0)
 const SEGMENTS := 5
 
@@ -289,6 +292,7 @@ func _check_cones(waterfront: Node3D) -> void:
 	var clear := 0
 	var loose := 0
 	var collared := 0
+	var unhindered := 0
 	var report: Array[String] = []
 	for cone: Node3D in cones:
 		if cone.scene_file_path == CONE_GLB:
@@ -322,12 +326,32 @@ func _check_cones(waterfront: Node3D) -> void:
 		if not cone is CollisionObject3D and cone.find_children("*", "CollisionObject3D", true,
 				false).is_empty():
 			loose += 1
-		report.append("(%.1f, %.1f) %.1f m out" % [flat.x, flat.y, outside])
+		var cover := flat.distance_to(Vector2(Ambush.COVER_AT.x, Ambush.COVER_AT.z))
+		var walks := INF
+		for post: Array in Ambush.POSTS:
+			walks = minf(walks, _to_path(flat, post[1]))
+		var swings := minf(_to_path(flat, Ambush.ROUTE_A), _to_path(flat, Ambush.ROUTE_B))
+		if cover >= 2.5 and walks >= 1.5 and swings >= 2.5:
+			unhindered += 1
+		report.append("(%.1f, %.1f) %.1f m out, %.1f m from cover, %.1f from a walk, %.1f from a "
+			% [flat.x, flat.y, outside, cover, walks, swings] + "swing")
 	_check(made == 8 and sized == 8 and standing == 8 and placed == 8 and clear == 8
-		and loose == 8 and collared == 8, ("P7: cones made for the game %d of 8, sized %d, "
-		+ "standing on the slab %d, 1.5-4 m outside the crane's base %d, 18 m or more from the "
-		+ "berth %d, with no collider %d, collared %d: %s") % [made, sized, standing, placed,
-		clear, loose, collared, report])
+		and loose == 8 and collared == 8 and unhindered == 8, ("P7: cones made for the game %d "
+		+ "of 8, sized %d, standing on the slab %d, 1.5-4 m outside the crane's base %d, 18 m or "
+		+ "more from the berth %d, with no collider %d, collared %d, out of Mission 3's way %d: "
+		+ "%s") % [made, sized, standing, placed, clear, loose, collared, unhindered, report])
+
+
+## The least distance on the ground from `at` to the path through `points`.
+func _to_path(at: Vector2, points: Array) -> float:
+	var least := INF
+	for index in range(points.size() - 1):
+		var a := Vector2((points[index] as Vector3).x, (points[index] as Vector3).z)
+		var b := Vector2((points[index + 1] as Vector3).x, (points[index + 1] as Vector3).z)
+		var along := clampf((at - a).dot(b - a) / maxf((b - a).length_squared(), 0.000001), 0.0,
+			1.0)
+		least = minf(least, at.distance_to(a.lerp(b, along)))
+	return least
 
 
 ## Game scripts (outside tests) whose source contains any of `needles`.

@@ -48,7 +48,7 @@ The professor asked for a file that separates what we made from what we download
    - **Finding:** the harbour mouth's two pile beacons are swapped. A ship coming in from the east has the red one on its left, but the US rule (IALA B, "red right returning") puts red on its right. Proposal: swap their colours in the same step, so the buoy and the beacons agree. No test pins the beacons.
 3. **The traffic cones at the harbour crane.**
    - **The model:** MUTCD 28 in (0.71 m) fluorescent orange cones on a black square base, with the two white retroreflective bands MUTCD requires at night.
-   - **Where:** eight cones at the corners and mid-sides of a square 2 m outside the crane's 9 × 9 m base, the way ports cordon off a crane's working area. They are more than 20 m from berth 2 and the lane.
+   - **Where:** eight cones on three sides of a rectangle 2 m outside the crane's 9 × 9 m base, the way ports cordon off a crane's working area: four facing the berth, two down each end. They are more than 18 m from berth 2 and the lane. (Changed 2026-12-18 on review: the side behind the base stays open, because Mission 3's cover, `ambush.gd`'s `COVER_AT`, is there; a cone stood 0.85 m from it.)
    - **No collider,** like the roadworks' drums.
 4. **The parts our code builds, in `ASSETS.md`.** A new section is a table of the scripts that build world geometry at run time, saying what each one builds, with origin Made. `check_assets.py` checks that each script named there exists and builds meshes.
 

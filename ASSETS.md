@@ -174,7 +174,7 @@ Nothing downloaded is in these; each is built in Blender or in code by the scrip
 | `environments/industrial_loop/art/office/` | The lumber yard's site office | Made | `tools/art/build_site_office.py` |
 | `environments/industrial_loop/art/streetlight/` | The street lamps | Made | `tools/art/build_streetlight.py` |
 | `environments/harbour_flats/art/channel_buoy/channel_buoy.glb` | The harbour's green channel buoy "3", a USCG 5x11 lighted buoy: hull, tower, number panels, radar reflector, LED lantern | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
-| `environments/harbour_flats/art/traffic_cone/traffic_cone.glb` | The traffic cones round the harbour crane: MUTCD 28 in, fluorescent orange with two white retroreflective bands, on a black base | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
+| `environments/harbour_flats/art/traffic_cone/traffic_cone.glb` | The traffic cones marking off the harbour crane's working area: MUTCD 28 in, fluorescent orange with two white retroreflective bands, on a black base | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
 | `environments/harbour_flats/art/windsock/windsock.glb` | The airfield's windsock, an FAA L-807 size 2 wind cone: mast, frame, floodlights, obstruction light and sock | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
 | `environments/industrial_loop/art/trees/red_alder.glb` | Bare red alders | Made | `tools/art/build_red_alder.py`; its bark is derived (section 6) |
 | `environments/industrial_loop/art/bollard.glb`, `environments/industrial_loop/art/crate.glb`, `environments/industrial_loop/art/pallet.glb` | The depot's bollards, crates and wooden pallets | Made | `tools/art/build_first_drive_art.py` |
