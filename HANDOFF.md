@@ -1,5 +1,17 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, night: the rehearsal clean clone, at the author's word ("okay start the
+rehearsal clone now").**
+
+- `develop` as pushed (`290145a`), cloned from GitHub with a sparse checkout of `game/`, `scripts/`,
+  `tools/` and `teach/` (the script: `rehearsal.sh` in the session's scratch folder; its steps are
+  in `logs/a10/rehearsal/REHEARSAL.txt`).
+- **Results:** imports exit 0 (game, `teach/solution`, `teach/starter`); `git status --short`
+  empty; the main scene 120 frames, exit 0, no error lines; the full suite inside the clone 178 of
+  178, 3,231 of 3,231 checks, every tools and teaching check as it should be.
+- **The next run may rely on:** what is on GitHub rebuilding by itself. The final clone of `a10`
+  is still to run after the tag.
+
 **Continued 2026-12-18, night: 57 more sound effects (C85), at the author's word ("add another
 50-60 more sound effects. make sure they are nice and professional"; "do till our credits are over,
 how many ever we get do them").**

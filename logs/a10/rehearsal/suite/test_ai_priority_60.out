@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R4: patrolling (patrol), on the tick he first sees Ethan (tick 130) his branch is Alert (alert)
+PASS: R4: on the tick his meter reaches 0.5 (tick 160), his branch is Attack (attack)
+AI PRIORITY RESULT: 2/2 passed; 0 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
