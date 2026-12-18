@@ -3,8 +3,8 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dhdy86cbdvw3"
-path.s3tc="res://.godot/imported/iveco_cab_Dashboard_normal.webp-a8b576c1ccc0242a31ac348e44d6e0a2.s3tc.ctex"
-path.etc2="res://.godot/imported/iveco_cab_Dashboard_normal.webp-a8b576c1ccc0242a31ac348e44d6e0a2.etc2.ctex"
+path.s3tc="res://.godot/imported/iveco_cab_dashboard_normal.webp-6eb832929b34729bc884053b968b6d58.s3tc.ctex"
+path.etc2="res://.godot/imported/iveco_cab_dashboard_normal.webp-6eb832929b34729bc884053b968b6d58.etc2.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
@@ -15,8 +15,8 @@ generator_parameters={
 
 [deps]
 
-source_file="res://features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_normal.webp"
-dest_files=["res://.godot/imported/iveco_cab_Dashboard_normal.webp-a8b576c1ccc0242a31ac348e44d6e0a2.s3tc.ctex", "res://.godot/imported/iveco_cab_Dashboard_normal.webp-a8b576c1ccc0242a31ac348e44d6e0a2.etc2.ctex"]
+source_file="res://features/vehicles/freight_van/art/iveco/iveco_cab_dashboard_normal.webp"
+dest_files=["res://.godot/imported/iveco_cab_dashboard_normal.webp-6eb832929b34729bc884053b968b6d58.s3tc.ctex", "res://.godot/imported/iveco_cab_dashboard_normal.webp-6eb832929b34729bc884053b968b6d58.etc2.ctex"]
 
 [params]
 

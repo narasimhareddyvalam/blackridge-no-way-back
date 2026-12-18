@@ -58,7 +58,7 @@ class Tube:
 
 
 def material(name: str, colour: tuple, image: pathlib.Path | None = None,
-             normal: pathlib.Path | None = None, roughness: float = 0.75):
+             normal: pathlib.Path | None = None, roughness: float = 0.75, surface: str = ""):
     made = bpy.data.materials.new(name)
     made.use_nodes = True
     tree = made.node_tree
@@ -68,11 +68,13 @@ def material(name: str, colour: tuple, image: pathlib.Path | None = None,
     if image is not None:
         texture = tree.nodes.new("ShaderNodeTexImage")
         texture.image = bpy.data.images.load(str(image))
+        texture.image.name = surface + "_base_color"
         tree.links.new(texture.outputs["Color"], shader.inputs["Base Color"])
     if normal is not None:
         texture = tree.nodes.new("ShaderNodeTexImage")
         texture.image = bpy.data.images.load(str(normal))
         texture.image.colorspace_settings.name = "Non-Color"
+        texture.image.name = surface + "_normal"
         mapping = tree.nodes.new("ShaderNodeNormalMap")
         tree.links.new(texture.outputs["Color"], mapping.inputs["Color"])
         tree.links.new(mapping.outputs["Normal"], shader.inputs["Normal"])
@@ -266,7 +268,7 @@ def build(name: str, height: float, seed: int, materials: list, far: bool = Fals
 
 def main() -> None:
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    materials = [material("AlderBark", (1.0, 1.0, 1.0), BARK, BARK_NORMAL, 0.7),
+    materials = [material("AlderBark", (1.0, 1.0, 1.0), BARK, BARK_NORMAL, 0.7, "bark"),
                  material("AlderCatkin", CATKIN), material("AlderCone", CONE, roughness=0.85)]
     made = [build(name, height, seed, materials) for name, height, seed in TREES]
     made += [build(name + "Far", height, seed, materials, True) for name, height, seed in TREES]
