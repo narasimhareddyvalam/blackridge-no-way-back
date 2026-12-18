@@ -1046,6 +1046,8 @@ func map_roads() -> Array[PackedVector3Array]:
 			Vector3(100.0, 0.0, 158.0), Vector3(200.0, 0.0, 146.0)]:
 		roads.append(PackedVector3Array([gate, road_points[_nearest_road(Vector2(gate.x,
 			gate.z))]]))
+	if harbour_flats != null:
+		roads.append_array(harbour_flats.call("map_roads"))
 	return roads
 
 

@@ -19,7 +19,6 @@ const LETTERING = preload("fonts/BarlowCondensed-SemiBold.ttf")
 const OBJECTIVE_LEFT := 392.0
 const OBJECTIVE_FOOT := 30.0
 const SUBTITLE_FOOT := 82.0
-const COMBAT_FOOT := 64.0
 ## The three meters on foot in danger (spec §9.3), right of the map: each bar's width, the gap
 ## from the map, their names and colours.
 const METER_WIDTH := 150.0
@@ -94,7 +93,10 @@ var _help_box: PanelContainer
 var _help_flow: HFlowContainer
 var _help_text := ""
 ## The van's speed and gear, in third person at the wheel (design §9.1).
-var _readout: Label
+var _readout: PanelContainer
+var _readout_speed: Label
+var _readout_gear: Label
+var _readout_text := ""
 var _ammo: Label
 var _health_bar: ColorRect
 var _health_fill: ColorRect
@@ -607,24 +609,51 @@ func set_target(point: Vector3, from: Vector3, camera: Camera3D, on_foot: bool) 
 		_distance.visible = false
 		return
 	var metres := Vector2(point.x - from.x, point.z - from.z).length()
+	if mission_map.route_length() > 0.0:
+		metres = mission_map.route_length()
 	_distance.text = "%d m" % roundi(metres) if metres < 1000.0 else "%.1f km" % (metres / 1000.0)
 	_distance.visible = not _cinematic and not menu_visible and objective_marker.shown()
 
 
 func _build_readout(root: Control) -> void:
-	_readout = _lettered(_label("", 26))
+	_readout = PanelContainer.new()
 	_readout.name = "DriveReadout"
-	_readout.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_readout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color(0.02, 0.025, 0.03, 0.62)
+	panel.set_corner_radius_all(10)
+	panel.content_margin_left = 16.0
+	panel.content_margin_right = 12.0
+	panel.content_margin_top = 4.0
+	panel.content_margin_bottom = 6.0
+	_readout.add_theme_stylebox_override("panel", panel)
 	_readout.anchor_left = 1.0
 	_readout.anchor_right = 1.0
 	_readout.anchor_top = 1.0
 	_readout.anchor_bottom = 1.0
 	_readout.offset_right = -HINT_MARGIN
-	_readout.offset_bottom = -COMBAT_FOOT
+	_readout.offset_bottom = -MissionMap.MARGIN
 	_readout.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	_readout.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_readout.visible = false
 	root.add_child(_readout)
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	_readout.add_child(row)
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", -10)
+	row.add_child(column)
+	_readout_speed = _lettered(_label("0", 44))
+	_readout_speed.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	column.add_child(_readout_speed)
+	var unit := _lettered(_label("KM/H", 13, Color("9aa0a3")))
+	unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	column.add_child(unit)
+	var chip := _keycap("D", 20)
+	_readout_gear = chip.get_child(0) as Label
+	row.add_child(chip)
 
 
 ## The van's speed (km/h, as its gauges read) and gear in the corner, when the app shows it: in
@@ -632,12 +661,14 @@ func _build_readout(root: Control) -> void:
 func set_drive_readout(shown: bool, speed_kmh: float, gear: int) -> void:
 	var now := shown and not _cinematic and not menu_visible
 	_readout.visible = now
-	_readout.text = "%d km/h  %s" % [roundi(speed_kmh), "R" if gear < 0 else "D"] if now else ""
+	_readout_speed.text = "%d" % roundi(speed_kmh)
+	_readout_gear.text = "R" if gear < 0 else "D"
+	_readout_text = "%d km/h  %s" % [roundi(speed_kmh), _readout_gear.text] if now else ""
 
 
 ## What the corner reads ("" when hidden).
 func drive_readout() -> String:
-	return _readout.text if _readout.visible else ""
+	return _readout_text if _readout.visible else ""
 
 
 func _build_combat(root: Control) -> void:
@@ -729,9 +760,9 @@ func _build_meters(root: Control) -> void:
 	_meters.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_meters.anchor_top = 1.0
 	_meters.anchor_bottom = 1.0
-	_meters.offset_left = MissionMap.MARGIN + MissionMap.MAP_SIZE.x + METERS_GAP
+	_meters.offset_left = MissionMap.MARGIN
 	_meters.offset_right = _meters.offset_left + METER_WIDTH
-	_meters.offset_bottom = -MissionMap.MARGIN
+	_meters.offset_bottom = -MissionMap.MARGIN - MissionMap.MAP_SIZE.y - METERS_GAP
 	_meters.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_meters.alignment = BoxContainer.ALIGNMENT_END
 	_meters.add_theme_constant_override("separation", 4)

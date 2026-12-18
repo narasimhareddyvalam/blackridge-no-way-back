@@ -212,6 +212,16 @@ func _wall(a: Vector2, b: Vector2, concrete: Material) -> void:
 	_body.add_child(collision)
 
 
+## The flats' drivable roads for the mission map's route (C83): the east road from the cut, the
+## coastal road, the waterfront's access, the back lane and the airfield's freight track.
+func map_roads() -> Array[PackedVector3Array]:
+	var roads: Array[PackedVector3Array] = []
+	for points: Array[Vector3] in [EAST_ROAD, COASTAL, Waterfront.ACCESS, BackLots.LANE,
+			Airfield.TRACK]:
+		roads.append(PackedVector3Array(points))
+	return roads
+
+
 ## A road strip along `points`, ROAD_HALF either side, the loop road's material and markings.
 func _road(points: Array[Vector3], asphalt: Material, label: String) -> void:
 	var tool := SurfaceTool.new()

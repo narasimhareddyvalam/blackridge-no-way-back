@@ -57,9 +57,12 @@ func _run() -> void:
 	await _seconds(3.5)
 	await _snap("hud_04_wheel")
 	Input.action_press("accelerate")
-	await _seconds(4.0)
+	await _seconds(1.0)
+	(_app.get("_lessons") as RefCounted).call("offer", "view")
+	await _seconds(1.5)
 	await _snap("hud_05_driving")
 	Input.action_release("accelerate")
+	_app.process_mode = Node.PROCESS_MODE_DISABLED
 	_hud.call("show_combat", 9, 24, 72.0, true, false)
 	_hud.call("show_meters", 72.0, 40.0, 85.0)
 	await _snap("hud_06_combat")
@@ -67,7 +70,8 @@ func _run() -> void:
 	_hud.call("hide_meters")
 	_hud.call("show_subtitle", "MAYA", "You don't have to look after me anymore, Ethan.")
 	await _snap("hud_07_subtitle")
-	_hud.call("hide_subtitle")
+	_hud.call("clear_subtitle")
+	_app.process_mode = Node.PROCESS_MODE_INHERIT
 	await _tap("pause")
 	await _seconds(0.6)
 	await _snap("hud_08_pause")
