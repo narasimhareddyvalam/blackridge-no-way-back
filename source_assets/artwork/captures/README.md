@@ -14,7 +14,7 @@ them. The author's target images live in [`../references/`](../references/README
 Each experiment ran on a scratch copy of the game with settings changed only at runtime.
 None of them changed the project itself. Each still is the same parked view from the
 driver's seat, rendered at 3840×2400 and scaled down here. Brightness figures are average
-luma on a 0–255 scale. The full record is in [`fractional.md`](../../../fractional.md)
+luma on a 0–255 scale. The full record is in [`DEVELOPMENT_LOG.md`](../../../docs/DEVELOPMENT_LOG.md)
 under 2026-10-30.
 
 ## Inventory

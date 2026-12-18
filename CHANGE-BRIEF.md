@@ -12,10 +12,10 @@ suspicion meter". Values marked † are Claude Code's proposals for the author t
 
 **Relation to Assignment 8:** the pitch (`pitch/PROJECT-BRIEF.md`) was the game itself, not a
 teaching package or an AI system. This assignment delivers the pitch's "one compact fight" and the
-guards D6 set aside for it (`docs/PHASE_BRIEF.md:3870`, `ROADMAP.md:67`).
+guards D6 set aside for it (`docs/PHASE_BRIEF.md:3870`, `docs/ROADMAP.md:67`).
 
 **The repository:** `blackridge-no-way-back`, not `walker-…`. Games changed before Assignment 4
-(FRICTIONAL.md, "2026-10-28 — Changing games for the final"; `ROADMAP.md` §12). The game is in
+(FRICTIONAL.md, "2026-10-28 — Changing games for the final"; `docs/ROADMAP.md` §12). The game is in
 `game/`, not the handout's `godot/`.
 
 ## 1. The technique

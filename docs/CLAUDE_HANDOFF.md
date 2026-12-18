@@ -20,7 +20,7 @@ validation, and maintaining the development documentation have standing approval
 do not treat that as approval for new features or runtime fixes.
 
 Work in playable phases. Let me play and judge each phase before expanding it.
-Keep `fractional.md` updated alongside affected docs: requests, actual approvals,
+Keep `DEVELOPMENT_LOG.md` updated alongside affected docs: requests, actual approvals,
 decisions, problems, solutions, validation, limitations, and actual commits if
 ever authorized. Keep entries chronological; append reversals rather than erasing
 history. Attribute Codex's earlier work to Codex, not Claude or me. Use professional
@@ -41,7 +41,7 @@ Read `AGENTS.md`, any more specific instructions, and these documents:
 - `docs/DESIGN_DECISIONS.md`, including C01–C09 and open questions N01–N05.
 - `docs/ARCHITECTURE.md`, `docs/DEVELOPMENT.md`, and `README.md`.
 - `docs/VISUALS.md`, `docs/ENGINE_REVIEW.md`, `docs/AUDIO.md`.
-- `docs/PLAYTEST.md`, `docs/VALIDATION.md`, and recent `fractional.md` entries.
+- `docs/PLAYTEST.md`, `docs/VALIDATION.md`, and recent `DEVELOPMENT_LOG.md` entries.
 
 The story/design Markdown files are verified conversions of external Word
 originals. Preserve both sources and originals. The initial setup-only wording

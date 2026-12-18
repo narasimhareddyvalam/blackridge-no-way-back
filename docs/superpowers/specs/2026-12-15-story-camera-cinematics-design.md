@@ -100,7 +100,7 @@ endings, voice acting (dialogue stays subtitles with sound, `GAME_DESIGN.md` §1
   places and routes, the missions' rules, the save rules and every existing test. It is updated for
   this rework before building starts, with the author's OK (§14).
 - **The final project** is the only deliverable left (the author: "theres no assignment 10, theres
-  only final project left"). `ROADMAP.md` §4, written for it under the name "Assignment 10", lists
+  only final project left"). `docs/ROADMAP.md` §4, written for it under the name "Assignment 10", lists
   more than the game, all made from the finished game:
   - the two films (godot-walkthrough and godot-gdd);
   - the macOS release export with its inspected pack and SHA-256;
@@ -779,7 +779,7 @@ If more must give, the author's order (2026-12-15):
    scope change (large interiors, SUVs that chase and shoot) and the four missions.
 9. **Updating `CLAUDE.md`** for this rework (its "Current change" and "Out of scope" still describe
    Assignment 9).
-10. **Whether the final project still needs** `ROADMAP.md` §4's films, export, clean-clone check,
+10. **Whether the final project still needs** `docs/ROADMAP.md` §4's films, export, clean-clone check,
     pitch ledger and documents by Dec 20. The answer sets the freeze (§12).
 
 ## 15. Left to the builder

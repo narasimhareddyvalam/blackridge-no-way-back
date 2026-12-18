@@ -210,7 +210,7 @@ press; the clip starts on the next tick, when `rifle_carry.gd` sees `reloading`.
 test the reload ends at the clip's frame 98.5, one 60 Hz tick before its last frame (99). The
 Esc trial at frame 98 therefore lands just after the reload has ended.
 
-## Step 7 r1 (TUNING.md)
+## Step 7 r1 (docs/TUNING.md)
 
 Claude Code's decision under the author's delegation (#406), not the author's observation.
 EnterVan's cut moved from frame 53 to 62 so the player sees him climb in.
@@ -271,7 +271,7 @@ They wait for the author:
   lights.
 - **EnterVan in play:** startup, active and recovery read as distinct, at normal speed and at
   `--time-scale 0.25`. The verdict on Step 7 r1 (keep, revert or revise), and the observation-driven
-  revision the handout asks for (TUNING.md).
+  revision the handout asks for (docs/TUNING.md).
 - **The rifle reload and the shock in play:** the hands on the rifle's parts, and the fear reading
   through the windshield.
 
@@ -292,7 +292,7 @@ no GPU particle process.
 ## Since tuning: r1 and the world changes, kept (2026-11-08)
 
 The sections from "Baseline" on are for `42772e1`, the committed build before tuning. The author
-kept revision r1 (`TUNING.md`) and the changes to the world (prompt log #150–#158) after playing
+kept revision r1 (`docs/TUNING.md`) and the changes to the world (prompt log #150–#158) after playing
 (#164). r1 is committed with its strips and the verdicts in `1c8447b`, and the world changes in
 the commit after it; their patches are `tools/tuning/r1/r1.patch` and
 `tools/tuning/world/lamps_and_rings.patch`. The F9 debug key is committed (`c5e307d`). The final
@@ -447,12 +447,12 @@ or stop.
 - **The strips:** captured with `scripts/capture-strips.sh` by Claude Code at the author's
   request (#163; the handout has the student run them): 22 fixture strips, r0 in `2b9e327` and
   r1 in `1c8447b`, each round with the brief's variants. The readings, the comparisons and the
-  verdicts are in `TUNING.md`.
+  verdicts are in `docs/TUNING.md`.
 - **Claude Code's own windowed checks** (renders in its scratch folder, not strips):
   - **Every effect draws where it should.** Drawn solid red for one run, each appears at the
     blade tip, the roof lip, the lamp and the tailpipe.
   - **With their real materials the effects could hardly be seen at night.** This became the
-    tuning in `TUNING.md`.
+    tuning in `docs/TUNING.md`.
   - **Two build faults, fixed before r0:** brief revisions 4 (`billboard_keep_scale`) and 5
     (the streak's width).
   - **`restart()` re-runs `preprocess`,** a question in `CLAUDE.md`. B1's volume appears full,
@@ -513,7 +513,7 @@ benchmark. An `--export-pack` listing has 715 entries and none from `previews/`,
 | Against the background | Each effect on its darkest and brightest real stretch: A1 on the valley road and at the depot; A2 on the valley road and under the office floodlight; B1 between lamps and under the depot posts and floodlight; B2 on the valley road and in the floodlight and reversing lamps | The author's answer to Claude Code's checklist of these cases, 2026-11-08 (#168): "everything i asked for is delivered as it is." It answers the list as a whole, not each case |
 | Edge of screen | A large GPU effect near the screen's edge does not pop out: B2's 60 m visibility box, B1's volumes | The author's answer to Claude Code's checklist of these cases, 2026-11-08 (#168): "everything i asked for is delivered as it is." It answers the list as a whole, not each case |
 | Scene load | B1 on the first frames after load, already falling; B2 not before its ignition | The author's answer to Claude Code's checklist of these cases, 2026-11-08 (#168): "everything i asked for is delivered as it is." It answers the list as a whole, not each case |
-| Claude against you | Each of Claude Code's strip readings beside the author's verdict, with at least one disagreement named, or none | In `TUNING.md`: the author's verdict after play (#164) keeps the two things Claude's readings faulted, A1's passenger line in the floodlight and A2's white streams. Asked why, the author answered (#168): "everything i asked for is delivered as it is." |
+| Claude against you | Each of Claude Code's strip readings beside the author's verdict, with at least one disagreement named, or none | In `docs/TUNING.md`: the author's verdict after play (#164) keeps the two things Claude's readings faulted, A1's passenger line in the floodlight and A2's white streams. Asked why, the author answered (#168): "everything i asked for is delivered as it is." |
 | GPU price | The Visual Profiler's GPU time with each effect off and at its heaviest, on the M4, an FPS comparison with vsync off if made, and the comparison with the brief's budgets | Measured by Claude Code at the author's request (#165), with Apple's Metal Performance HUD, since Godot's GPU timer reads 0 on Metal: "GPU price" above. B2 is over its budget. The author's own Visual Profiler reading is not recorded |
 
 ## The process shader (Step 6)
@@ -670,7 +670,7 @@ Captures: `evidence/captures/hint_experiment_compatibility.png` and `_forward_pl
 
 - A separate data-only texture gives the same split: 64/128/192 under Compatibility and
   137/188/225 under Forward+ (`evidence/captures/hint_diagnose_results.txt`).
-- **The author's explanation, in their own words:** LANGUAGE-NOTES.md Q4 and FRICTIONAL.md
+- **The author's explanation, in their own words:** docs/LANGUAGE_NOTES.md Q4 and FRICTIONAL.md
   (2026-10-29 testing notes).
 - **4K re-capture for the film:** the same values on both renderers
   (`youtube/claude-liam-blackridge-gamedev/capture/hint_samples_4k.txt`).

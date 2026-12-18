@@ -172,7 +172,7 @@ exit code with logged errors is not a clean pass.
 The author requires an explanation and approval for each code-change batch.
 Validation and documentation updates were separately authorized on October 18,
 2026. Report findings and explain proposed code fixes before applying them. Keep
-[fractional.md](../fractional.md) chronological, with factual attribution and new
+[DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) chronological, with factual attribution and new
 entries for reversals. Do not invent commits or write personal judgments in the
 author's voice. The current validation record is [VALIDATION.md](VALIDATION.md).
 
@@ -193,7 +193,7 @@ Reproduce a bug before fixing it, retest its original sequence, then cover nearb
 behavior. Add regression coverage for meaningful failures rather than every small
 edit. Never weaken a check merely to obtain a green result.
 
-Record actual playtest feedback and measurable evidence in `fractional.md` and
+Record actual playtest feedback and measurable evidence in `DEVELOPMENT_LOG.md` and
 the validation report. Do not claim universal best-practice compliance, visual
 approval, a coverage percentage, or a performance budget from assertion counts.
 On macOS with Compatibility, the Visual Profiler is unavailable; use the regular

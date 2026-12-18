@@ -7,7 +7,7 @@ first-person cockpit driving over an approximately twelve-week university projec
 
 ## Current status
 
-**Final-project plan (2026-10-30).** [ROADMAP.md](ROADMAP.md) is the plan to finish the
+**Final-project plan (2026-10-30).** [docs/ROADMAP.md](docs/ROADMAP.md) is the plan to finish the
 game by 2026-12-20 for Assignment 10. It covers:
 - all three missions;
 - a near-photoreal rainy night;
@@ -51,7 +51,7 @@ pass was rejected by the author as still unrealistic; target-hardware profiling
 also remains pending. Automated checks do not establish visual acceptance.
 
 Explain each implementation batch and obtain approval before changing code.
-The chronological [development record](fractional.md) tracks requests, approvals,
+The chronological [development record](docs/DEVELOPMENT_LOG.md) tracks requests, approvals,
 problems, solutions, and actual checks. Git history starts at the 2026-10-28
 baseline commit `e81ec92`.
 
@@ -161,7 +161,7 @@ is out (elsewhere R recovers).
   the fade (#374);
 - the rifle with its fifteen Mixamo clips, the hold that keeps it in his hands, and the reload;
 - the shock shot;
-- the EnterVan strips r0 and r1 (`TUNING.md`; r1 moved the cut so the player sees him climb in).
+- the EnterVan strips r0 and r1 (`docs/TUNING.md`; r1 moved the cut so the player sees him climb in).
 
 Results are in the Assignment 7 section of [TEST-REPORT.md](TEST-REPORT.md), and sources in
 [SOURCES.md](SOURCES.md).
@@ -239,7 +239,7 @@ mouse to look around, F center view, E get in or out, T answer a call, R recover
 
 **What this assignment added:** the four effects, their controllers, the configuration and state
 tests, the mutations, the previews, the strip script and the cost script; the brief, the tuning
-log and the test report. Revision r1 of all four effects (`TUNING.md`), with its strips before
+log and the test report. Revision r1 of all four effects (`docs/TUNING.md`), with its strips before
 and after, and the changes to the lamps, the wet road and the roadside around them (prompt log
 #150–#158), kept after the author's play (#164).
 
@@ -272,7 +272,7 @@ LOG_DIR=logs/particles/<step> scripts/run-test.sh cost_effects.gd 60 300        
 scripts/capture-strips.sh <round>   # frame strips: opens a window per effect
 ```
 
-- Tuning: [TUNING.md](TUNING.md).
+- Tuning: [docs/TUNING.md](docs/TUNING.md).
 - Results: the Assignment 6 section of [TEST-REPORT.md](TEST-REPORT.md).
 - Sources: [SOURCES.md](SOURCES.md).
 
@@ -338,69 +338,38 @@ These clarifications are recorded separately so the source documents remain inta
 
 ```text
 Blackridge_No_Way_Back/
-├── AGENTS.md
-├── README.md
-├── fractional.md
-├── .editorconfig
-├── .gitattributes
-├── .gitignore
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── AUDIO.md
-│   ├── DESIGN_DECISIONS.md
-│   ├── DEVELOPMENT.md
-│   ├── GAME_DESIGN.md
-│   ├── GAME_STORY.md
-│   ├── PLAYTEST.md
-│   └── VALIDATION.md
-├── game/
-│   ├── project.godot
-│   ├── app/
-│   ├── features/
-│   │   ├── characters/
-│   │   ├── vehicles/
-│   │   ├── environments/
-│   │   ├── missions/
-│   │   ├── systems/
-│   │   ├── ui/
-│   │   ├── audio/
-│   │   └── cinematics/
-│   └── shared/
-│       ├── assets/
-│       └── components/
-├── source_assets/
-│   ├── blender/
-│   ├── artwork/
-│   └── audio/
-├── tools/
-│   ├── README.md
-│   └── tests/
-│       ├── first_drive_regression.gd
-│       └── first_drive_integration.gd
-└── builds/
+├── README.md               the game: story, controls, how to run and test it
+├── AGENTS.md, CLAUDE.md    instructions for the coding agents
+├── CHANGE-BRIEF.md, FRICTIONAL.md, HANDOFF.md, PERFORMANCE.md,
+│   SOURCES.md, SUBMISSION.md, TEST-REPORT.md     the course's documents
+├── docs/                   story, design, decisions, architecture, development guide,
+│                           roadmap, development log, plans and specs
+├── game/                   the Godot project (res://)
+│   ├── app/                the entry scene: world, van, driver, HUD and audio lifetimes
+│   ├── features/           audio, characters, cinematics, environments, missions,
+│   │                       systems, ui, vehicles, weapons
+│   ├── shared/             the guards' behaviour tree (ai/), components, saving
+│   ├── shaders/            the hand-written shaders (Assignment 5)
+│   ├── effects/            the particle effects (Assignment 6)
+│   ├── animations/         the clip libraries (Assignment 7)
+│   ├── assets/, materials/ the windshield's fog textures and materials
+│   ├── previews/           the effects' preview scenes
+│   ├── experiments/        Assignment 5's shader trials
+│   └── tests/              the headless test suites (scripts/run-test.sh)
+├── scripts/                run-test.sh and capture-strips.sh
+├── tools/                  asset builders and converters, naming tools, checks, captures
+├── source_assets/          editable sources and the originals of downloaded assets
+├── teach/                  Assignment 9's tutorial projects (starter and solution)
+├── youtube/                the film workflow
+├── logs/, captures/, evidence/   test logs and frame captures the documents cite
+└── builds/                 exports (ignored by Git)
 ```
 
-Empty directories contain a `.gitkeep` marker, omitted from the tree. Remove a
-marker when its directory contains real tracked files.
-
-| Directory | Purpose |
-| --- | --- |
-| `docs/` | Verified story and design Markdown documents, conversion provenance, and development guidance. Word originals stay outside the repository. |
-| `game/` | The Godot project root; `res://` points here. Only runtime content and required editor tooling belong here. |
-| `game/app/` | First-drive entry scene; connects world, vehicle, driver, route, UI, and audio lifetimes. |
-| `game/features/characters/` | Each character's scenes, scripts, configuration, and exclusive assets together. |
-| `game/features/vehicles/` | Each vehicle's scenes, scripts, configuration, and exclusive assets together. |
-| `game/features/environments/` | Environment scenes, world assembly, and local props; add areas only as the design requires. |
-| `game/features/missions/` | Authored mission content organized per mission, following the design documents. |
-| `game/features/systems/` | Cross-feature gameplay rules, organized per implemented system. |
-| `game/features/ui/` | Screens and widgets, with their scripts and exclusive visual resources. |
-| `game/features/audio/` | Audio playback and mixing features, plus project-wide sound content. |
-| `game/features/cinematics/` | Cinematic sequences, timing, and sequence-specific resources. |
-| `game/shared/assets/` | Runtime art, materials, shaders, and other assets genuinely reused by multiple features. |
-| `game/shared/components/` | Small reusable behaviors and resources with multiple concrete consumers. |
-| `source_assets/` | Editable Blender files, layered artwork, and audio sessions or recordings; outside Godot's import tree. |
-| `tools/` | Standalone development utilities and the first-drive regression checks, outside runtime imports. |
-| `builds/` | Generated exports and packages, ignored by Git except for the directory marker. |
+Each feature keeps its scenes, scripts, resources and exclusive assets together
+(`docs/ARCHITECTURE.md`). Every file under `game/` is named for what it holds, in lowercase
+`snake_case`; `tools/tests/check_names.py` checks the names (`docs/DEVELOPMENT.md`, Naming).
+Earlier assignments' write-ups and evidence that the documents no longer cite live in their git
+tags (`a5` to `a9`).
 
 ## Documentation map
 
@@ -418,7 +387,9 @@ marker when its directory contains real tracked files.
 - [VISUALS.md](docs/VISUALS.md): first art pass, code explanation, sources, and review limits.
 - [VALIDATION.md](docs/VALIDATION.md): measured checks, resolved findings, and remaining review.
 - [PLAYTEST.md](docs/PLAYTEST.md): phase gates, launch steps, controls, and author review checklist.
-- [fractional.md](fractional.md): dated requests, approvals, decisions, and work history.
+- [DEVELOPMENT_LOG.md](docs/DEVELOPMENT_LOG.md): dated requests, approvals, decisions, and work history.
+- [ROADMAP.md](docs/ROADMAP.md): the plan to finish the final project.
+- [TUNING.md](docs/TUNING.md): Assignment 6's effect tuning record.
 - [AGENTS.md](AGENTS.md): permanent instructions for Codex across the repository.
 
 ## Development setup

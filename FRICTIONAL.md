@@ -36,14 +36,14 @@ something new.
 - At the author's request it initialized Git with a repo-only identity and made
   three commits:
   - `e81ec92`: the project as found;
-  - `7385eb8`: the game-change note in `fractional.md`;
+  - `7385eb8`: the game-change note in `docs/DEVELOPMENT_LOG.md`;
   - `2b6b251`: the course wrapper `scripts/run-test.sh`, adapted for `game/`,
     with the baseline logs.
 - Baseline at 60 fps through the wrapper: regression 64/64, integration 29/29.
 - Claude suggested candidate effects (impact flash, night illumination, brake
   lamps) and textured objects. The author's choice is recorded in
   `CHANGE-BRIEF.md`.
-- Claude created empty skeletons for `CHANGE-BRIEF.md`, `LANGUAGE-NOTES.md`,
+- Claude created empty skeletons for `CHANGE-BRIEF.md`, `docs/LANGUAGE_NOTES.md`,
   `FRICTIONAL.md`, `TEST-REPORT.md`, `SOURCES.md` and `SUBMISSION.md`: headings
   and copied questions only.
 - Correction recorded 2026-10-29: the line above said no shader content
@@ -136,7 +136,7 @@ what to keep and change.
 - **Trace:** candidate effects in the setup entry above;
   final choices in `CHANGE-BRIEF.md` §1; `night_amount` default in the agent
   log above; fog shader rewrite `3bac73e`; revised Q2 and Q7 in
-  `LANGUAGE-NOTES.md` (`e72e9d9`).
+  `docs/LANGUAGE_NOTES.md` (`e72e9d9`).
 
 ## 2026-10-29 — My own notes on testing
 
@@ -293,7 +293,7 @@ the driver's window went down with the fog.
 - **Trace:**
   - `8c3e636` to `1dfe865`, and the commits after it;
   - `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #142–#171;
-  - `TUNING.md`, `HANDOFF.md`.
+  - `docs/TUNING.md`, `HANDOFF.md`.
 
 ## 2026-11-07 — My own notes (added 2026-11-08)
 
@@ -304,7 +304,7 @@ AI-assisted wording based on the recorded work, added at the author's request.
 - **Checked or changed in response:** I asked Claude to fix those problems, then played the revised game and accepted all four effects.
 - **Learned / still unresolved:** The work showed that passing automated tests does not guarantee visible effects; exhaust remains over its GPU budget, and detailed visual checks are not individually documented.
 - **Human vs AI:** I chose the effects and approved their appearance; AI helped with implementation, tuning, testing, and the process-shader conversion and notes.
-- **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #160, #164–#171; `TUNING.md`; `TEST-REPORT.md`; this conversation's approval to add these notes.
+- **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #160, #164–#171; `docs/TUNING.md`; `TEST-REPORT.md`; this conversation's approval to add these notes.
 
 ## Assignment 7
 
@@ -344,7 +344,7 @@ AI-assisted wording based on the recorded work, added at the author's request.
     the letterbox.
   - Tests: read-back 9/9, state 3/3 (the wrists within 0.021 m of the rim), PIN4 3/3.
 - **Step 7 (#405-#406).**
-  - Strip r0 and Claude Code's reading (`TUNING.md`): §9's frames run two early; the cut came
+  - Strip r0 and Claude Code's reading (`docs/TUNING.md`): §9's frames run two early; the cut came
     before Ethan lifted a foot; the door runs one frame behind.
   - With the author away (#406), Claude Code made r1 itself: the cut moved from 53 to 62. It wrote
     the prediction first, captured r1 and compared it (five of six seen), then re-pinned PIN2.
@@ -354,7 +354,7 @@ AI-assisted wording based on the recorded work, added at the author's request.
   - the human checks;
   - the CLAUDE.md corrections;
   - their own notes below.
-- **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #362-#406; `TUNING.md`; `TEST-REPORT.md`;
+- **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #362-#406; `docs/TUNING.md`; `TEST-REPORT.md`;
   commits from the brief to `516c7f2`.
 
 ## 2026-11-22 — My own notes
