@@ -170,6 +170,7 @@ func _build(size: Vector2i) -> void:
 	_layer.add_child(holder)
 	_viewport = SubViewport.new()
 	_viewport.own_world_3d = true
+	_viewport.audio_listener_enable_3d = true
 	_viewport.size = size
 	_viewport.msaa_3d = Viewport.MSAA_2X
 	holder.add_child(_viewport)

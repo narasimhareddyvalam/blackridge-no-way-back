@@ -23,6 +23,7 @@ const GRAVEL = preload("res://features/environments/industrial_loop/polyhaven/te
 const GRASS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "leafy_grass/leafy_grass_diff_1k.jpg")
 const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+const RoadLife = preload("road/road_life.gd")
 const OBJECTIVE := "THE DRIVE LILY WAS PROMISED"
 const HINT := "W  Drive     A D  Steer     S  Brake     B  View"
 ## The van, as the game's van is built (`van_presentation.gd`): its models' place in it, the
@@ -60,12 +61,16 @@ const LAST_POLE := 50.0
 const WIRE_HIGH := 5.85
 const WIRE_SAG := 0.8
 const DASH := Vector2(3.0, 12.0)
+## How far the drive's cameras see: the hills along the horizon (`road/road_life.gd`).
+const SEEN_TO := 2500.0
 const SHOULDER := 1.5
 
 ## Driving (until its end), then done.
 var driving := false
 var done := false
 var van: Node3D
+## The road's farms, fields, signs, hills and traffic (`road/road_life.gd`; C81).
+var life: RoadLife
 var road_z := 0.0
 var _speed := 0.0
 var _steer := 0.0
@@ -108,6 +113,10 @@ class Seated extends SkeletonModifier3D:
 func begin(start: Transform3D, street_z: float, layer: CanvasLayer, trees: Array) -> void:
 	road_z = street_z
 	_layer = layer
+	life = RoadLife.new()
+	life.name = "Life"
+	add_child(life)
+	life.build(road_z, ROAD_FROM, ROAD_END)
 	_open_road(trees)
 	_build_van(start)
 	_overlay()
@@ -135,6 +144,7 @@ func _process(delta: float) -> void:
 			_finish()
 		return
 	_drive(delta)
+	life.step(delta, van)
 	_follow(delta)
 	if Input.is_action_just_pressed("switch_view"):
 		_switch_view()
@@ -164,6 +174,8 @@ func _drive(delta: float) -> void:
 	_yaw += _speed / WHEELBASE * tan(_steer) * delta
 	_yaw = clampf(_yaw, -PI / 2.0 - TURN_LIMIT, -PI / 2.0 + TURN_LIMIT)
 	var ahead := Vector3(-sin(_yaw), 0.0, -cos(_yaw))
+	if _speed > 0.0 and life.blocks(van.position + ahead * _speed * delta, ahead):
+		_speed = 0.0
 	van.position += ahead * _speed * delta
 	var off := van.position.z - road_z
 	if absf(off) > EDGE:
@@ -226,7 +238,8 @@ func _build_van(start: Transform3D) -> void:
 	_seat(body, LILY.instantiate() as Node3D, "Bip01 Head", LILY_HEAD, "Idle", true)
 	_chase = Camera3D.new()
 	_chase.fov = 62.0
-	_chase.far = 900.0
+	_chase.far = SEEN_TO
+	_chase.doppler_tracking = Camera3D.DOPPLER_TRACKING_IDLE_STEP
 	add_child(_chase)
 	_chase.global_position = van.global_position + van.global_basis.z * 7.2 + Vector3.UP * 2.7
 	_chase.look_at(van.global_position - van.global_basis.z * 4.0 + Vector3.UP, Vector3.UP)
@@ -234,7 +247,8 @@ func _build_van(start: Transform3D) -> void:
 	_cockpit = Camera3D.new()
 	_cockpit.fov = 70.0
 	_cockpit.near = 0.05
-	_cockpit.far = 900.0
+	_cockpit.far = SEEN_TO
+	_cockpit.doppler_tracking = Camera3D.DOPPLER_TRACKING_IDLE_STEP
 	body.add_child(_cockpit)
 	_cockpit.position = EYE
 
@@ -309,10 +323,12 @@ func _fence_wire() -> void:
 	many.transform_format = MultiMesh.TRANSFORM_3D
 	many.mesh = post
 	var spots: Array[Vector3] = []
+	var gates := life.gates()
 	for side: float in [-1.0, 1.0]:
 		var x := ROAD_FROM + 10.0
 		while x < ROAD_END + 30.0:
-			spots.append(Vector3(x, 0.65, road_z + side * 11.0))
+			if not _in_gate(x, gates[side]):
+				spots.append(Vector3(x, 0.65, road_z + side * 11.0))
 			x += 3.0
 	many.instance_count = spots.size()
 	for index in range(spots.size()):
@@ -324,9 +340,23 @@ func _fence_wire() -> void:
 	var wire := StandardMaterial3D.new()
 	wire.albedo_color = Color(0.25, 0.25, 0.25)
 	for side: float in [-1.0, 1.0]:
-		for height: float in [0.5, 0.85, 1.2]:
-			_slab(Vector3((ROAD_FROM + 10.0 + ROAD_END + 30.0) / 2.0, height, road_z + side
-				* 11.0), Vector3(ROAD_END + 20.0 - ROAD_FROM, 0.008, 0.008), wire)
+		var runs: Array[Vector2] = []
+		var start := ROAD_FROM + 10.0
+		for gap: Vector2 in gates[side]:
+			runs.append(Vector2(start, gap.x))
+			start = gap.y
+		runs.append(Vector2(start, ROAD_END + 30.0))
+		for run: Vector2 in runs:
+			for height: float in [0.5, 0.85, 1.2]:
+				_slab(Vector3((run.x + run.y) / 2.0, height, road_z + side * 11.0),
+					Vector3(run.y - run.x, 0.008, 0.008), wire)
+
+
+static func _in_gate(x: float, gaps: Array) -> bool:
+	for gap: Vector2 in gaps:
+		if x > gap.x - 0.3 and x < gap.y + 0.3:
+			return true
+	return false
 
 
 ## The power line going on from the houses' last pole, its three wires slung between the poles.
@@ -370,7 +400,7 @@ func _wire(from: Vector3, to: Vector3, wire: Material) -> void:
 
 ## Stands of trees along the open road, both sides, never nearer than 14 m (past its fences),
 ## thicker near the houses, seeded so the road is the same each time; the epilogue's own kinds,
-## their far versions past 40 m.
+## their far versions past 40 m; none on the farms or the fields.
 func _stands(trees: Array) -> void:
 	var random := RandomNumberGenerator.new()
 	random.seed = 6150
@@ -381,13 +411,51 @@ func _stands(trees: Array) -> void:
 			if random.randf() < thin:
 				continue
 			var off := random.randf_range(14.0, 70.0)
-			var tree := (trees[random.randi() % trees.size()] as PackedScene).instantiate()
+			var spot := Vector2(x, road_z + side * off)
+			var kind := random.randi() % trees.size()
+			var jitter := random.randf_range(-6.0, 6.0)
+			var turn := random.randf() * TAU
+			if _kept_clear(Vector2(spot.x + jitter, spot.y)):
+				continue
+			var tree := (trees[kind] as PackedScene).instantiate()
 			add_child(tree)
 			_keep_one(tree as Node3D, off > 40.0)
-			(tree as Node3D).position = Vector3(x + random.randf_range(-6.0, 6.0), 0.0,
-				road_z + side * off)
-			(tree as Node3D).rotation.y = random.randf() * TAU
+			(tree as Node3D).position = Vector3(x + jitter, 0.0, road_z + side * off)
+			(tree as Node3D).rotation.y = turn
 		x += random.randf_range(9.0, 18.0)
+	_far_stands(trees)
+
+
+## Tree lines across the valley beyond the stands, between the fields and farms, their far
+## versions in clumps of a few, seeded as the stands are.
+func _far_stands(trees: Array) -> void:
+	var random := RandomNumberGenerator.new()
+	random.seed = 7341
+	var x := 0.0
+	while x < ROAD_END + 700.0:
+		for side: float in [-1.0, 1.0]:
+			var off := random.randf_range(110.0, 520.0)
+			for clump in range(random.randi_range(3, 6)):
+				var spot := Vector2(x + random.randf_range(-14.0, 14.0), road_z + side * (off
+					+ random.randf_range(-10.0, 10.0)))
+				var kind := random.randi() % trees.size()
+				var turn := random.randf() * TAU
+				if _kept_clear(spot):
+					continue
+				var tree := (trees[kind] as PackedScene).instantiate() as Node3D
+				add_child(tree)
+				_keep_one(tree, true)
+				tree.position = Vector3(spot.x, 0.0, spot.y)
+				tree.rotation.y = turn
+		x += random.randf_range(45.0, 90.0)
+
+
+## Whether a tree at `spot` (x, z) would stand on a farm or a field (`road/road_life.gd`).
+func _kept_clear(spot: Vector2) -> bool:
+	for area: Rect2 in life.kept_clear():
+		if area.has_point(spot):
+			return true
+	return false
 
 
 ## A tree file holds a far stand-in and, for some kinds, several trees side by side: one tree kept,

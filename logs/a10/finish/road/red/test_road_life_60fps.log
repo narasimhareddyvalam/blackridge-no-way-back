@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: L1: the road has its life (`epilogue_drive.gd`'s `life`): none
+ROAD LIFE RESULT: 0/1 passed; 1 failed

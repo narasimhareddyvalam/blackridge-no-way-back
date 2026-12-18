@@ -12,6 +12,18 @@
   the house (not in `game/shaders/`, which holds the author's own); `../house/house_look.gd` puts
   them on a built house.
 
+## The farms along the drive (C81, C82)
+
+- `farm/barn.glb` and `farm/silo.glb`: built for this game by Claude Code for the author,
+  2026-12-17, at the author's word ("add props more props, i want realistic things. create props
+  if you want to add in blender"): made in Blender by `tools/art/build_farm.py`; nothing in them was
+  downloaded. A dairy barn (upright boards, gambrel roof of standing-seam metal, a sliding door with
+  its cross-brace, a hayloft door, a cupola and weathervane) and a concrete stave silo with its
+  hoops, dome and chute. `../road/crop_rows.gdshader` and `../road/forested_hills.gdshader` were
+  written for the game by Claude Code for the author; `../road/road_life.gd` sets the farms, the
+  fields, the signs, the hills and the traffic along the road. The farmhouses are the family's
+  house built again in farm paint; the traffic is the game's own vehicles.
+
 ## No longer used
 
 - `house/family_house.glb` (with its textures beside it) is kept in the repository but no longer
