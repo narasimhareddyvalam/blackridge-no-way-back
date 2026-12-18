@@ -1,8 +1,57 @@
 # TEST-REPORT
 
-Assignment 9 comes first. Assignment 7's report follows with its text unchanged (its graded copy
-is at tag `a7`), then Assignment 6's (tag `a6`), Assignment 5's (tag `a5`), and the final
-project's saving checks.
+The final project (Assignment 10) comes first. Assignment 9's report follows, then Assignment 7's
+with its text unchanged (its graded copy is at tag `a7`), Assignment 6's (tag `a6`), Assignment
+5's (tag `a5`), and the final project's saving checks of 2026-11-03.
+
+# Final project (Assignment 10) — from brief to export (2026-12-18)
+
+**Revision:** the game's code at `d522923` (the guards' audit fix), then the HUD's rifle card at
+`cb45726` and `scripts/run-all-tests.sh` at its own commit; tag `a10` will name the submitted
+commit. **Godot:** 4.7.2.stable.official.ed1daf0bf. **Renderer:** the game, Forward+ on Metal
+with MetalFX temporal upscaling (`game/project.godot`; unchanged since the switch of 2026-10-30,
+C12); `teach/`, GL Compatibility. **Machine:** MacBook Air M4, 16 GB, macOS 26. **Every suite:**
+`scripts/run-all-tests.sh` (README.md, Tests), Godot headless at 60 fixed frames a second, the
+frame-counted mode every suite uses; the night-dimming test also at 30 and 144.
+
+A passing check shows the build reproduces and its rules hold for the cases tested. It does not
+show the game is fun, that the export runs on another Mac, or that a screen reader can use it.
+
+| Check | Result | Evidence |
+| :-- | :-- | :-- |
+| Clean clone | A sparse clone of `04ac2d7` from Git (`game/`, `scripts/`, `tools/`, `teach/`; the evidence folders left out only for disk space) imported each project from nothing, exit 0, no script errors; `git status --short` then showed only two `.uid` files Godot created for tonight's new tests, committed in `7e27dac` (Phase 1's prediction P7); a 120-frame main-scene run exit 0; then `scripts/run-all-tests.sh --workers 3`: 176 of 176 suites exit 0, 3,213 of 3,213 checks, no `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource` line, the art, names (2,662 files) and sound-loop checks passing; "ALL CHECKS: 0 not as they should be". A full clone of tag `a10` is still to run once it is tagged (about 15 GB) | `logs/a10/clean_clone/` |
+| Teaching package | In the clean clone, each of Assignment 9's four exercise checks passes on `teach/solution` (exit 0) and fails on `teach/starter` on assertions only, never a script error: `check_tree` 3 failed assertions, `check_meter` 4, `check_walk` 1, `check_priority` 1 | `logs/a10/clean_clone/SUMMARY.txt` |
+| Renderer | Forward+ on Metal, unchanged since 2026-10-30 (C12), when every earlier suite and look check was rerun after the switch (`a5`'s record); the export ships the same renderer | `game/project.godot`, `docs/DESIGN_DECISIONS.md` C12 |
+| The game-AI element in the finished game | Assignment 9's tests, repeated in four full runs tonight at 60 fixed frames a second (`logs/a10/naming/suites`, `naming/final`, `sounds/suites`, `clean_clone`): `test_ai_stealth` 9/9, `test_ai_meter` 8/8, `test_ai_structure` 6/6, `test_ai_combat` 5/5, `test_ai_priority`, `test_ai_pins`, `test_ai_determinism`, `test_escape` 12/12, `test_takedown` 4/4, every run | `logs/a10/naming/final/SUMMARY.txt` |
+| My own audit | `game/tests/audit_guard_search.gd`: from two points on the patrol guards' rounds in Mission 2 they see spots over the warehouse's lower part; in all 5 searches the guard walked through the building, his body inside it for 634 ticks (10.6 s) in all. Rule R8 revised; after the fix the same 5 searches spend 0 ticks inside anything, and `test_guard_search_clearance` pins it (RED 2/3, then 3/3) | `logs/a10/audit/`, `audit/red`, `audit/green`, `audit/after_fix` |
+| HUMAN CHECK: play against it | Pending: the author's own play (stand at the edge of a guard's sight, hide behind cover, reappear while he searches) | (the author's) |
+| Persistence | `test_save_rules`: round trip, missing, corrupt, newer-version and unwritable files, the version read first, a newer file never overwritten, a temporary file renamed over the old; `test_session_reload`, `test_quit_mid_cutscene`. Every test runs with `HOME` at a scratch folder and `scripts/run-test.sh` fails if the real save folder changes (verified on macOS, Assignment 10's run of 2026-11-03); tonight's export run left the real save files unchanged too | `logs/a10/naming/final/` |
+| HUMAN CHECK: quit, relaunch, confirm | Pending: the author | (the author's) |
+| The whole game | The playthrough bot (`game/tests/playthrough.gd`, scripted input, labelled: not a playtest) plays the four missions and the ending to the title screen, 511 lines, no script errors | `logs/a10/naming/playthrough/` |
+| Menu | `test_menus` 20/20: start, play, pause and quit by keyboard alone, focus set when the title shows, every control a player can reach named for a screen reader (at least 18); `test_mouse_menus` 5/5 by mouse. No screen reader was tried (optional) | `logs/a10/naming/final/` |
+| Export | Pack listing: 2,200 files (1.07 GB unpacked, 772.6 MB zipped), none from `tests/`, `experiments/`, `previews/` or the benchmark scene, no Markdown, Python, Blender or credentials. Release export: the first attempt failed (my run pointed `HOME` at the test scratch folder, where Godot looked for the templates); with the installed 4.7.2 templates it built `Blackridge.zip`, 832.8 MB, SHA-256 `fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a`: a universal (arm64 and x86_64) app, ad-hoc signed, not notarized. The exported app, run headless with a scratch `HOME`, played 600 frames and quit, exit 0, no script errors | `logs/a10/export/` (`RUN.txt`, `pack_listing.txt`, `export_release_2.log`, `exported_app_headless_run.log`) |
+| HUMAN CHECK: play the exported build | Pending: the author, launching `Blackridge- No Way Back.app` from the zip | (the author's) |
+| Frame budget | Within budget on the CPU; the guards cost about twice what they did at `a9` (0.040 to 0.092 ms per man per frame, budget 0.1 ms); the effects still cost nothing measurable, the game itself 2.8 ms a frame headless | `PERFORMANCE.md` (2026-12-18), `logs/a10/cost/` |
+| Pitch ledger | Below | `git show a8:pitch/PROJECT-BRIEF.md` |
+| Human playtest | Pending: the author's own full session; no other players' words are recorded | (the author's) |
+
+## Inspect and revise: observations that changed the game
+
+| Observed | Changed | Evidence |
+| :-- | :-- | :-- |
+| The audit's measurement: patrol guards walking through the warehouse when they search | R8 revised: a guard walks only as far as his body can go | `604f100`, `d522923` |
+| The HUD's weapon card drew a pistol while Ethan aims an M16 | The card draws the rifle | `8c31261`, `cb45726` |
+| The first ElevenLabs horn was two honks with a gap; the steady loops sagged up to 36 dB where they wrap | The horn asked again; loops cut from each clip's steady middle, joined in step | `56885e7`, `374b3ee` |
+| The name check: 1,398 vendor-named files and clips | Every file named for what it holds | `1881794` to `ca84874` |
+
+## Pitch ledger (Assignment 8's "will exist")
+
+| Will exist (the pitch, `a8`) | Status | Evidence or reason |
+| :-- | :-- | :-- |
+| A current macOS export, measured on power and battery | **Changed** | Exported and run (above); its CPU cost measured headless (PERFORMANCE.md). Its frame rate on power and on battery, windowed, is not measured yet; the author's FRICTIONAL.md entry records why |
+| The author's own play of Missions 2 and 3, and its fixes; story improvements | **Changed** | The story was reworked into four missions (C71 to C83; GDD.md, "Changes since October 19"); the author's own play is the pending human playtest above |
+| A test report for all three missions that a stranger can rerun | **Delivered**, for four missions | This section, `scripts/run-all-tests.sh` (one command), the clean-clone check |
+| Voices for the story scenes | **Dropped** | The game ships subtitles, as the October design said ("voice-free subtitles"); voices would need the author's casting and an ElevenLabs key with Text to Speech access |
 
 # Assignment 9 — Teach one game-AI technique: a guard's behaviour tree (2026-12-12)
 
