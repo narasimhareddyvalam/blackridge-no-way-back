@@ -47,7 +47,8 @@ const HELP_WIDTH := 430.0
 const HELP_FADE := 0.25
 const HELP_WORDS := 19
 const HELP_KEYS := 16
-## The pistol's card at the upper right (C83), and his health along the map's foot, GTA's green.
+## The rifle's card at the upper right (C83; his gun is an M16 since C68), and his health along
+## the map's foot, GTA's green.
 const CARD_TOP := 26.0
 const HEALTH_GAP := 6.0
 const HEALTH_HIGH := 6.0
@@ -88,7 +89,7 @@ var _subtitle_layer: CanvasLayer
 ## Armed on foot (Mission 3's step 6): rounds in the magazine and spare, health, the crosshair,
 ## and a brief red wash over the screen when he is hit.
 var _combat: PanelContainer
-var _pistol: Control
+var _rifle: Control
 var _help_box: PanelContainer
 var _help_flow: HFlowContainer
 var _help_text := ""
@@ -699,11 +700,11 @@ func _build_combat(root: Control) -> void:
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 14)
 	_combat.add_child(row)
-	_pistol = PistolShape.new()
-	_pistol.name = "PistolShape"
-	_pistol.custom_minimum_size = Vector2(64.0, 36.0)
-	_pistol.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(_pistol)
+	_rifle = RifleShape.new()
+	_rifle.name = "RifleShape"
+	_rifle.custom_minimum_size = Vector2(96.0, 32.0)
+	_rifle.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(_rifle)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", -6)
@@ -810,7 +811,7 @@ func meters() -> Vector3:
 	return _meter_values if _meters.visible else Vector3(-1.0, -1.0, -1.0)
 
 
-## His pistol and health while he is armed on foot; the crosshair while he aims; a red wash
+## His rifle and health while he is armed on foot; the crosshair while he aims; a red wash
 ## over the screen a moment each time his health falls.
 func show_combat(magazine: int, reserve: int, health: float, aiming: bool,
 		reloading: bool) -> void:
@@ -1011,28 +1012,32 @@ func _keycap(key: String, font_size: int) -> PanelContainer:
 	return cap
 
 
-## The pistol's shape on its card (C83): a semi-automatic pistol in profile, muzzle to the right,
-## drawn to its box.
-class PistolShape extends Control:
-	const SLIDE := [Vector2(5, 7), Vector2(60, 7), Vector2(60, 16), Vector2(5, 16)]
-	const GRIP := [Vector2(7, 16), Vector2(23, 16), Vector2(20, 23), Vector2(17, 34),
-		Vector2(6, 34), Vector2(10, 23)]
-	const GUARD := [Vector2(23, 16), Vector2(23, 23), Vector2(31, 23), Vector2(34, 16)]
-	const SIGHTS := [[Vector2(7, 4), Vector2(11, 4), Vector2(11, 7), Vector2(7, 7)],
-		[Vector2(55, 4), Vector2(58, 4), Vector2(58, 7), Vector2(55, 7)]]
+## The rifle's shape on its card (C83): an M16 in profile, muzzle to the right, drawn to its
+## 96 by 32 box (his gun since C68).
+class RifleShape extends Control:
+	const STOCK := [Vector2(0, 9), Vector2(27, 8), Vector2(27, 16), Vector2(5, 19), Vector2(0, 21)]
+	const RECEIVER := [Vector2(27, 7), Vector2(50, 7), Vector2(50, 17), Vector2(27, 17)]
+	const HANDLE := [Vector2(31, 3), Vector2(47, 3), Vector2(47, 7), Vector2(44, 7), Vector2(44, 5),
+		Vector2(34, 5), Vector2(34, 7), Vector2(31, 7)]
+	const GRIP := [Vector2(29, 17), Vector2(34, 17), Vector2(32, 28), Vector2(26, 28)]
+	const MAGAZINE := [Vector2(38, 17), Vector2(45, 17), Vector2(48, 30), Vector2(41, 31)]
+	const HANDGUARD := [Vector2(50, 8), Vector2(73, 9), Vector2(73, 15), Vector2(50, 16)]
+	const BARREL := [Vector2(73, 11), Vector2(96, 11), Vector2(96, 13), Vector2(73, 13)]
+	const SIGHT := [Vector2(83, 6), Vector2(85, 6), Vector2(86, 11), Vector2(82, 11)]
 
 	func _draw() -> void:
-		var scale := size / Vector2(64.0, 36.0)
+		var scale := size / Vector2(96.0, 32.0)
 		var steel := Color(0.9, 0.9, 0.88)
-		for part: Array in [SLIDE, GRIP] + SIGHTS:
+		for part: Array in [STOCK, RECEIVER, HANDLE, GRIP, MAGAZINE, HANDGUARD, BARREL, SIGHT]:
 			var points := PackedVector2Array()
 			for point: Vector2 in part:
 				points.append(point * scale)
 			draw_colored_polygon(points, steel)
-		var guard := PackedVector2Array()
-		for point: Vector2 in GUARD:
-			guard.append(point * scale)
-		draw_polyline(guard, steel, 2.0 * scale.y, true)
-		draw_line(Vector2(26, 16) * scale, Vector2(27, 21) * scale, steel, 1.5 * scale.y, true)
-		draw_line(Vector2(8, 11.5) * scale, Vector2(56, 11.5) * scale, Color(0.45, 0.46, 0.46),
-			1.0, true)
+		var guard := PackedVector2Array([Vector2(34, 17) * scale, Vector2(34, 21) * scale,
+			Vector2(39, 21) * scale])
+		draw_polyline(guard, steel, 1.5 * scale.y, true)
+		var dark := Color(0.45, 0.46, 0.46)
+		for rib in range(4):
+			var x := 54.0 + rib * 5.0
+			draw_line(Vector2(x, 9.5) * scale, Vector2(x, 14.5) * scale, dark, 1.0, true)
+		draw_line(Vector2(29, 12) * scale, Vector2(49, 12) * scale, dark, 1.0, true)
