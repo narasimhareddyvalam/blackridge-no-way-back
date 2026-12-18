@@ -12,9 +12,12 @@
   <img src="captures/tail_lamps/3_braking_now.png" width="32%" alt="The van braking in the rain" />
 </p>
 
-## The game
+## Overview
 
-After a fatal night-time accident he believes nobody witnessed, delivery driver **Ethan Cole** is drawn into increasingly dangerous freight jobs in the rain-worn town of Blackridge. He slowly finds out that his sister Maya has been steering him toward a crime boss who is holding her young daughter hostage.
+After a fatal night-time accident he believes nobody witnessed, delivery driver **Ethan Cole** is
+drawn into increasingly dangerous freight jobs in the rain-worn town of Blackridge. He slowly finds
+out that his sister Maya has been steering him toward a crime boss who is holding her young
+daughter hostage.
 
 | Mission | What you do |
 |---|---|
@@ -23,54 +26,180 @@ After a fatal night-time accident he believes nobody witnessed, delivery driver 
 | **3 · Dead Freight** | Sent into a trap, Ethan fights back with a gun for the first time and learns Maya set him up |
 | **4 · Last Run** | Ethan forgives Maya, and together they get Lily back the night Adrian tries to fly her out |
 
-Story cutscenes, an epilogue and a final stinger tie the missions together.
+Story cutscenes, an epilogue and a final stinger tie the missions together. The design is in
+[GDD.md](GDD.md), every feature labelled proposed, implemented, tested or human decision pending.
+
+**Engine:** Godot 4.7.2 stable (standard, GDScript). **Renderer:** Forward+ on Metal, with MetalFX
+temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
 
 ## Highlights
 
 **Game AI**
-- A **behaviour tree written from scratch** in GDScript (Selector, Sequence, Condition, Action, Wait), fed by a **suspicion meter**
-- Patrol guards notice, investigate and return to patrol, with sight and hearing. Armed guards alert, chase and attack.
-- **Press F3** in Missions 2 or 3 to see each guard's active branch, node results, suspicion meter and sight cone
-- About **0.03 ms per guard per frame**, against a 0.1 ms budget
+- A **behaviour tree written from scratch** in GDScript (Selector, Sequence, Condition, Action,
+  Wait), fed by a **suspicion meter**, deciding for every guard in the game.
+- Patrol guards notice, investigate and return to patrol, with sight and hearing; armed men alert,
+  chase and attack. **Press F3** in Missions 2 to 4 to see each guard's branch, meter and sight.
+- An audit of the guards in the finished game found them walking through the warehouse when they
+  searched; they now stop short of anything solid (`game/tests/audit_guard_search.gd`).
+- Within its budget of 0.1 ms per guard per frame (0.04 to 0.09 ms on the final build,
+  [PERFORMANCE.md](PERFORMANCE.md)).
 
-**Graphics and effects**
-- Forward+ renderer with MetalFX upscaling on Apple Silicon
-- Hand-written shaders: night dashboard dimming and a textured foggy windshield
-- GPU particles: wiper spray, roof water spill, rain in lamp light and exhaust vapour
-- Low-beam headlights on wet roads, wipers clearing windshield rain, a dense pine forest
+**Graphics, effects and sound**
+- Hand-written shaders (a night dashboard's dimming, a foggy windshield) and shaders written for
+  the house, fields and hills.
+- GPU particles: wiper spray, roof water spill, rain in lamp light, exhaust vapour.
+- Rain on the glass, wet roads, headlights, a forest, a harbour, an airfield and a family home.
+- Sounds generated with ElevenLabs; rain muffled in the cab and open on foot.
 
-**Driving and characters**
-- A drivable van with a full cockpit: gauges, indicators, wipers, windows, horn and lights
-- Third-person movement on foot, getting in and out of the van, and an aim, shoot and reload encounter
-- Mixamo animations, including entering the van and reloading a rifle
+**Play**
+- A drivable van with a working cockpit; third person on foot and at the wheel, the cockpit on B.
+- Stealth past patrol guards, fights with a rifle, takedowns from behind, a GPS route on the map.
 
 **Engineering**
-- **2,800+ automated headless checks** ([TEST-REPORT.md](TEST-REPORT.md)), with frame-time tracking ([PERFORMANCE.md](PERFORMANCE.md))
-- Full game design and story documents, a design decision log and a dated development record
-- Each course milestone is tagged (`a5`, `a6`, `a7`, `a8`, `a9`)
-- Built with Claude Code as an AI pair programmer, with the author deciding design and behaviour ([SOURCES.md](SOURCES.md))
+- **3,210 automated headless checks in 176 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
+- Checkpoint saving under rules written before any code; a macOS export that builds and runs.
+- Each course milestone is tagged (`a5` to `a9`, then `a10`).
 
-## Play it
+## Getting started
 
-1. Install **[Godot 4.7.2 stable](https://godotengine.org/download)** (the standard edition; .NET isn't needed)
-2. In Godot's Project Manager, choose **Import** and select `game/project.godot`
-3. Press **F5**. The opening menu lists all controls.
+You need **[Godot 4.7.2 stable](https://godotengine.org/download)** (the standard edition; .NET is
+not needed) on macOS. To export, you also need its 4.7.2 export templates (Editor → Manage Export
+Templates). From the repository root, import each project once before the first run:
 
-Or from a terminal on macOS:
+```sh
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path game --import
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path teach/solution --import
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path teach/starter --import
+```
+
+The import writes Godot's cache in each project's `.godot/` folder, which Git ignores.
+
+## How to run
+
+In Godot's Project Manager, choose **Import**, select `game/project.godot`, then press **F5**. Or
+from a terminal, at the repository root:
 
 ```sh
 /Applications/Godot.app/Contents/MacOS/Godot --path game
 ```
 
-**Main controls:** W / S accelerate and brake · A / D steer · E get in or out · L headlights · V wipers · mouse to look · Esc pause · F3 guards' debug view
+The front menu starts a new game or continues from the last checkpoint. Settings → Controls lists
+every control. The exported build is linked under [Demo films and the build](#demo-films-and-the-build).
 
-**Run the tests** from the repository root, for example:
+## Controls
+
+| Where | Action | Key |
+| --- | --- | --- |
+| Driving | Accelerate, brake and reverse, steer | W, S, A, D |
+| Driving | Forward or reverse when stopped; handbrake | Q; Space |
+| Driving | Headlights low, high, off; wipers; horn | L; V; H |
+| Driving | Indicators left and right; hazards | Z, C; X |
+| Driving | Windows; cab light; centre the view | J, K; I; F |
+| Driving | Recover the van when stuck | R |
+| Both | Switch view: third person or cockpit | B |
+| Both | Get in or out, open, take, use | E |
+| Phone | Answer a call | T |
+| On foot | Move, look, sprint, crouch | W A S D, mouse, Shift, C |
+| Combat | Aim, fire, reload | right mouse, left mouse, R |
+| Any time | Pause menu; the guards' debug view | Esc; F3 |
+
+Every menu works by keyboard alone (focus is set when it opens) and by mouse.
+
+## Tests
+
+Every check runs headless. `scripts/run-test.sh <test>.gd <fps>` runs one test at that many fixed
+frames a second: **60** is the time mode of every suite (frame-counted); the night-dimming test
+also runs at 30 and 144. A run fails on any `SCRIPT ERROR`, `SHADER ERROR` or
+`Failed loading resource`, and on any change to the player's real save folder (each test runs with
+`HOME` at a scratch folder).
 
 ```sh
+# every documented check: the 176 suites, the tools checks, Assignment 9's teaching checks
+scripts/run-all-tests.sh --workers 3
+# one suite, for example the guards
 scripts/run-test.sh test_ai_stealth.gd 60
+# the tools checks: the van's art, every file's name, the sound loops
+python3 tools/tests/check_first_drive_art.py
+python3 tools/tests/check_names.py
+python3 tools/tests/check_sound_loops.py
+# Assignment 9's exercises: each passes on the solution and fails on an assertion on the starter
+GODOT_PROJECT=teach/solution scripts/run-test.sh check_tree.gd 60
+GODOT_PROJECT=teach/starter scripts/run-test.sh check_tree.gd 60
+# the guards' audit, the frame budget, and the scripted playthrough (not a playtest)
+scripts/run-test.sh audit_guard_search.gd 60 900
+bash logs/a10/cost/run_cost.sh
+scripts/run-test.sh playthrough.gd 60 1500
 ```
 
-Developed and measured on a MacBook Air M4 (16 GB) with macOS. More detail is in [Development setup](#development-setup).
+The suites are listed in `scripts/tests.txt`; results and what they cannot show are in
+[TEST-REPORT.md](TEST-REPORT.md).
+
+## Export and the state claimed
+
+**State claimed: export-ready, for macOS.** The preset `macOS` in `game/export_presets.cfg` (a
+universal app, ad-hoc signed, not notarized) leaves out `tests/`, `experiments/`, `previews/` and
+the benchmark scene, and carries no credentials. Evidence (`logs/a10/export/`, TEST-REPORT.md):
+
+- `--export-pack` listing: 2,200 files, none of them tests or development scenes;
+- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 832.8 MB, SHA-256
+  `fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a`;
+- the exported app ran its main scene headless for 600 frames, exit 0, no script errors.
+
+The author's play of the exported build is the human check still to record. Because the app is
+not notarized, macOS on another Mac asks before opening it (right-click → Open).
+
+```sh
+mkdir -p builds/pack builds/macos
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path game --export-pack "macOS" ../builds/pack/blackridge_pack.zip
+/Applications/Godot.app/Contents/MacOS/Godot --headless --path game --export-release "macOS" ../builds/macos/Blackridge.zip
+```
+
+## Demo films and the build
+
+The two final films, made with the course's Brutalist workflows and the walker modifier, and the
+exported build are stored in the course media storage, not in Git:
+
+| What | File | SHA-256 | Link |
+| --- | --- | --- | --- |
+| Film 1, godot-walkthrough: what the finished game does | to come | to come | to come |
+| Film 2, godot-gdd: why it is specified that way | to come | to come | to come |
+| The macOS build | `Blackridge.zip` | `fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a` | to come |
+
+## Pitch ledger
+
+Assignment 8's pitch (`git show a8:pitch/PROJECT-BRIEF.md`) promised four things:
+
+| Will exist | Status |
+| --- | --- |
+| A current macOS export, measured on power and battery | **Changed**: exported and run; its frame rate on battery not yet measured |
+| The author's own play of Missions 2 and 3, and its fixes; story improvements | **Changed**: the story reworked into four missions; the author's playtest still to record |
+| A test report for all three missions that a stranger can rerun | **Delivered**, for four missions |
+| Voices for the story scenes | **Dropped**: subtitles, as the design said |
+
+The evidence for each is in [TEST-REPORT.md](TEST-REPORT.md).
+
+## Starting point and credits
+
+Blackridge is the author's own Godot 4 project, begun in October 2026 for this course's final
+project, not from a Walker demo or `walker-jumpman`. Git records it as found on 2026-10-28
+(`e81ec92`). It replaced the author's game from Assignments 2 to 4, a 2D horror game
+(FRICTIONAL.md, 2026-10-28), so the repository is named `blackridge-no-way-back`, not `walker-…`.
+
+How the earlier layers are carried:
+- **Generated art and sound:** generated sounds (ElevenLabs) and generated textures and models
+  made by the game's own scripts (`tools/art/`).
+- **Blender assets (Assignment 3):** Assignment 3's assets belonged to the 2D game. This game's
+  Blender work replaces them: the van made fictional and fitted with working doors, the family
+  house, the farm's barn and silo, and every downloaded model converted in Blender
+  (`tools/art/build_*.py`, `convert_*.py`).
+- **A GDD and a 3D interaction with collision or physics (Assignment 4):** this game's GDD
+  ([GDD.md](GDD.md)) and its van, which collides, recovers and never traps itself
+  (`test_collision`, `test_recover_escape`), with Ethan on foot getting in and out.
+- **A shader and a material, particle effects, animation wired to player actions, the game-AI
+  technique:** tags `a5`, `a6`, `a7` and `a9`, all still in the game and tested.
+
+Every asset, model, tool and source is credited in [SOURCES.md](SOURCES.md), with the
+`ATTRIBUTION.md` and `POLYHAVEN.md` files beside the assets.
 
 ## What's where
 
@@ -89,6 +218,21 @@ Developed and measured on a MacBook Air M4 (16 GB) with macOS. More detail is in
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Instructions for AI coding assistants working in this repo |
 
 Start with [`docs/GAME_STORY.md`](docs/GAME_STORY.md) and [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) for the story and design.
+
+## License
+
+Copyright (c) 2026 Narasimha Reddy Valam. All rights reserved: the author's own contributions,
+see [LICENSE](LICENSE). The teaching package in `teach/` is MIT (`teach/LICENSE`). Third-party
+assets keep their own licences, listed in [SOURCES.md](SOURCES.md).
+
+## AI use
+
+The author designed the game, wrote its story, decided every behaviour and look, and approved each
+step. Claude Code (Anthropic's Claude models) wrote most of the code, tests, tools and documents at
+the author's direction; OpenAI's Codex set up the repository in October 2026 and did a few later
+steps. ElevenLabs generated the sounds; Blender, driven by scripts, built and converted the
+models. Who did what, assignment by assignment, is in [SOURCES.md](SOURCES.md); the author's own
+account is in [FRICTIONAL.md](FRICTIONAL.md).
 
 ---
 
