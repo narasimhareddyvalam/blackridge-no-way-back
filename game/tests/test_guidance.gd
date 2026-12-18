@@ -70,10 +70,11 @@ func _run() -> void:
 		and detail.get_global_rect().position.x > circle.end.x
 	_check(beside, ("G5: the objective beside the map, not in the top-left corner (title at %s)")
 		% (title.get_global_rect().position if title != null else Vector2.ZERO))
-	var hint := hud.get("_hint") as Label
-	var hint_rect := hint.get_global_rect() if hint != null else Rect2()
-	_check(hint != null and hint_rect.end.x > screen.x * 0.7 and hint_rect.position.y
-		> screen.y * 0.8, "G6: the control hints at the bottom right (%s)" % hint_rect)
+	var help := hud.find_child("HelpBox", true, false) as Control
+	var help_rect := help.get_global_rect() if help != null else Rect2()
+	_check(help != null and help_rect.position.x < screen.x * 0.3 and help_rect.position.y
+		< screen.y * 0.3, "G6: instructions in the help box at the upper left (%s; C83)"
+		% help_rect)
 	hud.call("set_cinematic", true)
 	await process_frame
 	var cinematic_hidden := not map.is_visible_in_tree() and not title.is_visible_in_tree()

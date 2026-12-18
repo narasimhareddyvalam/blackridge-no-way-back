@@ -194,8 +194,10 @@ func _check_run_sheet() -> void:
 		"A moment later he signs it \"E. Cole\", and the objective becomes getting in the van")
 	await _tap("interact")
 	await _seconds(0.3)
-	_check(not bool(_hud.call("document_visible")) and _hint().begins_with("WASD  Walk"),
-		"E puts the sheet away, and the hint teaches walking (%s)" % _hint())
+	_check(not bool(_hud.call("document_visible")) and _hint() == ""
+		and String(_hud.call("help_text")) == "",
+		("E puts the sheet away, and no list of keys is written on the screen (hint \"%s\", help "
+		+ "\"%s\"; C83)") % [_hint(), _hud.call("help_text")])
 	var guide := _guide()
 	_check(guide.shown() and guide.label().begins_with("VAN") and guide.distance() > 8.0
 		and guide.distance() < 20.0,
@@ -441,8 +443,9 @@ func _check_ignition() -> void:
 
 func _check_driving() -> void:
 	await _seconds(0.3)
-	_check(_hint().begins_with("W / S  Accelerate / brake"),
-		"In the seat, the hint teaches the pedals and the wheel (%s)" % _hint())
+	_check(_hint() == "" and String(_hud.call("help_text")) == "",
+		("In the seat, no pedals and wheel are spelled out on the screen (hint \"%s\", help \"%s\"; "
+		+ "C83)") % [_hint(), _hud.call("help_text")])
 	Input.action_press("accelerate")
 	await _seconds(1.5)
 	Input.action_release("accelerate")

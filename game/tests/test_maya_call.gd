@@ -226,9 +226,9 @@ func _check_call() -> void:
 		and _navigation.get("caller") == "",
 		"When she hangs up, the subtitles clear, the music comes back and the dash shows the map")
 	await _seconds(0.4)
-	var hint := (_hud.get("_hint") as Label).text
-	_check(hint.begins_with("L  High beams"),
-		"After the call, on the dark climb, the hint teaches the high beams (%s)" % hint)
+	var help := String(_hud.call("help_text"))
+	_check(help.begins_with("Press L for the high beams"),
+		"After the call, on the dark climb, the help box teaches the high beams (%s; C83)" % help)
 
 
 func _covers_objective() -> bool:

@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: P1: the objective shown true; while she talks her subtitle takes its place false; when she stops it is back true
+FAIL: P2: the HUD has no help box (set_help)
+FAIL: P3: armed, the pistol's card false at the upper right false ([P: (0.0, 0.0), S: (0.0, 0.0)]), its shape drawn false beside "9 / 24"; health along the map's foot false; put away, the card goes true
+HUD POLISH RESULT: 0/3 passed; 3 failed
