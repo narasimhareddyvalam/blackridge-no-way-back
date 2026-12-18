@@ -56,7 +56,7 @@ temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
 - Stealth past patrol guards, fights with a rifle, takedowns from behind, a GPS route on the map.
 
 **Engineering**
-- **3,220 automated headless checks in 177 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
+- **3,231 automated headless checks in 178 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
 - Checkpoint saving under rules written before any code; a macOS export that builds and runs.
 - Each course milestone is tagged (`a5` to `a9`, then `a10`).
 
@@ -114,7 +114,7 @@ also runs at 30 and 144. A run fails on any `SCRIPT ERROR`, `SHADER ERROR` or
 `HOME` at a scratch folder).
 
 ```sh
-# every documented check: the 177 suites, the tools checks, Assignment 9's teaching checks
+# every documented check: the 178 suites, the tools checks, Assignment 9's teaching checks
 scripts/run-all-tests.sh --workers 3
 # one suite, for example the guards
 scripts/run-test.sh test_ai_stealth.gd 60

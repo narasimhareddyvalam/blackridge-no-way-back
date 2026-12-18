@@ -1,5 +1,38 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, night: 57 more sound effects (C85), at the author's word ("add another
+50-60 more sound effects. make sure they are nice and professional"; "do till our credits are over,
+how many ever we get do them").**
+
+- **Generated:** all 57, in one run of `python3 -I tools/make_sounds_elevenlabs.py --new`. The
+  credits held. Every prompt and where each sound plays are in `docs/AUDIO.md`. `ASSETS.md` credits
+  the author with generating them, and says the prompts and the script are Claude Code's.
+- **Wired:**
+  - **The gun and the fight:** `handgun.gd` (the M16's shots, casings, impacts, empty click),
+    `rifle_carry.gd` (reload frames 14, 47, 65), `armed_guard.gd` (a body falling),
+    `first_drive.gd` (the takedown).
+  - **The menus and the play screen:** `front_menu.gd` and `driving_hud.gd`. The app cues the
+    checkpoint, the mission complete and every failure.
+  - **The van and the traffic:** `freight_van.gd` gains the signals `gear_changed`,
+    `cabin_light_switched` and `engine_stopped`, which `driving_audio.gd` plays, along with the
+    rear doors. `game/shared/components/road_sound.gd` sits on the oncoming van and the SUVs.
+  - **The places:** placed with `PlaceSound` in `waterfront.gd`, `airfield.gd` (with Maya's code's
+    beeps and the gates' motors), `industrial_loop.gd`, `ghat_dressing.gd`, `town_station.gd`,
+    `transfer_yard.gd`, `warehouse.gd` and `office_block.gd` (with its fire door and coffee
+    machine).
+  - **The cutscenes and the ending:** `window_scene.gd`, `crossing_cleanup.gd` and `epilogue.gd`.
+    The ending's sounds use the Master bus and are freed at the black.
+  - **Stand-ins replaced:** in `container_yard.gd` and `compound.gd`, the gates and the keypad now
+    have their own sounds.
+- **Tests (real results):** `test_more_sounds` 11/11; `check_sound_loops.py` 0 failures; full suite
+  (`LOG_DIR=logs/a10/sounds2/suite scripts/run-all-tests.sh --workers 3`): 178 of 178, 3,231 of
+  3,231 checks, "ALL CHECKS: 0 not as they should be"; playthrough to the title screen (its
+  transcript moved to `logs/a10/sounds2/playthrough/` and the committed one restored).
+- **Next:** the export and the frame budget, taken again on this build.
+- **Unverified:** how any of it sounds (the author listens); the levels in a windowed run.
+- **Watch out:** the new loops loop because their `.import` files set `loop_mode=2`. A new loop
+  needs the same.
+
 **Continued 2026-12-18, night: Assignment 10's CHANGE-BRIEF.md committed, the frame budget rerun,
 GDD.md updated, at the author's word ("the goal is to satisfy all final project requirements").**
 
