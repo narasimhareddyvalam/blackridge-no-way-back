@@ -1,0 +1,6 @@
+KEPT: game/features/characters/ethan/ethan.glb: clip "RifleStrafe2" (Assignment 7's rifle clip, kept as built until the author renames it)
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp.import: not lowercase snake_case
+KEPT: game/shaders/ (Assignment 5, hand-written by the author; agents never touch it)
+KEPT: game/experiments/ (Assignment 5 trials kept as submitted)
+NAMES RESULT: 2635 files checked, 2 failures

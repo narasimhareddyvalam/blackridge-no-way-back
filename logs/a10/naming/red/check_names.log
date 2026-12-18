@@ -1,0 +1,1401 @@
+FAIL: game/features/characters/adrian/adrian.glb: image 0 "m020_body_normal" names nothing clearly
+FAIL: game/features/characters/adrian/adrian.glb: image 1 "m020_body_color" names nothing clearly
+FAIL: game/features/characters/adrian/adrian.glb: image 2 "m020_head_normal" names nothing clearly
+FAIL: game/features/characters/adrian/adrian.glb: image 3 "m020_head_color" names nothing clearly
+FAIL: game/features/characters/adrian/adrian.glb: image 4 "m020_opacity_color" names nothing clearly
+FAIL: game/features/characters/adrian/adrian_m020_body_color.webp: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_body_color.webp.import: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_body_normal.webp: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_body_normal.webp.import: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_head_color.webp: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_head_color.webp.import: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_head_normal.webp: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_head_normal.webp.import: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_opacity_color.webp: names nothing (m020)
+FAIL: game/features/characters/adrian/adrian_m020_opacity_color.webp.import: names nothing (m020)
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 0 "f170_body_normal" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 1 "f170_body_color" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 2 "f170_head_normal" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 3 "f170_head_color" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 4 "f170_hat_normal" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard.glb: image 5 "f170_hat_color" names nothing clearly
+FAIL: game/features/characters/compound_guard/compound_guard_f170_body_color.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_body_color.webp.import: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_body_normal.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_body_normal.webp.import: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_hat_color.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_hat_color.webp.import: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_hat_normal.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_hat_normal.webp.import: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_head_color.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_head_color.webp.import: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_head_normal.webp: names nothing (f170)
+FAIL: game/features/characters/compound_guard/compound_guard_f170_head_normal.webp.import: names nothing (f170)
+FAIL: game/features/characters/customer/customer.glb: image 0 "m006_body_normal" names nothing clearly
+FAIL: game/features/characters/customer/customer.glb: image 1 "m006_body_color" names nothing clearly
+FAIL: game/features/characters/customer/customer.glb: image 2 "m006_head_normal" names nothing clearly
+FAIL: game/features/characters/customer/customer.glb: image 3 "m006_head_color" names nothing clearly
+FAIL: game/features/characters/customer/customer.glb: image 4 "m006_opacity_color" names nothing clearly
+FAIL: game/features/characters/customer/customer_m006_body_color.webp: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_body_color.webp.import: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_body_normal.webp: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_body_normal.webp.import: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_head_color.webp: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_head_color.webp.import: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_head_normal.webp: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_head_normal.webp.import: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_opacity_color.webp: names nothing (m006)
+FAIL: game/features/characters/customer/customer_m006_opacity_color.webp.import: names nothing (m006)
+FAIL: game/features/characters/deer/deer.glb: image 0 "Material_diffuse" names nothing clearly
+FAIL: game/features/characters/deer/deer.glb: image 1 "Material_005_diffuse" names nothing clearly
+FAIL: game/features/characters/deer/deer.glb: image 2 "Material_006_diffuse" names nothing clearly
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Breathing_01-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Eating_01-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Idle_02-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_Stand_to_Sprint" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_TurnL" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_TurnR" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer_Material_005_diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/deer/deer_Material_005_diffuse.webp: names nothing (005)
+FAIL: game/features/characters/deer/deer_Material_005_diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/deer/deer_Material_005_diffuse.webp.import: names nothing (005)
+FAIL: game/features/characters/deer/deer_Material_006_diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/deer/deer_Material_006_diffuse.webp: names nothing (006)
+FAIL: game/features/characters/deer/deer_Material_006_diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/deer/deer_Material_006_diffuse.webp.import: names nothing (006)
+FAIL: game/features/characters/deer/deer_Material_diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/deer/deer_Material_diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 0 "m108_body_normal" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 1 "m108_body_color" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 2 "m108_head_normal" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 3 "m108_head_color" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 4 "m108_helmet_normal" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker.glb: image 5 "m108_helmet_color" names nothing clearly
+FAIL: game/features/characters/dock_worker/dock_worker_m108_body_color.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_body_color.webp.import: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_body_normal.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_body_normal.webp.import: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_head_color.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_head_color.webp.import: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_head_normal.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_head_normal.webp.import: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_helmet_color.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_helmet_color.webp.import: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_helmet_normal.webp: names nothing (m108)
+FAIL: game/features/characters/dock_worker/dock_worker_m108_helmet_normal.webp.import: names nothing (m108)
+FAIL: game/features/characters/ethan/ethan.glb: image 0 "Ch33_1001_Normal" names nothing clearly
+FAIL: game/features/characters/ethan/ethan.glb: image 1 "Ch33_1001_Diffuse" names nothing clearly
+FAIL: game/features/characters/ethan/ethan.glb: image 2 "Ch33_1002_Normal" names nothing clearly
+FAIL: game/features/characters/ethan/ethan.glb: image 3 "Ch33_1002_Diffuse" names nothing clearly
+FAIL: game/features/characters/ethan/ethan.glb: clip "RifleStrafe2" is not a PascalCase verb phrase
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Diffuse.webp: names nothing (1001)
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Diffuse.webp.import: names nothing (1001)
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Normal.webp: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Normal.webp: names nothing (1001)
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Normal.webp.import: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1001_Normal.webp.import: names nothing (1001)
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Diffuse.webp: names nothing (1002)
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Diffuse.webp.import: names nothing (1002)
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Normal.webp: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Normal.webp: names nothing (1002)
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Normal.webp.import: not lowercase snake_case
+FAIL: game/features/characters/ethan/ethan_Ch33_1002_Normal.webp.import: names nothing (1002)
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 0 "m107_body_normal" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 1 "m107_body_color" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 2 "m107_head_normal" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 3 "m107_head_color" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 4 "m107_helmet_normal" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver.glb: image 5 "m107_helmet_color" names nothing clearly
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_body_color.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_body_color.webp.import: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_body_normal.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_body_normal.webp.import: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_head_color.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_head_color.webp.import: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_head_normal.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_head_normal.webp.import: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_helmet_color.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_helmet_color.webp.import: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_helmet_normal.webp: names nothing (m107)
+FAIL: game/features/characters/forklift_driver/forklift_driver_m107_helmet_normal.webp.import: names nothing (m107)
+FAIL: game/features/characters/guard/guard.glb: image 0 "m171_body_normal" names nothing clearly
+FAIL: game/features/characters/guard/guard.glb: image 1 "m171_body_color" names nothing clearly
+FAIL: game/features/characters/guard/guard.glb: image 2 "m171_head_normal" names nothing clearly
+FAIL: game/features/characters/guard/guard.glb: image 3 "m171_head_color" names nothing clearly
+FAIL: game/features/characters/guard/guard.glb: image 4 "m171_equipment_normal" names nothing clearly
+FAIL: game/features/characters/guard/guard.glb: image 5 "m171_equipment_color" names nothing clearly
+FAIL: game/features/characters/guard/guard_m171_body_color.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_body_color.webp.import: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_body_normal.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_body_normal.webp.import: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_equipment_color.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_equipment_color.webp.import: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_equipment_normal.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_equipment_normal.webp.import: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_head_color.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_head_color.webp.import: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_head_normal.webp: names nothing (m171)
+FAIL: game/features/characters/guard/guard_m171_head_normal.webp.import: names nothing (m171)
+FAIL: game/features/characters/lily/lily.glb: image 0 "cf001_body_normal" names nothing clearly
+FAIL: game/features/characters/lily/lily.glb: image 1 "cf001_body_color" names nothing clearly
+FAIL: game/features/characters/lily/lily.glb: image 2 "cf001_head_normal" names nothing clearly
+FAIL: game/features/characters/lily/lily.glb: image 3 "cf001_head_color" names nothing clearly
+FAIL: game/features/characters/lily/lily_cf001_body_color.webp: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_body_color.webp.import: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_body_normal.webp: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_body_normal.webp.import: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_head_color.webp: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_head_color.webp.import: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_head_normal.webp: names nothing (cf001)
+FAIL: game/features/characters/lily/lily_cf001_head_normal.webp.import: names nothing (cf001)
+FAIL: game/features/characters/loader/loader.glb: image 0 "m112_body_normal" names nothing clearly
+FAIL: game/features/characters/loader/loader.glb: image 1 "m112_body_color" names nothing clearly
+FAIL: game/features/characters/loader/loader.glb: image 2 "m112_head_normal" names nothing clearly
+FAIL: game/features/characters/loader/loader.glb: image 3 "m112_head_color" names nothing clearly
+FAIL: game/features/characters/loader/loader_m112_body_color.webp: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_body_color.webp.import: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_body_normal.webp: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_body_normal.webp.import: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_head_color.webp: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_head_color.webp.import: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_head_normal.webp: names nothing (m112)
+FAIL: game/features/characters/loader/loader_m112_head_normal.webp.import: names nothing (m112)
+FAIL: game/features/characters/maya/maya.glb: image 0 "f007_body_normal" names nothing clearly
+FAIL: game/features/characters/maya/maya.glb: image 1 "f007_body_color" names nothing clearly
+FAIL: game/features/characters/maya/maya.glb: image 2 "f007_head_normal" names nothing clearly
+FAIL: game/features/characters/maya/maya.glb: image 3 "f007_head_color" names nothing clearly
+FAIL: game/features/characters/maya/maya.glb: image 4 "f007_opacity_color" names nothing clearly
+FAIL: game/features/characters/maya/maya_f007_body_color.webp: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_body_color.webp.import: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_body_normal.webp: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_body_normal.webp.import: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_head_color.webp: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_head_color.webp.import: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_head_normal.webp: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_head_normal.webp.import: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_opacity_color.webp: names nothing (f007)
+FAIL: game/features/characters/maya/maya_f007_opacity_color.webp.import: names nothing (f007)
+FAIL: game/features/characters/mechanic/mechanic.glb: image 0 "m104_body_normal" names nothing clearly
+FAIL: game/features/characters/mechanic/mechanic.glb: image 1 "m104_body_color" names nothing clearly
+FAIL: game/features/characters/mechanic/mechanic.glb: image 2 "m104_head_normal" names nothing clearly
+FAIL: game/features/characters/mechanic/mechanic.glb: image 3 "m104_head_color" names nothing clearly
+FAIL: game/features/characters/mechanic/mechanic_m104_body_color.webp: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_body_color.webp.import: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_body_normal.webp: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_body_normal.webp.import: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_head_color.webp: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_head_color.webp.import: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_head_normal.webp: names nothing (m104)
+FAIL: game/features/characters/mechanic/mechanic_m104_head_normal.webp.import: names nothing (m104)
+FAIL: game/features/characters/patrol_guard/patrol_guard.glb: image 0 "Material_baseColor" names nothing clearly
+FAIL: game/features/characters/patrol_guard/patrol_guard.glb: image 1 "Material" names nothing clearly
+FAIL: game/features/characters/patrol_guard/patrol_guard.glb: image 2 "Material" names nothing clearly
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material.webp: not lowercase snake_case
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material.webp.import: not lowercase snake_case
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_2.webp: not lowercase snake_case
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_2.webp: names nothing (2)
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_2.webp.import: not lowercase snake_case
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_2.webp.import: names nothing (2)
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_baseColor.webp: not lowercase snake_case
+FAIL: game/features/characters/patrol_guard/patrol_guard_Material_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/characters/pedestrian/pedestrian.glb: image 0 "Ch01_1001_Normal" names nothing clearly
+FAIL: game/features/characters/pedestrian/pedestrian.glb: image 1 "Ch01_1001_Diffuse" names nothing clearly
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Diffuse.webp: not lowercase snake_case
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Diffuse.webp: names nothing (1001)
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Diffuse.webp.import: not lowercase snake_case
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Diffuse.webp.import: names nothing (1001)
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Normal.webp: not lowercase snake_case
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Normal.webp: names nothing (1001)
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Normal.webp.import: not lowercase snake_case
+FAIL: game/features/characters/pedestrian/pedestrian_Ch01_1001_Normal.webp.import: names nothing (1001)
+FAIL: game/features/characters/pilot/pilot.glb: image 0 "m150_body_normal" names nothing clearly
+FAIL: game/features/characters/pilot/pilot.glb: image 1 "m150_body_color" names nothing clearly
+FAIL: game/features/characters/pilot/pilot.glb: image 2 "m150_head_normal" names nothing clearly
+FAIL: game/features/characters/pilot/pilot.glb: image 3 "m150_head_color" names nothing clearly
+FAIL: game/features/characters/pilot/pilot_m150_body_color.webp: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_body_color.webp.import: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_body_normal.webp: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_body_normal.webp.import: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_head_color.webp: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_head_color.webp.import: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_head_normal.webp: names nothing (m150)
+FAIL: game/features/characters/pilot/pilot_m150_head_normal.webp.import: names nothing (m150)
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 1 "body_metallicRoughness" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 2 "body_baseColor" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 4 "face_metallicRoughness" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 5 "face_baseColor" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 7 "boots_metallicRoughness" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man.glb: image 8 "boots_baseColor" names nothing clearly
+FAIL: game/features/characters/syndicate_man/syndicate_man_body_baseColor.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_body_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_body_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_body_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_boots_baseColor.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_boots_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_boots_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_boots_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_face_baseColor.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_face_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_face_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/characters/syndicate_man/syndicate_man_face_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/characters/watchman/watchman.glb: image 0 "m009_body_normal" names nothing clearly
+FAIL: game/features/characters/watchman/watchman.glb: image 1 "m009_body_color" names nothing clearly
+FAIL: game/features/characters/watchman/watchman.glb: image 2 "m009_head_normal" names nothing clearly
+FAIL: game/features/characters/watchman/watchman.glb: image 3 "m009_head_color" names nothing clearly
+FAIL: game/features/characters/watchman/watchman.glb: image 4 "m009_opacity_color" names nothing clearly
+FAIL: game/features/characters/watchman/watchman_m009_body_color.webp: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_body_color.webp.import: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_body_normal.webp: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_body_normal.webp.import: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_head_color.webp: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_head_color.webp.import: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_head_normal.webp: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_head_normal.webp.import: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_opacity_color.webp: names nothing (m009)
+FAIL: game/features/characters/watchman/watchman_m009_opacity_color.webp.import: names nothing (m009)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/barrel_03.bin: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/barrel_03.gltf: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/barrel_03.gltf.import: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_arm_1k.jpg: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_arm_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_diff_1k.jpg: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_diff_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_nor_gl_1k.jpg: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/barrel_03/textures/barrel_03_nor_gl_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/cardboard_box_01.bin: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/cardboard_box_01.gltf: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/cardboard_box_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/cardboard_box_01/textures/cardboard_box_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_1k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/textures/utility_box_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/utility_box_01.bin: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/utility_box_01.gltf: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/models/utility_box_01/utility_box_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_arm_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_arm_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_nor_gl_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_arm_2k.jpg.import: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg.import: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_floor_worn_001/concrete_floor_worn_001_nor_gl_2k.jpg.import: names nothing (001)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_arm_2k.jpg: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_arm_2k.jpg.import: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_diff_2k.jpg: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_diff_2k.jpg.import: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg.import: names nothing (006)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_arm_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_arm_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_diff_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_diff_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_nor_gl_2k.jpg: names nothing (02)
+FAIL: game/features/environments/depot_yard/polyhaven/textures/metal_plate_02/metal_plate_02_nor_gl_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 0 "Crane_Base_Mat_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 1 "Crane_Base_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 2 "Crane_Base_Mat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 3 "Crane_Wheels_Set_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 4 "Crane_Wheels_Set_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 5 "Crane_Mast_Mat_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 6 "Crane_Mast_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 7 "Crane_Mast_Mat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 8 "Crane_Spreader_4K_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 9 "Crane_Spreader_4K_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 10 "Crane_Spreader_4K_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 11 "Crane_Tower_Mat_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 12 "Crane_Tower_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 13 "Crane_Tower_Mat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 14 "Crane_Installations_Mat_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 15 "Crane_Installations_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 16 "Crane_Installations_Mat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 17 "Crane_Platform_Mat_normal" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 18 "Crane_Platform_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb: image 19 "Crane_Platform_Mat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Base_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Installations_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Mast_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Platform_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Tower_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Wheels_Set_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Wheels_Set_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Wheels_Set_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Wheels_Set_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 0 "DefaultWhite_panel.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 1 "DefaultWhite_AltSet.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 2 "DefaultWhite_alt-tape.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 3 "DefaultWhite_alt.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 4 "DefaultWhite_aoa.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 5 "DefaultWhite_asi.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 6 "DefaultWhite_chrono.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 7 "DefaultWhite_eadi.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 8 "DefaultWhite_ehsi.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 9 "DefaultWhite_interior.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 10 "DefaultWhite_rwr.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12.glb: image 11 "DefaultWhite_seat.png_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_AltSet.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_AltSet.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_alt-tape.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_alt-tape.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_alt.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_alt.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_aoa.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_aoa.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_asi.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_asi.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_chrono.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_chrono.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_eadi.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_eadi.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_ehsi.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_ehsi.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_interior.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_interior.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_panel.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_panel.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_rwr.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_rwr.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_seat.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/pc12/pc12_DefaultWhite_seat.webp.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 0 "frlight_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 1 "Chrome_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 2 "Material__12163_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 3 "Material__12186_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 4 "Material__7388_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 5 "Material__7389_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 6 "Material__7390_emissive" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 7 "Material__7548_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 8 "Material__7582_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 9 "Material__9570_emissive" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 10 "Material__9571_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 11 "blackplast_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 12 "blackplast1_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 13 "inter01_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban.glb: image 15 "tyre_baseColor" names nothing clearly
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Chrome_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Chrome_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12163_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12163_baseColor.png: names nothing (12163)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12163_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12163_baseColor.png.import: names nothing (12163)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12186_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12186_baseColor.png: names nothing (12186)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12186_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__12186_baseColor.png.import: names nothing (12186)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7388_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7388_baseColor.png: names nothing (7388)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7388_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7388_baseColor.png.import: names nothing (7388)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7389_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7389_baseColor.png: names nothing (7389)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7389_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7389_baseColor.png.import: names nothing (7389)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7390_emissive.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7390_emissive.png: names nothing (7390)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7390_emissive.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7390_emissive.png.import: names nothing (7390)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7548_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7548_baseColor.png: names nothing (7548)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7548_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7548_baseColor.png.import: names nothing (7548)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7582_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7582_baseColor.png: names nothing (7582)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7582_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__7582_baseColor.png.import: names nothing (7582)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9570_emissive.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9570_emissive.png: names nothing (9570)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9570_emissive.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9570_emissive.png.import: names nothing (9570)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9571_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9571_baseColor.png: names nothing (9571)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9571_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_Material__9571_baseColor.png.import: names nothing (9571)
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_blackplast1_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_blackplast1_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_blackplast_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_blackplast_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_frlight_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_frlight_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_inter01_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_inter01_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_tyre_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/suburban/suburban_tyre_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit.glb: image 0 "mIndoor_emissive" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit.glb: image 1 "mIndoor_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit.glb: image 2 "mIndoor_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit.glb: image 3 "mIndoor_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_emissive.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_emissive.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit_mIndoor_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor.glb: image 0 "Metal_Corrugated_Shiny_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor.glb: image 1 "material_33_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_Metal_Corrugated_Shiny_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_Metal_Corrugated_Shiny_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_material_33_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_material_33_baseColor.jpg: names nothing (material, 33)
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_material_33_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor_material_33_baseColor.jpg.import: names nothing (material, 33)
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 0 "OfficeChairCloth_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 1 "OfficeChairCloth_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 2 "OfficeChairCloth_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 3 "OfficeChairLeather_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 4 "OfficeChairLeather_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 5 "OfficeChairLeather_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 6 "OfficeChairMetal_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 7 "OfficeChairMetal_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 8 "OfficeChairMetal_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 9 "OfficeChairPlastic_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 10 "OfficeChairPlastic_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb: image 11 "OfficeChairPlastic_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairCloth_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairLeather_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairMetal_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair_OfficeChairPlastic_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_01_opacity_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/exterior_aircon_unit/textures/exterior_aircon_unit_rusted_02_opacity_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard.glb: image 0 "material_1_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard.glb: image 1 "material_1_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard.glb: image 2 "material_1_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_baseColor.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_baseColor.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_metallicRoughness.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_metallicRoughness.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_normal.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/keyboard/keyboard_material_1_normal.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse.glb: image 0 "material_1_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse.glb: image 1 "material_1_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse.glb: image 2 "material_1_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_baseColor.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_baseColor.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_metallicRoughness.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_metallicRoughness.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_normal.jpg: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/mouse/mouse_material_1_normal.jpg.import: names nothing (material, 1)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/security_camera_01.bin: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/security_camera_01.gltf: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/security_camera_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/security_camera_01/textures/security_camera_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie.glb: image 0 "Chacker_emissive" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie.glb: image 1 "Chacker_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie.glb: image 2 "Chacker_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie.glb: image 3 "Chacker_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_emissive.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_emissive.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie_Chacker_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 1 "loader1_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 2 "loader1_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 5 "loader2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 6 "loader2_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 9 "loader5_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 10 "loader5_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 12 "loader3_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 13 "loader3_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 15 "loader4_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb: image 16 "loader4_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader1_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader1_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader1_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader1_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader2_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader2_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader2_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader2_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader3_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader3_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader3_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader3_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader4_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader4_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader4_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader4_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader5_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader5_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader5_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/container_yard/top_loader/top_loader_loader5_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 0 "UCB_Lights_and_Glass_Transperent_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 1 "lct3000_Bodymat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 2 "Carbadges_misc_U_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 3 "UCB_BOTTOM_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 4 "UCB_BOTTOM_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 5 "UCB_Lights_and_Glass_Transperent_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 6 "UCB_Interiors_2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 7 "UCB_Interiors_2_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 8 "Numberplates_Misk_U_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 9 "RB1c_Tire_1k_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck.glb: image 10 "RB1c_Tire_1k_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_Carbadges_misc_U_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_Carbadges_misc_U_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_Numberplates_Misk_U_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_Numberplates_Misk_U_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_RB1c_Tire_1k_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_RB1c_Tire_1k_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_RB1c_Tire_1k_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_RB1c_Tire_1k_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_BOTTOM_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_BOTTOM_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_BOTTOM_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_BOTTOM_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_baseColor.jpg: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_baseColor.jpg.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_metallicRoughness.jpg: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Interiors_2_metallicRoughness.jpg.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor_5.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor_5.png: names nothing (5)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor_5.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_UCB_Lights_and_Glass_Transperent_baseColor_5.png.import: names nothing (5)
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_lct3000_Bodymat_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/box_truck_lct3000_Bodymat_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/carton.glb: image 0 "cardboard_box_01_nor_gl" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/carton.glb: image 1 "cardboard_box_01_diff" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/carton.glb: image 2 "cardboard_box_01_arm" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_arm.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_arm.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_diff.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_diff.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_nor_gl.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/carton_cardboard_box_01_nor_gl.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller.glb: image 0 "lambert2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller.glb: image 1 "lambert4_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller.glb: image 2 "lambert5_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert2_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert2_baseColor.jpg: names nothing (lambert2)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert2_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert2_baseColor.jpg.import: names nothing (lambert2)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert4_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert4_baseColor.jpg: names nothing (lambert4)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert4_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert4_baseColor.jpg.import: names nothing (lambert4)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert5_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert5_baseColor.png: names nothing (lambert5)
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert5_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dock_leveller_lambert5_baseColor.png.import: names nothing (lambert5)
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 0 "4Y_dumpster_tex_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 1 "4Y_dumpster_tex_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 2 "4Y_dumpster_tex_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 3 "6Y_dumpster_tex_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 4 "6Y_dumpster_tex_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters.glb: image 5 "6Y_dumpster_tex_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_4Y_dumpster_tex_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/dumpsters_6Y_dumpster_tex_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/forklift.glb: image 0 "ForkLift_01_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/forklift.glb: image 1 "ForkLift_01_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_baseColor.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_baseColor.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_metallicRoughness.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/forklift_ForkLift_01_metallicRoughness.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 0 "OfficeChairCloth_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 1 "OfficeChairCloth_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 2 "OfficeChairCloth_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 3 "OfficeChairLeather_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 4 "OfficeChairLeather_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 5 "OfficeChairLeather_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 6 "OfficeChairMetal_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 7 "OfficeChairMetal_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 8 "OfficeChairMetal_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 9 "OfficeChairPlastic_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 10 "OfficeChairPlastic_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair.glb: image 11 "OfficeChairPlastic_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairCloth_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairLeather_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairMetal_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/office_chair_OfficeChairPlastic_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet.glb: image 0 "palette_mat_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/pallet.glb: image 1 "palette_mat_diffuse" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack.glb: image 0 "PalletJack_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack.glb: image 1 "PalletJack_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack.glb: image 2 "PalletJack_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_normal.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_jack_PalletJack_normal.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_palette_mat_diffuse.jpg: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_palette_mat_diffuse.jpg.import: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_palette_mat_normal.jpg: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/depot/pallet_palette_mat_normal.jpg.import: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/depot/tractor_1980.glb: image 0 "Material_0_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/tractor_1980_Material_0_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/tractor_1980_Material_0_baseColor.jpg: names nothing (0)
+FAIL: game/features/environments/industrial_loop/art/depot/tractor_1980_Material_0_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/tractor_1980_Material_0_baseColor.jpg.import: names nothing (0)
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan.glb: image 0 "TIRE_1" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan.glb: image 1 "TIRE_2" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_1.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_1.jpg: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_1.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_1.jpg.import: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_2.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_2.jpg: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_2.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/depot/trailer_dryvan_TIRE_2.jpg.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor.glb: image 0 "lambert3_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor.glb: image 1 "lambert2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert2_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert2_baseColor.jpg: names nothing (lambert2)
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert2_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert2_baseColor.jpg.import: names nothing (lambert2)
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert3_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert3_baseColor.jpg: names nothing (lambert3)
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert3_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/gate_motor/gate_motor_lambert3_baseColor.jpg.import: names nothing (lambert3)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light.glb: image 0 "material_emissive" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light.glb: image 1 "material_transmission" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light.glb: image 2 "material_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light.glb: image 3 "material_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light.glb: image 4 "material_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_baseColor.png: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_baseColor.png.import: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_emissive.jpg: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_emissive.jpg.import: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_metallicRoughness.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_metallicRoughness.jpg: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_metallicRoughness.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_metallicRoughness.jpg.import: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_normal.jpg: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_normal.jpg.import: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_transmission.jpg: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/gates/warning_light/warning_light_material_transmission.jpg.import: names nothing (material)
+FAIL: game/features/environments/industrial_loop/art/racking/racking.glb: image 7 "pallet_palette_mat_diffuse" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/racking/racking_pallet_palette_mat_diffuse.jpg: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/racking/racking_pallet_palette_mat_diffuse.jpg.import: names nothing (mat)
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump.glb: image 0 "Pompe_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump.glb: image 1 "Pompe_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump_Pompe_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump_Pompe_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump_Pompe_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/gas_pump_Pompe_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/payphone.glb: image 0 "Phonebooth_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/payphone.glb: image 1 "Phonebooth_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/payphone_Phonebooth_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/payphone_Phonebooth_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/payphone_Phonebooth_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/payphone_Phonebooth_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 0 "Fairheaven_LT80_Bodymat_specularf0" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 1 "Fairheaven_LT80_Bodymat_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 2 "UCB_BOTTOM_GT_specularf0" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 3 "UCB_BOTTOM_GT_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 4 "UCB_BOTTOM_GT_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 5 "UCB_BOTTOM_GT_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 6 "UCB_Lights_and_Glass_Transperent_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 7 "Carbadges_misc_U_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 8 "UCB_Lights_and_Glass_Transperent_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 9 "UCB_Interior_Trim_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 10 "Numberplates_Misk_U_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 11 "RB1c_Tire_1k_metallicRoughness" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan.glb: image 12 "RB1c_Tire_1k_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Carbadges_misc_U_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Carbadges_misc_U_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Fairheaven_LT80_Bodymat_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Fairheaven_LT80_Bodymat_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Fairheaven_LT80_Bodymat_specularf0.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Fairheaven_LT80_Bodymat_specularf0.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Numberplates_Misk_U_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_Numberplates_Misk_U_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_RB1c_Tire_1k_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_RB1c_Tire_1k_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_RB1c_Tire_1k_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_RB1c_Tire_1k_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_baseColor.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_baseColor.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_normal.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_normal.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_specularf0.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_BOTTOM_GT_specularf0.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Interior_Trim_metallicRoughness.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Interior_Trim_metallicRoughness.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor.jpg: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor.jpg.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor_8.png: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor_8.png: names nothing (8)
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor_8.png.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/town/sedan_UCB_Lights_and_Glass_Transperent_baseColor_8.png.import: names nothing (8)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 0 "Tsuga_branch_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 1 "Tsuga_branch_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 2 "Tsuga_brch_cut_1_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 3 "Tsuga_brch_cut_1_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 4 "Tsuga_brch_cut_2_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 5 "Tsuga_brch_cut_2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 6 "Tsuga_dead_brch_1_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 7 "Tsuga_dead_brch_1_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 8 "Tsuga_dead_brch_2_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 9 "Tsuga_dead_brch_3_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 10 "Tsuga_fol_01_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 11 "Tsuga_fol_01_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 12 "Tsuga_trunk_02_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 13 "Tsuga_trunk_02_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 14 "Tsuga_trunk_cut_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock.glb: image 15 "Tsuga_trunk_cut_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_branch_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_branch_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_branch_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_branch_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_baseColor.webp: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_baseColor.webp.import: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_normal.webp: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_1_normal.webp.import: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_baseColor.webp: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_baseColor.webp.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_normal.webp: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_brch_cut_2_normal.webp.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_baseColor.webp: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_baseColor.webp.import: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_normal.webp: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_1_normal.webp.import: names nothing (1)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_2_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_2_baseColor.webp: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_2_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_2_baseColor.webp.import: names nothing (2)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_3_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_3_baseColor.webp: names nothing (3)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_3_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_dead_brch_3_baseColor.webp.import: names nothing (3)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_baseColor.webp: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_baseColor.webp.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_normal.webp: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_fol_01_normal.webp.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_baseColor.webp: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_baseColor.webp.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_normal.webp: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_02_normal.webp.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_cut_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_cut_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_cut_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/mountain_hemlock_Tsuga_trunk_cut_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar.glb: image 0 "Leaves_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar.glb: image 1 "Leaves_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar.glb: image 2 "Tree_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar.glb: image 3 "Tree_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Leaves_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Leaves_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Leaves_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Leaves_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Tree_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Tree_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Tree_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/western_red_cedar_Tree_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs.glb: image 0 "Bark_Mat_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs.glb: image 1 "Bark_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs.glb: image 2 "Brunches_Mat_normal" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs.glb: image 3 "Brunches_Mat_baseColor" names nothing clearly
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Bark_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Bark_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Bark_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Bark_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Brunches_Mat_baseColor.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Brunches_Mat_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Brunches_Mat_normal.webp: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/art/trees/young_firs_Brunches_Mat_normal.webp.import: not lowercase snake_case
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/dry_branches_medium_01.bin: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/dry_branches_medium_01.gltf: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/dry_branches_medium_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/dry_branches_medium_01/textures/dry_branches_medium_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/fern_02.bin: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/fern_02.gltf: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/fern_02.gltf.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_diff_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_diff_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/fern_02/textures/fern_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/rock_moss_set_02.bin: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/rock_moss_set_02.gltf: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/rock_moss_set_02.gltf.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_diff_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_rough_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/textures/rock_moss_set_02_rough_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/textures/tree_stump_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/tree_stump_01.bin: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/tree_stump_01.gltf: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/tree_stump_01/tree_stump_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_arm_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_arm_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_diff_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_diff_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_nor_gl_1k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/textures/utility_box_02_nor_gl_1k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/utility_box_02.bin: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/utility_box_02.gltf: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/utility_box_02/utility_box_02.gltf.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_arm_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_arm_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_diff_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_diff_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_clearwater_crystals_01_arm_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_clearwater_crystals_01_arm_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_clearwater_crystals_01_diff_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_clearwater_crystals_01_diff_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_arm_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_arm_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_diff_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_01_diff_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_02_arm_1k.jpg: names nothing (01, 02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_02_arm_1k.jpg.import: names nothing (01, 02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_02_diff_1k.jpg: names nothing (01, 02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_ftero_vinea_02_diff_1k.jpg.import: names nothing (01, 02)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_intertwine_01_arm_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_intertwine_01_arm_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_intertwine_01_diff_1k.jpg: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_label_intertwine_01_diff_1k.jpg.import: names nothing (01, 01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_paper_nor_gl_1k.jpg: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/textures/wine_bottles_01_paper_nor_gl_1k.jpg.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/wine_bottles_01.bin: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/wine_bottles_01.gltf: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/models/wine_bottles_01/wine_bottles_01.gltf.import: names nothing (01)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_arm_1k.jpg: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_arm_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_diff_1k.jpg: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_diff_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_nor_gl_1k.jpg: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/brushed_concrete_03/brushed_concrete_03_nor_gl_1k.jpg.import: names nothing (03)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_arm_2k.jpg: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_arm_2k.jpg.import: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_diff_2k.jpg: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_diff_2k.jpg.import: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_nor_gl_2k.jpg: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/forest_leaves_04/forest_leaves_04_nor_gl_2k.jpg.import: names nothing (04)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_arm_2k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_arm_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_diff_2k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_diff_2k.jpg.import: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_nor_gl_2k.jpg: names nothing (02)
+FAIL: game/features/environments/industrial_loop/polyhaven/textures/rock_wall_02/rock_wall_02_nor_gl_2k.jpg.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_bin.glb: image 0 "Scene_-_Root_normal" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_bin.glb: image 1 "Scene_-_Root_baseColor" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_bin.glb: image 2 "Scene_-_Root_metallicRoughness" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_baseColor.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_normal.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_bin_Scene_-_Root_normal.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_fern_large.glb: image 0 "fern_02_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_large.glb: image 1 "fern_02_diff-fern_02_alpha" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_large.glb: image 2 "fern_02_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_diff-fern_02_alpha.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_diff-fern_02_alpha.webp: names nothing (02, 02)
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_diff-fern_02_alpha.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_diff-fern_02_alpha.webp.import: names nothing (02, 02)
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_nor_gl.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_nor_gl.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_rough.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_large_fern_02_rough.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small.glb: image 0 "fern_02_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_small.glb: image 1 "fern_02_diff-fern_02_alpha" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_small.glb: image 2 "fern_02_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_diff-fern_02_alpha.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_diff-fern_02_alpha.webp: names nothing (02, 02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_diff-fern_02_alpha.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_diff-fern_02_alpha.webp.import: names nothing (02, 02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_nor_gl.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_nor_gl.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_rough.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_fern_small_fern_02_rough.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_flowers.glb: image 0 "shrub_01_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_flowers.glb: image 1 "shrub_01_diff-shrub_01_alpha" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_flowers.glb: image 2 "shrub_01_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_diff-shrub_01_alpha.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_diff-shrub_01_alpha.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_diff-shrub_01_alpha.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_diff-shrub_01_alpha.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_nor_gl.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_nor_gl.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_rough.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_flowers_shrub_01_rough.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_gnome.glb: image 2 "garden_gnome_metal-garden_gnome_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_gnome_garden_gnome_metal-garden_gnome_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_gnome_garden_gnome_metal-garden_gnome_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_hose.glb: image 0 "garden_hose_wall_mounted_01_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_hose.glb: image 1 "garden_hose_wall_mounted_01_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_hose.glb: image 2 "garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_nor_gl.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_hose_garden_hose_wall_mounted_01_nor_gl.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_hydrant.glb: image 2 "fire_hydrant_metal-fire_hydrant_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_hydrant_fire_hydrant_metal-fire_hydrant_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_hydrant_fire_hydrant_metal-fire_hydrant_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox.glb: image 0 "M_Mailbox_normal" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_mailbox.glb: image 1 "M_Mailbox_baseColor" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_mailbox.glb: image 2 "M_Mailbox_metallicRoughness" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_baseColor.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_normal.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_mailbox_M_Mailbox_normal.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_planter.glb: image 0 "planter_box_03_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_planter.glb: image 1 "planter_box_03_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_planter.glb: image 2 "planter_box_03_metal-planter_box_03_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_diff_1k.webp: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_diff_1k.webp.import: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_metal-planter_box_03_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_metal-planter_box_03_rough.webp: names nothing (03, 03)
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_metal-planter_box_03_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_metal-planter_box_03_rough.webp.import: names nothing (03, 03)
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_nor_gl.webp: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/home_planter_planter_box_03_nor_gl.webp.import: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/home_pole.glb: image 2 "modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pole_modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_pole_modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_pole_transformer.glb: image 2 "modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pole_transformer_modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_pole_transformer_modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 0 "potted_plant_02_pot_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 1 "potted_plant_02_pot_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 2 "potted_plant_02_pot_rough_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 3 "potted_plant_02_leaves_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 4 "potted_plant_02_leaves_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low.glb: image 5 "potted_plant_02_leaves_rough_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_diff_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_diff_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_nor_gl_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_nor_gl_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_rough_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_leaves_rough_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_diff_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_diff_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_nor_gl_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_nor_gl_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_rough_1k.webp: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_low_potted_plant_02_pot_rough_1k.webp.import: names nothing (02)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 0 "potted_plant_01_leaves_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 1 "potted_plant_01_leaves_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 2 "potted_plant_01_leaves_rough_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 3 "potted_plant_01_pot_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 4 "potted_plant_01_pot_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall.glb: image 5 "potted_plant_01_pot_rough_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_nor_gl_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_nor_gl_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_rough_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_leaves_rough_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_nor_gl_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_nor_gl_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_rough_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_pot_tall_potted_plant_01_pot_rough_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair.glb: image 0 "Rockingchair_01_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair.glb: image 1 "Rockingchair_01_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair.glb: image 2 "Rockingchair_01_metallic-Rockingchair_01_roughness" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_diff_1k.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_diff_1k.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_metallic-Rockingchair_01_roughness.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_metallic-Rockingchair_01_roughness.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_metallic-Rockingchair_01_roughness.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_metallic-Rockingchair_01_roughness.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_nor_gl.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_nor_gl.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_nor_gl.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_rocking_chair_Rockingchair_01_nor_gl.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 0 "outdoor_table_chair_set_01_chair_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 1 "outdoor_table_chair_set_01_chair_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 2 "outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 3 "outdoor_table_chair_set_01_table_nor_gl_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 4 "outdoor_table_chair_set_01_table_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set.glb: image 5 "outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_nor_gl_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_chair_nor_gl_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_nor_gl_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_table_set_outdoor_table_chair_set_01_table_nor_gl_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can.glb: image 0 "watering_can_metal_01_nor_gl" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_watering_can.glb: image 1 "watering_can_metal_01_diff_1k" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_watering_can.glb: image 2 "watering_can_metal_01_metal-watering_can_metal_01_rough" names nothing clearly
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_diff_1k.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_diff_1k.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_metal-watering_can_metal_01_rough.webp: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_metal-watering_can_metal_01_rough.webp: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_metal-watering_can_metal_01_rough.webp.import: not lowercase snake_case
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_metal-watering_can_metal_01_rough.webp.import: names nothing (01, 01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_nor_gl.webp: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/home_watering_can_watering_can_metal_01_nor_gl.webp.import: names nothing (01)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_diff_1k.jpg: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_diff_1k.jpg.import: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_nor_gl_1k.jpg: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_nor_gl_1k.jpg.import: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_rough_1k.jpg: names nothing (03)
+FAIL: game/features/missions/last_run/art/home/textures/gravel_concrete_03_rough_1k.jpg.import: names nothing (03)
+FAIL: game/features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf: not lowercase snake_case
+FAIL: game/features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 0 "Body_Interior_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 1 "Body_Interior_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 2 "Body_Interior_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 3 "Dashboard_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 4 "Dashboard_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 5 "Dashboard_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 6 "Interior_2_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 7 "Interior_2_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 8 "Interior_2_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 9 "Interior_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 10 "Interior_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab.glb: image 11 "Interior_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Body_Interior_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Dashboard_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_baseColor.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_baseColor.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_metallicRoughness.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_metallicRoughness.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_normal.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_2_normal.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_cab_Interior_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 0 "Body_exterior_2_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 1 "Body_exterior_2_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 2 "Body_exterior_2_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 3 "Body_exterior_1_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 4 "Body_exterior_1_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 5 "Body_exterior_1_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 6 "Lateral_door_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 7 "Lateral_door_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 8 "Lateral_door_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 9 "Other_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 10 "Other_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 11 "Other_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 12 "Window_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 13 "Window_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 14 "Window_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 15 "Front_door_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 16 "Front_door_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 17 "Back_door_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 18 "Back_door_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 19 "Back_door_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 20 "Wheel_normal" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 21 "Wheel_metallicRoughness" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior.glb: image 22 "Wheel_baseColor" names nothing clearly
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Back_door_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_baseColor.webp: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_baseColor.webp.import: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_metallicRoughness.webp: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_metallicRoughness.webp.import: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_normal.webp: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_1_normal.webp.import: names nothing (1)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_baseColor.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_baseColor.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_metallicRoughness.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_metallicRoughness.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_normal.webp: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Body_exterior_2_normal.webp.import: names nothing (2)
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Front_door_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Front_door_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Front_door_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Front_door_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Lateral_door_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Other_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Wheel_normal.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_baseColor.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_normal.webp: not lowercase snake_case
+FAIL: game/features/vehicles/freight_van/art/iveco/iveco_exterior_Window_normal.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol.glb: image 0 "pistolLow_normal" names nothing clearly
+FAIL: game/features/weapons/pistol/pistol.glb: image 1 "pistolLow_baseColor" names nothing clearly
+FAIL: game/features/weapons/pistol/pistol.glb: image 2 "pistolLow_metallicRoughness" names nothing clearly
+FAIL: game/features/weapons/pistol/pistol_pistolLow_baseColor.webp: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol_pistolLow_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol_pistolLow_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol_pistolLow_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol_pistolLow_normal.webp: not lowercase snake_case
+FAIL: game/features/weapons/pistol/pistol_pistolLow_normal.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16.glb: image 0 "M16A3_normal" names nothing clearly
+FAIL: game/features/weapons/rifle/m16.glb: image 1 "M16A3_metallicRoughness" names nothing clearly
+FAIL: game/features/weapons/rifle/m16.glb: image 2 "M16A3_baseColor" names nothing clearly
+FAIL: game/features/weapons/rifle/m16_M16A3_baseColor.webp: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16_M16A3_baseColor.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16_M16A3_metallicRoughness.webp: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16_M16A3_metallicRoughness.webp.import: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16_M16A3_normal.webp: not lowercase snake_case
+FAIL: game/features/weapons/rifle/m16_M16A3_normal.webp.import: not lowercase snake_case
+KEPT: game/shaders/ (Assignment 5, hand-written by the author; agents never touch it)
+KEPT: game/experiments/ (Assignment 5 trials kept as submitted)
+NAMES RESULT: 2635 files checked, 1398 failures
