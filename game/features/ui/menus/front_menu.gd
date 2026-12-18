@@ -21,6 +21,8 @@ const SHADE := Color(0.012, 0.02, 0.027)
 const LEFT := 96.0
 const BAR := 0.1
 const ITEM_WIDTH := 440.0
+## The BACK button's foot above the screen's bottom edge (over the key hints' bar).
+const BACK_FOOT := 92.0
 const VOLUME_STEP := 5.0
 const STUDIO := "NRVALAM WORKS"
 const ROCKETBOX_LICENSE := ("Permission is hereby granted, free of charge, to any person "
@@ -302,7 +304,12 @@ func _nudge(event: InputEvent, slider: HSlider) -> void:
 
 func _scroll_credits(event: InputEvent) -> void:
 	var step := 0.0
-	if event.is_action_pressed("ui_down", true):
+	var wheel := event as InputEventMouseButton
+	if wheel != null and wheel.pressed and wheel.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		step = 40.0
+	elif wheel != null and wheel.pressed and wheel.button_index == MOUSE_BUTTON_WHEEL_UP:
+		step = -40.0
+	elif event.is_action_pressed("ui_down", true):
 		step = 40.0
 	elif event.is_action_pressed("ui_up", true):
 		step = -40.0
@@ -409,6 +416,7 @@ func _build_pause() -> void:
 func _build_settings() -> void:
 	var screen := _screen_node("Settings")
 	screen.add_child(_heading("SettingsTitle", "SETTINGS"))
+	_add_back(screen)
 	var tabs := HBoxContainer.new()
 	tabs.name = "Tabs"
 	tabs.position = Vector2(LEFT, 206.0)
@@ -460,7 +468,7 @@ func _build_credits() -> void:
 	_credits = RichTextLabel.new()
 	_credits.name = "CreditsText"
 	_credits.position = Vector2(LEFT, 206.0)
-	_credits.size = Vector2(760.0, 490.0)
+	_credits.size = Vector2(760.0, 440.0)
 	_credits.bbcode_enabled = true
 	_credits.scroll_active = true
 	_credits.focus_mode = Control.FOCUS_ALL
@@ -487,6 +495,7 @@ func _build_credits() -> void:
 	for state in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		bar.add_theme_stylebox_override(state, grip)
 	screen.add_child(_credits)
+	_add_back(screen)
 
 
 func _build_confirm() -> void:
@@ -687,6 +696,22 @@ func _text(name: String, words: String, font: Font, size: int, colour: Color) ->
 	label.add_theme_color_override("font_color", colour)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return label
+
+
+## A BACK button at the screen's lower left for the mouse (C83: "make sure everything is clickable"),
+## as Esc does; it takes no keyboard focus, so the arrow keys move through the screen as before.
+func _add_back(screen: Control) -> void:
+	var button := _item("BackButton", "‹  BACK", "Back")
+	button.focus_mode = Control.FOCUS_NONE
+	button.custom_minimum_size = Vector2(160.0, 40.0)
+	button.anchor_top = 1.0
+	button.anchor_bottom = 1.0
+	button.offset_left = LEFT
+	button.offset_right = LEFT + 160.0
+	button.offset_top = -BACK_FOOT - 40.0
+	button.offset_bottom = -BACK_FOOT
+	button.pressed.connect(func() -> void: back())
+	screen.add_child(button)
 
 
 func _item(name: String, words: String, spoken: String) -> Button:
