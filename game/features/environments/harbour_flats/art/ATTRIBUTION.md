@@ -21,3 +21,16 @@ on 2026-11-21, at the author's word to finish Mission 3 (#359); the raw files ar
   repainted white as a private charter's, scaled to the real 16.28 m span, textures halved to
   1024 pixels as WebP; on the airfield's apron (`airfield.gd`). Credited there. Blackridge is not
   affiliated with Pilatus.
+
+## Made for this game (2026-12-18)
+
+Built for this game by Claude Code for the author, at the author's word ("i feel like we just add
+few more animations, props ourselves in the game ... lets do ourselves few things and add them");
+nothing in them is downloaded (`docs/superpowers/specs/2026-12-18-made-props-design.md`).
+
+- `windsock/windsock.glb`: the airfield's windsock, an FAA L-807 size 2 wind cone after Advisory
+  Circular 150/5345-27F (12 ft sock, 36 in throat, its first three-eighths held in a frame of
+  three rings, the bearing 16 ft up, floodlights above and a red obstruction light at the top):
+  made in Blender by `tools/art/build_harbour_props.py`, which cites its sources; placed where the
+  code-built one stood by `airfield.gd`. Its clip, `game/animations/windsock_fly.tres`, is written
+  by `tools/art/make_harbour_clips.py`.

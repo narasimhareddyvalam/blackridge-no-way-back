@@ -67,6 +67,11 @@ const SERVICE_WIDE := 5.0
 const GATE_TAIL := 3.0
 const GATE_SPEED := 0.6
 const WINDSOCK := Vector3(1060.0, 0.0, -274.0)
+const WINDSOCK_MODEL = preload("art/windsock/windsock.glb")
+const WINDSOCK_CLIPS = preload("res://animations/windsock_fly.tres")
+## The windsock's bearing above its foot (the model's swivel) and its floodlights' light.
+const WINDSOCK_TOP := 4.88
+const WINDSOCK_FLOOD := 2.0
 const WHITE := Color(1.0, 0.95, 0.85)
 const GREEN := Color(0.2, 1.0, 0.45)
 
@@ -121,7 +126,7 @@ func build(asphalt: Material, slab: Material, cladding: Material, metal: Materia
 	add_child(_body)
 	_runway(asphalt)
 	_apron_and_taxiway(asphalt)
-	_windsock(metal)
+	_windsock()
 	_hangar(slab, cladding, metal)
 	_rotating_beacon(metal)
 	_office(cladding)
@@ -224,31 +229,39 @@ func _apron_and_taxiway(asphalt: Material) -> void:
 		- HANGAR_SIZE.z / 2.0), DOOR_OPENING.x, asphalt, "HangarFront")
 
 
-func _windsock(metal: Material) -> void:
+## The windsock made for the game (tools/art/build_harbour_props.py, an FAA L-807 size 2 wind cone)
+## where the old one stood, flying toward +x in the storm by its own clip ("fly",
+## tools/art/make_harbour_clips.py), which its player alone keys; its floodlights' light falls on
+## the sock from the lamps at the mast's top, and its mast is solid.
+func _windsock() -> void:
 	windsock = Node3D.new()
 	windsock.name = "Windsock"
 	add_child(windsock)
-	windsock.position = WINDSOCK
-	Build.cylinder(windsock, Vector3.UP * 3.0, 0.06, 6.0, metal)
-	var sock := MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.45
-	cone.bottom_radius = 0.18
-	cone.height = 3.6
-	sock.mesh = cone
-	var orange := StandardMaterial3D.new()
-	orange.albedo_color = Color(0.95, 0.38, 0.08)
-	orange.roughness = 0.85
-	sock.material_override = orange
-	sock.rotation = Vector3(0.0, 0.0, -PI / 2.0 + 0.25)
-	sock.position = Vector3(1.75, 5.6, 0.0)
-	windsock.add_child(sock)
-	var lamp := OmniLight3D.new()
-	lamp.light_color = WHITE
-	lamp.light_energy = 0.5
-	lamp.omni_range = 5.0
-	windsock.add_child(lamp)
-	lamp.position = Vector3(0.0, 6.3, 0.0)
+	windsock.position = WINDSOCK + Vector3.UP * TOP
+	var model := WINDSOCK_MODEL.instantiate() as Node3D
+	model.name = "Model"
+	windsock.add_child(model)
+	var sway := AnimationPlayer.new()
+	sway.name = "SockAnimation"
+	sway.add_animation_library("", WINDSOCK_CLIPS)
+	model.add_child(sway)
+	sway.play("fly")
+	var flood := SpotLight3D.new()
+	flood.name = "SockFlood"
+	flood.light_color = WHITE
+	flood.light_energy = WINDSOCK_FLOOD
+	flood.spot_range = 5.0
+	flood.spot_angle = 50.0
+	windsock.add_child(flood)
+	flood.position = Vector3(0.0, WINDSOCK_TOP + 0.55, 0.0)
+	flood.basis = Basis.looking_at(Vector3(2.4, WINDSOCK_TOP, 0.0) - flood.position, Vector3.UP)
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.06
+	shape.height = WINDSOCK_TOP
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.position = windsock.position + Vector3.UP * WINDSOCK_TOP / 2.0
+	_body.add_child(collision)
 
 
 ## A steel portal-frame hangar: floor, ribbed walls, a pitched roof on frames every BAY, the front's

@@ -174,3 +174,4 @@ test_hud_polish.gd:60
 test_map_route.gd:60
 test_mouse_menus.gd:60
 test_guard_search_clearance.gd:60
+test_made_props.gd:60

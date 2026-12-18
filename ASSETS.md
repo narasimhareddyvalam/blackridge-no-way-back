@@ -33,7 +33,7 @@ models' `.bin` buffers.
 
 | Origin | Models | Images | Sounds | Skies | Fonts | Shaders | Clip libraries | All files |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Made | 20 | 75 | 30 | 0 | 0 | 38 | 3 | 166 |
+| Made | 21 | 75 | 30 | 0 | 0 | 38 | 4 | 168 |
 | Generated | 0 | 0 | 40 | 0 | 0 | 0 | 0 | 40 |
 | Downloaded and changed | 77 | 406 | 0 | 0 | 0 | 1 | 2 | 490 |
 | Downloaded as-is | 36 | 232 | 0 | 2 | 1 | 1 | 0 | 308 |
@@ -42,10 +42,11 @@ In words:
 
 - **Made for this game:** all the code, scenes and tests; 38 of the 40 shaders (3 written by the
   author by hand); 30 of the 70 sounds, synthesized in code; the family house and its neighbours,
-  the barn and silo, the containers, the racking, the shed's fit-out, the site office, the street
-  lights, the red alders and the van's hinges; every sign, label, container marking, number plate,
-  headlight pattern and particle texture; three animation clips keyed by script; everything
-  that moves without a clip; and the parts 60 scripts build in code as the game runs (section 12).
+  the barn and silo, the airfield's windsock, the containers, the racking, the shed's fit-out, the
+  site office, the street lights, the red alders and the van's hinges; every sign, label, container
+  marking, number plate, headlight pattern and particle texture; four animation clips keyed by
+  script; everything that moves without a clip; and the parts 60 scripts build in code as the game
+  runs (section 12).
 - **Generated:** 40 sounds (ElevenLabs).
 - **Downloaded and changed:** every character and its motion-captured animations (Adobe Mixamo,
   Microsoft Rocketbox, Sketchfab), the van (an Iveco Daily from Sketchfab), the other vehicles, the
@@ -78,6 +79,7 @@ No sound was downloaded.
 | Asset | What it is | Origin | Source |
 | --- | --- | --- | --- |
 | `game/animations/pistol_reload.tres` | The pistol's reload: the magazine drops, a fresh one goes in, the slide is racked (2.2 s) | Made | Keyed from a phase table by `tools/art/make_pistol_reload_clip.py` (Assignment 7) |
+| `game/animations/windsock_fly.tres` | The airfield's windsock flying in the storm (6 s, looping): the frame swinging with the gusts, the free sock fluttering to its tail | Made | Keyed from sums of sines by `tools/art/make_harbour_clips.py` (2026-12-18) |
 | `game/animations/phone_ring.tres` | The dash phone's ringing icon, six frames | Made | Keyed for Assignment 7 over the six frames of `phone_ring.png` (section 4) |
 | `game/animations/ethan_shock.tres` | Ethan's shock after the hit (3.5 s): hunched over the wheel, his chest, neck, head and shoulders turning | Made | Keyed by `tools/art/make_ethan_shock.gd` (Assignment 7); its still base pose is the last frame of Mixamo's "Entering Car" |
 | `game/animations/ethan_pistol.tres`, `game/animations/ethan_rifle.tres` | Ethan's pistol and rifle stances, aims and reloads for his upper body, so he can hold them while he walks | Downloaded and changed | Mixamo's motion-captured clips (below), cut to the bones above the waist by `tools/art/make_pistol_upper_body.gd` and `tools/art/make_rifle_upper_body.gd`; Mixamo's terms |
@@ -170,6 +172,7 @@ Nothing downloaded is in these; each is built in Blender or in code by the scrip
 | `environments/industrial_loop/art/fitout/` | The shed's fit-out and kit, with its signs, posters, clock face, dock numbers and labels | Made | `tools/art/build_shed_fitout.py`, `tools/art/build_shed_kit.py`, `tools/art/make_shed_signs.py` |
 | `environments/industrial_loop/art/office/` | The lumber yard's site office | Made | `tools/art/build_site_office.py` |
 | `environments/industrial_loop/art/streetlight/` | The street lamps | Made | `tools/art/build_streetlight.py` |
+| `environments/harbour_flats/art/windsock/windsock.glb` | The airfield's windsock, an FAA L-807 size 2 wind cone: mast, frame, floodlights, obstruction light and sock | Made | `tools/art/build_harbour_props.py` (2026-12-18) |
 | `environments/industrial_loop/art/trees/red_alder.glb` | Bare red alders | Made | `tools/art/build_red_alder.py`; its bark is derived (section 6) |
 | `environments/industrial_loop/art/bollard.glb`, `environments/industrial_loop/art/crate.glb`, `environments/industrial_loop/art/pallet.glb` | The depot's bollards, crates and wooden pallets | Made | `tools/art/build_first_drive_art.py` |
 | `environments/industrial_loop/art/depot/hazard_stripes.png` | Yellow and black stripes for bay 9's dock lift | Made | `tools/art/make_depot_textures.py` |
