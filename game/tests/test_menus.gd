@@ -14,9 +14,12 @@ const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", 
 	"Marcel Bankmann", "PlantCatalog", "lolipop_1707", "SirSonat", "SavinienBerault", "evan4129",
 	"Daniel Zhabotinsky", "GregorJan", "Melon Polygons", "dudecon", "barism09", "Rylae Shylna", "x4vier28", "jinjinjin", "Barlow",
 	"The Street Light Man", "qsardor57913", "TGVMisterH", "David_Holiday", "bumstrum", "helijah",
-	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "strielecki", "WildMesh 3D",
-	"mbuannoart", "glowbox3d", "sameegh779", "pamruta",
+	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "WildMesh 3D",
+	"glowbox3d", "sameegh779", "pamruta",
 	"Godot Engine", "MIT"]
+## Makers whose work the game no longer uses: the family home and its neighbours are built for the
+## game (C82).
+const UNUSED: Array[String] = ["strielecki", "mbuannoart", "Suburban House"]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -181,14 +184,20 @@ func _check_credits() -> void:
 	for name in CREDITED:
 		if not text.contains(name):
 			missing.append(name)
+	var stale: Array[String] = []
+	for name in UNUSED:
+		if text.contains(name):
+			stale.append(name)
 	var scroll: RichTextLabel = _menu.find_child("CreditsText", true, false)
 	var top := scroll.get_v_scroll_bar().value if scroll != null else 0.0
 	await _key(KEY_DOWN)
 	await _key(KEY_DOWN)
 	var moved := scroll != null and scroll.get_v_scroll_bar().value > top
-	_check(on_credits == "Credits" and _screen() == "credits" and missing.is_empty() and moved,
+	_check(on_credits == "Credits" and _screen() == "credits" and missing.is_empty()
+		and stale.is_empty() and moved,
 		"Credits name the studio, the van, the characters, the textures, the cockpit model and "
-		+ "the engine's licence, and Down scrolls them (missing: %s)" % ", ".join(missing))
+		+ "the engine's licence, nothing the game no longer uses, and Down scrolls them "
+		+ "(missing: %s; no longer used: %s)" % [", ".join(missing), ", ".join(stale)])
 	await _key(KEY_ESCAPE)
 	_check(_screen() == "title" and _focus() == "Credits",
 		"Esc leaves Credits for the title, with focus back on Credits")
