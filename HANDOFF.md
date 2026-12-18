@@ -1,5 +1,21 @@
 # HANDOFF.md
 
+**Continued 2026-12-18, night: CLAUDE.md brought to the current game, at the author's word ("make
+sure claude.md contains to follow best practices rules"; on the quality report, "i want 100/100
+everywhere").**
+
+- **Files changed:** `CLAUDE.md` and `AGENTS.md`.
+  - **CLAUDE.md's new sections:** Best practices, a codebase map, the current commands (the full
+    suite, the playthrough, the tools checks, Blender, export) and the gotchas found on 2026-12-18.
+  - **Updated in CLAUDE.md:** every line reference, re-read from the code. It had pointed at
+    Assignment 9's old line numbers and at `test_ambush.gd`, which no longer exists.
+  - **AGENTS.md:** three stale lines updated: "repository setup only" became the built game,
+    and the M1 became the author's M4.
+  - Every rule kept; none loosened.
+- **Checked:** every path CLAUDE.md cites exists (48 checked); its line references match the
+  code. No game code changed, so no suite was rerun.
+- **The next run may rely on:** CLAUDE.md's commands as written.
+
 **Continued 2026-12-18, later in the evening: props and clips made for the game (C84), at the
 author's word: "i feel like we just add few more animations, props ourselves in the game. like
 small animations, props, lets do ourselves few things and add them so that it will look we did
