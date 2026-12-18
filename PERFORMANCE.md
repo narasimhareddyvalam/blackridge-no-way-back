@@ -25,6 +25,32 @@ The Air slows itself down when hot. The same unchanged scene measured 21 FPS coo
 
 ## 2026-12-18: the final project's frame budget (Assignment 10)
 
+**Rerun on the final build, 2026-12-18 at 19:57 UTC (`ace0af5`, after the props made for the game,
+C84).** The same scripts and modes, logged under `logs/a10/props/cost/` (the morning's logs are
+kept). This rerun is the reading to use; the morning's, below, is kept as it was taken.
+
+| | `a9` (run 1, 2, 3) | Morning, `d522923` | Evening, `ace0af5` (run 1, 2, 3) |
+| :-- | --: | --: | --: |
+| Per man per frame, 3 men | 0.0300, 0.0247, 0.0132 ms | 0.0400, 0.0774, 0.0643 ms | 0.0161, 0.0219, 0.0262 ms |
+| Per man per frame, 24 men | 0.0275, 0.0291, 0.0258 ms | 0.0487, 0.0924, 0.0463 ms | 0.0241, 0.0247, 0.0332 ms |
+| One man's own step, timed directly (mean) | 0.0074, 0.0074, 0.0072 ms | 0.0143, 0.0149, 0.0142 ms | 0.0073, 0.0074, 0.0073 ms |
+| The particle script: the game with every effect off | 0.459 ms (`a6`) | 2.793 ms | 1.418 ms |
+| The four effect cases against it | within the rounds' spread | within the spread | +0.023 to +0.084 ms, within the spread (up to 0.304 ms) |
+
+**What changed the reading.** No guard code changed between the two runs, yet one man's own step
+fell from 0.0145 to 0.0073 ms, the same as at `a9`, and the game with every effect off from 2.8 to
+1.4 ms. The morning's runs most likely shared the machine with other work (that morning's session
+ran exports and suites); the evening's ran on a quiet machine. So the morning's conclusion, that a
+man costs about twice what he did at `a9`, does not hold: per man the final build costs what `a9`
+did, every run is within the 0.1 ms budget (the worst, 24 men, at 33% of it), and the effects still
+cost nothing the CPU can measure. The game itself costs three times what it did at `a6` headless,
+1.4 ms a frame (8% of a 60 FPS frame), because the world grew from one drive to four missions.
+Two lessons stand: a cost number needs the machine's state beside it, and the spread between
+processes is wide enough that a range, not one run, is the reading. The GPU's share still needs a
+windowed run.
+
+**The morning's run, as taken.**
+
 The brief asks for Assignment 6's particle cost script and Assignment 9's AI cost script on the
 final build, against their `a6` and `a9` numbers. Both ran on `d522923` (the final game's code;
 the commits after it change documents, tests, the HUD's weapon card and the sounds), headless at
