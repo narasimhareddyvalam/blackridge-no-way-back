@@ -22,10 +22,11 @@ const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", 
 	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "WildMesh 3D",
 	"glowbox3d", "sameegh779", "pamruta",
 	"Male_Adult_04", "Construction_Male_05", "Delivery_Male_01", "Male_Adult_05", "Pilot_Male_01",
-	"Godot Engine", "MIT"]
+	"Narasimha Reddy Valam", "ElevenLabs", "Godot Engine", "MIT"]
 ## Makers whose work the game no longer uses: the family home and its neighbours are built for the
-## game (C82).
-const UNUSED: Array[String] = ["strielecki", "mbuannoart", "Suburban House"]
+## game (C82). And the old sound credit, untrue since the author's 57 sounds of C85.
+const UNUSED: Array[String] = ["strielecki", "mbuannoart", "Suburban House",
+	"Every other sound was made in code"]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -201,9 +202,10 @@ func _check_credits() -> void:
 	var moved := scroll != null and scroll.get_v_scroll_bar().value > top
 	_check(on_credits == "Credits" and _screen() == "credits" and missing.is_empty()
 		and stale.is_empty() and moved,
-		"Credits name the studio, the van, the characters, the textures, the cockpit model and "
-		+ "the engine's licence, nothing the game no longer uses, and Down scrolls them "
-		+ "(missing: %s; no longer used: %s)" % [", ".join(missing), ", ".join(stale)])
+		"Credits name the studio, the van, the characters, the textures, the cockpit model, the "
+		+ "author's sound effects and the engine's licence, nothing the game no longer uses, and "
+		+ "Down scrolls them (missing: %s; no longer used: %s)" % [", ".join(missing),
+			", ".join(stale)])
 	await _key(KEY_ESCAPE)
 	_check(_screen() == "title" and _focus() == "Credits",
 		"Esc leaves Credits for the title, with focus back on Credits")
