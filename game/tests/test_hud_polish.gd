@@ -14,9 +14,20 @@ extends SceneTree
 ##    2026-12-19, of the dial in the game: "the heart isnt in place correctly"): at 100%, 64% and
 ##    5% the heart ends before the number begins, close by, the two on one line and centred together
 ##    under the gear.
+## P5 on foot the three meters are an icon strip in the top-right corner (the author, 2026-12-19, of
+##    the designs for his health on foot, H2: "i love these but place them to right top corner not
+##    on top of the map"): rows led by the heart, the eye and the bolt in place of the words, each
+##    ten segments lit to its value (rounded up) with its per cent beside them, no words; health's
+##    segments green, amber at half or less, red at a quarter or less; the strip clear of the map,
+##    below the rifle's card while that shows and back at the top when it goes; a chase's health
+##    alone shows the heart's row alone.
 
 const DrivingHud = preload("res://features/ui/driving_hud/driving_hud.gd")
+const VanGauge = preload("res://features/ui/driving_hud/van_gauge.gd")
 const HELP := "Press [ESC] for the pause menu and every control."
+## The meters' rows on foot: each row's name, its icon and the value P5 gives it.
+const ROWS := [["HealthRow", "heart", 64.0], ["StealthRow", "eye", 35.0],
+	["StrengthRow", "bolt", 80.0]]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -44,6 +55,7 @@ func _run() -> void:
 	await _check_help()
 	await _check_weapon()
 	await _check_dial_heart()
+	await _check_vitals()
 	print("HUD POLISH RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,
 		_failures])
 	quit(1 if _failures > 0 else 0)
@@ -172,3 +184,84 @@ func _check_dial_heart() -> void:
 	_check(notes.is_empty(), "P4: the dial's heart beside its per cent: %s" % ("; ".join(notes)
 		if not notes.is_empty() else "; ".join(seen)))
 
+
+func _check_vitals() -> void:
+	var notes: Array[String] = []
+	_hud.call("show_meters", 64.0, 35.0, 80.0)
+	await _frames(3)
+	var strip := _hud.find_child("Meters", true, false) as Control
+	if strip == null or not strip.is_visible_in_tree():
+		_check(false, "P5: no meters shown on foot")
+		return
+	var rect := strip.get_global_rect()
+	if rect.end.x < _screen().x * 0.85 or rect.position.y > _screen().y * 0.2:
+		notes.append("the strip at %s, not the top-right corner" % rect)
+	var map: Control = _hud.get("mission_map")
+	if rect.intersects(map.call("map_rect") as Rect2):
+		notes.append("the strip %s over the map" % rect)
+	for found: Label in strip.find_children("*", "Label", true, false):
+		var words := RegEx.create_from_string("[A-Za-z]")
+		if found.is_visible_in_tree() and words.search(found.text) != null:
+			notes.append("a word in the strip (\"%s\")" % found.text)
+	for row: Array in ROWS:
+		notes.append_array(_row_notes(strip, row[0], row[1], row[2]))
+	for share: Array in [[40.0, VanGauge.AMBER], [20.0, VanGauge.RED], [64.0, VanGauge.GREEN]]:
+		_hud.call("show_meters", share[0], 35.0, 80.0)
+		await _frames(1)
+		var segments := strip.find_child("HealthRow", true, false)
+		segments = segments.get_node_or_null("Segments") if segments != null else null
+		var colour: Variant = segments.get("colour") if segments != null else null
+		if not (colour is Color and (colour as Color).is_equal_approx(share[1])):
+			notes.append("health at %d drawn %s, wanted %s" % [share[0], colour, share[1]])
+	var top := rect.position.y
+	_hud.call("show_combat", 9, 24, 72.0, false, false)
+	_hud.call("show_meters", 64.0, 35.0, 80.0)
+	await _frames(3)
+	var card := _hud.find_child("WeaponCard", true, false) as Control
+	var under := strip.get_global_rect()
+	if card == null or under.position.y < card.get_global_rect().end.y:
+		notes.append("with the rifle's card %s the strip at %s" % [card.get_global_rect()
+			if card != null else Rect2(), under])
+	_hud.call("hide_combat")
+	_hud.call("show_meters", 64.0, 35.0, 80.0)
+	await _frames(3)
+	if absf(strip.get_global_rect().position.y - top) > 1.0:
+		notes.append("the card gone, the strip at %.1f, not back at %.1f" % [
+			strip.get_global_rect().position.y, top])
+	_hud.call("show_meters", 80.0, -1.0, -1.0)
+	await _frames(2)
+	var alone: Array[bool] = []
+	for row: Array in ROWS:
+		var found := strip.find_child(row[0], true, false) as CanvasItem
+		alone.append(found != null and found.is_visible_in_tree())
+	if not (alone[0] and not alone[1] and not alone[2]):
+		notes.append("in a chase the rows shown %s, wanted the heart's alone" % [alone])
+	_hud.call("hide_meters")
+	_check(notes.is_empty(), "P5: on foot the meters are an icon strip at the top right: %s" % (
+		"; ".join(notes) if not notes.is_empty() else ("at %s, clear of the map; the heart, the "
+		+ "eye and the bolt lit 7, 4 and 8 of 10 beside 64%%, 35%% and 80%%; health green, amber, "
+		+ "red; below the rifle's card while it shows; a chase's health alone") % rect))
+
+
+## What is wrong with one of the strip's rows: its icon's kind, its segments lit and its per cent.
+func _row_notes(strip: Control, row_name: String, kind: String, value: float) -> Array[String]:
+	var notes: Array[String] = []
+	var row := strip.find_child(row_name, true, false) as Control
+	if row == null or not row.is_visible_in_tree():
+		notes.append("no %s shown" % row_name)
+		return notes
+	var icon := row.get_node_or_null("Icon")
+	var segments := row.get_node_or_null("Segments")
+	var number := row.get_node_or_null("Value") as Label
+	if icon == null or str(icon.get("kind")) != kind:
+		notes.append("%s's icon %s, wanted the %s" % [row_name, icon.get("kind") if icon != null
+			else "missing", kind])
+	var lit: Variant = segments.call("lit") if segments != null and segments.has_method("lit") \
+		else null
+	if not (lit is int and int(lit) == ceili(value / 10.0)):
+		notes.append("%s lit %s of 10 for %d, wanted %d" % [row_name, lit, value,
+			ceili(value / 10.0)])
+	if number == null or number.text != "%d%%" % roundi(value):
+		notes.append("%s reads %s, wanted %d%%" % [row_name, number.text if number != null
+			else "nothing", roundi(value)])
+	return notes

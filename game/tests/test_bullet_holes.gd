@@ -7,7 +7,9 @@ extends SceneTree
 ##    leaves a frosted mark.
 ## H3 clear_holes() removes every mark and the star.
 ## H4 no more than 24 marks: past that the oldest go first.
-## H5 show_meters(80, -1, -1) shows the health row alone, and meters() reads (80, -1, -1).
+## H5 show_meters(80, -1, -1) shows the health row alone, and meters() reads (80, -1, -1). The
+##    rows are found by name (HealthRow, StealthRow, StrengthRow) since the meters became icon
+##    rows (the author's H2, 2026-12-19), each row one node in place of a name and a bar.
 ## The van is let land and settle first: its body's marks hang on the presentation, which follows
 ## the ground, so while the van still falls from its start a mark drifts with it.
 
@@ -121,13 +123,13 @@ func _many() -> void:
 
 func _meters() -> void:
 	_hud.call("show_meters", 80.0, -1.0, -1.0)
-	var rows := (_hud.get("_meters") as Control).get_children()
+	var strip := _hud.get("_meters") as Control
 	var shown: Array[bool] = []
-	for row in rows:
-		shown.append((row as CanvasItem).visible)
+	for row_name in ["HealthRow", "StealthRow", "StrengthRow"]:
+		var row := strip.find_child(row_name, true, false) as CanvasItem
+		shown.append(row != null and row.visible)
 	var reading: Vector3 = _hud.call("meters")
-	var alone := shown.size() >= 6 and shown[0] and shown[1] and not shown[2] and not shown[3] \
-		and not shown[4] and not shown[5]
+	var alone := shown[0] and not shown[1] and not shown[2]
 	_check(alone and reading.is_equal_approx(Vector3(80.0, -1.0, -1.0)), ("H5: show_meters(80, "
 		+ "-1, -1) shows the rows %s (health alone), reads %s") % [shown, reading])
 	_hud.call("hide_meters")
