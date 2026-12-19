@@ -50,3 +50,54 @@ nothing in them is downloaded (`docs/superpowers/specs/2026-12-18-made-props-des
   its sources; set on three sides of the crane's working area by `waterfront.gd` (the side
   behind the base left open for Mission 3's cover). It is not the downloaded
   cone by MaX3Dd kept outside the game (`ASSETS.md`, section 11).
+
+## Downloaded for the livelier places (2026-12-19, C87)
+
+Fetched through the Blender MCP add-on's Sketchfab and Poly Haven imports by Claude Code on
+2026-12-19, at the author's word ("make the locations more lively, add lot of props, make it
+interesting, download already existing old abondanded places or oil rig places etc for those
+locations"; `docs/superpowers/specs/2026-12-19-lively-places-design.md`). The raw files are in
+`source_assets/sketchfab/<name>/` (not in Git) and `source_assets/polyhaven/<name>/`. Each was
+converted by `tools/art/convert_lively_places.py`: sized to the real thing (the script cites its
+sources), slimmed to a triangle budget, its textures 1024 px at most (512 for small props) as
+WebP, its parts joined into one; placed by `airfield_dressing.gd` and, the rig, by
+`moored_rig.gd`. Credited in the game's credits ("THE AIRFIELD'S OLD CORNER AND THE RIG").
+
+- `moored_rig/moored_rig.glb`: "Oil Rig - Low Poly" by Benkos,
+  https://sketchfab.com/3d-models/9bbb61d0e1434d9f8dba7a0ecf28a2fe, licensed CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Changed: sized 108 m tall, as the
+  semi-submersible Polar Pioneer moored at Port Angeles in 2015; moored in the harbour 15 m deep,
+  its lights the game's own.
+- `plane_wreck/plane_wreck.glb`: "Piaggio P-166 Portofino wrecked Airplane" by robertmasiboda,
+  https://sketchfab.com/3d-models/c2594a2d3a5d45868923264237085457, licensed CC BY 4.0. Changed:
+  slimmed from 80,381 to 16,000 triangles, sized to the P.166's 11.9 m; in the charter's hangar.
+  Blackridge is not affiliated with Piaggio.
+- `rusted_tank/rusted_tank.glb`: "Rusted Tank storage" by ixMkc1,
+  https://sketchfab.com/3d-models/57be2eaf4d6b4d2980bcee4ccb35f780, licensed CC BY 4.0. Changed:
+  sized 5 m tall; the derelict fuel farm's tank.
+- `chemical_tanks/chemical_tanks.glb`: "Chemical tank" by ixMkc1,
+  https://sketchfab.com/3d-models/63c001e74ff5402fbcf1338479c9c0c5, licensed CC BY 4.0. Changed:
+  sized 3.66 m tall; the fuel farm's skid of two pressure tanks.
+- `propane_tank/propane_tank.glb`: "Propane Tank" by commonspence,
+  https://sketchfab.com/3d-models/0b9597d6959343409017ed7c96533f4a, licensed CC BY 4.0. Changed:
+  sized 3.0 m long, a 500-gallon tank's length.
+- `site_trailer/site_trailer.glb`: "Trailer" by SAWlauncher,
+  https://sketchfab.com/3d-models/89a987bbaad04beda9955f70a8c12d90, licensed CC BY 4.0. Changed:
+  slimmed from 23,263 to 12,000 triangles, sized 6.5 m long, its lamp's emissive map dropped (a
+  derelict trailer shows no light).
+- `car_trailer/car_trailer.glb`: "PSX Low-Poly Rusty Car Trailer" by vitaliikohut.2,
+  https://sketchfab.com/3d-models/fe3003d892c44a70a6e3ca5c4436fd83, licensed CC BY 4.0. Changed:
+  sized 5.5 m long.
+- `worn_shed/worn_shed.glb`: "Worn Shed PBR Game-Ready" by donnichols,
+  https://sketchfab.com/3d-models/be6edd62e55a4f9a99da940fc164a5b9, licensed CC BY 4.0. Changed:
+  sized 2.4 m tall at its ridge, textures 512 px.
+- `rusted_pipes/rusted_pipes.glb`: "Old rusted hangar pipes" by ittoKubashi7,
+  https://sketchfab.com/3d-models/94889355601e4dbb90b14d460407ac96, licensed CC BY 4.0. Changed:
+  slimmed from 45,768 to 8,000 triangles, sized 4 m long.
+- `gas_bottles/gas_bottles.glb`: "Gas Bottles Set" by step,
+  https://sketchfab.com/3d-models/d671d93577b546b3bc8eda586ee75b31, licensed CC BY 4.0. Changed:
+  sized to a household LPG bottle's 0.6 m.
+- `red_oil_drum/red_oil_drum.glb`, `blue_oil_drum/blue_oil_drum.glb`, `barrel_stove/barrel_stove.glb`: Poly
+  Haven's "Barrel 01" by Jorge Camacho, "Barrel 03" by Serhii Khromov and "Barrel Stove" by MP
+  (https://polyhaven.com/a/barrel_01, /barrel_03, /barrel_stove), CC0. Changed: slimmed, textures
+  512 px; the oil drums and the burn barrel.

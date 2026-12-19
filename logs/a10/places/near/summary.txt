@@ -1,0 +1,37 @@
+test_ai_priority.gd exit 0 AI PRIORITY RESULT: 2/2 passed; 0 failed
+test_ai_meter.gd exit 0 AI METER RESULT: 8/8 passed; 0 failed
+test_airfield.gd exit 0 AIRFIELD RESULT: 5/5 passed; 0 failed
+test_back_lots.gd exit 1 BACK LOTS RESULT: 3/4 passed; 1 failed
+test_crew_walk.gd exit 0 CREW WALK RESULT: 4/4 passed; 0 failed
+test_decoy.gd exit 0 DECOY RESULT: 6/6 passed; 0 failed
+test_ending_call.gd exit 0 ENDING CALL RESULT: 4/4 passed; 0 failed
+test_freight_train.gd exit 0 FREIGHT TRAIN RESULT: 5/5 passed; 0 failed
+test_ending.gd exit 0 ENDING RESULT: 6/6 passed; 0 failed
+test_hangar.gd exit 0 HANGAR RESULT: 9/9 passed; 0 failed
+test_harbour_flats.gd exit 0 HARBOUR FLATS RESULT: 8/8 passed; 0 failed
+test_lamp_rain_state.gd exit 0 LAMP RAIN STATE RESULT: 16/16 passed; 0 failed
+test_lily_rescue.gd exit 0 LILY RESCUE RESULT: 5/5 passed; 0 failed
+test_made_props.gd exit 0 MADE PROPS RESULT: 8/8 passed; 0 failed
+test_moments_fights.gd exit 0 MOMENTS FIGHTS RESULT: 6/6 passed; 0 failed
+test_adrians_suv.gd exit 0 ADRIANS SUV RESULT: 8/8 passed; 0 failed
+test_moments_last_run.gd exit 0 MOMENTS LAST RUN RESULT: 4/4 passed; 0 failed
+test_more_sounds.gd exit 0 MORE SOUNDS RESULT: 11/11 passed; 0 failed
+test_pc12.gd exit 0 PC12 RESULT: 4/4 passed; 0 failed
+test_place_machines.gd exit 0 PLACE MACHINES RESULT: 5/5 passed; 0 failed
+test_moments_missions.gd exit 0 MOMENTS MISSIONS RESULT: 7/7 passed; 0 failed
+test_port_line.gd exit 0 PORT LINE RESULT: 4/4 passed; 0 failed
+test_place_sounds.gd exit 0 PLACE SOUNDS RESULT: 6/6 passed; 0 failed
+test_proof.gd exit 0 PROOF RESULT: 6/6 passed; 0 failed
+test_rescue.gd exit 0 RESCUE RESULT: 4/4 passed; 0 failed
+test_roadside_trees.gd exit 0 ROADSIDE TREES RESULT: 8/8 passed; 0 failed
+test_race.gd exit 0 RACE RESULT: 7/7 passed; 0 failed
+test_takedown.gd exit 0 TAKEDOWN RESULT: 4/4 passed; 0 failed
+test_session_reload.gd exit 0 SESSION RELOAD RESULT: 3/3 passed; 0 failed
+test_standoff.gd exit 0 STANDOFF RESULT: 4/4 passed; 0 failed
+test_waterfront.gd exit 0 WATERFRONT RESULT: 8/8 passed; 0 failed
+test_wharf_fight.gd exit 0 WHARF FIGHT RESULT: 8/8 passed; 0 failed
+test_workers.gd exit 0 WORKERS RESULT: 10/10 passed; 0 failed
+test_trail_follower.gd exit 0 TRAIL FOLLOWER RESULT: 5/5 passed; 0 failed
+test_menus.gd exit 0 MENUS RESULT: 20/20 passed; 0 failed
+test_office_scene.gd exit 0 OFFICE SCENE RESULT: 8/8 passed; 0 failed
+test_on_foot.gd exit 0 ON FOOT RESULT: 54/54 passed; 0 failed

@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: DRIVE TO THE DEPOT (DRIVE TO THE DEPOT), Maya waiting there by her car (true)
+PASS: P2: stopped by her, the confrontation: her routing, Adrian Vale, Lily, five ( | ETHAN: Whose phone was that, Maya? Your number's in it. | MAYA: The jobs. The routes. They came through me. | ETHAN: They tried to kill me tonight. | MAYA: I know. I'm married, Ethan. To Adrian Vale. | ETHAN: Vale. Vale Freight. | MAYA: We have a daughter. Lily. She's five. | ETHAN: She's five? You've had a daughter for five years? | MAYA: He has her. If I don't do what he says... | ETHAN: So you chose. Her over me. | MAYA: That's not what this is. Please. Listen to it. Then decide. | ETHAN: I raised you, Maya. | ETHAN: Don't call me.)
+PASS: P3a: days later, in the cab, FIND WHAT'S BUZZING: the phone Maya left under the seat (C74) (FIND WHAT'S BUZZING)
+PASS: P3: E opens Maya's phone (C74): her memo plays, Adrian's offer and her refusal (re-pinned: played line by line, C78), then the warnings she sent him in Mission 2, the wharf's lighting log, Lily's video (MAYA'S PHONE |  | SENT FROM THIS PHONE, 20 NOV | 23:47  They saw you. Get out. Your keys are on the board in the office. | 23:58  Gate's opening. Go. |  | VALE WHARF  ·  LIGHTING LOG, 22 NOV | 01:44  BERTH 2 FLOODS  ·  OFF  ·  user M.VALE |  | VIDEO  ·  0:03  ·  Lily, waving: "Hi, Uncle Ethan." |  | The nights are the nights you drove.)
+PASS: P4: MEET MAYA AT THE VIEWPOINT (MEET MAYA AT THE VIEWPOINT), Maya there
+PASS: P5: at the viewpoint the reconciliation ( | MAYA: I'm not asking you to forgive me. | MAYA: I thought about saying yes. I need you to know that. | ETHAN: I heard. | ETHAN: I heard you say no, too. | ETHAN: Then why 'He trusts me'? That was your number. | MAYA: He stood over me while I typed it. If I didn't, Lily would pay. So I sent you in. And I cut the lights. | ETHAN: I forgive you. But I can't just trust you like I did. | MAYA: I know. | MAYA: He knows I turned. He's taking Lily tonight. A private plane, from the airfield. | ETHAN: Then we bring her home. | MAYA: Bring her home. And come home yourself.); stage 2 saved; ANSWER MAYA (ANSWER MAYA)
+PROOF RESULT: 6/6 passed; 0 failed
+WARNING: 48 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 17 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

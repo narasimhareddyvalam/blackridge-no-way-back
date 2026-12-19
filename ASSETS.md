@@ -37,7 +37,7 @@ models' `.bin` buffers.
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Made | 23 | 75 | 30 | 0 | 0 | 38 | 5 | 171 |
 | Generated | 0 | 0 | 97 | 0 | 0 | 0 | 0 | 97 |
-| Downloaded and changed | 77 | 406 | 0 | 0 | 0 | 1 | 2 | 490 |
+| Downloaded and changed | 90 | 466 | 0 | 0 | 0 | 1 | 2 | 563 |
 | Downloaded as-is | 36 | 232 | 0 | 2 | 1 | 1 | 0 | 308 |
 
 In words:
@@ -228,6 +228,16 @@ Nothing downloaded is in these; each is built in Blender or in code by the scrip
 | `environments/industrial_loop/art/town/gas_pump.glb` | The gas station's pumps | Downloaded and changed | "Gas pump" by SavinienBerault, Sketchfab; CC BY 4.0 | `tools/art/convert_town_models.py` |
 | `environments/industrial_loop/art/town/payphone.glb` | The store's payphone | Downloaded and changed | "Pay phone Scan MEDPOLY" by evan4129, Sketchfab; CC BY 4.0 | The same script |
 | `environments/harbour_flats/art/harbour_crane/` | The harbour cranes | Downloaded and changed | "Harbor crane" by TGVMisterH, Sketchfab; CC BY 4.0 | Its glow removed, textures halved |
+| `environments/harbour_flats/art/moored_rig/` | The semi-submersible rig moored in the harbour | Downloaded and changed | "Oil Rig - Low Poly" by Benkos, Sketchfab; CC BY 4.0 | Sized 108 m tall, textures 1024 px WebP: `tools/art/convert_lively_places.py` |
+| `environments/harbour_flats/art/plane_wreck/` | The old plane's wreck in the charter's hangar | Downloaded and changed | "Piaggio P-166 Portofino wrecked Airplane" by robertmasiboda, Sketchfab; CC BY 4.0 | Slimmed to 16,000 triangles, sized to the P.166's 11.9 m: the same script |
+| `environments/harbour_flats/art/rusted_tank/`, `environments/harbour_flats/art/chemical_tanks/` | The derelict fuel farm's tank and its skid of two pressure tanks | Downloaded and changed | "Rusted Tank storage" and "Chemical tank" by ixMkc1, Sketchfab; CC BY 4.0 | Sized: the same script |
+| `environments/harbour_flats/art/propane_tank/` | A 500-gallon propane tank | Downloaded and changed | "Propane Tank" by commonspence, Sketchfab; CC BY 4.0 | Sized 3.0 m long: the same script |
+| `environments/harbour_flats/art/site_trailer/` | The derelict corner's site trailer | Downloaded and changed | "Trailer" by SAWlauncher, Sketchfab; CC BY 4.0 | Slimmed, sized, its lamp's glow dropped: the same script |
+| `environments/harbour_flats/art/car_trailer/` | A rusty car trailer | Downloaded and changed | "PSX Low-Poly Rusty Car Trailer" by vitaliikohut.2, Sketchfab; CC BY 4.0 | Sized 5.5 m long: the same script |
+| `environments/harbour_flats/art/worn_shed/` | A worn shed | Downloaded and changed | "Worn Shed PBR Game-Ready" by donnichols, Sketchfab; CC BY 4.0 | Sized 2.4 m tall, textures 512 px: the same script |
+| `environments/harbour_flats/art/rusted_pipes/` | A rusted pipe run | Downloaded and changed | "Old rusted hangar pipes" by ittoKubashi7, Sketchfab; CC BY 4.0 | Slimmed to 8,000 triangles: the same script |
+| `environments/harbour_flats/art/gas_bottles/` | LPG bottles | Downloaded and changed | "Gas Bottles Set" by step, Sketchfab; CC BY 4.0 | Sized to a household bottle's 0.6 m: the same script |
+| `environments/harbour_flats/art/red_oil_drum/`, `environments/harbour_flats/art/blue_oil_drum/`, `environments/harbour_flats/art/barrel_stove/` | Oil drums and a burn barrel | Downloaded and changed | Poly Haven's "Barrel 01" (Jorge Camacho), "Barrel 03" (Serhii Khromov) and "Barrel Stove" (MP); CC0 | Slimmed, textures 512 px WebP: the same script |
 | `environments/industrial_loop/art/trees/mountain_hemlock.glb` | Mountain hemlocks | Downloaded and changed | "Realistic HD Mountain hemlock (21/43)" by PlantCatalog, Sketchfab; CC BY 4.0 | `tools/art/convert_roadside_trees.py` |
 | `environments/industrial_loop/art/trees/young_firs.glb` | Young Douglas firs | Downloaded and changed | "Realistic fir trees pack (LODS, gameready)" by lolipop_1707, Sketchfab; CC BY 4.0 | The same script |
 | `environments/industrial_loop/art/trees/western_red_cedar.glb` | Western red cedars | Downloaded and changed | "Western Red Cedar *Inspired* Tree - WINTER Ver." by SirSonat, Sketchfab; CC BY 4.0 | The same script |
@@ -385,8 +395,10 @@ places downloaded models, its row says so.
 | `characters/patrol_guard/patrol_guard.gd` | Each patrol guard's torch and its beam | Made |
 | `environments/depot_yard/depot_yard.gd` | The first depot: its ground, building blocks, docks, wall lamps, boundary and stacked boxes | Made |
 | `environments/harbour_flats/airfield.gd` | The runway with its lights and numbers, the taxiway, apron floods, the hangar and its office | Made |
+| `environments/harbour_flats/airfield_dressing.gd` | The derelict hangar, the fuel farm's kerb, the office's furniture (filing cabinets, locker, desk, notice board, wall chart, extinguisher, bin); it places the downloaded props | Made |
 | `environments/harbour_flats/back_lots.gd` | The back lane, its gate posts and leaves, privacy screens and parked trailers | Made |
 | `environments/harbour_flats/harbour_flats.gd` | The flats' land, quay walls and kerbs, the sea, the rim's embankment, the mouth's pile beacons | Made |
+| `environments/harbour_flats/moored_rig.gd` | The moored rig's lamps: its obstruction lights, anchor lights and deck lights; it places the downloaded rig | Made |
 | `environments/harbour_flats/port_line.gd` | The port rail line's rails, sleepers and ballast; the level crossing's arms, lights and crossbucks | Made |
 | `environments/harbour_flats/roadworks.gd` | The culvert works: jersey barriers, drums, road plates, work signs, arrow board, barrier lamps | Made |
 | `environments/harbour_flats/rotating_beacon.gd` | The airfield's rotating beacon: its turning head and lenses | Made |
@@ -403,7 +415,7 @@ places downloaded models, its row says so.
 | `environments/industrial_loop/dock_lift.gd` | Bay 9's scissor dock lift: platform, bridge lip, edge stripes and pendant control | Made |
 | `environments/industrial_loop/dock_staging.gd` | The staged loads: cartons, stretch wrap, empty pallets, floor bay tape and labels | Made |
 | `environments/industrial_loop/forest_floor.gd` | Places the downloaded ground plants in instanced batches (the plants themselves are downloads) | Made |
-| `environments/industrial_loop/ghat_dressing.gd` | The valley road's roadside: delineators, barriers, the convex mirror and a landslide's debris | Made |
+| `environments/industrial_loop/ghat_dressing.gd` | The valley road's roadside: delineators, barriers, the convex mirror and a landslide's debris; the viewpoint's coin-operated viewer and information board (its bench is Poly Haven's) | Made |
 | `environments/industrial_loop/guard_booth.gd` | The gatehouse booths: walls, door, counter, ceiling light, CCTV mast and downpipes | Made |
 | `environments/industrial_loop/hill_terrain.gd` | The terrain's road cuts through high ground | Made |
 | `environments/industrial_loop/industrial_loop.gd` | The loop's ground and roads, lamp posts, town windows, the lumber yard and street furniture | Made |

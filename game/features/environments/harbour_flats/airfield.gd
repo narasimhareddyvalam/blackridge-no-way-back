@@ -18,6 +18,8 @@ const SlidingGate = preload("res://features/environments/industrial_loop/sliding
 const PLANE = preload("art/pc12/pc12.glb")
 const RotatingBeacon = preload("rotating_beacon.gd")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The derelict east corner, the props in the hangar and the office's furniture (C87).
+const AirfieldDressing = preload("airfield_dressing.gd")
 const Worker = preload("res://features/characters/worker/worker.gd")
 const PILOT = preload("res://features/characters/pilot/pilot.glb")
 ## The charter pilot in the PC-12's left seat while its engine runs (rework Plan E part 4; spec
@@ -112,6 +114,7 @@ var hangar_lights: Array[Node3D] = []
 ## hangar's door, as a general-aviation apron is lit for night work.
 var apron_lights: Array[Node3D] = []
 var office: Node3D
+var dressing: Node3D
 ## The office's door way, in the world (its middle on the floor), and how wide it is.
 var office_door := Vector3.ZERO
 var office_door_width := OFFICE_DOOR
@@ -161,6 +164,10 @@ func build(asphalt: Material, slab: Material, cladding: Material, metal: Materia
 	_fence(concrete, metal)
 	_access(asphalt, lamp_post)
 	_airfield_sounds()
+	dressing = AirfieldDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.call("build", self, slab, cladding, metal, concrete)
 
 
 ## The airfield's own sounds (C85): the windsock's fabric flapping at the sock, the beacon's motor

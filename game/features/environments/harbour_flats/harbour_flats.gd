@@ -70,6 +70,12 @@ const BUOY = preload("art/channel_buoy/channel_buoy.glb")
 const BUOY_CLIPS = preload("res://animations/channel_buoy_ride.tres")
 const BUOY_AT := Vector3(1045.0, SEA_LEVEL, 250.0)
 const BUOY_PHASE := 1.3
+## The semi-submersible rig moored in the harbour (C87, `moored_rig.gd`): north of the channel
+## between the pile beacons, its long side along the shore, close enough to the airfield's service
+## gate, its hangar and its derelict corner to be seen from them (the world is drawn to 350 m,
+## `van_presentation.gd`); Claude Code's pick of the spot.
+const MooredRig = preload("moored_rig.gd")
+const RIG_AT := Vector3(1150.0, SEA_LEVEL, 100.0)
 const LAMP_EVERY := 40.0
 const LAMP_OUT := ROAD_HALF + 1.6
 ## Where the flats count as playable, the cut through the rim with them.
@@ -86,6 +92,7 @@ var port_line: Node3D
 var back_lots: Node3D
 var roadworks: Node3D
 var channel_buoy: Node3D
+var moored_rig: Node3D
 var _terrain: Node3D
 var sea_reach := SEA_REACH
 var lamps: Array[Node3D] = []
@@ -116,6 +123,7 @@ func build(terrain: Node3D, asphalt: Material, ground: Material, concrete: Mater
 	_sea()
 	_beacon_piles(concrete)
 	_channel_buoy()
+	_moored_rig()
 
 
 func _land(ground: Material) -> void:
@@ -478,6 +486,15 @@ func _channel_buoy() -> void:
 	model.add_child(ride)
 	ride.play("ride")
 	ride.seek(BUOY_PHASE, true)
+
+
+func _moored_rig() -> void:
+	moored_rig = MooredRig.new()
+	moored_rig.name = "MooredRig"
+	add_child(moored_rig)
+	moored_rig.position = RIG_AT
+	moored_rig.rotation.y = PI / 2.0
+	moored_rig.call("build")
 
 
 func _process(delta: float) -> void:

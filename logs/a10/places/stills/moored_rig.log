@@ -1,0 +1,12 @@
+13:25:58 | INFO: Data are loaded, start creating Blender stuff
+13:25:58 | INFO: Blender create Mesh node Object_60
+13:25:58 | INFO: glTF import finished in 0.14s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:86: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:02.363  render           | Saved: 'logs/a10/places/stills/moored_rig.png'
+STILL: logs/a10/places/stills/moored_rig.png (BLENDER_EEVEE), 1 meshes, 50.49 x 71.98 x 108.00 m
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

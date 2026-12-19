@@ -5,6 +5,8 @@ const ASPHALT = preload("wet_ground.gdshader")
 const RIPPLES = preload("art/wet_ground/ripple_data.png")
 const WALL = preload("industrial_wall.gdshader")
 const DepotDetail = preload("depot_detail.gd")
+## The depot's yard made livelier where Maya waits (C87).
+const DepotDressing = preload("depot_dressing.gd")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const Worker = preload("res://features/characters/worker/worker.gd")
 const MECHANIC = preload("res://features/characters/mechanic/mechanic.glb")
@@ -171,6 +173,7 @@ var dressing: Node3D
 var crossing: Node3D
 var playable_area := PLAYABLE_AREA
 var depot_position := Vector3(-28.0, 0.0, 91.0)
+var depot_dressing: Node3D
 var clearings: Array[Rect2] = []
 var run_sheet_at := Vector3.ZERO
 var run_sheet_spot := Vector3.ZERO
@@ -619,6 +622,10 @@ func _depot() -> void:
 	_direction_sign(Vector2(470, 128), "BLACKRIDGE PASS  3/4 MI", "SWITCHBACKS  /  9% GRADE")
 	_direction_sign(Vector2(205, -199), "BLACKRIDGE PASS", "ELEV 1,200 FT")
 	_direction_sign(Vector2(40, 68), "FREIGHT DEPOT", "NEXT LEFT")
+	depot_dressing = DepotDressing.new()
+	depot_dressing.name = "DepotDressing"
+	add_child(depot_dressing)
+	depot_dressing.call("build")
 	for at in TOWN_LAMPS:
 		_lamp_post(at, PI / 2)
 	_bend_lamps(WEST_BEND_LAMPS[0], WEST_BEND_LAMPS[1])

@@ -609,6 +609,16 @@ func _credits_text() -> String:
 		+ "2015-Unmarked\" by David_Holiday, licensed CC BY 4.0: the black SUVs, repainted. "
 		+ "\"Pilatus PC 12/47\" by helijah, licensed CC BY 4.0: the plane at the airfield, "
 		+ "repainted. Blackridge is not affiliated with Chevrolet, Liebherr or Pilatus.")
+	_section(lines, "THE AIRFIELD'S OLD CORNER AND THE RIG", "\"Oil Rig - Low Poly\" by Benkos: "
+		+ "the rig moored in the harbour. \"Piaggio P-166 Portofino wrecked Airplane\" by "
+		+ "robertmasiboda: the old plane's wreck in the hangar. \"Rusted Tank storage\" and "
+		+ "\"Chemical tank\" by ixMkc1, \"Propane Tank\" by commonspence, \"Trailer\" by "
+		+ "SAWlauncher, \"PSX Low-Poly Rusty Car Trailer\" by vitaliikohut.2, \"Worn Shed PBR "
+		+ "Game-Ready\" by donnichols, \"Old rusted hangar pipes\" by ittoKubashi7 and \"Gas "
+		+ "Bottles Set\" by step: the airfield's derelict corner, its fuel farm, trailers, shed, "
+		+ "pipes and gas bottles. All licensed CC BY 4.0, each sized and reduced for the game. The "
+		+ "drums and the burn barrel are Poly Haven's, by Jorge Camacho, Serhii Khromov and MP, "
+		+ "released CC0.")
 	_section(lines, "THE MEN AT THE HARBOUR", "\"guard\" by bumstrum, licensed CC BY 4.0: the men "
 		+ "waiting at berth 2 and at the airfield, and their pistols, given the walk, run, idle "
 		+ "and fall of Ethan's own Mixamo clips.")

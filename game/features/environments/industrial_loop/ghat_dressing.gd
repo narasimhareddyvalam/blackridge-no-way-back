@@ -1,6 +1,8 @@
 extends Node3D
 
 const GhatRoad = preload("ghat_road.gd")
+const Build = preload("res://shared/components/mesh_builder.gd")
+const Prop = preload("res://shared/components/prop_placer.gd")
 const BusStop = preload("bus_stop.gd")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 ## The forest at night along the ghat road (C85): the wet trees dripping, frogs and insects, heard
@@ -89,6 +91,21 @@ const LITTER := [["can_rusted", 1000, -1.0, 0.7, true], ["plastic_bottle_gallon"
 const LAYBY_APEX := 405
 ## The lay-by's bin stands on its open side, the view's, away from the walls on its inner side.
 const LAYBY_SIDE := 1.0
+## The viewpoint at the lay-by (C87; the author, 2026-12-19: "even when maya confronts ethan ...
+## make the locations more lively"): on its open side, where nothing walls the view, a bench facing
+## the view (Poly Haven's "Modular Street Seating" by Stuart Attenborrow, CC0: one bench with its
+## back and arms), a coin-operated viewer on its post and an information board on two posts, as a
+## hill road's viewpoint has them; each on the ground beyond the verge, clear of where Maya waits
+## and her car. Each is (road sample, out from the asphalt's edge); the spots and the viewer's and
+## board's make are Claude Code's. They are set down once the world is built (deferred), on the
+## ground's bodies as they finally stand: the road's skirt is built after this dressing.
+const VIEW_BENCH := Vector2(400.0, 2.0)
+const VIEW_VIEWER := Vector2(408.0, 1.6)
+const VIEW_BOARD := Vector2(395.0, 2.4)
+const SEATING := "modular_street_seating"
+const BENCH_PARTS: Array[String] = ["crossbar", "legs_double", "legs_single",
+	"suspended_support_01", "back_support_r", "back_support_l", "arm_rest_01", "arm_rest_02",
+	"seat", "seat_back"]
 
 var guardrail_segments: int = 0
 var wall_segments: int = 0
@@ -151,6 +168,7 @@ func build(road: RefCounted, terrain: Node3D, concrete: Material, landslide_at: 
 	_branches()
 	_litter()
 	_layby_bin()
+	call_deferred("_viewpoint")
 	_forest_sounds()
 
 
@@ -404,6 +422,65 @@ func _layby_bin() -> void:
 	var bag := _beside(LAYBY_APEX + 1, LAYBY_SIDE, 0.75)
 	_place(POLYHAVEN % ["trashbag", "trashbag"], "Litter", Transform3D(Basis(Vector3.UP, 0.7),
 		bag), {"kind": "litter", "asset": "trashbag", "index": LAYBY_APEX + 1})
+
+
+func _viewpoint() -> void:
+	var bench := (load(POLYHAVEN % [SEATING, SEATING]) as PackedScene).instantiate() as Node3D
+	bench.name = "ViewpointBench"
+	add_child(bench)
+	for part in bench.find_children("*", "MeshInstance3D", true, false):
+		if not BENCH_PARTS.has(String(part.name)):
+			part.free()
+	_view_item(bench, VIEW_BENCH, "bench")
+	Prop.solid(bench, Vector3(-1.16, 0.45, -0.05), Vector3(2.4, 0.9, 0.7))
+	var paint := Build.material(Color(0.17, 0.32, 0.22), 0.45)
+	var steel := Build.material(Color(0.22, 0.23, 0.24), 0.5)
+	var viewer := Node3D.new()
+	viewer.name = "CoinViewer"
+	add_child(viewer)
+	Build.cylinder(viewer, Vector3.UP * 0.02, 0.22, 0.04, steel).name = "Base"
+	Build.cylinder(viewer, Vector3.UP * 0.54, 0.07, 1.0, paint).name = "Post"
+	Build.box(viewer, Vector3.UP * 1.09, Vector3(0.12, 0.1, 0.12), steel).name = "Yoke"
+	Build.box(viewer, Vector3.UP * 1.26, Vector3(0.36, 0.26, 0.32), paint).name = "Head"
+	for side: float in [-1.0, 1.0]:
+		var lens := Build.cylinder(viewer, Vector3(side * 0.08, 1.28, 0.2), 0.055, 0.1, steel)
+		lens.rotation.x = PI / 2.0
+		lens.name = "LensHood"
+	Build.box(viewer, Vector3(0.0, 1.31, -0.19), Vector3(0.3, 0.1, 0.08), steel).name = \
+		"Eyepieces"
+	Build.box(viewer, Vector3(0.0, 1.13, -0.13), Vector3(0.12, 0.1, 0.06), steel).name = "CoinBox"
+	Prop.solid(viewer, Vector3.UP * 0.7, Vector3(0.4, 1.4, 0.45))
+	_view_item(viewer, VIEW_VIEWER, "viewer")
+	var timber := Build.material(Color(0.36, 0.27, 0.19), 0.85)
+	var board := Node3D.new()
+	board.name = "ViewpointBoard"
+	add_child(board)
+	for side: float in [-1.0, 1.0]:
+		Build.box(board, Vector3(side * 0.7, 1.0, 0.0), Vector3(0.1, 2.0, 0.1), timber).name = "Post"
+	Build.box(board, Vector3(0.0, 1.45, 0.0), Vector3(1.3, 0.85, 0.04), timber).name = "Board"
+	Build.box(board, Vector3(0.0, 1.42, -0.022), Vector3(1.2, 0.68, 0.004), Build.material(Color(
+		0.74, 0.8, 0.72), 0.8)).name = "Panel"
+	Build.box(board, Vector3(0.0, 1.8, -0.023), Vector3(1.2, 0.1, 0.004), Build.material(Color(
+		0.2, 0.3, 0.26), 0.8)).name = "Title"
+	Build.box(board, Vector3(0.0, 2.02, 0.0), Vector3(1.6, 0.04, 0.32), timber).name = "Cap"
+	Prop.solid(board, Vector3.UP * 1.0, Vector3(1.5, 2.0, 0.15))
+	_view_item(board, VIEW_BOARD, "board")
+
+
+## Stands `node` at `spot` (a road sample, out from the asphalt's edge) on the lay-by's open side,
+## its front (+z) to the view, on the ground (the ground's body where a ray finds it), listed.
+func _view_item(node: Node3D, spot: Vector2, kind: String) -> void:
+	var index := int(spot.x)
+	var at := _beside(index, LAYBY_SIDE, spot.y)
+	var space := get_world_3d().direct_space_state
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 4.0, at
+		+ Vector3.DOWN * 4.0, 1))
+	if not hit.is_empty():
+		at.y = (hit["position"] as Vector3).y
+	var out := (_frame(index)["right"] as Vector3) * LAYBY_SIDE
+	node.global_transform = Transform3D(Basis(Vector3.UP, atan2(out.x, out.z)), at)
+	Prop.fit(node, self, at)
+	roadside.append({"kind": kind, "index": index, "node": node, "at": node.global_position})
 
 
 ## The nearest sample to `index` with no rail or wall on `side` for 3 samples either way, so that

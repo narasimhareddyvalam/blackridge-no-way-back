@@ -1,0 +1,12 @@
+13:26:11 | INFO: Data are loaded, start creating Blender stuff
+13:26:11 | INFO: Blender create Mesh node Door_Exterior4_0
+13:26:11 | INFO: glTF import finished in 0.01s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:86: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:02.351  render           | Saved: 'logs/a10/places/stills/worn_shed.png'
+STILL: logs/a10/places/stills/worn_shed.png (BLENDER_EEVEE), 1 meshes, 5.20 x 2.93 x 2.40 m
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit
