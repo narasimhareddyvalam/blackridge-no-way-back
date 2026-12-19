@@ -21,6 +21,8 @@ const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", 
 	"The Street Light Man", "qsardor57913", "TGVMisterH", "David_Holiday", "bumstrum", "helijah",
 	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "WildMesh 3D",
 	"glowbox3d", "sameegh779", "pamruta",
+	"Benkos", "robertmasiboda", "ixMkc1", "commonspence", "SAWlauncher", "vitaliikohut.2",
+	"donnichols", "ittoKubashi7", "Gas Bottles Set", "Jorge Camacho", "Serhii Khromov",
 	"Male_Adult_04", "Construction_Male_05", "Delivery_Male_01", "Male_Adult_05", "Pilot_Male_01",
 	"Narasimha Reddy Valam", "ElevenLabs", "Godot Engine", "MIT"]
 ## Makers whose work the game no longer uses: the family home and its neighbours are built for the
