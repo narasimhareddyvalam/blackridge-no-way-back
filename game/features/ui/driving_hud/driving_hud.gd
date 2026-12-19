@@ -14,6 +14,8 @@ const ObjectiveMarker = preload("objective_marker.gd")
 const SeenMarks = preload("seen_marks.gd")
 const HealthIcon = preload("health_icon.gd")
 const VanGauge = preload("van_gauge.gd")
+const MeterIcon = preload("meter_icon.gd")
+const MeterSegments = preload("meter_segments.gd")
 ## The HUD's lettering, Barlow Condensed SemiBold (SIL Open Font License 1.1, `fonts/OFL.txt`).
 const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 ## The objective beside the mission map (#356): its left edge clear of the map, its foot level
@@ -21,12 +23,14 @@ const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 const OBJECTIVE_LEFT := 392.0
 const OBJECTIVE_FOOT := 30.0
 const SUBTITLE_FOOT := 82.0
-## The three meters on foot in danger (spec §9.3), right of the map: each bar's width, the gap
-## from the map, their names and colours.
-const METER_WIDTH := 150.0
-const METERS_GAP := 18.0
-const METER_NAMES: Array[String] = ["HEALTH", "STEALTH", "STRENGTH"]
-const METER_COLOURS: Array[Color] = [Color("e3c799"), Color("9fb7c9"), Color("b5c99a")]
+## The three meters on foot in danger (spec §9.3), an icon strip at the top right (the author's H2,
+## 2026-12-19: "place them to right top corner not on top of the map"): each row's name, icon and
+## colour (health's follows its value, as on the van's dial), and the gap under the rifle's card
+## while that shows.
+const METER_ROWS: Array[String] = ["HealthRow", "StealthRow", "StrengthRow"]
+const METER_ICONS: Array[String] = ["heart", "eye", "bolt"]
+const METER_COLOURS: Array[Color] = [Color("62c16f"), MeterIcon.EYE, MeterIcon.BOLT]
+const METERS_UNDER_CARD := 10.0
 const SUBTITLE_HEIGHT := 68.0
 const SUBTITLE_GAP := 12.0
 ## The subtitles' own canvas layer: over the cutscene film's (4), so a line spoken in a cutscene
@@ -111,9 +115,10 @@ var _health_fill: ColorRect
 var _crosshair: Control
 var _hit_edge: ColorRect
 var _last_health := 100.0
-var _meters: VBoxContainer
-var _meter_fills: Array[ColorRect] = []
-var _meter_rows: Array[Array] = []
+var _meters: PanelContainer
+var _meter_rows: Array[Control] = []
+var _meter_segments: Array[Control] = []
+var _meter_numbers: Array[Label] = []
 var _meter_values := Vector3(100.0, 100.0, 100.0)
 var _speaker: Label
 var _words: Label
@@ -744,34 +749,60 @@ func _build_combat(root: Control) -> void:
 
 
 func _build_meters(root: Control) -> void:
-	_meters = VBoxContainer.new()
+	_meters = PanelContainer.new()
 	_meters.name = "Meters"
 	_meters.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_meters.anchor_top = 1.0
-	_meters.anchor_bottom = 1.0
-	_meters.offset_left = MissionMap.MARGIN
-	_meters.offset_right = _meters.offset_left + METER_WIDTH
-	_meters.offset_bottom = -MissionMap.MARGIN - MissionMap.MAP_SIZE.y - METERS_GAP
-	_meters.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	_meters.alignment = BoxContainer.ALIGNMENT_END
-	_meters.add_theme_constant_override("separation", 4)
+	var panel := StyleBoxFlat.new()
+	panel.bg_color = Color(0.008, 0.012, 0.016, 0.62)
+	panel.set_corner_radius_all(10)
+	panel.content_margin_left = 12.0
+	panel.content_margin_right = 12.0
+	panel.content_margin_top = 8.0
+	panel.content_margin_bottom = 8.0
+	_meters.add_theme_stylebox_override("panel", panel)
+	_meters.anchor_left = 1.0
+	_meters.anchor_right = 1.0
+	_meters.offset_right = -HINT_MARGIN
+	_meters.grow_horizontal = Control.GROW_DIRECTION_BEGIN
 	root.add_child(_meters)
-	for index in range(METER_NAMES.size()):
-		var name_label := _lettered(_label(METER_NAMES[index], 13))
-		_meters.add_child(name_label)
-		var bar := ColorRect.new()
-		bar.custom_minimum_size = Vector2(METER_WIDTH, 6.0)
-		bar.color = Color(0.0, 0.0, 0.0, 0.5)
-		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_meters.add_child(bar)
-		var fill := ColorRect.new()
-		fill.color = METER_COLOURS[index]
-		fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		fill.size = Vector2(METER_WIDTH, 6.0)
-		bar.add_child(fill)
-		_meter_fills.append(fill)
-		_meter_rows.append([name_label, bar])
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 7)
+	_meters.add_child(column)
+	for index in range(METER_ROWS.size()):
+		var row := HBoxContainer.new()
+		row.name = METER_ROWS[index]
+		row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		row.add_theme_constant_override("separation", 8)
+		column.add_child(row)
+		var icon := MeterIcon.new()
+		icon.name = "Icon"
+		icon.kind = METER_ICONS[index]
+		icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(icon)
+		var segments := MeterSegments.new()
+		segments.name = "Segments"
+		segments.colour = METER_COLOURS[index]
+		segments.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(segments)
+		var number := _lettered(_label("", 15))
+		number.name = "Value"
+		number.custom_minimum_size.x = 36.0
+		row.add_child(number)
+		_meter_rows.append(row)
+		_meter_segments.append(segments)
+		_meter_numbers.append(number)
+	_place_meters()
 	_meters.visible = false
+
+
+## The strip at the top right, under the rifle's card while that shows.
+func _place_meters() -> void:
+	var top := CARD_TOP
+	if _combat.visible:
+		top += _combat.get_combined_minimum_size().y + METERS_UNDER_CARD
+	_meters.offset_top = top
+	_meters.offset_bottom = top
 
 
 ## His health, stealth (how close a guard is to spotting him; full, they open fire) and strength,
@@ -780,11 +811,12 @@ func _build_meters(root: Control) -> void:
 func show_meters(health: float, stealth: float, strength: float) -> void:
 	_meter_values = Vector3(health, stealth, strength)
 	for index in range(_meter_rows.size()):
-		for part: CanvasItem in _meter_rows[index]:
-			part.visible = _meter_values[index] >= 0.0
-	for index in range(_meter_fills.size()):
-		_meter_fills[index].size = Vector2(METER_WIDTH * clampf(_meter_values[index] / 100.0, 0.0,
-			1.0), 6.0)
+		var value := _meter_values[index]
+		_meter_rows[index].visible = value >= 0.0
+		_meter_segments[index].set("value", value)
+		_meter_numbers[index].text = "%d%%" % roundi(clampf(value, 0.0, 100.0))
+	_meter_segments[0].set("colour", VanGauge.band(clampf(health / 100.0, 0.0, 1.0)))
+	_place_meters()
 	_meters.visible = not _cinematic and not menu_visible
 	_health_bar.visible = false
 
@@ -804,6 +836,7 @@ func meters() -> Vector3:
 func show_combat(magazine: int, reserve: int, health: float, aiming: bool,
 		reloading: bool) -> void:
 	_combat.visible = not _cinematic and not menu_visible
+	_place_meters()
 	_health_bar.visible = _combat.visible and not _meters.visible
 	_ammo.text = "RELOADING" if reloading else "%d / %d" % [magazine, reserve]
 	_health_fill.size = Vector2(MissionMap.MAP_SIZE.x * clampf(health / 100.0, 0.0, 1.0),
@@ -819,6 +852,7 @@ func hide_combat() -> void:
 		_combat.visible = false
 		_crosshair.visible = false
 		_health_bar.visible = false
+		_place_meters()
 	_last_health = 100.0
 
 
