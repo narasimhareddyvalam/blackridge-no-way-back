@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: T1: no standing tree on a road the van drives (9492 trees, 1514 road segments): none on the asphalt
+FAIL: T2: no stump or fallen trunk on those roads (0 pieces, no record): none on the asphalt
+TREES OFF ROADS RESULT: 1/2 passed; 1 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: V1: the play screen shows "RETURN TO THE DEPOT" (true); its detail line shown true, its distance shown true; the detail kept for the pause menu ("Freight depot, bay 2. Next: the switchbacks.")
+FAIL: V2: the help line reads "Press [ESC] at any time for the pause menu and every control." (wanted "Press [ESC] at any time to pause and see the controls."); lessons saying "every control": ["pause"]
+FAIL: V3: the van's health (none)
+FAIL: V4: the van limps at 0 (no health)
+FAIL: V5: the van's health beside its speed, with its icons: the van's health row missing (icon false, bar false); Ethan's health bar has no health cross
+VAN HEALTH RESULT: 0/5 passed; 5 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
