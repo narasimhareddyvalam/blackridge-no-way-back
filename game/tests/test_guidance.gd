@@ -95,8 +95,8 @@ func _run() -> void:
 
 
 ## Step 2 (#358): the objective has its place in the world: a marker over it with its distance, a
-## pin on the map, the distance beside the objective (along the route where there is one, as the
-## map shows it, C83); and a key prompt at the bottom centre when a
+## pin on the map, and no distance beside the objective (the author, 2026-12-19, "remove these";
+## the map's corner gives the route's length, C83); and a key prompt at the bottom centre when a
 ## key does something there (here E at the shed's booth window), the controls kept at the right.
 func _targets(hud: CanvasLayer, map: Control, van: Node3D) -> void:
 	var world := _app.get_node("IndustrialLoop")
@@ -109,19 +109,17 @@ func _targets(hud: CanvasLayer, map: Control, van: Node3D) -> void:
 	var target: Vector3 = hud.get("target")
 	var window: Vector3 = booth.call("opening_centre")
 	var marker := hud.get("objective_marker") as Control
-	var distance := Vector2(target.x - van.global_position.x, target.z - van.global_position.z) \
-		.length()
-	var chip := hud.get("_distance") as Label
+	var chip: Variant = hud.get("_distance")
+	var beside := chip is Label and (chip as Label).is_visible_in_tree()
 	var along := String(map.call("route_label")) if map.has_method("route_label") else ""
-	var said := along if along != "" else "%d m" % roundi(distance)
-	var shown := chip != null and chip.is_visible_in_tree() and chip.text == said
 	var pin: Vector2 = map.call("pin_at")
 	var rect: Rect2 = Rect2(Vector2.ZERO, map.get("MAP_SIZE"))
 	var pinned := pin != Vector2.INF and rect.grow(1.0).has_point(pin)
 	_check(target.distance_to(window) < 0.6 and marker != null and bool(marker.call("shown"))
-		and shown and pinned, ("G10: DRIVE TO THE TRANSFER SHED has its place, the booth's window "
-		+ "(%.1f m off): a marker over it, a pin on the map (%s), %s beside the objective")
-		% [target.distance_to(window), pin, chip.text if chip != null else "no distance"])
+		and not beside and pinned, ("G10: DRIVE TO THE TRANSFER SHED has its place, the booth's "
+		+ "window (%.1f m off): a marker over it, a pin on the map (%s), a distance beside the "
+		+ "objective %s (the map's corner: \"%s\")") % [target.distance_to(window), pin, beside,
+		along])
 	var out := booth.global_basis.x.normalized()
 	out.y = 0.0
 	out = out.normalized()

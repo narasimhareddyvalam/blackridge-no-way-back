@@ -12,7 +12,7 @@ extends SceneTree
 ##    SUV in its frame.
 ## From the final review's fix pass:
 ## V10 on the way to the viewpoint (stage 1) the objective asks him to stop there (spec §6.1
-##     step 4).
+##     step 4); its title says it since the line under it gives no directions (C88).
 ## V12 back to the title and Continue at the viewpoint's checkpoint: placed there, no moment (he
 ##     didn't drive to that stop); driven up and stopped there, the valley's moment plays again
 ##     (once per load, not once per run of the game).
@@ -90,9 +90,11 @@ func _open(save: String) -> void:
 
 func _valley() -> void:
 	await _open(STAGE_ONE)
-	var detail := ((_app.get_node("DrivingHud") as Node).get("_detail") as Label).text
-	_check(detail.contains("Stop at the viewpoint"), ("V10: on the way to the viewpoint the "
-		+ "objective asks him to stop there (%s)") % detail)
+	var hud := _app.get_node("DrivingHud") as Node
+	var asked := ((hud.get("_objective") as Label).text + " " + (hud.get("_detail") as Label)
+		.text).strip_edges()
+	_check(asked.to_lower().contains("stop at the viewpoint"), ("V10: on the way to the viewpoint "
+		+ "the objective asks him to stop there (%s)") % asked)
 	_app.call("_enter_van")
 	_van.call("start_engine")
 	await _frames(30)

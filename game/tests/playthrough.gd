@@ -24,6 +24,9 @@ const LOADING := ["DRIVE THROUGH THE GATE", "BACK ONTO BAY 9", "CHOCK THE WHEEL"
 	"LOAD THE PALLET", "ROLL THE PALLET IN", "STRAP THE LOAD", "RAISE THE LIFT",
 	"TAKE THE CHOCK OUT", "PULL FORWARD", "CLOSE THE REAR DOORS"]
 const STUCK_AFTER := 120.0
+## Mission 1's objectives, each naming its stop (`first_drive.gd`'s STOPS), and its flight's.
+const ROUTE := ["DRIVE TO THE SWITCHBACKS", "STOP AT THE VIEWPOINT", "DRIVE OVER THE PASS",
+	"DRIVE DOWN THE DESCENT", "PARK AT THE DEPOT", "DRIVE."]
 const PROMPTS := ["E ", "T "]
 
 var _app: Node3D
@@ -125,6 +128,9 @@ func _step() -> void:
 	if title in LOADING or (title == "OPEN THE REAR DOORS" and int(_cargo.get("stage")) < 1):
 		await _load_at_bay_nine()
 		return
+	if title in ROUTE:
+		await _route_step()
+		return
 	match title:
 		"":
 			await _wait(1.0)
@@ -134,8 +140,6 @@ func _step() -> void:
 			await _wait(1.0)
 		"GET IN THE VAN":
 			await _in_van()
-		"RETURN TO THE DEPOT", "DRIVE.":
-			await _route_step()
 		"DRIVE TO THE TRANSFER SHED", "STOP AT THE GATE":
 			await _in_van()
 			await _at_booth(_world.get("transfer_shed").get("_booth_node") as Node3D, "the shed's booth")
