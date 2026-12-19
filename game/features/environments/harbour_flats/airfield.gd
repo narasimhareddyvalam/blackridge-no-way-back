@@ -67,7 +67,15 @@ const SERVICE_WIDE := 5.0
 ## The gates' counterweight tail and travel, as the compound's (`compound.gd`).
 const GATE_TAIL := 3.0
 const GATE_SPEED := 0.6
-const WINDSOCK := Vector3(1060.0, 0.0, -274.0)
+## The windsock, sited as the FAA sites a primary wind cone: outside the runway's safety area,
+## object-free area and obstacle-free zone, which a primary wind cone may not stand in (AC
+## 150/5340-30J 6.6.3.1.2; AC 150/5300-13B Chg 1, Table 6-1), and readily visible to pilots
+## (6.6.3.1.1). The PC-12 (16.3 m span, 4,740 kg) is a small aircraft of design group II, whose
+## object-free area is 500 ft (152.4 m) wide (Table G-3): the windsock stands 85 m south of the
+## centreline, its sock clear of that area when it swings toward the runway, east of the apron,
+## alongside the runway between its ends. Claude Code's pick of the spot (2026-12-19); it stood
+## 24 m off the centreline before.
+const WINDSOCK := Vector3(1060.0, 0.0, -165.0)
 const WINDSOCK_MODEL = preload("art/windsock/windsock.glb")
 const WINDSOCK_CLIPS = preload("res://animations/windsock_fly.tres")
 ## The windsock's bearing above its foot (the model's swivel) and its floodlights' light.
