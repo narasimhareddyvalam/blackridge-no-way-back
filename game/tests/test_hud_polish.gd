@@ -21,6 +21,9 @@ extends SceneTree
 ##    segments green, amber at half or less, red at a quarter or less; the strip clear of the map,
 ##    below the rifle's card while that shows and back at the top when it goes; a chase's health
 ##    alone shows the heart's row alone.
+## P6 a text message that arrives while the strip shows stands below it, clear of the strip and of
+##    the rifle's card (Mission 4's text from Maya after the decoy can come with Ethan armed on foot,
+##    the strip then under the card); with the strip gone the message stands where it did.
 
 const DrivingHud = preload("res://features/ui/driving_hud/driving_hud.gd")
 const VanGauge = preload("res://features/ui/driving_hud/van_gauge.gd")
@@ -56,6 +59,7 @@ func _run() -> void:
 	await _check_weapon()
 	await _check_dial_heart()
 	await _check_vitals()
+	await _check_text_under_strip()
 	print("HUD POLISH RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,
 		_failures])
 	quit(1 if _failures > 0 else 0)
@@ -265,3 +269,27 @@ func _row_notes(strip: Control, row_name: String, kind: String, value: float) ->
 		notes.append("%s reads %s, wanted %d%%" % [row_name, number.text if number != null
 			else "nothing", roundi(value)])
 	return notes
+
+
+func _check_text_under_strip() -> void:
+	var card := _hud.find_child("TextMessage", true, false) as Control
+	_hud.call("show_text_message", "MAYA", "Hangar three. The side door is open.")
+	await _frames(3)
+	var alone := card.get_global_rect()
+	_hud.call("show_combat", 9, 24, 72.0, false, false)
+	_hud.call("show_meters", 64.0, 35.0, 80.0)
+	await _frames(3)
+	var strip := (_hud.find_child("Meters", true, false) as Control).get_global_rect()
+	var weapon := (_hud.find_child("WeaponCard", true, false) as Control).get_global_rect()
+	var text := card.get_global_rect()
+	var clear := card.is_visible_in_tree() and not text.intersects(strip) \
+		and not text.intersects(weapon)
+	_hud.call("hide_meters")
+	_hud.call("hide_combat")
+	await _frames(3)
+	var back := card.get_global_rect()
+	var returned := absf(back.position.y - alone.position.y) < 1.0
+	_hud.call("clear_text_message")
+	_check(clear and returned, ("P6: a text with the rifle's card %s and the strip %s stands at %s, "
+		+ "clear %s; the strip gone, back at %.1f from %.1f %s") % [weapon, strip, text, clear,
+		back.position.y, alone.position.y, returned])
