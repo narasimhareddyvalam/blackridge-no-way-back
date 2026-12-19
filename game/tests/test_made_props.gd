@@ -3,7 +3,7 @@ extends SceneTree
 ## the author, 2026-12-18: "lets do ourselves few things and add them"): each model built in
 ## Blender by tools/art/build_harbour_props.py, each clip written by
 ## tools/art/make_harbour_clips.py.
-## P1 the airfield's windsock is the model made for it, where the old one stood: an FAA L-807 size
+## P1 the airfield's windsock is the model made for it, where P8 sites it: an FAA L-807 size
 ##    2 wind cone (AC 150/5345-27F), its sock 3.66 m long with a 0.91 m throat, its first
 ##    three-eighths held in the frame (the free sock begins 1.37 m back), its swivel 4.5-6.5 m up.
 ## P2 it flies with its own clip: an AnimationPlayer under it plays "fly" from
@@ -33,10 +33,18 @@ extends SceneTree
 ##    with its white retroreflective collars; and none in Mission 3's way (ambush.gd): 2.5 m or
 ##    more from COVER_AT, where Ethan hides behind the base, 1.5 m or more from every man's walk
 ##    (POSTS) and 2.5 m or more from the SUVs' swing (ROUTE_A, ROUTE_B).
+## P8 the windsock stands where the FAA puts a primary wind cone (the author, 2026-12-19: "fix
+##    them"): outside the runway's safety area, object-free area and obstacle-free zone, which a
+##    primary wind cone may not stand in (AC 150/5340-30J 6.6.3.1.2; AC 150/5300-13B Chg 1,
+##    Table 6-1), sized for the PC-12 (design group II, small aircraft: the object-free area
+##    500 ft wide, Table G-3), even with its sock swung toward the runway; alongside the runway,
+##    readily visible to pilots (6.6.3.1.1); 5 m or more inside the fence; and 30 m or more from
+##    the apron, the taxiway, the hangar, the PC-12 and Mission 4's marks (last_run.gd's
+##    ADRIAN_SUV_FROM and AT_THE_WHEEL), where Adrian's men stand, walk and drive.
 
 const WINDSOCK_GLB := "res://features/environments/harbour_flats/art/windsock/windsock.glb"
 const WINDSOCK_CLIPS := "res://animations/windsock_fly.tres"
-const WINDSOCK_AT := Vector3(1060.0, -0.1, -274.0)
+const WINDSOCK_AT := Vector3(1060.0, -0.1, -165.0)
 const SOCK_LENGTH := 3.66
 const THROAT := 0.91
 const RIGID := SOCK_LENGTH * 3.0 / 8.0
@@ -56,6 +64,12 @@ const CRANE_BASE := Rect2(977.5, 257.5, 9.0, 9.0)
 const Ambush = preload("res://features/missions/last_run/ambush.gd")
 const BERTH := Rect2(990.3, 228.0, 3.4, 8.0)
 const SEGMENTS := 5
+## The PC-12's runway object-free area, 500 ft wide (AC 150/5300-13B Chg 1, Table G-3).
+const ROFA_WIDTH := 500.0 * 0.3048
+## How far the sock reaches from its mast when it flies: its length and half a metre more.
+const SOCK_REACH := SOCK_LENGTH + 0.5
+const CLEAR := 30.0
+const LastRun = preload("res://features/missions/last_run/last_run.gd")
 
 var _checks: int = 0
 var _failures: int = 0
@@ -82,6 +96,7 @@ func _run() -> void:
 	var flats := _app.get_node("IndustrialLoop").get("harbour_flats") as Node3D
 	var field := flats.get("airfield") as Node3D if flats != null else null
 	_check_windsock(field)
+	_check_siting(field)
 	_check_buoy(flats)
 	_check_cones(flats.get("waterfront") as Node3D if flats != null else null)
 	_finish()
@@ -352,6 +367,43 @@ func _to_path(at: Vector2, points: Array) -> float:
 			1.0)
 		least = minf(least, at.distance_to(a.lerp(b, along)))
 	return least
+
+
+func _check_siting(field: Node3D) -> void:
+	var holder := field.get("windsock") as Node3D if field != null else null
+	if holder == null:
+		_check(false, "P8: the windsock sited as the FAA would (no windsock)")
+		return
+	var at := Vector2(holder.position.x, holder.position.z)
+	var from: Vector3 = field.get("runway_from")
+	var to: Vector3 = field.get("runway_to")
+	var start := Vector2(from.x, from.z)
+	var along := (at - start).dot((Vector2(to.x, to.z) - start).normalized())
+	var off := _to_path(at, [from, to])
+	var constants := (field.get_script() as Script).get_script_constant_map()
+	var area: Rect2 = constants["AREA"]
+	var hangar: Vector3 = field.get("hangar_at")
+	var size: Vector3 = field.get("hangar_size")
+	var plane: Transform3D = constants["PLANE_AT"]
+	var nearest := minf(_to_rect(at, field.get("apron")), _to_rect(at, Rect2(hangar.x - size.x
+		/ 2.0, hangar.z - size.z / 2.0, size.x, size.z)))
+	nearest = minf(nearest, _to_path(at, field.get("taxiway")))
+	for mark: Vector3 in [plane.origin, LastRun.ADRIAN_SUV_FROM.origin, LastRun.AT_THE_WHEEL.origin]:
+		nearest = minf(nearest, at.distance_to(Vector2(mark.x, mark.z)))
+	_check(off - SOCK_REACH >= ROFA_WIDTH / 2.0 and along >= 0.0 and along <= from.distance_to(to)
+		and area.grow(-5.0).has_point(at) and nearest >= CLEAR, ("P8: the windsock outside the "
+		+ "runway's object-free area (%.1f m from the centreline, its sock reaching %.1f m; the "
+		+ "area's edge %.1f m), alongside the runway (%.0f m of %.0f), inside the fence (%s), "
+		+ "%.1f m from the nearest of the apron, taxiway, hangar, PC-12 and Mission 4's marks") % [
+		off, off - SOCK_REACH, ROFA_WIDTH / 2.0, along, from.distance_to(to),
+		area.grow(-5.0).has_point(at), nearest])
+
+
+## How far `at` is from `rect` (0 inside it).
+func _to_rect(at: Vector2, rect: Rect2) -> float:
+	var dx := maxf(maxf(rect.position.x - at.x, at.x - rect.end.x), 0.0)
+	var dz := maxf(maxf(rect.position.y - at.y, at.y - rect.end.y), 0.0)
+	return Vector2(dx, dz).length()
 
 
 ## Game scripts (outside tests) whose source contains any of `needles`.
