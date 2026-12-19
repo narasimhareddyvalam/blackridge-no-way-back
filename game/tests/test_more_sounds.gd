@@ -12,7 +12,8 @@ extends SceneTree
 ##    the town, the forest along the ghat road and an owl, a storm drain, gutters spilling at the
 ##    compound's warehouses, the gas station's transformer.
 ## M5 the interiors' and gates': the office's fixtures buzzing, its fire door's bar and its coffee
-##    machine when they happen; the yard's and compound's gates and keypad on their own sounds;
+##    machine when they happen; the yard's and compound's gates on their own motors' sound, the
+##    yard's keypad silent (it keys nothing since C73);
 ##    Maya's code at the airfield's service gate four beeps, the gate's motor while it moves.
 ## M6 the fight's: the M16's shot, the casings landing after it, the round's impact, the empty
 ##    click; the reload's magazine out, magazine in and charging handle at their frames; a man's
@@ -167,8 +168,7 @@ func _check_rooms(loop: Node3D, field: Node3D) -> void:
 	var gate_motor := compound.find_child("GateMotor", true, false) as AudioStreamPlayer3D \
 		if compound != null else null
 	var own := yard_motor != null and yard_motor.stream.resource_path == AUDIO \
-		+ "scenes/gate_motor.wav" and yard_beep != null and yard_beep.stream.resource_path \
-		== AUDIO + "scenes/keypad_beep.wav" and gate_motor != null \
+		+ "scenes/gate_motor.wav" and yard_beep == null and gate_motor != null \
 		and gate_motor.stream.resource_path == AUDIO + "scenes/gate_motor.wav"
 	if field != null:
 		field.call("open_service")
@@ -176,8 +176,8 @@ func _check_rooms(loop: Node3D, field: Node3D) -> void:
 	_check(buzz.size() >= 3 and _count(office, "fire_door_bar") == 1
 		and _count(office, "coffee_machine") == 1 and own and _count(field, "keypad_beep") == 4
 		and _count(field, "gate_motor") >= 1, ("M5: the office's fixtures %d, its fire door %d, "
-		+ "its coffee %d; the yard's and compound's gates and keypad on their own sounds (%s); "
-		+ "Maya's code %d beeps of 4, the service gate's motor %d") % [buzz.size(),
+		+ "its coffee %d; the yard's and compound's gates on their own motors, the yard's keypad "
+		+ "silent (%s); Maya's code %d beeps of 4, the service gate's motor %d") % [buzz.size(),
 		_count(office, "fire_door_bar"), _count(office, "coffee_machine"), own,
 		_count(field, "keypad_beep"), _count(field, "gate_motor")])
 
