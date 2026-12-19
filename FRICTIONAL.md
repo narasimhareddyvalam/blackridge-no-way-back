@@ -610,21 +610,21 @@ This section counts the rounds in which the author looked at, played or watched 
 a film, a comparison page, a play session), judged how it looked, sounded or felt, and asked for a
 change, chose between options or rejected something. It also counts the rounds in which Claude
 Code or a reviewer agent found such a fault itself; those are marked. It was gathered from
-`docs/AUTHOR_PROMPTS_AND_DECISIONS.md` (prompts #1 to #474), `docs/DESIGN_DECISIONS.md` (C11 to C85), `HANDOFF.md`, `docs/DEVELOPMENT_LOG.md`,
+`docs/AUTHOR_PROMPTS_AND_DECISIONS.md` (prompts #1 to #474), `docs/DESIGN_DECISIONS.md` (C11 to C87), `HANDOFF.md`, `docs/DEVELOPMENT_LOG.md`,
 `docs/PHASE_BRIEF.md` and the commit messages. Every quotation below was checked word for word
 against those files, and the author's spelling is kept. One round is one ask that led to a change;
 a fault Claude Code found while carrying out the author's ask is folded into that round. How the
 author felt and what the author learned are not written here: those are the author's to add.
 
 From 2026-10-30 to 2026-12-19, besides the rounds already logged above for Assignments 5, 6 and 7,
-there were 287 rounds:
+there were 292 rounds:
 
 | Subject | Rounds |
 | :-- | --: |
-| Props and places | 54 |
+| Props and places | 57 |
 | The van and its cab | 51 |
 | The camera, cutscenes and story | 45 |
-| People and animation | 37 |
+| People and animation | 39 |
 | Light, sky and weather | 30 |
 | The play screen and menus | 23 |
 | The family home and the ending | 15 |
@@ -926,6 +926,31 @@ there were 287 rounds:
   point.
 - **Trace:** C84, C85; commits `60069b97`, `da001f78`, `69b2c1fd`, `f194f109`, `f3656fd2`,
   `8c31261c`, `cb45726e`, `d324a20b`, `acfc0f4c`.
+
+## 2026-12-19 — Two fixes, Lily's walk and livelier places (recorded by Claude Code, facts only)
+
+- **Tried / expected:** "alright fix them first" (the windsock's site and the container yard's
+  keypad); "i want to do rig animation for lily walk ... i am not satisfied with lily walk
+  animation" (C86); "make the locations more lively, add lot of props ... download already
+  existing old abondanded places or oil rig places" and "i dont like airfield and the hanger
+  office" (C87).
+- **What happened:** 5 rounds.
+  - **Fixes (2):** the windsock moved out of the runway's object-free area; the yard's dead keypad
+    taken out.
+  - **Lily (2):** at "lets do option A", the author rigged her on Mixamo and chose her clips.
+    Female Walking was a walk start, so at "downloaded sad walk, use it" Sad Walk replaced it.
+  - **Places (1):** the airfield's derelict corner, the hangar office furnished, a rig moored in
+    the harbour, and props at the depot and the viewpoint. Claude Code found and fixed two drums
+    sunk into a floor, the viewpoint's viewer set down before the road's edge was built, and a name
+    clash with the roadworks' drums. It moved the rig out of the runway's landing path.
+- **Checked or changed in response:** each change came with its test (`test_made_props` P8,
+  `test_container_yard` C3, `test_lily_walk`, `test_lively_places`, `test_menus`) and a full suite
+  run; the playthrough reached the title screen.
+- **Learned / still unresolved:** how Lily walks and how the places look are the author's to judge.
+- **Human vs AI:** the author asked for each, rigged Lily on Mixamo and chose her clips; Claude
+  Code fixed, converted, placed and tested, and found the faults above.
+- **Trace:** C86, C87; commits `cc34c63e`, `6893f50a`, `6c91904d`, `91514599`, `402efe1d`,
+  `c2f7f630`, `4fab10ea`, `b0b11807`, `b8e8014d`, `11e646db`, `bc1094e7`.
 
 ## What I learned from iterative supervision
 
