@@ -6,7 +6,8 @@ extends SceneTree
 ## control. what do you mean by every control? doesnt make sense"). Claude Code's design, approved
 ## ("go ahead with that design"): the van's health starts at 100; a crash takes 4 for each m/s of
 ## its impact above 2 m/s, so a parking bump takes nothing and a 50 km/h wall about half; at 0 the
-## van limps at 15 km/h until it is recovered (the pause menu's Recover van, or a checkpoint), which
+## van limps at 20 km/h (15 at first; raised after the fresh review, the author's "Limp at 20 km/h")
+## until it is recovered (the pause menu's Recover van, a retry or a loaded checkpoint), which
 ## mends it.
 ## V1 the line under the objective no longer gives the way ("Next: ...", "Freight depot, bay 2"):
 ##    each objective's title names where to go (Mission 1 opens on its first stop), and the line
@@ -15,8 +16,8 @@ extends SceneTree
 ##    says "every control".
 ## V3 the van's health is 100 at the start; a bump under 2 m/s takes nothing; a crash takes 4 for
 ##    each m/s of its impact above 2 m/s (as the van reports the impact); it never goes below 0.
-## V4 at 0 the van limps: driven flat out it holds 15 km/h; recovered, its health is 100 again and
-##    it drives faster than that.
+## V4 at 0 the van limps: driven flat out it holds 20 km/h, still fast enough for Mission 1's man to
+##    step out (its MIN_STEP_SPEED); recovered, its health is 100 again and it drives faster.
 ## V5 beside the speed in the corner, the van's health: a heart (the author: "switch to heart") and
 ##    a bar filled to the health; Ethan's health bar has the heart too.
 
@@ -27,7 +28,10 @@ const FIRST_STOP := "DRIVE TO THE SWITCHBACKS"
 const FULL := 100.0
 const FROM := 2.0
 const PER := 4.0
-const LIMP := 15.0 / 3.6
+const LIMP := 20.0 / 3.6
+## Mission 1's crossing: the man steps out only before a van this fast (the fresh review: a van that
+## limped slower could never bring him out, and Mission 1 ended without its hit).
+const NightFreight = preload("res://features/missions/night_freight/first_drive.gd")
 ## Open ground in the depot's yard, and the van's way across it to a wall the test puts down.
 const YARD := Vector3(-8.0, 0.1, 90.0)
 const WALL_AHEAD := 6.0
@@ -201,9 +205,11 @@ func _check_limp() -> void:
 		await physics_frame
 	var running := await _flat_out()
 	_check(absf(floor_health) < 0.01 and limping <= LIMP + 0.15 and limping >= LIMP - 1.0
-		and absf(mended - FULL) < 0.01 and running > LIMP + 1.0, ("V4: after %d crashes its health "
-		+ "%.1f, driven flat out it holds %.2f m/s (15 km/h is %.2f); recovered, %.1f, and flat out "
-		+ "%.2f m/s") % [crashes, floor_health, limping, LIMP, mended, running])
+		and limping >= NightFreight.MIN_STEP_SPEED and absf(mended - FULL) < 0.01
+		and running > LIMP + 1.0, ("V4: after %d crashes its health %.1f, driven flat out it holds "
+		+ "%.2f m/s (20 km/h is %.2f; Mission 1's man steps out from %.2f); recovered, %.1f, and flat "
+		+ "out %.2f m/s") % [crashes, floor_health, limping, LIMP, NightFreight.MIN_STEP_SPEED,
+		mended, running])
 
 
 ## The van's fastest speed (m/s) over 4 s with the accelerator held down.
