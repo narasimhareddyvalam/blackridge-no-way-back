@@ -1418,7 +1418,8 @@ func _process(delta: float) -> void:
 			(van.get_camera() as Camera3D).make_current()
 	hud.set_drive_readout(van.occupied and view_mode == "third" and not _on_title
 		and not (cutscene != null and bool(cutscene.get("playing"))), absf(van.actual_speed) * 3.6,
-		van.gear, van.health)
+		van.gear, van.health, "off" if not van.headlights_on else ("high" if van.high_beams
+		else "low"))
 	_show_combat()
 	_show_meters()
 	_guide_to_van()

@@ -13,6 +13,7 @@ const MissionMap = preload("mission_map.gd")
 const ObjectiveMarker = preload("objective_marker.gd")
 const SeenMarks = preload("seen_marks.gd")
 const HealthIcon = preload("health_icon.gd")
+const VanGauge = preload("van_gauge.gd")
 ## The HUD's lettering, Barlow Condensed SemiBold (SIL Open Font License 1.1, `fonts/OFL.txt`).
 const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 ## The objective beside the mission map (#356): its left edge clear of the map, its foot level
@@ -54,10 +55,6 @@ const CARD_TOP := 26.0
 const HEALTH_GAP := 6.0
 const HEALTH_HIGH := 6.0
 const HEALTH_GREEN := Color("62c16f")
-## The van's health beside its speed (2026-12-19): its bar's size, and its colour as it falls.
-const VAN_BAR := Vector2(92.0, 8.0)
-const HEALTH_AMBER := Color("e0a84a")
-const HEALTH_RED := Color("d64541")
 
 ## The cues' sounds (C85) and their levels, set under the rain and the engine.
 const CUES := "res://features/audio/ui/"
@@ -106,11 +103,8 @@ var _help_flow: HFlowContainer
 var _help_text := ""
 ## The van's speed and gear, in third person at the wheel (design §9.1).
 var _readout: PanelContainer
-var _readout_speed: Label
-var _readout_gear: Label
 var _readout_text := ""
-var _van_health_fill: ColorRect
-var _van_health_words: Label
+var _gauge: Control
 var _ammo: Label
 var _health_bar: ColorRect
 var _health_fill: ColorRect
@@ -626,14 +620,7 @@ func _build_readout(root: Control) -> void:
 	_readout = PanelContainer.new()
 	_readout.name = "DriveReadout"
 	_readout.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var panel := StyleBoxFlat.new()
-	panel.bg_color = Color(0.02, 0.025, 0.03, 0.62)
-	panel.set_corner_radius_all(10)
-	panel.content_margin_left = 16.0
-	panel.content_margin_right = 12.0
-	panel.content_margin_top = 4.0
-	panel.content_margin_bottom = 6.0
-	_readout.add_theme_stylebox_override("panel", panel)
+	_readout.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_readout.anchor_left = 1.0
 	_readout.anchor_right = 1.0
 	_readout.anchor_top = 1.0
@@ -644,72 +631,22 @@ func _build_readout(root: Control) -> void:
 	_readout.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_readout.visible = false
 	root.add_child(_readout)
-	var rows := VBoxContainer.new()
-	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rows.add_theme_constant_override("separation", 2)
-	_readout.add_child(rows)
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 10)
-	rows.add_child(row)
-	var column := VBoxContainer.new()
-	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", -10)
-	row.add_child(column)
-	_readout_speed = _lettered(_label("0", 44))
-	_readout_speed.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	column.add_child(_readout_speed)
-	var unit := _lettered(_label("KM/H", 13, Color("9aa0a3")))
-	unit.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	column.add_child(unit)
-	var chip := _keycap("D", 20)
-	_readout_gear = chip.get_child(0) as Label
-	row.add_child(chip)
-	rows.add_child(_van_health_row())
+	_gauge = VanGauge.new()
+	_gauge.name = "VanGauge"
+	_gauge.font = LETTERING
+	_readout.add_child(_gauge)
 
 
-## The van's health under its speed: the heart, a bar, the per cent.
-func _van_health_row() -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.name = "VanHealth"
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 8)
-	var icon := HealthIcon.new()
-	icon.name = "VanHealthIcon"
-	row.add_child(icon)
-	var bar := ColorRect.new()
-	bar.name = "VanHealthBar"
-	bar.color = Color(1.0, 1.0, 1.0, 0.14)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	bar.custom_minimum_size = VAN_BAR
-	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	row.add_child(bar)
-	_van_health_fill = ColorRect.new()
-	_van_health_fill.name = "VanHealthFill"
-	_van_health_fill.color = HEALTH_GREEN
-	_van_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_van_health_fill.size = VAN_BAR
-	bar.add_child(_van_health_fill)
-	_van_health_words = _lettered(_label("100%", 15, Color("cfd4d0")))
-	_van_health_words.custom_minimum_size.x = 40.0
-	row.add_child(_van_health_words)
-	return row
-
-
-## The van's speed (km/h, as its gauges read), gear and health (0 to 100) in the corner, when the
-## app shows it: in third person at the wheel, where the dashboard is out of sight; never during a
-## cutscene or menu. The health's bar is green, amber below half, red below a quarter.
-func set_drive_readout(shown: bool, speed_kmh: float, gear: int, health: float = 100.0) -> void:
+## The van's speed (km/h, as its gauges read), gear, health (0 to 100) and headlights ("off",
+## "low", "high") on the corner's analog dial (C90, `van_gauge.gd`), when the app shows it: in third
+## person at the wheel, where the dashboard is out of sight; never during a cutscene or menu.
+func set_drive_readout(shown: bool, speed_kmh: float, gear: int, health: float = 100.0,
+		beams: String = "low") -> void:
 	var now := shown and not _cinematic and not menu_visible
 	_readout.visible = now
-	_readout_speed.text = "%d" % roundi(speed_kmh)
-	_readout_gear.text = "R" if gear < 0 else "D"
-	var share := clampf(health / 100.0, 0.0, 1.0)
-	_van_health_fill.size = Vector2(VAN_BAR.x * share, VAN_BAR.y)
-	_van_health_fill.color = HEALTH_GREEN if share > 0.5 else (HEALTH_AMBER if share > 0.25
-		else HEALTH_RED)
-	_van_health_words.text = "%d%%" % roundi(health)
-	_readout_text = "%d km/h  %s" % [roundi(speed_kmh), _readout_gear.text] if now else ""
+	var letter := "R" if gear < 0 else "D"
+	_gauge.show_state(speed_kmh, letter, health, beams)
+	_readout_text = "%d km/h  %s" % [roundi(speed_kmh), letter] if now else ""
 
 
 ## What the corner reads ("" when hidden).
