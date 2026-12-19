@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: 57 of 57 sounds of the batch load (missing [])
+PASS: M2: the harbour: water at the quay 3 of 3, a fender 1, the crane's hum 1, the masts' ballasts 4 of 4, a container clank 1, the fence 1, the one-shots repeating (true)
+PASS: M3: the airfield: the windsock's flutter at the sock (true), the beacon's motor at the beacon (true), the field's wind 1, the fence 1
+PASS: M4: the valley: thunder from afar 2 of 2, a dog 1, the forest 4 of 4, an owl 1, a drain 1, gutters 4, the transformer 1
+PASS: M5: the office's fixtures 4, its fire door 1, its coffee 1; the yard's and compound's gates on their own motors, the yard's keypad silent (true); Maya's code 4 beeps of 4, the service gate's motor 1
+PASS: M6: the M16's shot 1, casings 1, the impact 1 (hit true), the empty click 1; the reload's sounds at frames { "rifle_mag_out": 14, "rifle_mag_in": 47, "rifle_charge": 65 } (out 14, in 47, the handle 65); the fallen man's thud 1
+PASS: M7: the pause menu's whoosh 1, focus ticks 1, presses 1, back 1
+PASS: M8: a new objective chimes 1 time(s) when set twice, a text's tone 1, a checkpoint 1; failure handlers cueing the sting 6 of 6, the drive's completion its sting (true)
+PASS: M9: the gear 1, the cabin light 1, the rear doors 1 and 1, the engine off 1; a vehicle heard moving (true) and silent standing (true); the SUVs carry it (true), the oncoming van too (true)
+PASS: M10: the window's scene: the wrap 1, the crate 1; the crossing's tarp laid with its sound (true)
+PASS: M11: the ending's afternoon sounds 6 of 6 on the Master bus in its own world, 0 left at the black
+MORE SOUNDS RESULT: 11/11 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

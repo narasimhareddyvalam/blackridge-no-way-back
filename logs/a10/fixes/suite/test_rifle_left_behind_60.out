@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: G1: armed at Last Run's stage 1 (true); after New game, on foot in Night Freight, the rifle neither armed (false) nor shown (false)
+PASS: G2: Continue into Last Run at stage 1 arms it again (true)
+RIFLE LEFT BEHIND RESULT: 2/2 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

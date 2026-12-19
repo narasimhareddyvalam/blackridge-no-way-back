@@ -265,7 +265,9 @@ first 40 were. Design:
   are removed at the black, so the black and the title stay silent.
 - **Borrowed sounds replaced:** the yard's and compound's gates used a forklift's pump pitched down,
   and the yard's keypad used a scanner's beep. Both now play the gate motor and keypad beep made for
-  them. Ethan's M16 played the pistol's shot, and now has its own.
+  them. Ethan's M16 played the pistol's shot, and now has its own. (On 2026-12-19 the yard's keypad
+  stopped keying, and so beeping: no one in the story has its code since C73. The keypad beep plays
+  at the airfield's service gate.)
 - **New loops** are set to loop on import (`loop_mode=2`), and `check_sound_loops.py` checks every
   one of them.
 
@@ -331,7 +333,7 @@ first 40 were. Design:
 | `fluorescent_buzz` | `life/fluorescent_buzz.wav` | 6.0 | loop | each of the office's ceiling fixtures (`office_block.gd`) | The steady buzz of fluorescent tube lights in a quiet office at night, constant |
 | `coffee_machine` | `life/coffee_machine.wav` | 8.0 | loop | the office's coffee machine, as Ethan gets a coffee | An office coffee machine brewing, gurgling water and a low pump hum, constant |
 | `fire_door_bar` | `scenes/fire_door_bar.wav` | 1.5 | once | the office's fire door opened | A heavy steel fire exit door's push bar pressed, a loud metallic clunk as the latch releases and the door swings |
-| `keypad_beep` | `scenes/keypad_beep.wav` | 0.5 | once | Maya's code at the service gate (four beeps); also the container yard's keypad, which no mission uses yet | One short beep of an electronic security keypad button press |
+| `keypad_beep` | `scenes/keypad_beep.wav` | 0.5 | once | Maya's code at the airfield's service gate (four beeps) | One short beep of an electronic security keypad button press |
 | `gate_motor` | `scenes/gate_motor.wav` | 6.0 | loop | the sliding gates while they move (yard, compound, airfield) | An electric sliding security gate's motor running, a steady mechanical hum with rollers rolling on a steel track, constant |
 | `crate_pry` | `scenes/crate_pry.wav` | 3.0 | once | the window's scene, 1.2 s in, through the glass (`window_scene.gd`) | A crowbar prying open the lid of a wooden crate, nails squeaking and wood creaking and cracking |
 | `wrap_cut` | `scenes/wrap_cut.wav` | 1.5 | once | the window's scene, 0.3 s in | A utility knife slicing through tight plastic stretch wrap on a pallet, a quick tearing slice |

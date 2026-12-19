@@ -1,5 +1,31 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: the two small fixes, and the author's notes.**
+
+- **The windsock** (the author: "alright fix them first"): moved to 85 m south of the runway's
+  centreline, outside the PC-12's object-free area (500 ft wide; AC 150/5300-13B Chg 1, Tables 6-1
+  and G-3; AC 150/5340-30J 6.6.3.1; both circulars downloaded and read, cited in `airfield.gd`);
+  `test_made_props` P8 (`cc34c63e`, `6893f50a`).
+- **The container yard's keypad** keys nothing: its keying, unreachable since C73, and its beep
+  taken out; the pedestal, the stop line and the gate's free-exit loop kept; `test_container_yard`
+  C3, `test_more_sounds` M5 (`6c91904d`, `91514599`).
+- **Checked:** the full suite (`SCRATCH=<scratch>/suite_clones_fixes LOG_DIR=logs/a10/fixes/suite
+  scripts/run-all-tests.sh --workers 3`): "ALL CHECKS: 0 not as they should be", 182 logs, 3,233
+  of 3,233 checks; the playthrough reached the title screen (`logs/a10/fixes/playthrough/`).
+- **The author's notes** are in TEST-REPORT ("Author's checks and observations"), as written, less
+  the two limitations fixed today. The check rows record "i played and its done"; the exported
+  build's play waits for the final export. SUBMISSION's known limitations: the two fixed gaps are
+  gone, and the author's line on no external playtest is added.
+- **Left as found (deferred):** the yard's swap, bay and dark-van door code, and
+  `test_container_yard`'s swap and reload checks (not run), unused since C73 as the keypad was;
+  `tools/captures/film_mission_two.gd` follows the pre-C73 Mission 2 and no longer runs as written.
+  For later runs: `scripts/run-all-tests.sh` stops if `../blackridge-test-clones` is left from an
+  earlier run, so pass `SCRATCH`.
+- **Next:** Lily's rigged walk (Mixamo, on the author's login; her body for upload is
+  `source_assets/mixamo/lily/lily_for_mixamo.fbx`), then the airfield, the hangar office, the depot
+  and the viewpoint dressed (the author: "make it more lively"), then the frame rate, the export
+  and the films.
+
 **Continued 2026-12-19: the author's writing is in.**
 
 - `FRICTIONAL.md`: the author's reflection, "What I learned from iterative supervision", pasted
