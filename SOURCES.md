@@ -14,7 +14,7 @@ follows with its text unchanged; its graded copy is at tag `a5`.
 | Godot Engine | 4.7.2 stable (standard), Forward+ on Metal | The game, its tests and its export (MIT) |
 | Claude Code | Anthropic's Claude; the final stretch with Claude Opus 5.5 | Wrote most of the code, tests, tools and documents at the author's direction, in sessions that each end in `HANDOFF.md` |
 | OpenAI Codex | | Set up the repository in October 2026 (`AGENTS.md`, `docs/CLAUDE_HANDOFF.md`) and a few later steps |
-| ElevenLabs | Sound Effects API, 2026-12-18, the author's key, on the author's paid plan | Generated the 97 sound effects listed in `docs/AUDIO.md`, 40 (C80) and then 57 more (C85), originals in `source_assets/audio/elevenlabs/`; a paid plan includes a commercial licence (ASSETS.md, section 1) |
+| ElevenLabs | Sound Effects API, 2026-12-18, the author's key, on the author's paid plan | The author generated the 97 sound effects with it, 40 (C80) and then 57 more (C85), from Claude Code's prompts (`docs/AUDIO.md`); originals in `source_assets/audio/elevenlabs/`; a paid plan includes a commercial licence (ASSETS.md, section 1) |
 | Blender | 5.2.2 LTS, run by scripts | Built the house, the farm, the van's fittings; converted every downloaded model (`tools/art/`) |
 | Blender MCP | | Searched and imported Sketchfab and Poly Haven models into Blender |
 | ffmpeg | 8.0.1 | Readied the sounds: mono, trimmed, loops joined in step |
@@ -32,23 +32,27 @@ generated asset is also credited beside it, with its source and licence:
 `game/features/characters/ATTRIBUTION.md` (the cast: Mixamo animations, Microsoft Rocketbox avatars
 under MIT, Sketchfab models under CC BY 4.0), the `ATTRIBUTION.md` files in
 `game/features/environments/*/art/`, `game/features/missions/last_run/art/`,
-`game/features/vehicles/freight_van/art/*/` and `game/features/weapons/rifle/`, and the
+`game/features/vehicles/freight_van/art/*/`, `game/features/weapons/rifle/` and
+`game/features/audio/` (the sounds), and the
 `POLYHAVEN.md` files (CC0; each lists its catalog ID beside the local name). The HUD's font is
 Barlow Condensed (SIL Open Font License, `game/features/ui/driving_hud/fonts/OFL.txt`). The house,
 the barn and silo, the signs and the generated textures were made for this game by its scripts.
-The 97 generated sounds (ElevenLabs, on the author's paid plan) are the van, the doors, the phone
-and the footsteps, then the fight, the menus' cues, the places, the scenes' events and the ending's
-afternoon; the other 30 sounds were made in code. No asset's licence is known to be unresolved.
+The 97 sound effects the author generated with ElevenLabs, on the author's paid plan, are the van,
+the doors, the phone and the footsteps, then the fight, the menus' cues, the places, the scenes'
+events and the ending's afternoon; the other 30 sounds were made in code. No asset's licence is
+known to be unresolved.
 
 ## Human and AI contributions
 
 - **The author:** the story and the game's design; every decision recorded in
   `docs/DESIGN_DECISIONS.md` (C11 to C85: the realism bar, four missions, the camera, the house
   built for the game, the play screen, the sounds, the props made for the game); the shaders of
-  Assignment 5; approving each step and judging how the game looks, sounds and plays.
+  Assignment 5; the 97 sound effects, generated with ElevenLabs on the author's own paid plan and
+  credits; approving each step and judging how the game looks, sounds and plays.
 - **Claude Code:** the code, scenes, tests, tools, documents and audits, each at the author's
-  direction and approval; the naming pass; the guards' audit and its fix; the export and its
-  records; drafts of GDD.md and the final CHANGE-BRIEF.md for the author's review.
+  direction and approval; the naming pass; the guards' audit and its fix; the prompts for the
+  sound effects and the script that sends them and readies each one; the export and its records;
+  drafts of GDD.md and the final CHANGE-BRIEF.md for the author's review.
 - **What the author accepted, changed or rejected:** recorded per step in
   `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` and `docs/DESIGN_DECISIONS.md`; for example, the author
   rejected the Rocketbox patrol guards (#321) and the hands in the cab (#355), kept the copyright

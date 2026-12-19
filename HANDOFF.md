@@ -1,5 +1,27 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: the sound effects credited to the author, and FRICTIONAL.md.**
+
+- **The credits** (the author: "make sure the sound effects are credited to me"): the game's
+  credits screen (SOUND, `front_menu.gd`) now says Narasimha Reddy Valam generated the 97 sound
+  effects with ElevenLabs, and no longer says every other sound was made in code, untrue since
+  C85. `test_menus` pins both (red first, 19/20, `logs/a10/credits/red/`; then 20/20, and
+  `test_mouse_menus` 5/5, `logs/a10/credits/green/`). `game/features/audio/ATTRIBUTION.md` (new)
+  credits them beside the files; README, SOURCES, GDD (A15.1, A15.5), `docs/AUDIO.md` and ASSETS
+  use the same wording: the author generated them on their own paid plan and credits, Claude Code
+  wrote the prompts and the script.
+- **Full suite after it:** `LOG_DIR=logs/a10/credits/suite scripts/run-all-tests.sh --workers 3`:
+  "ALL CHECKS: 0 not as they should be"; 3,231 of 3,231 checks; every tools and teaching check as
+  it should be.
+- **The export is now behind the game** (the credits text changed): it is made again, with its
+  SHA-256 and the records that name it, after the two small fixes, before the films.
+- **FRICTIONAL.md:** the author's final-project entries and the five capacities (`e5207541`), then
+  the fixes the author approved (`ec07df21`). The course's audit: every row filled, 6 entries
+  marked retrospective, no findings; all 60 cited commits exist.
+- **Waiting on the author:** the FRICTIONAL section of look-driven iterations (proposed, not yet
+  approved); SOURCES' labor-separation disclosure; SUBMISSION's summary (`SUBMISSION.md` holds
+  Assignment 10's form, uncommitted); the frame-rate run; the play checks.
+
 **Continued 2026-12-19: the author's answers, and the writing opened for the author.**
 
 - **The generated sounds' licence is settled.** The author: "i used elevan labs paid plan".
