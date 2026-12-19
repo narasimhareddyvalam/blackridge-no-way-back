@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R1: in third person at about 30 km/h the corner reads the speed and gear ("30 km/h  D", the van at 29.9 km/h)
+PASS: R2: in reverse it reads R ("0 km/h  R")
+PASS: R5: during a cutscene it is empty ("")
+PASS: R3: in first person, where the gauges read it, it is empty ("")
+PASS: R4: on foot it is empty ("")
+VIEW READOUT RESULT: 5/5 passed; 0 failed
+WARNING: 94 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 27 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -623,8 +623,9 @@ func _credits_text() -> String:
 		+ "WildMesh 3D (Sketchfab: WildMesh_3D), licensed CC BY 4.0: the doe that steps into the "
 		+ "van's lights, scaled to a white-tailed doe's height, with twelve of her own clips.")
 	_section(lines, "MAYA, LILY AND ADRIAN", "Maya is Female_Adult_07, Lily is Female_Child_01 "
-		+ "and Adrian is Business_Male_03, from the Microsoft Rocketbox avatar library, with its "
-		+ "idles, its talk and its walk, released under the MIT license above.")
+		+ "and Adrian is Business_Male_03, from the Microsoft Rocketbox avatar library, released "
+		+ "under the MIT license above: Maya and Adrian with its idles, its talk and its walk, "
+		+ "Lily rigged with Adobe Mixamo's auto-rigger and moving with Mixamo animations.")
 	_section(lines, "THE PEOPLE AT WORK", "The man fuelling at the gas station is Male_Adult_04, "
 		+ "the depot's mechanic is Construction_Male_05 and its loading driver Delivery_Male_01, "
 		+ "the wharf's night watchman is Male_Adult_05 and the charter pilot Pilot_Male_01, from "

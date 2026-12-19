@@ -214,6 +214,11 @@ Claude Code converted them with `tools/art/convert_rocketbox.py` (its `maya` and
   kept.
 - **Lily:** scaled from 1.43 m to 1.12 m, a five-year-old's height; her Bip02 bones renamed
   Bip01 for the clips; 7,102 triangles.
+- **Lily, 2026-12-19** (the author: "i want to do rig animation for lily walk"): her Rocketbox body,
+  exported in its T-pose, rigged by Mixamo's auto-rigger on the author's account, with the clips
+  the author chose there: Sad Idle, Sad Walk and Jogging (Adobe's Mixamo terms, as Ethan's).
+  `tools/art/convert_mixamo.py` (its `lily` job) builds her; her Rocketbox textures and roughness
+  are kept. The Rocketbox clips f_idle_breathe_01 and f_walk_neutral_01 are no longer hers.
 - **Materials:** textures halved to 1024 pixels as WebP.
 
 ## Adrian (Mission 3's step 7, #359)

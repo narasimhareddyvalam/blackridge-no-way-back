@@ -118,7 +118,8 @@ Each character's model carries its clips; the models are in section 3.
 | The patrol guards | 3: idle, walk, run | Adobe Mixamo, put on the Sketchfab model by `tools/art/convert_patrol_guard.py` |
 | The men at the harbour | 5: idle, walk, run, a fall, sitting | Adobe Mixamo, put on the Sketchfab model by the same script |
 | The dock worker | 17: idle, walk, starting and stopping, four turns, sealing the van's doors, sitting down at his desk, a seated idle, standing up, checking and noting documents, taking documents, crouching | Microsoft Rocketbox's library |
-| Maya, Lily, Adrian and the other people | 1 to 4 each: idles, walks, talking, sitting, checking, crouching | Microsoft Rocketbox's library |
+| Lily | 3: a sad idle, a sad walk, a jog (2026-12-19) | Adobe Mixamo, on her own body rigged by Mixamo's auto-rigger (`tools/art/convert_mixamo.py`) |
+| Maya, Adrian and the other people | 1 to 4 each: idles, walks, talking, sitting, checking, crouching | Microsoft Rocketbox's library |
 | The deer | 12 of its 55: walks, trot, run, sprint, idles, grazing, turns, a jump | The Sketchfab model's own |
 
 ### Everything that moves without a clip
@@ -143,7 +144,7 @@ baked on or trimmed, its textures reduced and stored as WebP.
 | `characters/forklift_driver/` | The forklift driver | Downloaded and changed | Microsoft Rocketbox, Construction_Male_07; MIT | Seated at the forklift's wheel |
 | `characters/compound_guard/` | The warehouse compound's booth guard | Downloaded and changed | Microsoft Rocketbox, Security_Female_01; MIT | Seated; her holstered pistol removed (no gun in Mission 2, C51) |
 | `characters/maya/` | Maya | Downloaded and changed | Microsoft Rocketbox, Female_Adult_07; MIT | Four clips |
-| `characters/lily/` | Lily | Downloaded and changed | Microsoft Rocketbox, Female_Child_01; MIT | Scaled to a five-year-old's 1.12 m |
+| `characters/lily/` | Lily | Downloaded and changed | Microsoft Rocketbox, Female_Child_01; MIT; her rig and clips Adobe Mixamo's terms | Scaled to a five-year-old's 1.12 m; since 2026-12-19 rigged by Mixamo's auto-rigger, with Mixamo's Sad Idle, Sad Walk and Jogging |
 | `characters/adrian/` | Adrian Vale | Downloaded and changed | Microsoft Rocketbox, Business_Male_03; MIT | Three clips; his arm raised by IK in the game |
 | `characters/customer/`, `characters/mechanic/`, `characters/loader/`, `characters/watchman/`, `characters/pilot/` | The places' people: the man fuelling, the mechanic, the loading driver, the watchman, the pilot | Downloaded and changed | Microsoft Rocketbox, Male_Adult_04, Construction_Male_05, Delivery_Male_01, Male_Adult_05, Pilot_Male_01; MIT | The mechanic's hard hat removed |
 | `characters/patrol_guard/` | Mission 2's patrol guards | Downloaded and changed | "Security Guard - Rigged 3D Model" by qsardor57913, Sketchfab; CC BY 4.0 | `tools/art/convert_patrol_guard.py`: scaled to 1.80 m, Mixamo clips put on |

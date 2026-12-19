@@ -1,5 +1,27 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: Lily's walk rigged again (C86), and the places' downloads.**
+
+- **Lily** (the author: "i want to do rig animation for lily walk"; "lets do option A"; "downloaded
+  sad walk, use it"): her Rocketbox body, exported in its T-pose
+  (`source_assets/mixamo/lily/lily_for_mixamo.fbx`), rigged by Mixamo's auto-rigger on the
+  author's account, with Sad Idle, Sad Walk and Jogging; built by `convert_mixamo.py -- lily`.
+  `lily.gd` walks her up to 0.78 m/s and jogs her above; `epilogue_drive.gd`'s Seated folds her
+  Mixamo legs. Commits `402efe1d` (test, red first 0/4), `c2f7f630` (model and code).
+- **Checked:** `test_lily_walk` 4/4; every Lily suite and the menus pass; full suite
+  (`SCRATCH=<scratch>/suite_clones_lily LOG_DIR=logs/a10/lily/suite scripts/run-all-tests.sh
+  --workers 3`): "ALL CHECKS: 0 not as they should be", 183 logs, 3,237 of 3,237 checks. A
+  Blender still of her walk and jog is in `logs/a10/lily/stills/`; the author's look is open.
+- **The places** (the author: "make the locations more lively, add lot of props ... download
+  already existing old abondanded places or oil rig places"; "i dont like airfield and the hanger
+  office"): twelve models downloaded through Blender MCP, raw, outside Git, ten in
+  `source_assets/sketchfab/` (all CC BY: Ghosttisti's offshore oil rig platform, robertmasiboda's
+  Piaggio P-166 wreck, ixMkc1's rusted storage tank and chemical tanks, commonspence's propane
+  tank, SAWlauncher's site trailer, vitaliikohut.2's rusty car trailer, donnichols' worn shed,
+  ittoKubashi7's rusted pipes, step's gas bottles) and three in `source_assets/polyhaven/` (CC0:
+  Barrel 01, Barrel 03, Barrel Stove). Next: convert them, dress the airfield, the hangar office,
+  the depot and the viewpoint, credit and test them.
+
 **Continued 2026-12-19: the two small fixes, and the author's notes.**
 
 - **The windsock** (the author: "alright fix them first"): moved to 85 m south of the runway's

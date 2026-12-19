@@ -79,7 +79,7 @@ rescue, a family home, and one last chill.
 | --- | --- | --- |
 | F5.1 | Ethan Cole, played: on foot in third person, at the wheel in third person or the cockpit | **tested** (`test_on_foot` 54/54, `test_view_switch`, `test_first_person`) |
 | F5.2 | Maya, his sister: calls, the second phone, the docks | **tested** (`test_maya_call`, `test_handover`, `test_memo`) |
-| F5.3 | Lily, Maya's daughter, rescued in Mission 4 | **tested** (`test_lily_rescue`, `test_rescue`) |
+| F5.3 | Lily, Maya's daughter, rescued in Mission 4; on her own Mixamo rig with a sad walk and a jog (C86) | **tested** (`test_lily_rescue`, `test_rescue`, `test_lily_walk`); how her walk looks is a **human decision pending** |
 | F5.4 | Adrian, the crime boss, and his men (Assignment 9's armed guards) | **tested** (`test_hangar`, `test_ai_combat`, `test_adrians_suv`) |
 | F5.5 | The patrol guards of Mission 2 (Assignment 9's unarmed guards) | **tested** (`test_ai_stealth`, `test_escape`, `test_guard_search_clearance`) |
 | F5.6 | The dock worker whose son Ethan hit (C72) | **tested** (`test_seal_father`, `test_dock_worker`) |
