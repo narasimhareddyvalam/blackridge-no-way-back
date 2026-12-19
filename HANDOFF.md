@@ -1,5 +1,20 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: the author's writing is in.**
+
+- `FRICTIONAL.md`: the author's reflection, "What I learned from iterative supervision", pasted
+  verbatim (`4671c1dd`).
+- `SOURCES.md`: the author's labor-separation disclosure and the five capacities, with the fixes the
+  author approved (`21be1f55`).
+- `SUBMISSION.md`: Assignment 10's form (Assignment 9's stays at tag `a9`), with the author's own
+  "Summary of my work" pasted verbatim, as the author wants it. The author says its claims are true,
+  including listening to the sounds and reviewing the guards in play ("they are true, i did all
+  those and you dont know"). TEST-REPORT's HUMAN CHECK rows wait for the author's notes.
+- **Still to fill in `SUBMISSION.md`:** the films' revision, links and SHA-256s; the exported
+  build's play note; the author's own known limitations. The tag's SHA goes in the Canvas note.
+- **Next:** the two small fixes and Lily's rigged walk; then the export, the author's play of it,
+  the films, the pull request and the tag `a10`.
+
 **Continued 2026-12-19: FRICTIONAL.md's record of iterations, and Lily's walk.**
 
 - **FRICTIONAL.md** (the author: "i also feel like you havent been updating fractional.md with our
