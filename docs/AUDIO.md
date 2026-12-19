@@ -239,9 +239,10 @@ below), peaks at -3 dBFS.
   (`HANDOFF.md`).
 - **Still open:** the author listens; a generated sound is not final until the author says so. The
   music and the body's impact are not in the list, so they stay as they are.
-- **Licence:** whether the sounds may be used commercially depends on the author's ElevenLabs plan
-  (its terms give the free plan no commercial licence and ask it to credit ElevenLabs). The game's
-  credits name ElevenLabs.
+- **Licence:** settled on 2026-12-19. The author generated the sounds on a paid ElevenLabs plan,
+  and ElevenLabs' help centre says sound effects made on a paid plan may be used commercially, with
+  no credit required (`ASSETS.md`, section 1, with the links). The game's credits name ElevenLabs
+  anyway.
 - **Re-running:** a sound whose original is already in `source_assets/audio/elevenlabs/` is not
   asked for again (`--again` asks again); it is only finished again from that original.
 
@@ -276,8 +277,8 @@ get do them". The credits held: all 57 were generated in one run of
   scene opens: what the men have just done.
 - **The coffee machine** brews when Ethan gets his coffee, not on a timer.
 - **The levels and reaches** are set by ear from the existing sounds.
-- **Still open:** the author listens. As with the first batch, whether the sounds may be used
-  commercially depends on the author's ElevenLabs plan.
+- **Still open:** the author listens. The licence is settled as for the first batch: the author's
+  paid plan (`ASSETS.md`, section 1).
 
 | Sound | File (under `game/features/audio/`) | Seconds asked | Plays | Where | Prompt |
 | --- | --- | --- | --- | --- | --- |

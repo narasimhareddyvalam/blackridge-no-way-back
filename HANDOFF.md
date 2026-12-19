@@ -1,5 +1,30 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: the author's answers, and the writing opened for the author.**
+
+- **The generated sounds' licence is settled.** The author: "i used elevan labs paid plan".
+  `ASSETS.md` section 1 now says so and cites ElevenLabs' help centre (paid plans include a
+  commercial licence; sound effects made on one need no credit). `SOURCES.md` (its ElevenLabs row
+  now counts 97 sounds; the author's decisions run to C85), `GDD.md` (A15.4 and section 18; S16.5
+  now reads 178 of 178) and `docs/AUDIO.md` match.
+- **The two small gaps are fixed as the last step before the films** (the author: "fix them. do
+  this as last step before film"): the windsock, which may stand inside a real runway's
+  object-free area, and the container yard's keypad, which no mission uses. Until then they stay in
+  `SUBMISSION.md`'s known limitations. After the fix: the full suite, the playthrough, a new
+  export and its SHA-256, and every record that names the old one.
+- **The writing comes first** (the author: "lets finish the documentation first"):
+  `FRICTIONAL.md`, `SOURCES.md`'s labor-separation disclosure and `SUBMISSION.md`'s summary, in
+  the author's words. `SUBMISSION.md` now holds Assignment 10's form with the facts filled in
+  (Assignment 9's stays at tag `a9`); it is committed once the author has written their part. The
+  skeleton for `FRICTIONAL.md` is `FRICTIONAL.final-project-skeleton.md` in the session's scratch
+  folder.
+- **Checked:** `python3 -I tools/tests/check_first_drive_art.py` 0 failures; `check_names.py` 2,792
+  files, 0 failures; `check_sound_loops.py` 0 failures; `check_assets.py` 1,066 assets, 0 failures.
+  No game file changed, so the suite was not rerun.
+- **Still open:** the frame rate on power and on battery (a windowed run, with the author's OK);
+  the author's play checks; the films; the pull request; the tag, `a10` (the author, 2026-12-18
+  night: "no then just let it be a10").
+
 **Continued 2026-12-18, night: the rehearsal clean clone, at the author's word ("okay start the
 rehearsal clone now").**
 

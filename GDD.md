@@ -223,7 +223,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | A15.1 | The van, doors, starter, handbrake, phone, breathing and footsteps: generated with ElevenLabs on 2026-12-18 (generated assets, `docs/AUDIO.md`) | **tested** (`test_sound_states` 7/7, `check_sound_loops.py` 0 failures) |
 | A15.2 | Rain muffled in the cab and open on foot; the engine from the van on foot; footsteps by surface | **tested** (`test_sound_states`) |
 | A15.3 | Ambience and machines of each place, the music: made in code for this game | **tested** (`test_place_sounds`, `test_place_machines`) |
-| A15.4 | How it all sounds | **human decision pending**: the author listens; commercial use depends on the author's ElevenLabs plan |
+| A15.4 | How it all sounds | **human decision pending**: the author listens. The licence is settled: the sounds were generated on the author's paid ElevenLabs plan, which includes a commercial licence (ASSETS.md, section 1) |
 | A15.5 | The second batch (C85): 57 more sounds generated with ElevenLabs: the M16, the fight, the menus and cues, the van's switches, vehicles on the road, the places' ambience, the scenes' events, the ending's afternoon (`docs/AUDIO.md`) | **tested** (`test_more_sounds` 11/11, `check_sound_loops.py` 0 failures) |
 
 ## 16. Technical description
@@ -234,7 +234,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | S16.2 | Assignment 9's behaviour tree written from scratch (`game/shared/ai/`) and its suspicion meter, deciding for every guard in the finished game | **tested** (`test_ai_*`, `test_guard_search_clearance`); audited (`audit_guard_search.gd`) |
 | S16.3 | Saving: one file, version read first, the whole file validated before any state changes, a temporary file renamed over the old one; tests never touch the real save | **tested** (`test_save_rules`; `scripts/run-test.sh` fails on any change to the real save folder) |
 | S16.4 | The export: macOS, universal binary, ad-hoc signed, Forward+ (Metal); the preset excludes the tests and dev scenes | **tested** (`logs/a10/export`: the pack listing, the release export, its SHA-256, a headless run of the exported app) |
-| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (177 of 177) |
+| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (178 of 178) |
 | S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); GPU frame time on battery: **human decision pending** (a windowed run) |
 
 ## 17. Production plan
@@ -250,7 +250,7 @@ camera rework (C71 to C83) and this release, tagged `a10`. The two films are the
 | The frame rate on the M4 with the epilogue's traffic and long view | Measured on the CPU; the GPU's share is not measured (a windowed run) |
 | A downloaded asset's licence | Each recorded with its source (SOURCES.md); no unresolved licence known |
 | The exported app on another Mac | Ad-hoc signed, not notarized: macOS asks before opening it there |
-| The generated sounds | Commercial use depends on the author's ElevenLabs plan |
+| The generated sounds | Settled 2026-12-19: generated on the author's paid ElevenLabs plan, which includes a commercial licence (ASSETS.md, section 1) |
 
 ## 19. Open questions and recorded decisions
 
