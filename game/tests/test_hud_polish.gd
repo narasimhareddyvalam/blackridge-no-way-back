@@ -10,6 +10,10 @@ extends SceneTree
 ## P3 armed, the rifle's card at the upper right (his gun is an M16 since C68): a rifle's long
 ##    shape, at least 2.5 times as wide as it is tall, beside its rounds ("9 / 24"); his health a bar
 ##    along the foot of the map.
+## P4 the van's dial (C90) shows its heart beside the van's per cent, never over it (the author,
+##    2026-12-19, of the dial in the game: "the heart isnt in place correctly"): at 100%, 64% and
+##    5% the heart ends before the number begins, close by, the two on one line and centred together
+##    under the gear.
 
 const DrivingHud = preload("res://features/ui/driving_hud/driving_hud.gd")
 const HELP := "Press [ESC] for the pause menu and every control."
@@ -39,6 +43,7 @@ func _run() -> void:
 	await _check_subtitle()
 	await _check_help()
 	await _check_weapon()
+	await _check_dial_heart()
 	print("HUD POLISH RESULT: %d/%d passed; %d failed" % [_checks - _failures, _checks,
 		_failures])
 	quit(1 if _failures > 0 else 0)
@@ -131,3 +136,39 @@ func _check_weapon() -> void:
 		+ "the rifle's card %s at the upper right %s (%s), its long shape drawn %s beside \"%s\"; health "
 		+ "along the map's foot %s; put away, the card goes %s") % [shown, corner, rect, drawn,
 		rounds, under, hidden])
+
+
+func _check_dial_heart() -> void:
+	var notes: Array[String] = []
+	var seen: Array[String] = []
+	for health: float in [100.0, 64.0, 5.0]:
+		_hud.call("set_drive_readout", true, 38.0, 1, health, "low")
+		await _frames(2)
+		var gauge := _hud.find_child("VanGauge", true, false) as Control
+		var heart := _hud.find_child("GaugeHeart", true, false) as Control
+		var value := _hud.find_child("GaugeValue", true, false) as Label
+		if gauge == null or heart == null or value == null or not value.is_visible_in_tree():
+			notes.append("%d%%: the dial %s, its heart %s, its per cent %s" % [health, gauge != null,
+				heart != null, value != null])
+			continue
+		var h := heart.get_global_rect()
+		var v := value.get_global_rect()
+		var wanted := "%d%%" % roundi(health)
+		var middle := gauge.get_global_rect().get_center().x
+		var together := (h.position.x + v.end.x) / 2.0
+		seen.append("%s: heart %.1f-%.1f, number %.1f-%.1f, middle %.1f of %.1f" % [value.text,
+			h.position.x, h.end.x, v.position.x, v.end.x, together, middle])
+		if value.text != wanted:
+			notes.append("it reads \"%s\" for %s" % [value.text, wanted])
+		if h.end.x > v.position.x or v.position.x - h.end.x > 10.0:
+			notes.append("%s: the heart ends at %.1f, the number begins at %.1f" % [wanted, h.end.x,
+				v.position.x])
+		if absf(h.get_center().y - v.get_center().y) > 3.0:
+			notes.append("%s: the heart's middle %.1f, the number's %.1f" % [wanted, h.get_center().y,
+				v.get_center().y])
+		if absf(together - middle) > 3.0:
+			notes.append("%s: the pair's middle %.1f, the dial's %.1f" % [wanted, together, middle])
+	_hud.call("set_drive_readout", false, 0.0, 1, 100.0, "low")
+	_check(notes.is_empty(), "P4: the dial's heart beside its per cent: %s" % ("; ".join(notes)
+		if not notes.is_empty() else "; ".join(seen)))
+
