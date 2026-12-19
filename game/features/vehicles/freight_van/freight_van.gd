@@ -24,11 +24,13 @@ const SLOPE_GRAVITY: float = 9.8
 ## Code's design, approved: "go ahead with that design"): full at MAX_HEALTH; a crash takes
 ## DAMAGE_PER for each m/s of its impact above DAMAGE_FROM (a parking bump nothing, a 50 km/h wall
 ## about half); at 0 the van limps at LIMP_SPEED until `recover` mends it (the pause menu's Recover
-## van, or a checkpoint). Claude Code's figures.
+## van, a retry, a loaded checkpoint). LIMP_SPEED stays above Mission 1's MIN_STEP_SPEED, so even a
+## wrecked van brings the man out at the crossing (the fresh review; the author: "Limp at 20 km/h";
+## its reverse, 18 km/h, is slower already). Claude Code's figures.
 const MAX_HEALTH: float = 100.0
 const DAMAGE_FROM: float = 2.0
 const DAMAGE_PER: float = 4.0
-const LIMP_SPEED: float = 15.0 / 3.6
+const LIMP_SPEED: float = 20.0 / 3.6
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
 const WIPER_CYCLES: Array[float] = [0.0, 0.75, 1.1]
