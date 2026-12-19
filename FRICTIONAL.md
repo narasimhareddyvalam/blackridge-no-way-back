@@ -1,4 +1,4 @@
-# FRICTIONAL — honest log
+# FRICTIONAL — Development and Supervisory Record
 
 The author's log of what they tried, expected, saw, checked and learned, with
 human and AI work kept apart. Each entry is dated and points to a commit,
@@ -7,15 +7,11 @@ write the author's experiences. Entries marked "recorded by Claude Code"
 contain facts only. Assignment 5's entries come first, as submitted at tag
 `a5`; Assignment 6's begin under "Assignment 6" at the end.
 
-## Entry format
-
-- **Tried / expected:**
-- **What happened:**
-- **Checked or changed in response:**
-- **Learned / still unresolved:**
-- **Human vs AI:** what I wrote; what the agent wrote; what I accepted,
-  modified or rejected
-- **Trace:** commit, prompt, log or capture
+Entry format used throughout this log: each dated entry records what I tried or expected, what
+happened, what I checked or changed, what I learned or left unresolved, how I separated my decisions
+from AI-assisted work, and the trace that supports the account. Entries labelled as recorded by
+Claude Code are factual development records, not claims that I personally performed every
+implementation or test.
 
 ## 2026-10-28 — Changing games for the final
 
@@ -28,6 +24,8 @@ feels more realistic and has an interesting atmosphere. That is why I chose
 work with lighting, weather, shaders, and the environment. I knew changing games
 would mean more work, but I was more interested in this idea and wanted to try
 something new.
+
+- **Trace:** `7385eb8`; `docs/DEVELOPMENT_LOG.md`; project baseline recorded in the setup entry below.
 
 ## 2026-10-28 — Setup before the specification (recorded by Claude Code)
 
@@ -359,8 +357,35 @@ AI-assisted wording based on the recorded work, added at the author's request.
 
 ## 2026-11-22 — My own notes
 
-_For the author to write: what you tried, expected and saw, what you accepted, changed or
-rejected, and what is still unresolved._
+*AI-assisted wording based on the recorded decisions, review comments and project traces.*
+
+For Assignment 7, I wanted the short cinematics to feel like believable actions performed by
+Ethan, rather than animations that simply moved a character from one state to another. The
+reload clip made this especially clear. I rejected the first hand-keyed pistol version because
+the way Ethan held the weapon did not look realistic. I chose motion-captured movement instead,
+then selected an M16 rifle and reviewed the result closely.
+
+I did not treat the first assembled animation as finished. I reviewed the recorded clips and
+pointed out specific problems with the hands, weapon grip, charging handle, rifle orientation
+during the reload, and how the weapon was put away. Those details mattered because the player
+sees the character at close range, and an incorrect grip can make an otherwise polished
+animation feel unconvincing. The corrections were checked against the rifle's actual parts and
+handling rather than accepted only because the animation played.
+
+I applied the same standard to the shock reaction in the van. The first version did not read
+clearly: Ethan's hands were not convincingly placed on the steering wheel and his posture did
+not communicate the intended reaction. The animation was revised around the wheel's actual
+position, Ethan's reach and the timing of the reaction. The resulting checks included the
+wrist-to-wheel relationship and the pinned animation frames.
+
+The main lesson I took from this work is that animation quality depends on physical plausibility
+and on how an action reads in the camera, not just on whether an animation file exists or a
+state transition succeeds. I used AI assistance for implementation, capture and technical
+measurement, but I made the visual judgments, rejected work that did not meet the realism bar,
+and directed the corrections.
+
+- **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #362–#406; `docs/TUNING.md`;
+  `TEST-REPORT.md`; commit history through `516c7f2`.
 
 ## Assignment 9
 
@@ -436,3 +461,246 @@ One important change was testing the suspicion meter at different physics tick r
 I accepted Claude's recommendation to use a behaviour tree with a suspicion meter. Claude helped with the implementation, tests and teaching projects. The test results show that all 2844 checks passed and the guards are within the performance budget. I also wanted to make sure none of the existing game features were broken.
 
 I still need to play both missions with the debug view enabled and check how the guards behave during actual gameplay. I also need to go through the tutorial from a fresh clone and have someone else try an exercise. These checks will help me see if the tutorial is easy to follow and if anything needs to be changed.
+
+- **Trace:** `e7577cc`, `87bbd6f`, `6eed267`, `39afdd4`, `40c1af1`, `f418b26`;
+  `teach/DEBUGGING.md`; `TEST-REPORT.md`; `docs/CLAUDE_HANDOFF.md`.
+
+## Final project — 2026-12-13 to 2026-12-18
+
+The entries in this section bring the development record forward from the Assignment 9
+implementation into the final project work. They distinguish my design choices, review
+decisions and acceptance criteria from implementation and test work performed with AI
+assistance. The wording is AI-assisted and is grounded in the dated design decisions, commit
+history and project records listed in each trace.
+
+## 2026-12-13 — Dialogue revisions
+
+- **Tried / expected:** I reviewed the dialogue as part of the story experience. I wanted the
+  conversations to communicate the situation clearly and feel connected to the characters and
+  events, rather than functioning as disconnected instructions.
+- **What happened:** The dialogue was revised through a Codex-assisted session. The resulting
+  decisions and changes are recorded as C69 and C70 in the design-decision record.
+- **Checked or changed in response:** I reviewed the proposed dialogue changes and chose which
+  revisions to keep. The accepted work was committed as `785a9ef`.
+- **Learned / still unresolved:** Dialogue has to support both story comprehension and pacing.
+  A line can be understandable but still feel out of place if it does not fit the character or
+  moment. The dialogue work therefore remained subject to my review rather than being accepted
+  solely because it had been generated or implemented.
+- **Human vs AI:** I directed the revision and made the acceptance decisions. Codex assisted
+  with carrying out the selected changes.
+- **Trace:** C69 and C70 in `docs/DESIGN_DECISIONS.md`; `785a9ef` (committed as found on
+  2026-12-15).
+
+## 2026-12-14 to 2026-12-15 — Story and camera rework
+
+- **Tried / expected:** After the loading-pallet sequence, I felt that the story progression
+  was not connected strongly enough to what came before. I wanted the next part of the game to
+  feel like a continuation of the same story, not a sequence of unrelated gameplay tasks. I
+  also wanted the camera and presentation to support emotional moments without taking control
+  away from the player unnecessarily.
+- **What happened:** I considered the professor's feedback about the camera and reviewed
+  alternative story directions. I chose to keep the original story direction and develop it
+  one mission at a time, rather than replace it with a completely different story. The design
+  established four missions and clarified the roles of the pedestrian and the father.
+- **Checked or changed in response:** I reviewed the story and camera proposal before it was
+  treated as the implementation plan. I chose option C: preserve the original story, develop it
+  mission by mission, and use third-person presentation by default. I retained the pedestrian
+  and the father as important story elements and reviewed the resulting design before
+  implementation proceeded.
+- **Learned / still unresolved:** Story continuity and camera language need to be considered
+  together. A camera change should support what the player needs to understand or feel at that
+  moment; it should not be added only to make a scene look more cinematic. The design is a
+  controlled direction for implementation, not evidence that every scene has passed a final
+  playtest.
+- **Human vs AI:** Claude Code proposed approaches and prepared the design for my approval. I
+  chose the original-story direction, option C, third-person as the default camera, and the
+  pedestrian/father story elements. I reviewed and directed the final design.
+- **Trace:** C71–C77; `8cc458c`
+  (`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`);
+  `14a0f92`.
+
+## 2026-12-16 — Plans A to C and a first-time reader's report
+
+- **Tried / expected:** I wanted the approved story and camera direction to become a coherent
+  playable structure. The goal was to build the planned work in a controlled sequence, with
+  checks at each stage, rather than make a large unreviewed change.
+- **What happened:** Plans A to C were built overnight under the standing approval recorded in
+  C77. The work was committed as each step passed its tests. A first-time reader then reviewed
+  the material and gave it a score of 6.5/10, raising four questions that I answered.
+- **Checked or changed in response:** The implementation was checked through the recorded
+  automated suites. The plan commits show that the work was separated into stages, and the
+  handoff record captured the resulting state. I used the reader's report as feedback about
+  clarity and presentation, rather than treating the score alone as proof of quality.
+- **Learned / still unresolved:** A project can be technically complete in a narrow sense and
+  still leave questions for someone encountering it for the first time. External reading is
+  useful because it tests whether the story and instructions communicate without relying on
+  the developer's knowledge of the project. The exact four questions and my full responses
+  should be read from the corresponding review record, not reconstructed here.
+- **Human vs AI:** Claude Code carried out the approved plans and committed each step after its
+  tests passed. I provided the standing approval, reviewed the first-time reader's feedback
+  and answered the questions.
+- **Trace:** C78; `adb9d22` (121 suites green); `671c1a1` (HANDOFF).
+
+## 2026-12-17 — Home environment, play screen and GPS route
+
+- **Tried / expected:** I reviewed the home environment and the player-facing route guidance.
+  The house looked too much like a model house, so I wanted it to feel more like a believable
+  place in the game world. I also wanted the route instructions to be easy to understand, with
+  clear navigation cues suited to a driving game.
+- **What happened:** The environment and route were presented for review. I identified that
+  the route colour was too pink and that the route graphic was too wide relative to the road.
+  I wanted the route to remain readable without looking wider than the surface the vehicle
+  should follow. The play screen and related menu elements were also developed.
+- **Checked or changed in response:** I directed the colour change from pink toward orange and
+  clarified the width constraint: the route should be as wide as the navigation icon requires,
+  but it should not exceed the road width. I reviewed the stills and resulting interface
+  changes, including clickable menus and the help box.
+- **Learned / still unresolved:** A navigation overlay is part of the world presentation, not
+  just a UI line. Its colour, thickness and alignment affect whether it feels integrated with
+  the road. The house review also reinforced that a technically correct model can still look
+  artificial when its proportions or presentation do not fit the scene.
+- **Human vs AI:** I set the visual direction and limits for the route and environment.
+  Claude Code implemented the changes and supplied stills for review. I identified what did
+  not look right and directed the revisions.
+- **Trace:** C80–C83; `66290b7` (route); `997bbb6` (clickable menus);
+  `b0ae3e0` (help box).
+
+## 2026-12-18 — Naming, audio, guard audit and export
+
+- **Tried / expected:** I reviewed the project naming against the professor's naming check and
+  worked through the audio setup, including the ElevenLabs key and asset-licensing
+  considerations. I also wanted the guard behaviour checked in the actual warehouse
+  environment and wanted a distributable macOS build.
+- **What happened:** The first key paste included unrelated text, so the input needed to be
+  corrected before continuing. The asset naming pass renamed 371 textures and 17 assets. New
+  sounds were generated and incorporated. The guard audit found that guards could walk through
+  the warehouse, and a subsequent fix addressed that behaviour. The macOS export was produced.
+- **Checked or changed in response:** I directed the naming cleanup, sound and licence
+  decisions, top-level project cleanup and clip renames. The guard audit and fix were recorded
+  separately so the defect and correction could be traced. The export was placed under
+  `logs/a10/export/` for the later exported-build play check.
+- **Learned / still unresolved:** Asset integration includes more than importing a file. Names,
+  provenance, licence status, runtime behaviour and the exported build all matter. A guard
+  behaviour that appears acceptable in a narrow test can still fail when observed against the
+  actual level geometry. Producing an archive is not the same as verifying that the packaged
+  game launches and plays correctly.
+- **Human vs AI:** Claude Code performed the recorded bulk rename, generated the sounds,
+  produced the guard audit, corrected the warehouse traversal issue and built the export. I
+  chose the licence direction, top-level cleanup and clip renames, and reviewed the results.
+  The record does not claim that the final exported-build play check has already been completed.
+- **Trace:** `1881794`–`ca84874` (asset naming); `374b3ee` (sounds);
+  `604f100` and `d522923` (guard audit and fix); `logs/a10/export/`.
+
+## Supervisory capacities
+
+The following examples identify five different forms of supervision demonstrated during the
+project. Each is tied to a recorded decision or implementation trace. The descriptions explain
+why the decision mattered; they do not claim that an automated tool made the underlying
+judgment.
+
+### PA — Plausibility Auditing
+
+**Moment:** reviewing the house and GPS route on 2026-12-17.
+
+When I reviewed the home environment and route display, I did not accept them simply because
+they appeared in the scene and the navigation feature worked. The house looked like a model
+house rather than a believable lived-in location. The route also looked too pink and too wide
+for the road. I asked for the route colour to move toward orange and set a clear proportional
+limit: the route should communicate the intended path without becoming wider than the road
+itself.
+
+This mattered because the player's trust in a 3D world comes from small visual relationships.
+A route that is too wide looks like an overlay pasted on top of the world, while an artificial
+house can make the surrounding environment feel like a set. These issues are not necessarily
+caught by a test that checks whether a route exists or whether a model loads. They require
+looking at the result in context and judging whether it is plausible.
+
+**Trace:** C80–C83; `66290b7`; `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`.
+
+### PF — Problem Formulation
+
+**Moment:** defining the Assignment 5 shader predictions before implementation.
+
+For Assignment 5, I wrote the shader predictions and committed the brief before the shader
+implementation was committed. I had to decide what the night dashboard effect and foggy window
+effect were supposed to do, what values I expected to observe, and how I would compare the
+result with those predictions. I also changed the original effect ideas: rather than focusing
+on wet metal or a general rain effect, I chose dashboard dimming and foggy glass because they
+were more directly connected to the van-driving experience.
+
+This was problem formulation because I defined the behaviour and expected result before the
+implementation work. The later captures could then be compared against an explicit prediction.
+The work also showed me that a brief is useful only when its values and explanations are
+specific enough to be checked.
+
+**Trace:** `2729c26` (Assignment 5 brief); `c055037` (shader implementation);
+`CHANGE-BRIEF.md`; `docs/LANGUAGE_NOTES.md`.
+
+### TO — Tool Orchestration
+
+**Moment:** sequencing the work on 2026-11-04.
+
+I organised the work into a sequence rather than asking an agent to change several unrelated
+systems at once. The recorded order was to handle saving first, then the keyboard menu, then
+Mission 2, Mission 3, a playtest and polish. This order gave each stage a clearer purpose and
+made it easier to review the result before moving to the next part.
+
+The handoff records were also important. They gave the next tool or session the current
+project state, decisions already made and work still open. That reduced the risk of repeating
+decisions or allowing a later session to make changes without the right context. The
+orchestration decision was not simply choosing which AI tool to use; it was deciding what each
+run should receive and what should be completed before the next run began.
+
+**Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #108–#109;
+`docs/CLAUDE_HANDOFF.md`; `HANDOFF.md`.
+
+### IJ — Interpretive Judgment
+
+**Moment:** retaining the dock worker's father and the recording sent to Ethan.
+
+During the story and dialogue work, I retained the idea of the dock worker's father asking
+about his son and the recording being sent to Ethan. This was a narrative judgment about what
+the events should mean to the player. A test can confirm that a dialogue line appears, that a
+recording can be played, or that a mission advances. It cannot determine whether the moment
+creates the right emotional connection or whether the character's concern feels meaningful.
+
+I kept the watcher unidentified as well, preserving uncertainty rather than explaining every
+part of the story immediately. The intention was to let the player connect the events and
+develop questions about what is happening. This mattered because the story's tension depends
+on what the player understands, what remains hidden and when information is revealed.
+
+**Trace:** C71–C77; C72; `8cc458c`
+(`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`);
+`14a0f92`.
+
+### EI — Executive Integration
+
+**Moment:** changing the final-project game on 2026-10-28 and carrying the work forward.
+
+I chose to move from the earlier 2D horror project to BLACKRIDGE: NO WAY BACK because I wanted
+a 3D first-person driving experience that could bring together atmosphere, lighting, weather,
+shaders, interaction and a larger environment. That decision increased the amount of work, but
+it also gave the semester's technical assignments a shared project in which their results
+could contribute to one coherent game.
+
+The integration challenge continued across the later assignments. The shader work, particle
+effects, cinematic animations, guard behaviour, story and player-facing interface needed to
+coexist without breaking earlier systems. I treated each assignment as another layer of the
+same game and kept earlier behaviour and tests in view while new work was added. The four-mission
+story and camera rework was another integration decision: it connected individual gameplay
+and presentation tasks to a single narrative direction.
+
+This capacity mattered because the project was not just a collection of isolated technical
+demonstrations. The goal was to deliver one game whose systems, visuals, interactions and
+story supported the same experience.
+
+**Trace:** `7385eb8`; tag a5; commits and records from a5 through the Assignment 10
+work; C71–C83; `8cc458c`; `14a0f92`.
+
+## Record status at 2026-12-19
+
+This log records the development and review work supported by the available Git history,
+design decisions, prompt records, test reports and handoffs. It does not claim that the final
+play checks, exported-build verification, third-party feedback, film recording, uploads or
+final submission tag have been completed. Those items remain separate finalisation tasks and
+must be updated only after they actually happen.
