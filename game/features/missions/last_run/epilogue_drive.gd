@@ -113,6 +113,28 @@ class Seated extends SkeletonModifier3D:
 			var knee := skeleton.get_bone_global_pose(calf)
 			skeleton.set_bone_global_pose(calf, Transform3D(Basis(Vector3.BACK, -bend)
 				* knee.basis, knee.origin))
+		_fold_mixamo(skeleton)
+
+	## A Mixamo rig's legs (Lily's, 2026-12-19): turned about the line from her left hip to her
+	## right, which brings each thigh forward whichever way the skeleton itself is turned.
+	func _fold_mixamo(skeleton: Skeleton3D) -> void:
+		var left := skeleton.find_bone("mixamorig_LeftUpLeg")
+		var right := skeleton.find_bone("mixamorig_RightUpLeg")
+		if left < 0 or right < 0:
+			return
+		var across := (skeleton.get_bone_global_pose(right).origin
+			- skeleton.get_bone_global_pose(left).origin).normalized()
+		for side in ["Left", "Right"]:
+			var thigh := skeleton.find_bone("mixamorig_%sUpLeg" % side)
+			var calf := skeleton.find_bone("mixamorig_%sLeg" % side)
+			if thigh < 0 or calf < 0:
+				continue
+			var hip := skeleton.get_bone_global_pose(thigh)
+			skeleton.set_bone_global_pose(thigh, Transform3D(Basis(across, bend) * hip.basis,
+				hip.origin))
+			var knee := skeleton.get_bone_global_pose(calf)
+			skeleton.set_bone_global_pose(calf, Transform3D(Basis(across, -bend) * knee.basis,
+				knee.origin))
 
 
 ## Starts the drive: the road out of town and the van at `start` (on the street, facing along it),
@@ -250,7 +272,7 @@ func _build_van(start: Transform3D) -> void:
 		_wheels.append(outside.get_node(name) as Node3D)
 	_ethan = _seat(body, ETHAN.instantiate() as Node3D, "mixamorig_Head", ETHAN_HEAD, "Sit", false)
 	_seat(body, MAYA.instantiate() as Node3D, "Bip01 Head", MAYA_HEAD, "Idle", true)
-	_seat(body, LILY.instantiate() as Node3D, "Bip01 Head", LILY_HEAD, "Idle", true)
+	_seat(body, LILY.instantiate() as Node3D, "mixamorig_Head", LILY_HEAD, "Idle", true)
 	_chase = Camera3D.new()
 	_chase.fov = 62.0
 	_chase.far = SEEN_TO

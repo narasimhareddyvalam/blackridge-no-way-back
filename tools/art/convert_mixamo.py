@@ -1,4 +1,5 @@
-"""Convert the Mixamo downloads into the two game characters (decision C27).
+"""Convert the Mixamo downloads into the game characters: Ethan and the pedestrian (decision C27),
+and Lily on her own Mixamo rig (2026-12-19).
 
 Each character is one .glb: its mesh, a skeleton whose bones are all named "mixamorig:...",
 and one animation per NLA track. The raw downloads stay out of Git; these .glb files are
@@ -26,7 +27,16 @@ committed. The conversion:
   their loop modes are set in ethan.glb.import, not by a name suffix;
 - exports the pedestrian at real size: Mixamo's 1/100 scale and 90-degree turn are baked
   into his skeleton and mesh, and the clips' movement is scaled to match, because the
-  physics bones of his ragdoll cannot hang from a scaled skeleton.
+  physics bones of his ragdoll cannot hang from a scaled skeleton;
+- builds Lily (the author, 2026-12-19: "i want to do rig animation for lily walk ... i am not
+  satisfied with lily walk animation"): her own body, Rocketbox's Female_Child_01 (exported in
+  its T-pose, `source_assets/mixamo/lily/lily_for_mixamo.fbx`), rigged by Mixamo's auto-rigger,
+  with the clips the author chose there: Sad Idle, Sad Walk and Jogging (Female Walking, the
+  first pick, was a walk start, not a loop, so it was swapped for Sad Walk). The walk and the jog
+  are walked in place. Mixamo kept only her normal maps, so her two materials are rebuilt
+  from the Rocketbox textures as `convert_rocketbox.py` built them (colour and normal halved to
+  1024 pixels, one roughness a part), their images named as before so Godot extracts the same
+  files.
 
 Usage, from the repository root (add "-- ethan" to rebuild only him):
     /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup \\
@@ -46,11 +56,15 @@ QUALITY = 90
 ROUGHNESS = {"Body": 0.5, "Hair": 0.55, "Eyelashes": 0.6, "Suit": 0.82, "Shirt": 0.8,
              "Pants": 0.85, "Tie": 0.55, "Belt": 0.45, "Shoes": 0.4, "Sneakers": 0.75}
 TINT = {("pedestrian", "Shirt"): (0.08, 0.087, 0.098)}
-IN_PLACE = {"Walk", "WalkBack", "Run", "Push", "PullBack"}
+IN_PLACE = {"Walk", "WalkBack", "Run", "Push", "PullBack", "Jog"}
 CLIMBS = {"StairsUp"}
 STOPS = {"PushStop"}
 STOP_KNOTS = 6
 REAL_SIZE = {"pedestrian"}
+## Bodies from Rocketbox on Mixamo's rig: their textures, file prefix and roughness by part.
+ROCKETBOX_SKIN = {"lily": (pathlib.Path("source_assets/rocketbox/Female_Child_01/Textures"),
+                           "cf001", {"head": 0.5, "body": 0.72})}
+ROCKETBOX_TEXTURE = 1024
 LOOPING = IN_PLACE | CLIMBS | {"Idle"}
 UPPER_BODY = {"PistolIdle", "PistolReload", "PistolAim", "RifleIdleA", "RifleIdleB", "RifleAim",
               "RifleFire", "RifleAimDown", "RifleReload", "RifleHit", "RifleGrab", "RifleAway"}
@@ -88,6 +102,8 @@ CHARACTERS = {
         ("Male Sitting Pose.fbx", "Sit")]),
     "pedestrian": ("Hit By Car.fbx", "HitByVan", [("Walking.fbx", "Walk"),
                                                     ("Breathing Idle.fbx", "Idle")]),
+    "lily": ("lily/Sad_Walk.fbx", "Walk", [("lily/Jogging.fbx", "Jog"),
+                                                 ("lily/Sad_Idle.fbx", "Idle")]),
 }
 
 
@@ -318,6 +334,39 @@ def clean_materials(name, meshes):
             image.scale(image.size[0] // 2, image.size[1] // 2)
 
 
+def rocketbox_skin(meshes, textures, prefix, roughness):
+    """A Rocketbox body's materials from its own textures, as convert_rocketbox.py builds them."""
+    materials = {slot.material for item in meshes for slot in item.material_slots}
+    for material in materials:
+        tree = material.node_tree
+        for node in [n for n in tree.nodes if n.type in {"TEX_IMAGE", "NORMAL_MAP"}]:
+            tree.nodes.remove(node)
+    bpy.data.orphans_purge(do_recursive=True)
+    for material in materials:
+        part = material.name.split("_", 1)[1].split(".")[0]
+        tree = material.node_tree
+        shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+        for socket_name in ("Roughness", "Specular IOR Level", "Metallic", "Alpha"):
+            unlink(tree, shader.inputs[socket_name])
+        colour = tree.nodes.new("ShaderNodeTexImage")
+        colour.image = bpy.data.images.load(str(textures / f"{prefix}_{part}_color.tga"))
+        colour.image.name = f"{part}_base_color"
+        tree.links.new(colour.outputs["Color"], shader.inputs["Base Color"])
+        normal = tree.nodes.new("ShaderNodeTexImage")
+        normal.image = bpy.data.images.load(str(textures / f"{prefix}_{part}_normal.tga"))
+        normal.image.name = f"{part}_normal"
+        normal.image.colorspace_settings.name = "Non-Color"
+        bend = tree.nodes.new("ShaderNodeNormalMap")
+        tree.links.new(normal.outputs["Color"], bend.inputs["Color"])
+        tree.links.new(bend.outputs["Normal"], shader.inputs["Normal"])
+        shader.inputs["Roughness"].default_value = roughness[part]
+        shader.inputs["Metallic"].default_value = 0.0
+        shader.inputs["Alpha"].default_value = 1.0
+        for image in (colour.image, normal.image):
+            while image.size[0] > ROCKETBOX_TEXTURE:
+                image.scale(image.size[0] // 2, image.size[1] // 2)
+
+
 def real_size(armature, meshes, actions):
     scale = armature.scale.x
     bpy.ops.object.select_all(action="DESELECT")
@@ -361,7 +410,11 @@ def build(name, base_file, base_label, extras):
         actions.append((label, take_action(file_name, label)))
     push_tracks(armature, actions)
     meshes = [o for o in objects if o.type == "MESH"]
-    clean_materials(name, meshes)
+    if name in ROCKETBOX_SKIN:
+        armature.name = name.capitalize()
+        rocketbox_skin(meshes, *ROCKETBOX_SKIN[name])
+    else:
+        clean_materials(name, meshes)
     if name in REAL_SIZE:
         real_size(armature, meshes, [action for _, action in actions])
     target = export(name, armature, meshes)
