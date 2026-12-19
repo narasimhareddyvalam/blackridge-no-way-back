@@ -601,6 +601,332 @@ history and project records listed in each trace.
 - **Trace:** `1881794`–`ca84874` (asset naming); `374b3ee` (sounds);
   `604f100` and `d522923` (guard audit and fix); `logs/a10/export/`.
 
+## Iterations on how it looks, sounds and feels
+
+*Recorded by Claude Code from the record, facts only; written 2026-12-19, retrospective, at the
+author's request.*
+
+This section counts the rounds in which the author looked at, played or watched the game (a still,
+a film, a comparison page, a play session), judged how it looked, sounded or felt, and asked for a
+change, chose between options or rejected something. It also counts the rounds in which Claude
+Code or a reviewer agent found such a fault itself; those are marked. It was gathered from
+`docs/AUTHOR_PROMPTS_AND_DECISIONS.md` (prompts #1 to #474), `docs/DESIGN_DECISIONS.md` (C11 to C85), `HANDOFF.md`, `docs/DEVELOPMENT_LOG.md`,
+`docs/PHASE_BRIEF.md` and the commit messages. Every quotation below was checked word for word
+against those files, and the author's spelling is kept. One round is one ask that led to a change;
+a fault Claude Code found while carrying out the author's ask is folded into that round. How the
+author felt and what the author learned are not written here: those are the author's to add.
+
+From 2026-10-30 to 2026-12-19, besides the rounds already logged above for Assignments 5, 6 and 7,
+there were 287 rounds:
+
+| Subject | Rounds |
+| :-- | --: |
+| Props and places | 54 |
+| The van and its cab | 51 |
+| The camera, cutscenes and story | 45 |
+| People and animation | 37 |
+| Light, sky and weather | 30 |
+| The play screen and menus | 23 |
+| The family home and the ending | 15 |
+| The course films and other | 15 |
+| Moving vehicles and traffic | 10 |
+| Sounds | 7 |
+
+## 2026-10-30 to 2026-11-04 — Phase 1: the cab, the road, the light and the start (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** on 2026-10-30 the author set the bar: "Near-photoreal, consistent" (C11),
+  and "make sure we are doing a realistic and professional game" (C15). The first drive was rebuilt
+  toward it, run by run.
+- **What happened:** 76 rounds in six days.
+  - **The van and its cab (31):** "i want the car interior to be different the ac vents,
+    speedometer, sterrting wheel everything" and "the sterring wheel sucks" led to a new cabin and
+    then the Honda e cockpit, after two others were dropped ("i like this more.", "move the steering
+    wheel."). Rain on the glass went through runs 2 to 11 ("when wipper wipes them they should go
+    and come back", "make sure the water is running up like in real life", "the water droplets on
+    front windshiled reduced. increase them."). Wipers that "look like sticks" were replaced. "i want
+    a moon roof, let users see into the sky." "maybe lets reduce the van size??" brought the Iveco
+    Daily with its own cab. "that screen inside looks fake." became a dash screen from "i like B idea
+    but i love details in C." "the side mirrors dont look nice" and "i like A but it doesnt look
+    realistic." brought real mirrors, and the passenger mirror was turned toward the driver. Claude
+    Code found three faults itself: drops drawn as specks and the wheel hiding the gauges; a wheel
+    turning the wrong way and floating mirror arms; no glass on the outside of the roof.
+  - **Props and places (14):** "i dont like the trees. they look fake" brought scanned fir branches.
+    "make the road full of twists and turns like driving on ghats" and "dont make it a pattern. make
+    sure its uniqque" gave an irregular hill road. "the floor of depot is coming onto road" rebuilt
+    the yard. "its kind of weird hes coming out of jungle it doesnt feel natural" added a bus stop
+    and a zebra crossing (C30). "the shed looks so fake, do it in blender" made a timber yard office
+    built in Blender (C36). Claude Code found five more: bunched ferns and glare, embankments, bare
+    drops and a blocked viewpoint, cyan signs, gravel stretched a hundred times.
+  - **Light, sky and weather (12):** "headlights dont make any difference when switched on and off"
+    and "terrible, cant see the road at all when light is on" started the lighting experiments and
+    dropped the mist. "when lights are off road should be more darker". L came to cycle low, high
+    and off (C25). Rain showed in the beams, and "when the low beam is turned on the falling rain
+    should be less". "user shouldnt see much road ahead, higher beam should be little more" gave a
+    shorter low beam (C45). Claude Code found two: tree trunks clipped white, a tail glow too strong.
+  - **People and animation (7):** "hitting the user make it more realistic" and "make it look kind
+    of like the pedestrian fell over the windshield." gave a ragdoll falling onto the glass; "Fix the
+    hit at speed (Recommended)" followed Claude Code seeing him go under the van. "my hand is going
+    off into the door" brought hand reaching and an exit clip. The pedestrian's shirt was darkened.
+    Claude Code found Ethan bobbing on kerbs.
+  - **The start and the camera (5):** "the start of the game is not so realistic." gave an on-foot
+    start (C27). "we are taking away control too much maybe?" left control lost only in the last
+    second (C34). "the game starting is too boring." gave a site-office start (C35). "move the
+    crossing further back up the valley road" (C38). Claude Code found the van rolling onto the man.
+  - **The play screen (3):** "i wasnt able to find the van in the start" added a minimap and a van
+    marker. The menus took "A style with the image changing on the right" (C50). Claude Code found
+    the title's van unlit and its text unreadable.
+  - **The oncoming van, Mission 1's end, the renderer and the frame rate (4):** "the truck upcoming
+    should blind us with their headlights" made the oncoming van a dark Iveco (C33). "Stay in the cab
+    (Recommended)" ended Mission 1 quietly (C34). "the game is not as realstic as i want it to be"
+    brought the switch to Forward+ (C12). "it feels like its kind of lagging." brought a pass to 60
+    frames a second (C21).
+- **Checked or changed in response:** each round ended in a change carried by the commits below.
+  The choices marked "(Recommended)" were options Claude Code offered; the author picked one.
+- **Learned / still unresolved:** found then, with no fix traced in the record: the engine sound, a
+  repeating hillside texture and Ethan's suit (#111), and "with lights on its little less amazing"
+  (#48).
+- **Human vs AI:** the author judged every quoted round and made every choice. Claude Code built
+  each change and found 13 of the 76 faults itself, in its own stills.
+- **Trace:** prompts #1 to #123; C11 to C50; commits `7d1ad14`, `ef011b8`, `3d257a2`, `b1e5785`,
+  `573862b`, `c5d6858`, `31840c9`.
+
+## 2026-11-11 to 2026-11-21 — Phase 2: the depot, the warehouse, the guards and the van's details (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** Missions 2 and 3, "Realistic from the start" (C51), with the depot, the
+  warehouse and the people who work there.
+- **What happened:** 106 rounds.
+  - **Props and places (29):** the guard booth from Claude Code's strips ("go with 3", "Move the
+    booth (Recommended)"). "make it more like a depot" and "make it more bigger." gave layout B and
+    a 50 by 30 m shed, then "use all of those props." "warehouse is empty compeltely", "nothing in
+    warehouse no items" and "its empty." brought racking, a fit-out, a forklift and a yard. "i can
+    see through the walls of the shed". "for the shed, i want it to look something like this" gave
+    racking like the author's photo. "also add different types of trees instead of only one?"
+    brought Pacific Northwest trees (C63). "i need a sliding window at security booth". "change the
+    keyboard monitor with some already avilable assets". The gates were rebuilt as real ones; the
+    containers got "darken and grime it first"; the docks got their door numbers. Claude Code found
+    six more: a sign and a branch, a pendant facing away, a black floor, a STOP row, missing dock
+    lights, the airfield's gates.
+  - **The van and its cab (18):** "the doors of the van should be opened first by the user." made
+    the rear doors open by hand. "the door appears to not be attached to van" and "looks disgusting."
+    led to compact hinges painted the van's white, since "i dont want them to  be seen from outside
+    the van." "there are also holes in the headlights of the van" lit the lenses, and the parking
+    lines were "accurately projected onto the ground". "i dont like the particle effect of right
+    side wiper". "the rain is falling inside the cabin" gave the moon roof a collider. The tail lamps
+    took five rounds ("the tail lights dont look realistic", "its disgusting. it has gaps so
+    stupid.", "something like this with the diamonds texture", "i liked what you gave before this",
+    "add little bit of more details for indicator section"). "this is real life wipers, i want this
+    kind of effect and physics." remade the windshield water, with two flaws Claude Code saw in its
+    stills.
+  - **People and animation (24):** "go with the male guard, render him". The push clips: "yes use it
+    looks good". Climbing the stairs took five rounds ("not able to climb stairs smoothly", "the legs
+    are becoming cross", "rod disappears and appears back again.", "just reverse animation of
+    pushing it", "the legs are still weird when climing stairs."). "the security guard appears out
+    of nowhere for the seal." seated the dock worker at a desk. "no one looks like patrol guards"
+    dropped the Rocketbox men. The sealing took four rounds ("he was floating in sky for a second",
+    "the hands of worker arent exactly where wes putting the seal", "the hand is going out of shape
+    and proposition"). "the leg propositions are bad when hes stepping over that ledge" gave a
+    walkway. The booth guard took three ("the window is slidiing without the guard reaching the
+    window", "why is he looking at the same location", "the movement is not natural when hes looking
+    at the van."). Ethan's hands were added at "maybe add hands to make it more realistic?" and
+    removed at "no lets skip hands i dont like it."
+  - **Light, sky and weather (17):** "the lighting inside the shed and overall in the game is not
+    realistic", "the wet road shader isnt realistic", "the depot floor is still unreal and bad" and
+    "nothing looks realistic for me" led to wet ground, puddles and reflections ("D. Rippled
+    puddles, also add the shader of water v3", "4. Whole wet surface"). "also make the headlights
+    more realistic with shaders" and "low beams shouldnt make that much road visible." (C60 to C62).
+    "the light isnt realistic. use already available asset for that light" brought a real flood
+    model. "none of what you showed me looks realistic and the level i want?" brought rain drawn in
+    perspective, then denser. Claude Code found two: floodlights that lit no pool, and rain in the
+    floodlight that read as snow.
+  - **The camera and cutscenes (8):** "add cut scene type of thing when the worker is walking or
+    coming." and "i want to focus on the paper as a scene" gave the seal its cutscene. The opening
+    took three rounds ("C Neo-noir", "i dont like it, make it more intereesting and cinematic", "the
+    scene to scene transition isnt smooth"). Claude Code found three: a camera gone black in the dock
+    door, a camera inside the trailer, an opening too dark.
+  - **The play screen (6):** the title and menus took five rounds ("adding text on top left isnt
+    professional.", "i dont like the look and colors of the game.", "give more options", "its not
+    gta 6 level style, worth, professional", "Still not there") and ended in "2 Frameless 3D".
+    Claude Code found subtitles covering the objective.
+  - **Vehicles and other (4):** "the sterring wheel isnt turning" gave the forklift rear steering.
+    Claude Code lit the SUVs' dark lenses. Loading took "A real pendant and beep" (C65). The pallet
+    jack was rebuilt as a real one after Claude Code's audit.
+- **Checked or changed in response:** each round ended in the changes in the commits below. Before
+  rebuilding the booth, the gates, the containers and the docks, Claude Code compared them with
+  real photographs (#348 to #352).
+- **Learned / still unresolved:** found, with no fix traced: the bay numbers overlapping (#215).
+- **Human vs AI:** the author judged every quoted round. Claude Code built the changes and found 13
+  faults itself in its stills and strips.
+- **Trace:** prompts #188 to #357; C51 to C66; commits `684f8d3`, `ea4ba00`, `fd2d28e`, `b83ca55`,
+  `641ba57`, `52f4390`, `866fbab`, `2afcb81`, `7c0ba0b`, `fdde449`, `f611b6e`, `ab4666a`,
+  `b6f21de`, `2890cc4`, `2ad3ffb`, `230ba34`, `e48bb2b`, `624a8b3`, `e6cd02c`, `8d0f104`,
+  `5f25701`, `282ac7f`, `1553577`, `21abbed3`, `eda1036`, `3d9cb8f`, `55e4069`, `329311d`,
+  `f5fb63b`.
+
+## 2026-11-22 to 2026-12-13 — The pitch film and the course films (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** Assignment 8's pitch film (submitted 2026-11-24) and Assignment 9's film,
+  both recorded from the game, with the scenes they showed made believable.
+- **What happened:** 27 rounds; Assignment 7's clips are logged above.
+  - **The family home and the ending (2):** "these [Image #22] - looks so fake, so already
+    avaialable assets and make it look super realisitic" was answered with a plan, approved at
+    #470, to make the home realistic after the pitch was submitted. Claude Code found a second card
+    hidden in the ending and put a black beat between the cards.
+  - **Props, places and traffic (4):** "in the video 1:21, theres a tree in the middle of the road.
+    fix it." fixed an offset fir and left out 72 overhanging trees. Filming, Claude Code found the
+    van stopping dead at the harbour's seam, an untextured bench, and hidden convoy SUVs blocking the
+    escape.
+  - **The story (5):** "also why is maya giving gun? thats not real as well." became "Maya brings
+    Adrian's gun", with her reason in her lines. A Codex session made the two dialogue revisions the
+    author chose (C69, C70) and moved a camera when a fence hid Adrian. Claude Code turned the
+    teaching scenes' camera down from the sky.
+  - **The play screen (5):** in the 4K frames of Assignment 9's film, Claude Code found the debug
+    panels collapsing, covering one another, keeping a stale answer and showing a downed man still
+    attacking.
+  - **The course films (10) and a sound (1):** "keep the preview, film update those two lines as
+    well" re-voiced Assignment 7's film. "make sure we are following all best practices, explain
+    our game like a creative movie director." rewrote the pitch's beat sheet. "change driven by
+    script not by a person to driven by gamer himself(something like that). also end the video the
+    game is still not done" gave honest wording and a closing card saying the game was still in
+    progress. "is the van stuck?" fixed the film kit's loop seam, and Mission 1 was recorded again.
+    "also the story isnt convinced nicely. make sure you give brief summary of each mission in the
+    video." added mission summaries, approved but never in the submitted film. "make it as a simple
+    video, clean to understand. rich in knowledge, deep in knowledge. explain it to like beginners"
+    gave Assignment 9's script its second draft. Claude Code's frame checks fixed the films'
+    layouts, green blocks in the 4K frames, and a narrated word the voice misread.
+- **Checked or changed in response:** the pitch film was submitted (tag `a8`), and the home's
+  remake was left until after it (#469, #470).
+- **Learned / still unresolved:** the home's remake was left for later (it came on 2026-12-17,
+  below).
+- **Human vs AI:** the author judged the films and the scenes in them. Claude Code made the changes
+  and found 15 faults itself in its recordings and frame checks; a Codex session made the dialogue
+  revisions and found the fence.
+- **Trace:** prompts #417 to #474; C69, C70; commits
+  `5ff34f1`, `7b54e72`, `0a1c50e`, `23cc4cf`, `6e4ed08`, `007d62c`, `785a9ef`, `768358f`,
+  `0676a5e`, `8fdba0a`, `105f199`, `849bcea`, `92f7810`, `5aee61f`, `172bc68`, `1600fbc`,
+  `05163d9`, `b85bc29`, `f694079`.
+
+## 2026-12-14 to 2026-12-16 — The rework: the story and camera rounds, and the plans' reviews (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** a story that was no longer "disconnected after loading the palette" and
+  places "super realistic and not just plain, boring, not lively" (C71), with a camera answering
+  the professor's feedback.
+- **What happened:** 38 rounds; the author's own entry above gives the outline.
+  - **The story and the camera (18):** "how can we take the wrong van?" and "stick onto the
+    original story" rejected Claude Code's rewrites and kept the original story in four missions.
+    "i dont like palette overweighing" removed the overweight paperwork. "split part 1 as mission 3
+    and part 2 as mission 4". The dock worker's father "should kind of ask ethan about his son"
+    (C72). "i am kind of confused with mission 2 story" ended the van swap (C73). "dead freight. now
+    explain mission 4" (C74). "i want the user to be able to switch from fpp and tpp", "yeah
+    everywhere" and "are you suggesting we will do that after we will build entire game??" had the
+    view switch built first (C75). "i want most of it to be gamer playable, but where animations
+    arent smooth make them into cut scenes" and "make sure to use cinematic camera shots as well.
+    make sure everything is interesting and engaging" (C76). After a first-time reader's report
+    (6.5/10): "Story + key cutscenes (Recommended)", "She pretended (Recommended)", "Memo dated 21
+    NOV", "Say 'sister' early" and "Cut the confession card" (C78). The Plan A reviewer and Claude
+    Code found three camera faults: the camera inside the van's hold, frozen mirror glass in
+    cab-eye shots and play returning to the wrong camera; a held shot that did not fade.
+  - **Places and the home (5):** "all this needs to happen in a large building with stairs etc,
+    rooms etc" and "add strength meter,health meter,stealth meter" moved the escape into a two-floor
+    office block with three meters (C73). The design gave each place its workers, machines and
+    sound (built on 2026-12-17). Codex's realism review corrected the run sheet to two pallets. The
+    walk with Lily became a cut, and the Plan B reviewer moved the van off Adrian's mark.
+  - **Found by the plans' reviewers and Claude Code (15):** no still or film was made in these
+    days; every run was headless. The chasing SUVs parked inside the van. Adrian's SUV swung 146
+    degrees through him, and Adrian floated 1.89 m up. The train shoved a van 306 m along the
+    crossing. The cleanup's van reversed at 36 m/s, and its men sat in the air. The roadblock's men
+    vanished. Vale's crew stood frozen. The first shot through the cab's glass did not star it. The
+    shelter camera's lamp lit the dark crossing. The play screen had four faults, among them the
+    STEALTH bar running backwards and subtitles under the letterbox. The plane's whine clicked at
+    its loop. And at "Hold C instead", crouch left Ctrl, which on macOS turned a click into an aim.
+- **Checked or changed in response:** each plan ended with a fresh reviewer agent reading its whole
+  branch, and its findings were fixed test-first before the next plan began.
+- **Learned / still unresolved:** every run in these days was headless, so no one had yet looked at
+  a still or a film of these scenes. A floating guard model was found but not fixed in the period.
+- **Human vs AI:** the author made the story and camera decisions. Claude Code proposed approaches
+  (its rewrites were rejected), built the plans and fixed what the reviewers found. 18 of the 38
+  rounds began with the author's words; the other 20 came from reviewer agents, Claude Code or
+  Codex's realism review, or, for one round, record the author's dislike without the words.
+- **Trace:** C71 to C78; `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`,
+  section 4; commits `8cc458c`, `14a0f92`, `0e06208c`, `aa221130`, `b047cc70`, `9c102478`,
+  `9f4cf960`, `e9957ff4`, `2d648e61`, `89758d6e`, `e67caab5`, `efe719cb`, `e0e729fa`, `bb3b74b1`,
+  `46ddfd34`, `1d310ef2`, `c51206a7`, `d1d77abc`, `529f3e32`, `2fe24191`, `0361593a`.
+
+## 2026-12-17 — The family home in ten rounds, the hit replay and the play screen (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** the ending's home made believable (C80), the hit shown the way the author
+  wanted (C79), and a play screen "clean meaning like gta 6 instructions" (C83).
+- **What happened:** 34 rounds in one day.
+  - **The family home and the ending (10):** "i dont like the ending house, make it more realistic
+    add lot of realistic props" brought 57 props, from trees and a drive to neighbours' houses and
+    power poles. "ending should stay at night." and "No dawn, house stays sunny". "Playable drive"
+    made the drive with Maya and Lily playable. Claude Code turned the blue house to face the
+    street. "the lighting and the sky is not realistic" and "the house looks like a modelhouse"
+    brought a photographed sky, a matched sun, haze, mowed lawns and a worn drive (C81). "create
+    props if you want to add in blender" and "cars should drive by" brought traffic and farms with a
+    barn and silo built in Blender. Claude Code pushed back hills that looked like smooth mounds.
+    "the house windows look fake, the house looks fake" and "build it manually" had the house built
+    by our own Blender script with shaders of our own (C82). Claude Code's look at it fixed low
+    trim, sky through the siding, stepped gables and open overhangs. And "fix whatever the review
+    finds" sent back the Plan G reviewer's six faults: a silent drive, traffic trapping the van, the
+    van through poles, the letterbox, a door's clunk, limping footsteps.
+  - **The hit replayed, and the cameras (9):** "it should be seen from the van first" and "go with
+    A, the replay" replayed the hit as night CCTV (C79). "Move the shelter past the crossing" came
+    after the first footage. Claude Code cut its nearly black last two seconds. Reviewers found the
+    CCTV camera looking along its own roof with a wrong clock, posts blocking the cleanup shot, and
+    four other cameras badly placed: inside a convoy car, inside the depot for 227 frames, firing
+    mid-turn 45.9 m away, and hiding its subjects in the hangar office.
+  - **The play screen (4):** "i dont like how they look now" and "clean meaning like gta 6
+    instructions" brought a dark help box with key caps. "the subtitles of call should replace this
+    when someone is talking". "i want gps style guiding the user in the map" drew the route along
+    the roads, then "make it orange", "as wider as the icon", "smooth and narrower" and "shouldnt be
+    wider than the road on the map" made it orange, 5 m wide driving and 3 m on foot.
+  - **Sounds (4):** "the rain sound should be different when on foot, and when in the van" muffled
+    the rain in the cab. "ElevenLabs, as you planned" brought the first 40 generated sounds. Claude
+    Code's measurements sent the horn back for a second take and re-finished sagging loops. A
+    reviewer found rain loops dipping at each join.
+  - **People, vehicles, places and the van (7):** "get a realistic animated one (I'd need to use
+    your Blender)" brought an animated doe. Reviewers found the doe upside down under the road, a
+    loader miming empty-handed and a watchman facing the fence, SUVs driving through container
+    blocks, a bare patch where the shelter had stood, and a van rolling 1.76 m on a slope. Claude
+    Code found the plane's propeller spinning out on a wing.
+- **Checked or changed in response:** each plan's fresh reviewer read the branch, and its findings
+  were fixed before the next plan. The house changed three times that day: props, then light and
+  sky, then built by script.
+- **Learned / still unresolved:** HANDOFF still lists as open the author's own look at the built
+  house, the farms, the traffic, the play screen and the prop stills, and listening to the sounds.
+- **Human vs AI:** the author judged the house, the hit, the play screen and the sounds. Claude Code
+  built the changes and found 6 faults itself; reviewer agents found 12 more, and the author's "fix
+  whatever the review finds" sent the Plan G reviewer's six back to be fixed.
+- **Trace:** C79 to C83; commits `4168d0f0`, `902c9fa6`, `7331f19b`, `e75735a3`, `c3741f12`,
+  `78a19e55`, `35307bc8`, `fa33df9a`, `00ec4c5a`, `dd1f01b9`, `9ce3c568`, `d08e8a98`, `fb7f9c79`,
+  `e7ea4bc1`, `9d3da9d0`, `e9a8b359`, `4626ed5a`, `3249acd9`, `761f4372`, `8645a2d3`, `7db88ffe`,
+  `b0ae3e0b`, `8ae9c531`, `66290b79`, `a552eb8f`, `e057fdeb`, `374b3eef`, `56885e71`, `206dbc79`,
+  `41ec01f4`, `29eff3c1`, `02955512`, `1a9a1715`, `389cb636`, `2d5ea767`, `c5410533`.
+
+## 2026-12-18 to 2026-12-19 — Props made for the game and 57 more sounds (recorded by Claude Code, facts only; retrospective, written 2026-12-19)
+
+- **Tried / expected:** "add few more animations, props ourselves in the game" (C84) and "add
+  another 50-60 more sound effects. make sure they are nice and professional" (C85).
+- **What happened:** 6 rounds.
+  - **Props (4):** at "okay proceed", a windsock and a buoy with clips of their own, and eight
+    cones. Claude Code found the harbour's pile lights swapped and, at "yes go ahead", set them red
+    right returning. It rendered a cone still again after the first had cut off the cone's top. A
+    fresh reviewer found a cone 0.85 m from Mission 3's cover point, and that side was left open.
+  - **The play screen (1):** the weapon card drew a pistol though Ethan carries an M16; it now
+    draws the rifle.
+  - **Sounds (1):** at "alright go ahead", the author generated 57 more sounds with ElevenLabs,
+    each placed where its source is; the game's credits name the author.
+- **Checked or changed in response:** each change came with its test (`test_made_props`,
+  `test_more_sounds`) and a full suite run, and the export was made again after each.
+- **Learned / still unresolved:** the windsock's site and the container yard's keypad are to be
+  fixed as the last step before the films ("fix them. do this as last step before film"). The
+  author's look at the prop stills and listening to the sounds are still open.
+- **Human vs AI:** the author asked for both and approved each step. Claude Code built them and
+  found the swapped beacons and the cut-off still; a reviewer agent found the cone at the cover
+  point.
+- **Trace:** C84, C85; commits `60069b97`, `da001f78`, `69b2c1fd`, `f194f109`, `f3656fd2`,
+  `8c31261c`, `cb45726e`, `d324a20b`, `acfc0f4c`.
+
 ## Supervisory capacities
 
 The following examples identify five different forms of supervision demonstrated during the

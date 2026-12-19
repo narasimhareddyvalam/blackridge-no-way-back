@@ -1,5 +1,23 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: FRICTIONAL.md's record of iterations, and Lily's walk.**
+
+- **FRICTIONAL.md** (the author: "i also feel like you havent been updating fractional.md with our
+  decisions. so maybe you should write fractional.md like we had lot of iterations and kept
+  iterating it based on looks. take my approval first"; on the draft: "its fine keep it out"): a
+  section, "Iterations on how it looks, sounds and feels", recorded by Claude Code from the record,
+  facts only, retrospective. It holds 287 rounds from 2026-10-30 to 2026-12-19 in six dated
+  entries, by subject. Four read-only searches gathered them from the prompt log, the decisions,
+  HANDOFF and the commit messages. Every quote (178) was checked word for word against the
+  committed record, and every commit cited (121) exists. The rounds kept only in the local stash
+  of 2026-12-08 (Lily's walk, #475 to #482) are left out at the author's word. The course audit
+  after it: no findings.
+- **Lily's walk** (the author: "i want to do rig animation for lily walk at the end before video
+  because i am not satisfied with lily walk animation"): a rigged walk animation for Lily, made at
+  the end, before the films, with the two small fixes (the windsock's site, the yard's keypad).
+  After them: the full suite, the playthrough, the export made again with its SHA-256 and the
+  records that name it, the author's play of the exported build, then the films.
+
 **Continued 2026-12-19: the sound effects credited to the author, and FRICTIONAL.md.**
 
 - **The credits** (the author: "make sure the sound effects are credited to me"): the game's
