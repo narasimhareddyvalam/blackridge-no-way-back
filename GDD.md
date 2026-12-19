@@ -72,6 +72,7 @@ rescue, a family home, and one last chill.
 | F4.4 | Traffic on the open road in the epilogue, farms and fields | **tested** (`test_road_life`, `test_epilogue_drive`) |
 | F4.5 | Third-party models, textures and sounds, each with its source and licence | **tested** (`ASSETS.md` sorts every asset by origin, kept complete by `check_assets.py`; `SOURCES.md`, the `ATTRIBUTION.md` and `POLYHAVEN.md` files) |
 | F4.6 | Props made for the game (C84): the airfield's windsock (an FAA L-807 wind cone) flying in the storm on its own clip; a green channel buoy (a USCG 5x11 lighted buoy) riding the chop, its light flashing "Fl G 4s"; eight MUTCD traffic cones by the harbour crane, clear of Mission 3's cover. Built by `tools/art/build_harbour_props.py`, clips by `tools/art/make_harbour_clips.py` | **tested** (`test_made_props` 7/7: sizes from the standards, the clips' loops, the flash, the cones out of the mission's way); looks: **human decision pending** (the stills in `logs/a10/props/`) |
+| F4.7 | Livelier places (C87): the airfield's derelict east corner (an older hangar with panels gone and a door fallen, a disused fuel farm in its kerb, trailers, a shed, gas bottles, a burn barrel, oil drums), an old plane's wreck in the charter's hangar, the hangar office furnished, a drilling rig moored in the harbour and lit as an obstruction (a flashing red L-864); the depot's propane tank (10 ft from the building, NFPA 58), drums and car trailer by Maya's car; the viewpoint's bench, coin-operated viewer and information board. Thirteen downloaded models (CC BY 4.0 and CC0, credited) converted by `tools/art/convert_lively_places.py` | **tested** (`test_lively_places` 8/8: sizes, the ground, out of every mark's way, solid, the rig's place and lights, no new light, the office clear of Lily's scene); looks: **human decision pending** |
 
 ## 5. Main characters
 
@@ -234,7 +235,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | S16.2 | Assignment 9's behaviour tree written from scratch (`game/shared/ai/`) and its suspicion meter, deciding for every guard in the finished game | **tested** (`test_ai_*`, `test_guard_search_clearance`); audited (`audit_guard_search.gd`) |
 | S16.3 | Saving: one file, version read first, the whole file validated before any state changes, a temporary file renamed over the old one; tests never touch the real save | **tested** (`test_save_rules`; `scripts/run-test.sh` fails on any change to the real save folder) |
 | S16.4 | The export: macOS, universal binary, ad-hoc signed, Forward+ (Metal); the preset excludes the tests and dev scenes | **tested** (`logs/a10/export`: the pack listing, the release export, its SHA-256, a headless run of the exported app) |
-| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (178 of 178) |
+| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (180 of 180) |
 | S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); GPU frame time on battery: **human decision pending** (a windowed run) |
 
 ## 17. Production plan
@@ -285,4 +286,5 @@ asks for (persistence by hand F12.6, play against the guards, the exported build
 | Sounds generated with ElevenLabs | The author's plan since 2026-10-18 | C80 |
 | The patrol guards stop short of solid things when they search | Assignment 10's audit found them walking through the warehouse | R8, revised (CHANGE-BRIEF.md) |
 | A windsock, a channel buoy and traffic cones made for the game; the harbour mouth's beacons set red right returning | The author wanted more of the game made by us, recorded honestly in ASSETS.md; the beacons were found swapped | C84 |
+| The airfield's derelict corner, the furnished office, a moored rig, the depot's and the viewpoint's props | The author found the airfield and the hangar office empty and asked for livelier places, downloaded | C87 |
 | Jump left out | Nothing in the missions needs it | (F9.16) |

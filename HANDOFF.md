@@ -1,5 +1,37 @@
 # HANDOFF.md
 
+**Continued 2026-12-19: livelier places (C87).**
+
+- **What** (the author: "make the locations more lively, add lot of props ... download already
+  existing old abondanded places or oil rig places"; "i dont like airfield and the hanger
+  office"; "its on now, go ahead"): the airfield's east corner gone derelict and unlit (an older
+  hangar built in code, panels gone, a door leaf hanging and one fallen; a fuel farm in a concrete
+  kerb; trailers, a shed, gas bottles, a burn barrel, oil drums); a P.166's wreck in the charter's
+  hangar; the hangar office furnished; a semi-submersible rig moored in the harbour, lit as an
+  obstruction by emission; a propane tank, drums and a car trailer at the depot by Maya's car; a
+  bench, a coin-operated viewer and an information board at the viewpoint.
+- **Files:** `tools/art/convert_lively_places.py` (new; rerun it from the root with Blender, then
+  Godot's import, then `configure_imports.py` on the new folders only); thirteen model folders in
+  `game/features/environments/harbour_flats/art/`; `airfield_dressing.gd` and `moored_rig.gd`
+  (new, built by `airfield.gd` and `harbour_flats.gd`); `industrial_loop/depot_dressing.gd` (new,
+  built by `industrial_loop.gd`); `ghat_dressing.gd` (the viewpoint); `game/shared/components/
+  prop_placer.gd` (new); `front_menu.gd` (credits); `test_lively_places.gd` (new, in the full run);
+  `test_menus.gd` (the new makers); ASSETS, the harbour's ATTRIBUTION, C87, GDD F4.7, TEST-REPORT,
+  CHANGE-BRIEF's revision; the design with its as-built notes
+  (`docs/superpowers/specs/2026-12-19-lively-places-design.md`).
+- **Correction to the entry below:** the rig in the game is Benkos's semi-submersible ("Oil Rig -
+  Low Poly", CC BY 4.0); Ghosttisti's fixed platform (497k faces) was downloaded but not used.
+- **Checked:** `test_lively_places` 8/8 (red first 0/6, then L7-L8 red at 6/8); `test_menus` 20/20
+  (red 19/20 first); 37 nearby suites, the light budget among them; the four tools checks 0
+  failures; full suite (`SCRATCH=<scratch>/suite_clones_places LOG_DIR=logs/a10/places/suite
+  scripts/run-all-tests.sh --workers 3`): "ALL CHECKS: 0 not as they should be", 184 logs, 180 of 180 suites, 3,245 of 3,245 checks (`logs/a10/places/suite2/`); the playthrough reached the title screen (511 lines, no STUCK; `logs/a10/places/playthrough/`).
+- **Unverified:** how the places look: a headless run draws nothing. The contact sheet of the
+  models is `logs/a10/places/stills/contact_sheet.png`; the placed corner, office, rig, depot and
+  viewpoint want the author's look in a window (with the author's OK), or in the films. The rig
+  cannot be seen from the viewpoint (the world is drawn to 350 m). No sounds were added.
+- **Next, in the author's order:** the frame rate (a windowed run, the author's OK first), the
+  export, the author's play of it, the films.
+
 **Continued 2026-12-19: Lily's walk rigged again (C86), and the places' downloads.**
 
 - **Lily** (the author: "i want to do rig animation for lily walk"; "lets do option A"; "downloaded

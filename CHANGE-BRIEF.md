@@ -155,3 +155,16 @@ pins them; the full suite passed 178 of 178. The export was made again on the bu
 SHA-256 `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`, the exported app 600
 frames headless, exit 0; the frame budget held (a guard's own step 0.0074 ms, as at `a9`).
 
+
+## Revision 2026-12-19: Lily's walk (C86) and livelier places (C87)
+
+At the author's word, Lily was rigged again on Mixamo with the author's chosen clips (C86,
+`test_lily_walk`), and the places were made livelier with downloaded props ("make the locations
+more lively, add lot of props ... download already existing old abondanded places or oil rig
+places"; C87, `test_lively_places`): the airfield's derelict east corner, an old plane's wreck in
+the hangar, the hangar office furnished, a rig moored in the harbour, and props at the depot and
+the viewpoint where Maya meets Ethan. Nothing above changes: the props read no game state; they are
+solid where real things are and block the men's sight as walls do, and none stands on the men's
+posts or walks, the van's ways or a mission's marks (`test_lively_places` L2, L7, L8); the rig's
+lights are emission, so the world's light budget holds (`test_place_machines` K4). The full suite
+passed 180 of 180 (3,245 checks), and the playthrough reached the title screen.
