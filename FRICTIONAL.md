@@ -927,6 +927,22 @@ there were 287 rounds:
 - **Trace:** C84, C85; commits `60069b97`, `da001f78`, `69b2c1fd`, `f194f109`, `f3656fd2`,
   `8c31261c`, `cb45726e`, `d324a20b`, `acfc0f4c`.
 
+## What I learned from iterative supervision
+
+Looking back at this project, the biggest lesson for me was that getting something implemented and getting it right are two different things.
+
+Throughout development, I learned that describing what I wanted was not always enough. I often had to look at the actual result, identify exactly what felt wrong, and explain what needed to change. Sometimes that meant giving a more specific instruction. Other times, it meant rejecting an approach entirely, comparing alternatives, or changing the original plan. The van's interior, the warehouse, the character animations, the family home, and even the GPS route went through multiple rounds before I was satisfied with their direction.
+
+I also learned not to treat AI output as automatically correct just because it was technically complete. A scene could load, an animation could play, and a feature could pass its tests while still looking unnatural or failing to communicate what I intended. The difference became particularly clear when working on character interactions, vehicle movement, lighting, and cinematic sequences. Technical validation was necessary, but it could not replace looking at the actual result and judging whether it worked as part of the game.
+
+Another important lesson was learning when not to accept a solution. I rejected proposed story rewrites, discarded character assets that did not fit their roles, removed animations that did not look convincing, and postponed work when the available result did not meet the standard I wanted. I became more deliberate about making those decisions instead of accepting the first working implementation.
+
+My approach to working with AI also became more structured over time. Rather than treating each request as an isolated task, I increasingly relied on documented decisions, design constraints, implementation plans, handoffs, tests, and independent reviews. This helped maintain continuity across a project that involved many systems and repeated changes. It also made it easier to identify whether a new implementation was consistent with decisions already made.
+
+Most importantly, I learned that my contribution to an AI-assisted engineering project does not have to be measured only by the amount of code I personally write. Setting the direction, defining the quality bar, evaluating alternatives, identifying shortcomings, making design decisions, and accepting or rejecting implementations are also substantial engineering responsibilities. At the same time, those responsibilities require active involvement. Delegating implementation does not mean delegating judgment.
+
+If I were approaching a similar project again, I would establish clearer visual and functional acceptance criteria earlier, capture more frequent comparisons between intended and actual results, and reserve dedicated time for personally inspecting the final experience. This project taught me that the quality of an AI-assisted system depends not only on what the AI can produce, but also on how carefully its work is directed, evaluated, and improved.
+
 ## Supervisory capacities
 
 The following examples identify five different forms of supervision demonstrated during the
