@@ -61,9 +61,39 @@ known to be unresolved.
 
 ## Labor-separation disclosure
 
-To be written by the author: the stage of the syllabus's labor separation actually reached, and
-the five Supervisory Capacities (PA, PF, TO, IJ, EI), each with a concrete moment (FRICTIONAL.md
-holds them in detail).
+### Stage of labor separation reached
+
+I reached a supervised, AI-assisted development workflow in which I retained responsibility for the project's direction, design decisions, review and approval, while Claude Code carried out much of the implementation and supporting documentation.
+
+This was not a process in which I delegated the project and accepted whatever was produced. I established the requirements, chose between alternatives, set constraints, reviewed the results and requested changes when the implementation did not meet the intended standard. I also made substantial contributions directly, including the game's story and design, the Assignment 5 shaders, the 97 sound effects generated through my own ElevenLabs account, and the tutorial explanations for Assignment 9.
+
+Claude Code produced most of the game's code, scenes, tests, tools and technical documents. I directed that work through prompts and recorded the decisions, approvals, changes and rejections in `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` and `docs/DESIGN_DECISIONS.md`. I used Codex for the repository's initial setup and selected later work. I did not treat generated output as automatically correct: I reviewed the results and used tests, audits and visual inspection to identify problems.
+
+The division of work was therefore between my responsibility for what the game should become and whether the results were acceptable, and AI assistance with much of the technical execution. I disclose that distinction rather than presenting AI-generated implementation as code I personally wrote.
+
+### Five Supervisory Capacities
+
+**1. Plausibility Auditing (PA)**
+
+I judged the result against the experience I wanted to create, not simply whether a feature technically existed. During the December 17 home-screen and route work, for example, I felt that the house looked too much like a model house and that the GPS route looked too pink and too wide. I asked for a more believable result, changed the route to orange and constrained its width so it would not exceed the road. These decisions show that I was evaluating the experience before accepting the implementation. The related work is recorded in `FRICTIONAL.md` and the design decisions around C80–C83.
+
+**2. Problem Formulation (PF)**
+
+I translated visual and gameplay intentions into constraints that could guide implementation. Assignment 5 provides a clear example: I established the shader brief, its visual targets, material plan and predictions before implementation. I specified the intended night-time presentation and the foggy-windshield effect, then reviewed the results against those expectations. The brief and shader work are recorded in Assignment 5's `CHANGE-BRIEF.md` (tag `a5`), including commit `2729c26`, and the shader implementations include `c055037` and `3bac73e`.
+
+**3. Tool Orchestration (TO)**
+
+I directed work in stages rather than treating the project as one large implementation request. I sequenced tasks, established what needed to be completed first, and used handoff documents to preserve context between sessions. The November 4 planning and handoff work is one example (`b4650fd`). The final stretch followed the same approach: I approved the direction, reviewed the intermediate results and then moved on to the next set of work. The task sequencing and handoffs are documented in `FRICTIONAL.md`, `HANDOFF.md` and the relevant session records.
+
+**4. Interpretive Judgment (IJ)**
+
+I made decisions about what the player should understand and what information the game should communicate. During the December story and dialogue revisions, I wanted conversations to connect more clearly to the characters and events rather than feel disconnected from the story. I also retained the father and pedestrian elements when choosing to continue the original story one mission at a time. These decisions involved judging whether the narrative communicated the intended context, not merely whether dialogue could be added. The relevant decisions and revisions are recorded around C69–C77.
+
+**5. Executive Integration (EI)**
+
+I held the semester's layers toward one game. On October 28, I moved the project toward the 3D driving and thriller direction that became *Blackridge: No Way Back*, rather than continuing with the earlier 2D horror direction. I also maintained the distinction between my contributions and AI-generated work, recorded the sources and licences of external assets, and rejected suggestions that did not fit the project. Examples include rejecting the proposed Rocketbox patrol guards and removing Ethan's hands from the cab after seeing them. I kept the asset credits and contribution records as part of the project rather than treating attribution as an afterthought.
+
+These capacities were not separate steps that happened only once. They were part of an ongoing process of deciding what to build, communicating constraints, directing implementation, evaluating results and taking responsibility for what I accepted into the project.
 
 # Assignment 9 — Teach one game-AI technique (2026-12-11 onward)
 
