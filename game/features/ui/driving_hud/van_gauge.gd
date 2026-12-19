@@ -4,10 +4,11 @@ extends Control
 ## G"): a dial in the night-glow style, drawn in code. Its scale runs 0 to TOP km/h over 240
 ## degrees, a tick every 10 and a number every 20, and the ticks the needle has passed glow amber;
 ## the van's health fills the arc in the dial's gap (green, amber below half, red below a quarter)
-## with the heart and its per cent above it; the gear sits in a key cap, the headlights' lamp at the
-## top (green on low beam, blue on high, dark when off), and a warning sign shows below a quarter's
-## health. Drawn in UNITS (the design's 340) scaled to the control's size; redrawn only when what
-## it shows changes.
+## with the heart and its per cent above it, the two centred together (the author: "the heart isnt in
+## place correctly", when the heart stood still and a wider number ran into it); the gear sits in a
+## key cap, the headlights' lamp at the top (green on low beam, blue on high, dark when off), and a
+## warning sign shows below a quarter's health. Drawn in UNITS (the design's 340) scaled to the
+## control's size; redrawn only when what it shows changes.
 
 const HealthIcon = preload("health_icon.gd")
 const UNITS := 340.0
@@ -17,6 +18,11 @@ const SWEEP := 240.0
 const GAP_FROM := 138.0
 const GAP_TO := 222.0
 const NEEDLE_STEP := 0.25
+## The heart's size, its gap to the per cent, the line they share and the per cent's size (UNITS).
+const HEART := Vector2(21.0, 20.0)
+const HEART_GAP := 5.0
+const HEALTH_LINE := 281.0
+const VALUE_SIZE := 20.0
 const PANEL := Color(0.008, 0.012, 0.016, 0.62)
 const FACE := Color("06080a")
 const RIM := Color("1b2024")
@@ -43,6 +49,7 @@ var health := 100.0
 var beams := "low"
 var font: Font
 var _heart: Control
+var _value: Label
 var _key := StyleBoxFlat.new()
 
 
@@ -56,8 +63,15 @@ func _ready() -> void:
 	_heart = HealthIcon.new()
 	_heart.name = "GaugeHeart"
 	add_child(_heart)
-	resized.connect(_place_heart)
-	_place_heart()
+	_value = Label.new()
+	_value.name = "GaugeValue"
+	_value.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_value.add_theme_color_override("font_color", INK)
+	if font != null:
+		_value.add_theme_font_override("font", font)
+	add_child(_value)
+	resized.connect(_place_health)
+	_place_health()
 
 
 ## What the dial shows: the van's speed (km/h), its gear ("D" or "R"), its health (0 to 100) and
@@ -70,6 +84,7 @@ func show_state(speed: float, gear_now: String, health_now: float, beams_now: St
 	gear = gear_now
 	health = health_now
 	beams = beams_now
+	_place_health()
 	queue_redraw()
 
 
@@ -78,7 +93,12 @@ func health_share() -> float:
 
 
 func health_colour() -> Color:
-	var share := health_share()
+	return band(health_share())
+
+
+## Health's colour at a share of full: green, amber at half or less, red at a quarter or less (the
+## meters on foot use it too).
+static func band(share: float) -> Color:
 	return GREEN if share > 0.5 else (AMBER if share > 0.25 else RED)
 
 
@@ -128,11 +148,21 @@ func _text(words: String, centre: Vector2, units_size: float, colour: Color) -> 
 		HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, colour)
 
 
-func _place_heart() -> void:
+## The heart and the per cent beside it, centred together on their line under the gear.
+func _place_health() -> void:
 	if _heart == null:
 		return
-	_heart.size = Vector2(21.0, 20.0) * _scale()
-	_heart.position = _at(Vector2(138.0, 271.0))
+	var scale := _scale()
+	_value.text = "%d%%" % roundi(health)
+	_value.add_theme_font_size_override("font_size", maxi(1, roundi(VALUE_SIZE * scale)))
+	_value.reset_size()
+	_heart.custom_minimum_size = HEART * scale
+	_heart.size = HEART * scale
+	var gap := HEART_GAP * scale
+	var line := _at(Vector2(170.0, HEALTH_LINE))
+	var left := line.x - (_heart.size.x + gap + _value.size.x) / 2.0
+	_heart.position = Vector2(left, line.y - _heart.size.y / 2.0)
+	_value.position = Vector2(left + _heart.size.x + gap, line.y - _value.size.y / 2.0)
 
 
 func _draw() -> void:
@@ -155,7 +185,6 @@ func _draw() -> void:
 	_key.set_corner_radius_all(roundi(7.0 * _scale()))
 	draw_style_box(_key, Rect2(_at(Vector2(152.0, 222.0)), Vector2(36.0, 34.0) * _scale()))
 	_text(gear, _at(Vector2(170.0, 239.0)), 22.0, KEY_INK)
-	_text("%d%%" % roundi(health), _at(Vector2(180.0, 281.0)), 20.0, INK)
 	if health_share() <= 0.25:
 		_warning(_at(Vector2(214.0, 268.0)))
 	_needle(centre)
