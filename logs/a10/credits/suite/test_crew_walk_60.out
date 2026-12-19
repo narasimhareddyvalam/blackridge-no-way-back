@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: C1: the racking's man runs round row B's end to where Ethan was across it in 4.8 s (20), inside the row false
+PASS: C2: a pallet man goes up the stair and along the corridor to where Ethan was (feet 4.62 m on the office floor, in 6.7 s of 30), never through the block's walls (false)
+PASS: C4: Ethan last seen on the fire escape, out of every man's reach: the corridor's man searched as near as he could and was back on his round in 6.5 s (15), patrol
+PASS: C3: the airfield's men are given no walker (true)
+CREW WALK RESULT: 4/4 passed; 0 failed
+ERROR: Signal 'fired' is already connected to given callable 'Node(rifle_carry.gd)::_on_fired' in that object.
+   at: connect (core/object/object.cpp:1562)
+   GDScript backtrace (most recent call first):
+       [0] carry (res://features/characters/driver/rifle_carry.gd:115)
+       [1] set_aiming (res://features/characters/driver/driver.gd:1196)
+       [2] _aim (res://features/missions/last_run/hangar_encounter.gd:210)
+       [3] _physics_process (res://features/missions/last_run/hangar_encounter.gd:216)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
