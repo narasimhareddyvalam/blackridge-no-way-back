@@ -152,8 +152,6 @@ const VIEW_CLEARINGS: Array[Rect2] = [Rect2(420, -140, 75, 55), Rect2(395, -112,
 	Rect2(368, -82, 70, 50), Rect2(340, -52, 72, 50), Rect2(312, -22, 74, 50)]
 const SKYLINE_Z := 207.0
 const SKYLINE_PLOT := Rect2(-112, 197, 556, 44)
-const GLOW_SIZE := 16.0
-const GLOW_FROM := 150.0
 const LANDSLIDE_AT := Vector2(330, 166)
 const CROSSING_AT := Vector2(64.0, -79.0)
 const CURVE_RAILS: Array[Vector2] = [Vector2(55.0, 44.0), Vector2(6.0, 68.0),
@@ -549,46 +547,6 @@ func _town_windows(windows: Array[Transform3D], tints: Array[Color]) -> void:
 	lights.multimesh = multimesh
 	lights.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(lights)
-	_town_glows()
-
-
-func _town_glows() -> void:
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(1.0, 0.86, 0.62, 1.0))
-	gradient.set_color(1, Color(1.0, 0.7, 0.4, 0.0))
-	var halo := GradientTexture2D.new()
-	halo.gradient = gradient
-	halo.fill = GradientTexture2D.FILL_RADIAL
-	halo.fill_from = Vector2(0.5, 0.5)
-	halo.fill_to = Vector2(0.5, 0.0)
-	var glow := StandardMaterial3D.new()
-	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glow.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	glow.albedo_texture = halo
-	glow.albedo_color = Color(3.0, 2.4, 1.7)
-	glow.disable_fog = true
-	var quad := QuadMesh.new()
-	quad.size = Vector2.ONE * GLOW_SIZE
-	quad.material = glow
-	var spots: Array[Transform3D] = []
-	for index in range(24):
-		var x := SKYLINE_PLOT.position.x + 12.0 + index * 22.5 + _random.randf_range(-4.0, 4.0)
-		spots.append(Transform3D(Basis.IDENTITY, Vector3(x, _random.randf_range(16.0, 24.0),
-			SKYLINE_PLOT.position.y + 12.0)))
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = quad
-	multimesh.instance_count = spots.size()
-	for index in range(spots.size()):
-		multimesh.set_instance_transform(index, spots[index])
-	var glows := MultiMeshInstance3D.new()
-	glows.name = "TownGlows"
-	glows.multimesh = multimesh
-	glows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	glows.visibility_range_begin = GLOW_FROM
-	add_child(glows)
 
 
 func _depot() -> void:
