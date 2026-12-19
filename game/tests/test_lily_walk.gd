@@ -13,11 +13,17 @@ extends SceneTree
 ##    she idles.
 ## L4 seated in the epilogue's car (`epilogue_drive.gd`'s Seated), her legs fold as Maya's do: each
 ##    thigh points forward from the hip and each shin hangs down from the knee.
+## L5 in the ending at home (`epilogue.gd`), running to the van at 1.2 and 1.6 m/s, her feet keep to
+##    the ground: the clip she plays, at its rate, covers her pace within 10% (the fresh review of
+##    2026-12-19: her sad walk at its own rate slid her feet 2.4 to 3.2 times, and was sad in the
+##    hopeful ending).
 
 const Lily = preload("res://features/characters/lily/lily.gd")
 const LILY_MODEL = preload("res://features/characters/lily/lily.glb")
 const MAYA_MODEL = preload("res://features/characters/maya/maya.glb")
 const EpilogueDrive = preload("res://features/missions/last_run/epilogue_drive.gd")
+const Epilogue = preload("res://features/missions/last_run/epilogue.gd")
+const ENDING_PACES: Array[float] = [1.2, 1.6]
 const BONES: Array[String] = ["mixamorig_Hips", "mixamorig_Head", "mixamorig_RightArm",
 	"mixamorig_RightForeArm", "mixamorig_RightHand", "mixamorig_LeftUpLeg", "mixamorig_LeftLeg",
 	"mixamorig_RightUpLeg", "mixamorig_RightLeg", "mixamorig_HeadTop_End", "mixamorig_LeftToe_End",
@@ -57,6 +63,7 @@ func _run() -> void:
 	await _check_pace(lily, player)
 	lily.queue_free()
 	await _check_seat()
+	_check_ending()
 	_finish()
 
 
@@ -169,6 +176,33 @@ func _check_seat() -> void:
 				-shin.y])
 		person.queue_free()
 	_check(folded, "L4: seated in the epilogue's car, the legs fold (%s)" % ", ".join(notes))
+
+
+func _check_ending() -> void:
+	var lily := LILY_MODEL.instantiate() as Node3D
+	root.add_child(lily)
+	var ending := Epilogue.new()
+	ending.set("_lily", lily)
+	if not ending.has_method("_play_moving"):
+		_check(false, "L5: in the ending her clip keeps to her pace (the ending plays everyone's "
+			+ "walk at its own rate)")
+		ending.free()
+		lily.queue_free()
+		return
+	var player := lily.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	var covers := {"Walk": Lily.WALK_CLIP, "Jog": Lily.JOG_CLIP}
+	var kept := true
+	var notes: Array[String] = []
+	for pace in ENDING_PACES:
+		ending.call("_play_moving", lily, pace)
+		var clip := player.current_animation
+		var covered := float(covers.get(clip, 0.0)) * player.speed_scale
+		kept = kept and absf(covered - pace) <= pace * 0.1
+		notes.append("%.1f m/s: %s x%.2f covers %.2f m/s" % [pace, clip, player.speed_scale,
+			covered])
+	ending.free()
+	lily.queue_free()
+	_check(kept, "L5: in the ending her clip keeps to her pace (%s)" % ", ".join(notes))
 
 
 func _timeout() -> void:
