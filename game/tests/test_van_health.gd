@@ -18,8 +18,11 @@ extends SceneTree
 ##    each m/s of its impact above 2 m/s (as the van reports the impact); it never goes below 0.
 ## V4 at 0 the van limps: driven flat out it holds 20 km/h, still fast enough for Mission 1's man to
 ##    step out (its MIN_STEP_SPEED); recovered, its health is 100 again and it drives faster.
-## V5 beside the speed in the corner, the van's health: a heart (the author: "switch to heart") and
-##    a bar filled to the health; Ethan's health bar has the heart too.
+## V5 the corner shows an analog speedometer in place of the number (the author: "remove the speed
+##    and add a speedometer anolog with health integrated in the analog"; of the designs, "go with
+##    G"): the van's health fills the dial's gap with the heart beside it, the gear and the
+##    headlights' lamp shown, no number; Ethan's health bar has the heart (the author: "switch to
+##    heart").
 
 const DriveLessons = preload("res://features/ui/driving_hud/drive_lessons.gd")
 const PAUSE_WORDS := "Press [ESC] at any time to pause and see the controls."
@@ -225,37 +228,45 @@ func _flat_out() -> float:
 	return fastest
 
 
-## How full the van's health bar is (its fill's width against the bar's).
+## How much of the dial's gap the van's health fills, as the gauge draws it.
 func _bar_share() -> float:
-	var fill := _hud.find_child("VanHealthFill", true, false) as Control
-	var bar := _hud.find_child("VanHealthBar", true, false) as Control
-	if fill == null or bar == null:
-		return -1.0
-	return fill.size.x / maxf(bar.custom_minimum_size.x, 1.0)
+	var gauge := _hud.find_child("VanGauge", true, false) as Control
+	return float(gauge.call("health_share")) if gauge != null and gauge.has_method("health_share") \
+		else -1.0
 
 
 func _check_icons() -> void:
 	var notes: Array[String] = []
 	var readout := _hud.find_child("DriveReadout", true, false) as Control
-	var icon := _hud.find_child("VanHealthIcon", true, false) as Control
-	var bar := _hud.find_child("VanHealthBar", true, false) as Control
+	var gauge := _hud.find_child("VanGauge", true, false) as Control
+	var heart := _hud.find_child("GaugeHeart", true, false) as Control
 	var cross := _hud.find_child("HealthIcon", true, false) as Control
-	if readout == null or icon == null or bar == null:
-		notes.append("the van's health row missing (icon %s, bar %s)" % [icon != null, bar != null])
+	if readout == null or gauge == null:
+		notes.append("no dial in the corner (readout %s, gauge %s)" % [readout != null, gauge != null])
 	else:
-		if not readout.is_ancestor_of(icon) or not readout.is_ancestor_of(bar):
-			notes.append("not beside the speed")
-		if String(icon.get("kind")) != "heart":
-			notes.append("the van's health has no heart (%s)" % icon.get("kind"))
+		if not readout.is_ancestor_of(gauge):
+			notes.append("the dial is not the corner's")
+		if heart == null or not gauge.is_ancestor_of(heart) or String(heart.get("kind")) != "heart":
+			notes.append("the dial has no heart")
 		if absf(_crashed_share - _crashed_health / FULL) > 0.03:
-			notes.append("the bar filled %.2f for a health of %.1f" % [_crashed_share,
+			notes.append("the gap filled %.2f for a health of %.1f" % [_crashed_share,
 				_crashed_health])
+		var numbers: Array[String] = []
+		for found in readout.find_children("*", "Label", true, false):
+			if (found as Label).is_visible_in_tree() and (found as Label).text.strip_edges().is_valid_int():
+				numbers.append((found as Label).text)
+		if not numbers.is_empty():
+			notes.append("a number still shown (%s)" % ", ".join(numbers))
+		if String(gauge.get("gear")) != "D" or String(gauge.get("beams")) != "low":
+			notes.append("gear %s, lamp %s (wanted D, low beam)" % [gauge.get("gear"),
+				gauge.get("beams")])
 	if cross == null or String(cross.get("kind")) != "heart":
 		notes.append("Ethan's health bar has no heart")
-	_check(notes.is_empty(), "V5: the van's health beside its speed, with its icons: %s" % (
-		"; ".join(notes) if not notes.is_empty() else "a heart and a bar filled to the health "
-		+ "(%.2f for %.1f), and the heart by Ethan's health bar" % [
-		_crashed_share, _crashed_health]))
+	var said := ("the van's health fills the dial's gap (%.2f for %.1f) with the heart, the gear "
+		+ "and the low-beam lamp shown, no number; the heart by Ethan's bar") % [_crashed_share,
+		_crashed_health]
+	_check(notes.is_empty(), "V5: the corner's analog dial (G): %s" % ("; ".join(notes)
+		if not notes.is_empty() else said))
 
 
 func _timeout() -> void:
