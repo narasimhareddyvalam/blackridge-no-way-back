@@ -177,3 +177,4 @@ test_guard_search_clearance.gd:60
 test_made_props.gd:60
 test_more_sounds.gd:60
 test_lily_walk.gd:60
+test_lively_places.gd:60
