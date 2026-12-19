@@ -656,9 +656,11 @@ func _credits_text() -> String:
 		+ "props from Poly Haven, released CC0 by its artists.")
 	_section(lines, "INTERIOR MODEL", "\"FREE // Honda E (Detailed Interior) 2021\" by Alex "
 		+ "Murias (Sketchfab: Xlay3D), licensed CC BY 4.0, used while the cab was being built.")
-	_section(lines, "SOUND", "The van's sounds, its doors, starter and handbrake, the phone and "
-		+ "the footsteps were generated for this game with ElevenLabs' sound effects "
-		+ "(elevenlabs.io). Every other sound was made in code for this game.")
+	_section(lines, "SOUND", "Sound effects generated for this game by Narasimha Reddy Valam "
+		+ "with ElevenLabs (elevenlabs.io), 97 in all, from the van, the rain, the phone and the "
+		+ "footsteps to the rifle, the fight, the menus, the traffic, the harbour, the airfield, "
+		+ "the town, the forest, the scenes and the afternoon at the end. The music and every "
+		+ "other sound were made in code for this game.")
 	_section(lines, "ENGINE", "Made with Godot Engine, godotengine.org. Godot is distributed "
 		+ "under the MIT license:")
 	lines.append(_plain_text(Engine.get_license_text()))
