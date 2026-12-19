@@ -24,6 +24,10 @@ const PROP_SCALE := 1.4
 const VERGE_REACH := 3.4
 
 var prop_count: int = 0
+## Where each stump, fallen trunk and pile of dry branches lies, as [model, its transform in the
+## world, its mesh's box],
+## read by `test_trees_off_roads` (a headless run keeps no multimesh's instances).
+var placed_pieces: Array = []
 var _segments: Array[PackedVector2Array] = []
 var _cumulative := PackedFloat32Array()
 var _terrain: Node3D
@@ -77,6 +81,9 @@ func build(road_points: PackedVector3Array, clearings: Array[Rect2], seed_value:
 				tiles[key] = []
 			tiles[key].append(Transform3D(turn, Vector3(point.x - centre.x, ground,
 				point.y - centre.y)) * parts[part][1])
+			if prop["model"] in ["tree_stump", "dead_tree_trunk", "dry_branches"]:
+				placed_pieces.append([prop["model"], Transform3D(turn, Vector3(point.x, ground,
+					point.y)) * parts[part][1], (parts[part][0] as Mesh).get_aabb()])
 		prop_count += placed - mown
 		for key: Vector3i in tiles:
 			_add(parts[key.z][0], tiles[key], _tile_centre(key, tile_size), prop["visible"],

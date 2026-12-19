@@ -12,6 +12,7 @@ const FrontMenu = preload("res://features/ui/menus/front_menu.gd")
 const MissionMap = preload("mission_map.gd")
 const ObjectiveMarker = preload("objective_marker.gd")
 const SeenMarks = preload("seen_marks.gd")
+const HealthIcon = preload("health_icon.gd")
 ## The HUD's lettering, Barlow Condensed SemiBold (SIL Open Font License 1.1, `fonts/OFL.txt`).
 const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 ## The objective beside the mission map (#356): its left edge clear of the map, its foot level
@@ -53,6 +54,10 @@ const CARD_TOP := 26.0
 const HEALTH_GAP := 6.0
 const HEALTH_HIGH := 6.0
 const HEALTH_GREEN := Color("62c16f")
+## The van's health beside its speed (2026-12-19): its bar's size, and its colour as it falls.
+const VAN_BAR := Vector2(92.0, 8.0)
+const HEALTH_AMBER := Color("e0a84a")
+const HEALTH_RED := Color("d64541")
 
 ## The cues' sounds (C85) and their levels, set under the rain and the engine.
 const CUES := "res://features/audio/ui/"
@@ -71,7 +76,6 @@ var target := Vector3.INF
 var prompt: PanelContainer
 var _prompt_key: Label
 var _prompt_label: Label
-var _distance: Label
 var _text_card: PanelContainer
 var _text_sender: Label
 var _text_words: Label
@@ -105,6 +109,8 @@ var _readout: PanelContainer
 var _readout_speed: Label
 var _readout_gear: Label
 var _readout_text := ""
+var _van_health_fill: ColorRect
+var _van_health_words: Label
 var _ammo: Label
 var _health_bar: ColorRect
 var _health_fill: ColorRect
@@ -176,13 +182,11 @@ func _ready() -> void:
 	_heading.add_child(title_row)
 	_objective = _lettered(_label("RETURN TO THE DEPOT", 32))
 	title_row.add_child(_objective)
-	_distance = _lettered(_label("", 22, ObjectiveMarker.AMBER))
-	_distance.size_flags_vertical = Control.SIZE_SHRINK_END
-	_distance.visible = false
-	title_row.add_child(_distance)
 	_detail = _lettered(_label("", 19, Color("b9c2c4")))
 	_detail.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_detail.custom_minimum_size.x = 520.0
+	_detail.visible = false
+	_detail.name = "ObjectiveLine"
 	_heading.add_child(_detail)
 	_hint = _lettered(_label("", 17, Color("cfd4d0")))
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -571,7 +575,6 @@ func _refresh_overlays() -> void:
 	objective_marker.visible = shown
 	seen_marks.visible = shown
 	_text_card.visible = shown and _text_timer > 0.0
-	_distance.visible = shown and target != Vector3.INF and objective_marker.shown()
 	_notice.visible = shown
 	mission_map.visible = shown
 	_backing.visible = shown
@@ -587,6 +590,7 @@ func set_objective(title: String, detail: String) -> void:
 		cue("objective_chime")
 	_objective.text = title
 	_detail.text = detail
+	_detail.visible = not detail.is_empty()
 
 
 func set_hint(words: String) -> void:
@@ -616,14 +620,6 @@ func set_target(point: Vector3, from: Vector3, camera: Camera3D, on_foot: bool) 
 	target = point
 	objective_marker.point_at(point, from, camera, on_foot)
 	mission_map.set_target(point)
-	if point == Vector3.INF:
-		_distance.visible = false
-		return
-	var metres := Vector2(point.x - from.x, point.z - from.z).length()
-	if mission_map.route_length() > 0.0:
-		metres = mission_map.route_length()
-	_distance.text = "%d m" % roundi(metres) if metres < 1000.0 else "%.1f km" % (metres / 1000.0)
-	_distance.visible = not _cinematic and not menu_visible and objective_marker.shown()
 
 
 func _build_readout(root: Control) -> void:
@@ -648,10 +644,14 @@ func _build_readout(root: Control) -> void:
 	_readout.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_readout.visible = false
 	root.add_child(_readout)
+	var rows := VBoxContainer.new()
+	rows.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rows.add_theme_constant_override("separation", 2)
+	_readout.add_child(rows)
 	var row := HBoxContainer.new()
 	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_theme_constant_override("separation", 10)
-	_readout.add_child(row)
+	rows.add_child(row)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", -10)
@@ -665,15 +665,50 @@ func _build_readout(root: Control) -> void:
 	var chip := _keycap("D", 20)
 	_readout_gear = chip.get_child(0) as Label
 	row.add_child(chip)
+	rows.add_child(_van_health_row())
 
 
-## The van's speed (km/h, as its gauges read) and gear in the corner, when the app shows it: in
-## third person at the wheel, where the dashboard is out of sight; never during a cutscene or menu.
-func set_drive_readout(shown: bool, speed_kmh: float, gear: int) -> void:
+## The van's health under its speed: the heart, a bar, the per cent.
+func _van_health_row() -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.name = "VanHealth"
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 8)
+	var icon := HealthIcon.new()
+	icon.name = "VanHealthIcon"
+	row.add_child(icon)
+	var bar := ColorRect.new()
+	bar.name = "VanHealthBar"
+	bar.color = Color(1.0, 1.0, 1.0, 0.14)
+	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.custom_minimum_size = VAN_BAR
+	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(bar)
+	_van_health_fill = ColorRect.new()
+	_van_health_fill.name = "VanHealthFill"
+	_van_health_fill.color = HEALTH_GREEN
+	_van_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_van_health_fill.size = VAN_BAR
+	bar.add_child(_van_health_fill)
+	_van_health_words = _lettered(_label("100%", 15, Color("cfd4d0")))
+	_van_health_words.custom_minimum_size.x = 40.0
+	row.add_child(_van_health_words)
+	return row
+
+
+## The van's speed (km/h, as its gauges read), gear and health (0 to 100) in the corner, when the
+## app shows it: in third person at the wheel, where the dashboard is out of sight; never during a
+## cutscene or menu. The health's bar is green, amber below half, red below a quarter.
+func set_drive_readout(shown: bool, speed_kmh: float, gear: int, health: float = 100.0) -> void:
 	var now := shown and not _cinematic and not menu_visible
 	_readout.visible = now
 	_readout_speed.text = "%d" % roundi(speed_kmh)
 	_readout_gear.text = "R" if gear < 0 else "D"
+	var share := clampf(health / 100.0, 0.0, 1.0)
+	_van_health_fill.size = Vector2(VAN_BAR.x * share, VAN_BAR.y)
+	_van_health_fill.color = HEALTH_GREEN if share > 0.5 else (HEALTH_AMBER if share > 0.25
+		else HEALTH_RED)
+	_van_health_words.text = "%d%%" % roundi(health)
 	_readout_text = "%d km/h  %s" % [roundi(speed_kmh), _readout_gear.text] if now else ""
 
 
@@ -742,6 +777,12 @@ func _build_combat(root: Control) -> void:
 	_health_fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_health_fill.size = Vector2(MissionMap.MAP_SIZE.x, HEALTH_HIGH)
 	_health_bar.add_child(_health_fill)
+	var heart := HealthIcon.new()
+	heart.name = "HealthIcon"
+	_health_bar.add_child(heart)
+	heart.position = Vector2(-heart.custom_minimum_size.x - 6.0, (HEALTH_HIGH
+		- heart.custom_minimum_size.y) / 2.0)
+	heart.size = heart.custom_minimum_size
 	_health_bar.visible = false
 	_crosshair = Control.new()
 	_crosshair.name = "Crosshair"

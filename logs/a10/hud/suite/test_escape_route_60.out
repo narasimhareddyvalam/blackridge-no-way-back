@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R1: out at once, round the back of the east warehouse and between the warehouses to the trailers (true), waiting 37.8 s for the guard by the cut to walk away east, then through the cut (true): out (true), caught 0 times
+ESCAPE ROUTE RESULT: 1/1 passed; 0 failed
+WARNING: 19 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

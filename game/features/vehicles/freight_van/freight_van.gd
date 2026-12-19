@@ -20,6 +20,15 @@ const TURN_FLOOR_CLEARANCE: float = 0.1
 const WAY_FLOOR_CLEARANCE: float = 0.5
 const CLEAR_MARGIN: float = 2.0
 const SLOPE_GRAVITY: float = 9.8
+## The van's health (the author, 2026-12-19: "add vehicle health as well with health icon"; Claude
+## Code's design, approved: "go ahead with that design"): full at MAX_HEALTH; a crash takes
+## DAMAGE_PER for each m/s of its impact above DAMAGE_FROM (a parking bump nothing, a 50 km/h wall
+## about half); at 0 the van limps at LIMP_SPEED until `recover` mends it (the pause menu's Recover
+## van, or a checkpoint). Claude Code's figures.
+const MAX_HEALTH: float = 100.0
+const DAMAGE_FROM: float = 2.0
+const DAMAGE_PER: float = 4.0
+const LIMP_SPEED: float = 15.0 / 3.6
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
 const WIPER_CYCLES: Array[float] = [0.0, 0.75, 1.1]
@@ -51,6 +60,7 @@ var holding_line: bool = false
 ## Shown where the shelter camera's tape had it (Mission 1's replay, show_replay): its driving
 ## paused.
 var replaying: bool = false
+var health: float = MAX_HEALTH
 var _live: Array = []
 var clock: float = CLOCK_START
 var scripted: bool = false
@@ -170,6 +180,8 @@ func _physics_process(delta: float) -> void:
 	elif not locked:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
 	var speed_limit := maximum_speed if gear > 0 else reverse_speed
+	if health <= 0.0:
+		speed_limit = minf(speed_limit, LIMP_SPEED)
 	var pull := 0.0 if holding_line else slope_pull() * delta
 	if braking:
 		speed = move_toward(speed + pull, 0.0,
@@ -198,6 +210,8 @@ func _physics_process(delta: float) -> void:
 			if impact > 1.0 and _collision_cooldown <= 0.0:
 				collided.emit(impact)
 				_collision_cooldown = 0.6
+				if not scripted and impact > DAMAGE_FROM:
+					health = maxf(0.0, health - (impact - DAMAGE_FROM) * DAMAGE_PER)
 			speed *= clampf(1.0 - impact / maxf(absf(speed), 0.1), 0.0, 0.9)
 	_update_accessories(delta)
 	_visual.update_vehicle(delta)
@@ -382,6 +396,7 @@ func wiper_cycles() -> float:
 
 func recover(at: Transform3D) -> void:
 	replaying = false
+	health = MAX_HEALTH
 	_door_hands.cancel()
 	global_transform = at
 	velocity = Vector3.ZERO

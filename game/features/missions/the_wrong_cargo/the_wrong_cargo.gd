@@ -641,8 +641,7 @@ func _to_the_compound() -> Array[String]:
 	if bool(compound.call("vehicle_near")):
 		return ["STOP AT THE BOOTH", _to_window(float(compound.call("window_gap")),
 			bool(compound.call("window_in_reach")))]
-	return ["DRIVE TO THE WAREHOUSE COMPOUND",
-		"Out of the shed's yard and east on the valley road; the compound's gate is on the left."]
+	return ["DRIVE TO THE WAREHOUSE COMPOUND", ""]
 
 
 ## Docked at door 3 (step 5): the guards' recognition is the escape's start (step 6, S1), so
@@ -803,7 +802,7 @@ func _losing_them() -> Array[String]:
 	if _dark:
 		if _at_shelter():
 			return ["LOOK AT THE POSTER", "Press E."]
-		return ["PULL OVER AT THE BUS STOP", "Over the pass and down to the crossing's shelter."]
+		return ["PULL OVER AT THE BUS STOP", ""]
 	if vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR:
 		return ["GO DARK", "Pull off onto the viewpoint's lay-by and switch your lights off (L)."]
 	return ["LOSE THEM", "West on the valley road to the Hill Road, and up the switchbacks."]
@@ -1129,7 +1128,7 @@ func _physics_process(delta: float) -> void:
 
 func _update_objective() -> void:
 	var title := ""
-	var detail := "Next: %s." % NEXT[stage].to_lower()
+	var detail := ""
 	if (stage == 1 or stage == 2) and compound != null:
 		var words := _to_the_compound()
 		title = words[0]
@@ -1182,7 +1181,7 @@ func _update_objective() -> void:
 			detail = _to_window(shed.window_gap(), shed.window_in_reach())
 		else:
 			title = "DRIVE TO THE TRANSFER SHED"
-			detail = "Take the spur north off the valley road, just west of the depot."
+			detail = ""
 	_title = title
 	if title + detail != _shown:
 		_shown = title + detail

@@ -70,6 +70,9 @@ var _models := {}
 ## Plots cleared without moving any other tree: a tree there is drawn, then left out.
 var _cleared_after: Array[Rect2] = []
 var sapling_count: int = 0
+## Where each sapling stands, in the world (read by `test_trees_off_roads`: a headless run keeps no
+## multimesh's instances).
+var sapling_spots := PackedVector3Array()
 var collider_count: int = 0
 var _blocked := PackedByteArray()
 var _area: Rect2
@@ -188,6 +191,7 @@ func _build_saplings(seed_value: int, bark: Material, needles: Material) -> void
 						Transform3D(turn, Vector3(px - centre.x, ground, pz - centre.y)))
 					tiles[tile]["colours"][variant].append(Color(shade, shade, shade, 1.0))
 					sapling_count += 1
+					sapling_spots.append(Vector3(px, ground, pz))
 			z += CELL
 		x += CELL
 	for tile: Vector2i in tiles:

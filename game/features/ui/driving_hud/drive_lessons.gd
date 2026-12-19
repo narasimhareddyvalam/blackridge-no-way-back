@@ -6,7 +6,7 @@ extends RefCounted
 ## driving and looking are left to the player and the pause menu's Controls.
 const TEXT := {
 	"view": "Press [B] to switch between the view behind the van and the driver's seat.",
-	"pause": "Press [ESC] at any time for the pause menu and every control.",
+	"pause": "Press [ESC] at any time to pause and see the controls.",
 	"high_beams": "Press [L] for the high beams; [L] again turns the lights off, then low again.",
 	"wipers": "The rain is heavy at speed: press [V] to change the wipers.",
 	"crouch": "Hold [C] to crouch and keep out of their sight.",

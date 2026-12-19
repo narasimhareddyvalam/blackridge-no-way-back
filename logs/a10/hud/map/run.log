@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+1 the depot: van at (-28.0, -0.148958, 93.00002); objective (482.24, 26.9, -24.37); the map's route 1.5 km, its pin (71.38087, 178.5969)
+2 the loop road: van at (423.114, 29.77567, -47.52781); objective (482.24, 26.9, -24.37); the map's route 67 m, its pin (143.6794, 204.3362)
+3 the town: van at (11.10423, 54.81908, -169.87); objective (482.24, 26.9, -24.37); the map's route 749 m, its pin (76.69411, 182.0229)
+4 the airfield's apron: van at (958.1497, -0.269271, -149.9999); objective (482.24, 26.9, -24.37); the map's route 1.3 km, its pin (74.64901, 180.7487)
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)

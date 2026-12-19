@@ -23,6 +23,8 @@ const TARGETS: Array[Vector3] = [Vector3(482.24, 25.4, -24.37), Vector3(458.48, 
 const HEADINGS: Array[float] = [0.2508, 0.2966, 1.5538, -2.6609, PI]
 const DIRECTIONS: Array[String] = ["THE SWITCHBACKS", "THE VIEWPOINT", "THE PASS",
 	"THE DESCENT", "PARK AT THE DEPOT"]
+const STOPS: Array[String] = ["DRIVE TO THE SWITCHBACKS", "STOP AT THE VIEWPOINT",
+	"DRIVE OVER THE PASS", "DRIVE DOWN THE DESCENT", "PARK AT THE DEPOT"]
 const START := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(568.0, -0.02, 123.5))
 const OncomingVan = preload("res://features/vehicles/oncoming_van/oncoming_van.gd")
 const ENCOUNTER_STAGE := 3
@@ -385,13 +387,13 @@ func _on_struck(speed: float) -> void:
 	struck.emit(speed)
 
 
+## Each stop's objective names it (the author, 2026-12-19, of the line that said "Freight depot,
+## bay 2. Next: the switchbacks.": "remove these"); only the last says what to do there.
 func _update_objective() -> void:
-	var title := "RETURN TO THE DEPOT"
-	var detail := "Freight depot, bay 2. Next: " + DIRECTIONS[stage].to_lower() + "."
-	if stage == 1:
-		detail = "Freight depot, bay 2. Stop at the viewpoint, the pull-off at the top."
+	var title: String = STOPS[stage]
+	var detail := ""
 	if stage == 4:
-		detail = "Turn into the depot yard. Stop inside the marked parking bay."
+		detail = "Turn into the depot yard and stop inside the marked parking bay."
 	if fleeing:
 		title = "DRIVE."
 		detail = ""

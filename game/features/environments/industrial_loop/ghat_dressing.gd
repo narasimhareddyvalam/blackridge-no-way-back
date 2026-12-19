@@ -65,8 +65,10 @@ const RUN_GAP := 6
 ## 200 ft (61 m) apart on straights and S = 3 sqrt(R - 50) ft on curves (MUTCD 3F.04); a
 ## weathered SPEED LIMIT 45 (R2-1) at the loop's start, its post leaning, and a clean one where
 ## the valley begins after the descent; deer crossings (W11-3) where the forest meets the road;
-## mile markers (D10-1) at the start and a mile on; dry branches on the verge, one just onto the
-## asphalt's edge; litter on the verges; a bin at the viewpoint's lay-by.
+## mile markers (D10-1) at the start and a mile on; dry branches on the verge, clear of the asphalt
+## (the one that lay just onto its edge moved back, the author, 2026-12-19: "make sure there are no
+## trees on the road where van is suppose to be driven"); litter on the verges; a bin at the
+## viewpoint's lay-by.
 const VALLEY_TANGENT := 61.0
 const VALLEY_TIGHTEST := 12.0
 const KEEP_CLEAR_GROW := 2.0
@@ -83,7 +85,7 @@ const TYRE := "res://features/environments/depot_yard/polyhaven/models/old_tyre/
 const BIN_BASE := 0.072
 ## Each branch: road sample, side, how far out from the asphalt's edge its middle lies.
 ## (The branches spread 0.88 m either side of their middle across the road, as measured.)
-const BRANCHES := [[150, -1.0, 1.1], [470, 1.0, 0.68], [900, -1.0, 1.2]]
+const BRANCHES := [[150, -1.0, 1.1], [470, 1.0, 1.1], [900, -1.0, 1.2]]
 ## Each piece of litter: model, sample, side, out from the asphalt's edge, lying on its side.
 const LITTER := [["can_rusted", 1000, -1.0, 0.7, true], ["plastic_bottle_gallon", 1025, 1.0, 0.9,
 	true], ["wine_bottles", 1040, -1.0, 0.6, true], ["old_tyre", 600, -1.0, 1.0, true],

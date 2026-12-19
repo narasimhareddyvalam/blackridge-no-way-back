@@ -1509,12 +1509,11 @@ func _wharf_fight_words(phase: String) -> Array:
 
 func _update_objective() -> void:
 	var title := "DRIVE TO THE WATERFRONT"
-	var detail := "The dispatcher's last run: east to the end of the valley road, then on to the " \
-		+ "harbour."
+	var detail := ""
 	if waterfront != null and vehicle != null and bool(waterfront.call("inside",
 			vehicle.global_position)):
 		title = "PARK AT BERTH 2"
-		detail = "The pickup: berth 2, at the quay's edge past the stacks."
+		detail = ""
 	if ambush != null:
 		var fight_words := _wharf_fight_words(String(ambush.get("phase")))
 		if not fight_words.is_empty():
@@ -1522,7 +1521,7 @@ func _update_objective() -> void:
 			detail = fight_words[1]
 	if stage == 1:
 		title = "DRIVE TO THE DEPOT"
-		detail = "Back west to the freight depot. Maya is waiting there, by her car."
+		detail = ""
 		match story:
 			"confrontation":
 				title = "MAYA"
@@ -1535,7 +1534,7 @@ func _update_objective() -> void:
 				detail = ""
 			"viewpoint", "reconciliation":
 				title = "MEET MAYA AT THE VIEWPOINT"
-				detail = "Up the hill road to the viewpoint, where she asked to meet."
+				detail = ""
 	if stage == 2:
 		title = "ANSWER MAYA"
 		detail = "T answers."
@@ -1566,8 +1565,7 @@ func _update_objective() -> void:
 				detail = "Their boots, on foot (E)."
 			"service":
 				title = "THE SERVICE GATE"
-				detail = "Back to the freight track, east to the airfield's south side. Her code: " \
-					+ "two, four, one, seven."
+				detail = "Her code: two, four, one, seven."
 	if stage == 3:
 		title = "GET INTO THE HANGAR"
 		detail = "Lily is in the office at the back of the hangar. On foot: they'd hear the van. " \
