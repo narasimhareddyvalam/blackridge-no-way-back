@@ -37,6 +37,8 @@ const SEDAN = preload("res://features/environments/industrial_loop/art/town/seda
 const ETHAN = preload("res://features/characters/ethan/ethan.glb")
 const MAYA = preload("res://features/characters/maya/maya.glb")
 const LILY = preload("res://features/characters/lily/lily.glb")
+## Her clips' paces and rates (`lily.gd`), so in the ending she walks or jogs at the pace she moves.
+const LilyPace = preload("res://features/characters/lily/lily.gd")
 const WATCHER = preload("res://features/characters/syndicate_man/syndicate_man.glb")
 const CARTON = preload("res://features/environments/industrial_loop/art/depot/carton.glb")
 const CEDAR = preload("res://features/environments/industrial_loop/art/trees/western_red_cedar.glb")
@@ -482,6 +484,24 @@ func _play(person: Node3D, clip: String) -> void:
 		player.play(clip, 0.3)
 
 
+## `person` walking at `pace` (m/s); Lily walks or, faster than her walk, jogs, at the rate that
+## keeps her feet to the ground (`lily.gd`'s paces; the fresh review of 2026-12-19 found her sad walk
+## sliding 2.4 to 3.2 times here). The others walk as before.
+func _play_moving(person: Node3D, pace: float) -> void:
+	if person != _lily:
+		_play(person, "Walk")
+		return
+	var jog := pace > LilyPace.JOG_FROM
+	_play(person, "Jog" if jog else "Walk")
+	_rate(person, clampf(pace / (LilyPace.JOG_CLIP if jog else LilyPace.WALK_CLIP),
+		LilyPace.SLOWEST, LilyPace.QUICKEST))
+
+
+func _rate(person: Node3D, rate: float) -> void:
+	var player := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	player.speed_scale = rate
+
+
 ## Where each of them starts: Maya on the porch, Lily on the lawn, Ethan coming from the van with
 ## a box's last trip.
 func _place_people() -> void:
@@ -657,6 +677,7 @@ func _walk(delta: float) -> void:
 			points.remove_at(0)
 			if points.is_empty():
 				_play(person, "Idle")
+				_rate(person, 1.0)
 				var face: Vector3 = move[4]
 				var look := face - person.position
 				person.rotation.y = atan2(look.x, look.z)
@@ -664,7 +685,7 @@ func _walk(delta: float) -> void:
 		person.position += to.normalized() * minf(to.length(), float(move[3]) * delta)
 		person.rotation.y = lerp_angle(person.rotation.y, atan2(to.x, to.z), 1.0 - exp(-8.0
 			* delta))
-		_play(person, "Walk")
+		_play_moving(person, float(move[3]))
 
 
 func _say() -> void:
