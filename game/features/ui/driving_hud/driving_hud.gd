@@ -42,6 +42,8 @@ const HINT_MARGIN := 28.0
 const BACKING := Vector2(900.0, 240.0)
 const PROMPT_FOOT := 178.0
 const TEXT_WIDTH := 380.0
+## The text card's top, or lower while the meters' strip shows, so it stands below the strip.
+const TEXT_TOP := 150.0
 const TEXT_SECONDS := 10.0
 ## The help box (C83, after GTA's instructions): a short sentence at the upper left, its keys drawn
 ## as key caps ("[ESC]"), fading in and out over HELP_FADE seconds; at most HELP_WIDTH wide.
@@ -303,7 +305,7 @@ func _build_text_card(root: Control) -> void:
 	_text_card.anchor_right = 1.0
 	_text_card.offset_left = -TEXT_WIDTH - HINT_MARGIN
 	_text_card.offset_right = -HINT_MARGIN
-	_text_card.offset_top = 150.0
+	_text_card.offset_top = TEXT_TOP
 	root.add_child(_text_card)
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -796,13 +798,16 @@ func _build_meters(root: Control) -> void:
 	_meters.visible = false
 
 
-## The strip at the top right, under the rifle's card while that shows.
+## The strip at the top right, under the rifle's card while that shows; a text message below the
+## strip while it shows.
 func _place_meters() -> void:
 	var top := CARD_TOP
 	if _combat.visible:
 		top += _combat.get_combined_minimum_size().y + METERS_UNDER_CARD
 	_meters.offset_top = top
 	_meters.offset_bottom = top
+	var under := top + _meters.get_combined_minimum_size().y + METERS_UNDER_CARD
+	_text_card.offset_top = maxf(TEXT_TOP, under) if _meters.visible else TEXT_TOP
 
 
 ## His health, stealth (how close a guard is to spotting him; full, they open fire) and strength,
@@ -816,13 +821,14 @@ func show_meters(health: float, stealth: float, strength: float) -> void:
 		_meter_segments[index].set("value", value)
 		_meter_numbers[index].text = "%d%%" % roundi(clampf(value, 0.0, 100.0))
 	_meter_segments[0].set("colour", VanGauge.band(clampf(health / 100.0, 0.0, 1.0)))
-	_place_meters()
 	_meters.visible = not _cinematic and not menu_visible
+	_place_meters()
 	_health_bar.visible = false
 
 
 func hide_meters() -> void:
 	_meters.visible = false
+	_place_meters()
 	_health_bar.visible = _combat.visible
 
 
