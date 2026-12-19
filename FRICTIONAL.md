@@ -210,6 +210,13 @@ the driver's window went down with the fog.
 
 ## 2026-11-07 – 2026-11-08 — The build, the tuning and the world (recorded by Claude Code, facts only)
 
+- **Tried / expected:** the four effects built from the author's brief, then tuned toward
+  real-world physics so they could be seen at night (#142–#149).
+- **What happened:** the author's play of r1 found three faults, which Claude Code fixed (#160);
+  Claude Code found that B1's splashes had never fired (#156); the author kept all four effects
+  (#164).
+- **Learned / still unresolved:** with real materials the effects could hardly be seen at night,
+  which led to the tuning (#144, #146); B2 stays over its GPU budget (#167).
 - **The build (#142–#144).** Asked to finish its own parts and leave the author's tasks for the
   end, Claude Code:
   - built the four effects, drawing their textures with a script instead of generating them
@@ -355,7 +362,7 @@ AI-assisted wording based on the recorded work, added at the author's request.
 - **Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #362-#406; `docs/TUNING.md`; `TEST-REPORT.md`;
   commits from the brief to `516c7f2`.
 
-## 2026-11-22 — My own notes
+## 2026-11-22 — My own notes (retrospective, written 2026-12-19)
 
 *AI-assisted wording based on the recorded decisions, review comments and project traces.*
 
@@ -473,7 +480,9 @@ decisions and acceptance criteria from implementation and test work performed wi
 assistance. The wording is AI-assisted and is grounded in the dated design decisions, commit
 history and project records listed in each trace.
 
-## 2026-12-13 — Dialogue revisions
+- **Trace:** each entry's trace below; `docs/DESIGN_DECISIONS.md`.
+
+## 2026-12-13 — Dialogue revisions (retrospective, written 2026-12-19)
 
 - **Tried / expected:** I reviewed the dialogue as part of the story experience. I wanted the
   conversations to communicate the situation clearly and feel connected to the characters and
@@ -491,7 +500,7 @@ history and project records listed in each trace.
 - **Trace:** C69 and C70 in `docs/DESIGN_DECISIONS.md`; `785a9ef` (committed as found on
   2026-12-15).
 
-## 2026-12-14 to 2026-12-15 — Story and camera rework
+## 2026-12-14 to 2026-12-15 — Story and camera rework (retrospective, written 2026-12-19)
 
 - **Tried / expected:** After the loading-pallet sequence, I felt that the story progression
   was not connected strongly enough to what came before. I wanted the next part of the game to
@@ -519,7 +528,7 @@ history and project records listed in each trace.
   (`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`);
   `14a0f92`.
 
-## 2026-12-16 — Plans A to C and a first-time reader's report
+## 2026-12-16 — Plans A to C and a first-time reader's report (retrospective, written 2026-12-19)
 
 - **Tried / expected:** I wanted the approved story and camera direction to become a coherent
   playable structure. The goal was to build the planned work in a controlled sequence, with
@@ -541,7 +550,7 @@ history and project records listed in each trace.
   and answered the questions.
 - **Trace:** C78; `adb9d22` (121 suites green); `671c1a1` (HANDOFF).
 
-## 2026-12-17 — Home environment, play screen and GPS route
+## 2026-12-17 — Home environment, play screen and GPS route (retrospective, written 2026-12-19)
 
 - **Tried / expected:** I reviewed the home environment and the player-facing route guidance.
   The house looked too much like a model house, so I wanted it to feel more like a believable
@@ -565,29 +574,30 @@ history and project records listed in each trace.
 - **Trace:** C80–C83; `66290b7` (route); `997bbb6` (clickable menus);
   `b0ae3e0` (help box).
 
-## 2026-12-18 — Naming, audio, guard audit and export
+## 2026-12-17 to 2026-12-18 — Naming, audio, guard audit and export (retrospective, written 2026-12-19)
 
 - **Tried / expected:** I reviewed the project naming against the professor's naming check and
   worked through the audio setup, including the ElevenLabs key and asset-licensing
   considerations. I also wanted the guard behaviour checked in the actual warehouse
   environment and wanted a distributable macOS build.
 - **What happened:** The first key paste included unrelated text, so the input needed to be
-  corrected before continuing. The asset naming pass renamed 371 textures and 17 assets. New
-  sounds were generated and incorporated. The guard audit found that guards could walk through
+  corrected before continuing. The asset naming pass renamed 364 textures, 17 assets and 7 clips.
+  New sounds were generated and incorporated. The guard audit found that guards could walk through
   the warehouse, and a subsequent fix addressed that behaviour. The macOS export was produced.
-- **Checked or changed in response:** I directed the naming cleanup, sound and licence
-  decisions, top-level project cleanup and clip renames. The guard audit and fix were recorded
-  separately so the defect and correction could be traced. The export was placed under
+- **Checked or changed in response:** I directed the naming cleanup, sound and licence decisions,
+  top-level project cleanup and clip renames. The guard audit and fix were recorded separately so
+  the defect and correction could be traced. The export's evidence was placed under
   `logs/a10/export/` for the later exported-build play check.
 - **Learned / still unresolved:** Asset integration includes more than importing a file. Names,
   provenance, licence status, runtime behaviour and the exported build all matter. A guard
   behaviour that appears acceptable in a narrow test can still fail when observed against the
   actual level geometry. Producing an archive is not the same as verifying that the packaged
   game launches and plays correctly.
-- **Human vs AI:** Claude Code performed the recorded bulk rename, generated the sounds,
-  produced the guard audit, corrected the warehouse traversal issue and built the export. I
-  chose the licence direction, top-level cleanup and clip renames, and reviewed the results.
-  The record does not claim that the final exported-build play check has already been completed.
+- **Human vs AI:** I generated the sounds with ElevenLabs on my own paid plan; Claude Code wrote the
+  prompts and the script that sent them. Claude Code performed the recorded bulk rename, produced
+  the guard audit, corrected the warehouse traversal issue and built the export. I chose the licence
+  direction, top-level cleanup and clip renames, and reviewed the results. The record does not claim
+  that the final exported-build play check has already been completed.
 - **Trace:** `1881794`–`ca84874` (asset naming); `374b3ee` (sounds);
   `604f100` and `d522923` (guard audit and fix); `logs/a10/export/`.
 
@@ -651,8 +661,8 @@ decisions or allowing a later session to make changes without the right context.
 orchestration decision was not simply choosing which AI tool to use; it was deciding what each
 run should receive and what should be completed before the next run began.
 
-**Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #108–#109;
-`docs/CLAUDE_HANDOFF.md`; `HANDOFF.md`.
+**Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #108–#109; `b4650fd` (the save rules, the
+first step of that order, 2026-11-04); `docs/CLAUDE_HANDOFF.md`; `HANDOFF.md`.
 
 ### IJ — Interpretive Judgment
 
@@ -704,3 +714,5 @@ design decisions, prompt records, test reports and handoffs. It does not claim t
 play checks, exported-build verification, third-party feedback, film recording, uploads or
 final submission tag have been completed. Those items remain separate finalisation tasks and
 must be updated only after they actually happen.
+
+- **Trace:** `TEST-REPORT.md` (the HUMAN CHECK rows still pending); `HANDOFF.md`.
