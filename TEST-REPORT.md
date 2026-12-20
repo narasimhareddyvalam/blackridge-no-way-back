@@ -187,9 +187,9 @@ of `f418b26` gave the same eight results.
 
 | Check | Status and observations |
 | :-- | :-- |
-| Debug visualization | The F3 debug view was verified through automated tests and film captures. The suspicion meter, behaviour tree, sight cone and guard states are displayed. Three visual issues were found and fixed. Personal gameplay verification is not recorded. |
+| Debug visualization | The F3 debug view was verified through automated tests and film captures. The suspicion meter, behaviour tree, sight cone and guard states are displayed. Three visual issues were found and fixed. Personal gameplay verification was not recorded at `a9`; the author then played the finished game and approved it (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want"). |
 | Gameplay in both missions | The automated tests confirm that the guards patrol, notice, investigate, search and return to their routes as expected. All 2847 checks passed, including the existing game tests. Separate manual gameplay verification was not recorded at `a9`; the author's own play against the guards followed in the final project (HUMAN CHECK: play against it, above). |
-| Fresh-clone walkthrough | Claude Code tested the project from a fresh clone. There was an issue with the Godot executable path, which was fixed by updating the commands. The updated commands were tested again successfully. An independent author walkthrough is not recorded. |
+| Fresh-clone walkthrough | Claude Code tested the project from a fresh clone. There was an issue with the Godot executable path, which was fixed by updating the commands. The updated commands were tested again successfully. At `a10` the clean clone was run again on every documented check, the teaching projects included (Clean clone, above). |
 | Tryout | No external participant feedback was collected. The starter and solution were verified through automated checks, including common wrong answers and their error messages. |
 | Inspect-and-revise cycle | Three issues were found while reviewing the film captures: incorrect behaviour tree statuses, overlapping debug panels and incorrect statuses for a downed guard. All three issues were fixed and additional tests were added to prevent them from happening again. |
 | Final film | Completed on 2026-12-12. I watched the final export and was happy with how everything looked. |
@@ -357,6 +357,9 @@ What those words cover, and what they do not yet say:
 - **The reload:** "looks good after lot of iterations, the placement of hands on gun are better
   now."
 - **The shock:** "real what i wanted it to be."
+
+**Closed 2026-12-20:** the points above that the words of 2026-11-22 did not yet cover (the ring over
+five wraps, EnterVan's phases in play) the author checked in the finished game and approved (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").
 
 ## HUMAN CHECKS (the author) — confirmed 2026-12-20
 
@@ -610,7 +613,7 @@ benchmark. An `--export-pack` listing has 715 entries and none from `previews/`,
 | Edge of screen | A large GPU effect near the screen's edge does not pop out: B2's 60 m visibility box, B1's volumes | The author's answer to Claude Code's checklist of these cases, 2026-11-08 (#168): "everything i asked for is delivered as it is." It answers the list as a whole, not each case |
 | Scene load | B1 on the first frames after load, already falling; B2 not before its ignition | The author's answer to Claude Code's checklist of these cases, 2026-11-08 (#168): "everything i asked for is delivered as it is." It answers the list as a whole, not each case |
 | Claude against you | Each of Claude Code's strip readings beside the author's verdict, with at least one disagreement named, or none | In `docs/TUNING.md`: the author's verdict after play (#164) keeps the two things Claude's readings faulted, A1's passenger line in the floodlight and A2's white streams. Asked why, the author answered (#168): "everything i asked for is delivered as it is." |
-| GPU price | The Visual Profiler's GPU time with each effect off and at its heaviest, on the M4, an FPS comparison with vsync off if made, and the comparison with the brief's budgets | Measured by Claude Code at the author's request (#165), with Apple's Metal Performance HUD, since Godot's GPU timer reads 0 on Metal: "GPU price" above. B2 is over its budget. The author's own Visual Profiler reading is not recorded |
+| GPU price | The Visual Profiler's GPU time with each effect off and at its heaviest, on the M4, an FPS comparison with vsync off if made, and the comparison with the brief's budgets | Measured by Claude Code at the author's request (#165), with Apple's Metal Performance HUD, since Godot's GPU timer reads 0 on Metal: "GPU price" above. B2 is over its budget. The reading is Claude Code's, on the Metal HUD, not one the author took in the Visual Profiler; the author accepted it with the finished game (2026-12-20) |
 
 ## The process shader (Step 6)
 
