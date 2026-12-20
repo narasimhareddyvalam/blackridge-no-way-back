@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+Exercise 1 (O1): the Selector and the Sequence, watched through the guard.
+FAIL: E1a: the guard walks from A to B, waits there 1 s, turns round and walks back to A. He walked 0.00 m in 20 s; reached B: never; stood there 0.00 s (1 s and his turn: 1.0 to 2.2 s allowed); back at A: never. Hint: Check when the selector and sequence should stop going through their children.
+FAIL: E1b: when he sees the player (after 1.47 s), the guard, walking his round until then (false), stops within 0.5 s (true) and faces her (16° off; 15° allowed). Hint: Check when the selector and sequence should stop going through their children.
+FAIL: E1c: when she is out of sight again (after 0.40 s), within 0.5 s the guard walks his round again: he moved 0.00 m. Hint: Check when the selector and sequence should stop going through their children.
+CHECK_TREE RESULT: 0/3 passed; 3 failed

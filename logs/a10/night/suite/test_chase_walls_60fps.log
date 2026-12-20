@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Finding 1: once the rear doors have opened (the hold built: true), no swing round the van puts the camera inside it (inside at [])
+PASS: Finding 2: backed onto bay 9, the camera is not against or inside the van's rear: 2.79 m behind it, 5.13 m up
+PASS: Finding 3: the camera behind the van never draws the door mirrors' glass (mask 1048567)
+CHASE WALLS RESULT: 3/3 passed; 0 failed
+WARNING: 65 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 20 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

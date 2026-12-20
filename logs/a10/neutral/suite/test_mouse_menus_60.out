@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: SETTINGS clicked opened the settings true; CONTROLS showed the list true; a click 80% along the Master slider set it 81 (from 71); BACK went back to the title true
+PASS: M2: CREDITS clicked opened them true; the wheel scrolled them true; BACK went back true
+PASS: M3: NEW GAME clicked started the game (paused false, the menu up false)
+PASS: M4: paused true; SETTINGS clicked opened them true; BACK went back to the pause menu true; RESUME clicked went back to play true
+PASS: M5: QUIT TO MAIN MENU clicked asked first true; its confirm button clicked went to the title true
+MOUSE MENUS RESULT: 5/5 passed; 0 failed
+WARNING: 100 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 26 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

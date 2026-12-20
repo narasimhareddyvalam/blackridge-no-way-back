@@ -56,7 +56,7 @@ temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
 - Stealth past patrol guards, fights with a rifle, takedowns from behind, a GPS route on the map.
 
 **Engineering**
-- **3,245 automated headless checks in 180 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
+- **3,264 automated headless checks in 183 suites**, all passing ([TEST-REPORT.md](TEST-REPORT.md)).
 - Checkpoint saving under rules written before any code; a macOS export that builds and runs.
 - Each course milestone is tagged (`a5` to `a9`, then `a10`).
 
@@ -114,7 +114,7 @@ also runs at 30 and 144. A run fails on any `SCRIPT ERROR`, `SHADER ERROR` or
 `HOME` at a scratch folder).
 
 ```sh
-# every documented check: the 180 suites, the tools checks, Assignment 9's teaching checks
+# every documented check: the 183 suites, the tools checks, Assignment 9's teaching checks
 scripts/run-all-tests.sh --workers 3
 # one suite, for example the guards
 scripts/run-test.sh test_ai_stealth.gd 60
@@ -174,7 +174,7 @@ Assignment 8's pitch (`git show a8:pitch/PROJECT-BRIEF.md`) promised four things
 
 | Will exist | Status |
 | --- | --- |
-| A current macOS export, measured on power and battery | **Changed**: exported and run; its frame rate on battery not yet measured |
+| A current macOS export, measured on power and battery | **Changed**: exported and run; the game's frame rate measured in its window, not the exported app's (before C89 9.4 FPS on battery and 12.3 on power; on the final build 67.6 on battery) |
 | The author's own play of Missions 2 and 3, and its fixes; story improvements | **Changed**: the story reworked into four missions; the author's playtest still to record |
 | A test report for all three missions that a stranger can rerun | **Delivered**, for four missions |
 | Voices for the story scenes | **Dropped**: subtitles, as the design said |

@@ -131,7 +131,7 @@ Controls are named Input Map actions, context-sensitive, listed in the game's Se
 | ID | Group | Action | Key | Status and evidence |
 | --- | --- | --- | --- | --- |
 | F9.1 | Driving | Accelerate, brake and reverse, steer | W, S, A, D | **tested** (`first_drive_regression.gd`, `test_collision`) |
-| F9.2 | Driving | Forward or reverse when stopped, handbrake | Q, Space | **tested** (`first_drive_regression.gd`) |
+| F9.2 | Driving | The gear lever, one notch a press along R N D (C92: a real neutral, the engine free in N; a gear against the way the van rolls only from a stop), handbrake | Q, Space | **tested** (`first_drive_regression.gd`, `first_drive_integration.gd`, `test_neutral_gear`) |
 | F9.3 | Driving | Indicators, hazards | Z, C, X | **tested** (`first_drive_integration.gd`) |
 | F9.4 | Driving | Headlights low, high, off; wipers; horn | L, V, H | **tested** (`test_headlights`, `test_wipers`, `test_sound_states`) |
 | F9.5 | Driving | Windows, cab light, centre the view | J, K, I, F | **tested** (`test_cockpit`) |
@@ -156,8 +156,9 @@ No upgrades and no power-ups, by design. Mastery is using the same abilities bet
 | F10.1 | Drive and operate the van | **tested** (F9.1 to F9.6) |
 | F10.2 | The rifle: an M16 Ethan takes from Maya (E), 30 rounds and one spare magazine (C68 replaced Adrian's pistol, 15 and 15), reloads that take the clip's length | **tested** (`test_hangar` H3, `test_ai_combat`, `test_reload_edges`, `test_reload_pins`) |
 | F10.3 | Health: shown along the map's foot; at zero the fight is retried from its checkpoint | **tested** (`test_hangar`, `test_wharf_fight`) |
-| F10.4 | Crouch and takedown from behind, the three meters (spec §9.3) | **tested** (`test_crouch_strength`, `test_takedown`) |
+| F10.4 | Crouch and takedown from behind, the three meters (spec §9.3), shown as an icon strip at the top right (C91) | **tested** (`test_crouch_strength`, `test_takedown`, `test_hud_polish` P5-P6) |
 | F10.5 | Maya's help (warnings, the gate, the floodlights) arrives through the story, not as an ability | **tested** (`test_escape`, `test_office_escape`) |
+| F10.6 | The van's health (C88): 100 at the start, a crash takes 4 for each m/s of its impact above 2 m/s, at 0 the van limps at 20 km/h until recovered (C89); shown in dial G's gap with the heart beside its per cent (C90) | **tested** (`test_van_health` V3-V5, `test_hud_polish` P4) |
 
 ## 11. Levels and challenges
 
@@ -214,7 +215,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | A14.4 | GPU particles (Assignment 6): wiper spray, roof spill, rain in lamp light, exhaust vapour | **tested** (`test_wiper_flick_*`, `test_roof_spill_*`, `test_lamp_rain_*`, `test_exhaust_vapour_*`) |
 | A14.5 | Animation wired to the player (Assignment 7): getting in the van, the rifle and pistol, the shock | **tested** (`test_animation_*`, `test_reload_*`, `test_shock_*`) |
 | A14.6 | Rain on the glass, wet ground, headlights on wet roads | **tested** (`test_windshield_water`, `test_wet_ground`, `test_headlights`) |
-| A14.7 | The play screen (C83): help box, map with GPS route, speed, the rifle's card, health, subtitles | **tested** (`test_hud_polish`, `test_map_route`, `test_view_readout`) |
+| A14.7 | The play screen (C83): help box, map with GPS route, dial G for the speed, gear and the van's health (C90), the rifle's card naming the M16 (C93), the meters' strip (C91), subtitles | **tested** (`test_hud_polish`, `test_map_route`, `test_view_readout`, `test_neutral_gear`) |
 | A14.8 | How the house, the drive, the HUD and the night look in play | **human decision pending** |
 
 ## 15. Music and sound effects
@@ -235,7 +236,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | S16.2 | Assignment 9's behaviour tree written from scratch (`game/shared/ai/`) and its suspicion meter, deciding for every guard in the finished game | **tested** (`test_ai_*`, `test_guard_search_clearance`); audited (`audit_guard_search.gd`) |
 | S16.3 | Saving: one file, version read first, the whole file validated before any state changes, a temporary file renamed over the old one; tests never touch the real save | **tested** (`test_save_rules`; `scripts/run-test.sh` fails on any change to the real save folder) |
 | S16.4 | The export: macOS, universal binary, ad-hoc signed, Forward+ (Metal); the preset excludes the tests and dev scenes | **tested** (`logs/a10/export`: the pack listing, the release export, its SHA-256, a headless run of the exported app) |
-| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (180 of 180) |
+| S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (183 of 183) |
 | S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); GPU frame time on battery: **human decision pending** (a windowed run) |
 
 ## 17. Production plan
@@ -287,4 +288,9 @@ asks for (persistence by hand F12.6, play against the guards, the exported build
 | The patrol guards stop short of solid things when they search | Assignment 10's audit found them walking through the warehouse | R8, revised (CHANGE-BRIEF.md) |
 | A windsock, a channel buoy and traffic cones made for the game; the harbour mouth's beacons set red right returning | The author wanted more of the game made by us, recorded honestly in ASSETS.md; the beacons were found swapped | C84 |
 | The airfield's derelict corner, the furnished office, a moored rig, the depot's and the viewpoint's props | The author found the airfield and the hangar office empty and asked for livelier places, downloaded | C87 |
+| The objective's line gives no directions, the titles name each stop; the van's health with its icons | The author found the line under the objective, its distance and the help line's wording unclear, and asked for the van's health | C88 |
+| The lamp rain's colliders take their height fields once, not every frame | The game ran at 9 to 15 FPS in its window; trials found them redrawing the forest every frame | C89 |
+| Dial G in the corner; the meters on foot as an icon strip at the top right | The author chose them among designs drawn first | C90, C91 |
+| A real neutral on Q, the engine free in N | The author: "lets do this with N as well"; "A real neutral on Q" | C92 |
+| The rifle's card and the controls name the M16 | The card said PISTOL under the M16's shape | C93 |
 | Jump left out | Nothing in the missions needs it | (F9.16) |

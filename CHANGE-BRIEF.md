@@ -94,7 +94,7 @@ early predictions*):
 | P6 | Without exclude filters the pack would ship `tests/` and `experiments/`; with the preset's filters it ships neither | Phase 1, `f39cbf9` | Held: the 2026-12-18 pack listing has no test or development file |
 | P7 | A fresh import creates only `game/.godot/` (ignored) and `.uid` files for new scripts, which are committed | Phase 1, `f39cbf9` | Held: the clean clone's import created exactly two `.uid` files, committed in `7e27dac` |
 | P8 | With templates, `--export-release` writes a macOS `.zip` that launches; without templates it stops with a missing-template error | Phase 1, `f39cbf9` | Held both ways: a run with `HOME` at the scratch folder stopped with "No export template found"; with the installed templates it built `Blackridge.zip`, which ran headless |
-| P9 | A 10-minute windowed drive at 1280×800 stays at or above 45 FPS | Phase 1, `f39cbf9` | Not yet checked on the final build (a windowed run) |
+| P9 | A 10-minute windowed drive at 1280×800 stays at or above 45 FPS | Phase 1, `f39cbf9` | Nearly, not as worded: on the final build (`c2b4f3f1`, on battery) the drive averaged 67.6 FPS and held 45 or more through 96% of its seconds, the slowest 32; before C89 it ran at 9 to 15 (PERFORMANCE.md) |
 | A1 | One gap Assignment 9's tests do not cover: what a searching guard walks through; he is no physics body, so nothing stops him at a surface | *2026-12-18*, before the audit ran | Held: `audit_guard_search.gd` found him inside the warehouse for 634 ticks in 5 searches |
 | A2 | Where the tests' runs save once persistence exists: under the scratch `HOME` (`.scratch-home/`), never the player's folder | Save rules, 2026-11-02 | Held in every run (`scripts/run-test.sh`'s check) |
 | A3 | `--export-pack` needs no templates and writes the pack; `--export-release` does | Phase 1 | Held (above) |
@@ -168,3 +168,18 @@ solid where real things are and block the men's sight as walls do, and none stan
 posts or walks, the van's ways or a mission's marks (`test_lively_places` L2, L7, L8); the rig's
 lights are emission, so the world's light budget holds (`test_place_machines` K4). The full suite
 passed 180 of 180 (3,245 checks), and the playthrough reached the title screen.
+
+## Revision 2026-12-19, evening and night: the play screen, the frame rate, the dial and a real neutral (C88 to C93)
+
+At the author's word, watching the game in a window: the line under the objective and its distance
+went, and the van got its health, shown with a heart (C88). The frame rate was measured in the
+game's window, 9.4 FPS on battery and 12.3 on power; trials found the cost in the 55 lamp rain
+colliders taking their height fields every frame, and at the author's word ("Yes, change it") they
+take them when moved, one setting in each of Assignment 6's six lamp rain scenes (C89: §8's earlier
+layers, changed here with the author's OK). Dial G took the speed number's place (C90), the meters
+on foot became an icon strip at the top right (C91), the van got a real neutral on Q, the lever one
+notch a press, its engine's sound turning free of the wheels in N (C92), and the rifle's card and
+the controls name the M16 (C93); each look was drawn first for the author to choose from. Nothing
+above changes otherwise: the guards decide as before, the missions decide the game's state, the
+light budget holds, and Phase 1's "Gear change blocked while moving" now reads the lever through N.
+P9 on the final build: nearly, not as worded (above; PERFORMANCE.md).

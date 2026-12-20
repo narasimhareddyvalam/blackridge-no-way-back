@@ -1,5 +1,98 @@
 # HANDOFF.md
 
+**Continued 2026-12-19, late evening: dial G, the meters' strip, the van's neutral (C90 to C92).**
+
+- **What** (the author, each look chosen from designs drawn on a canvas first): the corner's speed
+  number became dial G, an analog speedometer with the van's health in its gap and the heart and
+  per cent centred together under the gear (C90); on foot the meters became H2's icon strip at the
+  top right, a text message standing below it (C91); the gear in the dial is J2 with an N, R N D
+  side by side with the lever's letter lit (D amber, N white, R red); and the van got a real
+  neutral on Q, the lever one notch a press, D to N to R and back, R and D against the way the van
+  rolls only from a stop (C92: "A real neutral on Q"); in N the engine's sound revs with the
+  accelerator and idles otherwise ("yes fix the engine sound"); Mission 2's bay instructions say
+  "press Q until R lights"; the rifle's card and the controls name the M16 (C93: "yes change it
+  to M16").
+- **Files:** `van_gauge.gd`, `meter_icon.gd` and `meter_segments.gd` (new), `driving_hud.gd`,
+  `driving_audio.gd` (the engine in N), `the_wrong_cargo.gd` (the bay instructions), `freight_van.gd` (the lever, `gear_letter()`, the top speed in N), `instruments.gd` (the cab's
+  P R N D lights N), `front_menu.gd` (the Q line), `app/first_drive.gd`; tests
+  `test_neutral_gear.gd` (new, in the full run), `test_hud_polish.gd` (P4 to P6),
+  `test_van_health.gd` (V5), `test_bullet_holes.gd` (H5), ten tests and Phase 1's
+  `first_drive_integration.gd` pressing Q until the gear they need; the film and capture scripts
+  likewise (`film_kit.gd`'s `gear_to`).
+- **Checked:** `test_neutral_gear` 7/7, `test_hud_polish` 6/6, the suites that change gear or
+  read the dial, the meters, the texts, the driving audio or the controls (TEST-REPORT.md, C90 to
+  C93); full suite at `db0be0ec`: "ALL CHECKS: 0 not as they should be", 183 runs of 181 suites,
+  3,263 of 3,263 checks (`logs/a10/neutral/suite2/`); the final full suite, at `c2b4f3f1` after
+  the engine's sound and the M16's name: "ALL CHECKS: 0 not as they should be", 183 runs, 3,264 of
+  3,264 checks (`logs/a10/night/suite/`), and the playthrough reached the title screen (511 lines,
+  no STUCK; `logs/a10/night/playthrough/`). Stills in the game's window
+  (`logs/a10/vitals/window/`, `tools/captures/capture_vitals.gd`, the author's OK). The frame
+  rate on battery: 67.6 FPS on average (PERFORMANCE.md).
+- **Unverified:** how the dial, the strip and the letters look to the author (the stills are
+  there to see); the film and capture scripts' gear changes (windowed, not run). In the stills'
+  N shot the van, coasting with no one steering, ran off the road and bumped to a stop.
+
+**Continued 2026-12-19, evening: the frame rate, the fresh review, the rain's colliders (C89).**
+
+- **The frame rate:** measured in the game's 1280x800 window by `tools/captures/measure_frame_rate.gd`
+  (new): 9.4 FPS on battery and 12.3 on power over a 10-minute drive; trials with settings set for
+  one run each found the cost in the 55 lamp rain colliders taking their height fields every frame
+  (PERFORMANCE.md, "Settings tried"). At the author's word ("Yes, change it") the six lamp rain
+  scenes take them when moved; the final build's 10-minute drive: on battery at `c2b4f3f1`, 67.6 FPS on
+  average, 576 of 600 seconds at 45 or more, the lowest 32 (P9 nearly, not as worded;
+  `logs/a10/framerate/at_c2b4f3f1/`); an earlier drive at `e170630c` read 39.5, falling below 30
+  for most of its second half, for reasons not established.
+- **The fresh review** (an agent that wrote none of it, read `f3656fd2..HEAD`'s code): one
+  Important, fixed test-first: a van limping at 15 km/h could never bring Mission 1's man out, so
+  the van limps at 20 km/h (the author's choice; `test_van_health` V4). One of its minors fixed
+  because the films show it: Lily jogs to the van in the ending at her pace (`test_lily_walk` L5).
+  **Deferred minors** (not fixed):
+  - One player per cue: the HUD's cues share one player, so the checkpoint cue is cut by the
+    objective chime at each of Mission 1's stops and the caught sting by a retry's chime; the
+    handgun's two shot players alternate, so each shot cuts the last and `max_polyphony` never
+    applies; `test_more_sounds` counts plays and cannot hear it.
+  - The objective chime plays over the title screen (at launch and on return to it).
+  - `test_lily_walk` L3's bounds (x0.7 to x1.45) are `lily.gd`'s own clamp, so that part cannot
+    fail; it misses the walk asked past x1.45 (feet slide a little near 0.8 m/s).
+  - The hangar's armed men run in straight lines when they hunt and can pass through the new
+    wreck and drums; L2 checks their patrol walks only.
+  - `tools/captures/film_mission_two.gd` calls the container yard's removed keypad methods (stale
+    since C73; not run).
+  - In `app/first_drive.gd`, `_take_down`'s doc comment sits above `_sound_at`.
+  - The van's health shows only in the view behind the van, not in the driver's seat.
+- **Checked:** the full suite at `e170630c`: "ALL CHECKS: 0 not as they should be", 182 runs,
+  3,253 of 3,253 checks (`logs/a10/final/suite/`); the playthrough reached the title screen (511
+  lines, no STUCK; `logs/a10/final/playthrough/`).
+- **Next:** the export, then the author's play of it, then the films.
+
+**Continued 2026-12-19: the play screen trimmed, the van's health, the roads clear (C88).**
+
+- **What** (the author, watching the game in a window: "remove these" of the objective's line
+  and its distance; "add vehicle health as well with health icon"; "make sure map works
+  correctly"; "make sure there are no trees on the road where van is suppose to be driven"; the
+  help line's "every control"; then "go ahead with that design. make sure to add icons"):
+  route hints gone from under the objectives, each title naming where to go (Mission 1 by its
+  stop); instructions kept; the distance beside the objective gone; the Esc line reworded; the
+  van's health (100; 4 a m/s of impact above 2; limps at 20 km/h at 0 since C89; recovered,
+  mended) shown beside its speed with a red heart, the heart by Ethan's bar too; the hill
+  road's one branch on the asphalt moved back; the map checked in a window at four places.
+- **Files:** `driving_hud.gd`, `health_icon.gd` (new), `drive_lessons.gd`, `freight_van.gd`,
+  `first_drive.gd` (app: the van's health to the readout), the three missions' objectives,
+  `ghat_dressing.gd` (the branch), `forest_floor.gd` and `roadside_forest.gd` (records the tree
+  scan reads), `test_van_health.gd` and `test_trees_off_roads.gd` (new), `test_guidance.gd` (G10),
+  `playthrough.gd` (Mission 1's titles), `tools/captures/capture_map_check.gd` and
+  `measure_frame_rate.gd` (new).
+- **Checked:** `test_van_health` 5/5, `test_trees_off_roads` 2/2, `test_guidance` 12/12,
+  `test_roadside` 4/4; full suite: at `e170630c` with the evening's fixes, "ALL CHECKS: 0 not as they
+  should be" (`logs/a10/final/suite/`; the first run, at `c4bb8b56`, failed `test_moments_dark` 7/8); the playthrough reached the title screen (511
+  lines, no STUCK; `logs/a10/hud/playthrough/`).
+- **The frame rate:** the battery run (`logs/a10/framerate/battery/`) read 9.4 FPS on the loop
+  road and 10.8-12.5 parked at the airfield, Low Power Mode off, the Mac warm and the window
+  possibly behind the terminal. The run on power waits for the charger and an idle Mac.
+- **Unverified:** how the van's health row and the heart look to the author. The window capture
+  (`logs/a10/hud/map/map_2.png`, bottom right) shows the row with its first icon, a van with a red
+  cross, which could read as an ambulance; the author chose a heart instead.
+
 **Continued 2026-12-19: livelier places (C87).**
 
 - **What** (the author: "make the locations more lively, add lot of props ... download already
