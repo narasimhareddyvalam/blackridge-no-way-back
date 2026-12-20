@@ -5,10 +5,12 @@ extends Control
 ## degrees, a tick every 10 and a number every 20, and the ticks the needle has passed glow amber;
 ## the van's health fills the arc in the dial's gap (green, amber below half, red below a quarter)
 ## with the heart and its per cent above it, the two centred together (the author: "the heart isnt in
-## place correctly", when the heart stood still and a wider number ran into it); the gear sits in a
-## key cap, the headlights' lamp at the top (green on low beam, blue on high, dark when off), and a
-## warning sign shows below a quarter's health. Drawn in UNITS (the design's 340) scaled to the
-## control's size; redrawn only when what it shows changes.
+## place correctly", when the heart stood still and a wider number ran into it); the gear lever's
+## place among R, N and D under KM/H, lit with a short bar under it and the others dark (the
+## author's J2: "lets do this with N as well. N is for netural"), the headlights' lamp at the top
+## (green on low beam, blue on high, dark when off), and a warning sign below a quarter's health.
+## Drawn in UNITS (the design's 340) scaled to the control's size; redrawn only when what it shows
+## changes.
 
 const HealthIcon = preload("health_icon.gd")
 const UNITS := 340.0
@@ -23,6 +25,17 @@ const HEART := Vector2(21.0, 20.0)
 const HEART_GAP := 5.0
 const HEALTH_LINE := 281.0
 const VALUE_SIZE := 20.0
+## The gear's letters left to right, their line, spacing and size, the bar under the lit one, its
+## top (UNITS), and each letter's colour while the lever is there: D amber like the needle, N white,
+## R red.
+const GEARS: Array[String] = ["R", "N", "D"]
+const GEAR_LINE := 238.0
+const GEAR_STEP := 32.0
+const GEAR_SIZE := 25.0
+const GEAR_BAR := Vector2(16.0, 3.5)
+const GEAR_BAR_TOP := 252.0
+const GEAR_LIT := {"R": Color("ff5a4f"), "N": Color("e2e5df"), "D": Color("ffb347")}
+const GLOW_ALPHA := 0.25
 const PANEL := Color(0.008, 0.012, 0.016, 0.62)
 const FACE := Color("06080a")
 const RIM := Color("1b2024")
@@ -40,8 +53,6 @@ const RED := Color("d64541")
 const HIGH_BEAM := Color("5aa9ff")
 const INK := Color("e2e5df")
 const MUTED := Color("8b9296")
-const KEY := Color("e6e8e3")
-const KEY_INK := Color("15181a")
 
 var speed_kmh := 0.0
 var gear := "D"
@@ -50,13 +61,12 @@ var beams := "low"
 var font: Font
 var _heart: Control
 var _value: Label
-var _key := StyleBoxFlat.new()
+var _bar := StyleBoxFlat.new()
 
 
 func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	custom_minimum_size = Vector2(220.0, 220.0)
-	_key.bg_color = KEY
 
 
 func _ready() -> void:
@@ -74,8 +84,8 @@ func _ready() -> void:
 	_place_health()
 
 
-## What the dial shows: the van's speed (km/h), its gear ("D" or "R"), its health (0 to 100) and
-## its headlights ("off", "low" or "high").
+## What the dial shows: the van's speed (km/h), its gear ("D", "N" or "R"), its health (0 to 100)
+## and its headlights ("off", "low" or "high").
 func show_state(speed: float, gear_now: String, health_now: float, beams_now: String) -> void:
 	if absf(speed - speed_kmh) < NEEDLE_STEP and gear_now == gear and is_equal_approx(health_now,
 			health) and beams_now == beams:
@@ -100,6 +110,16 @@ func health_colour() -> Color:
 ## meters on foot use it too).
 static func band(share: float) -> Color:
 	return GREEN if share > 0.5 else (AMBER if share > 0.25 else RED)
+
+
+## Where a gear's letter stands on the dial (its centre, in the dial's pixels).
+func gear_spot(letter: String) -> Vector2:
+	return _at(Vector2(170.0 + GEAR_STEP * (GEARS.find(letter) - 1), GEAR_LINE))
+
+
+## A gear letter's colour: lit while the lever is there, dark grey otherwise.
+func gear_colour(letter: String) -> Color:
+	return GEAR_LIT[letter] if letter == gear else DIM_MAJOR
 
 
 func _scale() -> float:
@@ -139,13 +159,17 @@ func _spoke(r_in: float, r_out: float, degrees: float, colour: Color, width: flo
 	draw_line(a, b, colour, width * _scale(), true)
 
 
-func _text(words: String, centre: Vector2, units_size: float, colour: Color) -> void:
+func _text(words: String, centre: Vector2, units_size: float, colour: Color,
+		glow := false) -> void:
 	if font == null:
 		return
 	var size_px := roundi(units_size * _scale())
 	var extent := font.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px)
-	draw_string(font, centre + Vector2(-extent.x / 2.0, extent.y * 0.32), words,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, colour)
+	var at := centre + Vector2(-extent.x / 2.0, extent.y * 0.32)
+	if glow:
+		draw_string_outline(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px,
+			maxi(1, roundi(6.0 * _scale())), Color(colour, GLOW_ALPHA))
+	draw_string(font, at, words, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px, colour)
 
 
 ## The heart and the per cent beside it, centred together on their line under the gear.
@@ -182,12 +206,25 @@ func _draw() -> void:
 	_arc(148.0, GAP_FROM, GAP_TO, TRACK, 10.0, false)
 	_arc(148.0, GAP_TO - (GAP_TO - GAP_FROM) * health_share(), GAP_TO, health_colour(), 10.0, true)
 	_text("KM/H", _at(Vector2(170.0, 207.0)), 17.0, MUTED)
-	_key.set_corner_radius_all(roundi(7.0 * _scale()))
-	draw_style_box(_key, Rect2(_at(Vector2(152.0, 222.0)), Vector2(36.0, 34.0) * _scale()))
-	_text(gear, _at(Vector2(170.0, 239.0)), 22.0, KEY_INK)
+	_gears()
 	if health_share() <= 0.25:
 		_warning(_at(Vector2(214.0, 268.0)))
 	_needle(centre)
+
+
+## R, N and D side by side, the lever's letter lit and glowing with its bar under it.
+func _gears() -> void:
+	for letter in GEARS:
+		_text(letter, gear_spot(letter), GEAR_SIZE, gear_colour(letter), letter == gear)
+	if not GEARS.has(gear):
+		return
+	var lit := gear_colour(gear)
+	_bar.bg_color = lit
+	_bar.shadow_color = Color(lit, 0.55)
+	_bar.shadow_size = maxi(1, roundi(5.0 * _scale()))
+	_bar.set_corner_radius_all(maxi(1, roundi(GEAR_BAR.y / 2.0 * _scale())))
+	var x := 170.0 + GEAR_STEP * (GEARS.find(gear) - 1) - GEAR_BAR.x / 2.0
+	draw_style_box(_bar, Rect2(_at(Vector2(x, GEAR_BAR_TOP)), GEAR_BAR * _scale()))
 
 
 func _lamp() -> void:
