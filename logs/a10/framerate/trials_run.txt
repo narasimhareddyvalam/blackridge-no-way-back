@@ -1,0 +1,5 @@
+as_is exit 0
+scale50 exit 0
+nossr exit 0
+noshadows exit 0
+all_three exit 0

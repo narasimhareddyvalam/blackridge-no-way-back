@@ -1,0 +1,9 @@
+power at the start: Now drawing from 'AC Power' /  -InternalBattery-0 (id=23593059)	77%; charging; 0:48 remaining present: true
+tried: notrees
+renderer forward_plus, 3D scaling mode 4 at 0.75, window (1280.0, 800.0), vsync off, Apple M4 (Apple9)
+the van set back on the road 1 times
+power at the end: Now drawing from 'AC Power' /  -InternalBattery-0 (id=23593059)	79%; charging; 0:55 remaining present: true
+the loop road, 60 s: 3716 frames in 60.0 s, 61.9 FPS on average, slowest one-second stretch 45.0 FPS; frame time median 15.56 ms, slowest 5% from 21.05 ms, slowest 1% from 22.74 ms, longest 115.98 ms
+parked: the airfield's apron, facing the hangar: 607 frames in 12.0 s, 50.5 FPS on average, slowest one-second stretch 49.0 FPS; frame time median 19.79 ms, slowest 5% from 22.02 ms, slowest 1% from 23.77 ms, longest 25.82 ms
+parked: the airfield's derelict corner: 1035 frames in 12.0 s, 86.2 FPS on average, slowest one-second stretch 83.7 FPS; frame time median 11.31 ms, slowest 5% from 14.16 ms, slowest 1% from 17.34 ms, longest 21.13 ms
+parked: the track by the service gate, facing the rig: 998 frames in 12.0 s, 83.1 FPS on average, slowest one-second stretch 77.7 FPS; frame time median 11.74 ms, slowest 5% from 14.71 ms, slowest 1% from 18.54 ms, longest 20.42 ms

@@ -1,0 +1,2 @@
+nomoon exit 0
+noforest exit 0
