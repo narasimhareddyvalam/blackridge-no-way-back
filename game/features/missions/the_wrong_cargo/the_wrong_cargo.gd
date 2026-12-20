@@ -630,8 +630,8 @@ func _to_the_compound() -> Array[String]:
 		if not bool(vehicle.get("rear_doors_open")):
 			return ["OPEN THE REAR DOORS",
 				"They can't open once docked: stop, get out and press E at the back."]
-		return [title, "The east warehouse's open door: Q for reverse, then back in slowly "
-			+ "between the guides to the bumpers."]
+		return [title, "The east warehouse's open door: press Q until R lights, then back in "
+			+ "slowly between the guides to the bumpers."]
 	if bool(compound.call("checking")):
 		return ["WAIT AT THE GATE", "The guard is checking the run sheet."]
 	if bool(compound.call("gate_open")):
@@ -1166,7 +1166,8 @@ func _update_objective() -> void:
 				detail = "They can't open once docked: stop, get out and press E at the back."
 			else:
 				title = "BACK ONTO BAY 9"
-				detail = "Press Q for reverse, then back in slowly between the guides to the bumpers."
+				detail = ("Press Q until R lights, then back in slowly between the guides to the "
+					+ "bumpers.")
 		elif shed.checking():
 			title = "WAIT AT THE GATE"
 			detail = "The guard is checking the run sheet."
