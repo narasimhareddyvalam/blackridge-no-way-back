@@ -80,18 +80,18 @@ func _check_hold() -> void:
 
 func _check_reverse() -> void:
 	await _tap()
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _ticks(20)
 	var rear := _presentation.get("rear_camera") as Camera3D
 	var reversing := root.get_camera_3d() == rear
-	await _press("change_gear")
+	await _gear_to(1)
 	await _ticks(20)
 	var cockpit := root.get_camera_3d() == _cockpit()
 	await _tap()
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _ticks(20)
 	var behind := root.get_camera_3d() == _chase()
-	await _press("change_gear")
+	await _gear_to(1)
 	await _ticks(20)
 	_check(reversing and cockpit and behind, "V11: in first person reverse gives the rear camera "
 		+ "and drive the cockpit; in third person reverse keeps the camera behind the van")
@@ -156,6 +156,15 @@ func _hold(seconds: float) -> void:
 	event.pressed = false
 	Input.parse_input_event(event)
 	await _ticks(3)
+
+
+## Moves the lever by the game's own gear key, a notch a press, until it is in `gear` (1 drive,
+## 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _press("change_gear")
 
 
 func _press(action: String) -> void:

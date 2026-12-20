@@ -79,10 +79,10 @@ func _check_driving() -> void:
 
 
 func _check_reverse() -> void:
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _ticks(10)
 	var said := _readout()
-	await _press("change_gear")
+	await _gear_to(1)
 	await _ticks(10)
 	_check(said.ends_with("  R"), "R2: in reverse it reads R (\"%s\")" % said)
 
@@ -137,6 +137,15 @@ func _tap() -> void:
 	event.pressed = false
 	Input.parse_input_event(event)
 	await _ticks(3)
+
+
+## Moves the lever by the game's own gear key, a notch a press, until it is in `gear` (1 drive,
+## 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _press("change_gear")
 
 
 func _press(action: String) -> void:

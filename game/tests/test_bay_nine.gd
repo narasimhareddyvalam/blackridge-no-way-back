@@ -240,7 +240,7 @@ func _check_docking() -> void:
 	await _key(KEY_E)
 	await _until(_in_the_van, 8.0)
 	var parked := _van.global_position
-	await _key(KEY_Q)
+	await _gear_to(1)
 	var boarded := _in_the_van() and int(_van.get("gear")) > 0
 	Input.action_press("accelerate")
 	await _seconds(2.0)
@@ -293,8 +293,7 @@ func _check_misses() -> void:
 
 func _back_onto_bay(top: float, easing: bool = true, hold: float = NAN,
 		stop_at: float = 0.0, turn_at: float = INF) -> Dictionary:
-	if int(_van.get("gear")) > 0:
-		await _key(KEY_Q)
+	await _gear_to(-1)
 	var deepest := INF
 	var arrived := 0.0
 	var still := 0.0
@@ -337,8 +336,7 @@ func _steer_into_bay(rear: Vector3, hold: float) -> void:
 
 
 func _pull_forward() -> void:
-	if int(_van.get("gear")) < 0:
-		await _key(KEY_Q)
+	await _gear_to(1)
 	Input.action_press("accelerate")
 	await _seconds(1.5)
 	Input.action_release("accelerate")
@@ -443,6 +441,14 @@ func _lit(signal_node: Node3D, lens: String) -> bool:
 	var mesh := signal_node.get_node_or_null(lens) as MeshInstance3D
 	var surface := mesh.get_active_material(0) as StandardMaterial3D if mesh != null else null
 	return surface != null and surface.emission_enabled
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

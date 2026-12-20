@@ -219,8 +219,7 @@ func _check_reload() -> void:
 
 
 func _back_onto_door(top: float, stop_at: float = 0.0) -> Dictionary:
-	if int(_van.get("gear")) > 0:
-		await _key(KEY_Q)
+	await _gear_to(-1)
 	var deepest := INF
 	var arrived := 0.0
 	var still := 0.0
@@ -263,8 +262,7 @@ func _steer(rear: Vector3) -> void:
 
 
 func _pull_forward() -> void:
-	if int(_van.get("gear")) < 0:
-		await _key(KEY_Q)
+	await _gear_to(1)
 	Input.action_press("accelerate")
 	await _seconds(1.5)
 	Input.action_release("accelerate")
@@ -278,6 +276,14 @@ func _press(action: String, held: bool) -> void:
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

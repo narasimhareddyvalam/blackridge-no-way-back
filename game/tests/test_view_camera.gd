@@ -139,14 +139,14 @@ func _swing(camera: Camera3D, orbit: Vector2) -> void:
 
 
 func _check_reverse() -> void:
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _ticks(20)
 	var rear := _presentation.get("rear_camera") as Camera3D
 	_check(int(_van.get("gear")) < 0 and root.get_camera_3d() == _chase()
 		and root.get_camera_3d() != rear,
 		"V5: in reverse in third person the camera behind the van stays; the rear camera "
 		+ "does not take over")
-	await _press("change_gear")
+	await _gear_to(1)
 	await _ticks(10)
 
 
@@ -162,11 +162,11 @@ func _check_first_person() -> void:
 	_van.set("view", "first")
 	(_van.call("get_cockpit_camera") as Camera3D).make_current()
 	await _ticks(5)
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _ticks(20)
 	var rear := _presentation.get("rear_camera") as Camera3D
 	var reversing := root.get_camera_3d() == rear
-	await _press("change_gear")
+	await _gear_to(1)
 	await _ticks(20)
 	var cockpit: bool = root.get_camera_3d() == _van.call("get_cockpit_camera")
 	var before: int = (_presentation.get("mirror_updates") as Array)[0]
@@ -196,6 +196,15 @@ func _place(index: int, right: float) -> void:
 	var points: PackedVector3Array = _road.points
 	var basis := Basis(Vector3.UP, _road.call("heading_at", index))
 	_van.call("recover", Transform3D(basis, points[index] + basis.x * right + Vector3.UP * 0.1))
+
+
+## Moves the lever by the game's own gear key, a notch a press, until it is in `gear` (1 drive,
+## 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _press("change_gear")
 
 
 func _press(action: String) -> void:

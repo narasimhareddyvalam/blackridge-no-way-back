@@ -210,7 +210,7 @@ func _check_reverse() -> void:
 ## driver watches it reversing (#252): from high on the van's back, looking back and down past
 ## its bumper, its parking guides over the picture; out of reverse, the driver's own view again.
 func _check_rear_view() -> void:
-	await _shift()
+	await _shift_to(-1)
 	var reversing := int(_van.get("gear")) < 0
 	var view := _app.get_viewport().get_camera_3d()
 	var at := _van.to_local(view.global_position) if view != null else Vector3.ZERO
@@ -220,7 +220,7 @@ func _check_rear_view() -> void:
 	for found in _presentation.find_children("*", "Control", true, false):
 		guided = guided or (found.get_script() == ParkingGuides and found.is_visible_in_tree()
 			and not found.get_parent() is SubViewport)
-	await _shift()
+	await _shift_to(1)
 	var back: bool = _app.get_viewport().get_camera_3d() == _van.call("get_camera")
 	_check(reversing and at.z > 2.5 and at.y > 1.8 and looks.z > 0.6 and looks.y < 0.0
 		and guided and back and int(_van.get("gear")) > 0,
@@ -230,13 +230,19 @@ func _check_rear_view() -> void:
 		guided, back])
 
 
-func _shift() -> void:
-	for pressed in [true, false]:
-		var event := InputEventAction.new()
-		event.action = "change_gear"
-		event.pressed = pressed
-		Input.parse_input_event(event)
-		await process_frame
+## Moves the lever by the game's own gear key, a notch a press, until it is in `gear` (1 drive,
+## 0 neutral, -1 reverse).
+func _shift_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			break
+		for pressed in [true, false]:
+			var event := InputEventAction.new()
+			event.action = "change_gear"
+			event.pressed = pressed
+			Input.parse_input_event(event)
+			await process_frame
+		await physics_frame
 	await _seconds(0.2)
 
 
