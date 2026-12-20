@@ -41,8 +41,8 @@ temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
   chase and attack. **Press F3** in Missions 2 to 4 to see each guard's branch, meter and sight.
 - An audit of the guards in the finished game found them walking through the warehouse when they
   searched; they now stop short of anything solid (`game/tests/audit_guard_search.gd`).
-- Within its budget of 0.1 ms per guard per frame (0.04 to 0.09 ms on the final build,
-  [PERFORMANCE.md](PERFORMANCE.md)).
+- Within its budget of 0.1 ms per guard per frame (0.016 to 0.033 ms per man per frame, one man's
+  own step 0.0074 ms as at `a9`, rerun on a quiet machine; [PERFORMANCE.md](PERFORMANCE.md)).
 
 **Graphics, effects and sound**
 - Hand-written shaders (a night dashboard's dimming, a foggy windshield) and shaders written for
@@ -139,13 +139,13 @@ The suites are listed in `scripts/tests.txt`; results and what they cannot show 
 
 **State claimed: export-ready, for macOS.** The preset `macOS` in `game/export_presets.cfg` (a
 universal app, ad-hoc signed, not notarized) leaves out `tests/`, `experiments/`, `previews/` and
-the benchmark scene, and carries no credentials. Evidence (`logs/a10/sounds2/export/`, re-exported
-at `3580266` after the 57 more sound effects, C85; the earlier exports are in `logs/a10/export/`
-and `logs/a10/props/export/`):
+the benchmark scene, and carries no credentials. Evidence (`logs/a10/night/export/`, re-exported
+at `318b6eb7` after C88 to C93; the earlier exports are in `logs/a10/export/`,
+`logs/a10/props/export/` and `logs/a10/sounds2/export/`):
 
-- `--export-pack` listing: 2,326 files, none of them tests or development scenes;
-- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 835.8 MB, SHA-256
-  `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`;
+- `--export-pack` listing: 2,488 files, none of them tests or development scenes;
+- `--export-release` with the installed 4.7.2 templates built `Blackridge.zip`, 854.2 MB, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`;
 - the exported app ran its main scene headless for 600 frames, exit 0, no error lines.
 
 The author's play of the exported build is the human check still to record. Because the app is
@@ -166,7 +166,7 @@ exported build are stored in the course media storage, not in Git:
 | --- | --- | --- | --- |
 | Film 1, godot-walkthrough: what the finished game does | to come | to come | to come |
 | Film 2, godot-gdd: why it is specified that way | to come | to come | to come |
-| The macOS build | `Blackridge.zip` | `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72` | to come |
+| The macOS build | `Blackridge.zip` | `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72` | to come |
 
 ## Pitch ledger
 

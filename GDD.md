@@ -10,14 +10,14 @@ sections, every feature labelled with a status and its evidence, following the c
 `prompts/zelda-gdd.md` from Walker. The October version is kept as a PDF outside Git
 (`builds/exports/Blackridge_No_Way_Back_GDD.pdf`, 39 pages). The story and the design's source
 documents stay as they were: `docs/GAME_STORY.md` and `docs/GAME_DESIGN.md`. Every decision the
-author made since is in `docs/DESIGN_DECISIONS.md` (C01 to C83). The last section, "Changes since
+author made since is in `docs/DESIGN_DECISIONS.md` (C01 to C93). The last section, "Changes since
 October 19", lists what changed and why.
 
 ## Status labels
 
 | Label | Meaning |
 | --- | --- |
-| **tested** | Built, and an automated check passes on it in the final suite (177 of 177 at `f3656fd`, `logs/a10/props/suite_final`; the checks it names are in `game/tests/` or `tools/tests/`). A test shows what it measures, not that the feature is fun. |
+| **tested** | Built, and an automated check passes on it in the final suite (183 runs of 181 suites, 3,264 of 3,264 checks, at `c2b4f3f1`, `logs/a10/night/suite`; the checks it names are in `game/tests/` or `tools/tests/`). A test shows what it measures, not that the feature is fun. |
 | **implemented** | Built and seen running (the playthrough bot, a capture or a log), with no automated check pinning it. |
 | **proposed** | Designed, not built. |
 | **human decision pending** | Only the author can settle it: how it looks, sounds or feels, whether it is fair, or a choice not yet made. What is pending is named. |
@@ -45,7 +45,7 @@ rescue, a family home, and one last chill.
 | Satisfying cockpit driving | **tested** (`test_cockpit`, `test_wipers`, `test_mirrors`, `test_collision`); the feel is a **human decision pending** |
 | Narrative tension and emotional stakes | **implemented** (four missions, cutscenes, phone calls; `test_four_missions`); whether it lands is a **human decision pending** |
 | A small number of polished missions | **tested**: four missions played end to end by the playthrough bot (`game/tests/playthrough.gd`, reaches the title) |
-| Technically achievable systems | **tested**: 175 suites, an export that builds and runs (`logs/a10/export`) |
+| Technically achievable systems | **tested**: 181 suites (183 runs), an export that builds and runs (`logs/a10/night/export`) |
 
 ## 3. Game flow
 
@@ -237,7 +237,7 @@ night drive), `captures/tail_lamps/3_braking_now.png` (the van braking).
 | S16.3 | Saving: one file, version read first, the whole file validated before any state changes, a temporary file renamed over the old one; tests never touch the real save | **tested** (`test_save_rules`; `scripts/run-test.sh` fails on any change to the real save folder) |
 | S16.4 | The export: macOS, universal binary, ad-hoc signed, Forward+ (Metal); the preset excludes the tests and dev scenes | **tested** (`logs/a10/export`: the pack listing, the release export, its SHA-256, a headless run of the exported app) |
 | S16.5 | Tests: `scripts/run-test.sh` (Godot headless, 60 fps), every suite listed in `scripts/tests.txt` | **tested** (183 of 183) |
-| S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); GPU frame time on battery: **human decision pending** (a windowed run) |
+| S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); measured in the game's window on battery: 67.6 FPS over a 10-minute drive, 24 of 600 seconds below 45 (P9 nearly, not as worded; not on power) |
 
 ## 17. Production plan
 
@@ -249,14 +249,14 @@ camera rework (C71 to C83) and this release, tagged `a10`. The two films are the
 
 | Risk | State |
 | --- | --- |
-| The frame rate on the M4 with the epilogue's traffic and long view | Measured on the CPU; the GPU's share is not measured (a windowed run) |
+| The frame rate on the M4 with the epilogue's traffic and long view | Measured on the CPU, and in the game's window on battery (67.6 FPS on average over the loop road; the epilogue not measured apart) |
 | A downloaded asset's licence | Each recorded with its source (SOURCES.md); no unresolved licence known |
 | The exported app on another Mac | Ad-hoc signed, not notarized: macOS asks before opening it there |
 | The generated sounds | Settled 2026-12-19: generated on the author's paid ElevenLabs plan, which includes a commercial licence (ASSETS.md, section 1) |
 
 ## 19. Open questions and recorded decisions
 
-Every decision since October 19 is in `docs/DESIGN_DECISIONS.md` (C01 to C83). Still open, all the
+Every decision since October 19 is in `docs/DESIGN_DECISIONS.md` (C01 to C93). Still open, all the
 author's: the final read of every line (F6.6), voices (F6.7), how the game looks and sounds
 (A14.8, A15.4), whether it is fair and fun (F7.7, F13), and the human checks the final project
 asks for (persistence by hand F12.6, play against the guards, the exported build).
