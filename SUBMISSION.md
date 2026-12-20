@@ -3,7 +3,7 @@ Student: Narasimha Reddy Valam
 Project name: Blackridge: No Way Back
 GitHub repository URL: https://github.com/narasimhareddyvalam/blackridge-no-way-back
 Tag a10 commit SHA: [filled in the Canvas note once a10 is tagged; a commit cannot name its own SHA]
-Game-source revision shown in both films: [the commit the films are recorded from]
+Game-source revision shown in both films: 318b6eb7 (game/ and teach/ unchanged from it at a10: git diff 318b6eb7 a10 -- game teach is empty)
 Godot version, renderer, and operating system: Godot 4.7.2.stable.official.ed1daf0bf; Forward+ on Metal, MetalFX temporal upscaling; macOS 26 on a MacBook Air M4 (16 GB)
 Renderer changed for export (yes/no; if yes, from what): No. The game moved from Compatibility to Forward+ on 2026-10-30 (C12), before its effects and animation were built, and exports with Forward+
 Game-AI or systems element (from Assignment 9, or changed and why), in one sentence: Assignment 9's behaviour tree, written from scratch and fed by a suspicion meter, decides for every guard in Missions 2 to 4 in real play; an audit in the finished game found the patrol guards walking through the warehouse when they searched, and rule R8 now stops them short of anything solid.
@@ -13,8 +13,8 @@ Export target; templates installed (yes/no): macOS (universal app, ad-hoc signed
 Export package filename and SHA-256 (if built): Blackridge.zip, ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72 (854.2 MB, exported at 318b6eb7 on 2026-12-19) [rebuild and rehash if the game changes before a10]
 Pitch ledger (delivered / changed / dropped counts): 1 delivered / 2 changed / 1 dropped
 License for my contributions: Copyright (c) 2026 Narasimha Reddy Valam, all rights reserved (LICENSE); teach/ under MIT (teach/LICENSE)
-Walkthrough film URL, filename, SHA-256: [to come]
-GDD film URL, filename, SHA-256: [to come]
+Walkthrough film URL, filename, SHA-256: https://northeastern-my.sharepoint.com/:f:/g/personal/valam_n_northeastern_edu/IgAIZKIlj5cXSZL67nxnZ0uGAfDg4uyKE86b6rz28Qw-pKo?e=KiLPzh, claude-liam-blackridge-walkthrough.mp4, 9871c1450a3e26eb37873d31215fabd22447e4d7c5e5486b827424390b272019
+GDD film URL, filename, SHA-256: https://northeastern-my.sharepoint.com/:f:/g/personal/valam_n_northeastern_edu/IgAIZKIlj5cXSZL67nxnZ0uGAfDg4uyKE86b6rz28Qw-pKo?e=KiLPzh, claude-liam-blackridge-gdd.mp4, f68962292797361f502eacd9a86d286b15164b66a55e64c353d4d5cb5f548abe
 Summary of my work:
 
 I developed *Blackridge: No Way Back* through an extensive process of designing, building, reviewing, and refining. What started as an initial game concept gradually became a four-mission 3D driving thriller. The majority of my work involved taking an idea, translating it into a concrete implementation, evaluating the result, identifying what was missing or not working, and iterating until it moved closer to the experience I wanted.

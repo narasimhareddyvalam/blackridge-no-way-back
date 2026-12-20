@@ -1,0 +1,369 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+INPUT      3  the mouse moved to the window's bottom-right corner (1279, 799), off the menus
+FILM      4  objective: GET INTO THE HANGAR
+INPUT     34  held: nothing
+INPUT     91  Enter (Continue from the checkpoint)
+FILM     95  continued: Last Run, stage 3, story "hangar", van (-28.0, 0.1, 93.0), Ethan (0.0, 0.0, 0.0)
+STATE    116  van:D
+INPUT    155  E (out of the van: on foot: they'd hear the van)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+STATE    172  clip:ExitVan
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+STATE    364  foot
+INPUT    366  F3 (the guards' debug view on: Adrian's men about)
+FILM    368  prompt: E  Get in the van
+FILM    369  debug view shown: true
+FILM    369  at the gate: AdriansMan1 patrol 66m, AdriansMan2 patrol 95m, AdriansMan3 patrol 52m
+INPUT    369  W held (his view ahead), Shift held for a takedown's run-up: in through the gate, up the hangar's east side, round to its doors and in; still while a man ahead faces his way
+INPUT    375  held: W
+STATE    682  guards
+INPUT    964  held: nothing
+INPUT   1008  right mouse held (aim)
+INPUT   1026  held: right mouse
+INPUT   1224  left mouse (fire at AdriansMan3, 18.0 m)
+INPUT   1255  left mouse (fire at AdriansMan3, 18.0 m)
+INPUT   1256  right mouse released
+STATE   1258  foot
+INPUT   1274  held: W
+STATE   1442  guards
+INPUT   1789  right mouse held (aim)
+INPUT   1801  held: right mouse
+INPUT   1828  left mouse (fire at AdriansMan1, 13.3 m)
+INPUT   1859  left mouse (fire at AdriansMan1, 13.3 m)
+INPUT   1860  right mouse released
+INPUT   1863  held: W
+INPUT   1994  right mouse held (aim)
+INPUT   2018  held: right mouse
+INPUT   2034  left mouse (fire at AdriansMan2, 12.9 m)
+INPUT   2065  left mouse (fire at AdriansMan2, 12.9 m)
+INPUT   2066  right mouse released
+INPUT   2066  R (reload, 24 left)
+STATE   2068  foot
+INPUT   2080  held: W
+FILM   4340  objective: FIND LILY
+FILM   4340  notice: Checkpoint saved
+INPUT   4340  F3 (the guards' debug view off: past the men, at the office)
+INPUT   4343  held: nothing
+FILM   4343  debug view shown: false
+INPUT   4343  W held (his view turned toward each point): into the office, to Lily
+INPUT   4374  held: W
+FILM   4484  prompt: E  Kneel by her
+INPUT   4484  E (Kneel by her)
+FILM   4486  objective: 
+FILM   4486  cutscene: the office: the minder, the line
+STATE   4486  cutscene:door
+INPUT   4498  held: nothing
+STATE   4728  cutscene:minder
+STATE   4910  cutscene:past_his_legs
+STATE   5092  cutscene:the_line
+FILM   5112  subtitle: ETHAN: I'm your Uncle Ethan. Your mom sent me.
+FILM   5334  cutscene over: the office: the minder, the line
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _enter_van (res://app/first_drive.gd:1325)
+       [2] _seat_ethan (res://app/first_drive.gd:1034)
+       [3] _lily_aboard (res://features/missions/last_run/last_run.gd:1684)
+       [4] _story (res://features/missions/last_run/last_run.gd:1251)
+       [5] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _enter_van (res://app/first_drive.gd:1325)
+       [2] _seat_ethan (res://app/first_drive.gd:1034)
+       [3] _lily_aboard (res://features/missions/last_run/last_run.gd:1684)
+       [4] _story (res://features/missions/last_run/last_run.gd:1251)
+       [5] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _enter_van (res://app/first_drive.gd:1325)
+       [2] _seat_ethan (res://app/first_drive.gd:1034)
+       [3] _lily_aboard (res://features/missions/last_run/last_run.gd:1684)
+       [4] _story (res://features/missions/last_run/last_run.gd:1251)
+       [5] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+STATE   5334  van:D
+FILM   5335  objective: GET LILY OUT
+INPUT   5453  W, S, A, D (analog, steering for each point in turn) at up to 7 m/s: round on the apron and south to the service gate
+INPUT   5459  held: W, D
+FILM   5516  subtitle: LILY: Are you really my uncle?
+INPUT   5552  held: W 0.85, D 0.65
+INPUT   5583  held: W 0.55, D 0.45
+INPUT   5614  held: W 0.35, D
+INPUT   5645  held: W 0.30, D 0.60
+FILM   5662  subtitle: ETHAN: I really am. I used to drive your mom to school in a truck like this.
+INPUT   5676  held: W 0.25, D 0.30
+INPUT   5707  held: W 0.25, D 0.15
+INPUT   5738  held: W 0.25, D
+INPUT   5769  held: D 0.80
+INPUT   5800  held: W 0.25, D 0.40
+INPUT   5831  held: W 0.25, D 0.20
+INPUT   5862  held: W 0.25, D 0.15
+INPUT   5893  held: W 0.25, D 0.95
+INPUT   5924  held: W 0.25, D 0.40
+INPUT   5955  held: D 0.20
+FILM   5972  subtitle: LILY: Can we go for a drive? A real one?
+INPUT   5986  held: W 0.25, D 0.10
+INPUT   6017  held: W 0.25, D 0.05
+INPUT   6048  held: D 0.10
+INPUT   6079  held: W 0.25, D 0.05
+INPUT   6110  held: W 0.25
+INPUT   6141  held: nothing
+FILM   6156  subtitle: ETHAN: When this is over. I promise.
+INPUT   6172  held: W 0.25
+INPUT   6203  held: W 0.25, D 0.00
+INPUT   6234  held: D 0.00
+INPUT   6238  W, S, A, D (analog, steering for each point in turn) at up to 3 m/s: up to Maya at the gate
+INPUT   6265  held: A 0.05
+INPUT   6358  held: nothing
+INPUT   6389  held: A 0.00
+INPUT   6420  held: W 0.25
+INPUT   6451  held: nothing
+INPUT   6482  held: A 0.00
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] set_active (res://features/characters/driver/driver.gd:330)
+       [2] _stand_ethan (res://app/first_drive.gd:988)
+       [3] _gate_scene (res://features/missions/last_run/last_run.gd:579)
+       [4] _out_with_lily (res://features/missions/last_run/last_run.gd:1701)
+       [5] _story (res://features/missions/last_run/last_run.gd:1257)
+       [6] _physics_process (res://features/missions/last_run/last_run.gd:1484)
+STATE   6524  cutscene:gate_wide
+FILM   6525  objective: 
+FILM   6525  cutscene: the gate: Adrian
+INPUT   6544  held: nothing
+FILM   6585  subtitle: MAYA: Ethan.
+FILM   6700  subtitle: ADRIAN: Maya.
+STATE   6886  cutscene:gate_adrian
+FILM   6946  subtitle: ADRIAN: Eleven years I built that company. You gave it away in a week.
+FILM   7185  subtitle: ADRIAN: And you brought him into it.
+STATE   7308  cutscene:gate_ethan
+FILM   7341  subtitle: ETHAN: Get back to the car. Don't let her look.
+FILM   7545  subtitle: MAYA: Lily. Look at me. Only at me.
+STATE   7670  cutscene:gate_maya_lily
+FILM   7737  subtitle: ETHAN: It's over, Adrian. Let them go home.
+FILM   7930  subtitle: ETHAN: Keep your hands where I can see them.
+STATE   8152  cutscene:gate_cover
+FILM   8302  cutscene over: the gate: Adrian
+STATE   8302  foot
+FILM   8303  objective: HOLD YOUR FIRE
+FILM   8303  the standoff: his rifle on Adrian
+FILM   8472  subtitle: ADRIAN: She's my daughter.
+FILM   8544  subtitle: ETHAN: Don't!
+INPUT   8544  left mouse (fire: he draws)
+STATE   8546  cutscene:fall_black
+FILM   8547  objective: 
+FILM   8547  cutscene: the fall
+STATE   8584  cutscene:fall_far
+FILM   8692  subtitle: MAYA: Ethan...
+FILM   8886  cutscene over: the fall
+STATE   8886  foot
+FILM   8887  objective: CALL HIM
+INPUT   8975  T (call him: the number from the poster)
+FILM   8976  objective: 
+FILM   8976  subtitle: : The number from the poster. It rings once.
+FILM   9188  subtitle: FATHER: Hello?
+FILM   9270  subtitle: ETHAN: The van on the hill road. Thursday night.
+FILM   9478  subtitle: ETHAN: It was me.
+FILM   9574  subtitle: : Neither of you hangs up. Far off, sirens.
+FILM   9780  objective: PUT THE GUN DOWN
+FILM   9792  prompt: E  Put the gun down
+INPUT   9869  E (put the gun down)
+FILM   9870  objective: 
+STATE   9870  cutscene:reunion_wide ending
+FILM   9872  cutscene: the reunion: six months later
+FILM   9962  subtitle: LILY: Mommy, can we go home now?
+FILM  10136  subtitle: MAYA: Soon, baby. Soon.
+FILM  10316  subtitle: MAYA: You gave up so much for me, Ethan. All those years.
+STATE  10352  cutscene:reunion_maya ending
+FILM  10531  subtitle: MAYA: I never knew how to carry that. So I hid from it.
+FILM  10747  subtitle: ETHAN: It was never yours to carry.
+STATE  10834  cutscene:reunion_ethan ending
+FILM  10927  subtitle: ETHAN: When they get here, I'm telling them everything. The hill road too.
+FILM  11179  subtitle: MAYA: Then I'll be right there with you.
+STATE  11256  cutscene:reunion_lights ending
+STATE  11528  cutscene:reunion_beat ending
+STATE  11590  cutscene:reunion_later ending
+FILM  11862  cutscene over: the reunion: six months later
+STATE  11862  ending
+FILM  11863  the epilogue
+FILM  12324  the ending's words: MAYA: You don't have to look after me anymore, Ethan.
+FILM  12552  the ending's words: ETHAN: This time, it's not about looking after you. It's about being a family.
+FILM  12898  the ending's words: LILY: Uncle Ethan! You promised we'd go for a drive!
+INPUT  13462  W held (the drive Lily was promised)
+INPUT  13488  held: W
+INPUT  16148  W released
+INPUT  16154  held: nothing
+FILM  17440  the ending's words: Found them.
+FILM  17566  the ending's words: All three?
+FILM  17686  the ending's words: Yes.
+FILM  17890  the ending's words: Don't approach them. Not yet.
+FILM  18430  the ending: absolute black
+FILM  18562  the ending's words: BLACKRIDGE: NO WAY BACK
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] set_active (res://features/characters/driver/driver.gd:332)
+       [1] _show_title (res://app/first_drive.gd:323)
+       [2] _back_to_title (res://app/first_drive.gd:364)
+       [3] _game_finished (res://app/first_drive.gd:1088)
+       [4] <anonymous lambda> (res://features/missions/last_run/last_run.gd:858)
+       [5] _end (res://features/missions/last_run/epilogue.gd:817)
+       [6] _process (res://features/missions/last_run/epilogue.gd:651)
+FILM  18940  objective: FIND LILY
+FILM  18940  the title screen, after the ending
+STATE  18940  title
+INPUT  19181  Down arrow (the title's menu: Continue)
+INPUT  19211  Down arrow (the title's menu: NewGame)
+INPUT  19241  Down arrow (the title's menu: TitleSettings)
+INPUT  19271  Down arrow (the title's menu: Credits)
+INPUT  19363  Enter (Quit)
+FILM  19366  the app quits (its own Quit, chosen by keyboard on the title)
+FILM  19366  RESULT ok (322.8 s of game time)
+RESULT ok
+ERROR: 1 shaders of type ParticlesShaderRD were never freed
+   at: ~ShaderRD (servers/rendering/renderer_rd/shader_rd.cpp:1236)
+WARNING: 14 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 82 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/last_run_t10.ogv
+9684 frames at 30 FPS (movie length: 00:05:22:24), recorded in 00:34:00 (15% of real-time speed).
+CPU render time: 13.08 seconds (average: 1.35 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 595.41 seconds (average: 61.48 ms/frame)
+--------------------------------------------------------------------------------
+ERROR: 1 RID allocations of type 'N10RendererRD15MaterialStorage6ShaderE' were leaked at exit.

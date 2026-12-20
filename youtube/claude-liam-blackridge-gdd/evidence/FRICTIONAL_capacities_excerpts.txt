@@ -1,0 +1,123 @@
+# Exact lines of FRICTIONAL.md at 24e3a9f6 (the whole file: 78381 bytes, SHA-256 545d33023b338d991a19ef1461006da5fae5c94321ce5f4d4e1bbd43a83bca3a)
+
+## lines 16-28
+## 2026-10-28 — Changing games for the final
+
+I decided to change my game from Assignments 2–4 because I wanted to work on
+something different for my final project. My previous game was a 2D horror
+game, but I wanted to challenge myself by making a 3D first-person game with
+better graphics and more interaction. I also wanted to build something that
+feels more realistic and has an interesting atmosphere. That is why I chose
+*Blackridge: No Way Back*. I felt this game would give me more opportunities to
+work with lighting, weather, shaders, and the environment. I knew changing games
+would mean more work, but I was more interested in this idea and wanted to try
+something new.
+
+- **Trace:** `7385eb8`; `docs/DEVELOPMENT_LOG.md`; project baseline recorded in the setup entry below.
+
+## lines 971-1075
+## Supervisory capacities
+
+The following examples identify five different forms of supervision demonstrated during the
+project. Each is tied to a recorded decision or implementation trace. The descriptions explain
+why the decision mattered; they do not claim that an automated tool made the underlying
+judgment.
+
+### PA — Plausibility Auditing
+
+**Moment:** reviewing the house and GPS route on 2026-12-17.
+
+When I reviewed the home environment and route display, I did not accept them simply because
+they appeared in the scene and the navigation feature worked. The house looked like a model
+house rather than a believable lived-in location. The route also looked too pink and too wide
+for the road. I asked for the route colour to move toward orange and set a clear proportional
+limit: the route should communicate the intended path without becoming wider than the road
+itself.
+
+This mattered because the player's trust in a 3D world comes from small visual relationships.
+A route that is too wide looks like an overlay pasted on top of the world, while an artificial
+house can make the surrounding environment feel like a set. These issues are not necessarily
+caught by a test that checks whether a route exists or whether a model loads. They require
+looking at the result in context and judging whether it is plausible.
+
+**Trace:** C80–C83; `66290b7`; `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`.
+
+### PF — Problem Formulation
+
+**Moment:** defining the Assignment 5 shader predictions before implementation.
+
+For Assignment 5, I wrote the shader predictions and committed the brief before the shader
+implementation was committed. I had to decide what the night dashboard effect and foggy window
+effect were supposed to do, what values I expected to observe, and how I would compare the
+result with those predictions. I also changed the original effect ideas: rather than focusing
+on wet metal or a general rain effect, I chose dashboard dimming and foggy glass because they
+were more directly connected to the van-driving experience.
+
+This was problem formulation because I defined the behaviour and expected result before the
+implementation work. The later captures could then be compared against an explicit prediction.
+The work also showed me that a brief is useful only when its values and explanations are
+specific enough to be checked.
+
+**Trace:** `2729c26` (Assignment 5 brief); `c055037` (shader implementation);
+`CHANGE-BRIEF.md`; `docs/LANGUAGE_NOTES.md`.
+
+### TO — Tool Orchestration
+
+**Moment:** sequencing the work on 2026-11-04.
+
+I organised the work into a sequence rather than asking an agent to change several unrelated
+systems at once. The recorded order was to handle saving first, then the keyboard menu, then
+Mission 2, Mission 3, a playtest and polish. This order gave each stage a clearer purpose and
+made it easier to review the result before moving to the next part.
+
+The handoff records were also important. They gave the next tool or session the current
+project state, decisions already made and work still open. That reduced the risk of repeating
+decisions or allowing a later session to make changes without the right context. The
+orchestration decision was not simply choosing which AI tool to use; it was deciding what each
+run should receive and what should be completed before the next run began.
+
+**Trace:** `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` #108–#109; `b4650fd` (the save rules, the
+first step of that order, 2026-11-04); `docs/CLAUDE_HANDOFF.md`; `HANDOFF.md`.
+
+### IJ — Interpretive Judgment
+
+**Moment:** retaining the dock worker's father and the recording sent to Ethan.
+
+During the story and dialogue work, I retained the idea of the dock worker's father asking
+about his son and the recording being sent to Ethan. This was a narrative judgment about what
+the events should mean to the player. A test can confirm that a dialogue line appears, that a
+recording can be played, or that a mission advances. It cannot determine whether the moment
+creates the right emotional connection or whether the character's concern feels meaningful.
+
+I kept the watcher unidentified as well, preserving uncertainty rather than explaining every
+part of the story immediately. The intention was to let the player connect the events and
+develop questions about what is happening. This mattered because the story's tension depends
+on what the player understands, what remains hidden and when information is revealed.
+
+**Trace:** C71–C77; C72; `8cc458c`
+(`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`);
+`14a0f92`.
+
+### EI — Executive Integration
+
+**Moment:** changing the final-project game on 2026-10-28 and carrying the work forward.
+
+I chose to move from the earlier 2D horror project to BLACKRIDGE: NO WAY BACK because I wanted
+a 3D first-person driving experience that could bring together atmosphere, lighting, weather,
+shaders, interaction and a larger environment. That decision increased the amount of work, but
+it also gave the semester's technical assignments a shared project in which their results
+could contribute to one coherent game.
+
+The integration challenge continued across the later assignments. The shader work, particle
+effects, cinematic animations, guard behaviour, story and player-facing interface needed to
+coexist without breaking earlier systems. I treated each assignment as another layer of the
+same game and kept earlier behaviour and tests in view while new work was added. The four-mission
+story and camera rework was another integration decision: it connected individual gameplay
+and presentation tasks to a single narrative direction.
+
+This capacity mattered because the project was not just a collection of isolated technical
+demonstrations. The goal was to deliver one game whose systems, visuals, interactions and
+story supported the same experience.
+
+**Trace:** `7385eb8`; tag a5; commits and records from a5 through the Assignment 10
+work; C71–C83; `8cc458c`; `14a0f92`.

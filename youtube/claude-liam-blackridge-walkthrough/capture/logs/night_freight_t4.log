@@ -1,0 +1,47 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: Current available space on disk is low (8.59 GiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+     at: begin (servers/movie_writer/movie_writer.cpp:117)
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+FILM      3  take t4 from the save: [save]  version=2 mission="the_wrong_cargo"  [cargo]  stage=0 opening=true 
+FILM      4  OBJECTIVE: DRIVE TO THE TRANSFER SHED
+FILM      4  STAGE: 0
+FILM    363  the title: Continue offered true (The Wrong Cargo · The freight depot; Saved today, 05:58)
+INPUT    363  Enter (CONTINUE)
+FILM    388  SHOT: days_later (4.0 s)
+FILM    388  CARD: DAYS LATER
+FILM    388  CARD: BLACKRIDGE FREIGHT DEPOT
+FILM    388  CARD: THE WRONG CARGO
+FILM    388  CARD: MISSION TWO
+FILM    388  Mission 2's opening plays (nothing pressed)
+STATE    388  cutscene:days_later van:D
+FILM    630  SHOT: depot (6.0 s)
+STATE    630  cutscene:depot van:D
+FILM    992  SHOT: new_glass (5.0 s)
+STATE    992  cutscene:new_glass van:D
+FILM   1294  SHOT: title (8.0 s)
+STATE   1294  cutscene:title van:D
+FILM   1776  TEXT: BR 048: transfer tonight. Load at the transfer shed, bay 9; your run sheet is in the cab. Sealed consignment: do not open, do not inspect. Rate as agreed.
+FILM   1776  NOTICE: Checkpoint saved
+FILM   1776  (cutscene over)
+STATE   1776  van:D
+FILM   2017  after the opening: DRIVE TO THE TRANSFER SHED; shots ["days_later", "depot", "new_glass", "title"]
+FILM   2017  take t4 over: 2014 physics frames, 33.6 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 86 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 24 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/night_freight_t4.ogv
+1009 frames at 30 FPS (movie length: 00:00:33:19), recorded in 00:05:42 (9% of real-time speed).
+CPU render time: 2.44 seconds (average: 2.42 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 79.27 seconds (average: 78.56 ms/frame)
+--------------------------------------------------------------------------------

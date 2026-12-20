@@ -1,0 +1,1776 @@
+{
+  "metadata": {
+    "title": "Blackridge: No Way Back, Played",
+    "slug": "claude-liam-blackridge-walkthrough",
+    "kind": "godot-waikthrough",
+    "modifier": "walker",
+    "assignment": "Assignment 10, Final Project: From Brief to Export",
+    "game": "Blackridge: No Way Back",
+    "game_project": "game/",
+    "revision": "c2b4f3f1",
+    "brand": "claude-liam",
+    "channel": "@NikBearBrown",
+    "folderLabel": "@NikBearBrown",
+    "greeting": "Namaste, Liam",
+    "persona": "Liam (in for Bear)",
+    "presenter": "Liam (in for Bear)",
+    "in_for_bear": true,
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "fps": 30,
+    "fit": "pad",
+    "audio": "build/master.wav: narration over the game's own sound (build/mix.py)",
+    "approvals": {
+      "narration": {
+        "status": "approved",
+        "reviewer_type": "human",
+        "reviewed_by": "Narasimha Reddy Valam (the author)",
+        "reviewed_at": "2026-12-20T10:50:00-05:00",
+        "note": "the author approved RIFF.md's narration as written ('Approve both', 2026-12-20, BUILD-LOG.md); the Verdict's closing lines rewritten at the author's word ('i tested everything and everything is approved', 2026-12-20, about 12:55 EST); informational, the toolkit does not gate on this record"
+      }
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "narration_text": "Namaste. This is Liam, in for Bear. This is Blackridge: No Way Back, a night-freight thriller you play from a van in the rain. The prompt on screen is a reconstruction; the real work began from the author's design document. Today, the whole game, played from launch to its last frame.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B00.mp3",
+      "act": "ASK",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to convert my game design document about Blackridge: No Way Back, a night-freight thriller you play from a van in the rain, into a playable Godot project: four missions and an ending, guards that decide for themselves, checkpoint saves, and a macOS export.",
+            "topic": "RECONSTRUCTED PROMPT · BLACKRIDGE",
+            "segment": "Blackridge: No Way Back, Played",
+            "greeting": "Namaste, Liam",
+            "runningText": "reading the design document…",
+            "output": [
+              "Four missions and an ending, played from launch to Quit.",
+              "Shaders, particles, clips and guards, each in context.",
+              "A save that survives a restart; a failure and its retry."
+            ],
+            "folderLabel": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-20T15:46:31.554421+00:00"
+          }
+        }
+      },
+      "narration_duration_s": 15.55,
+      "actual_duration_s": 15.55,
+      "render_duration_s": 15.566666666666666
+    },
+    {
+      "beat_id": "B01",
+      "narration_text": "Blackridge is a finished game. Four missions and an ending, a van you drive at night, guards that decide for themselves, checkpoint saves, and a macOS export. What you'll see is the submitted build, played by scripted input through the real controls. The corner says so. It is not a playtest.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B01.mp3",
+      "act": "BLUF",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "Blackridge is a demo.\nFour missions and an ending,\na van you drive at night,\nguards that decide for themselves,\nsaved, and exported for macOS.",
+            "triggerWords": "a demo",
+            "replacementWords": "a finished game",
+            "fontSize": 80,
+            "mistakeRate": 2,
+            "hesitateWithin": 2,
+            "hesitateBetween": 8,
+            "charMs": 30,
+            "seed": "claude-liam-blackridge-walkthrough",
+            "contextTitle": "Blackridge: No Way Back, Played"
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-20T15:47:32.935758+00:00"
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Locked walker bookend (BrutalistHesitantWriter): the text types in line by line."
+      },
+      "narration_duration_s": 15.45,
+      "actual_duration_s": 15.45,
+      "render_duration_s": 15.466666666666667
+    },
+    {
+      "beat_id": "B02",
+      "narration_text": "It opens on the title, and everything here works from the keyboard alone: down to Settings, the volume with the arrows, the page of controls, back, and New game.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B02.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 0.0,
+        "take_out_s": 14.95,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 14.933333333333334,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 8.68,
+      "actual_duration_s": 14.933333333333334
+    },
+    {
+      "beat_id": "B03",
+      "narration_text": "The opening, in full.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B03.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 14.95,
+        "take_out_s": 64.25,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 49.3,
+      "narration_at_s": 0.2,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 1.71,
+      "actual_duration_s": 49.3
+    },
+    {
+      "beat_id": "B04",
+      "narration_text": "Ethan signs the night's run sheet: van B-R zero four eight. Across the yard, and E. That climb into the cab is Assignment 7's clip, Mixamo's Entering Car on his rig.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B04.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 64.25,
+        "take_out_s": 86.3,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 22.033333333333335,
+      "narration_at_s": 8.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 10.26,
+      "actual_duration_s": 22.033333333333335
+    },
+    {
+      "beat_id": "B05",
+      "narration_text": "Out onto the hill road. Behind the van, the exhaust's vapour follows the throttle: one of Assignment 6's particle effects. A doe steps into the lights; he slows, and she's gone.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B05.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 86.3,
+        "take_out_s": 102.25,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 15.966666666666667,
+      "narration_at_s": 2.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 9.64,
+      "actual_duration_s": 15.966666666666667
+    },
+    {
+      "beat_id": "B06",
+      "narration_text": "B for the driver's seat. V: each stroke of the wipers flicks water off the blade. L: the dashboard fades to amber with the lights. That fade and the fog on the glass are the author's hand-written shaders. And the phone rings on the dash.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B06.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 102.25,
+        "take_out_s": 120.5,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 18.266666666666666,
+      "narration_at_s": 2.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 12.35,
+      "actual_duration_s": 18.266666666666666
+    },
+    {
+      "beat_id": "B07",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B07.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 120.5,
+        "take_out_s": 150.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 29.5,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 29.5
+    },
+    {
+      "beat_id": "B08",
+      "narration_text": "That hard stop spilled the roof's water down the glass. Esc pauses the game; the page of controls names every key. Resume, and on.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B08.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1",
+        "take_in_s": 150.0,
+        "take_out_s": 168.4,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 18.4,
+      "narration_at_s": 5.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 7.77,
+      "actual_duration_s": 18.4
+    },
+    {
+      "beat_id": "B09",
+      "narration_text": "Up the switchbacks to the viewpoint: a checkpoint, and the valley below.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B09.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t1b",
+        "take_in_s": 49.5,
+        "take_out_s": 62.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 12.5,
+      "narration_at_s": 1.5,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 4.16,
+      "actual_duration_s": 12.5
+    },
+    {
+      "beat_id": "B10",
+      "narration_text": "Down from the pass toward the crossing, at forty. An oncoming van, high beams on. Then a man steps out.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B10.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t2",
+        "take_in_s": 43.5,
+        "take_out_s": 70.2,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 26.7,
+      "narration_at_s": 9.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 6.44,
+      "actual_duration_s": 26.7
+    },
+    {
+      "beat_id": "B11",
+      "narration_text": "Q moves the lever a notch at a time, as on a real automatic: N, then R. Back up, then D, and away.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B11.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t2",
+        "take_in_s": 70.2,
+        "take_out_s": 86.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 15.8,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 6.34,
+      "actual_duration_s": 15.8
+    },
+    {
+      "beat_id": "B12",
+      "narration_text": "Back down to the depot, and into bay two, as if nothing happened.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B12.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t3",
+        "take_in_s": 54.0,
+        "take_out_s": 126.05,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 72.06666666666666,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 4.05,
+      "actual_duration_s": 72.06666666666666
+    },
+    {
+      "beat_id": "B13",
+      "narration_text": "The game was closed and launched again. The title offers Continue: the save survived the restart.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B13.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "night_freight_t4",
+        "take_in_s": 2.5,
+        "take_out_s": 33.633,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 31.133333333333333,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.89,
+      "actual_duration_s": 31.133333333333333
+    },
+    {
+      "beat_id": "B14",
+      "narration_text": "Mission two. At the transfer shed's booth, level with the guard's window, E hands him the run sheet.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B14.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t5",
+        "take_in_s": 44.0,
+        "take_out_s": 67.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 23.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.72,
+      "actual_duration_s": 23.0
+    },
+    {
+      "beat_id": "B15",
+      "narration_text": "Bay nine. Q until R lights. In the driver's seat, reverse turns the view into the van's rear camera, its guides drawn on the ground.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B15.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t5",
+        "take_in_s": 107.5,
+        "take_out_s": 135.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 27.5,
+      "narration_at_s": 6.5,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 7.94,
+      "actual_duration_s": 27.5
+    },
+    {
+      "beat_id": "B16",
+      "narration_text": "Then the work, a key at a time: the chock, the side door, the pallet jack, pumped up and pushed into the hold.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B16.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t5",
+        "take_in_s": 139.5,
+        "take_out_s": 165.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 25.5,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.99,
+      "actual_duration_s": 25.5
+    },
+    {
+      "beat_id": "B17",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B17.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t5",
+        "take_in_s": 334.0,
+        "take_out_s": 357.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 23.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 23.0
+    },
+    {
+      "beat_id": "B18",
+      "narration_text": "The warehouse compound: the same routine at another gate. E, and it slides open. Door three.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B18.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6a",
+        "take_in_s": 92.0,
+        "take_out_s": 123.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 31.0,
+      "narration_at_s": 2.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.91,
+      "actual_duration_s": 31.0
+    },
+    {
+      "beat_id": "B19",
+      "narration_text": "Keys in at the hatch, the way drivers do, and a coffee by the window.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B19.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6b",
+        "take_in_s": 12.0,
+        "take_out_s": 41.8,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 29.8,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 4.31,
+      "actual_duration_s": 29.8
+    },
+    {
+      "beat_id": "B19B",
+      "narration_text": "F3 shows each guard's tree: his branch, his meter, what he sees. Straight out, and they're sure of him.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B19B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6b",
+        "take_in_s": 41.8,
+        "take_out_s": 55.5,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 13.7,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.95,
+      "actual_duration_s": 13.7
+    },
+    {
+      "beat_id": "B20",
+      "narration_text": "Caught, and the escape starts again from its checkpoint. This time he waits until they've passed, and climbs the stair crouched behind its rail.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B20.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6b",
+        "take_in_s": 55.5,
+        "take_out_s": 82.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 26.5,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 7.74,
+      "actual_duration_s": 26.5
+    },
+    {
+      "beat_id": "B20B",
+      "narration_text": "Then he takes the corridor man down from behind.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B20B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6b",
+        "take_in_s": 82.0,
+        "take_out_s": 100.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 18.0,
+      "narration_at_s": 10.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 3.31,
+      "actual_duration_s": 18.0
+    },
+    {
+      "beat_id": "B21",
+      "narration_text": "Down the fire escape, a wait while the yard's patrol turns away, and back to the van.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B21.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t6b",
+        "take_in_s": 120.0,
+        "take_out_s": 160.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 40.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.31,
+      "actual_duration_s": 40.0
+    },
+    {
+      "beat_id": "B22",
+      "narration_text": "Two SUVs behind him. The first spins out at the gas station.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B22.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t7",
+        "take_in_s": 15.0,
+        "take_out_s": 30.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 15.0,
+      "narration_at_s": 3.5,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 4.37,
+      "actual_duration_s": 15.0
+    },
+    {
+      "beat_id": "B23",
+      "narration_text": "Up to the viewpoint's lay-by, lights off while still rolling, and the second SUV passes in the dark.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B23.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t7",
+        "take_in_s": 226.0,
+        "take_out_s": 250.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 24.0,
+      "narration_at_s": 8.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 6.12,
+      "actual_duration_s": 24.0
+    },
+    {
+      "beat_id": "B24",
+      "narration_text": "At the bus stop, a missing poster: the man from the crossing.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B24.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "wrong_cargo_t7",
+        "take_in_s": 380.0,
+        "take_out_s": 397.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 17.0,
+      "narration_at_s": 3.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py).",
+        "sparse_by_design": true,
+        "sparse_reason": "Mission 2 ends on the missing poster and fades to black before Mission 3's opening card; the dark frames are by design."
+      },
+      "narration_duration_s": 3.78,
+      "actual_duration_s": 17.0
+    },
+    {
+      "beat_id": "B25",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B25.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 2.25,
+        "take_out_s": 19.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 16.733333333333334,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 16.733333333333334
+    },
+    {
+      "beat_id": "B26",
+      "narration_text": "Dead Freight, the next night. Fill up, and pay inside.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B26.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 19.0,
+        "take_out_s": 45.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 26.0,
+      "narration_at_s": 2.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 3.39,
+      "actual_duration_s": 26.0
+    },
+    {
+      "beat_id": "B26B",
+      "narration_text": "Then the payphone: he calls the number on the poster.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B26B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 45.0,
+        "take_out_s": 69.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 24.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 3.16,
+      "actual_duration_s": 24.0
+    },
+    {
+      "beat_id": "B27",
+      "narration_text": "The waterfront, berth two. It's a trap.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B27.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 440.0,
+        "take_out_s": 462.6,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 22.6,
+      "narration_at_s": 12.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 2.67,
+      "actual_duration_s": 22.6
+    },
+    {
+      "beat_id": "B28",
+      "narration_text": "Out of the boxed-in van, F3 on. Adrian's men patrol, then alert, chase and attack, each by his tree.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B28.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 462.6,
+        "take_out_s": 483.5,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 20.9,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 6.55,
+      "actual_duration_s": 20.9
+    },
+    {
+      "beat_id": "B28B",
+      "narration_text": "A takedown from behind, then the M16: right mouse to aim, left to fire, R to reload.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B28B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8a",
+        "take_in_s": 483.5,
+        "take_out_s": 520.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 36.5,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 5.82,
+      "actual_duration_s": 36.5
+    },
+    {
+      "beat_id": "B29",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B29.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8b",
+        "take_in_s": 330.0,
+        "take_out_s": 383.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 53.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 53.0
+    },
+    {
+      "beat_id": "B30",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B30.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8b",
+        "take_in_s": 383.0,
+        "take_out_s": 410.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 27.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 27.0
+    },
+    {
+      "beat_id": "B31",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B31.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t8b",
+        "take_in_s": 655.0,
+        "take_out_s": 706.7,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 51.7,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 51.7
+    },
+    {
+      "beat_id": "B32",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B32.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t9",
+        "take_in_s": 2.0,
+        "take_out_s": 34.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 32.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 32.0
+    },
+    {
+      "beat_id": "B33",
+      "narration_text": "Lights off, backed into the roadworks' chute, and wait.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B33.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t9",
+        "take_in_s": 204.0,
+        "take_out_s": 220.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 16.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 3.31,
+      "actual_duration_s": 16.0
+    },
+    {
+      "beat_id": "B33B",
+      "narration_text": "When they climb out: high beams, and they're blinded.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B33B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t9",
+        "take_in_s": 220.0,
+        "take_out_s": 229.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 9.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 3.2,
+      "actual_duration_s": 9.0
+    },
+    {
+      "beat_id": "B34",
+      "narration_text": "Four men, four shots.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B34.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t9",
+        "take_in_s": 229.0,
+        "take_out_s": 246.5,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 17.5,
+      "narration_at_s": 0.5,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 1.98,
+      "actual_duration_s": 17.5
+    },
+    {
+      "beat_id": "B34B",
+      "narration_text": "Then the boots: cash, and passports.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B34B.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t9",
+        "take_in_s": 246.5,
+        "take_out_s": 266.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 19.5,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 2.65,
+      "actual_duration_s": 19.5
+    },
+    {
+      "beat_id": "B35",
+      "narration_text": "The airfield, on foot, F3 on. Three of Adrian's men decide by their trees: alert, chase, attack.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B35.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 2.0,
+        "take_out_s": 40.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 38.0,
+      "narration_at_s": 4.0,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "narration_duration_s": 6.4,
+      "actual_duration_s": 38.0
+    },
+    {
+      "beat_id": "B36",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B36.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 72.0,
+        "take_out_s": 109.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 37.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 37.0
+    },
+    {
+      "beat_id": "B37",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B37.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 109.0,
+        "take_out_s": 149.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 40.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 40.0
+    },
+    {
+      "beat_id": "B38",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B38.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 149.0,
+        "take_out_s": 198.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 49.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 49.0
+    },
+    {
+      "beat_id": "B39",
+      "narration_text": "",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B39.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 198.0,
+        "take_out_s": 240.0,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 42.0,
+      "narration_at_s": 0.3,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py)."
+      },
+      "silent": true,
+      "actual_duration_s": 42.0
+    },
+    {
+      "beat_id": "B40",
+      "narration_text": "And Quit, by keyboard, from the title.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B40.mp3",
+      "act": "PLAY",
+      "shot": {
+        "type": "VIDEO",
+        "source": "own",
+        "take": "last_run_t10",
+        "take_in_s": 262.0,
+        "take_out_s": 322.8,
+        "note": "Scripted-input capture of the submitted build, cut frame-exactly (build/edit.py)"
+      },
+      "render_duration_s": 60.8,
+      "narration_at_s": 53.8,
+      "qc": {
+        "full_bleed": true,
+        "contrast_regions": [
+          {
+            "label": "the corner label",
+            "box": [
+              0.956771,
+              0.008333,
+              0.992708,
+              0.030556
+            ]
+          }
+        ],
+        "contrast_reason": "Gameplay fills the frame edge to edge and is mostly night; the text the film adds to it is its corner label, cream on ink at the top right (build/edit.py).",
+        "sparse_by_design": true,
+        "sparse_reason": "The ending cuts to black and then shows the title on black, in that order (AGENTS.md); the frame is black by design."
+      },
+      "narration_duration_s": 2.73,
+      "actual_duration_s": 60.8
+    },
+    {
+      "beat_id": "B41",
+      "narration_text": "Let's recap with Claude. Seen working in this film: the whole story from launch to the title, the van and its controls, the earlier layers in context, the guards deciding in three places, a failure and its retry, and the save surviving a restart. Tested: one hundred eighty-three suite runs, all passing, built to the project's best practices. Noticed while filming: armed men can stand inside solid things, and once attacking, they never stop. The author played it all through, iterated, and approved it.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B41.mp3",
+      "act": "VERDICT",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "Blackridge: No Way Back, Played",
+            "artifactLines": [
+              "Seen working: the story from launch to the title; the van; A5, A6, A7 and A9 in context.",
+              "Seen working: a failure and its retry; the save surviving a restart; Quit by keyboard.",
+              "Tested: 183 suite runs, 3,264 checks, all passing, built to the project's best practices.",
+              "Noticed while filming: armed men can stand inside solid things and never stop attacking.",
+              "Played, iterated and approved by the author. The footage: scripted input, not a playtest."
+            ]
+          },
+          "rendered": {
+            "out": "media/B41.mp4",
+            "at": "2026-12-20T18:04:38.683614+00:00"
+          }
+        }
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Locked walker bookend (ClaudeVerdictArtifact): a short verdict card on cream."
+      },
+      "narration_duration_s": 27.45,
+      "actual_duration_s": 27.45,
+      "render_duration_s": 27.466666666666665
+    },
+    {
+      "beat_id": "B42",
+      "narration_text": "Your turn. Paste this into Claude. Please use Walker to help me make an armed guard give up his attack: after five seconds without seeing the player, he returns to his post. Write a check that fails before you add it. Judge it on one thing: does the check fail for the right reason before the change exists?",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B42.mp3",
+      "act": "HANDOFF",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to help me make an armed guard give up his attack: after five seconds without seeing the player, he returns to his post. Write a check that fails before you add it.",
+            "topic": "YOUR TURN · BLACKRIDGE",
+            "segment": "Blackridge: No Way Back, Played",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B42.mp4",
+            "at": "2026-12-20T15:50:32.017518+00:00"
+          }
+        }
+      },
+      "narration_duration_s": 15.45,
+      "actual_duration_s": 15.45,
+      "render_duration_s": 15.466666666666667
+    },
+    {
+      "beat_id": "B43",
+      "narration_text": "Blackridge: No Way Back, Played. At Nik Bear Brown.",
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "audio_file": "mp3/beat-B43.mp3",
+      "act": "OUTRO",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Blackridge: No Way Back, Played",
+            "slug": "claude-liam-blackridge-walkthrough",
+            "handle": "@NikBearBrown"
+          },
+          "rendered": {
+            "out": "media/B43.mp4",
+            "at": "2026-12-20T15:45:00.204427+00:00"
+          }
+        }
+      },
+      "narration_duration_s": 3.5,
+      "actual_duration_s": 3.5,
+      "render_duration_s": 3.5
+    }
+  ]
+}

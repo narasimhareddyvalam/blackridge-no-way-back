@@ -1,0 +1,2498 @@
+{
+  "metadata": {
+    "title": "Why Blackridge Is Made This Way",
+    "slug": "claude-liam-blackridge-gdd",
+    "kind": "godot-gdd",
+    "modifier": "walker",
+    "assignment": "Assignment 10, Final Project: From Brief to Export (Film 2, the GDD defence)",
+    "game": "Blackridge: No Way Back",
+    "game_project": "game/",
+    "source_revision": "318b6eb7 (the export's revision; game/ is identical at c2b4f3f1 and 50d18a33)",
+    "gdd": {
+      "path": "GDD.md",
+      "sha256": "09132c9f2d80dd0afca18ee911ded2c97c16d1186596c2f9d02a20450d3064dc",
+      "read_at": "24e3a9f6",
+      "header": "Revision: the final project (Assignment 10), 2026-12-18; rows through C93 added 2026-12-19"
+    },
+    "brand": "claude-liam",
+    "channel": "@NikBearBrown",
+    "folderLabel": "@NikBearBrown",
+    "greeting": "Namaste, Liam",
+    "greeting_note": "hello lexicon: Namaste (Hindi), as in the author's earlier films",
+    "persona": "Liam (in for Bear)",
+    "presenter": "Liam (in for Bear)",
+    "in_for_bear": true,
+    "audience": "the course's grader and beginners who know a little Godot",
+    "register": "Teardown, beginner-first",
+    "engine": "kokoro",
+    "voice": "am_onyx",
+    "voice_kokoro": "am_onyx",
+    "palette": "claude",
+    "style_preset": "claude",
+    "aspect_ratio": "16:9",
+    "fit": "contain",
+    "fps": 30,
+    "captions": false,
+    "script": "SCRIPT.md draft 2 is the contract (given to this build as approved, 2026-12-19); script beats over the body-beat word budget are split into lettered parts, order and evidence kept (RIFF.md)",
+    "footage": "held frames from the walkthrough's 4K takes (captures/a10/takes4k/, scripted input through the real controls, from the export's revision), named in SHOTLIST.md; none cut yet",
+    "approvals": {
+      "narration": {
+        "status": "approved",
+        "reviewer_type": "human",
+        "reviewed_by": "Narasimha Reddy Valam (the author)",
+        "reviewed_at": "2026-12-20T10:50:00-05:00",
+        "note": "the author approved RIFF.md's narration as written ('Approve both', 2026-12-20, BUILD-LOG.md); informational, the toolkit does not gate on this record"
+      }
+    },
+    "build": {
+      "at": "2026-12-20T12:30:56",
+      "cut": "master",
+      "filled": 26,
+      "of": 26,
+      "slates": [],
+      "skin_warnings": []
+    }
+  },
+  "beats": [
+    {
+      "beat_id": "B00",
+      "act": "ASK",
+      "role_note": "COLD OPEN LAW + walker bookend 1: the composer, a reconstructed Walker prompt (labelled), answered.",
+      "narration_text": "Namaste. This is Liam, in for Bear. This is Blackridge: No Way Back, a crime thriller played from a delivery van on a rainy night. The prompt on screen is a reconstruction; the real work began from the author's own story and design documents. Today: why the game is specified this way, and what proves it.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to convert my game design document about Blackridge: No Way Back, a rainy-night crime thriller you play from a delivery van, into a playable Godot project. Keep every feature labelled: proposed, implemented, tested, or waiting on my decision.",
+            "topic": "RECONSTRUCTED PROMPT · BLACKRIDGE",
+            "segment": "Why Blackridge Is Made This Way",
+            "greeting": "Namaste, Liam",
+            "runningText": "reading the GDD…",
+            "output": [
+              "GDD.md: 95 numbered features, each labelled with its status.",
+              "Four missions and an ending, on build 318b6eb7.",
+              "183 test runs, 3,264 checks; a macOS export; the human checks named."
+            ],
+            "folderLabel": "@NikBearBrown",
+            "durationSeconds": 16.53
+          },
+          "rendered": {
+            "out": "media/B00.mp4",
+            "at": "2026-12-20T15:57:57.024842+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Namaste",
+            "event": "the composer types the reconstructed Walker prompt"
+          },
+          {
+            "at": "reconstruction",
+            "event": "the running line, then the three result lines"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 56,
+      "estimated_duration_s": 16.53,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/gdd_status_counts.txt"
+      ],
+      "audio_file": "mp3/beat-B00.mp3",
+      "actual_duration_s": 16.53,
+      "render_duration_s": 16.533333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B00.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "B01",
+      "act": "BLUF",
+      "role_note": "EXECUTIVE-SUMMARY LAW, walker bookend 2: the hesitant writer. The misconception 'the GDD is the plan we started from' becomes 'a record kept true to the game', the claim the body proves.",
+      "narration_text": "The GDD is a record kept true to the game. It said three missions; the game has four. Every row says what is tested, and what still waits on a person. Now, the evidence.",
+      "lead_silence_s": 0.8,
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "BrutalistHesitantWriter",
+          "props": {
+            "text": "The GDD is the plan we started from.\nIt said three missions; the game has four.\nEvery row says what is tested,\nand what still waits on a person.",
+            "triggerWords": "the plan we started from",
+            "replacementWords": "a record kept true to the game",
+            "fontSize": 76,
+            "mistakeRate": 2,
+            "hesitateWithin": 2,
+            "hesitateBetween": 8,
+            "charMs": 30,
+            "seed": "claude-liam-blackridge-gdd",
+            "contextTitle": "Why Blackridge Is Made This Way",
+            "banner": "SUBMITTED BUILD · 318b6eb7",
+            "durationSeconds": 9.96
+          },
+          "rendered": {
+            "out": "media/B01.mp4",
+            "at": "2026-12-20T15:58:49.580306+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": 0.8,
+            "event": "the writer types 'The GDD is the plan we started from.'"
+          },
+          {
+            "at": "record",
+            "event": "deletes 'the plan we started from', types 'a record kept true to the game'"
+          }
+        ]
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Locked walker bookend (BrutalistHesitantWriter)."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 34,
+      "estimated_duration_s": 9.96,
+      "evidence_files": [
+        "evidence/gdd_status_counts.txt"
+      ],
+      "audio_file": "mp3/beat-B01.mp3",
+      "actual_duration_s": 9.96,
+      "render_duration_s": 9.966666666666667,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/B01.mp4",
+        "filled_by": "remotion:BrutalistHesitantWriter",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G1A",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G1, part 1: the game in one breath (GDD §2, §7, §8) beside a real frame.",
+      "narration_text": "Here is the game in one breath. Ethan Cole drives freight at night, hits a man on a rainy road, and believes nobody saw. Someone did. The recording pulls him into a crime boss's jobs, and four missions later, Lily, his sister's daughter, comes home. The loop on the left is the contract every mission keeps.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The Game in One Breath",
+            "section": "§7 Gameplay: the core loop",
+            "excerpt": "The core loop is unchanged: take a job, travel, deal with the cargo or the place, find the\ncomplication, drive or fight out of it, and the reveal sets the next objective.",
+            "source": "GDD.md §2 Concept, §7, §8 Goal (at 318b6eb7) · the playthrough bot: logs/a10/night/playthrough/",
+            "status": "TESTED: the bot plays to the title · fun: HUMAN DECISION PENDING (F7.7)",
+            "visualLabel": "Held frame · walkthrough take night_freight_t1 (beat 1.3) · scripted input",
+            "layout": "image",
+            "image": "blackridge-gdd/g1a_van_rain_night.png",
+            "cards": [
+              {
+                "label": "The story (§2, explanation)",
+                "text": "A driver hits a man on a rainy night road, sure nobody saw. Someone did."
+              },
+              {
+                "label": "The goal (§8)",
+                "text": "Lily safe, Adrian stopped, Ethan facing what he did. One ending, by design."
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.53,
+                "card": 0
+              },
+              {
+                "at": 9.53,
+                "card": 1
+              }
+            ],
+            "durationSeconds": 16.02
+          },
+          "rendered": {
+            "out": "media/G1A.mp4",
+            "at": "2026-12-20T16:44:42.435455+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Ethan Cole",
+            "event": "card: the story"
+          },
+          {
+            "at": "four missions later",
+            "event": "card: the goal"
+          },
+          {
+            "at": "The loop on the left",
+            "event": "the excerpt's border warms"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g1a_van_rain_night.png"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 56,
+      "estimated_duration_s": 16.02,
+      "evidence_files": [
+        "evidence/playthrough_run.out",
+        "evidence/GDD_context_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G1A.mp3",
+      "actual_duration_s": 16.02,
+      "render_duration_s": 16.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G1A.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G1B",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G1, part 2: the October pillars, each with a test and a pending judgment (GDD §2's own pillar table; the script's paraphrase is replaced by the GDD's words).",
+      "narration_text": "The five pillars from October nineteenth still set the bar, and each one carries two answers. Cockpit driving is tested: the cockpit, the wipers, the mirrors and collisions all have checks. Whether it feels satisfying is still the author's call. That split, a passing test beside a pending judgment, runs through the whole document.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The October Pillars, Today",
+            "section": "§2 Concept: the pillars",
+            "excerpt": "| Satisfying cockpit driving | **tested** (`test_cockpit`, `test_wipers`, `test_mirrors`, `test_collision`); the feel is a **human decision pending** |",
+            "source": "GDD.md §2 pillar table (lines 42-48) · test_cockpit 25/25, test_collision 44/44 (logs/a10/night/suite/)",
+            "status": "COMPARISON · tested and human decision pending, kept apart in one row",
+            "visualLabel": "The five pillars of 2026-10-19 and where each stands (GDD §2)",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "A believable industrial-town atmosphere",
+                "text": "tested in parts (rain, wet ground, lamps, fog, places) · looks: pending"
+              },
+              {
+                "label": "Satisfying cockpit driving",
+                "text": "tested (cockpit, wipers, mirrors, collision) · the feel: pending"
+              },
+              {
+                "label": "Narrative tension and emotional stakes",
+                "text": "implemented (four missions, cutscenes, calls) · whether it lands: pending"
+              },
+              {
+                "label": "Polished missions · achievable systems",
+                "text": "tested: the bot plays all four to the title; the suites; an export that runs"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.07,
+                "card": 0
+              },
+              {
+                "at": 4.77,
+                "card": 1
+              },
+              {
+                "at": 9.73,
+                "card": 1
+              },
+              {
+                "at": 12.37,
+                "card": 2
+              }
+            ],
+            "durationSeconds": 17.22
+          },
+          "rendered": {
+            "out": "media/G1B.mp4",
+            "at": "2026-12-20T16:01:59.181713+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "five pillars",
+            "event": "card: atmosphere"
+          },
+          {
+            "at": "Cockpit driving",
+            "event": "card: cockpit driving, beside the excerpt"
+          },
+          {
+            "at": "That split",
+            "event": "card: narrative tension"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 54,
+      "estimated_duration_s": 17.22,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/GDD_context_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G1B.mp3",
+      "actual_duration_s": 17.22,
+      "render_duration_s": 17.233333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G1B.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G2A",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G2, part 1: the semester's layers by tag, and the game change of 2026-10-28 (GDD §1, §17).",
+      "narration_text": "Every assignment since Five is a layer of this one game. On October twenty-eighth the author swapped the 2D horror game of Assignments Two to Four for this one: \"I wanted to challenge myself by making a 3D first-person game.\" So the repository carries Blackridge's name, and each layer since has its own tag.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The Semester's Layers, by Tag",
+            "section": "§17 Production plan · §1 Name of the game",
+            "excerpt": "The plan was twelve weeks to 2026-12-20 (docs/ROADMAP.md). What happened, by tag: `a5` shaders,\n`a6` particles, `a7` animation, `a8` the pitch, `a9` the game AI, taught; then the story and\ncamera rework (C71 to C83) and this release, tagged `a10`. The two films are the last step.",
+            "source": "FRICTIONAL.md 2026-10-28 (line 20) · 7385eb8 · git tags a5 to a9 · README 'Starting point and credits'",
+            "status": "OBSERVED · tags a5 to a9 exist in Git · a10 is still to be tagged",
+            "visualLabel": "Each assignment as a layer of one game",
+            "layout": "flow",
+            "cards": [
+              {
+                "label": "2026-10-28 · 7385eb8",
+                "text": "The 2D horror game of Assignments 2-4 replaced by this one"
+              },
+              {
+                "label": "a5 · a6 · a7",
+                "text": "Hand-written shaders · GPU particles · animation wired to the player"
+              },
+              {
+                "label": "a8 · a9",
+                "text": "The pitch · the guards' behaviour tree, taught in teach/"
+              },
+              {
+                "label": "a10 (to be tagged)",
+                "text": "Four missions, saving, the export, 97 sounds, made props, livelier places, the play screen"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.2,
+                "card": 0
+              },
+              {
+                "at": 14.53,
+                "card": 1
+              },
+              {
+                "at": 15.2,
+                "card": 2
+              },
+              {
+                "at": 15.83,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 16.87
+          },
+          "rendered": {
+            "out": "media/G2A.mp4",
+            "at": "2026-12-20T16:03:26.181553+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "October twenty-eighth",
+            "event": "card: the game change, the author's words"
+          },
+          {
+            "at": "each layer",
+            "event": "card: a5, a6, a7"
+          },
+          {
+            "at": "has its own",
+            "event": "card: a8, a9"
+          },
+          {
+            "at": "tag.",
+            "event": "card: a10, to be tagged"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 54,
+      "estimated_duration_s": 16.87,
+      "evidence_files": [
+        "evidence/FRICTIONAL_capacities_excerpts.txt",
+        "evidence/README_start_excerpts.txt",
+        "evidence/tags.txt"
+      ],
+      "audio_file": "mp3/beat-G2A.mp3",
+      "actual_duration_s": 16.87,
+      "render_duration_s": 16.9,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G2A.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G2B",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G2, part 2: Assignments 5 and 6 still in play (GDD A14.2, A14.4).",
+      "narration_text": "Assignment Five's hand-written shaders still run: the dashboard dims when the headlights come on, and the windshield fogs. The dimming test passes at thirty, sixty and a hundred and forty-four frames a second. Assignment Six's four particle effects are all here: wiper flick, roof spill, lamp rain and exhaust, the rain refined since at the author's asks.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "Assignments 5 and 6, Still in Play",
+            "status": "TESTED · test_night_dimming 30/30 at 30, 60 and 144 fps · test_materials 92/92 · the eight particle suites pass",
+            "image": "blackridge-gdd/g2b_a5_a6_grid.png",
+            "imageLabel": "Held frames from the walkthrough's takes, same build, each labelled",
+            "source": "GDD.md A14.2, A14.4 · tags a5, a6 · logs/a10/night/suite/SUMMARY.txt · the rain refined after a6: Phase 2 (#330, #354) and C89 (1db35483)",
+            "cards": [
+              {
+                "label": "a5 shaders",
+                "text": "night dimming · foggy glass"
+              },
+              {
+                "label": "a6 particles",
+                "text": "wiper flick · roof spill"
+              },
+              {
+                "label": "a6 particles",
+                "text": "lamp rain · exhaust vapour"
+              },
+              {
+                "label": "Refined since a6",
+                "text": "rain: #330, #354, C89"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.83,
+                "card": 0
+              },
+              {
+                "at": 11.3,
+                "card": 1
+              },
+              {
+                "at": 14.57,
+                "card": 2
+              },
+              {
+                "at": 15.73,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 18.5
+          },
+          "rendered": {
+            "out": "media/G2B.mp4",
+            "at": "2026-12-20T16:06:00.982680+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "hand-written shaders",
+            "event": "the A5 cells ringed: dimming, fog"
+          },
+          {
+            "at": "four particle effects",
+            "event": "the A6 cells ringed"
+          },
+          {
+            "at": "the rain refined",
+            "event": "card: refined since a6"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/a5_dimming.png",
+          "blackridge-gdd/a5_foggy_windshield.png",
+          "blackridge-gdd/a6_wiper_flick.png",
+          "blackridge-gdd/a6_roof_spill.png",
+          "blackridge-gdd/a6_lamp_rain.png",
+          "blackridge-gdd/a6_exhaust.png"
+        ]
+      },
+      "qc": {
+        "typography_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.03,
+              0.005,
+              0.97,
+              0.125
+            ]
+          },
+          {
+            "label": "status and image label",
+            "box": [
+              0.03,
+              0.128,
+              0.97,
+              0.226
+            ]
+          },
+          {
+            "label": "cards",
+            "box": [
+              0.03,
+              0.786,
+              0.97,
+              0.895
+            ]
+          },
+          {
+            "label": "source and handle",
+            "box": [
+              0.03,
+              0.898,
+              0.97,
+              0.995
+            ]
+          }
+        ],
+        "typography_fill": "#F9F7F4",
+        "typography_reason": "Held frames of the game's own screen (HUD, F3 panels, dial, phone) are evidence, not this film's typography; every designed text block on the card is declared."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 57,
+      "estimated_duration_s": 18.5,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/effects_since_a6.txt"
+      ],
+      "audio_file": "mp3/beat-G2B.mp3",
+      "actual_duration_s": 18.5,
+      "render_duration_s": 18.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G2B.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G2C",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G2, part 3: Assignments 7 and 9 in play (GDD A14.5, S16.2).",
+      "narration_text": "Assignment Seven's clips are wired to the player: the phone ringing on the dash, Ethan climbing into the van, his shock after the hit, the rifle's reload. Assignment Nine's guards decide in three missions, and F3 shows each guard's branch, meter and sight. The teaching projects from Assignment Nine ship beside the game.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "Assignments 7 and 9, Still in Play",
+            "status": "TESTED · test_animation_* · test_reload_* · test_shock_* · the eight test_ai_* suites pass",
+            "image": "blackridge-gdd/g2c_a7_a9_grid.png",
+            "imageLabel": "Held frames from the walkthrough's takes, same build, each labelled",
+            "source": "GDD.md A14.5, S16.2 · tags a7, a9 · logs/a10/night/suite/SUMMARY.txt · teach/ (README)",
+            "cards": [
+              {
+                "label": "a7 clips",
+                "text": "the ring · getting in"
+              },
+              {
+                "label": "a7 clips",
+                "text": "the shock · M16 reload"
+              },
+              {
+                "label": "a9 guards",
+                "text": "the office escape, F3 on"
+              },
+              {
+                "label": "a9 guards",
+                "text": "the wharf fight, F3 on"
+              }
+            ],
+            "cues": [
+              {
+                "at": 2.33,
+                "card": 0
+              },
+              {
+                "at": 5.03,
+                "card": 1
+              },
+              {
+                "at": 7.67,
+                "card": 2
+              },
+              {
+                "at": 11.73,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 16.77
+          },
+          "rendered": {
+            "out": "media/G2C.mp4",
+            "at": "2026-12-20T15:56:42.765805+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "phone ringing",
+            "event": "the A7 cells ringed in turn"
+          },
+          {
+            "at": "Assignment Nine's guards",
+            "event": "the A9 cells ringed"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/a7_ring.png",
+          "blackridge-gdd/a7_enter_van.png",
+          "blackridge-gdd/a7_shock.png",
+          "blackridge-gdd/a7_reload.png",
+          "blackridge-gdd/a9_patrol_guards_f3.png",
+          "blackridge-gdd/a9_armed_men_f3.png"
+        ]
+      },
+      "qc": {
+        "typography_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.03,
+              0.005,
+              0.97,
+              0.125
+            ]
+          },
+          {
+            "label": "status and image label",
+            "box": [
+              0.03,
+              0.128,
+              0.97,
+              0.226
+            ]
+          },
+          {
+            "label": "cards",
+            "box": [
+              0.03,
+              0.786,
+              0.97,
+              0.895
+            ]
+          },
+          {
+            "label": "source and handle",
+            "box": [
+              0.03,
+              0.898,
+              0.97,
+              0.995
+            ]
+          }
+        ],
+        "typography_fill": "#F9F7F4",
+        "typography_reason": "Held frames of the game's own screen (HUD, F3 panels, dial, phone) are evidence, not this film's typography; every designed text block on the card is declared."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 53,
+      "estimated_duration_s": 16.77,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt"
+      ],
+      "audio_file": "mp3/beat-G2C.mp3",
+      "actual_duration_s": 16.77,
+      "render_duration_s": 16.8,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G2C.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G2D",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G2, part 4: the final project's own layer (GDD F4.6, F4.7, A14.7, A15.5).",
+      "narration_text": "Then the final project's own layer: four missions and an ending, checkpoint saves, the export, ninety-seven sound effects the author generated with ElevenLabs, props built from published standards, livelier places, and a play screen picked from drawn designs. Each has its tests. How it all looks and sounds is still the author's to judge.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "Assignment 10's Own Layer",
+            "status": "TESTED · test_four_missions · test_more_sounds · test_made_props · test_lively_places · looks, sound: PENDING",
+            "image": "blackridge-gdd/g2d_a10_grid.png",
+            "imageLabel": "Held frames from the walkthrough's takes, same build, each labelled",
+            "source": "GDD.md F4.6, F4.7, A14.7, A15.4-A15.5 · C84-C93 · TEST-REPORT.md author's notes ('I generated 97 sound effects')",
+            "cards": [
+              {
+                "label": "Story",
+                "text": "four missions, an ending"
+              },
+              {
+                "label": "Sound",
+                "text": "97 by the author"
+              },
+              {
+                "label": "Made for it",
+                "text": "windsock, buoy, cones"
+              },
+              {
+                "label": "Play screen",
+                "text": "dial G, N, meters strip"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.87,
+                "card": 0
+              },
+              {
+                "at": 4.77,
+                "card": 1
+              },
+              {
+                "at": 8.2,
+                "card": 2
+              },
+              {
+                "at": 11.07,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 17.83
+          },
+          "rendered": {
+            "out": "media/G2D.mp4",
+            "at": "2026-12-20T16:08:15.983471+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "four missions",
+            "event": "card: story"
+          },
+          {
+            "at": "ninety-seven",
+            "event": "card: sound"
+          },
+          {
+            "at": "props built",
+            "event": "card: made for it"
+          },
+          {
+            "at": "play screen",
+            "event": "card: play screen"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/a10_mission_title.png",
+          "blackridge-gdd/a10_dial_g.png",
+          "blackridge-gdd/a10_meters_strip.png",
+          "blackridge-gdd/a10_made_prop.png",
+          "blackridge-gdd/a10_derelict_corner.png",
+          "blackridge-gdd/a10_family_home.png"
+        ]
+      },
+      "qc": {
+        "typography_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.03,
+              0.005,
+              0.97,
+              0.125
+            ]
+          },
+          {
+            "label": "status and image label",
+            "box": [
+              0.03,
+              0.128,
+              0.97,
+              0.226
+            ]
+          },
+          {
+            "label": "cards",
+            "box": [
+              0.03,
+              0.786,
+              0.97,
+              0.895
+            ]
+          },
+          {
+            "label": "source and handle",
+            "box": [
+              0.03,
+              0.898,
+              0.97,
+              0.995
+            ]
+          }
+        ],
+        "typography_fill": "#F9F7F4",
+        "typography_reason": "Held frames of the game's own screen (HUD, F3 panels, dial, phone) are evidence, not this film's typography; every designed text block on the card is declared."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 54,
+      "estimated_duration_s": 17.83,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/TEST-REPORT_final_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G2D.mp3",
+      "actual_duration_s": 17.83,
+      "render_duration_s": 17.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G2D.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G3A",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G3, part 1: how many rows carry each status label (counted from GDD.md).",
+      "narration_text": "So how much of this design is proven? The GDD has ninety-five numbered rows. Eighty-six are tested by an automated check. One is built but unpinned, one was proposed and dropped, and seven wait only on the author. Fifteen rows in all name a judgment no test can make, like whether it's fun.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "GDD.md: 95 Numbered Rows, by Status",
+            "mode": "table",
+            "columnLabels": [
+              "Status label",
+              "Rows"
+            ],
+            "rows": [
+              {
+                "label": "tested",
+                "value": 86,
+                "at": 4.37
+              },
+              {
+                "label": "implemented",
+                "value": 1,
+                "at": 6.97
+              },
+              {
+                "label": "proposed",
+                "value": 1,
+                "at": 8.37
+              },
+              {
+                "label": "human decision only",
+                "value": 7,
+                "at": 9.63
+              }
+            ],
+            "note": "Human pending on 15 rows: 7 alone, 7 tested, 1 implemented"
+          },
+          "rendered": {
+            "out": "media/G3A.mp4",
+            "at": "2026-12-20T17:00:23.678753+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Eighty-six",
+            "event": "row: tested, 86"
+          },
+          {
+            "at": "built but unpinned",
+            "event": "row: implemented, 1"
+          },
+          {
+            "at": "proposed and dropped",
+            "event": "row: proposed, 1"
+          },
+          {
+            "at": "seven wait",
+            "event": "row: human decision only, 7"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 53,
+      "estimated_duration_s": 15.98,
+      "evidence_files": [
+        "evidence/gdd_status_counts.txt",
+        "evidence/count_status.py"
+      ],
+      "audio_file": "mp3/beat-G3A.mp3",
+      "actual_duration_s": 15.98,
+      "render_duration_s": 16.0,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G3A.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G3B",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G3, part 2: one row of each status, and the newest rows (F9.2, F10.6).",
+      "narration_text": "One of each. Tested: two of the newest, a real neutral on the gear lever and the van's health in the dial, both from December nineteenth; there are no power-ups, by design. Implemented: smooth driving in rain, running but unjudged. Proposed: a jump, left out. Pending: whether the loop is fun.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "One of Each, and the Newest Rows",
+            "section": "Status labels",
+            "excerpt": "A feature can be **tested** and still have a human decision pending, for example how it looks; the\nrow says both. IDs are stable: F for features, M for missions, S for systems, A for art and audio.",
+            "source": "GDD.md F9.2, F10.6, F13.1, F9.16, F7.7, §10 · test_neutral_gear 7/7 · test_van_health 5/5 (logs/a10/night/suite/)",
+            "status": "TESTED F9.2, F10.6 · IMPLEMENTED F13.1 · PROPOSED F9.16 · PENDING F7.7",
+            "visualLabel": "Held frame, cropped to dial G · walkthrough take wrong_cargo_t5 (beat 2.2) · scripted input",
+            "layout": "image",
+            "image": "blackridge-gdd/g3b_dial_g_crop.png",
+            "cards": [
+              {
+                "label": "Newest, tested (C88-C92)",
+                "text": "F9.2 a real neutral on Q · F10.6 the van's health in dial G"
+              },
+              {
+                "label": "The other three",
+                "text": "implemented F13.1 rain driving · proposed F9.16 jump, left out · pending F7.7 fun and fair"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.37,
+                "card": 0
+              },
+              {
+                "at": 8.13,
+                "card": 1
+              }
+            ],
+            "durationSeconds": 15.42
+          },
+          "rendered": {
+            "out": "media/G3B.mp4",
+            "at": "2026-12-20T16:10:56.023342+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Tested:",
+            "event": "card: newest, tested; the dial's N and heart"
+          },
+          {
+            "at": "Implemented:",
+            "event": "card: the other three"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g3b_dial_g_crop.png"
+        ]
+      },
+      "qc": {
+        "typography_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.03,
+              0.005,
+              0.97,
+              0.125
+            ]
+          },
+          {
+            "label": "GDD excerpt panel",
+            "box": [
+              0.03,
+              0.128,
+              0.43,
+              0.93
+            ]
+          },
+          {
+            "label": "status and image label",
+            "box": [
+              0.433,
+              0.128,
+              0.975,
+              0.277
+            ]
+          },
+          {
+            "label": "cards",
+            "box": [
+              0.433,
+              0.628,
+              0.975,
+              0.93
+            ]
+          },
+          {
+            "label": "source and handle",
+            "box": [
+              0.03,
+              0.93,
+              0.975,
+              0.995
+            ]
+          }
+        ],
+        "typography_fill": "#F9F7F4",
+        "typography_reason": "Held frames of the game's own screen (HUD, F3 panels, dial, phone) are evidence, not this film's typography; every designed text block on the card is declared."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 51,
+      "estimated_duration_s": 15.42,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/GDD_context_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G3B.mp3",
+      "actual_duration_s": 15.42,
+      "render_duration_s": 15.433333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G3B.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G4",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G4: four missions and the ending; the rework's reason (C71); the watcher unnamed on purpose.",
+      "narration_text": "The October plan had three missions. In mid-December the author called the story \"disconnected after loading the palette,\" and split the third mission in two: Dead Freight and Last Run. The ending's order is tested: the family resolution, the watcher, the cut to black, then the title. The watcher stays unnamed, on purpose.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Four Missions, One Thread Each",
+            "section": "§6 Story · §11 Levels and challenges",
+            "excerpt": "The story is the author's (`docs/GAME_STORY.md`, unchanged). The rework of 2026-12-14 to 12-15\n(C71 to C77) made it four missions, each with one engaging thread, and kept the order the design\nrequires: the hopeful family resolution, the watcher, the cut to black, then the title.",
+            "source": "docs/DESIGN_DECISIONS.md C71 (line 86) · GDD §5, §11 · test_four_missions 3/3, test_ending 6/6, test_poster_end 3/3",
+            "status": "TESTED M1-M5, F3.8, F5.7 · PENDING F6.6 final wording, M6 pacing",
+            "visualLabel": "Held frame · walkthrough take last_run_t10 (beat 4.4): the watcher · cutscene",
+            "layout": "image",
+            "image": "blackridge-gdd/g4_watcher.png",
+            "cards": [
+              {
+                "label": "Why four (C71)",
+                "text": "The story read “disconnected after loading the palette”; the third mission split in two"
+              },
+              {
+                "label": "By design",
+                "text": "The watcher is never named (F5.7); the title only after the cut to black (F3.8)"
+              }
+            ],
+            "cues": [
+              {
+                "at": 3.27,
+                "card": 0
+              },
+              {
+                "at": 9.5,
+                "card": 1
+              }
+            ],
+            "durationSeconds": 17.02
+          },
+          "rendered": {
+            "out": "media/G4.mp4",
+            "at": "2026-12-20T16:12:42.401133+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "called the story",
+            "event": "card: why four"
+          },
+          {
+            "at": "The ending's order",
+            "event": "card: by design"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g4_watcher.png"
+        ]
+      },
+      "qc": {
+        "typography_regions": [
+          {
+            "label": "title",
+            "box": [
+              0.03,
+              0.005,
+              0.97,
+              0.125
+            ]
+          },
+          {
+            "label": "GDD excerpt panel",
+            "box": [
+              0.03,
+              0.128,
+              0.43,
+              0.93
+            ]
+          },
+          {
+            "label": "status and image label",
+            "box": [
+              0.433,
+              0.128,
+              0.975,
+              0.248
+            ]
+          },
+          {
+            "label": "cards",
+            "box": [
+              0.433,
+              0.599,
+              0.975,
+              0.93
+            ]
+          },
+          {
+            "label": "source and handle",
+            "box": [
+              0.03,
+              0.93,
+              0.975,
+              0.995
+            ]
+          }
+        ],
+        "typography_fill": "#F9F7F4",
+        "typography_reason": "Held frames of the game's own screen (HUD, F3 panels, dial, phone) are evidence, not this film's typography; every designed text block on the card is declared."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 53,
+      "estimated_duration_s": 17.02,
+      "evidence_files": [
+        "evidence/DESIGN_DECISIONS_excerpts.txt",
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/GDD_context_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G4.mp3",
+      "actual_duration_s": 17.02,
+      "render_duration_s": 17.033333333333335,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G4.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G5A",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G5, part 1: the technique in the finished game and its test contract (CHANGE-BRIEF §1-§2, S16.2).",
+      "narration_text": "Now the technique in the finished game. Assignment Nine's behaviour tree, written from scratch and fed by a suspicion meter, decides for every guard. Order is priority: notice before investigate, investigate before patrol. The tests only read a guard's state, never set it, at sixty fixed frames a second, and the meter again at thirty.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Assignment 9's Technique, Now",
+            "section": "§16 Technical description: S16.2",
+            "excerpt": "| S16.2 | Assignment 9's behaviour tree written from scratch (`game/shared/ai/`) and its suspicion meter, deciding for every guard in the finished game | **tested** (`test_ai_*`, `test_guard_search_clearance`); audited (`audit_guard_search.gd`) |",
+            "source": "CHANGE-BRIEF.md §1, §2 · test_ai_stealth 9/9, test_ai_meter 8/8, test_escape 12/12 · cost: PERFORMANCE.md",
+            "status": "TESTED at 60 fixed fps, the meter also at 30 · a guard's step 0.0074 ms",
+            "visualLabel": "Held frame, cropped · take wrong_cargo_t6b: Vale's man, F3 on · scripted input",
+            "layout": "image",
+            "image": "blackridge-gdd/g5a_patrol_guard_f3.png",
+            "cards": [
+              {
+                "label": "Branches, in priority (§1)",
+                "text": "Guards: Notice, Investigate, Patrol · armed men: Attack, Alert, Chase, Patrol"
+              },
+              {
+                "label": "The test contract (§2)",
+                "text": "Read state, sight, positions, the board's seen · move Ethan by key presses"
+              }
+            ],
+            "cues": [
+              {
+                "at": 7.73,
+                "card": 0
+              },
+              {
+                "at": 12.17,
+                "card": 1
+              }
+            ],
+            "durationSeconds": 18.37
+          },
+          "rendered": {
+            "out": "media/G5A.mp4",
+            "at": "2026-12-20T16:46:25.673439+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Order is priority",
+            "event": "card: branches; the guard's panel"
+          },
+          {
+            "at": "The tests only read",
+            "event": "card: the test contract"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g5a_patrol_guard_f3.png"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 55,
+      "estimated_duration_s": 18.37,
+      "evidence_files": [
+        "evidence/CHANGE-BRIEF_excerpts.txt",
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/cost_3580266_RUN.txt"
+      ],
+      "audio_file": "mp3/beat-G5A.mp3",
+      "actual_duration_s": 18.37,
+      "render_duration_s": 18.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G5A.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G5B",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G5, part 2: the audit of a case the tests missed (A1), R8 revised, the author's play against the guards.",
+      "narration_text": "Then a case no test covered. A searching guard isn't a physics body, so nothing stopped him at a wall. Over five searches, the audit found him inside the warehouse for six hundred thirty-four ticks. Rule R8 now stops him short of solid things; its new test failed first, then passed. The author played against them; the export check is still to come.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The Audit: A Case the Tests Missed",
+            "section": "Changes since October 19: R8",
+            "excerpt": "| The patrol guards stop short of solid things when they search | Assignment 10's audit found them walking through the warehouse | R8, revised (CHANGE-BRIEF.md) |",
+            "source": "CHANGE-BRIEF.md A1, 'Revision 2026-12-18: rule R8' · logs/a10/audit/ · TEST-REPORT.md 'My own audit', 'HUMAN CHECK: play against it'",
+            "status": "TESTED · test_guard_search_clearance 3/3 · the author's play: done; on the export: PENDING",
+            "visualLabel": "Prediction, measurement, revision, test (no frame: the old walk is not in the build)",
+            "layout": "flow",
+            "cards": [
+              {
+                "label": "A1, written first (2026-12-18)",
+                "text": "What does a searching guard walk through? He is no physics body."
+              },
+              {
+                "label": "The audit (audit_guard_search.gd)",
+                "text": "5 searches; inside the warehouse for 634 ticks (10.6 s)"
+              },
+              {
+                "label": "R8 revised (604f100, d522923)",
+                "text": "He walks only as far as his body can go, stopping 0.1 m short"
+              },
+              {
+                "label": "After",
+                "text": "0 ticks inside · the new test red at 2/3, then 3/3"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.1,
+                "card": 0
+              },
+              {
+                "at": 5.13,
+                "card": 1
+              },
+              {
+                "at": 10.0,
+                "card": 2
+              },
+              {
+                "at": 13.27,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 18.37
+          },
+          "rendered": {
+            "out": "media/G5B.mp4",
+            "at": "2026-12-20T16:16:13.517161+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "a case no test covered",
+            "event": "card: A1"
+          },
+          {
+            "at": "Over five searches",
+            "event": "card: the audit, 634 ticks"
+          },
+          {
+            "at": "Rule R8",
+            "event": "card: R8 revised"
+          },
+          {
+            "at": "failed first",
+            "event": "card: after"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 63,
+      "estimated_duration_s": 18.37,
+      "evidence_files": [
+        "evidence/audit_before_fix.log",
+        "evidence/audit_after_fix.log",
+        "evidence/CHANGE-BRIEF_excerpts.txt",
+        "evidence/TEST-REPORT_final_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G5B.mp3",
+      "actual_duration_s": 18.37,
+      "render_duration_s": 18.4,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G5B.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G6",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G6: the save rules written first (b4650fd) and their tests, isolated from the real save.",
+      "narration_text": "Saving follows five rules written before any save code. Read the version first. Never overwrite a newer file. Check the whole file before anything changes. Warn, and stay playable. Write a temporary file, then rename it over the old. Tests cover round trip, missing, corrupt, newer and unwritable files; touching the real save fails a run.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Save Rules, Written Before the Code",
+            "section": "§12 Losing or restarting · S16.3",
+            "excerpt": "No permanent game over: failing an objective returns to its checkpoint with the mission's state\nrestored. The save rules were written before any save code: `docs/PHASE_BRIEF.md`, revision\n2026-11-02, approved by the author on 2026-11-03; version 2 (missions in a row) on 2026-11-04,\n`b4650fd`.",
+            "source": "CHANGE-BRIEF.md §3 · TEST-REPORT.md 'Final project: saving' · test_save_rules 29/29, test_session_reload 3/3 (logs/a10/night/suite/)",
+            "status": "TESTED · tests never touch the real save · relaunch by hand (F12.6): PENDING",
+            "visualLabel": "Held frame · take night_freight_t4 (beat 1.6): relaunched, the title offers Continue",
+            "layout": "image",
+            "image": "blackridge-gdd/g6_continue_after_relaunch.png",
+            "cards": [
+              {
+                "label": "The rules (b4650fd, before any save code)",
+                "text": "Version first · never overwrite newer · validate all · warn · temp file, rename"
+              },
+              {
+                "label": "The tests",
+                "text": "Round trip, missing, corrupt, newer, unwritable · HOME at a scratch folder"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.67,
+                "card": 0
+              },
+              {
+                "at": 12.13,
+                "card": 1
+              }
+            ],
+            "durationSeconds": 18.3
+          },
+          "rendered": {
+            "out": "media/G6.mp4",
+            "at": "2026-12-20T16:48:16.529086+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "five rules",
+            "event": "card: the rules, each lit as it is said"
+          },
+          {
+            "at": "Tests cover",
+            "event": "card: the tests"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g6_continue_after_relaunch.png"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 56,
+      "estimated_duration_s": 18.3,
+      "evidence_files": [
+        "evidence/CHANGE-BRIEF_excerpts.txt",
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/TEST-REPORT_saving_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G6.mp3",
+      "actual_duration_s": 18.3,
+      "render_duration_s": 18.3,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G6.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G7",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G7: the front door by keyboard, focus on start, named controls.",
+      "narration_text": "The front door works by keyboard alone: start, play, pause and quit, with the focus already on the first button when the title appears. Every control a player can reach carries a name a screen reader could announce, though no screen reader was tried. And the controls card names each key.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignFigure",
+          "props": {
+            "title": "The Front Door, by Keyboard",
+            "status": "TESTED · test_menus 20/20 · test_mouse_menus 5/5 · no screen reader tried (optional)",
+            "image": "blackridge-gdd/g7_front_door_pair.png",
+            "imageLabel": "Held frames · night_freight_t1: the title (beat 0.1), the controls card (1.3)",
+            "source": "GDD.md F3.1, F3.10, §20 · TEST-REPORT.md 'Menu' row · logs/a10/night/suite/SUMMARY.txt",
+            "cards": [
+              {
+                "label": "Keyboard alone",
+                "text": "start, play, pause, quit"
+              },
+              {
+                "label": "Focus",
+                "text": "set when the title shows"
+              },
+              {
+                "label": "Named",
+                "text": "18+ controls, screen reader"
+              },
+              {
+                "label": "Controls card",
+                "text": "every key named"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.03,
+                "card": 0
+              },
+              {
+                "at": 3.83,
+                "card": 1
+              },
+              {
+                "at": 8.8,
+                "card": 2
+              },
+              {
+                "at": 12.87,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 15.15
+          },
+          "rendered": {
+            "out": "media/G7.mp4",
+            "at": "2026-12-20T16:20:09.103814+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "keyboard alone",
+            "event": "card: keyboard alone"
+          },
+          {
+            "at": "the focus",
+            "event": "card: focus; the first button ringed"
+          },
+          {
+            "at": "carries a name",
+            "event": "card: named"
+          },
+          {
+            "at": "controls card",
+            "event": "card: controls card"
+          }
+        ],
+        "visual_intent": "held frames from the walkthrough's takes, labelled",
+        "evidence_media": [
+          "blackridge-gdd/g7_title_focus.png",
+          "blackridge-gdd/g7_controls_card.png"
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 51,
+      "estimated_duration_s": 15.15,
+      "evidence_files": [
+        "evidence/final_suite_SUMMARY.txt",
+        "evidence/TEST-REPORT_final_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G7.mp3",
+      "actual_duration_s": 15.15,
+      "render_duration_s": 15.166666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G7.mp4",
+        "filled_by": "remotion:GodotDesignFigure",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G8",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G8: reproduction from a fresh clone (the clean-clone check of 2026-12-20).",
+      "narration_text": "Does it rebuild from scratch on this Mac? A fresh clone imported the game and both teaching projects from nothing, and git status stayed empty: every generated file is committed. Then every documented check ran inside it: one hundred eighty-three runs, three thousand two hundred sixty-four checks, all passing, the exercises failing on the starter only by assertion.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Reproduction: A Fresh Clone",
+            "section": "§20 Definition of done",
+            "excerpt": "| A clean clone imports and passes every check, including `teach/` | **tested** (TEST-REPORT.md, the final project section) |",
+            "source": "logs/a10/night/clean_clone/ (CLEAN_CLONE.txt, suite/SUMMARY.txt), 2026-12-20 02:11-02:29 UTC",
+            "status": "TESTED · clone of develop at 50d18a33 (game code as at 318b6eb7) · the tag a10: to clone once it exists",
+            "visualLabel": "What the clone did, from nothing",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Import",
+                "text": "game/, teach/solution, teach/starter: exit 0 each · Godot 4.7.2.stable.official.ed1daf0bf"
+              },
+              {
+                "label": "git status --short after import",
+                "text": "empty: every generated file is committed"
+              },
+              {
+                "label": "Every documented check",
+                "text": "183 runs of 181 suites, 3,264 of 3,264 checks · art, names, sound loops, assets: 0 failures"
+              },
+              {
+                "label": "Assignment 9's teach/ · the main scene",
+                "text": "4 checks: pass on the solution, fail on the starter on assertions · 120 frames, exit 0"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.93,
+                "card": 0
+              },
+              {
+                "at": 5.43,
+                "card": 1
+              },
+              {
+                "at": 9.4,
+                "card": 2
+              },
+              {
+                "at": 15.63,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 19.11
+          },
+          "rendered": {
+            "out": "media/G8.mp4",
+            "at": "2026-12-20T16:21:56.167730+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "A fresh clone",
+            "event": "card: import"
+          },
+          {
+            "at": "git status",
+            "event": "card: git status"
+          },
+          {
+            "at": "every documented check",
+            "event": "card: the checks"
+          },
+          {
+            "at": "the exercises",
+            "event": "card: teach/ and the main scene"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 58,
+      "estimated_duration_s": 19.11,
+      "evidence_files": [
+        "evidence/CLEAN_CLONE.txt",
+        "evidence/clean_clone_suite_SUMMARY.txt"
+      ],
+      "audio_file": "mp3/beat-G8.mp3",
+      "actual_duration_s": 19.11,
+      "render_duration_s": 19.133333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G8.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G9A",
+      "act": "BODY",
+      "design_status": "observed",
+      "role_note": "SCRIPT G9, part 1: the export target and renderer decided first; the preset and the pack listing (P6).",
+      "narration_text": "Now the export. Phase One's brief fixed the target and renderer: macOS, Forward Plus on Metal. The switch from Compatibility came early, before the effects, and the earlier checks were rerun. The preset leaves out the tests and carries no credentials; the pack listing shows it: two thousand four hundred eighty-eight files, none of them tests.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "The Export: Decided First, Then Inspected",
+            "section": "§16 Technical description: S16.4",
+            "excerpt": "| S16.4 | The export: macOS, universal binary, ad-hoc signed, Forward+ (Metal); the preset excludes the tests and dev scenes | **tested** (`logs/a10/export`: the pack listing, the release export, its SHA-256, a headless run of the exported app) |",
+            "source": "CHANGE-BRIEF.md §4, P6 · game/export_presets.cfg · logs/a10/night/export/pack_listing.txt",
+            "status": "TESTED · decided in Phase 1's brief (f39cbf9) · renderer unchanged since C12",
+            "visualLabel": "Decided, configured, inspected",
+            "layout": "flow",
+            "cards": [
+              {
+                "label": "Phase 1's brief (f39cbf9)",
+                "text": "macOS desktop · Forward+ on Metal since 2026-10-30 (C12)"
+              },
+              {
+                "label": "The preset",
+                "text": "Excludes tests/, experiments/, previews/, the benchmark · no credentials"
+              },
+              {
+                "label": "Pack listing at 318b6eb7",
+                "text": "2,488 files · no tests or development files · no Markdown, Python, Blender"
+              },
+              {
+                "label": "P6",
+                "text": "Predicted in Phase 1; held"
+              }
+            ],
+            "cues": [
+              {
+                "at": 0.7,
+                "card": 0
+              },
+              {
+                "at": 9.93,
+                "card": 1
+              },
+              {
+                "at": 12.47,
+                "card": 2
+              },
+              {
+                "at": 15.7,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 17.32
+          },
+          "rendered": {
+            "out": "media/G9A.mp4",
+            "at": "2026-12-20T16:49:44.624587+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Phase One's brief",
+            "event": "card: the brief"
+          },
+          {
+            "at": "The preset",
+            "event": "card: the preset"
+          },
+          {
+            "at": "the pack listing",
+            "event": "card: the listing"
+          },
+          {
+            "at": "none of them tests",
+            "event": "card: P6"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 56,
+      "estimated_duration_s": 17.32,
+      "evidence_files": [
+        "evidence/CHANGE-BRIEF_excerpts.txt",
+        "evidence/export_presets.cfg",
+        "evidence/export_pack_listing_summary.txt"
+      ],
+      "audio_file": "mp3/beat-G9A.mp3",
+      "actual_duration_s": 17.32,
+      "render_duration_s": 17.333333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G9A.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G9B",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G9, part 2: the release export, its SHA-256, the exported app's run, and the claim export-ready with its one pending human check.",
+      "narration_text": "The release export used the installed 4.7.2 templates and wrote Blackridge dot zip; its fingerprint is on screen. The exported app launched and ran six hundred frames headless, with no script, shader or loading errors. So the claim is export-ready for macOS, ad-hoc signed, not notarized. What it doesn't rest on yet: the author playing that exported build.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "Export-Ready, and Its Evidence",
+            "section": "§20 Definition of done",
+            "excerpt": "| An export | **tested** (built and run headless); played by hand: **human decision pending** |",
+            "source": "TEST-REPORT.md 'Re-export after C88 to C93' and 'HUMAN CHECK: play the exported build' · logs/a10/night/export/ · CHANGE-BRIEF.md P8",
+            "status": "TESTED: built, and run headless · HUMAN CHECK, the author's play of the export: PENDING",
+            "visualLabel": "The release export at 318b6eb7, 2026-12-20 01:21 UTC",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Release export, 4.7.2 templates",
+                "text": "Blackridge.zip, 854.2 MB · universal app, ad-hoc signed, not notarized"
+              },
+              {
+                "label": "SHA-256",
+                "text": "ad9fc79d8fa58c6514cc8e4da083e076\naeef212a36834dc2fffabd655feedf72"
+              },
+              {
+                "label": "The exported app",
+                "text": "600 frames headless, scratch HOME · exit 0 · no script, shader or loading errors"
+              },
+              {
+                "label": "Claimed (CHANGE-BRIEF §4)",
+                "text": "Export-ready for macOS · the author's play of it: pending"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.27,
+                "card": 0
+              },
+              {
+                "at": 5.17,
+                "card": 1
+              },
+              {
+                "at": 6.93,
+                "card": 2
+              },
+              {
+                "at": 11.93,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 19.71
+          },
+          "rendered": {
+            "out": "media/G9B.mp4",
+            "at": "2026-12-20T17:01:52.317670+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "installed 4.7.2 templates",
+            "event": "card: the release export"
+          },
+          {
+            "at": "fingerprint",
+            "event": "card: SHA-256"
+          },
+          {
+            "at": "The exported app",
+            "event": "card: the run"
+          },
+          {
+            "at": "So the claim",
+            "event": "card: claimed, with the pending check"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 58,
+      "estimated_duration_s": 19.71,
+      "evidence_files": [
+        "evidence/export_RUN.txt",
+        "evidence/exported_app_headless_run.log",
+        "evidence/TEST-REPORT_final_excerpts.txt",
+        "evidence/CHANGE-BRIEF_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G9B.mp3",
+      "actual_duration_s": 19.71,
+      "render_duration_s": 19.733333333333334,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G9B.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G10A",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G10, part 1: the frame budget against a6 and a9 (the cost scripts).",
+      "narration_text": "The frame budget, measured headless on the CPU. A guard's own step costs zero point zero zero seven four milliseconds, as at Assignment Nine's tag, inside the budget. The particle effects still cost nothing measurable. The game itself costs more, grown from one drive to four missions. These ran on December eighteenth, before the last day's changes.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "LectureEvidenceTable",
+          "props": {
+            "title": "The Cost, Against the Tags",
+            "headers": [
+              "Headless, CPU only",
+              "At the tag",
+              "18 Dec · 3580266"
+            ],
+            "rows": [
+              [
+                "A guard's step",
+                "0.0074ms · a9",
+                "0.0074ms"
+              ],
+              [
+                "Per guard (3)",
+                "0.013-0.030ms",
+                "0.021-0.029ms"
+              ],
+              [
+                "Effects' share",
+                "Within the spread · a6",
+                "Within the spread"
+              ],
+              [
+                "Game, effects off",
+                "0.459ms · a6",
+                "1.460ms"
+              ]
+            ],
+            "note": "Budget 0.1ms per guard per frame · last taken 18 Dec",
+            "cues": [
+              0.142,
+              0.417,
+              0.494,
+              0.617
+            ],
+            "durationSeconds": 19.5
+          },
+          "rendered": {
+            "out": "media/G10A.mp4",
+            "at": "2026-12-20T17:08:25.709633+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "A guard's own step",
+            "event": "row: a guard's own step"
+          },
+          {
+            "at": "inside the budget",
+            "event": "row: per guard, against 0.1 ms"
+          },
+          {
+            "at": "particle effects",
+            "event": "row: effects"
+          },
+          {
+            "at": "The game itself",
+            "event": "row: the game"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 57,
+      "estimated_duration_s": 19.5,
+      "evidence_files": [
+        "evidence/cost_3580266_RUN.txt",
+        "evidence/cost_a9_SUMMARY.txt",
+        "evidence/PERFORMANCE_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G10A.mp3",
+      "actual_duration_s": 19.5,
+      "render_duration_s": 19.5,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G10A.mp4",
+        "filled_by": "remotion:LectureEvidenceTable",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G10B",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G10, part 2: P9 measured in the window; the cost found (C89); nearly, not as worded.",
+      "narration_text": "Prediction P9, from Phase One: a ten-minute windowed drive stays at or above forty-five frames a second. The first drives managed nine and twelve. Trials found why: each lamp's rain collider redrew the forest every frame. Taking it once, decision C89, the final build averaged sixty-seven point six on battery, with twenty-four seconds below forty-five. Nearly, not as worded.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ExecutedData",
+          "props": {
+            "title": "P9: A 10-Minute Windowed Drive at 45 FPS or More",
+            "mode": "table",
+            "columnLabels": [
+              "The drive, 1280×800 window",
+              "FPS, average"
+            ],
+            "rows": [
+              {
+                "label": "Before C89, battery",
+                "value": 9.4,
+                "at": 7.17
+              },
+              {
+                "label": "Before C89, on power",
+                "value": 12.3,
+                "at": 7.33
+              },
+              {
+                "label": "Trial: colliders once",
+                "value": 64.3,
+                "at": 8.27
+              },
+              {
+                "label": "Final build, battery",
+                "value": 67.6,
+                "at": 15.67
+              }
+            ],
+            "note": "576 of 600 s at 45+, lowest 32 · battery only"
+          },
+          "rendered": {
+            "out": "media/G10B.mp4",
+            "at": "2026-12-20T17:03:49.952788+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "nine and twelve",
+            "event": "rows: before C89, battery and power"
+          },
+          {
+            "at": "Trials found why",
+            "event": "row: the trial, 64.3 (a 60 s drive)"
+          },
+          {
+            "at": "sixty-seven point six",
+            "event": "row: the final build, 67.6"
+          },
+          {
+            "at": "Nearly, not as worded",
+            "event": "the note: 576 of 600 s"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 59,
+      "estimated_duration_s": 21.61,
+      "evidence_files": [
+        "evidence/frame_rate_before_c89_battery.txt",
+        "evidence/frame_rate_before_c89_power.txt",
+        "evidence/frame_rate_trial_colliders_once.txt",
+        "evidence/frame_rate_final_c2b4f3f1.txt",
+        "evidence/PERFORMANCE_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G10B.mp3",
+      "actual_duration_s": 21.61,
+      "render_duration_s": 21.633333333333333,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G10B.mp4",
+        "filled_by": "remotion:ExecutedData",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G11A",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G11, part 1: revisions made from evidence, and the author's look, sound and feel rounds.",
+      "narration_text": "Verification, kept honest. Three revisions came from evidence, not taste: the audit changed rule R8, the frame-rate trials changed the colliders, and Phase One's own gear check caught the new neutral letting the lever reach drive while rolling backward. Around them sit two hundred ninety-two recorded rounds on how it looks, sounds and feels.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "LectureEvidenceTable",
+          "props": {
+            "title": "Revised Because of Evidence",
+            "headers": [
+              "OBSERVED",
+              "REVISED",
+              "EVIDENCE"
+            ],
+            "rows": [
+              [
+                "GUARDS IN WALLS",
+                "R8: STOP SHORT",
+                "604f100 · d522923"
+              ],
+              [
+                "9-15 FPS",
+                "C89: COLLIDERS",
+                "1db35483"
+              ],
+              [
+                "LEVER INTO D",
+                "STOP FIRST",
+                "1305701c · db0be0ec"
+              ],
+              [
+                "292 ROUNDS",
+                "LOOK, SOUND, FEEL",
+                "FRICTIONAL.md"
+              ]
+            ],
+            "note": "Each test failed first, then passed · rounds counted by Claude Code",
+            "cues": [
+              0.228,
+              0.316,
+              0.439,
+              0.774
+            ],
+            "durationSeconds": 17.83
+          },
+          "rendered": {
+            "out": "media/G11A.mp4",
+            "at": "2026-12-20T17:14:15.371833+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "the audit changed",
+            "event": "row: R8"
+          },
+          {
+            "at": "the frame-rate trials",
+            "event": "row: C89"
+          },
+          {
+            "at": "Phase One's own gear check",
+            "event": "row: the gear rule"
+          },
+          {
+            "at": "two hundred ninety-two",
+            "event": "row: the rounds"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 54,
+      "estimated_duration_s": 17.83,
+      "evidence_files": [
+        "evidence/TEST-REPORT_final_excerpts.txt",
+        "evidence/FRICTIONAL_rounds_excerpts.txt",
+        "evidence/audit_after_fix.log"
+      ],
+      "audio_file": "mp3/beat-G11A.mp3",
+      "actual_duration_s": 17.83,
+      "render_duration_s": 17.833333333333332,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G11A.mp4",
+        "filled_by": "remotion:LectureEvidenceTable",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G11B",
+      "act": "BODY",
+      "design_status": "pending",
+      "role_note": "SCRIPT G11, part 2: honest limitations and the human checks still open (GDD §18-§19).",
+      "narration_text": "And the limits, plainly. The app is ad-hoc signed, not notarized, and has only run on this Mac. P9 was measured on battery, in the game's window, not the exported app. The playthrough bot is a script, not a playtest; no outside player has tried the game. The author has played; the exported build's notes are still to come.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "GodotDesignBoard",
+          "props": {
+            "title": "What Is Not Proven",
+            "section": "§18 Risks · §19 Open questions",
+            "excerpt": "| The exported app on another Mac | Ad-hoc signed, not notarized: macOS asks before opening it there |",
+            "source": "TEST-REPORT.md 'Additional known limitations', 'Full session' · SUBMISSION.md 'Known limitations' · GDD §19",
+            "status": "HUMAN DECISION PENDING: the export played, quit and relaunch by hand (F12.6), fun and fairness (F7.7), looks and sound (A14.8, A15.4)",
+            "visualLabel": "Each limitation as the records state it",
+            "layout": "cards",
+            "cards": [
+              {
+                "label": "Signing",
+                "text": "Ad-hoc, not notarized: macOS asks before opening it elsewhere · run only on this Mac"
+              },
+              {
+                "label": "Frame rate",
+                "text": "P9 on battery only, in the game's window, not the exported app · the GPU's share alone not measured"
+              },
+              {
+                "label": "Players",
+                "text": "No outside playtest · the bot is scripted input, not a playtest · no screen reader tried"
+              },
+              {
+                "label": "The author's checks",
+                "text": "Played (“i played and its done”, 2026-12-19) · the export's session notes: to write"
+              }
+            ],
+            "cues": [
+              {
+                "at": 1.83,
+                "card": 0
+              },
+              {
+                "at": 4.97,
+                "card": 1
+              },
+              {
+                "at": 8.83,
+                "card": 2
+              },
+              {
+                "at": 13.1,
+                "card": 3
+              }
+            ],
+            "durationSeconds": 16.75
+          },
+          "rendered": {
+            "out": "media/G11B.mp4",
+            "at": "2026-12-20T16:31:05.868380+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "ad-hoc signed",
+            "event": "card: signing"
+          },
+          {
+            "at": "P9 was measured",
+            "event": "card: frame rate"
+          },
+          {
+            "at": "playthrough bot",
+            "event": "card: players"
+          },
+          {
+            "at": "The author has played",
+            "event": "card: the author's checks"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 59,
+      "estimated_duration_s": 16.75,
+      "evidence_files": [
+        "evidence/TEST-REPORT_final_excerpts.txt",
+        "evidence/SUBMISSION_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G11B.mp3",
+      "actual_duration_s": 16.75,
+      "render_duration_s": 16.766666666666666,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G11B.mp4",
+        "filled_by": "remotion:GodotDesignBoard",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "G12",
+      "act": "BODY",
+      "design_status": "comparison",
+      "role_note": "SCRIPT G12: the pitch ledger, every Assignment 8 'will exist' item and what happened.",
+      "narration_text": "Now the pitch ledger: Assignment Eight's four promises. A macOS export measured on power and battery: changed, since the final build was measured in its window, on battery only. The author's play of Missions Two and Three: changed, the story became four missions, and that play is pending. A rerunnable test report: delivered. Voices: dropped, for subtitles.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "LectureEvidenceTable",
+          "props": {
+            "title": "What the Pitch Said Would Exist",
+            "headers": [
+              "WILL EXIST (A8)",
+              "STATUS",
+              "EVIDENCE/REASON"
+            ],
+            "rows": [
+              [
+                "MEASURED EXPORT",
+                "CHANGED",
+                "BATTERY ONLY"
+              ],
+              [
+                "AUTHOR'S PLAY",
+                "CHANGED",
+                "4 MISSIONS"
+              ],
+              [
+                "TEST REPORT",
+                "DELIVERED",
+                "ANY CLONE"
+              ],
+              [
+                "VOICES",
+                "DROPPED",
+                "SUBTITLES"
+              ]
+            ],
+            "note": "git show a8:pitch/PROJECT-BRIEF.md · TEST-REPORT.md · 1 delivered, 2 changed, 1 dropped",
+            "cues": [
+              0.157,
+              0.496,
+              0.77,
+              0.872
+            ],
+            "durationSeconds": 18.69
+          },
+          "rendered": {
+            "out": "media/G12.mp4",
+            "at": "2026-12-20T17:15:01.368198+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "A macOS export",
+            "event": "row: the export, changed"
+          },
+          {
+            "at": "The author's play",
+            "event": "row: the play, changed"
+          },
+          {
+            "at": "rerunnable test report",
+            "event": "row: the report, delivered"
+          },
+          {
+            "at": "Voices",
+            "event": "row: voices, dropped"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 57,
+      "estimated_duration_s": 18.69,
+      "evidence_files": [
+        "evidence/a8_pitch_PROJECT-BRIEF.md",
+        "evidence/TEST-REPORT_final_excerpts.txt",
+        "evidence/FRICTIONAL_rework_excerpts.txt"
+      ],
+      "audio_file": "mp3/beat-G12.mp3",
+      "actual_duration_s": 18.69,
+      "render_duration_s": 18.7,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/G12.mp4",
+        "filled_by": "remotion:LectureEvidenceTable",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "V",
+      "act": "VERDICT",
+      "role_note": "Walker Verdict: the five Supervisory Capacities, each with one moment, cited by commit or tag, in the author's words (FRICTIONAL.md); what AI did, what the author owns.",
+      "narration_text": "The verdict: five supervisory capacities, one moment each. Plausibility auditing: on December seventeenth, the author wouldn't accept a working GPS route that \"looked too pink and too wide for the road.\" Problem formulation: for Assignment Five, the author \"committed the brief before the shader implementation was committed.\" Tool orchestration: on November fourth, \"saving first, then the keyboard menu,\" then the missions. Interpretive judgment: keeping the dock worker's father and the recording, because a test \"cannot determine whether the moment creates the right emotional connection.\" Executive integration: moving to this game, and treating \"each assignment as another layer of the same game.\" Claude Code wrote most of the code. The purpose, the approvals, and whether it's worth playing stay with the author.",
+      "lead_silence_s": 0.5,
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeVerdictArtifact",
+          "props": {
+            "artifactTitle": "Verdict",
+            "artifactHeading": "Five Supervisory Capacities",
+            "lectureLayout": true,
+            "artifactLines": [
+              "Plausibility Auditing (PA) · 66290b7, 2026-12-17: “The route also looked too pink and too wide for the road.”",
+              "Problem Formulation (PF) · 2729c26, then c055037: “I wrote the shader predictions and committed the brief before the shader implementation was committed.”",
+              "Tool Orchestration (TO) · b4650fd, 2026-11-04: “saving first, then the keyboard menu, then Mission 2, Mission 3, a playtest and polish”",
+              "Interpretive Judgment (IJ) · 8cc458c: a test “cannot determine whether the moment creates the right emotional connection”",
+              "Executive Integration (EI) · 7385eb8, then tags a5 to a9: “I treated each assignment as another layer of the same game”",
+              "Claude Code wrote most of the code, tests and records, at the author's direction; the purpose, the approvals and the judgment stay the author's."
+            ],
+            "lecturePageFrames": [
+              0,
+              474,
+              878
+            ],
+            "durationSeconds": 40.57
+          },
+          "rendered": {
+            "out": "media/V.mp4",
+            "at": "2026-12-20T17:26:50.892613+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Plausibility auditing",
+            "event": "page 1: PA and PF"
+          },
+          {
+            "at": "Tool orchestration",
+            "event": "page 2: TO and IJ"
+          },
+          {
+            "at": "Executive integration",
+            "event": "page 3: EI and who did what"
+          }
+        ]
+      },
+      "qc": {
+        "sparse_by_design": true,
+        "sparse_reason": "Locked walker bookend (ClaudeVerdictArtifact)."
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 121,
+      "estimated_duration_s": 40.57,
+      "evidence_files": [
+        "evidence/FRICTIONAL_capacities_excerpts.txt",
+        "evidence/commits_and_tags.txt"
+      ],
+      "audio_file": "mp3/beat-V.mp3",
+      "actual_duration_s": 40.57,
+      "render_duration_s": 40.6,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/V.mp4",
+        "filled_by": "remotion:ClaudeVerdictArtifact",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "Y",
+      "act": "HANDOFF",
+      "role_note": "HANDOFF LAW + walker Your Turn: a bounded prompt to revise one design hypothesis and name its test, read aloud and discussed; Liam signs off.",
+      "narration_text": "Your turn. Paste this into Claude. \"Please use Walker to revise one design hypothesis in my game design document. Pick one row still marked human decision pending, rewrite it as a claim one play session could prove wrong, and name the test that would settle it: who plays, what we measure, and what result would change the design. Change nothing else.\" It turns a hope into a claim a player can disprove. Judge the answer on one thing: could that test actually fail? This is Liam, in for Bear.",
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeComposerAsk",
+          "props": {
+            "command": "Please use Walker to revise one design hypothesis in my game design document. Pick one row still marked human decision pending, rewrite it as a claim one play session could prove wrong, and name the test that would settle it: who plays, what we measure, and what result would change the design. Change nothing else.",
+            "topic": "YOUR TURN · BLACKRIDGE",
+            "segment": "Why Blackridge Is Made This Way",
+            "greeting": "Your turn.",
+            "runningText": "paste this into Claude…",
+            "folderLabel": "@NikBearBrown",
+            "durationSeconds": 27.07
+          },
+          "rendered": {
+            "out": "media/Y.mp4",
+            "at": "2026-12-20T16:38:07.778483+00:00"
+          }
+        },
+        "show": [
+          {
+            "at": "Your turn",
+            "event": "the composer types the viewer's prompt"
+          },
+          {
+            "at": "Judge the answer",
+            "event": "the prompt held, typed in full"
+          }
+        ]
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 89,
+      "estimated_duration_s": 27.07,
+      "evidence_files": [],
+      "audio_file": "mp3/beat-Y.mp3",
+      "actual_duration_s": 27.07,
+      "render_duration_s": 27.1,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/Y.mp4",
+        "filled_by": "remotion:ClaudeComposerAsk",
+        "at": "2026-12-20T12:30:56"
+      }
+    },
+    {
+      "beat_id": "O",
+      "act": "OUTRO",
+      "kind": "outro_voice",
+      "role_note": "OUTRO-LOCK: exact title, hardcoded handle, slug-seeded mascot, spoken title + handle, 1.0 s silent tail.",
+      "narration_text": "Why Blackridge Is Made This Way. At Nik Bear Brown.",
+      "tail_silence_s": 1.0,
+      "shot": {
+        "type": "GRAPHIC",
+        "remotion": {
+          "pattern": "ClaudeTitleOutro",
+          "props": {
+            "title": "Why Blackridge Is Made This Way",
+            "slug": "claude-liam-blackridge-gdd",
+            "handle": "@NikBearBrown",
+            "durationSeconds": 3.65
+          },
+          "rendered": {
+            "out": "media/O.mp4",
+            "at": "2026-12-20T16:38:37.058828+00:00"
+          }
+        },
+        "show": []
+      },
+      "voice": "am_onyx",
+      "engine": "kokoro",
+      "words": 10,
+      "estimated_duration_s": 3.65,
+      "evidence_files": [],
+      "audio_file": "mp3/beat-O.mp3",
+      "actual_duration_s": 3.65,
+      "render_duration_s": 3.6666666666666665,
+      "build": {
+        "status": "VIDEO",
+        "src": "media/O.mp4",
+        "filled_by": "remotion:ClaudeTitleOutro",
+        "at": "2026-12-20T12:30:56"
+      }
+    }
+  ]
+}
