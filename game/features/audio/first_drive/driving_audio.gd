@@ -30,8 +30,17 @@ const CAB_DOOR := Vector3(-0.95, 1.0, -0.9)
 const INSIDE_RATE := 3.0
 const OUTSIDE_ENGINE_DB := -4.0
 const ROOF_RAIN_DB := -10.0
+## The engine's revs, 0 at idle and 1 at the van's top speed in gear (the author, 2026-12-19: "yes
+## fix the engine sound"): in D or R they follow the road speed; in N the engine turns free of the
+## wheels (C92), so they follow the accelerator up to FREE_REVS and fall back to idle when it is let
+## go, whatever the van's speed. They rise at REVS_UP and fall at REVS_DOWN a second, a free engine
+## gaining faster than it runs down (Claude Code's values).
+const FREE_REVS := 0.6
+const REVS_UP := 2.5
+const REVS_DOWN := 1.0
 var vehicle: CharacterBody3D
 var _engine: AudioStreamPlayer
+var _revs := 0.0
 var _rain: AudioStreamPlayer
 var _cabin_rain: AudioStreamPlayer
 var _tires: AudioStreamPlayer
@@ -236,8 +245,10 @@ func _process(delta: float) -> void:
 	var outside_db := linear_to_db(maxf(1.0 - _inside, 0.0001))
 	_engine_level = move_toward(_engine_level, 1.0 if vehicle.engine_on else 0.0,
 		delta * ENGINE_RUN_DOWN)
-	_engine.pitch_scale = (0.78 + speed * 1.05) * lerpf(0.6, 1.0, _engine_level)
-	_engine.volume_db = -18.0 + speed * 5.0 + opening * 3.0 \
+	var revs: float = speed if int(vehicle.gear) != 0 else vehicle.throttle * FREE_REVS
+	_revs = move_toward(_revs, revs, delta * (REVS_UP if revs > _revs else REVS_DOWN))
+	_engine.pitch_scale = (0.78 + _revs * 1.05) * lerpf(0.6, 1.0, _engine_level)
+	_engine.volume_db = -18.0 + _revs * 5.0 + opening * 3.0 \
 		+ linear_to_db(maxf(_engine_level, 0.0001)) + hush + inside_db
 	_engine_outside.pitch_scale = _engine.pitch_scale
 	_engine_outside.volume_db = OUTSIDE_ENGINE_DB + linear_to_db(maxf(_engine_level, 0.0001)) \
