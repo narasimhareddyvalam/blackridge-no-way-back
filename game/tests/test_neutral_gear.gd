@@ -15,6 +15,9 @@ extends SceneTree
 ##    backing onto the bays say to press Q until R lights, no longer "Q for reverse".
 ## G6 a gear against the way the van rolls needs a stop: backing up in R, Q gives N, then R again
 ##    while it still rolls back, never D (as Q never flipped D and R while moving before N came).
+## G7 in N the engine turns free of the wheels: standing, the accelerator lifts its pitch from
+##    idle and, let go, it falls back; shifted into N at 40 km/h it falls to idle while the van
+##    rolls on, where in D it rises with the road speed.
 
 const START := 1000
 const LANE := 1.0
@@ -63,6 +66,7 @@ func _run() -> void:
 	await _check_dial()
 	_check_controls_card()
 	await _check_against_the_roll()
+	await _check_engine()
 	_finish()
 
 
@@ -193,6 +197,40 @@ func _check_against_the_roll() -> void:
 		+ "%.1f km/h (never D)") % [-backing * 3.6, first, second, -rolling * 3.6])
 
 
+func _check_engine() -> void:
+	var audio: Node = _app.get("_audio")
+	var engine := audio.get("_engine") as AudioStreamPlayer if audio != null else null
+	if engine == null:
+		_check(false, "G7: the engine's sound is there")
+		return
+	await _recover()
+	await _gear_to(0)
+	await _ticks(60)
+	var idle := engine.pitch_scale
+	Input.action_press("accelerate")
+	await _ticks(60)
+	var revved := engine.pitch_scale
+	Input.action_release("accelerate")
+	await _ticks(120)
+	var settled := engine.pitch_scale
+	await _recover()
+	await _cruise(CRUISE, 60)
+	var in_drive := engine.pitch_scale
+	await _press("change_gear")
+	await _ticks(90)
+	var coasting := engine.pitch_scale
+	var rolling: float = _van.get("speed")
+	_van.set("speed", 0.0)
+	await _ticks(20)
+	await _gear_to(1)
+	_check(revved > idle + 0.25 and absf(settled - idle) < 0.03 and in_drive > idle + 0.4
+		and absf(coasting - idle) < 0.05 and rolling > 25.0 / 3.6,
+		("G7: in N the engine's pitch %.2f at idle rises to %.2f with the accelerator and falls "
+		+ "back to %.2f; at 40 km/h in D it is %.2f, and shifted into N it falls to %.2f while "
+		+ "the van rolls on at %.1f km/h") % [idle, revved, settled, in_drive, coasting,
+		rolling * 3.6])
+
+
 ## Standing at the start in `gear`, how far the van goes in 2 s, the accelerator held or not.
 func _stand(gear: int, pushed: bool) -> float:
 	await _recover()
@@ -235,6 +273,7 @@ func _cruise(speed: float, ticks: int) -> RefCounted:
 		_van.set("speed", speed)
 		keeper.call("steer", _van, LANE)
 		await physics_frame
+	keeper.call("release")
 	return keeper
 
 
