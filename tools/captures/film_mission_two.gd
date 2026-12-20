@@ -571,11 +571,11 @@ func _turn_until(facing: Vector3, left: bool, pedal: float) -> void:
 	kit.release()
 
 
-## Into gear `want` (1 forward, -1 reverse) by Q, stopped.
+## Into gear `want` (1 forward, -1 reverse) by Q, a notch a press, stopped.
 func _gear(want: int) -> void:
 	await kit.stop()
-	if signi(int(van.get("gear"))) != want:
-		await kit.press("change_gear")
+	if int(van.get("gear")) != want:
+		await kit.gear_to(want)
 		await kit.seconds(0.3)
 
 

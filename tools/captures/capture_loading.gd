@@ -191,8 +191,7 @@ func _the_doors_by_hand() -> void:
 
 ## Back onto bay 9 by the keys, gently between its guides to the bumpers; out, the wheel chocked.
 func _onto_bay_nine() -> void:
-	if int(_van.get("gear")) > 0:
-		await _key(KEY_Q)
+	await _gear_to(-1)
 	var time := 0.0
 	var still := 0.0
 	var shot := false
@@ -574,8 +573,7 @@ func _pull(metres: float, shots: Array) -> void:
 
 
 func _pull_van(gap: float) -> void:
-	if int(_van.get("gear")) < 0:
-		await _key(KEY_Q)
+	await _gear_to(1)
 	var time := 0.0
 	Input.action_press("accelerate", 0.5)
 	while _gap() < gap - 0.45 and time < 8.0:
@@ -619,6 +617,14 @@ func _press(action: String, down: bool) -> void:
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

@@ -76,10 +76,10 @@ func _run() -> void:
 	await _press("headlights")
 	_camera.fov = ZOOMS["zoom_map"][1]
 	await _look(ZOOMS["zoom_map"][0])
-	await _press("change_gear")
+	await _gear_to(-1)
 	await _seconds(1.0)
 	await _save("zoom_map_reverse")
-	await _press("change_gear")
+	await _gear_to(1)
 	_camera.fov = wide
 	await _look(Vector2.ZERO)
 	_hold("accelerate", true)
@@ -116,6 +116,14 @@ func _hold(action: String, pressed: bool) -> void:
 	event.action = action
 	event.pressed = pressed
 	Input.parse_input_event(event)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _press("change_gear")
 
 
 func _press(action: String) -> void:
