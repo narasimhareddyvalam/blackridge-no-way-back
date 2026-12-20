@@ -11,7 +11,8 @@ extends SceneTree
 ## G4 the dial reads the lever: R, N and D side by side under KM/H, centred on the dial and above
 ##    the heart, the one in use lit (D amber, N white, R red) and the others dark grey; the
 ##    corner's reading ends in the letter.
-## G5 the controls card names the lever's three places on Q.
+## G5 the controls card names the lever's three places on Q, and Mission 2's two instructions for
+##    backing onto the bays say to press Q until R lights, no longer "Q for reverse".
 ## G6 a gear against the way the van rolls needs a stop: backing up in R, Q gives N, then R again
 ##    while it still rolls back, never D (as Q never flipped D and R while moving before N came).
 
@@ -159,8 +160,14 @@ func _check_controls_card() -> void:
 		if row[0] == "Q":
 			said = row[1]
 	var words := said.replace(",", " ").replace(":", " ").split(" ", false)
-	_check("D" in words and "N" in words and "R" in words,
-		"G5: the controls card names the lever's places on Q (\"%s\")" % said)
+	var cargo := FileAccess.get_file_as_string(
+		"res://features/missions/the_wrong_cargo/the_wrong_cargo.gd")
+	var told := cargo.count("Q until R lights")
+	_check("D" in words and "N" in words and "R" in words and told == 2
+		and not cargo.contains("Q for reverse"),
+		("G5: the controls card names the lever's places on Q (\"%s\"); Mission 2's bay "
+		+ "instructions say \"Q until R lights\" %d times of 2, \"Q for reverse\" %s")
+		% [said, told, "still there" if cargo.contains("Q for reverse") else "gone"])
 
 
 func _check_against_the_roll() -> void:
