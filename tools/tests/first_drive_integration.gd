@@ -17,6 +17,14 @@ func check(condition: bool, label: String) -> void:
 		failures += 1
 
 
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func shift_to(gear: int) -> void:
+	for press in range(3):
+		if van.get("gear") == gear:
+			return
+		await tap("change_gear")
+
+
 func tap(action: String) -> void:
 	var event := InputEventAction.new()
 	event.action = action
@@ -78,7 +86,7 @@ func _run() -> void:
 	await create_timer(2.1).timeout
 	check(van.get("left_window") < 0.01, "Driver window fully closes")
 	check(audio.get("_rain").volume_db < -22, "Closed window muffles exterior rain audio")
-	await tap("change_gear")
+	await shift_to(-1)
 	check(van.get("gear") == -1 and presentation.get("reverse_screen").visible,
 		"Reverse selects live reversing display")
 	Input.action_press("accelerate")
@@ -86,12 +94,15 @@ func _run() -> void:
 	Input.action_release("accelerate")
 	check(van.get("speed") < -1, "Reverse throttle drives backward")
 	await tap("change_gear")
-	check(van.get("gear") == -1, "Gear change blocked while moving")
+	var moving_first: int = van.get("gear")
+	await tap("change_gear")
+	check(moving_first == 0 and van.get("gear") == -1,
+		"Gear change blocked while moving: the lever goes to N and back to R, never D")
 	Input.action_press("brake")
 	await create_timer(0.5).timeout
 	Input.action_release("brake")
 	check(absf(van.get("speed")) < 0.05, "Service brake stops reverse motion")
-	await tap("change_gear")
+	await shift_to(1)
 	check(van.get("gear") == 1 and not presentation.get("reverse_screen").visible,
 		"Forward restores navigation display")
 	var start := van.global_position
