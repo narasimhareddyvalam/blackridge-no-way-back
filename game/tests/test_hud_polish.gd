@@ -8,8 +8,9 @@ extends SceneTree
 ##    rounded panel in the screen's upper left whose keys ("[ESC]") are caps reading ESC and the
 ##    rest plain words; nothing written in the lower right corner; with no help it fades away.
 ## P3 armed, the rifle's card at the upper right (his gun is an M16 since C68): a rifle's long
-##    shape, at least 2.5 times as wide as it is tall, beside its rounds ("9 / 24"); his health a bar
-##    along the foot of the map.
+##    shape, at least 2.5 times as wide as it is tall, beside its rounds ("9 / 24") and its name,
+##    M16, never PISTOL; his health a bar along the foot of the map; the controls card's aim and
+##    reload lines name the M16 too (the author, 2026-12-19: "yes change it to M16").
 ## P4 the van's dial (C90) shows its heart beside the van's per cent, never over it (the author,
 ##    2026-12-19, of the dial in the game: "the heart isnt in place correctly"): at 100%, 64% and
 ##    5% the heart ends before the number begins, close by, the two on one line and centred together
@@ -138,6 +139,17 @@ func _check_weapon() -> void:
 	var drawn := shape != null and shape.is_visible_in_tree() and shape.size.x > 30.0 \
 		and shape.size.x >= 2.5 * shape.size.y
 	var rounds := String(_hud.call("ammo_text"))
+	var words: Array[String] = []
+	if card != null:
+		for label: Label in card.find_children("*", "Label", true, false):
+			words.append(label.text)
+	var menu := load("res://features/ui/menus/front_menu.gd") as Script
+	var told: Array[String] = []
+	for row: Array in menu.get_script_constant_map().get("CONTROLS", []):
+		if String(row[1]).begins_with("Aim") or String(row[1]).begins_with("Reload"):
+			told.append(String(row[1]))
+	var named := "M16" in words and not "PISTOL" in words \
+		and told == ["Aim, with the M16", "Reload, with the M16"]
 	var map: Control = _hud.get("mission_map")
 	var map_rect: Rect2 = map.call("map_rect")
 	var health := _hud.find_child("HealthBar", true, false) as Control
@@ -148,10 +160,11 @@ func _check_weapon() -> void:
 	_hud.call("hide_combat")
 	await _frames(2)
 	var hidden := card == null or not card.is_visible_in_tree()
-	_check(shown and corner and drawn and rounds == "9 / 24" and under and hidden, ("P3: armed, "
-		+ "the rifle's card %s at the upper right %s (%s), its long shape drawn %s beside \"%s\"; health "
-		+ "along the map's foot %s; put away, the card goes %s") % [shown, corner, rect, drawn,
-		rounds, under, hidden])
+	_check(shown and corner and drawn and rounds == "9 / 24" and named and under and hidden,
+		("P3: armed, the rifle's card %s at the upper right %s (%s), its long shape drawn %s beside "
+		+ "\"%s\" and its words %s; the controls card's %s; health along the map's foot %s; put "
+		+ "away, the card goes %s") % [shown, corner, rect, drawn, rounds, words, told, under,
+		hidden])
 
 
 func _check_dial_heart() -> void:
