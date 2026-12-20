@@ -148,7 +148,7 @@ at `318b6eb7` after C88 to C93; the earlier exports are in `logs/a10/export/`,
   `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`;
 - the exported app ran its main scene headless for 600 frames, exit 0, no error lines.
 
-The author's play of the exported build is the human check still to record. Because the app is
+The author played the exported build and approved it (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want"). Because the app is
 not notarized, macOS on another Mac asks before opening it (right-click → Open).
 
 ```sh
@@ -411,10 +411,10 @@ Results are in the Assignment 7 section of [TEST-REPORT.md](TEST-REPORT.md), and
 [SOURCES.md](SOURCES.md).
 
 **Known limitations:**
-- Step 7's r1 is Claude Code's decision while the author was away (#406). The author's verdict
-  on it, and the observation-driven revision, are open.
-- The author's human checks are open: the ring's seam over five wraps, the motion reading in play,
-  and the ring against the dash at night.
+- Step 7's r1 is Claude Code's decision while the author was away (#406); the author later checked
+  it in play with the rest of the game and approved it (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").
+- The author's human checks (the ring's seam over five wraps, the motion reading in play, the ring
+  against the dash at night) were done in the author's own play and approved (2026-12-20).
 - Every strip is a fixture capture: the van placed, the run sheet treated as signed, Mission 3 at a
   saved stage.
 - The door moves one frame (1/30 s) behind Ethan's hand.

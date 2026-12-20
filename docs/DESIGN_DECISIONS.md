@@ -139,7 +139,7 @@ intended player behavior.
 
 | Decision | Current state | Evidence needed |
 | --- | --- | --- |
-| Vehicle controller | A `CharacterBody3D` arcade controller is prototyped. The approved steering and measured-speed fixes pass regression checks; author playtest acceptance is pending. | Predictable keyboard handling, reliable collisions, safe entry/exit, and recovery on the M1. See `VALIDATION.md`; do not treat this candidate as validated. |
+| Vehicle controller | A `CharacterBody3D` arcade controller is prototyped. The approved steering and measured-speed fixes pass regression checks; author playtest acceptance followed in the author's play (approved 2026-12-20). | Predictable keyboard handling, reliable collisions, safe entry/exit, and recovery on the M1. See `VALIDATION.md`; do not treat this candidate as validated. |
 | Weapon implementation | Hitscan or a simple projectile remains undecided. | The smallest reliable implementation of the design's handgun and guard encounter. |
 | Renderer and content budgets | Forward+ chosen on 2026-10-30 (C12); the switch happens in Phase 1 of `ROADMAP.md`. No sustained budget measured yet. The 2026-10-19 depot benchmark capture runs gave 47–60 FPS at 1280×800. | Representative M4 frame-time and memory measurements at 1280×800 after each phase. The brief's starting target is 60 FPS, never below 45 after a 10-minute drive. |
 | Final world dimensions | The design's terrain, core, and road dimensions are planning targets. | Required mission routes, measured performance, and available production time. |

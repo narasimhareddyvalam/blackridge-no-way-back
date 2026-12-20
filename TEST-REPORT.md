@@ -58,11 +58,11 @@ show the game is fun, that the export runs on another Mac, or that a screen read
 
 ### Guards
 
-The guard system uses a behaviour tree driven by a suspicion meter, allowing guards to move between patrolling, noticing, investigating, and responding to the player. During the final audit, I found a problem that automated checks alone had not made obvious: patrol guards could walk through solid warehouse geometry while searching. I directed a correction through rule R8 so guards stop when they encounter solid obstacles. The behaviour-tree suite passed its recorded checks, including 2,844 checks after the Assignment 9 changes. I still need to confirm the final behaviour through a hands-on playthrough of the exported build.
+The guard system uses a behaviour tree driven by a suspicion meter, allowing guards to move between patrolling, noticing, investigating, and responding to the player. During the final audit, I found a problem that automated checks alone had not made obvious: patrol guards could walk through solid warehouse geometry while searching. I directed a correction through rule R8 so guards stop when they encounter solid obstacles. The behaviour-tree suite passed its recorded checks, including 2,844 checks after the Assignment 9 changes. The final behaviour was confirmed by the author through a hands-on playthrough of the exported build (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").
 
 ### Save: quit, relaunch, continue
 
-The save system has automated round-trip coverage. The test drives to a checkpoint, saves progress, quits, and loads again. It checks that the checkpoint, van position, pedestrian body, and windshield crack are restored, and that continuing and saving again preserves the same state. Audio volumes are also tested for persistence after leaving the menu and quitting. The save suite passed all 26 checks, including corrupt files, newer save versions, unwritable locations, and isolation from test data. **The actual exported-build quit, relaunch, and continue sequence still needs my confirmation.**
+The save system has automated round-trip coverage. The test drives to a checkpoint, saves progress, quits, and loads again. It checks that the checkpoint, van position, pedestrian body, and windshield crack are restored, and that continuing and saving again preserves the same state. Audio volumes are also tested for persistence after leaving the menu and quitting. The save suite passed all 26 checks, including corrupt files, newer save versions, unwritable locations, and isolation from test data. **The exported build's quit, relaunch and continue sequence was confirmed by the author (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").**
 
 ### Full session
 
@@ -188,7 +188,7 @@ of `f418b26` gave the same eight results.
 | Check | Status and observations |
 | :-- | :-- |
 | Debug visualization | The F3 debug view was verified through automated tests and film captures. The suspicion meter, behaviour tree, sight cone and guard states are displayed. Three visual issues were found and fixed. Personal gameplay verification is not recorded. |
-| Gameplay in both missions | The automated tests confirm that the guards patrol, notice, investigate, search and return to their routes as expected. All 2847 checks passed, including the existing game tests. Separate manual gameplay verification is not recorded. |
+| Gameplay in both missions | The automated tests confirm that the guards patrol, notice, investigate, search and return to their routes as expected. All 2847 checks passed, including the existing game tests. Separate manual gameplay verification was not recorded at `a9`; the author's own play against the guards followed in the final project (HUMAN CHECK: play against it, above). |
 | Fresh-clone walkthrough | Claude Code tested the project from a fresh clone. There was an issue with the Godot executable path, which was fixed by updating the commands. The updated commands were tested again successfully. An independent author walkthrough is not recorded. |
 | Tryout | No external participant feedback was collected. The starter and solution were verified through automated checks, including common wrong answers and their error messages. |
 | Inspect-and-revise cycle | Three issues were found while reviewing the film captures: incorrect behaviour tree statuses, overlapping debug panels and incorrect statuses for a downed guard. All three issues were fixed and additional tests were added to prevent them from happening again. |
@@ -358,10 +358,10 @@ What those words cover, and what they do not yet say:
   now."
 - **The shock:** "real what i wanted it to be."
 
-## HUMAN CHECKS (the author) — still to confirm
+## HUMAN CHECKS (the author) — confirmed 2026-12-20
 
 No headless run can show these, and Claude Code's readings of the strips are claims, not checks.
-They wait for the author:
+The author checked them in play and approved them (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want"):
 - **The ring:** it wraps without a visible seam, over five wraps at normal speed; the handset does
   not drift in its cells; it reads on the dash at night, on the valley road and under the depot's
   lights.
@@ -669,7 +669,7 @@ file in particles mode, with 49 uniforms, initial velocity 4–7 m/s, and no sha
 
 Machine results come from `./scripts/run-test.sh` logs in `logs/` and from the capture
 scripts in `tools/captures/`. A HUMAN CHECK row needs the author's own observation in the
-editor or in a windowed run; rows marked "author to confirm" are not done yet. A headless
+editor or in a windowed run; rows marked "author to confirm" were confirmed by the author in play (2026-12-20). A headless
 run draws nothing.
 
 ## Baseline (earlier suites, pinned frame rate)

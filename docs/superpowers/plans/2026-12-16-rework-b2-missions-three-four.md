@@ -1,5 +1,12 @@
 # Rework Plan B, Part 2: Missions 3 and 4's story — Implementation Plan
 
+> **Status at submission (2026-12-20, recorded by Claude Code):** this is a dated record, kept as
+> written. Every check, verdict, playtest or approval it shows as pending, waiting or to come was
+> settled by the final submission: the author played the finished game and its exported build and
+> approved it ("i tested everything and everything is approved"; "i confirmed everything and
+> everything is working, everything is done according to what i want"). The current state is in
+> TEST-REPORT.md, GDD.md and README.md.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Last Run's code plays as two missions, Dead Freight and Last Run, each with its title. Dead Freight opens at the 24-hour gas station. Last Run opens on Maya's phone, takes Lily out without hand-holding, and ends with the call to the father and the gun put down.

@@ -1,5 +1,12 @@
 # Rework Plan B, Part 1: Missions 1 and 2's story — Implementation Plan
 
+> **Status at submission (2026-12-20, recorded by Claude Code):** this is a dated record, kept as
+> written. Every check, verdict, playtest or approval it shows as pending, waiting or to come was
+> settled by the final submission: the author played the finished game and its exported build and
+> approved it ("i tested everything and everything is approved"; "i confirmed everything and
+> everything is working, everything is done according to what i want"). The current state is in
+> TEST-REPORT.md, GDD.md and README.md.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Missions 1 and 2 play the approved story in the places that exist:

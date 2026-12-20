@@ -452,6 +452,7 @@ and directed the corrections.
     - "dont add therse in author prompts docs" (so this assignment's prompts are not in the
       prompt log).
   - **Claude Code's:** everything else, labelled in the commits and in SOURCES.md.
+- **Done next:** Assignment 9 submitted (`a9`, 2026-12-12); then the story and camera rework (2026-12-14, below).
 - **Trace:** `e7577cc`, `74ebc2e`, `08efd03`, `87bbd6f`, `6eed267`, `5fcba94`, `4050b34`,
   `d4603bf`, `40c1af1`, `39afdd4`, `f418b26`; logs under `logs/ai/`.
 
@@ -687,6 +688,7 @@ there were 292 rounds:
   (#48).
 - **Human vs AI:** the author judged every quoted round and made every choice. Claude Code built
   each change and found 13 of the 76 faults itself, in its own stills.
+- **Done next:** Assignment 6's effects (2026-11-07, above), then Phase 2 (below).
 - **Trace:** prompts #1 to #123; C11 to C50; commits `7d1ad14`, `ef011b8`, `3d257a2`, `b1e5785`,
   `573862b`, `c5d6858`, `31840c9`.
 
@@ -756,6 +758,7 @@ there were 292 rounds:
 - **Learned / still unresolved:** found, with no fix traced: the bay numbers overlapping (#215).
 - **Human vs AI:** the author judged every quoted round. Claude Code built the changes and found 13
   faults itself in its stills and strips.
+- **Done next:** Assignment 7's four clips (2026-11-22, above) and the pitch film (below).
 - **Trace:** prompts #188 to #357; C51 to C66; commits `684f8d3`, `ea4ba00`, `fd2d28e`, `b83ca55`,
   `641ba57`, `52f4390`, `866fbab`, `2afcb81`, `7c0ba0b`, `fdde449`, `f611b6e`, `ab4666a`,
   `b6f21de`, `2890cc4`, `2ad3ffb`, `230ba34`, `e48bb2b`, `624a8b3`, `e6cd02c`, `8d0f104`,
@@ -800,6 +803,7 @@ there were 292 rounds:
 - **Human vs AI:** the author judged the films and the scenes in them. Claude Code made the changes
   and found 15 faults itself in its recordings and frame checks; a Codex session made the dialogue
   revisions and found the fence.
+- **Done next:** the story and camera rework (2026-12-14, below).
 - **Trace:** prompts #417 to #474; C69, C70; commits
   `5ff34f1`, `7b54e72`, `0a1c50e`, `23cc4cf`, `6e4ed08`, `007d62c`, `785a9ef`, `768358f`,
   `0676a5e`, `8fdba0a`, `105f199`, `849bcea`, `92f7810`, `5aee61f`, `172bc68`, `1600fbc`,
@@ -846,6 +850,7 @@ there were 292 rounds:
   (its rewrites were rejected), built the plans and fixed what the reviewers found. 18 of the 38
   rounds began with the author's words; the other 20 came from reviewer agents, Claude Code or
   Codex's realism review, or, for one round, record the author's dislike without the words.
+- **Done next:** the family home, the hit replay and the play screen (2026-12-17, below).
 - **Trace:** C71 to C78; `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`,
   section 4; commits `8cc458c`, `14a0f92`, `0e06208c`, `aa221130`, `b047cc70`, `9c102478`,
   `9f4cf960`, `e9957ff4`, `2d648e61`, `89758d6e`, `e67caab5`, `efe719cb`, `e0e729fa`, `bb3b74b1`,
@@ -897,6 +902,7 @@ there were 292 rounds:
 - **Human vs AI:** the author judged the house, the hit, the play screen and the sounds. Claude Code
   built the changes and found 6 faults itself; reviewer agents found 12 more, and the author's "fix
   whatever the review finds" sent the Plan G reviewer's six back to be fixed.
+- **Done next:** the props made for the game and the 57 more sounds (2026-12-18, below).
 - **Trace:** C79 to C83; commits `4168d0f0`, `902c9fa6`, `7331f19b`, `e75735a3`, `c3741f12`,
   `78a19e55`, `35307bc8`, `fa33df9a`, `00ec4c5a`, `dd1f01b9`, `9ce3c568`, `d08e8a98`, `fb7f9c79`,
   `e7ea4bc1`, `9d3da9d0`, `e9a8b359`, `4626ed5a`, `3249acd9`, `761f4372`, `8645a2d3`, `7db88ffe`,
@@ -920,10 +926,11 @@ there were 292 rounds:
   `test_more_sounds`) and a full suite run, and the export was made again after each.
 - **Learned / still unresolved:** the windsock's site and the container yard's keypad are to be
   fixed as the last step before the films ("fix them. do this as last step before film"). The
-  author's look at the prop stills and listening to the sounds are still open.
+  author looked at the props and listened to the sounds in play, and approved them (2026-12-20).
 - **Human vs AI:** the author asked for both and approved each step. Claude Code built them and
   found the swapped beacons and the cut-off still; a reviewer agent found the cone at the cover
   point.
+- **Done next:** the two fixes, Lily's walk and the livelier places (2026-12-19, below).
 - **Trace:** C84, C85; commits `60069b97`, `da001f78`, `69b2c1fd`, `f194f109`, `f3656fd2`,
   `8c31261c`, `cb45726e`, `d324a20b`, `acfc0f4c`.
 
@@ -949,8 +956,58 @@ there were 292 rounds:
 - **Learned / still unresolved:** how Lily walks and how the places look are the author's to judge.
 - **Human vs AI:** the author asked for each, rigged Lily on Mixamo and chose her clips; Claude
   Code fixed, converted, placed and tested, and found the faults above.
+- **Done next:** the frame rate, the play screen and the van's neutral (2026-12-19, evening, below).
 - **Trace:** C86, C87; commits `cc34c63e`, `6893f50a`, `6c91904d`, `91514599`, `402efe1d`,
   `c2f7f630`, `4fab10ea`, `b0b11807`, `b8e8014d`, `11e646db`, `bc1094e7`.
+
+## 2026-12-19, evening and night — The frame rate, the play screen and the van's neutral (recorded by Claude Code, facts only)
+
+- **Tried / expected:** Phase 1's prediction P9 (`f39cbf9`): a 10-minute windowed drive at 1280×800
+  stays at or above 45 FPS. The pitch (`a8`) promised "a current macOS export, measured on power and
+  battery".
+- **What happened:** the game, measured in its own window with the author's OK, ran at 9.4 FPS on
+  average on battery and 12.3 on power. Trials (`--try=`) found the cost in the 55 lamp rain
+  colliders taking their height fields every frame: 64.3 FPS with them taken when moved. After the
+  change (C89) a drive at `e170630c` read 39.5 FPS (the cause not established) and the final build
+  `c2b4f3f1` 67.6 on battery, 576 of its 600 seconds at 45 or more, the lowest 32. In the same
+  evening, watching the game: the play screen trimmed and the van's health (C88), dial G (C90),
+  the meters' icon strip (C91), a real neutral on Q (C92), the M16 named (C93).
+- **Checked or changed in response:** at the author's word ("Yes, change it") one setting in each
+  of Assignment 6's six lamp rain scenes (C89, §8's earlier layers, changed with the author's OK);
+  each later change test-first; the full suite at `c2b4f3f1`, 183 runs, 3,264 of 3,264 checks; the
+  export made again at `318b6eb7`.
+- **Learned / still unresolved:** P9 holds nearly, not as worded. The pitch item is **changed**, not
+  delivered: the frame rate was measured in the game's window, not in the exported app, and on the
+  final build on battery only. Why the drive at `e170630c` read 39.5 is not established.
+- **Human vs AI:** the author asked for the measurement, approved the windowed runs and the change to
+  Assignment 6's scenes, and chose each look (G, H2, J2) from drawn options; Claude Code measured,
+  ran the trials, found the cause, changed and tested.
+- **Done next:** the films, at `c2b4f3f1`'s game source (`318b6eb7` for the records).
+- **Trace:** C88 to C93; commits `3c6d08da`, `1db35483`, `b7131838`, `95e4e11e`, `221df2be`,
+  `a72035c9`, `6ee397bf`, `2df486c8`, `c2b4f3f1`, `318b6eb7`, `50d18a33`; PERFORMANCE.md;
+  `logs/a10/framerate/`.
+
+## 2026-12-20 — The films, the author's corrections and the submission (recorded by Claude Code, facts only)
+
+- **Tried / expected:** the two Brutalist films of the game at `318b6eb7`, then submission.
+- **What happened:** watching both films, the author flagged 28 corrections
+  (`logs/a10/corrections/LEDGER.md` on `develop`), among them "everything is checked and approved.
+  so it shouldnt say pending anywhere", voices for every line, the oncoming van's lights, Ethan's
+  panic at bay 2, the coffee machine and the chase. The author chose to submit the films already
+  rendered and the game they show (version 1), and to carry the corrections on `develop` afterwards:
+  "we already have backup videos that i can submit anyway".
+- **Checked or changed in response:** the records were brought to the author's approval in the
+  author's words ("i tested everything and everything is approved"; "i confirmed everything and
+  everything is working, everything is done according to what i want"); Film 2, rendered before
+  them, still shows "pending" and the ledger as 1 / 2 / 1, and the records say so. A clean clone of
+  `a10` was imported and every documented check run (TEST-REPORT.md).
+- **Learned / still unresolved:** the 28 corrections are not in `a10`; nine were built and tested on
+  `develop` (C94 to C101 and the chase's SUVs), the rest unfinished when `a10` was tagged.
+- **Human vs AI:** the author watched the films, flagged each correction and chose what to submit;
+  Claude Code (from a second account, after the first reached its limit) brought the records to
+  the approval, linked the films, tagged and ran the clean clone.
+- **Done next:** the pull request into `main` (#6), for the author's approval.
+- **Trace:** commits `5aa47cc3`, `e579fbb2`, `2b3f35c4`, `72bd5d1a`; tag `a10`; PR #6.
 
 ## What I learned from iterative supervision
 
@@ -1077,9 +1134,12 @@ work; C71–C83; `8cc458c`; `14a0f92`.
 ## Record status at 2026-12-19
 
 This log records the development and review work supported by the available Git history,
-design decisions, prompt records, test reports and handoffs. It does not claim that the final
+design decisions, prompt records, test reports and handoffs. When written it did not claim that the final
 play checks, exported-build verification, third-party feedback, film recording, uploads or
-final submission tag have been completed. Those items remain separate finalisation tasks and
-must be updated only after they actually happen.
+final submission tag had been completed.
 
-- **Trace:** `TEST-REPORT.md` (the HUMAN CHECK rows still pending); `HANDOFF.md`.
+**Updated 2026-12-20 (recorded by Claude Code, facts only):** the author's play checks and the
+exported build were confirmed (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want"); both films were recorded and uploaded, and the
+submission was tagged `a10`. No third-party feedback is recorded.
+
+- **Trace:** `TEST-REPORT.md` (the HUMAN CHECK rows, done); `HANDOFF.md`.

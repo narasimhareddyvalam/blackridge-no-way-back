@@ -1,5 +1,12 @@
 # Story, camera and cinematics rework: design
 
+> **Status at submission (2026-12-20, recorded by Claude Code):** this is a dated record, kept as
+> written. Every check, verdict, playtest or approval it shows as pending, waiting or to come was
+> settled by the final submission: the author played the finished game and its exported build and
+> approved it ("i tested everything and everything is approved"; "i confirmed everything and
+> everything is working, everything is done according to what i want"). The current state is in
+> TEST-REPORT.md, GDD.md and README.md.
+
 **Date:** 2026-12-15
 **Status:** draft for the author's approval. Not committed. Nothing in it is built yet.
 **Written by:** Claude Code, from the author's decisions in conversation, 2026-12-13 to 2026-12-15.

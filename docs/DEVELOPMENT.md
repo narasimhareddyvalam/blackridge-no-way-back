@@ -181,7 +181,7 @@ author's voice. The current validation record is [VALIDATION.md](VALIDATION.md).
 
 The author also requires playable phase gates: provide a runnable entry point and
 clear review criteria, then wait for the author's actual playtest verdict before
-expanding. [PLAYTEST.md](PLAYTEST.md) records the current phase and pending review.
+expanding. [PLAYTEST.md](PLAYTEST.md) records Phase 1's review.
 The first-drive regression command and its temporary-file effects are documented
 in [tools/README.md](../tools/README.md). Passing that suite does not accept a phase
 on the author's behalf.

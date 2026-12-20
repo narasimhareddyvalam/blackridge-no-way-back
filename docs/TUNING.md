@@ -92,7 +92,7 @@ runs them"). So on 2026-11-08 Claude Code ran the commands above for both rounds
 on for A1 and A2, A2 on the valley road, B1 at the door lamp and B2 in the reverse camera:
 22 strips, the frames the brief reads, each with its `events.txt` and the run's `godot.log`.
 Each Movie Maker run opened its own window on this Mac. The readings below are Claude Code's
-claims from these strips; the author's verdict in the running game is still to come.
+claims from these strips; the author's verdict in the running game followed: approved (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").
 
 Claude Code rendered the r1 previews in its scratch folder before writing the predictions
 below. Each preview fixes the seeds of its effect's own particles, and two renders of one build
@@ -658,7 +658,7 @@ picks it):
 - **For (3):** none proposed. One frame at 30 fps is below what the eye separates. It is
   recorded for the clocks question.
 
-**The author's observation in play:** _waiting for the author (normal speed and 0.25×)._
+**The author's observation in play:** approved in the author's own play (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").
 
 ## r1: the cut moved after the climb (Claude Code's decision, 2026-11-22)
 

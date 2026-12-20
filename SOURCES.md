@@ -21,7 +21,10 @@ follows with its text unchanged; its graded copy is at tag `a5`.
 | Python | 3.14, numpy 2.5, Pillow 12.3 | The tools in `tools/`, the checks in `tools/tests/` |
 | Frictional | `ad1df6f` (github.com/nikbearbrown/frictional) | The course's audit, run on this repository before submitting |
 | Walker's `prompts/zelda-gdd.md` | github.com/nikbearbrown/walker | The rules GDD.md follows: statuses kept apart, stable IDs |
-| Brutalist | the course's workflows, walker modifier | The two final films (to come) |
+| Brutalist | `ecb63431` (~/Desktop/brutalist.art), the course's workflows `godot-waikthrough` and `godot-gdd`, walker modifier | The two final films, `claude-liam-blackridge-walkthrough.mp4` and `claude-liam-blackridge-gdd.mp4` (README.md, "Demo films and the build"); their records in `youtube/claude-liam-blackridge-walkthrough/` and `youtube/claude-liam-blackridge-gdd/` |
+| Kokoro | `kokoro_onnx`, voice `am_onyx` (Liam), run locally | The films' narration, through Brutalist |
+| Remotion | 4.0.550 (upgraded from 4.0.535 with the author's OK, 2026-12-20) | Rendered Film 2's scenes, through Brutalist |
+| Cursor | | The editor the author wrote FRICTIONAL.md's notes, SOURCES.md's disclosure and SUBMISSION.md's summary in |
 
 ## Assets
 

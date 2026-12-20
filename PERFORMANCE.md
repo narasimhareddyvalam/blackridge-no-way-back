@@ -125,8 +125,8 @@ did, every run is within the 0.1 ms budget (the worst, 24 men, at 33% of it), an
 cost nothing the CPU can measure. The game itself costs three times what it did at `a6` headless,
 1.4 ms a frame (8% of a 60 FPS frame), because the world grew from one drive to four missions.
 Two lessons stand: a cost number needs the machine's state beside it, and the spread between
-processes is wide enough that a range, not one run, is the reading. The GPU's share still needs a
-windowed run.
+processes is wide enough that a range, not one run, is the reading. The GPU's share was then read
+in the game's window, as frame rate (2026-12-19, above).
 
 **Again with the 57 more sound effects (C85), 2026-12-18 at 20:57 UTC (`3580266`).** Per man per
 frame 0.0229, 0.0209, 0.0290 ms at 3 men and 0.0262, 0.0270, 0.0262 ms at 24; one man's own step
@@ -142,7 +142,7 @@ the commits after it change documents, tests, the HUD's weapon card and the soun
 `--fixed-fps 60`, through `scripts/run-test.sh`, by `bash logs/a10/cost/run_cost.sh`: the AI
 script in three fresh processes one after another, as at `a9`, then the particle script once, as
 at `a6` (it alternates its own three rounds). Headless, nothing is drawn, so every number is the
-CPU's share only; the GPU's share needs a windowed run, still to do.
+CPU's share only; the GPU's share was read later in the game's window, as frame rate (2026-12-19, above).
 
 **The guards (`game/tests/cost_ai.gd`, Mission 4's airfield, Last Run stage 3).** Per man per
 frame = (thinking − frozen) ÷ men. Budget: 0.1 ms per man per frame (Assignment 9's brief,
