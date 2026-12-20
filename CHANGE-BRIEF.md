@@ -188,12 +188,11 @@ P9 on the final build: nearly, not as worded (above; PERFORMANCE.md). After them
 
 Both films were made with the course's Brutalist workflows and the walker modifier from the game
 source of `318b6eb7`: the walkthrough (`claude-liam-blackridge-walkthrough.mp4`, 22:32) and the GDD
-film (`claude-liam-blackridge-gdd.mp4`, 7:50), named with their SHA-256s and OneDrive links in
+film (`claude-liam-blackridge-gdd.mp4`, 7:54, rendered again after the approval), named with their SHA-256s and OneDrive links in
 README.md and SUBMISSION.md. The author played the finished game and its exported build and
 approved them ("i tested everything and everything is approved"; "i confirmed everything and
 everything is working, everything is done according to what i want"), so the human checks are
-done and the pitch ledger reads 2 delivered, 1 changed, 1 dropped (Film 2, rendered before the
-approval, shows 1 / 2 / 1). Nothing above changes: `game/` and `teach/` at `a10` are those of
+done and the pitch ledger reads 2 delivered, 1 changed, 1 dropped, as Film 2 shows. Nothing above changes: `game/` and `teach/` at `a10` are those of
 `318b6eb7`, the commits after it change records and film notes only, and the export at
 `318b6eb7` (`Blackridge.zip`, SHA-256
 `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`) is `a10`'s. The corrections the

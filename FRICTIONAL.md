@@ -1000,8 +1000,8 @@ there were 292 rounds:
   "we already have backup videos that i can submit anyway".
 - **Checked or changed in response:** the records were brought to the author's approval in the
   author's words ("i tested everything and everything is approved"; "i confirmed everything and
-  everything is working, everything is done according to what i want"); Film 2, rendered before
-  them, still shows "pending" and the ledger as 1 / 2 / 1, and the records say so. A clean clone of
+  everything is working, everything is done according to what i want"); Film 2 was rendered
+  again after them: four missions, nothing pending, the ledger 2 / 1 / 1. A clean clone of
   `a10` was imported and every documented check run (TEST-REPORT.md).
 - **Learned / still unresolved:** the 28 corrections are not in `a10`; nine were built and tested on
   `develop` (C94 to C101 and the chase's SUVs), the rest unfinished when `a10` was tagged.

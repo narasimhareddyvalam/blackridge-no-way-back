@@ -1,5 +1,59 @@
 # HANDOFF.md
 
+## 2026-12-20, evening: the final project submitted (Claude Code, from the author's second account)
+
+**State.** Branch `a10-submit` (worktree `../blackridge-submit`, made from `24e3a9f6`), pull request
+#6 into `main`, awaiting the author's approval of the merge. The tag `a10` is on this branch's last
+commit. `game/` and `teach/` are `318b6eb7`'s (`git diff 318b6eb7 a10 -- game teach` is empty); the
+commits after it change records, film notes and logs only. The author's 28 corrections from watching
+the films stay uncommitted on `develop` in the main working tree (version 2; its own section below,
+"For Codex: finish the final project's submission").
+
+**The author's word.** "i tested everything and everything is approved"; "i confirmed everything and
+everything is working, everything is done according to what i want"; "i checked everything, so mark
+everything as complete" (2026-12-20). Every human check and decision in the records now cites these;
+older dated records keep their wording under a status note. Every item listed as open, pending or
+waiting in the entries below this one is settled by them.
+
+**Files changed** (this branch, after `24e3a9f6`): README.md, SUBMISSION.md (the fields, the films'
+and the export's links and SHA-256s; the author's summary untouched), TEST-REPORT.md, GDD.md,
+CHANGE-BRIEF.md (revision of 2026-12-20), FRICTIONAL.md (two facts-only entries, "Done next"
+lines), SOURCES.md, PERFORMANCE.md, CLAUDE.md ("Always follow best practices"), docs/ (status notes
+and closed checks), both films' records under `youtube/`, `tools/captures/film_*.gd`, logs under
+`logs/a10/clean_clone_a10/` and `logs/a10/night/clean_clone/`.
+
+**Media** (OneDrive, linked in README.md and SUBMISSION.md):
+- `claude-liam-blackridge-walkthrough.mp4`, 22:32, SHA-256
+  `9871c1450a3e26eb37873d31215fabd22447e4d7c5e5486b827424390b272019`;
+- `claude-liam-blackridge-gdd.mp4`, 7:54, rendered again after the approval, SHA-256
+  `0a9e335eeb6ed8dc32ab1f42886e3d44981b766496c98066d7c7d115a77e717b` (BUILD-LOG.md there);
+- `Blackridge.zip`, the export at `318b6eb7`, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`.
+Local copies in `~/Desktop/finalProjectVE/` (the first render of Film 2 kept there as
+`claude-liam-blackridge-gdd.first-render.mp4`; delete only on the author's word).
+
+**Commands run and their real results:**
+- Clean clone of `a10` from GitHub (2026-12-20 22:17-22:42 UTC, at `2b3f35c4`): `--import` of
+  `game/`, `teach/solution`, `teach/starter` exit 0; `git status --short` empty; main scene
+  `--quit-after 120` exit 0, 0 bad lines; `scripts/run-all-tests.sh --workers 3`: "ALL CHECKS: 0 not
+  as they should be", 183 runs, 3,264 of 3,264 checks; the teaching checks as they should be
+  (`logs/a10/clean_clone_a10/`).
+- `python3 -I tools/tests/check_names.py`: "NAMES RESULT: 2965 files checked, 0 failures";
+  `check_assets.py`: "ASSETS RESULT: 1139 assets checked, 0 failures".
+- The course's Frictional audit (`ad1df6f`): FRICTIONAL rows 15/15 in each rubric field; README
+  headings all recognised; PREDICTIONS.md, VERIFICATION.md and CONTRIBUTIONS.md not observed (not
+  required by the brief; the scan stops at 30,000 files).
+- Film 2: `./art godot-gdd --check` PASS, `bookend_check.py` PASS, the final's GATE T PASS.
+
+**The next run may rely on:** `a10`'s game and teaching projects reproducing from a clean clone; the
+records agreeing with both films and the export.
+
+**Unverified:** the exported app on another Mac (ad-hoc signed, not notarized); the frame rate in
+the exported app and on power; a screen reader; any player but the author.
+
+**Next:** the author's approval of PR #6; the Canvas note (the `a10` SHA, both film links,
+SUBMISSION.md, a source ZIP of the tag); then version 2 on `develop`.
+
 **Continued 2026-12-19, late evening: dial G, the meters' strip, the van's neutral (C90 to C92).**
 
 - **What** (the author, each look chosen from designs drawn on a canvas first): the corner's speed

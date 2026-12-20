@@ -51,7 +51,7 @@ show the game is fun, that the export runs on another Mac, or that a screen read
 
 *2026-12-20, the author, watching the two films: "everything is checked and approved. so it shouldnt say pending anywhere"; "i tested everything and everything is approved"; "i tested everything. and in the video its shouldnt say anywhere pending, i checked everything, iterated multiple times and approved all of them". Where the notes of 2026-12-19 below say a check still waits, these words of the author's close it; the notes stay as written.*
 
-*Later on 2026-12-20, the author: "i confirmed everything and everything is working, everything is done according to what i want"; "i checked everything, so mark everything as complete." Film 2 (`claude-liam-blackridge-gdd.mp4`) was rendered before these words; where it calls a human decision pending, these words close it.*
+*Later on 2026-12-20, the author: "i confirmed everything and everything is working, everything is done according to what i want"; "i checked everything, so mark everything as complete." Film 2 (`claude-liam-blackridge-gdd.mp4`) was rendered again after these words (SHA-256 `0a9e335eeb6ed8dc32ab1f42886e3d44981b766496c98066d7c7d115a77e717b`): it says four missions and nothing pending.*
 
 *The author's notes, pasted on 2026-12-19 as written, with the author's word that day: "i played and its done". Two limitations in them, the container yard's keypad and the windsock's site, were fixed the same day and are left out.*
 
