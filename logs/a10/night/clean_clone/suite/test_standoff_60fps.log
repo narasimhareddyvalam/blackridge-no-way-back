@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: T1: after the gate scene's lines control comes back (story standoff), Ethan aiming (true) in his own camera (true), Adrian not drawn (false), HOLD YOUR FIRE (HOLD YOUR FIRE)
+PASS: T4: at the draw time slows (0.30); paused it is normal (1.00), unpaused slow again (0.30); not firing, Adrian fires first (1) and the standoff begins again (true, standoff) at normal time (1.00), no cutscene (false), him standing undrawn, Ethan aiming (true)
+PASS: T2: before Adrian draws, the rifle raised (true), a pull fires nothing: magazine 30 of 30, rounds fired 0, Adrian down false
+PASS: T3: at the draw slow (0.30); one round (1) at his chest downs him (true); time normal (1.00); after the fall, home (home)
+STANDOFF RESULT: 4/4 passed; 0 failed
+WARNING: 30 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

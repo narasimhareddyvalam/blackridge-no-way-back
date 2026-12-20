@@ -167,7 +167,7 @@ of `318b6eb7` (unchanged at `a10`; the commits after it change records and film 
 | --- | --- | --- | --- |
 | Film 1, godot-walkthrough: what the finished game does (22:32) | `claude-liam-blackridge-walkthrough.mp4` | `9871c1450a3e26eb37873d31215fabd22447e4d7c5e5486b827424390b272019` | https://northeastern-my.sharepoint.com/:v:/g/personal/valam_n_northeastern_edu/IQBPRAFFaBDlQ6k5ZQZY04OFAZ0127gEZBjJZ2wnK2AGJ0Q?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=GtRlcP |
 | Film 2, godot-gdd: why it is specified that way (7:50) | `claude-liam-blackridge-gdd.mp4` | `f68962292797361f502eacd9a86d286b15164b66a55e64c353d4d5cb5f548abe` | https://northeastern-my.sharepoint.com/:v:/g/personal/valam_n_northeastern_edu/IQCX3pzyPAC9Tayj_xQJW7zFATVc4jCnlJcg2lKn5VDKYOo?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=xhoHQy |
-| The macOS build | `Blackridge.zip` | `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72` | to come |
+| The macOS build | `Blackridge.zip` | `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72` | https://northeastern-my.sharepoint.com/:u:/g/personal/valam_n_northeastern_edu/IQC9GTcNJxK4SIrhh4KgqJQcAblpD7LfjvOwmEGsEH3L3eg?e=WVfylO |
 
 ## Pitch ledger
 

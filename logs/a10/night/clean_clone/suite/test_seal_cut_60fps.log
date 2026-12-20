@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: S1: in the compound (true), CUT THE SEAL (CUT THE SEAL); behind the van E offers "Cut the seal" and cuts it (sealed false)
+PASS: S2: OPEN THE REAR DOORS (OPEN THE REAR DOORS), and E ("Open the rear doors") opens them by hand (true)
+PASS: S3: back in and docked at door 3 with the doors open, stage 3 is saved (stage 3, 3 in the file)
+PASS: S4: a reload at stage 3 finds the seal cut (sealed false) and the doors open (true)
+SEAL CUT RESULT: 4/4 passed; 0 failed
+WARNING: 82 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
