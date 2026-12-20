@@ -31,7 +31,8 @@ const MAX_HEALTH: float = 100.0
 const DAMAGE_FROM: float = 2.0
 const DAMAGE_PER: float = 4.0
 const LIMP_SPEED: float = 20.0 / 3.6
-## Below this speed (m/s) the van counts as stopped, and the lever may go on from N into R.
+## Below this speed (m/s) the van counts as stopped, and the lever may go from N into the gear
+## against the way it rolled.
 const LEVER_STOP: float = 0.4
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
@@ -118,7 +119,7 @@ var _ignition: float = -1.0
 var _wiper_half: int = 0
 var _turn_started: bool = false
 var _collision_cooldown: float = 0.0
-## Where the lever goes on from N: -1 into R after it came from D, 1 into D after it came from R.
+## Where the lever goes on from N when stopped: -1 into R after it came from D, 1 into D after R.
 var _lever_heading: int = -1
 var _visual: Node3D
 var _door_hands: RearDoorHands
@@ -310,16 +311,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 ## Q moves the lever one notch along R N D, as on a real automatic: from D or R into N at any
-## speed, where the engine drives nothing and the van rolls free; from N on into R only with the
-## van stopped and the lever coming from D, and otherwise back into D. Each notch is heard.
+## speed, where the engine drives nothing and the van rolls free; from N into the gear the way the
+## van rolls (D forward, R backward), and with it stopped on to the next notch, R after D and D
+## after R: a gear against the way the van rolls needs a stop. Each notch is heard.
 func _move_lever() -> void:
 	if gear != 0:
 		_lever_heading = -gear
 		gear = 0
-	elif _lever_heading < 0 and absf(speed) < LEVER_STOP:
+	elif speed > LEVER_STOP:
+		gear = 1
+	elif speed < -LEVER_STOP:
 		gear = -1
 	else:
-		gear = 1
+		gear = _lever_heading
 	gear_changed.emit()
 
 
