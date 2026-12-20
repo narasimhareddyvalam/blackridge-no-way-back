@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+dial_1_drive: the van at 39.9 km/h, gear D, health 100; the dial reads D; the corner "40 km/h  D"; meters (-1.0, -1.0, -1.0)
+dial_2_neutral_coasting: the van at 2.9 km/h, gear N, health 97; the dial reads N; the corner "6 km/h  N"; meters (-1.0, -1.0, -1.0)
+dial_3_reverse: the van at 0.0 km/h, gear R, health 97; the dial reads R; the corner "0 km/h  R"; meters (-1.0, -1.0, -1.0)
+dial_4_low_health: the van at 0.0 km/h, gear D, health 20; the dial reads D; the corner "0 km/h  D"; meters (-1.0, -1.0, -1.0)
+strip_1_on_foot: the van at 0.0 km/h, gear D, health 100; the dial reads D; the corner ""; meters (64.0, 35.0, 80.0)
+strip_2_low_health: the van at 0.0 km/h, gear D, health 100; the dial reads D; the corner ""; meters (20.0, 70.0, 40.0)
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
