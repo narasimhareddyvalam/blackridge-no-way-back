@@ -105,7 +105,7 @@ func _centre_display(speed_kmh: float) -> void:
 	draw_string(_font, Vector2(278, 52), vehicle.clock_text(), HORIZONTAL_ALIGNMENT_LEFT, -1, 12,
 		DIM_INK)
 	draw_string(_font, Vector2(334, 52), "7°C", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, DIM_INK)
-	var gear := "D" if vehicle.gear > 0 else "R"
+	var gear: String = vehicle.gear_letter()
 	var x := 282.0
 	for letter in ["P", "R", "N", "D"]:
 		var active: bool = letter == gear

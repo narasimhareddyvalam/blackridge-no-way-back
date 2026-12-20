@@ -31,6 +31,8 @@ const MAX_HEALTH: float = 100.0
 const DAMAGE_FROM: float = 2.0
 const DAMAGE_PER: float = 4.0
 const LIMP_SPEED: float = 20.0 / 3.6
+## Below this speed (m/s) the van counts as stopped, and the lever may go on from N into R.
+const LEVER_STOP: float = 0.4
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
 const WIPER_CYCLES: Array[float] = [0.0, 0.75, 1.1]
@@ -89,6 +91,8 @@ var seal_number: String = ""
 var speed: float = 0.0
 var actual_speed: float = 0.0
 var steering: float = 0.0
+## The gear lever's place: 1 drive (D), 0 neutral (N), -1 reverse (R) (the author, 2026-12-19:
+## "A real neutral on Q").
 var gear: int = 1
 var headlights_on: bool = true
 var high_beams: bool = false
@@ -114,6 +118,8 @@ var _ignition: float = -1.0
 var _wiper_half: int = 0
 var _turn_started: bool = false
 var _collision_cooldown: float = 0.0
+## Where the lever goes on from N: -1 into R after it came from D, 1 into D after it came from R.
+var _lever_heading: int = -1
 var _visual: Node3D
 var _door_hands: RearDoorHands
 var _turn_query := PhysicsShapeQueryParameters3D.new()
@@ -181,7 +187,7 @@ func _physics_process(delta: float) -> void:
 		steering = 0.0
 	elif not locked:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
-	var speed_limit := maximum_speed if gear > 0 else reverse_speed
+	var speed_limit := reverse_speed if gear < 0 else maximum_speed
 	if health <= 0.0:
 		speed_limit = minf(speed_limit, LIMP_SPEED)
 	var pull := 0.0 if holding_line else slope_pull() * delta
@@ -277,9 +283,8 @@ func _rotation_blocked(yaw: float) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not occupied or not input_enabled or not event.is_pressed() or event.is_echo():
 		return
-	if event.is_action_pressed("change_gear") and absf(speed) < 0.4:
-		gear *= -1
-		gear_changed.emit()
+	if event.is_action_pressed("change_gear"):
+		_move_lever()
 	elif event.is_action_pressed("headlights"):
 		_cycle_headlights()
 		switch_operated.emit()
@@ -302,6 +307,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("window_right"):
 		right_window_target = 1.0 - right_window_target
 		window_operated.emit()
+
+
+## Q moves the lever one notch along R N D, as on a real automatic: from D or R into N at any
+## speed, where the engine drives nothing and the van rolls free; from N on into R only with the
+## van stopped and the lever coming from D, and otherwise back into D. Each notch is heard.
+func _move_lever() -> void:
+	if gear != 0:
+		_lever_heading = -gear
+		gear = 0
+	elif _lever_heading < 0 and absf(speed) < LEVER_STOP:
+		gear = -1
+	else:
+		gear = 1
+	gear_changed.emit()
+
+
+## The lever's letter on the van's displays: "D", "N" or "R".
+func gear_letter() -> String:
+	return "R" if gear < 0 else ("N" if gear == 0 else "D")
 
 
 func _cycle_headlights() -> void:
@@ -409,6 +433,7 @@ func recover(at: Transform3D) -> void:
 	lock_curvature = 0.0
 	foot_on_brake = false
 	gear = 1
+	_lever_heading = -1
 	indicator = 0
 	hazards_on = false
 	rear_doors_open = false

@@ -39,7 +39,7 @@ const ROCKETBOX_LICENSE := ("Permission is hereby granted, free of charge, to an
 	+ "ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN "
 	+ "THE SOFTWARE.")
 const CONTROLS := [["W / S", "Accelerate / brake"], ["A / D", "Steer"],
-	["W A S D", "Walk, on foot"], ["SHIFT", "Run"], ["Q", "Forward / reverse (stop first)"],
+	["W A S D", "Walk, on foot"], ["SHIFT", "Run"], ["Q", "Gear lever: D, N, R (stop for R)"],
 	["SPACE", "Handbrake"], ["Z / C", "Left / right indicator"], ["X", "Hazard lights"],
 	["L", "Headlights: low / high / off"], ["V", "Wipers: low / high / off"],
 	["I", "Cabin light"], ["J / K", "Driver / passenger window"], ["H", "Horn"],

@@ -651,7 +651,7 @@ func set_drive_readout(shown: bool, speed_kmh: float, gear: int, health: float =
 		beams: String = "low") -> void:
 	var now := shown and not _cinematic and not menu_visible
 	_readout.visible = now
-	var letter := "R" if gear < 0 else "D"
+	var letter := "R" if gear < 0 else ("N" if gear == 0 else "D")
 	_gauge.show_state(speed_kmh, letter, health, beams)
 	_readout_text = "%d km/h  %s" % [roundi(speed_kmh), letter] if now else ""
 
