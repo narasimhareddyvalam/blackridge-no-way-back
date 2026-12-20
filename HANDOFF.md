@@ -28,6 +28,10 @@
   no STUCK; `logs/a10/night/playthrough/`). Stills in the game's window
   (`logs/a10/vitals/window/`, `tools/captures/capture_vitals.gd`, the author's OK). The frame
   rate on battery: 67.6 FPS on average (PERFORMANCE.md).
+- **The export** at `318b6eb7` (`logs/a10/night/export/`): a pack of 2,488 files with no test or
+  development file; `Blackridge.zip` 854.2 MB, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`; the exported app 600 frames
+  headless, exit 0. Next: the author's play of it, then the films.
 - **Unverified:** how the dial, the strip and the letters look to the author (the stills are
   there to see); the film and capture scripts' gear changes (windowed, not run). In the stills'
   N shot the van, coasting with no one steering, ran off the road and bumped to a stop.

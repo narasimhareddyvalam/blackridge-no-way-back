@@ -182,4 +182,4 @@ notch a press, its engine's sound turning free of the wheels in N (C92), and the
 the controls name the M16 (C93); each look was drawn first for the author to choose from. Nothing
 above changes otherwise: the guards decide as before, the missions decide the game's state, the
 light budget holds, and Phase 1's "Gear change blocked while moving" now reads the lever through N.
-P9 on the final build: nearly, not as worded (above; PERFORMANCE.md).
+P9 on the final build: nearly, not as worded (above; PERFORMANCE.md). After them the full suite passed (183 runs, 3,264 of 3,264 checks), the playthrough reached the title screen, and the export was made again at `318b6eb7`: a pack listing of 2,488 files with no test or development file, `Blackridge.zip` with SHA-256 `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`, and the exported app ran 600 frames headless, exit 0 (P6 and P8 held again).
