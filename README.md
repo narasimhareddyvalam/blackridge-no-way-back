@@ -279,7 +279,8 @@ are implemented. The retained regression suite passes **64/64 checks**. It was t
 ready for the author's **Phase 1 playtest**:
 [how to launch and what to try](docs/PLAYTEST.md). Graphics, perceived audio
 quality, normal application-data persistence across launches, full driving
-completion, and sustained M1 performance remain unverified. See the
+completion, and sustained M1 performance were unverified then; the author's later play covered
+them and approved the finished game (2026-12-20). See the
 [current validation report](docs/VALIDATION.md) for results and limitations.
 
 The author sets detailed functional realism as the game-wide quality target.
@@ -341,9 +342,9 @@ and the exercise designs (§6) are the author's.
 - The guards walk in straight lines with no collision and no pathfinding.
 - A guard's sight is one ray to Ethan's chest.
 - The price is measured headless, so it is the CPU's share only.
-- Whether the debug view reads well, and whether the guards feel right in play, are the author's
-  checks, still open.
-- The tryout has not happened yet, so every claim about how well the teaching works is
+- Whether the debug view reads well, and whether the guards feel right in play, were the author's
+  checks; the author played and approved them (2026-12-20).
+- No learner took part in a tryout, so every claim about how well the teaching works is
   predicted (`teach/REPORT.md`).
 
 **Film:** "How Does a Guard Decide?" (4K, 7 min 43 s), Explain → Show → Try, made by Claude Code

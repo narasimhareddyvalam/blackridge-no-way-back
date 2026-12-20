@@ -241,8 +241,8 @@ else to follow best practice, and Claude Code drew them with a script instead (#
   graded; B1's condition, its collision with splashes and its rain already falling; A2 moving with
   the van and firing at the hit.
 - The request that all four effects be clearly visible, as in the real world (#144).
-- To come: the frame strips, the verdicts in `docs/TUNING.md`, the checks in the running game, the GPU
-  price, Step 6's process shader and its answers, and the film.
+- Then delivered for `a6` (submitted 2026-11-08): the frame strips, the verdicts in `docs/TUNING.md`,
+  the checks in the running game, the GPU price, Step 6's process shader and its answers, and the film.
 
 ### Written by Claude Code
 

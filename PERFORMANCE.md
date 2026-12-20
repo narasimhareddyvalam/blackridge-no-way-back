@@ -365,7 +365,7 @@ So the driver's mirror updates 30 times a second. In the final build `capture_mi
 69.8 FPS parked at the start and 74.8 FPS with a van behind. Evidence:
 `evidence/phase_1/mirror/run33/mirror_captures.txt`.
 
-## Not yet verified
+## Limits of these measurements
 
 - Other hardware, and the exported build's frame rate (the 2026-12-19 runs are of the game run
   from source in a window; the export was run headless).

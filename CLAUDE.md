@@ -260,8 +260,8 @@ author's checks, writing and films, then the pull request to `main` and the tag 
     `captures/`, `logs/ai/` and committed `logs/a10/` files is never overwritten.
 - `teach/` is untouched, and `teach/starter/` never contains an exercise's solution.
 
-## Unconfirmed
+## Confirmed by the author (2026-12-20)
 
-- The tailpipe's position (Assignment 6, B2): an assumed point until the author confirms it.
-- Every † value in Assignment 9's brief (`git show a9:CHANGE-BRIEF.md`), until the author confirms
-  it.
+- The tailpipe's position (Assignment 6, B2) and every † value in Assignment 9's brief
+  (`git show a9:CHANGE-BRIEF.md`): confirmed with the finished game ("i checked everything, so mark
+  everything as complete").

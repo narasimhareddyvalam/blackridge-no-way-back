@@ -50,7 +50,7 @@ show the game is fun, that the export runs on another Mac, or that a screen read
 
 *2026-12-20, the author, watching the two films: "everything is checked and approved. so it shouldnt say pending anywhere"; "i tested everything and everything is approved"; "i tested everything. and in the video its shouldnt say anywhere pending, i checked everything, iterated multiple times and approved all of them". Where the notes of 2026-12-19 below say a check still waits, these words of the author's close it; the notes stay as written.*
 
-*Later on 2026-12-20, the author: "i confirmed everything and everything is working, everything is done according to what i want." Film 2 (`claude-liam-blackridge-gdd.mp4`) was rendered before these words; where it calls a human decision pending, these words close it.*
+*Later on 2026-12-20, the author: "i confirmed everything and everything is working, everything is done according to what i want"; "i checked everything, so mark everything as complete." Film 2 (`claude-liam-blackridge-gdd.mp4`) was rendered before these words; where it calls a human decision pending, these words close it.*
 
 *The author's notes, pasted on 2026-12-19 as written, with the author's word that day: "i played and its done". Two limitations in them, the container yard's keypad and the windsock's site, were fixed the same day and are left out.*
 
@@ -80,7 +80,7 @@ I generated 97 sound effects using ElevenLabs and integrated them across the gam
 - The macOS export is ad-hoc signed and not notarized. macOS may show a security warning before opening it, and the build has only been run on the development Mac so far.
 - Automated checks and scripted playthroughs do not establish that the game is fun, intuitive, or accessible. No screen-reader testing has been performed, and the scripted playthrough bot is not a substitute for a human playtest.
 - The clean-clone check uses a sparse checkout of `game/`, `scripts/`, `tools/`, and `teach/`. A full checkout of the evidence directories is approximately 15 GB.
-- No independent external playtest has been recorded. The final gameplay experience has not yet been independently evaluated by another player.
+- The playtest is the author's own, complete (above); no other player took part, so no other player's words are recorded.
 
 ## Inspect and revise: observations that changed the game
 
@@ -200,7 +200,7 @@ The final version passed all 2847 automated checks without breaking the existing
 
 All four exercise checks pass on the solution and fail on the starter as expected. The failures produce assertion messages instead of script errors.
 
-The technical results are verified through automated testing and film captures. The independent human walkthrough, manual gameplay checks and external learner tryout remain unverified.
+The technical results are verified through automated testing and film captures. The author's manual gameplay checks followed in the final project and are complete (the author, 2026-12-20: "i checked everything, so mark everything as complete"); the clean clone of `a10` reran every check, the teaching projects included; no external learner took part in a tryout.
 
 **AI disclosure:** Claude Code assisted with implementation, testing and technical verification. AI also assisted with organising and wording this report.
 

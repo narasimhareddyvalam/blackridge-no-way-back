@@ -202,7 +202,7 @@ the driver's window went down with the fog.
     expectations and the two retrigger lines it wrote are marked † too;
   - left the price predictions and the other predictions as the author wrote
     them, except the peak-particle arithmetic (†).
-- Still open: the author's check of the † values; the B1 price predictions,
+- Open at the time, complete by the submission (the author, 2026-12-20: "i checked everything, so mark everything as complete"): the author's check of the † values; the B1 price predictions,
   made for 160 drops per lamp; the textures' model and prompts; and three points
   that only a windowed run or Step 6 can confirm.
 - Trace: `7bbf0a4`, `c1ee48f`; `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`
@@ -436,9 +436,11 @@ and directed the corrections.
   - **The fresh-clone rehearsal** found that `godot` is not on the PATH. The commands now use
     `"${GODOT:-godot}"`.
 - **Learned / still unresolved:**
-  - **Still open:** the author's play of both missions with F3; the author's walkthrough of the
+  - **Open at the time:** the author's play of both missions with F3; the author's walkthrough of the
     tutorial; a real person's tryout; the tutorial's prose; the film (its script first); the tag
-    and the push.
+    and the push. **Later:** the tutorial's prose, the film, the tag and the push were done for
+    `a9`; the author's checks were complete by the final project (the author, 2026-12-20: "i checked everything, so mark everything as complete"); no outside
+    person took part in a tryout.
   - **The course's module material** on behaviour trees and the "show-tell" skill were not in
     the checkout. The Brutalist skill is spelled `godot-waikthrough` there.
 - **Human vs AI:**
