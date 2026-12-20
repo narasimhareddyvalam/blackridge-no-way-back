@@ -45,8 +45,8 @@ const CONTROLS := [["W / S", "Accelerate / brake"], ["A / D", "Steer"],
 	["I", "Cabin light"], ["J / K", "Driver / passenger window"], ["H", "Horn"],
 	["MOUSE", "Look around"], ["F", "Center view"], ["B", "Behind the van / driver's seat"],
 	["E", "Get in / out (stop first)"], ["C", "Crouch, on foot"],
-	["RIGHT MOUSE", "Aim, with the pistol"], ["LEFT MOUSE", "Fire, while aiming"],
-	["R", "Reload, with the pistol"], ["T", "Answer a call"],
+	["RIGHT MOUSE", "Aim, with the M16"], ["LEFT MOUSE", "Fire, while aiming"],
+	["R", "Reload, with the M16"], ["T", "Answer a call"],
 	["R", "Recover to the last checkpoint"], ["ESC", "Pause"]]
 const HINTS := {
 	"title": [[["↑", "↓"], "Select"], [["Enter"], "Confirm"]],

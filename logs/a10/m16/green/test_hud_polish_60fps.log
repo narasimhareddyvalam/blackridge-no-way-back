@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: the objective shown true; while she talks her subtitle takes its place true; when she stops it is back true
+PASS: P2: the help box shows true at the upper left true ([P: (28.0, 26.0), S: (430.0, 47.0)]), dark and rounded true; its key caps ["ESC"], its words ["Press", "for", "the", "pause", "menu", "and", "every", "control."]; it says "Press ESC for the pause menu and every control."; the lower right empty true; with no help it fades true
+PASS: P3: armed, the rifle's card true at the upper right true ([P: (1042.0, 26.0), S: (210.0, 62.0)]), its long shape drawn true beside "9 / 24" and its words ["9 / 24", "M16"]; the controls card's ["Aim, with the M16", "Reload, with the M16"]; health along the map's foot true; put away, the card goes true
+PASS: P4: the dial's heart beside its per cent: 100%: heart 1120.6-1134.2, number 1137.4-1163.4, middle 1142.0 of 1142.0; 64%: heart 1122.6-1136.2, number 1139.4-1161.4, middle 1142.0 of 1142.0; 5%: heart 1125.6-1139.2, number 1142.4-1158.4, middle 1142.0 of 1142.0
+PASS: P5: on foot the meters are an icon strip at the top right: at [P: (981.0, 26.0), S: (271.0, 84.0)], clear of the map; the heart, the eye and the bolt lit 7, 4 and 8 of 10 beside 64%, 35% and 80%; health green, amber, red; below the rifle's card while it shows; a chase's health alone
+PASS: P6: a text with the rifle's card [P: (1042.0, 26.0), S: (210.0, 62.0)] and the strip [P: (981.0, 98.0), S: (271.0, 84.0)] stands at [P: (872.0, 192.0), S: (380.0, 74.0)], clear true; the strip gone, back at 150.0 from 150.0 true
+HUD POLISH RESULT: 6/6 passed; 0 failed
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

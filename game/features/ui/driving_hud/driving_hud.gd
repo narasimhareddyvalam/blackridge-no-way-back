@@ -701,7 +701,7 @@ func _build_combat(root: Control) -> void:
 	_ammo = _lettered(_label("", 30))
 	_ammo.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	column.add_child(_ammo)
-	var kind := _lettered(_label("PISTOL", 13, Color("9aa0a3")))
+	var kind := _lettered(_label("M16", 13, Color("9aa0a3")))
 	kind.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	column.add_child(kind)
 	_combat.visible = false
