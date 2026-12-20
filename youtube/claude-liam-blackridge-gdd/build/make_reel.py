@@ -330,14 +330,14 @@ BEATS = [
         "id": "G2D", "act": "BODY", "status": "comparison",
         "role": "SCRIPT G2, part 4: the final project's own layer (GDD F4.6, F4.7, A14.7, A15.5).",
         "narration": "Then the final project's own layer: four missions and an ending, checkpoint "
-                     "saves, the export, ninety-seven sound effects and a voice for every line, "
+                     "saves, the export, ninety-seven sound effects "
                      "generated with ElevenLabs, props built from published standards, livelier "
                      "places, and a play screen picked from drawn designs. Each has its tests, and "
                      "the author played it and approved how it looks and sounds.",
         "pattern": "GodotDesignFigure",
         "props": {
             "title": "Assignment 10's Own Layer",
-            "status": "TESTED · test_four_missions · test_voices · test_made_props · "
+            "status": "TESTED · test_four_missions · test_more_sounds · test_made_props · "
                       "test_lively_places · looks, sound: APPROVED",
             "image": STILL + "g2d_a10_grid.png",
             "imageLabel": "Held frames from the walkthrough's takes, same build, each labelled",
@@ -345,7 +345,7 @@ BEATS = [
                       "notes ('I generated 97 sound effects')",
             "cards": [
                 {"label": "Story", "text": "four missions, an ending"},
-                {"label": "Sound", "text": "97 effects, every line voiced"},
+                {"label": "Sound", "text": "97 effects, ElevenLabs"},
                 {"label": "Made for it", "text": "windsock, buoy, cones"},
                 {"label": "Play screen", "text": "dial G, N, meters strip"},
             ],
@@ -365,29 +365,28 @@ BEATS = [
     {
         "id": "G3A", "act": "BODY", "status": "comparison",
         "role": "SCRIPT G3, part 1: how many rows carry each status label (counted from GDD.md).",
-        "narration": "So how much of this design is proven? The GDD has ninety-five numbered rows. "
-                     "Eighty-nine are tested, by an automated check or by the author's hand. The "
-                     "author played every built row, all ninety-four, and approved them. Fourteen "
-                     "name a judgment no test can make, like whether it's fun, and the author made "
-                     "each one. Only a jump was proposed and left out.",
+        "narration": "How much is proven? Of ninety-five numbered rows, eighty-eight are tested. "
+                     "The author played all ninety-three built rows and approved them. Fourteen "
+                     "are judgments no test can make, and the author made each one. Two were "
+                     "proposed and left out: a jump, and voices.",
         "pattern": "ExecutedData",
         "props": {
             "title": "GDD.md: 95 Numbered Rows, by Status",
             "mode": "table",
             "columnLabels": ["Status label", "Rows"],
             "rows": [
-                {"label": "tested", "value": 89},
-                {"label": "played by the author", "value": 94},
+                {"label": "tested", "value": 88},
+                {"label": "played by the author", "value": 93},
                 {"label": "author's decisions", "value": 14},
-                {"label": "proposed", "value": 1},
+                {"label": "proposed", "value": 2},
             ],
             "note": "The author tested and approved everything, 2026-12-20",
         },
-        "cues": [("Eighty-nine", 0), ("every built row", 1), ("Fourteen", 2),
-                 ("a jump", 3)],
-        "show": [("Eighty-nine", "row: tested, 89"), ("every built row", "row: played by the "
-                  "author, 94"), ("Fourteen", "row: the author's decisions, 14"),
-                 ("a jump", "row: proposed, 1")],
+        "cues": [("eighty-eight", 0), ("all ninety-three", 1), ("Fourteen", 2),
+                 ("Two were", 3)],
+        "show": [("eighty-eight", "row: tested, 88"), ("all ninety-three", "row: played by the "
+                  "author, 93"), ("Fourteen", "row: the author's decisions, 14"),
+                 ("Two were", "row: proposed, 2")],
         "evidence": ["gdd_counts", "gdd_count_script"],
         "riff": ("Four counted rows and the overlap note.",
                  "Counted by evidence/count_status.py from GDD.md; a passing check is not a "
@@ -518,7 +517,7 @@ BEATS = [
                      "him short of solid things; its new test failed first, then passed, and "
                      "the author played against them and approved it.",
         "pattern": "GodotDesignBoard",
-        "excerpt": (288, 288),
+        "excerpt": (289, 289),
         "props": {
             "title": "The Audit: A Case the Tests Missed",
             "section": "Changes since October 19: R8",
@@ -638,14 +637,13 @@ BEATS = [
                      "hundred eighty-three runs, three thousand two hundred sixty-four checks, all "
                      "passing, the exercises failing on the starter only by assertion.",
         "pattern": "GodotDesignBoard",
-        "excerpt": (272, 272),
+        "excerpt": (273, 273),
         "props": {
             "title": "Reproduction: A Fresh Clone",
             "section": "§20 Definition of done",
-            "source": "logs/a10/night/clean_clone/ (CLEAN_CLONE.txt, suite/SUMMARY.txt), "
-                      "2026-12-20 02:11-02:29 UTC",
-            "status": "TESTED · clone of develop at 50d18a33 (game code as at 318b6eb7) · the "
-                      "tag a10: to clone once it exists",
+            "source": "logs/a10/clean_clone_a10/ (CLEAN_CLONE.txt, run_all.out), "
+                      "2026-12-20 22:17-22:42 UTC",
+            "status": "TESTED · the tag a10, cloned from GitHub (game code as at 318b6eb7)",
             "visualLabel": "What the clone did, from nothing",
             "layout": "cards",
             "cards": [
@@ -667,7 +665,7 @@ BEATS = [
         "show": [("A fresh clone", "card: import"), ("git status", "card: git status"),
                  ("every documented check", "card: the checks"),
                  ("the exercises", "card: teach/ and the main scene")],
-        "evidence": ["clean_clone", "clean_clone_suite"],
+        "evidence": ["clean_clone_a10", "clean_clone_a10_run"],
         "riff": ("The definition-of-done row and four cards of the clone's results.",
                  "Read from CLEAN_CLONE.txt and the clone's SUMMARY.txt; it shows the build "
                  "reproduces on this Mac and engine, not that it runs elsewhere.",
@@ -725,7 +723,7 @@ BEATS = [
                      "claim is export-ready for macOS, ad-hoc signed, not notarized, and the "
                      "author tested the game and approved it.",
         "pattern": "GodotDesignBoard",
-        "excerpt": (273, 273),
+        "excerpt": (274, 274),
         "props": {
             "title": "Export-Ready, and Its Evidence",
             "section": "§20 Definition of done",
@@ -911,7 +909,7 @@ BEATS = [
                      "measured on power and battery: changed, since the final build was measured "
                      "in its window, on battery only. The author's own play of the missions, and "
                      "its fixes: delivered, for all four. A rerunnable test report: delivered. "
-                     "Voices for the story scenes: delivered, every line voiced.",
+                     "Voices for the story scenes: dropped; the game ships subtitles, as the design said.",
         "pattern": "LectureEvidenceTable",
         "props": {
             "title": "What the Pitch Said Would Exist",
@@ -920,17 +918,17 @@ BEATS = [
                 ["MEASURED EXPORT", "CHANGED", "BATTERY ONLY"],
                 ["AUTHOR'S PLAY", "DELIVERED", "4 MISSIONS"],
                 ["TEST REPORT", "DELIVERED", "ANY CLONE"],
-                ["VOICES", "DELIVERED", "ELEVENLABS"],
+                ["VOICES", "DROPPED", "SUBTITLES"],
             ],
-            "note": "git show a8:pitch/PROJECT-BRIEF.md · TEST-REPORT.md · 3 delivered, 1 "
-                    "changed",
+            "note": "git show a8:pitch/PROJECT-BRIEF.md · TEST-REPORT.md · 2 delivered, 1 "
+                    "changed, 1 dropped",
         },
         "cues": [("A macOS export", 0), ("The author's own play", 1), ("rerunnable test report", 2),
                  ("Voices", 3)],
         "show": [("A macOS export", "row: the export, changed"),
                  ("The author's own play", "row: the play, delivered"),
                  ("rerunnable test report", "row: the report, delivered"), ("Voices", "row: voices, "
-                  "delivered")],
+                  "dropped")],
         "evidence": ["pitch", "test_report_final", "frictional_rework"],
         "riff": ("The four promises and what happened to each.",
                  "a8's PROJECT-BRIEF.md lines 57-61; TEST-REPORT.md lines 90-97; the rework's "
@@ -1201,6 +1199,16 @@ def commits() -> str:
 
 
 EVIDENCE_ITEMS = {
+    "clean_clone_a10": ("copy", "logs/a10/clean_clone_a10/CLEAN_CLONE.txt", "CLEAN_CLONE_a10.txt",
+                        "Copied whole; written by the clean clone of the tag a10 from GitHub, "
+                        "2026-12-20 22:17-22:42 UTC",
+                        "G8: the clone, the imports exit 0, git status empty, the main scene 120 "
+                        "frames, run-all-tests exit 0, 'ALL CHECKS: 0 not as they should be'"),
+    "clean_clone_a10_run": ("copy", "logs/a10/clean_clone_a10/run_all.out",
+                            "clean_clone_a10_run_all.out",
+                            "Copied whole; the clone's run-all-tests output, one RESULT line per run",
+                            "G8: 183 runs, 3,264 of 3,264 checks, the tools checks and the four "
+                            "teaching checks as they should be"),
     "clean_clone": ("copy", "logs/a10/night/clean_clone/CLEAN_CLONE.txt", "CLEAN_CLONE.txt",
                     "Copied whole; written by the clean-clone run of 2026-12-20 02:11-02:29 UTC "
                     "(develop at 50d18a33, from the local repository)",
@@ -1268,45 +1276,45 @@ EVIDENCE_ITEMS = {
               "git show a8:pitch/PROJECT-BRIEF.md, whole", "G12: the four 'will exist' items"),
     "gdd_counts": ("derived", status_counts, "gdd_status_counts.txt",
                    "Derived by build/make_reel.py (the same rule as evidence/count_status.py)",
-                   "G3A, B00: 95 rows; 89 tested; 94 played by the author; 14 the author's "
-                   "decisions; 1 proposed"),
+                   "G3A, B00: 95 rows; 88 tested; 93 played by the author; 14 the author's "
+                   "decisions; 2 proposed"),
     "gdd_count_script": ("copy", "youtube/claude-liam-blackridge-gdd/build/count_status.py",
                          "count_status.py", "The counting script itself",
                          "G3A: how the rows were counted"),
     "change_brief": ("lines", ("CHANGE-BRIEF.md", [(22, 117), (119, 125), (176, 185)]),
                      "CHANGE-BRIEF_excerpts.txt", "Exact lines, with the file's SHA-256",
                      "G5A-G5B (§1, §2, A1, R8), G6 (§3), G9A-G9B (§4, P6-P9)"),
-    "test_report_final": ("lines", ("TEST-REPORT.md", [(20, 97)]), "TEST-REPORT_final_excerpts.txt",
+    "test_report_final": ("lines", ("TEST-REPORT.md", [(20, 92)]), "TEST-REPORT_final_excerpts.txt",
                           "Exact lines, with the file's SHA-256",
                           "G2D, G5B, G7, G9B, G11A, G11B, G12: the final project's rows, the "
                           "author's notes, the limitations, the pitch ledger"),
-    "test_report_saving": ("lines", ("TEST-REPORT.md", [(908, 972)]),
+    "test_report_saving": ("lines", ("TEST-REPORT.md", [(906, 970)]),
                            "TEST-REPORT_saving_excerpts.txt", "Exact lines, with the SHA-256",
                            "G6: the isolation check, verified on macOS, and the save tests"),
     "performance": ("lines", ("PERFORMANCE.md", [(26, 135)]), "PERFORMANCE_excerpts.txt",
                     "Exact lines, with the file's SHA-256",
                     "G10A, G10B: P9 on the final build, the trials, the cost against a6 and a9"),
-    "frictional_capacities": ("lines", ("FRICTIONAL.md", [(16, 28), (971, 1075)]),
+    "frictional_capacities": ("lines", ("FRICTIONAL.md", [(16, 28), (1030, 1134)]),
                               "FRICTIONAL_capacities_excerpts.txt",
                               "Exact lines, with the file's SHA-256",
                               "G2A (the game change), V (the five capacities, quoted)"),
-    "frictional_rounds": ("lines", ("FRICTIONAL.md", [(604, 633)]),
+    "frictional_rounds": ("lines", ("FRICTIONAL.md", [(607, 636)]),
                           "FRICTIONAL_rounds_excerpts.txt", "Exact lines, with the SHA-256",
                           "G11A: 292 rounds, counted through C87, some found by Claude Code"),
-    "frictional_rework": ("lines", ("FRICTIONAL.md", [(503, 529)]),
+    "frictional_rework": ("lines", ("FRICTIONAL.md", [(506, 532)]),
                           "FRICTIONAL_rework_excerpts.txt", "Exact lines, with the SHA-256",
                           "G12: the 'changed' story item's FRICTIONAL entry"),
     "decisions": ("lines", ("docs/DESIGN_DECISIONS.md", [(27, 27), (86, 87), (104, 108)]),
                   "DESIGN_DECISIONS_excerpts.txt", "Exact lines, with the file's SHA-256",
                   "G4 (C71, C72), G9A (C12), G10B (C89), G3B (C92), C93"),
-    "readme_start": ("lines", ("README.md", [(184, 202)]), "README_start_excerpts.txt",
+    "readme_start": ("lines", ("README.md", [(185, 203)]), "README_start_excerpts.txt",
                      "Exact lines, with the file's SHA-256",
                      "G2A: the starting point and how the earlier layers are carried"),
     "submission": ("lines", ("SUBMISSION.md", [(9, 14), (36, 36)]), "SUBMISSION_excerpts.txt",
                    "Exact lines, with the file's SHA-256",
                    "G9B, G11B: the state claimed, the ledger counts, the known limitations"),
     "gdd_excerpts": ("lines", ("GDD.md", [(16, 26), (42, 48), (148, 148), (161, 161),
-                                          (198, 198), (240, 240), (259, 262)]),
+                                          (198, 198), (240, 240), (259, 263)]),
                      "GDD_context_excerpts.txt", "Exact lines, with the file's SHA-256",
                      "G1A-G1B, G3B, G10B, G11B: rows named on screen beside the displayed "
                      "excerpts"),
@@ -1358,7 +1366,7 @@ SECTIONS = {
     "14. Graphics and styling": (["G2B", "G2C", "G2D"], "Shaders (A14.2), particles (A14.4), "
                                  "animation (A14.5) and the play screen (A14.7) in play; looks "
                                  "approved (A14.8)."),
-    "15. Music and sound effects": (["G2D"], "97 sound effects and every line voiced, "
+    "15. Music and sound effects": (["G2D"], "97 sound effects, "
                                     "generated by the author with ElevenLabs; the sound approved "
                                     "(A15.4)."),
     "16. Technical description": (["G5A", "G6", "G8", "G9A", "G10B"], "S16.2 the tree "

@@ -1,5 +1,9 @@
 # SCRIPT: Blackridge: No Way Back, why it is made this way (draft 2, for the author's approval)
 
+> **2026-12-20, evening:** the film was rendered again after the author's approval; the narration
+> it speaks is RIFF.md's and `beat_sheet.json`'s, built by `build/make_reel.py` (BUILD-LOG.md, "The
+> second render"). This script is kept as approved for the first render.
+
 Film 2 of Assignment 10, the GDD defence (Brutalist `godot-gdd walker`): why the game is specified
 the way it is, and everything that was done to make it. About 9 to 10 minutes, 3840×2160, 30 fps.
 **Nothing is rendered until the author approves this script** (CLAUDE.md). Liam's narration is

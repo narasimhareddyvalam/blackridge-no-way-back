@@ -45,8 +45,28 @@ unchanged since `318b6eb7`, so B01's banner stands.
 - What the film shows as pending (the author's play of the export, the tag `a10`, the relaunch by
   hand) was pending when it was rendered.
 
-## Files edited after this render
+## The second render (2026-12-20, 17:40 to 18:37 EST)
 
-The film linked in README.md is the render above. After it, `build/make_reel.py` and
-`build/count_status.py` were edited for a later cut; `beat_sheet.json`, RIFF.md, SCRIPT.md and
-SHOTLIST.md here are the render's.
+- **Why:** the author, watching the first render: "everything is checked and approved. so it
+  shouldnt say pending anywhere"; "update gdd to four missions. no discrepancies"; "human decisions
+  should be more, tested should be more"; "in the rules add, always best practices"; then "can you
+  rerender the video".
+- **What changed:** `build/make_reel.py` (begun on `develop` for the corrections, then brought to
+  this build: no voices, the ledger 2 / 1 / 1, the counts recounted from this repository's GDD.md by
+  `build/count_status.py`: 88 tested, 93 played by the author, 14 the author's decisions, 2
+  proposed). B01, G1B, G2C, G2D, G3A, G3B, G4, G5B, G6, G9B, G11B, G12 and Y narrated again
+  (Kokoro `am_onyx`; B01's 0.8 s lead baked), all 26 aligned (0 fallback), bound, and 17 scenes
+  rendered again (those 13 and B00, G1A, G2A, G8); G3A, G5B, G8 and G9B once more after the fixes
+  below.
+- **Found and fixed on the contact sheets:** G3A's fourth row never showed (ExecutedData renders a
+  fixed 15 s and was held; the line was tightened so every row lands by 10.9 s); G8 still read "the
+  tag a10: to clone once it exists" (now the clone of `a10`, 2026-12-20 22:17-22:42 UTC); G5B and
+  G9B showed the wrong GDD lines (the excerpt line numbers were `develop`'s; moved to this GDD.md's
+  289 and 274, G8's to 273, the evidence ranges likewise).
+- **Checks:** `./art godot-gdd --check`: PASS (22 sections, 12 excerpts, 35 evidence files);
+  `bookend_check.py`: PASS; the final's GATE T: PASS, status "ready".
+- **The film:** `claude-liam-blackridge-gdd.mp4`, 3840x2160, 30 fps, 473.833 s (7:53.8),
+  42,822,736 bytes, SHA-256 `0a9e335eeb6ed8dc32ab1f42886e3d44981b766496c98066d7c7d115a77e717b`.
+  Sound: -24.6 LUFS integrated, peak -3.7 dBFS. On the author's OneDrive, linked in README.md and
+  SUBMISSION.md. The first render is kept on the author's Mac as
+  `claude-liam-blackridge-gdd.first-render.mp4`.

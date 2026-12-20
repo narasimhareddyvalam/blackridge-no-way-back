@@ -1,4 +1,4 @@
-# git log -1 for each commit and tag the film cites (read at 24e3a9f6)
+# git log -1 for each commit and tag the film cites (read at cae1d03f)
 7385eb8  2026-10-28 20:19:55 -0400  Record the game change for the final in fractional.md (agent)
 2729c26  2026-10-28 23:00:16 -0400  CHANGE-BRIEF: night dimming + foggy windshield spec and predictions (author's text)
 c055037  2026-10-29 10:08:22 -0400  Night dimming shader, hand-written
@@ -19,4 +19,4 @@ c2b4f3f1  2026-12-19 19:48:44 -0500  The rifle's card names his gun M16 beside i
 318b6eb7  2026-12-19 20:20:28 -0500  Records for the evening and night of 2026-12-19 (C88 to C93): DESIGN_DECISIONS C90 to C93 (dial G, the meters' strip, the van's neutral with its engine free in N, the M16 named); TEST-REPORT ro
 50d18a33  2026-12-19 20:23:34 -0500  The export made again at 318b6eb7, after C88 to C93: pack listing 2,488 files with no test or development file; Blackridge.zip 854.2 MB, SHA-256 ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2
 
-# tags: a5 a6 a7 a8 a9 (no a10 yet)
+# tags: a10 a5 a6 a7 a8 a9 (no a10 yet)

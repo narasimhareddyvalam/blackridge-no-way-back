@@ -1,4 +1,4 @@
-# Exact lines of FRICTIONAL.md at 24e3a9f6 (the whole file: 78381 bytes, SHA-256 545d33023b338d991a19ef1461006da5fae5c94321ce5f4d4e1bbd43a83bca3a)
+# Exact lines of FRICTIONAL.md at cae1d03f (the whole file: 83816 bytes, SHA-256 6e0fcdb2704ab91c7d48364cd3ed7b5aee541d28ed80f2b8774d43461e752e7a)
 
 ## lines 16-28
 ## 2026-10-28 — Changing games for the final
@@ -15,7 +15,7 @@ something new.
 
 - **Trace:** `7385eb8`; `docs/DEVELOPMENT_LOG.md`; project baseline recorded in the setup entry below.
 
-## lines 971-1075
+## lines 1030-1134
 ## Supervisory capacities
 
 The following examples identify five different forms of supervision demonstrated during the

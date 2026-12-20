@@ -1,6 +1,6 @@
-# Exact lines of README.md at 24e3a9f6 (the whole file: 42635 bytes, SHA-256 e4c7ff9764ab8251fe5ce3f5d8813c6f2e789d5dc0968215005cc5e92442dac0)
+# Exact lines of README.md at cae1d03f (the whole file: 44340 bytes, SHA-256 0893fe6d52dd4ce3e72cbb2f429ec347857162b10cb66cc6a33f08293a7b93c9)
 
-## lines 184-202
+## lines 185-203
 ## Starting point and credits
 
 Blackridge is the author's own Godot 4 project, begun in October 2026 for this course's final

@@ -5,30 +5,30 @@ Every beat, its scene and what it shows. Durations are estimates until the audio
 | Beat | Act | s (est.) | Scene | What is shown |
 | --- | --- | --- | --- | --- |
 | B00 | ASK | 16.5 | ClaudeComposerAsk | Why Blackridge Is Made This Way · composer: Please use Walker to convert my game design document about Blackridge:… |
-| B01 | BLUF | 10.0 | BrutalistHesitantWriter | typed: The GDD is the plan we started from. It said three missions; the game has four. Every row says what is tested, and what still waits on a person. (corrected on screen: 'the plan we started from' to 'a record kept true to the game'; banner 'SUBMITTED BUILD · 318b6eb7') |
+| B01 | BLUF | 10.2 | BrutalistHesitantWriter | typed: The GDD is the plan we started from. Four missions and an ending, as built. Every row says how it was tested, and what the author decided. (corrected on screen: 'the plan we started from' to 'a record kept true to the game'; banner 'SUBMITTED BUILD · 318b6eb7') |
 | G1A | BODY | 16.0 | GodotDesignBoard | The Game in One Breath · GDD lines 107-108 verbatim · image `blackridge-gdd/g1a_van_rain_night.png` |
-| G1B | BODY | 17.2 | GodotDesignBoard | The October Pillars, Today · GDD line 45 verbatim |
+| G1B | BODY | 18.4 | GodotDesignBoard | The October Pillars, Today · GDD line 45 verbatim |
 | G2A | BODY | 16.9 | GodotDesignBoard | The Semester's Layers, by Tag · GDD lines 244-246 verbatim |
 | G2B | BODY | 18.5 | GodotDesignFigure | Assignments 5 and 6, Still in Play · image `blackridge-gdd/g2b_a5_a6_grid.png` |
-| G2C | BODY | 16.8 | GodotDesignFigure | Assignments 7 and 9, Still in Play · image `blackridge-gdd/g2c_a7_a9_grid.png` |
-| G2D | BODY | 17.8 | GodotDesignFigure | Assignment 10's Own Layer · image `blackridge-gdd/g2d_a10_grid.png` |
-| G3A | BODY | 16.0 | ExecutedData | GDD.md: 95 Numbered Rows, by Status |
-| G3B | BODY | 15.4 | GodotDesignBoard | One of Each, and the Newest Rows · GDD lines 25-26 verbatim · image `blackridge-gdd/g3b_dial_g_crop.png` |
-| G4 | BODY | 17.0 | GodotDesignBoard | Four Missions, One Thread Each · GDD lines 91-93 verbatim · image `blackridge-gdd/g4_watcher.png` |
+| G2C | BODY | 16.9 | GodotDesignFigure | Assignments 7 and 9, Still in Play · image `blackridge-gdd/g2c_a7_a9_grid.png` |
+| G2D | BODY | 17.5 | GodotDesignFigure | Assignment 10's Own Layer · image `blackridge-gdd/g2d_a10_grid.png` |
+| G3A | BODY | 14.3 | ExecutedData | GDD.md: 95 Numbered Rows, by Status |
+| G3B | BODY | 15.9 | GodotDesignBoard | One of Each, and the Newest Rows · GDD lines 25-26 verbatim · image `blackridge-gdd/g3b_dial_g_crop.png` |
+| G4 | BODY | 20.0 | GodotDesignBoard | Four Missions, One Thread Each · GDD lines 91-93 verbatim · image `blackridge-gdd/g4_watcher.png` |
 | G5A | BODY | 18.4 | GodotDesignBoard | Assignment 9's Technique, Now · GDD line 236 verbatim · image `blackridge-gdd/g5a_patrol_guard_f3.png` |
-| G5B | BODY | 18.4 | GodotDesignBoard | The Audit: A Case the Tests Missed · GDD line 288 verbatim |
-| G6 | BODY | 18.3 | GodotDesignBoard | Save Rules, Written Before the Code · GDD lines 178-181 verbatim · image `blackridge-gdd/g6_continue_after_relaunch.png` |
+| G5B | BODY | 17.7 | GodotDesignBoard | The Audit: A Case the Tests Missed · GDD line 289 verbatim |
+| G6 | BODY | 21.2 | GodotDesignBoard | Save Rules, Written Before the Code · GDD lines 178-181 verbatim · image `blackridge-gdd/g6_continue_after_relaunch.png` |
 | G7 | BODY | 15.2 | GodotDesignFigure | The Front Door, by Keyboard · image `blackridge-gdd/g7_front_door_pair.png` |
-| G8 | BODY | 19.1 | GodotDesignBoard | Reproduction: A Fresh Clone · GDD line 272 verbatim |
+| G8 | BODY | 19.1 | GodotDesignBoard | Reproduction: A Fresh Clone · GDD line 273 verbatim |
 | G9A | BODY | 17.3 | GodotDesignBoard | The Export: Decided First, Then Inspected · GDD line 238 verbatim |
-| G9B | BODY | 19.7 | GodotDesignBoard | Export-Ready, and Its Evidence · GDD line 273 verbatim |
+| G9B | BODY | 19.1 | GodotDesignBoard | Export-Ready, and Its Evidence · GDD line 274 verbatim |
 | G10A | BODY | 19.5 | LectureEvidenceTable | The Cost, Against the Tags |
 | G10B | BODY | 21.6 | ExecutedData | P9: A 10-Minute Windowed Drive at 45 FPS or More |
 | G11A | BODY | 17.8 | LectureEvidenceTable | Revised Because of Evidence |
-| G11B | BODY | 16.8 | GodotDesignBoard | What Is Not Proven · GDD line 254 verbatim |
-| G12 | BODY | 18.7 | LectureEvidenceTable | What the Pitch Said Would Exist |
+| G11B | BODY | 14.9 | GodotDesignBoard | What Is Not Proven · GDD line 254 verbatim |
+| G12 | BODY | 19.6 | LectureEvidenceTable | What the Pitch Said Would Exist |
 | V | VERDICT | 40.6 | ClaudeVerdictArtifact | Five Supervisory Capacities |
-| Y | HANDOFF | 27.1 | ClaudeComposerAsk | Why Blackridge Is Made This Way · composer: Please use Walker to revise one design hypothesis in my game design do… |
+| Y | HANDOFF | 26.5 | ClaudeComposerAsk | Why Blackridge Is Made This Way · composer: Please use Walker to revise one design hypothesis in my game design do… |
 | O | OUTRO | 3.6 | ClaudeTitleOutro | Why Blackridge Is Made This Way |
 
 ## Stills to cut (one frame each, PNG at the take's native 3420x2148, never retimed)

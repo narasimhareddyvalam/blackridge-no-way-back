@@ -287,172 +287,157 @@
       {
         "text": "The",
         "startFrame": 0,
-        "endFrame": 3
+        "endFrame": 27
       },
       {
         "text": "GDD",
-        "startFrame": 3,
-        "endFrame": 13
+        "startFrame": 27,
+        "endFrame": 37
       },
       {
         "text": "is",
-        "startFrame": 13,
-        "endFrame": 23
+        "startFrame": 37,
+        "endFrame": 47
       },
       {
         "text": "a",
-        "startFrame": 23,
-        "endFrame": 26
-      },
-      {
-        "text": "record",
-        "startFrame": 26,
-        "endFrame": 34
-      },
-      {
-        "text": "kept",
-        "startFrame": 34,
-        "endFrame": 41
-      },
-      {
-        "text": "true",
-        "startFrame": 41,
+        "startFrame": 47,
         "endFrame": 50
       },
       {
-        "text": "to",
+        "text": "record",
         "startFrame": 50,
-        "endFrame": 54
+        "endFrame": 58
+      },
+      {
+        "text": "kept",
+        "startFrame": 58,
+        "endFrame": 66
+      },
+      {
+        "text": "true",
+        "startFrame": 66,
+        "endFrame": 75
+      },
+      {
+        "text": "to",
+        "startFrame": 75,
+        "endFrame": 79
       },
       {
         "text": "the",
-        "startFrame": 54,
-        "endFrame": 57
+        "startFrame": 79,
+        "endFrame": 82
       },
       {
-        "text": "game.",
-        "startFrame": 57,
-        "endFrame": 64
-      },
-      {
-        "text": "It",
-        "startFrame": 73,
-        "endFrame": 74
-      },
-      {
-        "text": "said",
-        "startFrame": 74,
-        "endFrame": 80
-      },
-      {
-        "text": "three",
-        "startFrame": 80,
+        "text": "game:",
+        "startFrame": 82,
         "endFrame": 89
       },
       {
-        "text": "missions;",
-        "startFrame": 89,
-        "endFrame": 99
+        "text": "four",
+        "startFrame": 100,
+        "endFrame": 103
       },
       {
-        "text": "the",
-        "startFrame": 99,
-        "endFrame": 107
-      },
-      {
-        "text": "game",
-        "startFrame": 107,
-        "endFrame": 113
-      },
-      {
-        "text": "has",
-        "startFrame": 113,
-        "endFrame": 119
-      },
-      {
-        "text": "four.",
-        "startFrame": 119,
-        "endFrame": 128
-      },
-      {
-        "text": "Every",
-        "startFrame": 141,
-        "endFrame": 147
-      },
-      {
-        "text": "row",
-        "startFrame": 147,
-        "endFrame": 154
-      },
-      {
-        "text": "says",
-        "startFrame": 154,
-        "endFrame": 163
-      },
-      {
-        "text": "what",
-        "startFrame": 163,
-        "endFrame": 169
-      },
-      {
-        "text": "is",
-        "startFrame": 169,
-        "endFrame": 172
-      },
-      {
-        "text": "tested,",
-        "startFrame": 172,
-        "endFrame": 184
+        "text": "missions",
+        "startFrame": 103,
+        "endFrame": 112
       },
       {
         "text": "and",
-        "startFrame": 184,
+        "startFrame": 116,
+        "endFrame": 120
+      },
+      {
+        "text": "an",
+        "startFrame": 120,
+        "endFrame": 124
+      },
+      {
+        "text": "ending,",
+        "startFrame": 124,
+        "endFrame": 133
+      },
+      {
+        "text": "and",
+        "startFrame": 140,
+        "endFrame": 142
+      },
+      {
+        "text": "every",
+        "startFrame": 142,
+        "endFrame": 150
+      },
+      {
+        "text": "row",
+        "startFrame": 150,
+        "endFrame": 158
+      },
+      {
+        "text": "says",
+        "startFrame": 158,
+        "endFrame": 166
+      },
+      {
+        "text": "how",
+        "startFrame": 166,
+        "endFrame": 173
+      },
+      {
+        "text": "it",
+        "startFrame": 173,
+        "endFrame": 176
+      },
+      {
+        "text": "was",
+        "startFrame": 176,
+        "endFrame": 179
+      },
+      {
+        "text": "tested",
+        "startFrame": 179,
         "endFrame": 191
       },
       {
-        "text": "what",
+        "text": "and",
         "startFrame": 191,
-        "endFrame": 196
+        "endFrame": 201
       },
       {
-        "text": "still",
-        "startFrame": 196,
-        "endFrame": 203
-      },
-      {
-        "text": "waits",
-        "startFrame": 203,
-        "endFrame": 210
-      },
-      {
-        "text": "on",
-        "startFrame": 210,
-        "endFrame": 217
-      },
-      {
-        "text": "a",
-        "startFrame": 217,
-        "endFrame": 220
-      },
-      {
-        "text": "person.",
-        "startFrame": 220,
-        "endFrame": 229
-      },
-      {
-        "text": "Now,",
-        "startFrame": 245,
-        "endFrame": 254
+        "text": "what",
+        "startFrame": 201,
+        "endFrame": 206
       },
       {
         "text": "the",
-        "startFrame": 254,
-        "endFrame": 263
+        "startFrame": 206,
+        "endFrame": 211
+      },
+      {
+        "text": "author",
+        "startFrame": 211,
+        "endFrame": 217
+      },
+      {
+        "text": "decided.",
+        "startFrame": 217,
+        "endFrame": 235
+      },
+      {
+        "text": "Now,",
+        "startFrame": 251,
+        "endFrame": 261
+      },
+      {
+        "text": "the",
+        "startFrame": 261,
+        "endFrame": 272
       },
       {
         "text": "evidence.",
-        "startFrame": 263,
-        "endFrame": 274
+        "startFrame": 272,
+        "endFrame": 283
       }
     ],
     "G1A": [
@@ -741,11 +726,11 @@
       {
         "text": "The",
         "startFrame": 0,
-        "endFrame": 2
+        "endFrame": 3
       },
       {
         "text": "five",
-        "startFrame": 2,
+        "startFrame": 3,
         "endFrame": 11
       },
       {
@@ -756,11 +741,11 @@
       {
         "text": "from",
         "startFrame": 19,
-        "endFrame": 27
+        "endFrame": 26
       },
       {
         "text": "October",
-        "startFrame": 27,
+        "startFrame": 26,
         "endFrame": 37
       },
       {
@@ -786,11 +771,11 @@
       {
         "text": "bar,",
         "startFrame": 72,
-        "endFrame": 78
+        "endFrame": 79
       },
       {
         "text": "and",
-        "startFrame": 78,
+        "startFrame": 79,
         "endFrame": 85
       },
       {
@@ -856,26 +841,26 @@
       {
         "text": "wipers,",
         "startFrame": 209,
-        "endFrame": 223
+        "endFrame": 222
       },
       {
         "text": "the",
-        "startFrame": 226,
+        "startFrame": 224,
         "endFrame": 227
       },
       {
         "text": "mirrors",
         "startFrame": 227,
-        "endFrame": 234
+        "endFrame": 233
       },
       {
         "text": "and",
-        "startFrame": 234,
-        "endFrame": 242
+        "startFrame": 233,
+        "endFrame": 241
       },
       {
         "text": "collisions",
-        "startFrame": 242,
+        "startFrame": 241,
         "endFrame": 251
       },
       {
@@ -901,112 +886,147 @@
       {
         "text": "it",
         "startFrame": 287,
-        "endFrame": 292
+        "endFrame": 293
       },
       {
         "text": "feels",
-        "startFrame": 292,
+        "startFrame": 293,
         "endFrame": 298
       },
       {
         "text": "satisfying",
         "startFrame": 298,
-        "endFrame": 317
+        "endFrame": 316
       },
       {
         "text": "is",
-        "startFrame": 317,
+        "startFrame": 316,
         "endFrame": 324
       },
       {
-        "text": "still",
-        "startFrame": 324,
-        "endFrame": 331
-      },
-      {
         "text": "the",
-        "startFrame": 331,
-        "endFrame": 335
+        "startFrame": 324,
+        "endFrame": 327
       },
       {
         "text": "author's",
-        "startFrame": 335,
-        "endFrame": 347
+        "startFrame": 327,
+        "endFrame": 340
       },
       {
-        "text": "call.",
-        "startFrame": 347,
-        "endFrame": 353
+        "text": "call,",
+        "startFrame": 340,
+        "endFrame": 344
       },
       {
-        "text": "That",
-        "startFrame": 371,
-        "endFrame": 375
-      },
-      {
-        "text": "split,",
-        "startFrame": 375,
-        "endFrame": 385
-      },
-      {
-        "text": "a",
-        "startFrame": 392,
-        "endFrame": 394
-      },
-      {
-        "text": "passing",
-        "startFrame": 394,
-        "endFrame": 404
-      },
-      {
-        "text": "test",
-        "startFrame": 404,
-        "endFrame": 412
-      },
-      {
-        "text": "beside",
-        "startFrame": 412,
-        "endFrame": 423
-      },
-      {
-        "text": "a",
-        "startFrame": 423,
-        "endFrame": 427
-      },
-      {
-        "text": "pending",
-        "startFrame": 427,
-        "endFrame": 435
-      },
-      {
-        "text": "judgment,",
-        "startFrame": 435,
-        "endFrame": 449
-      },
-      {
-        "text": "runs",
-        "startFrame": 449,
-        "endFrame": 461
-      },
-      {
-        "text": "through",
-        "startFrame": 461,
-        "endFrame": 471
+        "text": "and",
+        "startFrame": 344,
+        "endFrame": 352
       },
       {
         "text": "the",
-        "startFrame": 471,
+        "startFrame": 352,
+        "endFrame": 355
+      },
+      {
+        "text": "author",
+        "startFrame": 355,
+        "endFrame": 361
+      },
+      {
+        "text": "played",
+        "startFrame": 361,
+        "endFrame": 370
+      },
+      {
+        "text": "it",
+        "startFrame": 370,
+        "endFrame": 374
+      },
+      {
+        "text": "and",
+        "startFrame": 374,
+        "endFrame": 377
+      },
+      {
+        "text": "approved",
+        "startFrame": 377,
+        "endFrame": 385
+      },
+      {
+        "text": "it.",
+        "startFrame": 385,
+        "endFrame": 395
+      },
+      {
+        "text": "That",
+        "startFrame": 407,
+        "endFrame": 411
+      },
+      {
+        "text": "pairing,",
+        "startFrame": 411,
+        "endFrame": 422
+      },
+      {
+        "text": "a",
+        "startFrame": 428,
+        "endFrame": 430
+      },
+      {
+        "text": "passing",
+        "startFrame": 430,
+        "endFrame": 439
+      },
+      {
+        "text": "test",
+        "startFrame": 439,
+        "endFrame": 447
+      },
+      {
+        "text": "beside",
+        "startFrame": 447,
+        "endFrame": 458
+      },
+      {
+        "text": "the",
+        "startFrame": 458,
+        "endFrame": 463
+      },
+      {
+        "text": "author's",
+        "startFrame": 463,
         "endFrame": 475
       },
       {
-        "text": "whole",
+        "text": "judgment,",
         "startFrame": 475,
-        "endFrame": 479
+        "endFrame": 484
+      },
+      {
+        "text": "runs",
+        "startFrame": 492,
+        "endFrame": 497
+      },
+      {
+        "text": "through",
+        "startFrame": 497,
+        "endFrame": 506
+      },
+      {
+        "text": "the",
+        "startFrame": 506,
+        "endFrame": 509
+      },
+      {
+        "text": "whole",
+        "startFrame": 509,
+        "endFrame": 515
       },
       {
         "text": "document.",
-        "startFrame": 479,
-        "endFrame": 496
+        "startFrame": 515,
+        "endFrame": 532
       }
     ],
     "G2A": [
@@ -1592,31 +1612,31 @@
       {
         "text": "wired",
         "startFrame": 36,
-        "endFrame": 44
+        "endFrame": 43
       },
       {
         "text": "to",
-        "startFrame": 44,
-        "endFrame": 49
+        "startFrame": 43,
+        "endFrame": 48
       },
       {
         "text": "the",
-        "startFrame": 49,
+        "startFrame": 48,
         "endFrame": 52
       },
       {
         "text": "player:",
         "startFrame": 52,
-        "endFrame": 60
+        "endFrame": 59
       },
       {
         "text": "the",
         "startFrame": 68,
-        "endFrame": 70
+        "endFrame": 69
       },
       {
         "text": "phone",
-        "startFrame": 70,
+        "startFrame": 69,
         "endFrame": 76
       },
       {
@@ -1652,11 +1672,11 @@
       {
         "text": "into",
         "startFrame": 126,
-        "endFrame": 135
+        "endFrame": 134
       },
       {
         "text": "the",
-        "startFrame": 135,
+        "startFrame": 134,
         "endFrame": 139
       },
       {
@@ -1666,17 +1686,17 @@
       },
       {
         "text": "his",
-        "startFrame": 151,
+        "startFrame": 152,
         "endFrame": 154
       },
       {
         "text": "shock",
         "startFrame": 154,
-        "endFrame": 161
+        "endFrame": 162
       },
       {
         "text": "after",
-        "startFrame": 161,
+        "startFrame": 162,
         "endFrame": 172
       },
       {
@@ -1687,7 +1707,7 @@
       {
         "text": "hit,",
         "startFrame": 176,
-        "endFrame": 179
+        "endFrame": 181
       },
       {
         "text": "the",
@@ -1697,142 +1717,152 @@
       {
         "text": "rifle's",
         "startFrame": 187,
-        "endFrame": 196
+        "endFrame": 197
       },
       {
         "text": "reload.",
-        "startFrame": 213,
-        "endFrame": 229
+        "startFrame": 197,
+        "endFrame": 209
       },
       {
         "text": "Assignment",
         "startFrame": 230,
-        "endFrame": 241
+        "endFrame": 239
       },
       {
         "text": "Nine's",
-        "startFrame": 249,
-        "endFrame": 256
+        "startFrame": 246,
+        "endFrame": 252
       },
       {
         "text": "guards",
-        "startFrame": 257,
-        "endFrame": 263
+        "startFrame": 253,
+        "endFrame": 259
       },
       {
         "text": "decide",
-        "startFrame": 263,
-        "endFrame": 275
+        "startFrame": 259,
+        "endFrame": 271
       },
       {
         "text": "in",
-        "startFrame": 275,
-        "endFrame": 282
+        "startFrame": 271,
+        "endFrame": 278
       },
       {
-        "text": "three",
-        "startFrame": 282,
-        "endFrame": 289
+        "text": "Missions",
+        "startFrame": 278,
+        "endFrame": 284
       },
       {
-        "text": "missions,",
+        "text": "Two",
         "startFrame": 289,
-        "endFrame": 298
+        "endFrame": 294
+      },
+      {
+        "text": "to",
+        "startFrame": 294,
+        "endFrame": 299
+      },
+      {
+        "text": "Four,",
+        "startFrame": 300,
+        "endFrame": 304
       },
       {
         "text": "and",
-        "startFrame": 307,
-        "endFrame": 310
+        "startFrame": 305,
+        "endFrame": 314
       },
       {
         "text": "F3",
-        "startFrame": 310,
-        "endFrame": 322
+        "startFrame": 314,
+        "endFrame": 326
       },
       {
         "text": "shows",
-        "startFrame": 322,
-        "endFrame": 329
+        "startFrame": 326,
+        "endFrame": 334
       },
       {
         "text": "each",
-        "startFrame": 329,
-        "endFrame": 336
+        "startFrame": 334,
+        "endFrame": 340
       },
       {
         "text": "guard's",
-        "startFrame": 336,
-        "endFrame": 352
-      },
-      {
-        "text": "branch,",
-        "startFrame": 352,
+        "startFrame": 340,
         "endFrame": 357
       },
       {
-        "text": "meter",
-        "startFrame": 364,
-        "endFrame": 370
+        "text": "branch,",
+        "startFrame": 357,
+        "endFrame": 361
       },
       {
-        "text": "and",
-        "startFrame": 370,
+        "text": "meter",
+        "startFrame": 369,
         "endFrame": 374
       },
       {
-        "text": "sight.",
+        "text": "and",
         "startFrame": 374,
-        "endFrame": 383
+        "endFrame": 379
+      },
+      {
+        "text": "sight.",
+        "startFrame": 379,
+        "endFrame": 388
       },
       {
         "text": "The",
-        "startFrame": 397,
-        "endFrame": 398
+        "startFrame": 388,
+        "endFrame": 403
       },
       {
         "text": "teaching",
-        "startFrame": 398,
-        "endFrame": 406
+        "startFrame": 403,
+        "endFrame": 411
       },
       {
         "text": "projects",
-        "startFrame": 406,
-        "endFrame": 421
+        "startFrame": 411,
+        "endFrame": 425
       },
       {
         "text": "from",
-        "startFrame": 421,
-        "endFrame": 428
+        "startFrame": 425,
+        "endFrame": 433
       },
       {
         "text": "Assignment",
-        "startFrame": 428,
-        "endFrame": 439
+        "startFrame": 433,
+        "endFrame": 444
       },
       {
         "text": "Nine",
-        "startFrame": 444,
-        "endFrame": 448
+        "startFrame": 449,
+        "endFrame": 453
       },
       {
         "text": "ship",
-        "startFrame": 448,
-        "endFrame": 461
+        "startFrame": 454,
+        "endFrame": 466
       },
       {
         "text": "beside",
-        "startFrame": 461,
-        "endFrame": 471
+        "startFrame": 466,
+        "endFrame": 476
       },
       {
         "text": "the",
-        "startFrame": 471,
-        "endFrame": 475
+        "startFrame": 476,
+        "endFrame": 481
       },
       {
         "text": "game.",
-        "startFrame": 475,
-        "endFrame": 482
+        "startFrame": 481,
+        "endFrame": 487
       }
     ],
     "G2D": [
@@ -1844,11 +1874,11 @@
       {
         "text": "the",
         "startFrame": 3,
-        "endFrame": 7
+        "endFrame": 6
       },
       {
         "text": "final",
-        "startFrame": 7,
+        "startFrame": 6,
         "endFrame": 14
       },
       {
@@ -1878,500 +1908,445 @@
       },
       {
         "text": "and",
-        "startFrame": 72,
-        "endFrame": 75
+        "startFrame": 68,
+        "endFrame": 76
       },
       {
         "text": "an",
-        "startFrame": 75,
-        "endFrame": 79
+        "startFrame": 76,
+        "endFrame": 80
       },
       {
         "text": "ending,",
-        "startFrame": 79,
+        "startFrame": 80,
         "endFrame": 88
       },
       {
         "text": "checkpoint",
         "startFrame": 88,
-        "endFrame": 101
+        "endFrame": 102
       },
       {
         "text": "saves,",
-        "startFrame": 101,
+        "startFrame": 102,
         "endFrame": 115
       },
       {
         "text": "the",
         "startFrame": 115,
-        "endFrame": 126
+        "endFrame": 127
       },
       {
         "text": "export,",
-        "startFrame": 126,
+        "startFrame": 127,
         "endFrame": 137
       },
       {
         "text": "ninety-seven",
-        "startFrame": 143,
-        "endFrame": 149
+        "startFrame": 144,
+        "endFrame": 150
       },
       {
         "text": "sound",
-        "startFrame": 149,
-        "endFrame": 167
+        "startFrame": 151,
+        "endFrame": 170
       },
       {
         "text": "effects",
-        "startFrame": 167,
+        "startFrame": 170,
         "endFrame": 176
       },
       {
-        "text": "the",
-        "startFrame": 176,
-        "endFrame": 184
-      },
-      {
-        "text": "author",
-        "startFrame": 184,
-        "endFrame": 189
-      },
-      {
         "text": "generated",
-        "startFrame": 189,
-        "endFrame": 205
+        "startFrame": 176,
+        "endFrame": 192
       },
       {
         "text": "with",
-        "startFrame": 205,
-        "endFrame": 211
+        "startFrame": 192,
+        "endFrame": 200
       },
       {
         "text": "ElevenLabs,",
-        "startFrame": 229,
-        "endFrame": 244
+        "startFrame": 217,
+        "endFrame": 232
       },
       {
         "text": "props",
-        "startFrame": 246,
-        "endFrame": 251
+        "startFrame": 234,
+        "endFrame": 238
       },
       {
         "text": "built",
-        "startFrame": 251,
-        "endFrame": 259
-      },
-      {
-        "text": "from",
-        "startFrame": 259,
-        "endFrame": 265
-      },
-      {
-        "text": "published",
-        "startFrame": 265,
-        "endFrame": 275
-      },
-      {
-        "text": "standards,",
-        "startFrame": 275,
-        "endFrame": 290
-      },
-      {
-        "text": "livelier",
-        "startFrame": 299,
-        "endFrame": 309
-      },
-      {
-        "text": "places,",
-        "startFrame": 309,
-        "endFrame": 320
-      },
-      {
-        "text": "and",
-        "startFrame": 320,
-        "endFrame": 329
-      },
-      {
-        "text": "a",
-        "startFrame": 329,
-        "endFrame": 332
-      },
-      {
-        "text": "play",
-        "startFrame": 332,
-        "endFrame": 337
-      },
-      {
-        "text": "screen",
-        "startFrame": 337,
-        "endFrame": 346
-      },
-      {
-        "text": "picked",
-        "startFrame": 346,
-        "endFrame": 356
-      },
-      {
-        "text": "from",
-        "startFrame": 356,
-        "endFrame": 361
-      },
-      {
-        "text": "drawn",
-        "startFrame": 361,
-        "endFrame": 370
-      },
-      {
-        "text": "designs.",
-        "startFrame": 370,
-        "endFrame": 386
-      },
-      {
-        "text": "Each",
-        "startFrame": 401,
-        "endFrame": 407
-      },
-      {
-        "text": "has",
-        "startFrame": 407,
-        "endFrame": 410
-      },
-      {
-        "text": "its",
-        "startFrame": 410,
-        "endFrame": 417
-      },
-      {
-        "text": "tests.",
-        "startFrame": 417,
-        "endFrame": 429
-      },
-      {
-        "text": "How",
-        "startFrame": 440,
-        "endFrame": 443
-      },
-      {
-        "text": "it",
-        "startFrame": 443,
-        "endFrame": 446
-      },
-      {
-        "text": "all",
-        "startFrame": 446,
-        "endFrame": 450
-      },
-      {
-        "text": "looks",
-        "startFrame": 450,
-        "endFrame": 457
-      },
-      {
-        "text": "and",
-        "startFrame": 457,
-        "endFrame": 464
-      },
-      {
-        "text": "sounds",
-        "startFrame": 464,
-        "endFrame": 476
-      },
-      {
-        "text": "is",
-        "startFrame": 476,
-        "endFrame": 479
-      },
-      {
-        "text": "still",
-        "startFrame": 479,
-        "endFrame": 485
-      },
-      {
-        "text": "the",
-        "startFrame": 485,
-        "endFrame": 490
-      },
-      {
-        "text": "author's",
-        "startFrame": 490,
-        "endFrame": 498
-      },
-      {
-        "text": "to",
-        "startFrame": 498,
-        "endFrame": 505
-      },
-      {
-        "text": "judge.",
-        "startFrame": 505,
-        "endFrame": 514
-      }
-    ],
-    "G3A": [
-      {
-        "text": "So",
-        "startFrame": 0,
-        "endFrame": 4
-      },
-      {
-        "text": "how",
-        "startFrame": 4,
-        "endFrame": 9
-      },
-      {
-        "text": "much",
-        "startFrame": 9,
-        "endFrame": 16
-      },
-      {
-        "text": "of",
-        "startFrame": 16,
-        "endFrame": 20
-      },
-      {
-        "text": "this",
-        "startFrame": 20,
-        "endFrame": 25
-      },
-      {
-        "text": "design",
-        "startFrame": 25,
-        "endFrame": 34
-      },
-      {
-        "text": "is",
-        "startFrame": 34,
-        "endFrame": 40
-      },
-      {
-        "text": "proven?",
-        "startFrame": 40,
-        "endFrame": 50
-      },
-      {
-        "text": "The",
-        "startFrame": 59,
-        "endFrame": 62
-      },
-      {
-        "text": "GDD",
-        "startFrame": 62,
-        "endFrame": 71
-      },
-      {
-        "text": "has",
-        "startFrame": 71,
-        "endFrame": 80
-      },
-      {
-        "text": "ninety-five",
-        "startFrame": 89,
-        "endFrame": 96
-      },
-      {
-        "text": "numbered",
-        "startFrame": 97,
-        "endFrame": 111
-      },
-      {
-        "text": "rows.",
-        "startFrame": 111,
-        "endFrame": 119
-      },
-      {
-        "text": "Eighty-six",
-        "startFrame": 131,
-        "endFrame": 142
-      },
-      {
-        "text": "are",
-        "startFrame": 143,
-        "endFrame": 152
-      },
-      {
-        "text": "tested",
-        "startFrame": 152,
-        "endFrame": 161
-      },
-      {
-        "text": "by",
-        "startFrame": 161,
-        "endFrame": 167
-      },
-      {
-        "text": "an",
-        "startFrame": 167,
-        "endFrame": 172
-      },
-      {
-        "text": "automated",
-        "startFrame": 172,
-        "endFrame": 182
-      },
-      {
-        "text": "check.",
-        "startFrame": 182,
-        "endFrame": 193
-      },
-      {
-        "text": "One",
-        "startFrame": 203,
-        "endFrame": 206
-      },
-      {
-        "text": "is",
-        "startFrame": 206,
-        "endFrame": 209
-      },
-      {
-        "text": "built",
-        "startFrame": 209,
-        "endFrame": 217
-      },
-      {
-        "text": "but",
-        "startFrame": 217,
-        "endFrame": 223
-      },
-      {
-        "text": "unpinned,",
-        "startFrame": 223,
-        "endFrame": 241
-      },
-      {
-        "text": "one",
-        "startFrame": 246,
+        "startFrame": 238,
         "endFrame": 247
       },
       {
-        "text": "was",
+        "text": "from",
         "startFrame": 247,
-        "endFrame": 251
+        "endFrame": 253
       },
       {
-        "text": "proposed",
-        "startFrame": 251,
-        "endFrame": 261
+        "text": "published",
+        "startFrame": 253,
+        "endFrame": 263
       },
       {
-        "text": "and",
-        "startFrame": 261,
-        "endFrame": 270
-      },
-      {
-        "text": "dropped,",
-        "startFrame": 270,
+        "text": "standards,",
+        "startFrame": 263,
         "endFrame": 278
       },
       {
-        "text": "and",
-        "startFrame": 278,
-        "endFrame": 289
-      },
-      {
-        "text": "seven",
-        "startFrame": 289,
+        "text": "livelier",
+        "startFrame": 287,
         "endFrame": 298
       },
       {
-        "text": "wait",
-        "startFrame": 301,
-        "endFrame": 304
+        "text": "places,",
+        "startFrame": 298,
+        "endFrame": 308
       },
       {
-        "text": "only",
-        "startFrame": 305,
-        "endFrame": 315
+        "text": "and",
+        "startFrame": 308,
+        "endFrame": 317
       },
       {
-        "text": "on",
-        "startFrame": 315,
+        "text": "a",
+        "startFrame": 317,
         "endFrame": 320
       },
       {
-        "text": "the",
+        "text": "play",
         "startFrame": 320,
         "endFrame": 325
       },
       {
-        "text": "author.",
+        "text": "screen",
         "startFrame": 325,
         "endFrame": 334
       },
       {
-        "text": "Fifteen",
-        "startFrame": 346,
-        "endFrame": 356
+        "text": "picked",
+        "startFrame": 334,
+        "endFrame": 344
       },
       {
-        "text": "rows",
-        "startFrame": 357,
-        "endFrame": 367
+        "text": "from",
+        "startFrame": 344,
+        "endFrame": 351
       },
       {
-        "text": "in",
-        "startFrame": 367,
+        "text": "drawn",
+        "startFrame": 351,
+        "endFrame": 358
+      },
+      {
+        "text": "designs.",
+        "startFrame": 358,
         "endFrame": 374
       },
       {
-        "text": "all",
-        "startFrame": 374,
-        "endFrame": 377
-      },
-      {
-        "text": "name",
-        "startFrame": 377,
-        "endFrame": 385
-      },
-      {
-        "text": "a",
-        "startFrame": 390,
-        "endFrame": 390
-      },
-      {
-        "text": "judgment",
-        "startFrame": 390,
+        "text": "Each",
+        "startFrame": 395,
         "endFrame": 401
       },
       {
-        "text": "no",
+        "text": "has",
         "startFrame": 401,
-        "endFrame": 409
+        "endFrame": 405
+      },
+      {
+        "text": "its",
+        "startFrame": 405,
+        "endFrame": 412
+      },
+      {
+        "text": "tests,",
+        "startFrame": 412,
+        "endFrame": 422
+      },
+      {
+        "text": "and",
+        "startFrame": 422,
+        "endFrame": 432
+      },
+      {
+        "text": "the",
+        "startFrame": 432,
+        "endFrame": 435
+      },
+      {
+        "text": "author",
+        "startFrame": 435,
+        "endFrame": 441
+      },
+      {
+        "text": "played",
+        "startFrame": 441,
+        "endFrame": 450
+      },
+      {
+        "text": "it",
+        "startFrame": 450,
+        "endFrame": 456
+      },
+      {
+        "text": "and",
+        "startFrame": 456,
+        "endFrame": 460
+      },
+      {
+        "text": "approved",
+        "startFrame": 460,
+        "endFrame": 469
+      },
+      {
+        "text": "how",
+        "startFrame": 469,
+        "endFrame": 477
+      },
+      {
+        "text": "it",
+        "startFrame": 477,
+        "endFrame": 482
+      },
+      {
+        "text": "looks",
+        "startFrame": 482,
+        "endFrame": 486
+      },
+      {
+        "text": "and",
+        "startFrame": 486,
+        "endFrame": 494
+      },
+      {
+        "text": "sounds.",
+        "startFrame": 494,
+        "endFrame": 507
+      }
+    ],
+    "G3A": [
+      {
+        "text": "How",
+        "startFrame": 0,
+        "endFrame": 4
+      },
+      {
+        "text": "much",
+        "startFrame": 4,
+        "endFrame": 10
+      },
+      {
+        "text": "is",
+        "startFrame": 10,
+        "endFrame": 14
+      },
+      {
+        "text": "proven?",
+        "startFrame": 14,
+        "endFrame": 24
+      },
+      {
+        "text": "Of",
+        "startFrame": 24,
+        "endFrame": 34
+      },
+      {
+        "text": "ninety-five",
+        "startFrame": 40,
+        "endFrame": 46
+      },
+      {
+        "text": "numbered",
+        "startFrame": 47,
+        "endFrame": 61
+      },
+      {
+        "text": "rows,",
+        "startFrame": 61,
+        "endFrame": 69
+      },
+      {
+        "text": "eighty-eight",
+        "startFrame": 77,
+        "endFrame": 84
+      },
+      {
+        "text": "are",
+        "startFrame": 85,
+        "endFrame": 95
+      },
+      {
+        "text": "tested.",
+        "startFrame": 95,
+        "endFrame": 106
+      },
+      {
+        "text": "The",
+        "startFrame": 118,
+        "endFrame": 120
+      },
+      {
+        "text": "author",
+        "startFrame": 120,
+        "endFrame": 126
+      },
+      {
+        "text": "played",
+        "startFrame": 126,
+        "endFrame": 135
+      },
+      {
+        "text": "all",
+        "startFrame": 135,
+        "endFrame": 142
+      },
+      {
+        "text": "ninety-three",
+        "startFrame": 148,
+        "endFrame": 154
+      },
+      {
+        "text": "built",
+        "startFrame": 154,
+        "endFrame": 167
+      },
+      {
+        "text": "rows",
+        "startFrame": 167,
+        "endFrame": 175
+      },
+      {
+        "text": "and",
+        "startFrame": 175,
+        "endFrame": 183
+      },
+      {
+        "text": "approved",
+        "startFrame": 183,
+        "endFrame": 191
+      },
+      {
+        "text": "them.",
+        "startFrame": 191,
+        "endFrame": 200
+      },
+      {
+        "text": "Fourteen",
+        "startFrame": 215,
+        "endFrame": 229
+      },
+      {
+        "text": "are",
+        "startFrame": 230,
+        "endFrame": 236
+      },
+      {
+        "text": "judgments",
+        "startFrame": 236,
+        "endFrame": 247
+      },
+      {
+        "text": "no",
+        "startFrame": 247,
+        "endFrame": 257
       },
       {
         "text": "test",
-        "startFrame": 409,
-        "endFrame": 417
+        "startFrame": 257,
+        "endFrame": 266
       },
       {
         "text": "can",
-        "startFrame": 417,
-        "endFrame": 424
+        "startFrame": 266,
+        "endFrame": 272
       },
       {
         "text": "make,",
-        "startFrame": 424,
-        "endFrame": 430
+        "startFrame": 272,
+        "endFrame": 278
       },
       {
-        "text": "like",
-        "startFrame": 430,
-        "endFrame": 437
+        "text": "and",
+        "startFrame": 282,
+        "endFrame": 285
       },
       {
-        "text": "whether",
-        "startFrame": 437,
-        "endFrame": 445
+        "text": "the",
+        "startFrame": 286,
+        "endFrame": 289
       },
       {
-        "text": "it's",
-        "startFrame": 445,
-        "endFrame": 451
+        "text": "author",
+        "startFrame": 289,
+        "endFrame": 296
       },
       {
-        "text": "fun.",
-        "startFrame": 451,
-        "endFrame": 458
+        "text": "made",
+        "startFrame": 296,
+        "endFrame": 302
+      },
+      {
+        "text": "each",
+        "startFrame": 302,
+        "endFrame": 311
+      },
+      {
+        "text": "one.",
+        "startFrame": 311,
+        "endFrame": 318
+      },
+      {
+        "text": "Two",
+        "startFrame": 328,
+        "endFrame": 331
+      },
+      {
+        "text": "were",
+        "startFrame": 331,
+        "endFrame": 335
+      },
+      {
+        "text": "proposed",
+        "startFrame": 335,
+        "endFrame": 346
+      },
+      {
+        "text": "and",
+        "startFrame": 346,
+        "endFrame": 355
+      },
+      {
+        "text": "left",
+        "startFrame": 355,
+        "endFrame": 360
+      },
+      {
+        "text": "out:",
+        "startFrame": 360,
+        "endFrame": 371
+      },
+      {
+        "text": "a",
+        "startFrame": 377,
+        "endFrame": 379
+      },
+      {
+        "text": "jump,",
+        "startFrame": 379,
+        "endFrame": 388
+      },
+      {
+        "text": "and",
+        "startFrame": 388,
+        "endFrame": 394
+      },
+      {
+        "text": "voices.",
+        "startFrame": 394,
+        "endFrame": 407
       }
     ],
     "G3B": [
@@ -2388,11 +2363,11 @@
       {
         "text": "each.",
         "startFrame": 7,
-        "endFrame": 11
+        "endFrame": 12
       },
       {
         "text": "Tested:",
-        "startFrame": 11,
+        "startFrame": 12,
         "endFrame": 23
       },
       {
@@ -2433,41 +2408,41 @@
       {
         "text": "on",
         "startFrame": 71,
-        "endFrame": 75
+        "endFrame": 76
       },
       {
         "text": "the",
-        "startFrame": 75,
+        "startFrame": 76,
         "endFrame": 79
       },
       {
         "text": "gear",
         "startFrame": 79,
-        "endFrame": 83
+        "endFrame": 84
       },
       {
         "text": "lever",
-        "startFrame": 83,
+        "startFrame": 84,
         "endFrame": 92
       },
       {
         "text": "and",
-        "startFrame": 92,
-        "endFrame": 97
+        "startFrame": 95,
+        "endFrame": 98
       },
       {
         "text": "the",
-        "startFrame": 97,
-        "endFrame": 100
+        "startFrame": 98,
+        "endFrame": 101
       },
       {
         "text": "van's",
-        "startFrame": 100,
-        "endFrame": 109
+        "startFrame": 101,
+        "endFrame": 112
       },
       {
         "text": "health",
-        "startFrame": 109,
+        "startFrame": 112,
         "endFrame": 118
       },
       {
@@ -2478,52 +2453,52 @@
       {
         "text": "the",
         "startFrame": 122,
-        "endFrame": 125
+        "endFrame": 126
       },
       {
         "text": "dial,",
-        "startFrame": 125,
+        "startFrame": 126,
         "endFrame": 134
       },
       {
         "text": "both",
-        "startFrame": 134,
-        "endFrame": 142
+        "startFrame": 140,
+        "endFrame": 143
       },
       {
         "text": "from",
-        "startFrame": 142,
-        "endFrame": 149
+        "startFrame": 143,
+        "endFrame": 150
       },
       {
         "text": "December",
-        "startFrame": 149,
-        "endFrame": 159
+        "startFrame": 150,
+        "endFrame": 160
       },
       {
         "text": "nineteenth;",
         "startFrame": 172,
-        "endFrame": 184
+        "endFrame": 183
       },
       {
         "text": "there",
-        "startFrame": 185,
-        "endFrame": 188
+        "startFrame": 184,
+        "endFrame": 187
       },
       {
         "text": "are",
-        "startFrame": 188,
+        "startFrame": 187,
         "endFrame": 190
       },
       {
         "text": "no",
         "startFrame": 190,
-        "endFrame": 196
+        "endFrame": 194
       },
       {
         "text": "power-ups,",
-        "startFrame": 204,
-        "endFrame": 212
+        "startFrame": 203,
+        "endFrame": 211
       },
       {
         "text": "by",
@@ -2536,366 +2511,456 @@
         "endFrame": 231
       },
       {
-        "text": "Implemented:",
-        "startFrame": 244,
-        "endFrame": 256
+        "text": "Tested",
+        "startFrame": 247,
+        "endFrame": 260
       },
       {
-        "text": "smooth",
-        "startFrame": 256,
-        "endFrame": 267
-      },
-      {
-        "text": "driving",
-        "startFrame": 267,
-        "endFrame": 281
-      },
-      {
-        "text": "in",
-        "startFrame": 284,
-        "endFrame": 287
-      },
-      {
-        "text": "rain,",
-        "startFrame": 287,
-        "endFrame": 295
-      },
-      {
-        "text": "running",
-        "startFrame": 295,
-        "endFrame": 307
-      },
-      {
-        "text": "but",
-        "startFrame": 307,
-        "endFrame": 314
-      },
-      {
-        "text": "unjudged.",
-        "startFrame": 314,
-        "endFrame": 334
-      },
-      {
-        "text": "Proposed:",
-        "startFrame": 341,
-        "endFrame": 352
-      },
-      {
-        "text": "a",
-        "startFrame": 357,
-        "endFrame": 361
-      },
-      {
-        "text": "jump,",
-        "startFrame": 361,
-        "endFrame": 368
-      },
-      {
-        "text": "left",
-        "startFrame": 368,
-        "endFrame": 377
-      },
-      {
-        "text": "out.",
-        "startFrame": 377,
-        "endFrame": 388
-      },
-      {
-        "text": "Pending:",
-        "startFrame": 398,
-        "endFrame": 406
-      },
-      {
-        "text": "whether",
-        "startFrame": 406,
-        "endFrame": 417
+        "text": "by",
+        "startFrame": 260,
+        "endFrame": 263
       },
       {
         "text": "the",
-        "startFrame": 417,
-        "endFrame": 422
+        "startFrame": 263,
+        "endFrame": 268
+      },
+      {
+        "text": "author's",
+        "startFrame": 268,
+        "endFrame": 279
+      },
+      {
+        "text": "hand:",
+        "startFrame": 279,
+        "endFrame": 289
+      },
+      {
+        "text": "smooth",
+        "startFrame": 293,
+        "endFrame": 298
+      },
+      {
+        "text": "driving",
+        "startFrame": 298,
+        "endFrame": 312
+      },
+      {
+        "text": "in",
+        "startFrame": 315,
+        "endFrame": 318
+      },
+      {
+        "text": "rain.",
+        "startFrame": 318,
+        "endFrame": 326
+      },
+      {
+        "text": "Proposed:",
+        "startFrame": 336,
+        "endFrame": 344
+      },
+      {
+        "text": "a",
+        "startFrame": 344,
+        "endFrame": 355
+      },
+      {
+        "text": "jump,",
+        "startFrame": 355,
+        "endFrame": 361
+      },
+      {
+        "text": "left",
+        "startFrame": 361,
+        "endFrame": 371
+      },
+      {
+        "text": "out.",
+        "startFrame": 371,
+        "endFrame": 382
+      },
+      {
+        "text": "Approved",
+        "startFrame": 392,
+        "endFrame": 400
+      },
+      {
+        "text": "by",
+        "startFrame": 400,
+        "endFrame": 407
+      },
+      {
+        "text": "the",
+        "startFrame": 407,
+        "endFrame": 412
+      },
+      {
+        "text": "author:",
+        "startFrame": 412,
+        "endFrame": 421
+      },
+      {
+        "text": "whether",
+        "startFrame": 421,
+        "endFrame": 431
+      },
+      {
+        "text": "the",
+        "startFrame": 431,
+        "endFrame": 436
       },
       {
         "text": "loop",
-        "startFrame": 422,
-        "endFrame": 427
+        "startFrame": 436,
+        "endFrame": 441
       },
       {
         "text": "is",
-        "startFrame": 427,
-        "endFrame": 432
+        "startFrame": 441,
+        "endFrame": 447
       },
       {
         "text": "fun.",
-        "startFrame": 432,
-        "endFrame": 441
+        "startFrame": 447,
+        "endFrame": 455
       }
     ],
     "G4": [
       {
-        "text": "The",
+        "text": "Four",
         "startFrame": 0,
-        "endFrame": 3
+        "endFrame": 5
       },
       {
-        "text": "October",
-        "startFrame": 3,
-        "endFrame": 13
+        "text": "missions,",
+        "startFrame": 5,
+        "endFrame": 14
       },
       {
-        "text": "plan",
-        "startFrame": 13,
-        "endFrame": 24
+        "text": "one",
+        "startFrame": 21,
+        "endFrame": 25
       },
       {
-        "text": "had",
-        "startFrame": 24,
+        "text": "thread",
+        "startFrame": 25,
         "endFrame": 31
       },
       {
-        "text": "three",
+        "text": "each,",
         "startFrame": 31,
         "endFrame": 40
       },
       {
-        "text": "missions.",
-        "startFrame": 40,
-        "endFrame": 49
-      },
-      {
-        "text": "In",
-        "startFrame": 67,
-        "endFrame": 69
-      },
-      {
-        "text": "mid-December",
-        "startFrame": 79,
-        "endFrame": 88
+        "text": "as",
+        "startFrame": 43,
+        "endFrame": 46
       },
       {
         "text": "the",
+        "startFrame": 46,
+        "endFrame": 51
+      },
+      {
+        "text": "GDD",
+        "startFrame": 51,
+        "endFrame": 60
+      },
+      {
+        "text": "sets",
+        "startFrame": 60,
+        "endFrame": 70
+      },
+      {
+        "text": "them",
+        "startFrame": 70,
+        "endFrame": 78
+      },
+      {
+        "text": "out:",
+        "startFrame": 78,
+        "endFrame": 83
+      },
+      {
+        "text": "Night",
         "startFrame": 89,
-        "endFrame": 90
+        "endFrame": 92
       },
       {
-        "text": "author",
-        "startFrame": 90,
-        "endFrame": 98
+        "text": "Freight,",
+        "startFrame": 92,
+        "endFrame": 101
       },
       {
-        "text": "called",
-        "startFrame": 98,
-        "endFrame": 104
-      },
-      {
-        "text": "the",
-        "startFrame": 104,
+        "text": "The",
+        "startFrame": 108,
         "endFrame": 109
       },
       {
-        "text": "story",
+        "text": "Wrong",
         "startFrame": 109,
-        "endFrame": 120
+        "endFrame": 114
       },
       {
-        "text": "\"disconnected",
-        "startFrame": 120,
-        "endFrame": 134
-      },
-      {
-        "text": "after",
-        "startFrame": 134,
-        "endFrame": 148
-      },
-      {
-        "text": "loading",
-        "startFrame": 148,
-        "endFrame": 157
-      },
-      {
-        "text": "the",
-        "startFrame": 157,
-        "endFrame": 163
-      },
-      {
-        "text": "palette,\"",
-        "startFrame": 168,
-        "endFrame": 172
-      },
-      {
-        "text": "and",
-        "startFrame": 173,
-        "endFrame": 179
-      },
-      {
-        "text": "split",
-        "startFrame": 179,
-        "endFrame": 187
-      },
-      {
-        "text": "the",
-        "startFrame": 187,
-        "endFrame": 192
-      },
-      {
-        "text": "third",
-        "startFrame": 192,
-        "endFrame": 199
-      },
-      {
-        "text": "mission",
-        "startFrame": 199,
-        "endFrame": 209
-      },
-      {
-        "text": "in",
-        "startFrame": 209,
-        "endFrame": 214
-      },
-      {
-        "text": "two:",
-        "startFrame": 214,
-        "endFrame": 221
+        "text": "Cargo,",
+        "startFrame": 114,
+        "endFrame": 127
       },
       {
         "text": "Dead",
-        "startFrame": 230,
-        "endFrame": 232
+        "startFrame": 134,
+        "endFrame": 136
       },
       {
         "text": "Freight",
-        "startFrame": 232,
-        "endFrame": 241
+        "startFrame": 136,
+        "endFrame": 144
       },
       {
         "text": "and",
-        "startFrame": 241,
-        "endFrame": 248
+        "startFrame": 144,
+        "endFrame": 150
       },
       {
         "text": "Last",
-        "startFrame": 248,
-        "endFrame": 255
+        "startFrame": 150,
+        "endFrame": 157
       },
       {
         "text": "Run.",
+        "startFrame": 157,
+        "endFrame": 166
+      },
+      {
+        "text": "They",
+        "startFrame": 186,
+        "endFrame": 190
+      },
+      {
+        "text": "come",
+        "startFrame": 190,
+        "endFrame": 194
+      },
+      {
+        "text": "from",
+        "startFrame": 194,
+        "endFrame": 200
+      },
+      {
+        "text": "the",
+        "startFrame": 200,
+        "endFrame": 204
+      },
+      {
+        "text": "author's",
+        "startFrame": 204,
+        "endFrame": 215
+      },
+      {
+        "text": "play:",
+        "startFrame": 215,
+        "endFrame": 221
+      },
+      {
+        "text": "the",
+        "startFrame": 226,
+        "endFrame": 227
+      },
+      {
+        "text": "author",
+        "startFrame": 227,
+        "endFrame": 233
+      },
+      {
+        "text": "found",
+        "startFrame": 233,
+        "endFrame": 241
+      },
+      {
+        "text": "the",
+        "startFrame": 241,
+        "endFrame": 245
+      },
+      {
+        "text": "story",
+        "startFrame": 245,
+        "endFrame": 255
+      },
+      {
+        "text": "\"disconnected",
         "startFrame": 255,
-        "endFrame": 266
+        "endFrame": 268
       },
       {
-        "text": "The",
-        "startFrame": 285,
-        "endFrame": 288
+        "text": "after",
+        "startFrame": 268,
+        "endFrame": 283
       },
       {
-        "text": "ending's",
-        "startFrame": 288,
-        "endFrame": 299
-      },
-      {
-        "text": "order",
-        "startFrame": 299,
-        "endFrame": 303
-      },
-      {
-        "text": "is",
-        "startFrame": 303,
-        "endFrame": 309
-      },
-      {
-        "text": "tested:",
-        "startFrame": 309,
-        "endFrame": 320
+        "text": "loading",
+        "startFrame": 283,
+        "endFrame": 291
       },
       {
         "text": "the",
-        "startFrame": 328,
-        "endFrame": 329
+        "startFrame": 291,
+        "endFrame": 297
       },
       {
-        "text": "family",
-        "startFrame": 329,
-        "endFrame": 338
+        "text": "palette,\"",
+        "startFrame": 302,
+        "endFrame": 306
       },
       {
-        "text": "resolution,",
-        "startFrame": 338,
-        "endFrame": 356
+        "text": "and",
+        "startFrame": 307,
+        "endFrame": 313
       },
       {
-        "text": "the",
-        "startFrame": 362,
+        "text": "gave",
+        "startFrame": 313,
+        "endFrame": 318
+      },
+      {
+        "text": "each",
+        "startFrame": 318,
+        "endFrame": 325
+      },
+      {
+        "text": "mission",
+        "startFrame": 325,
+        "endFrame": 334
+      },
+      {
+        "text": "one",
+        "startFrame": 334,
+        "endFrame": 341
+      },
+      {
+        "text": "engaging",
+        "startFrame": 341,
+        "endFrame": 353
+      },
+      {
+        "text": "thread.",
+        "startFrame": 353,
         "endFrame": 365
       },
       {
-        "text": "watcher,",
-        "startFrame": 365,
-        "endFrame": 379
+        "text": "The",
+        "startFrame": 379,
+        "endFrame": 382
       },
       {
-        "text": "the",
+        "text": "ending's",
         "startFrame": 382,
-        "endFrame": 385
+        "endFrame": 392
       },
       {
-        "text": "cut",
-        "startFrame": 385,
-        "endFrame": 389
+        "text": "order",
+        "startFrame": 392,
+        "endFrame": 397
       },
       {
-        "text": "to",
-        "startFrame": 389,
-        "endFrame": 394
+        "text": "is",
+        "startFrame": 397,
+        "endFrame": 403
       },
       {
-        "text": "black,",
-        "startFrame": 394,
-        "endFrame": 401
-      },
-      {
-        "text": "then",
-        "startFrame": 406,
-        "endFrame": 409
-      },
-      {
-        "text": "the",
-        "startFrame": 410,
+        "text": "tested:",
+        "startFrame": 403,
         "endFrame": 413
       },
       {
+        "text": "the",
+        "startFrame": 422,
+        "endFrame": 424
+      },
+      {
+        "text": "family",
+        "startFrame": 424,
+        "endFrame": 433
+      },
+      {
+        "text": "resolution,",
+        "startFrame": 433,
+        "endFrame": 449
+      },
+      {
+        "text": "the",
+        "startFrame": 454,
+        "endFrame": 457
+      },
+      {
+        "text": "watcher,",
+        "startFrame": 457,
+        "endFrame": 470
+      },
+      {
+        "text": "the",
+        "startFrame": 472,
+        "endFrame": 475
+      },
+      {
+        "text": "cut",
+        "startFrame": 475,
+        "endFrame": 479
+      },
+      {
+        "text": "to",
+        "startFrame": 479,
+        "endFrame": 484
+      },
+      {
+        "text": "black,",
+        "startFrame": 484,
+        "endFrame": 491
+      },
+      {
+        "text": "then",
+        "startFrame": 498,
+        "endFrame": 500
+      },
+      {
+        "text": "the",
+        "startFrame": 500,
+        "endFrame": 503
+      },
+      {
         "text": "title.",
-        "startFrame": 413,
-        "endFrame": 422
+        "startFrame": 503,
+        "endFrame": 512
       },
       {
         "text": "The",
-        "startFrame": 432,
-        "endFrame": 434
+        "startFrame": 523,
+        "endFrame": 525
       },
       {
         "text": "watcher",
-        "startFrame": 434,
-        "endFrame": 444
+        "startFrame": 525,
+        "endFrame": 535
       },
       {
         "text": "stays",
-        "startFrame": 444,
-        "endFrame": 452
+        "startFrame": 535,
+        "endFrame": 543
       },
       {
         "text": "unnamed,",
-        "startFrame": 452,
-        "endFrame": 469
+        "startFrame": 543,
+        "endFrame": 558
       },
       {
         "text": "on",
-        "startFrame": 469,
-        "endFrame": 476
+        "startFrame": 558,
+        "endFrame": 566
       },
       {
         "text": "purpose.",
-        "startFrame": 476,
-        "endFrame": 488
+        "startFrame": 566,
+        "endFrame": 577
       }
     ],
     "G5A": [
@@ -3179,317 +3244,302 @@
       {
         "text": "Then",
         "startFrame": 0,
-        "endFrame": 3
+        "endFrame": 4
       },
       {
         "text": "a",
-        "startFrame": 3,
-        "endFrame": 5
+        "startFrame": 4,
+        "endFrame": 7
       },
       {
         "text": "case",
-        "startFrame": 5,
+        "startFrame": 7,
         "endFrame": 11
       },
       {
         "text": "no",
         "startFrame": 11,
-        "endFrame": 17
+        "endFrame": 18
       },
       {
         "text": "test",
-        "startFrame": 17,
-        "endFrame": 25
+        "startFrame": 18,
+        "endFrame": 26
       },
       {
         "text": "covered.",
-        "startFrame": 25,
-        "endFrame": 37
+        "startFrame": 26,
+        "endFrame": 39
       },
       {
         "text": "A",
-        "startFrame": 46,
-        "endFrame": 48
+        "startFrame": 50,
+        "endFrame": 52
       },
       {
         "text": "searching",
-        "startFrame": 48,
-        "endFrame": 58
+        "startFrame": 52,
+        "endFrame": 61
       },
       {
         "text": "guard",
-        "startFrame": 58,
-        "endFrame": 66
+        "startFrame": 61,
+        "endFrame": 70
       },
       {
         "text": "isn't",
-        "startFrame": 66,
-        "endFrame": 73
+        "startFrame": 70,
+        "endFrame": 77
       },
       {
         "text": "a",
-        "startFrame": 73,
-        "endFrame": 76
+        "startFrame": 77,
+        "endFrame": 79
       },
       {
         "text": "physics",
-        "startFrame": 76,
-        "endFrame": 82
+        "startFrame": 79,
+        "endFrame": 85
       },
       {
         "text": "body,",
-        "startFrame": 82,
-        "endFrame": 95
+        "startFrame": 85,
+        "endFrame": 99
       },
       {
         "text": "so",
-        "startFrame": 102,
-        "endFrame": 103
+        "startFrame": 105,
+        "endFrame": 106
       },
       {
         "text": "nothing",
-        "startFrame": 103,
-        "endFrame": 110
+        "startFrame": 106,
+        "endFrame": 114
       },
       {
         "text": "stopped",
-        "startFrame": 110,
-        "endFrame": 119
+        "startFrame": 114,
+        "endFrame": 123
       },
       {
         "text": "him",
-        "startFrame": 119,
-        "endFrame": 128
+        "startFrame": 123,
+        "endFrame": 132
       },
       {
         "text": "at",
-        "startFrame": 128,
-        "endFrame": 131
-      },
-      {
-        "text": "a",
-        "startFrame": 131,
+        "startFrame": 132,
         "endFrame": 134
       },
       {
-        "text": "wall.",
+        "text": "a",
         "startFrame": 134,
-        "endFrame": 140
+        "endFrame": 137
+      },
+      {
+        "text": "wall.",
+        "startFrame": 137,
+        "endFrame": 144
       },
       {
         "text": "Over",
-        "startFrame": 154,
-        "endFrame": 158
+        "startFrame": 157,
+        "endFrame": 161
       },
       {
         "text": "five",
-        "startFrame": 158,
-        "endFrame": 167
+        "startFrame": 161,
+        "endFrame": 171
       },
       {
         "text": "searches,",
-        "startFrame": 167,
-        "endFrame": 180
+        "startFrame": 171,
+        "endFrame": 184
       },
       {
         "text": "the",
-        "startFrame": 184,
-        "endFrame": 187
+        "startFrame": 188,
+        "endFrame": 191
       },
       {
         "text": "audit",
-        "startFrame": 187,
-        "endFrame": 193
+        "startFrame": 191,
+        "endFrame": 197
       },
       {
         "text": "found",
-        "startFrame": 193,
-        "endFrame": 200
+        "startFrame": 197,
+        "endFrame": 204
       },
       {
         "text": "him",
-        "startFrame": 200,
-        "endFrame": 207
+        "startFrame": 204,
+        "endFrame": 211
       },
       {
         "text": "inside",
-        "startFrame": 207,
-        "endFrame": 216
+        "startFrame": 211,
+        "endFrame": 220
       },
       {
         "text": "the",
-        "startFrame": 216,
-        "endFrame": 221
+        "startFrame": 220,
+        "endFrame": 225
       },
       {
         "text": "warehouse",
-        "startFrame": 221,
-        "endFrame": 230
+        "startFrame": 225,
+        "endFrame": 233
       },
       {
         "text": "for",
-        "startFrame": 230,
-        "endFrame": 239
+        "startFrame": 233,
+        "endFrame": 242
       },
       {
         "text": "six",
-        "startFrame": 246,
-        "endFrame": 253
+        "startFrame": 250,
+        "endFrame": 257
       },
       {
         "text": "hundred",
-        "startFrame": 253,
-        "endFrame": 260
+        "startFrame": 257,
+        "endFrame": 264
       },
       {
         "text": "thirty-four",
-        "startFrame": 261,
-        "endFrame": 267
+        "startFrame": 265,
+        "endFrame": 272
       },
       {
         "text": "ticks.",
-        "startFrame": 268,
-        "endFrame": 281
+        "startFrame": 272,
+        "endFrame": 286
       },
       {
         "text": "Rule",
-        "startFrame": 300,
-        "endFrame": 305
+        "startFrame": 307,
+        "endFrame": 311
       },
       {
         "text": "R8",
-        "startFrame": 305,
-        "endFrame": 318
+        "startFrame": 311,
+        "endFrame": 324
       },
       {
         "text": "now",
-        "startFrame": 318,
-        "endFrame": 325
+        "startFrame": 324,
+        "endFrame": 332
       },
       {
         "text": "stops",
-        "startFrame": 325,
-        "endFrame": 337
+        "startFrame": 332,
+        "endFrame": 344
       },
       {
         "text": "him",
-        "startFrame": 337,
-        "endFrame": 343
+        "startFrame": 344,
+        "endFrame": 350
       },
       {
         "text": "short",
-        "startFrame": 343,
-        "endFrame": 349
+        "startFrame": 350,
+        "endFrame": 357
       },
       {
         "text": "of",
-        "startFrame": 349,
-        "endFrame": 355
+        "startFrame": 357,
+        "endFrame": 362
       },
       {
         "text": "solid",
-        "startFrame": 355,
-        "endFrame": 364
+        "startFrame": 362,
+        "endFrame": 373
       },
       {
         "text": "things;",
-        "startFrame": 364,
-        "endFrame": 375
+        "startFrame": 373,
+        "endFrame": 383
       },
       {
         "text": "its",
-        "startFrame": 382,
-        "endFrame": 386
+        "startFrame": 391,
+        "endFrame": 394
       },
       {
         "text": "new",
-        "startFrame": 386,
-        "endFrame": 390
+        "startFrame": 394,
+        "endFrame": 399
       },
       {
         "text": "test",
-        "startFrame": 390,
-        "endFrame": 398
+        "startFrame": 399,
+        "endFrame": 407
       },
       {
         "text": "failed",
-        "startFrame": 398,
-        "endFrame": 408
+        "startFrame": 407,
+        "endFrame": 416
       },
       {
         "text": "first,",
-        "startFrame": 408,
-        "endFrame": 419
+        "startFrame": 416,
+        "endFrame": 428
       },
       {
         "text": "then",
-        "startFrame": 423,
-        "endFrame": 426
+        "startFrame": 433,
+        "endFrame": 437
       },
       {
-        "text": "passed.",
-        "startFrame": 426,
-        "endFrame": 436
+        "text": "passed,",
+        "startFrame": 437,
+        "endFrame": 448
       },
       {
-        "text": "The",
-        "startFrame": 448,
-        "endFrame": 449
-      },
-      {
-        "text": "author",
-        "startFrame": 449,
-        "endFrame": 455
-      },
-      {
-        "text": "played",
-        "startFrame": 455,
-        "endFrame": 463
-      },
-      {
-        "text": "against",
-        "startFrame": 463,
-        "endFrame": 472
-      },
-      {
-        "text": "them;",
-        "startFrame": 472,
-        "endFrame": 479
+        "text": "and",
+        "startFrame": 457,
+        "endFrame": 459
       },
       {
         "text": "the",
+        "startFrame": 459,
+        "endFrame": 461
+      },
+      {
+        "text": "author",
+        "startFrame": 461,
+        "endFrame": 467
+      },
+      {
+        "text": "played",
+        "startFrame": 467,
+        "endFrame": 476
+      },
+      {
+        "text": "against",
+        "startFrame": 476,
+        "endFrame": 485
+      },
+      {
+        "text": "them",
         "startFrame": 485,
-        "endFrame": 488
+        "endFrame": 493
       },
       {
-        "text": "export",
-        "startFrame": 488,
-        "endFrame": 498
+        "text": "and",
+        "startFrame": 493,
+        "endFrame": 496
       },
       {
-        "text": "check",
-        "startFrame": 498,
+        "text": "approved",
+        "startFrame": 496,
         "endFrame": 506
       },
       {
-        "text": "is",
+        "text": "it.",
         "startFrame": 506,
-        "endFrame": 512
-      },
-      {
-        "text": "still",
-        "startFrame": 512,
-        "endFrame": 518
-      },
-      {
-        "text": "to",
-        "startFrame": 518,
-        "endFrame": 523
-      },
-      {
-        "text": "come.",
-        "startFrame": 523,
-        "endFrame": 530
+        "endFrame": 514
       }
     ],
     "G6": [
@@ -3516,262 +3566,332 @@
       {
         "text": "written",
         "startFrame": 40,
-        "endFrame": 52
+        "endFrame": 50
       },
       {
         "text": "before",
-        "startFrame": 52,
-        "endFrame": 60
+        "startFrame": 50,
+        "endFrame": 59
       },
       {
         "text": "any",
-        "startFrame": 60,
-        "endFrame": 65
+        "startFrame": 59,
+        "endFrame": 64
       },
       {
         "text": "save",
-        "startFrame": 65,
-        "endFrame": 73
+        "startFrame": 64,
+        "endFrame": 71
       },
       {
-        "text": "code.",
-        "startFrame": 73,
-        "endFrame": 86
-      },
-      {
-        "text": "Read",
-        "startFrame": 97,
-        "endFrame": 99
+        "text": "code:",
+        "startFrame": 71,
+        "endFrame": 82
       },
       {
         "text": "the",
-        "startFrame": 99,
-        "endFrame": 103
+        "startFrame": 86,
+        "endFrame": 88
       },
       {
-        "text": "version",
-        "startFrame": 103,
+        "text": "best",
+        "startFrame": 88,
+        "endFrame": 94
+      },
+      {
+        "text": "practice",
+        "startFrame": 94,
+        "endFrame": 105
+      },
+      {
+        "text": "for",
+        "startFrame": 105,
         "endFrame": 112
       },
       {
-        "text": "first.",
+        "text": "safe",
         "startFrame": 112,
-        "endFrame": 124
+        "endFrame": 119
+      },
+      {
+        "text": "saves.",
+        "startFrame": 119,
+        "endFrame": 133
+      },
+      {
+        "text": "Read",
+        "startFrame": 145,
+        "endFrame": 147
+      },
+      {
+        "text": "the",
+        "startFrame": 147,
+        "endFrame": 151
+      },
+      {
+        "text": "version",
+        "startFrame": 151,
+        "endFrame": 160
+      },
+      {
+        "text": "first.",
+        "startFrame": 160,
+        "endFrame": 171
       },
       {
         "text": "Never",
-        "startFrame": 131,
-        "endFrame": 136
+        "startFrame": 178,
+        "endFrame": 182
       },
       {
         "text": "overwrite",
-        "startFrame": 136,
-        "endFrame": 148
+        "startFrame": 182,
+        "endFrame": 194
       },
       {
         "text": "a",
-        "startFrame": 148,
-        "endFrame": 152
-      },
-      {
-        "text": "newer",
-        "startFrame": 152,
-        "endFrame": 157
-      },
-      {
-        "text": "file.",
-        "startFrame": 157,
-        "endFrame": 169
-      },
-      {
-        "text": "Check",
-        "startFrame": 176,
-        "endFrame": 179
-      },
-      {
-        "text": "the",
-        "startFrame": 179,
-        "endFrame": 185
-      },
-      {
-        "text": "whole",
-        "startFrame": 185,
-        "endFrame": 188
-      },
-      {
-        "text": "file",
-        "startFrame": 188,
+        "startFrame": 194,
         "endFrame": 199
       },
       {
-        "text": "before",
+        "text": "newer",
         "startFrame": 199,
-        "endFrame": 207
+        "endFrame": 202
+      },
+      {
+        "text": "file.",
+        "startFrame": 202,
+        "endFrame": 214
+      },
+      {
+        "text": "Check",
+        "startFrame": 221,
+        "endFrame": 224
+      },
+      {
+        "text": "the",
+        "startFrame": 224,
+        "endFrame": 229
+      },
+      {
+        "text": "whole",
+        "startFrame": 229,
+        "endFrame": 233
+      },
+      {
+        "text": "file",
+        "startFrame": 233,
+        "endFrame": 243
+      },
+      {
+        "text": "before",
+        "startFrame": 243,
+        "endFrame": 251
       },
       {
         "text": "anything",
-        "startFrame": 207,
-        "endFrame": 215
+        "startFrame": 251,
+        "endFrame": 257
       },
       {
         "text": "changes.",
-        "startFrame": 215,
-        "endFrame": 232
+        "startFrame": 257,
+        "endFrame": 275
       },
       {
         "text": "Warn,",
-        "startFrame": 248,
-        "endFrame": 256
-      },
-      {
-        "text": "and",
-        "startFrame": 256,
-        "endFrame": 260
-      },
-      {
-        "text": "stay",
-        "startFrame": 260,
-        "endFrame": 267
-      },
-      {
-        "text": "playable.",
-        "startFrame": 267,
-        "endFrame": 281
-      },
-      {
-        "text": "Write",
-        "startFrame": 290,
-        "endFrame": 292
-      },
-      {
-        "text": "a",
-        "startFrame": 292,
+        "startFrame": 285,
         "endFrame": 295
       },
       {
+        "text": "and",
+        "startFrame": 296,
+        "endFrame": 300
+      },
+      {
+        "text": "stay",
+        "startFrame": 300,
+        "endFrame": 306
+      },
+      {
+        "text": "playable.",
+        "startFrame": 306,
+        "endFrame": 320
+      },
+      {
+        "text": "Write",
+        "startFrame": 327,
+        "endFrame": 329
+      },
+      {
+        "text": "a",
+        "startFrame": 329,
+        "endFrame": 333
+      },
+      {
         "text": "temporary",
-        "startFrame": 295,
-        "endFrame": 304
+        "startFrame": 333,
+        "endFrame": 341
       },
       {
         "text": "file,",
-        "startFrame": 304,
-        "endFrame": 317
-      },
-      {
-        "text": "then",
-        "startFrame": 321,
-        "endFrame": 323
-      },
-      {
-        "text": "rename",
-        "startFrame": 323,
-        "endFrame": 331
-      },
-      {
-        "text": "it",
-        "startFrame": 331,
-        "endFrame": 337
-      },
-      {
-        "text": "over",
-        "startFrame": 337,
-        "endFrame": 342
-      },
-      {
-        "text": "the",
-        "startFrame": 342,
-        "endFrame": 347
-      },
-      {
-        "text": "old.",
-        "startFrame": 347,
+        "startFrame": 341,
         "endFrame": 353
       },
       {
-        "text": "Tests",
-        "startFrame": 364,
-        "endFrame": 371
+        "text": "then",
+        "startFrame": 356,
+        "endFrame": 359
       },
       {
-        "text": "cover",
-        "startFrame": 371,
-        "endFrame": 377
+        "text": "rename",
+        "startFrame": 359,
+        "endFrame": 367
       },
       {
-        "text": "round",
-        "startFrame": 385,
-        "endFrame": 392
+        "text": "it",
+        "startFrame": 367,
+        "endFrame": 373
       },
       {
-        "text": "trip,",
-        "startFrame": 393,
-        "endFrame": 400
-      },
-      {
-        "text": "missing,",
-        "startFrame": 401,
-        "endFrame": 406
-      },
-      {
-        "text": "corrupt,",
-        "startFrame": 413,
-        "endFrame": 419
-      },
-      {
-        "text": "newer",
-        "startFrame": 430,
-        "endFrame": 434
-      },
-      {
-        "text": "and",
-        "startFrame": 440,
-        "endFrame": 442
-      },
-      {
-        "text": "unwritable",
-        "startFrame": 449,
-        "endFrame": 456
-      },
-      {
-        "text": "files;",
-        "startFrame": 457,
-        "endFrame": 471
-      },
-      {
-        "text": "touching",
-        "startFrame": 479,
-        "endFrame": 488
+        "text": "over",
+        "startFrame": 373,
+        "endFrame": 379
       },
       {
         "text": "the",
-        "startFrame": 488,
-        "endFrame": 491
+        "startFrame": 379,
+        "endFrame": 383
       },
       {
-        "text": "real",
+        "text": "old,",
+        "startFrame": 383,
+        "endFrame": 389
+      },
+      {
+        "text": "so",
+        "startFrame": 389,
+        "endFrame": 395
+      },
+      {
+        "text": "a",
+        "startFrame": 395,
+        "endFrame": 399
+      },
+      {
+        "text": "crash",
+        "startFrame": 399,
+        "endFrame": 404
+      },
+      {
+        "text": "never",
+        "startFrame": 404,
+        "endFrame": 413
+      },
+      {
+        "text": "leaves",
+        "startFrame": 413,
+        "endFrame": 421
+      },
+      {
+        "text": "half",
+        "startFrame": 421,
+        "endFrame": 427
+      },
+      {
+        "text": "a",
+        "startFrame": 427,
+        "endFrame": 431
+      },
+      {
+        "text": "save.",
+        "startFrame": 431,
+        "endFrame": 440
+      },
+      {
+        "text": "Tests",
+        "startFrame": 455,
+        "endFrame": 463
+      },
+      {
+        "text": "cover",
+        "startFrame": 463,
+        "endFrame": 470
+      },
+      {
+        "text": "round",
+        "startFrame": 470,
+        "endFrame": 477
+      },
+      {
+        "text": "trip,",
+        "startFrame": 477,
+        "endFrame": 485
+      },
+      {
+        "text": "missing,",
         "startFrame": 491,
         "endFrame": 497
       },
       {
+        "text": "corrupt,",
+        "startFrame": 504,
+        "endFrame": 509
+      },
+      {
+        "text": "newer",
+        "startFrame": 520,
+        "endFrame": 524
+      },
+      {
+        "text": "and",
+        "startFrame": 531,
+        "endFrame": 532
+      },
+      {
+        "text": "unwritable",
+        "startFrame": 539,
+        "endFrame": 546
+      },
+      {
+        "text": "files;",
+        "startFrame": 547,
+        "endFrame": 560
+      },
+      {
+        "text": "touching",
+        "startFrame": 569,
+        "endFrame": 575
+      },
+      {
+        "text": "the",
+        "startFrame": 575,
+        "endFrame": 580
+      },
+      {
+        "text": "real",
+        "startFrame": 580,
+        "endFrame": 586
+      },
+      {
         "text": "save",
-        "startFrame": 497,
-        "endFrame": 506
+        "startFrame": 586,
+        "endFrame": 595
       },
       {
         "text": "fails",
-        "startFrame": 506,
-        "endFrame": 515
+        "startFrame": 595,
+        "endFrame": 606
       },
       {
         "text": "a",
-        "startFrame": 515,
-        "endFrame": 522
+        "startFrame": 606,
+        "endFrame": 611
       },
       {
         "text": "run.",
-        "startFrame": 522,
-        "endFrame": 528
+        "startFrame": 611,
+        "endFrame": 617
       }
     ],
     "G7": [
@@ -4654,247 +4774,232 @@
       {
         "text": "wrote",
         "startFrame": 107,
-        "endFrame": 111
+        "endFrame": 112
       },
       {
         "text": "Blackridge",
-        "startFrame": 116,
-        "endFrame": 121
+        "startFrame": 117,
+        "endFrame": 122
       },
       {
         "text": "dot",
-        "startFrame": 121,
-        "endFrame": 126
+        "startFrame": 122,
+        "endFrame": 127
       },
       {
         "text": "zip;",
-        "startFrame": 127,
-        "endFrame": 142
+        "startFrame": 128,
+        "endFrame": 143
       },
       {
         "text": "its",
-        "startFrame": 151,
-        "endFrame": 155
+        "startFrame": 155,
+        "endFrame": 157
       },
       {
         "text": "fingerprint",
-        "startFrame": 155,
-        "endFrame": 163
+        "startFrame": 157,
+        "endFrame": 165
       },
       {
         "text": "is",
-        "startFrame": 163,
-        "endFrame": 172
+        "startFrame": 165,
+        "endFrame": 175
       },
       {
         "text": "on",
-        "startFrame": 172,
-        "endFrame": 176
+        "startFrame": 175,
+        "endFrame": 179
       },
       {
         "text": "screen.",
-        "startFrame": 176,
-        "endFrame": 186
+        "startFrame": 179,
+        "endFrame": 188
       },
       {
         "text": "The",
-        "startFrame": 208,
-        "endFrame": 211
+        "startFrame": 211,
+        "endFrame": 214
       },
       {
         "text": "exported",
-        "startFrame": 211,
-        "endFrame": 222
+        "startFrame": 214,
+        "endFrame": 225
       },
       {
         "text": "app",
-        "startFrame": 222,
-        "endFrame": 229
+        "startFrame": 225,
+        "endFrame": 232
       },
       {
         "text": "launched",
-        "startFrame": 229,
-        "endFrame": 239
+        "startFrame": 232,
+        "endFrame": 243
       },
       {
         "text": "and",
-        "startFrame": 239,
-        "endFrame": 244
+        "startFrame": 243,
+        "endFrame": 247
       },
       {
         "text": "ran",
-        "startFrame": 244,
-        "endFrame": 248
+        "startFrame": 247,
+        "endFrame": 251
       },
       {
         "text": "six",
-        "startFrame": 253,
-        "endFrame": 258
+        "startFrame": 256,
+        "endFrame": 261
       },
       {
         "text": "hundred",
-        "startFrame": 258,
-        "endFrame": 263
+        "startFrame": 261,
+        "endFrame": 266
       },
       {
         "text": "frames",
-        "startFrame": 263,
-        "endFrame": 272
+        "startFrame": 266,
+        "endFrame": 276
       },
       {
         "text": "headless,",
-        "startFrame": 272,
-        "endFrame": 287
+        "startFrame": 276,
+        "endFrame": 291
       },
       {
         "text": "with",
-        "startFrame": 287,
-        "endFrame": 294
+        "startFrame": 291,
+        "endFrame": 298
       },
       {
         "text": "no",
-        "startFrame": 294,
-        "endFrame": 299
+        "startFrame": 298,
+        "endFrame": 304
       },
       {
         "text": "script,",
-        "startFrame": 299,
-        "endFrame": 309
+        "startFrame": 304,
+        "endFrame": 314
       },
       {
         "text": "shader",
-        "startFrame": 318,
-        "endFrame": 326
+        "startFrame": 323,
+        "endFrame": 332
       },
       {
         "text": "or",
-        "startFrame": 326,
-        "endFrame": 331
+        "startFrame": 335,
+        "endFrame": 336
       },
       {
         "text": "loading",
-        "startFrame": 331,
-        "endFrame": 338
+        "startFrame": 336,
+        "endFrame": 344
       },
       {
         "text": "errors.",
-        "startFrame": 338,
-        "endFrame": 349
+        "startFrame": 344,
+        "endFrame": 357
       },
       {
         "text": "So",
-        "startFrame": 358,
-        "endFrame": 362
+        "startFrame": 368,
+        "endFrame": 372
       },
       {
         "text": "the",
-        "startFrame": 362,
-        "endFrame": 366
+        "startFrame": 372,
+        "endFrame": 375
       },
       {
         "text": "claim",
-        "startFrame": 366,
-        "endFrame": 373
+        "startFrame": 375,
+        "endFrame": 381
       },
       {
         "text": "is",
-        "startFrame": 373,
-        "endFrame": 378
+        "startFrame": 381,
+        "endFrame": 386
       },
       {
         "text": "export-ready",
-        "startFrame": 386,
-        "endFrame": 394
+        "startFrame": 396,
+        "endFrame": 404
       },
       {
         "text": "for",
-        "startFrame": 395,
-        "endFrame": 400
+        "startFrame": 405,
+        "endFrame": 410
       },
       {
         "text": "macOS,",
-        "startFrame": 412,
-        "endFrame": 422
-      },
-      {
-        "text": "ad-hoc",
-        "startFrame": 424,
+        "startFrame": 422,
         "endFrame": 434
       },
       {
-        "text": "signed,",
+        "text": "ad-hoc",
         "startFrame": 435,
         "endFrame": 446
       },
       {
+        "text": "signed,",
+        "startFrame": 448,
+        "endFrame": 463
+      },
+      {
         "text": "not",
-        "startFrame": 447,
-        "endFrame": 458
+        "startFrame": 470,
+        "endFrame": 472
       },
       {
-        "text": "notarized.",
-        "startFrame": 458,
-        "endFrame": 477
-      },
-      {
-        "text": "What",
+        "text": "notarized,",
         "startFrame": 485,
-        "endFrame": 488
+        "endFrame": 497
       },
       {
-        "text": "it",
-        "startFrame": 488,
-        "endFrame": 490
-      },
-      {
-        "text": "doesn't",
-        "startFrame": 490,
-        "endFrame": 498
-      },
-      {
-        "text": "rest",
+        "text": "and",
         "startFrame": 498,
-        "endFrame": 503
-      },
-      {
-        "text": "on",
-        "startFrame": 503,
-        "endFrame": 509
-      },
-      {
-        "text": "yet:",
-        "startFrame": 509,
-        "endFrame": 515
+        "endFrame": 501
       },
       {
         "text": "the",
-        "startFrame": 521,
-        "endFrame": 523
+        "startFrame": 501,
+        "endFrame": 503
       },
       {
         "text": "author",
-        "startFrame": 523,
-        "endFrame": 530
+        "startFrame": 503,
+        "endFrame": 510
       },
       {
-        "text": "playing",
-        "startFrame": 530,
-        "endFrame": 541
+        "text": "tested",
+        "startFrame": 510,
+        "endFrame": 522
       },
       {
-        "text": "that",
-        "startFrame": 541,
+        "text": "the",
+        "startFrame": 522,
+        "endFrame": 527
+      },
+      {
+        "text": "game",
+        "startFrame": 527,
+        "endFrame": 533
+      },
+      {
+        "text": "and",
+        "startFrame": 533,
+        "endFrame": 538
+      },
+      {
+        "text": "approved",
+        "startFrame": 538,
         "endFrame": 547
       },
       {
-        "text": "exported",
+        "text": "it.",
         "startFrame": 547,
-        "endFrame": 560
-      },
-      {
-        "text": "build.",
-        "startFrame": 560,
-        "endFrame": 573
+        "endFrame": 556
       }
     ],
     "G10A": [
@@ -5756,298 +5861,258 @@
     "G11B": [
       {
         "text": "And",
-        "startFrame": 3,
+        "startFrame": 0,
         "endFrame": 3
       },
       {
         "text": "the",
         "startFrame": 3,
-        "endFrame": 5
+        "endFrame": 6
       },
       {
         "text": "limits,",
-        "startFrame": 5,
+        "startFrame": 6,
         "endFrame": 13
       },
       {
         "text": "plainly.",
         "startFrame": 13,
-        "endFrame": 28
+        "endFrame": 29
       },
       {
         "text": "The",
         "startFrame": 35,
-        "endFrame": 37
+        "endFrame": 38
       },
       {
         "text": "app",
-        "startFrame": 37,
-        "endFrame": 43
+        "startFrame": 38,
+        "endFrame": 45
       },
       {
         "text": "is",
-        "startFrame": 43,
-        "endFrame": 47
+        "startFrame": 45,
+        "endFrame": 49
       },
       {
         "text": "ad-hoc",
-        "startFrame": 55,
-        "endFrame": 62
+        "startFrame": 59,
+        "endFrame": 68
       },
       {
         "text": "signed,",
-        "startFrame": 63,
-        "endFrame": 70
+        "startFrame": 69,
+        "endFrame": 78
       },
       {
         "text": "not",
-        "startFrame": 71,
-        "endFrame": 79
+        "startFrame": 79,
+        "endFrame": 82
       },
       {
         "text": "notarized,",
-        "startFrame": 79,
-        "endFrame": 98
+        "startFrame": 82,
+        "endFrame": 100
       },
       {
         "text": "and",
-        "startFrame": 98,
-        "endFrame": 103
+        "startFrame": 100,
+        "endFrame": 105
       },
       {
         "text": "has",
-        "startFrame": 103,
-        "endFrame": 106
+        "startFrame": 105,
+        "endFrame": 109
       },
       {
         "text": "only",
-        "startFrame": 106,
-        "endFrame": 112
+        "startFrame": 109,
+        "endFrame": 115
       },
       {
         "text": "run",
-        "startFrame": 112,
-        "endFrame": 119
+        "startFrame": 115,
+        "endFrame": 121
       },
       {
         "text": "on",
-        "startFrame": 119,
-        "endFrame": 123
+        "startFrame": 121,
+        "endFrame": 125
       },
       {
         "text": "this",
-        "startFrame": 123,
-        "endFrame": 128
+        "startFrame": 125,
+        "endFrame": 131
       },
       {
         "text": "Mac.",
-        "startFrame": 128,
-        "endFrame": 135
+        "startFrame": 131,
+        "endFrame": 138
       },
       {
         "text": "P9",
-        "startFrame": 149,
-        "endFrame": 161
+        "startFrame": 151,
+        "endFrame": 163
       },
       {
         "text": "was",
-        "startFrame": 161,
-        "endFrame": 169
+        "startFrame": 163,
+        "endFrame": 171
       },
       {
         "text": "measured",
-        "startFrame": 169,
-        "endFrame": 178
+        "startFrame": 171,
+        "endFrame": 181
       },
       {
         "text": "on",
-        "startFrame": 178,
-        "endFrame": 182
+        "startFrame": 181,
+        "endFrame": 186
       },
       {
         "text": "battery,",
-        "startFrame": 182,
-        "endFrame": 193
+        "startFrame": 186,
+        "endFrame": 196
       },
       {
         "text": "in",
-        "startFrame": 193,
-        "endFrame": 199
+        "startFrame": 196,
+        "endFrame": 203
       },
       {
         "text": "the",
-        "startFrame": 199,
-        "endFrame": 202
+        "startFrame": 203,
+        "endFrame": 206
       },
       {
         "text": "game's",
-        "startFrame": 202,
-        "endFrame": 212
+        "startFrame": 206,
+        "endFrame": 216
       },
       {
         "text": "window,",
-        "startFrame": 212,
-        "endFrame": 221
+        "startFrame": 216,
+        "endFrame": 225
       },
       {
         "text": "not",
-        "startFrame": 224,
-        "endFrame": 227
-      },
-      {
-        "text": "the",
-        "startFrame": 227,
+        "startFrame": 229,
         "endFrame": 232
       },
       {
-        "text": "exported",
+        "text": "the",
         "startFrame": 232,
-        "endFrame": 244
+        "endFrame": 236
+      },
+      {
+        "text": "exported",
+        "startFrame": 236,
+        "endFrame": 248
       },
       {
         "text": "app.",
-        "startFrame": 244,
-        "endFrame": 253
+        "startFrame": 248,
+        "endFrame": 257
       },
       {
         "text": "The",
-        "startFrame": 262,
-        "endFrame": 265
+        "startFrame": 268,
+        "endFrame": 271
       },
       {
         "text": "playthrough",
-        "startFrame": 265,
-        "endFrame": 272
+        "startFrame": 271,
+        "endFrame": 278
       },
       {
         "text": "bot",
-        "startFrame": 272,
-        "endFrame": 281
+        "startFrame": 278,
+        "endFrame": 288
       },
       {
         "text": "is",
-        "startFrame": 281,
-        "endFrame": 287
+        "startFrame": 288,
+        "endFrame": 294
       },
       {
         "text": "a",
-        "startFrame": 287,
-        "endFrame": 290
+        "startFrame": 294,
+        "endFrame": 296
       },
       {
         "text": "script,",
-        "startFrame": 290,
-        "endFrame": 299
+        "startFrame": 296,
+        "endFrame": 305
       },
       {
         "text": "not",
-        "startFrame": 305,
-        "endFrame": 307
+        "startFrame": 313,
+        "endFrame": 316
       },
       {
         "text": "a",
-        "startFrame": 307,
-        "endFrame": 311
+        "startFrame": 316,
+        "endFrame": 319
       },
       {
         "text": "playtest;",
-        "startFrame": 321,
-        "endFrame": 330
+        "startFrame": 330,
+        "endFrame": 340
       },
       {
-        "text": "no",
-        "startFrame": 331,
-        "endFrame": 333
-      },
-      {
-        "text": "outside",
-        "startFrame": 333,
+        "text": "the",
+        "startFrame": 341,
         "endFrame": 344
       },
       {
-        "text": "player",
+        "text": "author's",
         "startFrame": 344,
-        "endFrame": 356
+        "endFrame": 355
       },
       {
-        "text": "has",
-        "startFrame": 356,
-        "endFrame": 362
+        "text": "own",
+        "startFrame": 355,
+        "endFrame": 359
       },
       {
-        "text": "tried",
-        "startFrame": 362,
-        "endFrame": 370
+        "text": "play",
+        "startFrame": 359,
+        "endFrame": 367
       },
       {
-        "text": "the",
-        "startFrame": 370,
-        "endFrame": 374
+        "text": "tested",
+        "startFrame": 367,
+        "endFrame": 379
       },
       {
-        "text": "game.",
-        "startFrame": 374,
-        "endFrame": 381
+        "text": "everything,",
+        "startFrame": 379,
+        "endFrame": 393
       },
       {
-        "text": "The",
-        "startFrame": 393,
-        "endFrame": 395
-      },
-      {
-        "text": "author",
-        "startFrame": 395,
+        "text": "and",
+        "startFrame": 400,
         "endFrame": 402
       },
       {
-        "text": "has",
-        "startFrame": 402,
-        "endFrame": 408
-      },
-      {
-        "text": "played;",
-        "startFrame": 408,
-        "endFrame": 416
-      },
-      {
         "text": "the",
+        "startFrame": 402,
+        "endFrame": 405
+      },
+      {
+        "text": "author",
+        "startFrame": 405,
+        "endFrame": 411
+      },
+      {
+        "text": "approved",
+        "startFrame": 411,
+        "endFrame": 422
+      },
+      {
+        "text": "it.",
         "startFrame": 422,
-        "endFrame": 424
-      },
-      {
-        "text": "exported",
-        "startFrame": 424,
-        "endFrame": 436
-      },
-      {
-        "text": "build's",
-        "startFrame": 436,
-        "endFrame": 447
-      },
-      {
-        "text": "notes",
-        "startFrame": 447,
-        "endFrame": 455
-      },
-      {
-        "text": "are",
-        "startFrame": 455,
-        "endFrame": 461
-      },
-      {
-        "text": "still",
-        "startFrame": 461,
-        "endFrame": 469
-      },
-      {
-        "text": "to",
-        "startFrame": 469,
-        "endFrame": 473
-      },
-      {
-        "text": "come.",
-        "startFrame": 473,
-        "endFrame": 480
+        "endFrame": 429
       }
     ],
     "G12": [
@@ -6064,11 +6129,11 @@
       {
         "text": "pitch",
         "startFrame": 10,
-        "endFrame": 16
+        "endFrame": 17
       },
       {
         "text": "ledger:",
-        "startFrame": 16,
+        "startFrame": 17,
         "endFrame": 28
       },
       {
@@ -6093,52 +6158,52 @@
       },
       {
         "text": "A",
-        "startFrame": 88,
-        "endFrame": 90
+        "startFrame": 89,
+        "endFrame": 91
       },
       {
         "text": "macOS",
         "startFrame": 98,
-        "endFrame": 104
+        "endFrame": 105
       },
       {
         "text": "export",
-        "startFrame": 105,
-        "endFrame": 120
+        "startFrame": 106,
+        "endFrame": 121
       },
       {
         "text": "measured",
-        "startFrame": 120,
-        "endFrame": 130
+        "startFrame": 121,
+        "endFrame": 131
       },
       {
         "text": "on",
-        "startFrame": 130,
-        "endFrame": 135
+        "startFrame": 131,
+        "endFrame": 136
       },
       {
         "text": "power",
-        "startFrame": 135,
-        "endFrame": 143
+        "startFrame": 136,
+        "endFrame": 144
       },
       {
         "text": "and",
-        "startFrame": 143,
-        "endFrame": 148
+        "startFrame": 144,
+        "endFrame": 149
       },
       {
         "text": "battery:",
-        "startFrame": 148,
-        "endFrame": 160
+        "startFrame": 149,
+        "endFrame": 161
       },
       {
         "text": "changed,",
-        "startFrame": 169,
-        "endFrame": 177
+        "startFrame": 161,
+        "endFrame": 175
       },
       {
         "text": "since",
-        "startFrame": 177,
+        "startFrame": 175,
         "endFrame": 184
       },
       {
@@ -6198,143 +6263,168 @@
       },
       {
         "text": "The",
-        "startFrame": 278,
-        "endFrame": 281
+        "startFrame": 277,
+        "endFrame": 278
       },
       {
         "text": "author's",
-        "startFrame": 281,
-        "endFrame": 292
+        "startFrame": 278,
+        "endFrame": 289
+      },
+      {
+        "text": "own",
+        "startFrame": 289,
+        "endFrame": 293
       },
       {
         "text": "play",
-        "startFrame": 292,
-        "endFrame": 297
+        "startFrame": 293,
+        "endFrame": 299
       },
       {
         "text": "of",
-        "startFrame": 297,
-        "endFrame": 302
-      },
-      {
-        "text": "Missions",
-        "startFrame": 302,
-        "endFrame": 305
-      },
-      {
-        "text": "Two",
-        "startFrame": 310,
-        "endFrame": 316
-      },
-      {
-        "text": "and",
-        "startFrame": 316,
-        "endFrame": 320
-      },
-      {
-        "text": "Three:",
-        "startFrame": 323,
-        "endFrame": 326
-      },
-      {
-        "text": "changed,",
-        "startFrame": 326,
-        "endFrame": 338
+        "startFrame": 299,
+        "endFrame": 304
       },
       {
         "text": "the",
-        "startFrame": 338,
-        "endFrame": 346
-      },
-      {
-        "text": "story",
-        "startFrame": 346,
-        "endFrame": 355
-      },
-      {
-        "text": "became",
-        "startFrame": 355,
-        "endFrame": 363
-      },
-      {
-        "text": "four",
-        "startFrame": 368,
-        "endFrame": 372
+        "startFrame": 304,
+        "endFrame": 305
       },
       {
         "text": "missions,",
-        "startFrame": 372,
-        "endFrame": 381
+        "startFrame": 305,
+        "endFrame": 313
       },
       {
         "text": "and",
-        "startFrame": 381,
-        "endFrame": 389
+        "startFrame": 313,
+        "endFrame": 321
       },
       {
-        "text": "that",
-        "startFrame": 389,
-        "endFrame": 393
+        "text": "its",
+        "startFrame": 321,
+        "endFrame": 326
       },
       {
-        "text": "play",
-        "startFrame": 393,
-        "endFrame": 400
+        "text": "fixes:",
+        "startFrame": 326,
+        "endFrame": 335
       },
       {
-        "text": "is",
-        "startFrame": 400,
-        "endFrame": 405
-      },
-      {
-        "text": "pending.",
-        "startFrame": 405,
-        "endFrame": 415
-      },
-      {
-        "text": "A",
-        "startFrame": 430,
-        "endFrame": 432
-      },
-      {
-        "text": "rerunnable",
-        "startFrame": 432,
-        "endFrame": 445
-      },
-      {
-        "text": "test",
-        "startFrame": 445,
-        "endFrame": 452
-      },
-      {
-        "text": "report:",
-        "startFrame": 452,
-        "endFrame": 464
-      },
-      {
-        "text": "delivered.",
-        "startFrame": 464,
-        "endFrame": 478
-      },
-      {
-        "text": "Voices:",
-        "startFrame": 489,
-        "endFrame": 499
-      },
-      {
-        "text": "dropped,",
-        "startFrame": 499,
-        "endFrame": 512
+        "text": "delivered,",
+        "startFrame": 335,
+        "endFrame": 349
       },
       {
         "text": "for",
-        "startFrame": 512,
-        "endFrame": 520
+        "startFrame": 349,
+        "endFrame": 358
       },
       {
-        "text": "subtitles.",
+        "text": "all",
+        "startFrame": 358,
+        "endFrame": 361
+      },
+      {
+        "text": "four.",
+        "startFrame": 372,
+        "endFrame": 382
+      },
+      {
+        "text": "A",
+        "startFrame": 383,
+        "endFrame": 385
+      },
+      {
+        "text": "rerunnable",
+        "startFrame": 392,
+        "endFrame": 398
+      },
+      {
+        "text": "test",
+        "startFrame": 398,
+        "endFrame": 406
+      },
+      {
+        "text": "report:",
+        "startFrame": 406,
+        "endFrame": 415
+      },
+      {
+        "text": "delivered.",
+        "startFrame": 415,
+        "endFrame": 431
+      },
+      {
+        "text": "Voices",
+        "startFrame": 445,
+        "endFrame": 454
+      },
+      {
+        "text": "for",
+        "startFrame": 454,
+        "endFrame": 460
+      },
+      {
+        "text": "the",
+        "startFrame": 460,
+        "endFrame": 463
+      },
+      {
+        "text": "story",
+        "startFrame": 463,
+        "endFrame": 472
+      },
+      {
+        "text": "scenes:",
+        "startFrame": 472,
+        "endFrame": 485
+      },
+      {
+        "text": "dropped;",
+        "startFrame": 485,
+        "endFrame": 497
+      },
+      {
+        "text": "the",
+        "startFrame": 497,
+        "endFrame": 505
+      },
+      {
+        "text": "game",
+        "startFrame": 505,
+        "endFrame": 510
+      },
+      {
+        "text": "ships",
+        "startFrame": 515,
+        "endFrame": 519
+      },
+      {
+        "text": "subtitles,",
         "startFrame": 520,
-        "endFrame": 538
+        "endFrame": 536
+      },
+      {
+        "text": "as",
+        "startFrame": 536,
+        "endFrame": 547
+      },
+      {
+        "text": "the",
+        "startFrame": 547,
+        "endFrame": 551
+      },
+      {
+        "text": "design",
+        "startFrame": 551,
+        "endFrame": 559
+      },
+      {
+        "text": "said.",
+        "startFrame": 559,
+        "endFrame": 572
       }
     ],
     "V": [
@@ -6977,287 +7067,302 @@
       },
       {
         "text": "\"Please",
-        "startFrame": 63,
-        "endFrame": 67
+        "startFrame": 64,
+        "endFrame": 68
       },
       {
         "text": "use",
-        "startFrame": 67,
-        "endFrame": 75
+        "startFrame": 68,
+        "endFrame": 76
       },
       {
         "text": "Walker",
-        "startFrame": 75,
+        "startFrame": 76,
         "endFrame": 84
       },
       {
         "text": "to",
         "startFrame": 84,
-        "endFrame": 89
+        "endFrame": 90
       },
       {
         "text": "revise",
-        "startFrame": 89,
-        "endFrame": 97
+        "startFrame": 90,
+        "endFrame": 98
       },
       {
         "text": "one",
-        "startFrame": 97,
+        "startFrame": 98,
         "endFrame": 107
       },
       {
         "text": "design",
         "startFrame": 107,
-        "endFrame": 116
+        "endFrame": 118
       },
       {
         "text": "hypothesis",
-        "startFrame": 116,
-        "endFrame": 134
+        "startFrame": 118,
+        "endFrame": 138
       },
       {
         "text": "in",
-        "startFrame": 134,
-        "endFrame": 145
+        "startFrame": 138,
+        "endFrame": 148
       },
       {
         "text": "my",
-        "startFrame": 145,
-        "endFrame": 149
+        "startFrame": 148,
+        "endFrame": 152
       },
       {
         "text": "game",
-        "startFrame": 149,
-        "endFrame": 155
+        "startFrame": 152,
+        "endFrame": 158
       },
       {
         "text": "design",
-        "startFrame": 155,
-        "endFrame": 165
+        "startFrame": 158,
+        "endFrame": 168
       },
       {
         "text": "document.",
-        "startFrame": 165,
-        "endFrame": 183
+        "startFrame": 168,
+        "endFrame": 186
       },
       {
         "text": "Pick",
-        "startFrame": 199,
-        "endFrame": 202
+        "startFrame": 202,
+        "endFrame": 205
       },
       {
         "text": "one",
-        "startFrame": 202,
-        "endFrame": 209
+        "startFrame": 205,
+        "endFrame": 212
       },
       {
         "text": "row",
-        "startFrame": 209,
-        "endFrame": 215
-      },
-      {
-        "text": "still",
-        "startFrame": 223,
-        "endFrame": 225
-      },
-      {
-        "text": "marked",
-        "startFrame": 225,
-        "endFrame": 233
-      },
-      {
-        "text": "human",
-        "startFrame": 233,
-        "endFrame": 244
-      },
-      {
-        "text": "decision",
-        "startFrame": 244,
-        "endFrame": 257
-      },
-      {
-        "text": "pending,",
-        "startFrame": 257,
-        "endFrame": 269
-      },
-      {
-        "text": "rewrite",
-        "startFrame": 281,
-        "endFrame": 288
-      },
-      {
-        "text": "it",
-        "startFrame": 288,
-        "endFrame": 294
-      },
-      {
-        "text": "as",
-        "startFrame": 294,
-        "endFrame": 298
-      },
-      {
-        "text": "a",
-        "startFrame": 298,
-        "endFrame": 301
-      },
-      {
-        "text": "claim",
-        "startFrame": 301,
-        "endFrame": 307
-      },
-      {
-        "text": "one",
-        "startFrame": 307,
-        "endFrame": 314
-      },
-      {
-        "text": "play",
-        "startFrame": 314,
-        "endFrame": 322
-      },
-      {
-        "text": "session",
-        "startFrame": 322,
-        "endFrame": 334
-      },
-      {
-        "text": "could",
-        "startFrame": 334,
-        "endFrame": 340
-      },
-      {
-        "text": "prove",
-        "startFrame": 340,
-        "endFrame": 347
-      },
-      {
-        "text": "wrong,",
-        "startFrame": 347,
-        "endFrame": 357
-      },
-      {
-        "text": "and",
-        "startFrame": 357,
-        "endFrame": 365
-      },
-      {
-        "text": "name",
-        "startFrame": 365,
-        "endFrame": 371
+        "startFrame": 212,
+        "endFrame": 217
       },
       {
         "text": "the",
-        "startFrame": 371,
-        "endFrame": 376
+        "startFrame": 217,
+        "endFrame": 223
       },
       {
-        "text": "test",
-        "startFrame": 376,
-        "endFrame": 383
+        "text": "author",
+        "startFrame": 223,
+        "endFrame": 230
       },
       {
-        "text": "that",
-        "startFrame": 383,
-        "endFrame": 388
+        "text": "judged",
+        "startFrame": 230,
+        "endFrame": 239
       },
       {
-        "text": "would",
-        "startFrame": 388,
-        "endFrame": 392
+        "text": "by",
+        "startFrame": 239,
+        "endFrame": 247
       },
       {
-        "text": "settle",
-        "startFrame": 392,
-        "endFrame": 401
+        "text": "play,",
+        "startFrame": 247,
+        "endFrame": 255
       },
       {
-        "text": "it:",
-        "startFrame": 401,
-        "endFrame": 408
+        "text": "rewrite",
+        "startFrame": 265,
+        "endFrame": 272
       },
       {
-        "text": "who",
-        "startFrame": 417,
-        "endFrame": 421
+        "text": "it",
+        "startFrame": 272,
+        "endFrame": 278
       },
       {
-        "text": "plays,",
-        "startFrame": 421,
-        "endFrame": 429
+        "text": "as",
+        "startFrame": 278,
+        "endFrame": 283
       },
       {
-        "text": "what",
-        "startFrame": 429,
-        "endFrame": 438
+        "text": "a",
+        "startFrame": 283,
+        "endFrame": 285
       },
       {
-        "text": "we",
-        "startFrame": 438,
-        "endFrame": 442
+        "text": "claim",
+        "startFrame": 285,
+        "endFrame": 290
       },
       {
-        "text": "measure,",
-        "startFrame": 442,
-        "endFrame": 451
+        "text": "one",
+        "startFrame": 290,
+        "endFrame": 298
+      },
+      {
+        "text": "play",
+        "startFrame": 298,
+        "endFrame": 307
+      },
+      {
+        "text": "session",
+        "startFrame": 307,
+        "endFrame": 318
+      },
+      {
+        "text": "could",
+        "startFrame": 318,
+        "endFrame": 325
+      },
+      {
+        "text": "prove",
+        "startFrame": 325,
+        "endFrame": 332
+      },
+      {
+        "text": "wrong,",
+        "startFrame": 332,
+        "endFrame": 341
       },
       {
         "text": "and",
-        "startFrame": 451,
-        "endFrame": 461
+        "startFrame": 341,
+        "endFrame": 349
+      },
+      {
+        "text": "name",
+        "startFrame": 349,
+        "endFrame": 355
+      },
+      {
+        "text": "the",
+        "startFrame": 355,
+        "endFrame": 360
+      },
+      {
+        "text": "test",
+        "startFrame": 360,
+        "endFrame": 366
+      },
+      {
+        "text": "that",
+        "startFrame": 366,
+        "endFrame": 372
+      },
+      {
+        "text": "would",
+        "startFrame": 372,
+        "endFrame": 376
+      },
+      {
+        "text": "settle",
+        "startFrame": 376,
+        "endFrame": 385
+      },
+      {
+        "text": "it:",
+        "startFrame": 385,
+        "endFrame": 391
+      },
+      {
+        "text": "who",
+        "startFrame": 401,
+        "endFrame": 404
+      },
+      {
+        "text": "plays,",
+        "startFrame": 404,
+        "endFrame": 412
       },
       {
         "text": "what",
-        "startFrame": 461,
-        "endFrame": 466
+        "startFrame": 412,
+        "endFrame": 422
+      },
+      {
+        "text": "we",
+        "startFrame": 422,
+        "endFrame": 425
+      },
+      {
+        "text": "measure,",
+        "startFrame": 425,
+        "endFrame": 435
+      },
+      {
+        "text": "and",
+        "startFrame": 435,
+        "endFrame": 445
+      },
+      {
+        "text": "what",
+        "startFrame": 445,
+        "endFrame": 450
       },
       {
         "text": "result",
+        "startFrame": 450,
+        "endFrame": 459
+      },
+      {
+        "text": "would",
+        "startFrame": 459,
+        "endFrame": 466
+      },
+      {
+        "text": "change",
         "startFrame": 466,
         "endFrame": 475
       },
       {
-        "text": "would",
-        "startFrame": 475,
-        "endFrame": 482
-      },
-      {
-        "text": "change",
-        "startFrame": 482,
-        "endFrame": 491
-      },
-      {
         "text": "the",
-        "startFrame": 491,
-        "endFrame": 498
+        "startFrame": 475,
+        "endFrame": 481
       },
       {
         "text": "design.",
-        "startFrame": 498,
-        "endFrame": 509
+        "startFrame": 481,
+        "endFrame": 492
       },
       {
         "text": "Change",
-        "startFrame": 536,
-        "endFrame": 545
+        "startFrame": 518,
+        "endFrame": 529
       },
       {
         "text": "nothing",
-        "startFrame": 545,
-        "endFrame": 553
+        "startFrame": 529,
+        "endFrame": 536
       },
       {
         "text": "else.\"",
-        "startFrame": 553,
-        "endFrame": 565
+        "startFrame": 536,
+        "endFrame": 548
       },
       {
         "text": "It",
-        "startFrame": 572,
-        "endFrame": 574
+        "startFrame": 556,
+        "endFrame": 557
       },
       {
         "text": "turns",
-        "startFrame": 574,
+        "startFrame": 557,
+        "endFrame": 563
+      },
+      {
+        "text": "a",
+        "startFrame": 563,
+        "endFrame": 568
+      },
+      {
+        "text": "hope",
+        "startFrame": 568,
+        "endFrame": 573
+      },
+      {
+        "text": "into",
+        "startFrame": 573,
         "endFrame": 580
       },
       {
@@ -7266,129 +7371,114 @@
         "endFrame": 584
       },
       {
-        "text": "hope",
-        "startFrame": 584,
-        "endFrame": 590
-      },
-      {
-        "text": "into",
-        "startFrame": 590,
-        "endFrame": 597
-      },
-      {
-        "text": "a",
-        "startFrame": 597,
-        "endFrame": 601
-      },
-      {
         "text": "claim",
-        "startFrame": 601,
-        "endFrame": 607
+        "startFrame": 584,
+        "endFrame": 591
       },
       {
         "text": "a",
-        "startFrame": 607,
-        "endFrame": 611
+        "startFrame": 591,
+        "endFrame": 595
       },
       {
         "text": "player",
-        "startFrame": 611,
-        "endFrame": 619
+        "startFrame": 595,
+        "endFrame": 602
       },
       {
         "text": "can",
-        "startFrame": 619,
-        "endFrame": 626
+        "startFrame": 602,
+        "endFrame": 609
       },
       {
         "text": "disprove.",
-        "startFrame": 626,
-        "endFrame": 638
+        "startFrame": 609,
+        "endFrame": 621
       },
       {
         "text": "Judge",
-        "startFrame": 656,
-        "endFrame": 659
+        "startFrame": 639,
+        "endFrame": 643
       },
       {
         "text": "the",
-        "startFrame": 659,
-        "endFrame": 667
+        "startFrame": 643,
+        "endFrame": 650
       },
       {
         "text": "answer",
-        "startFrame": 667,
-        "endFrame": 674
+        "startFrame": 650,
+        "endFrame": 658
       },
       {
         "text": "on",
-        "startFrame": 674,
-        "endFrame": 679
+        "startFrame": 658,
+        "endFrame": 662
       },
       {
         "text": "one",
-        "startFrame": 679,
-        "endFrame": 684
+        "startFrame": 662,
+        "endFrame": 667
       },
       {
         "text": "thing:",
-        "startFrame": 684,
-        "endFrame": 692
+        "startFrame": 667,
+        "endFrame": 675
       },
       {
         "text": "could",
-        "startFrame": 695,
-        "endFrame": 699
+        "startFrame": 678,
+        "endFrame": 682
       },
       {
         "text": "that",
-        "startFrame": 699,
-        "endFrame": 704
+        "startFrame": 682,
+        "endFrame": 687
       },
       {
         "text": "test",
-        "startFrame": 704,
-        "endFrame": 713
+        "startFrame": 687,
+        "endFrame": 697
       },
       {
         "text": "actually",
-        "startFrame": 713,
-        "endFrame": 725
+        "startFrame": 697,
+        "endFrame": 709
       },
       {
         "text": "fail?",
-        "startFrame": 725,
-        "endFrame": 736
+        "startFrame": 709,
+        "endFrame": 719
       },
       {
         "text": "This",
-        "startFrame": 748,
-        "endFrame": 751
+        "startFrame": 731,
+        "endFrame": 734
       },
       {
         "text": "is",
-        "startFrame": 751,
-        "endFrame": 757
+        "startFrame": 734,
+        "endFrame": 740
       },
       {
         "text": "Liam,",
-        "startFrame": 757,
-        "endFrame": 766
+        "startFrame": 740,
+        "endFrame": 749
       },
       {
         "text": "in",
-        "startFrame": 766,
-        "endFrame": 776
+        "startFrame": 749,
+        "endFrame": 760
       },
       {
         "text": "for",
-        "startFrame": 776,
-        "endFrame": 781
+        "startFrame": 760,
+        "endFrame": 764
       },
       {
         "text": "Bear.",
-        "startFrame": 781,
-        "endFrame": 788
+        "startFrame": 764,
+        "endFrame": 771
       }
     ],
     "O": [

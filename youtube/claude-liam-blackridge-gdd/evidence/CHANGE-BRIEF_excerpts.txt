@@ -1,4 +1,4 @@
-# Exact lines of CHANGE-BRIEF.md at 24e3a9f6 (the whole file: 14165 bytes, SHA-256 c4c4fe8302e6ca26ca6fd7a87712f687d7fa47d4430afc8688f9a7bb76a68356)
+# Exact lines of CHANGE-BRIEF.md at cae1d03f (the whole file: 15289 bytes, SHA-256 1421a9dfff990d08d571733793207a71f3bbe36c095cd562fa9e0a8c974668ba)
 
 ## lines 22-117
 ## 1. The element: Assignment 9's behaviour tree in the finished game

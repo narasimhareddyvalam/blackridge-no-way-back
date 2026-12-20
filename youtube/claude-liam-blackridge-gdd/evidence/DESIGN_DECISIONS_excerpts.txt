@@ -1,4 +1,4 @@
-# Exact lines of docs/DESIGN_DECISIONS.md at 24e3a9f6 (the whole file: 89374 bytes, SHA-256 db46529f342fb53e37739ac86654a96c790a514237bf4cf5b538fb88617cb4ca)
+# Exact lines of docs/DESIGN_DECISIONS.md at cae1d03f (the whole file: 89415 bytes, SHA-256 bfcf79176f0790370d913240084541caf9995450bcc9e76edccac29ee2f5ee20)
 
 ## lines 27-27
 | C12 | October 30, 2026: the author chose "Yes, switch" to Forward+ after the scratch-copy renderer and headlight experiments recorded in `DEVELOPMENT_LOG.md`. | Switch `game/project.godot` to Forward+ in Phase 1 of `ROADMAP.md`, and record the reason in README's renderer note. Measure frame time on the M4 after each phase. The submitted `a5` tag keeps Compatibility. |

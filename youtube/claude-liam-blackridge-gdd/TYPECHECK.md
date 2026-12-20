@@ -1,6 +1,6 @@
 # TYPECHECK.md — GATE T
 
-Reel: `claude-liam-blackridge-gdd`  |  Checked: 2026-12-20T12:27  |  Overall: PASS  |  Beats checked: 26  |  FAILs: 0
+Reel: `claude-liam-blackridge-gdd`  |  Checked: 2026-12-20T18:28  |  Overall: PASS  |  Beats checked: 26  |  FAILs: 0
 
 Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-height.  Contrast: 4.5:1 WCAG.  Kern threshold: 3.5× expected advance.  Wordy budget: 2 elements.
 
@@ -14,7 +14,7 @@ Spec: `skills/make/kerning/reference/type-spec.md` §8.  Floor: 1.9% frame-heigh
 | G2B | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |
 | G2C | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |
 | G2D | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |
-| G3A | ? | light | no-wordy-card §8.5: pull-quote (11 words ≤ 12) | PASS | — |
+| G3A | ? | light | no-wordy-card §8.5: pull-quote (7 words ≤ 12) | PASS | — |
 | G3B | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |
 | G4 | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |
 | G5A | ? | light | no-wordy-card §8.5: no prose payload found | PASS | — |

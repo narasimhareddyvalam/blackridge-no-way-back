@@ -1,6 +1,6 @@
-# Exact lines of FRICTIONAL.md at 24e3a9f6 (the whole file: 78381 bytes, SHA-256 545d33023b338d991a19ef1461006da5fae5c94321ce5f4d4e1bbd43a83bca3a)
+# Exact lines of FRICTIONAL.md at cae1d03f (the whole file: 83816 bytes, SHA-256 6e0fcdb2704ab91c7d48364cd3ed7b5aee541d28ed80f2b8774d43461e752e7a)
 
-## lines 503-529
+## lines 506-532
 ## 2026-12-14 to 2026-12-15 — Story and camera rework (retrospective, written 2026-12-19)
 
 - **Tried / expected:** After the loading-pallet sequence, I felt that the story progression
