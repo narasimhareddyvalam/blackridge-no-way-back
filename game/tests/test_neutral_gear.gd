@@ -12,6 +12,8 @@ extends SceneTree
 ##    the heart, the one in use lit (D amber, N white, R red) and the others dark grey; the
 ##    corner's reading ends in the letter.
 ## G5 the controls card names the lever's three places on Q.
+## G6 a gear against the way the van rolls needs a stop: backing up in R, Q gives N, then R again
+##    while it still rolls back, never D (as Q never flipped D and R while moving before N came).
 
 const START := 1000
 const LANE := 1.0
@@ -59,6 +61,7 @@ func _run() -> void:
 	await _check_reverse_from_stop()
 	await _check_dial()
 	_check_controls_card()
+	await _check_against_the_roll()
 	_finish()
 
 
@@ -158,6 +161,29 @@ func _check_controls_card() -> void:
 	var words := said.replace(",", " ").replace(":", " ").split(" ", false)
 	_check("D" in words and "N" in words and "R" in words,
 		"G5: the controls card names the lever's places on Q (\"%s\")" % said)
+
+
+func _check_against_the_roll() -> void:
+	await _recover()
+	await _gear_to(-1)
+	Input.action_press("accelerate")
+	await _ticks(45)
+	Input.action_release("accelerate")
+	var backing: float = _van.get("speed")
+	await _press("change_gear")
+	await _ticks(3)
+	var first := _letter()
+	await _press("change_gear")
+	await _ticks(3)
+	var second := _letter()
+	var rolling: float = _van.get("speed")
+	Input.action_press("brake")
+	await _ticks(60)
+	Input.action_release("brake")
+	await _gear_to(1)
+	_check(backing < -1.0 and rolling < -0.4 and first == "N" and second == "R",
+		("G6: backing up at %.1f km/h, Q gives %s, then %s while the van still rolls back at "
+		+ "%.1f km/h (never D)") % [-backing * 3.6, first, second, -rolling * 3.6])
 
 
 ## Standing at the start in `gear`, how far the van goes in 2 s, the accelerator held or not.
