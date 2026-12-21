@@ -1,0 +1,8 @@
+art exit 0
+test_airfield.gd exit 0
+test_hidden_suv.gd exit 0
+test_convoy.gd exit 0
+test_collision.gd exit 0
+test_harbour_flats.gd exit 0
+test_waterfront.gd exit 0
+test_flats_seam.gd exit 0

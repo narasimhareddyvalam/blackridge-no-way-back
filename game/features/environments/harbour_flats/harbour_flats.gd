@@ -11,6 +11,13 @@ extends Node3D
 const Build = preload("res://shared/components/mesh_builder.gd")
 const Waterfront = preload("waterfront.gd")
 const Airfield = preload("airfield.gd")
+const PortLine = preload("port_line.gd")
+const BackLots = preload("back_lots.gd")
+const Roadworks = preload("roadworks.gd")
+const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
+## The yard's parked flatcars: how many, and where the first stands on its track.
+const YARD_CARS := 6
+const YARD_CARS_FROM := 990.0
 const ROAD_PLACE_SCALE := 8.0
 ## The east road, from the loop's east end to the coastal road, and the coastal road.
 const EAST_ROAD: Array[Vector3] = [Vector3(609.0, 0.0, 151.7), Vector3(726.0, 0.0, 151.7)]
@@ -51,10 +58,24 @@ const BANK_CLEAR := 14.0
 const BANK_RANGE := 420.0
 ## The harbour mouth's pile beacons, as charted: red to the right coming in from sea ("red right
 ## returning", IALA B), green to the left; each flashing once every BEACON_PERIOD seconds.
-const BEACONS: Array = [[Vector3(1085.0, 0.0, 250.0), Color(1.0, 0.1, 0.06)],
-	[Vector3(1085.0, 0.0, 170.0), Color(0.1, 1.0, 0.3)]]
+const BEACONS: Array = [[Vector3(1085.0, 0.0, 170.0), Color(1.0, 0.1, 0.06)],
+	[Vector3(1085.0, 0.0, 250.0), Color(0.1, 1.0, 0.3)]]
 const BEACON_PERIOD := 4.0
 const BEACON_FLASH := 0.5
+## The channel's green buoy made for the game (tools/art/build_harbour_props.py: a USCG 5x11
+## lighted buoy, "Fl G 4s"), inside the mouth on its green side, 45 m off the quay; its clip
+## ("ride", tools/art/make_harbour_clips.py) starts BUOY_PHASE s in, so it does not flash with the
+## piles. Its flash is its lens lit by emission, no light, as the airfield's rotating beacon's.
+const BUOY = preload("art/channel_buoy/channel_buoy.glb")
+const BUOY_CLIPS = preload("res://animations/channel_buoy_ride.tres")
+const BUOY_AT := Vector3(1045.0, SEA_LEVEL, 250.0)
+const BUOY_PHASE := 1.3
+## The semi-submersible rig moored in the harbour (C87, `moored_rig.gd`): north of the channel
+## between the pile beacons, its long side along the shore, close enough to the airfield's service
+## gate, its hangar and its derelict corner to be seen from them (the world is drawn to 350 m,
+## `van_presentation.gd`); Claude Code's pick of the spot.
+const MooredRig = preload("moored_rig.gd")
+const RIG_AT := Vector3(1150.0, SEA_LEVEL, 100.0)
 const LAMP_EVERY := 40.0
 const LAMP_OUT := ROAD_HALF + 1.6
 ## Where the flats count as playable, the cut through the rim with them.
@@ -65,6 +86,14 @@ var sea: MeshInstance3D
 var waterfront: Node3D
 ## The airfield on the flats (Mission 3's step 5).
 var airfield: Node3D
+## The port line (`port_line.gd`), from the rim's tunnel to the yard.
+var port_line: Node3D
+## The back lots (`back_lots.gd`) and the narrow stretch's roadworks (`roadworks.gd`).
+var back_lots: Node3D
+var roadworks: Node3D
+var channel_buoy: Node3D
+var moored_rig: Node3D
+var _terrain: Node3D
 var sea_reach := SEA_REACH
 var lamps: Array[Node3D] = []
 var area := AREA
@@ -81,6 +110,7 @@ var _clock := 0.0
 ## (`(at: Vector3, heading: float) -> Node3D`).
 func build(terrain: Node3D, asphalt: Material, ground: Material, concrete: Material,
 		lamp_post: Callable) -> void:
+	_terrain = terrain
 	_body = StaticBody3D.new()
 	_body.name = "FlatsBody"
 	add_child(_body)
@@ -92,6 +122,8 @@ func build(terrain: Node3D, asphalt: Material, ground: Material, concrete: Mater
 	_lamps(lamp_post)
 	_sea()
 	_beacon_piles(concrete)
+	_channel_buoy()
+	_moored_rig()
 
 
 func _land(ground: Material) -> void:
@@ -148,10 +180,14 @@ func _embankment(terrain: Node3D, ground: Material) -> void:
 			var b := grid[column][row + 1]
 			var c := grid[column + 1][row]
 			var d := grid[column + 1][row + 1]
-			for at in [a, c, b, b, c, d]:
-				tool.set_uv(Vector2(at.x, at.z))
-				tool.add_vertex(at)
-				faces.append(at)
+			for triangle in [[a, c, b], [b, c, d]]:
+				var middle: Vector3 = (triangle[0] + triangle[1] + triangle[2]) / 3.0
+				if PortLine.CUT.has_point(Vector2(middle.x, middle.z)):
+					continue
+				for at: Vector3 in triangle:
+					tool.set_uv(Vector2(at.x, at.z))
+					tool.add_vertex(at)
+					faces.append(at)
 	tool.generate_normals()
 	var bank := MeshInstance3D.new()
 	bank.name = "RimEmbankment"
@@ -194,6 +230,16 @@ func _wall(a: Vector2, b: Vector2, concrete: Material) -> void:
 	_body.add_child(collision)
 
 
+## The flats' drivable roads for the mission map's route (C83): the east road from the cut, the
+## coastal road, the waterfront's access, the back lane and the airfield's freight track.
+func map_roads() -> Array[PackedVector3Array]:
+	var roads: Array[PackedVector3Array] = []
+	for points: Array[Vector3] in [EAST_ROAD, COASTAL, Waterfront.ACCESS, BackLots.LANE,
+			Airfield.TRACK]:
+		roads.append(PackedVector3Array(points))
+	return roads
+
+
 ## A road strip along `points`, ROAD_HALF either side, the loop road's material and markings.
 func _road(points: Array[Vector3], asphalt: Material, label: String) -> void:
 	var tool := SurfaceTool.new()
@@ -219,6 +265,8 @@ func _road(points: Array[Vector3], asphalt: Material, label: String) -> void:
 	add_child(strip)
 
 
+## The roads' lamps, every LAMP_EVERY on their right; on the coastal road one that would stand in
+## the back lots' lane mouth stands either side of it instead.
 func _lamps(lamp_post: Callable) -> void:
 	for road: Array[Vector3] in [EAST_ROAD, COASTAL]:
 		var a := road[0]
@@ -231,8 +279,15 @@ func _lamps(lamp_post: Callable) -> void:
 			var at := a + along * (length * index / count) + right * LAMP_OUT
 			if at.x < 616.0:
 				continue
-			var lamp: Node3D = lamp_post.call(Vector3(at.x, 0.0, at.z), atan2(-right.x, -right.z))
-			lamps.append(lamp)
+			var spots: Array[Vector3] = [at]
+			var mouth := BackLots.LANE[0]
+			if at.x > mouth.x - 2.0 and absf(at.z - mouth.z) < BackLots.LANE_HALF + 1.5:
+				spots = [Vector3(at.x, 0.0, mouth.z - BackLots.LANE_HALF - 2.5),
+					Vector3(at.x, 0.0, mouth.z + BackLots.LANE_HALF + 2.5)]
+			for spot in spots:
+				var lamp: Node3D = lamp_post.call(Vector3(spot.x, 0.0, spot.z), atan2(-right.x,
+					-right.z))
+				lamps.append(lamp)
 
 
 func _sea() -> void:
@@ -269,6 +324,62 @@ func build_waterfront(slab: Material, asphalt: Material, concrete: Material, met
 	waterfront.name = "Waterfront"
 	add_child(waterfront)
 	waterfront.build(slab, asphalt, concrete, metal, yard, rain, lamp_post)
+
+
+## The port line (`port_line.gd`) over the flats, out of the rim's tunnel to the yard.
+func build_port_line(concrete: Material, metal: Material) -> void:
+	port_line = PortLine.new()
+	port_line.name = "PortLine"
+	add_child(port_line)
+	port_line.call("build", concrete, metal, rim_height)
+
+
+## The back lots east of the junction and the roadworks on the coastal road north of the port line
+## (Mission 4's intercept).
+func build_intercept(asphalt: Material, concrete: Material, metal: Material, yard: Node3D,
+		lamp_post: Callable) -> void:
+	back_lots = BackLots.new()
+	back_lots.name = "BackLots"
+	add_child(back_lots)
+	back_lots.call("build", asphalt, metal, yard, lamp_post)
+	roadworks = Roadworks.new()
+	roadworks.name = "Roadworks"
+	add_child(roadworks)
+	roadworks.call("build", concrete)
+
+
+## The yard's parked flatcars on its second track, each a 40 ft container from `yard`
+## (container_yard.gd) on it, standing, solid.
+func park_yard_cars(yard: Node3D) -> void:
+	var draw := RandomNumberGenerator.new()
+	draw.seed = 4129
+	var step := FreightTrain.CAR_LENGTH + FreightTrain.BETWEEN
+	for index in range(YARD_CARS):
+		var car := StaticBody3D.new()
+		car.name = "YardFlatcar%d" % (index + 1)
+		port_line.add_child(car)
+		car.global_transform = Transform3D(Basis.looking_at(Vector3.RIGHT, Vector3.UP), Vector3(
+			YARD_CARS_FROM + index * step, PortLine.GROUND + PortLine.RAIL_TOP, PortLine.YARD_Z))
+		FreightTrain.build_flatcar(car, yard, draw)
+		var shape := BoxShape3D.new()
+		shape.size = Vector3(2.9, 3.85, FreightTrain.CAR_LENGTH)
+		var solid := CollisionShape3D.new()
+		solid.shape = shape
+		solid.position = Vector3(0.0, 0.3 + 3.85 / 2.0, 0.0)
+		car.add_child(solid)
+
+
+## The embankment's surface at (x, z) as its mesh has it: on each RIM_STEP column, straight between
+## its rows' heights (the port line's cut walls meet it on the columns z -14 and -6).
+func rim_height(x: float, z: float) -> float:
+	var top: float = _terrain.call("height_at", RIM_EDGE, z)
+	var share := clampf((x - (RIM_EDGE - 0.4)) / (RIM_TOE - (RIM_EDGE - 0.4)), 0.0, 1.0)
+	var row := mini(int(share * RIM_ROWS), RIM_ROWS - 1)
+	var low := float(row) / RIM_ROWS
+	var high := float(row + 1) / RIM_ROWS
+	var a := lerpf(top, LAND_TOP, smoothstep(0.0, 1.0, low))
+	var b := lerpf(top, LAND_TOP, smoothstep(0.0, 1.0, high))
+	return lerpf(a, b, (share - low) * RIM_ROWS)
 
 
 ## The airfield (`airfield.gd`), its hangar and its PC-12.
@@ -358,6 +469,32 @@ func _beacon_piles(concrete: Material) -> void:
 		light.position = top + Vector3.UP * 0.3
 		_beacons.append(light)
 		_beacon_glass.append(glass)
+
+
+## The buoy rides its own clip, the one writer of its body and lit lens.
+func _channel_buoy() -> void:
+	channel_buoy = Node3D.new()
+	channel_buoy.name = "ChannelBuoy"
+	add_child(channel_buoy)
+	channel_buoy.position = BUOY_AT
+	var model := BUOY.instantiate() as Node3D
+	model.name = "Model"
+	channel_buoy.add_child(model)
+	var ride := AnimationPlayer.new()
+	ride.name = "BuoyAnimation"
+	ride.add_animation_library("", BUOY_CLIPS)
+	model.add_child(ride)
+	ride.play("ride")
+	ride.seek(BUOY_PHASE, true)
+
+
+func _moored_rig() -> void:
+	moored_rig = MooredRig.new()
+	moored_rig.name = "MooredRig"
+	add_child(moored_rig)
+	moored_rig.position = RIG_AT
+	moored_rig.rotation.y = PI / 2.0
+	moored_rig.call("build")
 
 
 func _process(delta: float) -> void:

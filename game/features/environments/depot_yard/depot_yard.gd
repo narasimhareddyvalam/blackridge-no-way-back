@@ -171,9 +171,9 @@ func _collider(centre: Vector3, size: Vector3) -> void:
 
 
 func _ground() -> void:
-	_plane(_ground_material("asphalt_02", 3.0, 0.42), Vector3(0, 0, 8), Vector2(96, 72))
+	_plane(_ground_material("asphalt", 3.0, 0.42), Vector3(0, 0, 8), Vector2(96, 72))
 	var apron_depth := 14.0
-	_plane(_ground_material("concrete_floor_worn_001", 2.5, 0.3),
+	_plane(_ground_material("worn_concrete_floor", 2.5, 0.3),
 		Vector3(0, 0.004, FRONT_Z + apron_depth * 0.5), Vector2(HALF_WIDTH * 2.0, apron_depth))
 	_collider(Vector3(0, -0.5, 8), Vector3(96, 1.0, 72))
 	var paint := _paint(Color(0.9, 0.66, 0.14), 1.0)
@@ -186,8 +186,8 @@ func _ground() -> void:
 func _building() -> void:
 	var cladding := _surface("box_profile_metal_sheet", 2.0, Color(0.6, 0.62, 0.65),
 		CLADDING_GREY)
-	var concrete := _surface("concrete_wall_006", 2.2)
-	var steel := _surface("metal_plate_02", 2.0, Color(0.62, 0.68, 0.74))
+	var concrete := _surface("concrete_wall", 2.2)
+	var steel := _surface("rusty_metal_plate", 2.0, Color(0.62, 0.68, 0.74))
 	var wall_z := FRONT_Z - 0.15
 	var door_top := DOCK_HEIGHT + DOOR_SIZE.y
 	var edges: Array[float] = [-HALF_WIDTH]
@@ -277,7 +277,7 @@ func _wall_lamp(at: Vector3, energy: float, shadows: bool) -> void:
 
 func _open_bay_interior() -> void:
 	var x := BAY_CENTRES[OPEN_BAY]
-	var floor := _surface("concrete_floor_worn_001", 2.0, Color(0.95, 0.9, 0.82))
+	var floor := _surface("worn_concrete_floor", 2.0, Color(0.95, 0.9, 0.82))
 	var room := BoxMesh.new()
 	room.size = Vector3(9.0, 5.0, 10.0)
 	room.flip_faces = true
@@ -303,7 +303,7 @@ func _wall_fittings() -> void:
 	_prop("exterior_aircon_unit", ["exterior_aircon_unit"], Vector3(16.5, 3.4, FRONT_Z + 0.22))
 	_prop("exterior_aircon_unit", ["exterior_aircon_unit_rusted"],
 		Vector3(18.0, 3.4, FRONT_Z + 0.22))
-	_prop("utility_box_01", [], Vector3(21.0, 0.0, FRONT_Z + 0.25))
+	_prop("blue_utility_box", [], Vector3(21.0, 0.0, FRONT_Z + 0.25))
 	for x: float in [-21.0, 6.0, 24.0]:
 		for step in range(int(ROOF_HEIGHT - 1.0)):
 			_prop("modular_metal_gutter", ["modular_metal_gutter_section"],
@@ -313,7 +313,7 @@ func _wall_fittings() -> void:
 
 
 func _yard_lighting() -> void:
-	var steel := _surface("metal_plate_02", 1.5, Color(0.5, 0.55, 0.6))
+	var steel := _surface("rusty_metal_plate", 1.5, Color(0.5, 0.55, 0.6))
 	for at: Vector3 in [Vector3(-19.0, 0, -1.0), Vector3(17.0, 0, 10.0)]:
 		Build.cylinder(self, at + Vector3.UP * 5.0, 0.16, 10.0, steel, 0.1)
 		_collider(at + Vector3.UP * 2.0, Vector3(0.36, 4.0, 0.36))
@@ -358,7 +358,7 @@ func _props() -> void:
 	_box_stack(Vector3(-22.5, 0.0, FRONT_Z + 3.0), Vector3i(3, 2, 3), 6.0)
 	_box_stack(Vector3(6.0, 0.0, FRONT_Z + 2.5), Vector3i(2, 2, 2), -4.0)
 	for at: Vector3 in [Vector3(23.0, 0, -16.2), Vector3(23.7, 0, -16.6), Vector3(23.3, 0, -15.6)]:
-		_prop("barrel_03", [], at, _random.randf_range(0.0, 360.0))
+		_prop("steel_drum", [], at, _random.randf_range(0.0, 360.0))
 	_collider(Vector3(23.35, 0.45, -16.1), Vector3(1.4, 0.9, 1.6))
 	var can := ["metal_trash_can", "metal_trash_can_lid",
 		"metal_trash_can_handle_left", "metal_trash_can_handle_right"]
@@ -390,7 +390,7 @@ func _box_stack(origin: Vector3, counts: Vector3i, yaw: float) -> void:
 			var height := counts.y if _random.randf() > 0.25 else counts.y - 1
 			for layer in range(height):
 				var at := Vector3(column * 0.41, layer * 0.345, row * 0.54)
-				var box := _prop("cardboard_box_01", [], at, _random.randf_range(-4.0, 4.0))
+				var box := _prop("cardboard_box", [], at, _random.randf_range(-4.0, 4.0))
 				box.reparent(holder, false)
 
 

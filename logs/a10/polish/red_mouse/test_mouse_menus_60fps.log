@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: M1: SETTINGS clicked opened the settings true; CONTROLS showed the list true; a click 80% along the Master slider set it 81 (from 71); BACK went back to the title false
+FAIL: M2: CREDITS clicked opened them false; the wheel scrolled them false; BACK went back false
+FAIL: M3: NEW GAME clicked started the game (paused true, the menu up true)
+FAIL: M4: paused false; SETTINGS clicked opened them false; BACK went back to the pause menu false; RESUME clicked went back to play false
+FAIL: M5: QUIT TO MAIN MENU clicked asked first false; its confirm button clicked went to the title false
+MOUSE MENUS RESULT: 0/5 passed; 5 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

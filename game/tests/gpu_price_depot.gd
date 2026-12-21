@@ -30,6 +30,16 @@ extends SceneTree
 ## CP (Mission 2's step 5): the warehouse compound (`compound.gd`, `warehouse.gd`: the fence and
 ## gate, the booth and its guard, both warehouses with their dock lights, wall packs, the open bay,
 ## the floods, the trailers and the yard's kit), shown and hidden, from its court.
+## VC (the rework's Plan A, task 7, C75/C77): the view at the wheel, third person (the camera behind
+## the van) shown against first person (the cockpit, its door mirrors drawn) hidden, the van in the
+## transfer shed's court facing the docks; its price is what third person costs over the cockpit.
+## The search for what has grown since 2026-11-11 (logs/a10/gpu/NOTE.txt; the rework's F, 2026-12-17),
+## each from the court as D9 and P2: RN every lamp's rain volume (`lamp_rain.gd`); FO the forest
+## and its floor; TN the town; GR the roadside grass; HF the harbour flats; SH every light's
+## shadows (shown: as built; hidden: no light casts a shadow).
+## `-- --counts` prints each block's draw calls, objects and primitives as the renderer counts them
+## (RenderingServer.get_rendering_info), which macOS reports even with the screen locked, when the
+## Metal HUD can't log: where the frame's work is, not its milliseconds.
 ## `-- --only=P2 --cycles=40` measures one
 ## case, with more cycles. It changes no game file: it shows and hides nodes in the game.
 
@@ -43,6 +53,8 @@ const BAY_NINE := [Vector3(-48.6, 2.9, 12.8), Vector3(-47.8, 1.3, 18.6), 60.0]
 const STAGING := [Vector3(-48.0, 2.9, 11.0), Vector3(-70.0, 7.6, 17.5), 65.0]
 const DRIVEWAY := [Vector3(100.0, 1.7, 172.0), Vector3(100.0, 3.0, 140.0), 60.0]
 const COURT := [Vector3(205.0, 1.7, 143.0), Vector3(240.0, 3.0, 128.0), 65.0]
+const VAN_AT := Vector3(-58.0, 0.1, 40.0)
+const VAN_FACING := Vector3(-0.2, 0.0, -1.0)
 const FLOOR_PIECES := ["DockFloor1", "DockFloor2", "DockFloor3", "DockFloor4", "LaneFloor"]
 const RACK_PARTS := {"RL": ["BayLight", "AisleFixtures", "FixtureChains"], "RW": ["Wrap"],
 	"RA": ["Frames", "Decks"]}
@@ -55,8 +67,11 @@ var _shed: Node3D
 var _yard: Node3D
 var _compound: Node3D
 var _rain: Node3D
+var _world: Node3D
+var _shadowed: Array[Light3D] = []
 var _camera: Camera3D
 var _cycles := CYCLES
+var _counts := false
 var _added: Array[Node3D] = []
 
 
@@ -70,6 +85,10 @@ func _run() -> void:
 	await process_frame
 	_app.call("_resume")
 	var world: Node3D = _app.get_node("IndustrialLoop")
+	_world = world
+	for found in _app.find_children("*", "Light3D", true, false):
+		if (found as Light3D).shadow_enabled:
+			_shadowed.append(found as Light3D)
 	_shed = world.get("transfer_shed")
 	_yard = world.get("container_yard")
 	_compound = world.get("compound")
@@ -88,6 +107,8 @@ func _run() -> void:
 			chosen = arg.trim_prefix("--only=").split(",")
 		elif arg.begins_with("--cycles="):
 			_cycles = int(arg.trim_prefix("--cycles="))
+		elif arg == "--counts":
+			_counts = true
 	for found in _shed.get_node("Building").get_children():
 		if PART_TWO.any(func(prefix: String) -> bool: return String(found.name).begins_with(prefix)):
 			_added.append(found as Node3D)
@@ -105,6 +126,13 @@ func _run() -> void:
 			view = DRIVEWAY
 		elif case == "CP":
 			view = COURT
+		if case == "VC":
+			var van := _app.get_node("FreightVan")
+			van.call("recover", Transform3D(Basis.looking_at(VAN_FACING, Vector3.UP), VAN_AT))
+			_app.call("set_view", "third")
+			await _wait(1.0)
+			await _alternate(case)
+			continue
 		_camera.fov = view[2]
 		_camera.look_at_from_position(view[0], view[1], Vector3.UP)
 		await _wait(1.0)
@@ -121,12 +149,21 @@ func _alternate(case: String) -> void:
 			var began := Time.get_unix_time_from_system()
 			await _wait(BLOCK)
 			var ended := Time.get_unix_time_from_system()
+			if _counts:
+				print("GPU COUNTS|%s|%s|cycle %d|draws %d|objects %d|primitives %d" % [case,
+					"on" if shown else "off", cycle + 1, RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME),
+					RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME),
+					RenderingServer.get_rendering_info(
+					RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)])
 			print("GPU PRICE BLOCK|%s|%s|cycle %d|time %.3f-%.3f|skip %.2f|particles %d|%s|%s"
 				% [case, "on" if shown else "off", cycle + 1, began, ended, SKIP, 0,
 				"the cross-aisle" if case.begins_with("R") or case == "FL" else ("bay 9"
 				if case == "FB" else ("the staging lanes" if case == "FE" or case == "FK"
 				else ("the driveway" if case == "CY" else ("the compound's court"
-				if case == "CP" else "the court")))),
+				if case == "CP" else ("the court, at the wheel" if case == "VC"
+				else "the court"))))),
 				"nodes toggled %d, rain volumes active %d" % [_added.size() if case == "P2" else 1,
 				int(_rain.call("active_count"))]])
 	_show(case, true)
@@ -134,6 +171,32 @@ func _alternate(case: String) -> void:
 
 
 func _show(case: String, shown: bool) -> void:
+	if case == "RN":
+		for volume: Node3D in _rain.volumes:
+			volume.visible = shown
+		return
+	if case == "FO":
+		for label in ["forest", "forest_floor"]:
+			var part := _world.get(label) as Node3D
+			if part != null:
+				part.visible = shown
+		return
+	if case == "TN":
+		(_world.get_node("TownStation") as Node3D).visible = shown
+		return
+	if case == "GR":
+		(_world.get("grass") as Node3D).visible = shown
+		return
+	if case == "HF":
+		(_world.get("harbour_flats") as Node3D).visible = shown
+		return
+	if case == "SH":
+		for light in _shadowed:
+			light.shadow_enabled = shown
+		return
+	if case == "VC":
+		_app.call("set_view", "third" if shown else "first")
+		return
 	if case == "D9":
 		_shed.visible = shown
 		return

@@ -1,0 +1,517 @@
+{
+  "features/characters/adrian/adrian.glb": [
+    ["m020_body_normal", "body_normal"],
+    ["m020_body_color", "body_base_color"],
+    ["m020_head_normal", "head_normal"],
+    ["m020_head_color", "head_base_color"],
+    ["m020_opacity_color", "hair_base_color"]
+  ],
+  "features/characters/compound_guard/compound_guard.glb": [
+    ["f170_body_normal", "body_normal"],
+    ["f170_body_color", "body_base_color"],
+    ["f170_head_normal", "head_normal"],
+    ["f170_head_color", "head_base_color"],
+    ["f170_hat_normal", "hat_normal"],
+    ["f170_hat_color", "hat_base_color"]
+  ],
+  "features/characters/customer/customer.glb": [
+    ["m006_body_normal", "body_normal"],
+    ["m006_body_color", "body_base_color"],
+    ["m006_head_normal", "head_normal"],
+    ["m006_head_color", "head_base_color"],
+    ["m006_opacity_color", "hair_base_color"]
+  ],
+  "features/characters/dock_worker/dock_worker.glb": [
+    ["m108_body_normal", "body_normal"],
+    ["m108_body_color", "body_base_color"],
+    ["m108_head_normal", "head_normal"],
+    ["m108_head_color", "head_base_color"],
+    ["m108_helmet_normal", "helmet_normal"],
+    ["m108_helmet_color", "helmet_base_color"]
+  ],
+  "features/characters/forklift_driver/forklift_driver.glb": [
+    ["m107_body_normal", "body_normal"],
+    ["m107_body_color", "body_base_color"],
+    ["m107_head_normal", "head_normal"],
+    ["m107_head_color", "head_base_color"],
+    ["m107_helmet_normal", "helmet_normal"],
+    ["m107_helmet_color", "helmet_base_color"]
+  ],
+  "features/characters/guard/guard.glb": [
+    ["m171_body_normal", "body_normal"],
+    ["m171_body_color", "body_base_color"],
+    ["m171_head_normal", "head_normal"],
+    ["m171_head_color", "head_base_color"],
+    ["m171_equipment_normal", "equipment_normal"],
+    ["m171_equipment_color", "equipment_base_color"]
+  ],
+  "features/characters/lily/lily.glb": [
+    ["cf001_body_normal", "body_normal"],
+    ["cf001_body_color", "body_base_color"],
+    ["cf001_head_normal", "head_normal"],
+    ["cf001_head_color", "head_base_color"]
+  ],
+  "features/characters/loader/loader.glb": [
+    ["m112_body_normal", "body_normal"],
+    ["m112_body_color", "body_base_color"],
+    ["m112_head_normal", "head_normal"],
+    ["m112_head_color", "head_base_color"]
+  ],
+  "features/characters/maya/maya.glb": [
+    ["f007_body_normal", "body_normal"],
+    ["f007_body_color", "body_base_color"],
+    ["f007_head_normal", "head_normal"],
+    ["f007_head_color", "head_base_color"],
+    ["f007_opacity_color", "hair_base_color"]
+  ],
+  "features/characters/mechanic/mechanic.glb": [
+    ["m104_body_normal", "body_normal"],
+    ["m104_body_color", "body_base_color"],
+    ["m104_head_normal", "head_normal"],
+    ["m104_head_color", "head_base_color"]
+  ],
+  "features/characters/pilot/pilot.glb": [
+    ["m150_body_normal", "body_normal"],
+    ["m150_body_color", "body_base_color"],
+    ["m150_head_normal", "head_normal"],
+    ["m150_head_color", "head_base_color"]
+  ],
+  "features/characters/watchman/watchman.glb": [
+    ["m009_body_normal", "body_normal"],
+    ["m009_body_color", "body_base_color"],
+    ["m009_head_normal", "head_normal"],
+    ["m009_head_color", "head_base_color"],
+    ["m009_opacity_color", "hair_base_color"]
+  ],
+  "features/characters/deer/deer.glb": [
+    ["Material_diffuse", "body_base_color"],
+    ["Material_005_diffuse", "head_base_color"],
+    ["Material_006_diffuse", "eyes_mouth_base_color"]
+  ],
+  "features/characters/ethan/ethan.glb": [
+    ["Ch33_1001_Normal", "body_normal"],
+    ["Ch33_1001_Diffuse", "body_base_color"],
+    ["Ch33_1002_Normal", "hair_normal"],
+    ["Ch33_1002_Diffuse", "hair_base_color"]
+  ],
+  "features/characters/patrol_guard/patrol_guard.glb": [
+    ["Material_baseColor", "head_base_color"],
+    ["Material", "gear_base_color"],
+    ["Material", "uniform_base_color"]
+  ],
+  "features/characters/pedestrian/pedestrian.glb": [
+    ["Ch01_1001_Normal", "body_normal"],
+    ["Ch01_1001_Diffuse", "body_base_color"]
+  ],
+  "features/characters/syndicate_man/syndicate_man.glb": [
+    ["body_normal", "body_normal"],
+    ["body_metallicRoughness", "body_metallic_roughness"],
+    ["body_baseColor", "body_base_color"],
+    ["face_normal", "face_normal"],
+    ["face_metallicRoughness", "face_metallic_roughness"],
+    ["face_baseColor", "face_base_color"],
+    ["boots_normal", "boots_normal"],
+    ["boots_metallicRoughness", "boots_metallic_roughness"],
+    ["boots_baseColor", "boots_base_color"]
+  ],
+  "features/environments/harbour_flats/art/harbour_crane/harbour_crane.glb": [
+    ["Crane_Base_Mat_normal", "base_frame_normal"],
+    ["Crane_Base_Mat_baseColor", "base_frame_base_color"],
+    ["Crane_Base_Mat_metallicRoughness", "base_frame_metallic_roughness"],
+    ["Crane_Wheels_Set_normal", "wheels_normal"],
+    ["Crane_Wheels_Set_metallicRoughness", "wheels_metallic_roughness"],
+    ["Crane_Mast_Mat_normal", "mast_normal"],
+    ["Crane_Mast_Mat_baseColor", "mast_base_color"],
+    ["Crane_Mast_Mat_metallicRoughness", "mast_metallic_roughness"],
+    ["Crane_Spreader_4K_normal", "spreader_normal"],
+    ["Crane_Spreader_4K_baseColor", "spreader_base_color"],
+    ["Crane_Spreader_4K_metallicRoughness", "spreader_metallic_roughness"],
+    ["Crane_Tower_Mat_normal", "tower_normal"],
+    ["Crane_Tower_Mat_baseColor", "tower_base_color"],
+    ["Crane_Tower_Mat_metallicRoughness", "tower_metallic_roughness"],
+    ["Crane_Installations_Mat_normal", "installations_normal"],
+    ["Crane_Installations_Mat_baseColor", "installations_base_color"],
+    ["Crane_Installations_Mat_metallicRoughness", "installations_metallic_roughness"],
+    ["Crane_Platform_Mat_normal", "platform_normal"],
+    ["Crane_Platform_Mat_baseColor", "platform_base_color"],
+    ["Crane_Platform_Mat_metallicRoughness", "platform_metallic_roughness"]
+  ],
+  "features/environments/harbour_flats/art/pc12/pc12.glb": [
+    ["DefaultWhite_panel.png_baseColor", "instrument_panel_base_color"],
+    ["DefaultWhite_AltSet.png_baseColor", "altimeter_setting_base_color"],
+    ["DefaultWhite_alt-tape.png_baseColor", "altitude_tape_base_color"],
+    ["DefaultWhite_alt.png_baseColor", "altimeter_base_color"],
+    ["DefaultWhite_aoa.png_baseColor", "angle_of_attack_base_color"],
+    ["DefaultWhite_asi.png_baseColor", "airspeed_base_color"],
+    ["DefaultWhite_chrono.png_baseColor", "clock_base_color"],
+    ["DefaultWhite_eadi.png_baseColor", "attitude_indicator_base_color"],
+    ["DefaultWhite_ehsi.png_baseColor", "heading_indicator_base_color"],
+    ["DefaultWhite_interior.png_baseColor", "interior_base_color"],
+    ["DefaultWhite_rwr.png_baseColor", "radar_warning_base_color"],
+    ["DefaultWhite_seat.png_baseColor", "seat_base_color"]
+  ],
+  "features/environments/harbour_flats/art/suburban/suburban.glb": [
+    ["frlight_baseColor", "lights_base_color"],
+    ["Chrome_baseColor", "chrome_base_color"],
+    ["Material__12163_baseColor", "grille_mesh_base_color"],
+    ["Material__12186_baseColor", "gauges_base_color"],
+    ["Material__7388_baseColor", "dark_fabric_base_color"],
+    ["Material__7389_baseColor", "wood_trim_base_color"],
+    ["Material__7390_emissive", "pale_fabric_emissive"],
+    ["Material__7548_baseColor", "body_paint_base_color"],
+    ["Material__7582_baseColor", "textured_plastic_base_color"],
+    ["Material__9570_emissive", "console_controls_emissive"],
+    ["Material__9571_baseColor", "interior_details_base_color"],
+    ["blackplast_baseColor", "black_plastic_base_color"],
+    ["blackplast1_baseColor", "charcoal_plastic_base_color"],
+    ["inter01_baseColor", "interior_base_color"],
+    ["stuf_emissive", "interior_parts_emissive"],
+    ["tyre_baseColor", "tyre_base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/ac_indoor_unit/ac_indoor_unit.glb": [
+    ["mIndoor_emissive", "emissive"],
+    ["mIndoor_normal", "normal"],
+    ["mIndoor_metallicRoughness", "metallic_roughness"],
+    ["mIndoor_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/dell_monitor/dell_monitor.glb": [
+    ["Metal_Corrugated_Shiny_baseColor", "brushed_metal_base_color"],
+    ["material_33_baseColor", "screen_base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/draughtsman_chair/draughtsman_chair.glb": [
+    ["OfficeChairCloth_normal", "cloth_normal"],
+    ["OfficeChairCloth_metallicRoughness", "cloth_metallic_roughness"],
+    ["OfficeChairCloth_baseColor", "cloth_base_color"],
+    ["OfficeChairLeather_normal", "leather_normal"],
+    ["OfficeChairLeather_metallicRoughness", "leather_metallic_roughness"],
+    ["OfficeChairLeather_baseColor", "leather_base_color"],
+    ["OfficeChairMetal_normal", "metal_normal"],
+    ["OfficeChairMetal_metallicRoughness", "metal_metallic_roughness"],
+    ["OfficeChairMetal_baseColor", "metal_base_color"],
+    ["OfficeChairPlastic_normal", "plastic_normal"],
+    ["OfficeChairPlastic_metallicRoughness", "plastic_metallic_roughness"],
+    ["OfficeChairPlastic_baseColor", "plastic_base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/office_chair.glb": [
+    ["OfficeChairCloth_normal", "cloth_normal"],
+    ["OfficeChairCloth_metallicRoughness", "cloth_metallic_roughness"],
+    ["OfficeChairCloth_baseColor", "cloth_base_color"],
+    ["OfficeChairLeather_normal", "leather_normal"],
+    ["OfficeChairLeather_metallicRoughness", "leather_metallic_roughness"],
+    ["OfficeChairLeather_baseColor", "leather_base_color"],
+    ["OfficeChairMetal_normal", "metal_normal"],
+    ["OfficeChairMetal_metallicRoughness", "metal_metallic_roughness"],
+    ["OfficeChairMetal_baseColor", "metal_base_color"],
+    ["OfficeChairPlastic_normal", "plastic_normal"],
+    ["OfficeChairPlastic_metallicRoughness", "plastic_metallic_roughness"],
+    ["OfficeChairPlastic_baseColor", "plastic_base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/keyboard/keyboard.glb": [
+    ["material_1_normal", "normal"],
+    ["material_1_metallicRoughness", "metallic_roughness"],
+    ["material_1_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/mouse/mouse.glb": [
+    ["material_1_normal", "normal"],
+    ["material_1_metallicRoughness", "metallic_roughness"],
+    ["material_1_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/booth/models/walkie_talkie/walkie_talkie.glb": [
+    ["Chacker_emissive", "emissive"],
+    ["Chacker_normal", "normal"],
+    ["Chacker_metallicRoughness", "metallic_roughness"],
+    ["Chacker_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/container_yard/top_loader/top_loader.glb": [
+    ["loader1_normal", "mast_normal"],
+    ["loader1_baseColor", "mast_base_color"],
+    ["loader1_metallicRoughness", "mast_metallic_roughness"],
+    ["loader2_emissive", "carriage_emissive"],
+    ["loader2_normal", "carriage_normal"],
+    ["loader2_baseColor", "carriage_base_color"],
+    ["loader2_metallicRoughness", "carriage_metallic_roughness"],
+    ["loader5_emissive", "body_emissive"],
+    ["loader5_normal", "body_normal"],
+    ["loader5_baseColor", "body_base_color"],
+    ["loader5_metallicRoughness", "body_metallic_roughness"],
+    ["loader3_normal", "chassis_normal"],
+    ["loader3_baseColor", "chassis_base_color"],
+    ["loader3_metallicRoughness", "chassis_metallic_roughness"],
+    ["loader4_normal", "cab_normal"],
+    ["loader4_baseColor", "cab_base_color"],
+    ["loader4_metallicRoughness", "cab_metallic_roughness"]
+  ],
+  "features/environments/industrial_loop/art/depot/box_truck.glb": [
+    ["UCB_Lights_and_Glass_Transperent_baseColor", "lights_opaque_base_color"],
+    ["lct3000_Bodymat_metallicRoughness", "body_metallic_roughness"],
+    ["Carbadges_misc_U_baseColor", "badges_base_color"],
+    ["UCB_BOTTOM_metallicRoughness", "underbody_metallic_roughness"],
+    ["UCB_BOTTOM_baseColor", "underbody_base_color"],
+    ["UCB_Lights_and_Glass_Transperent_baseColor", "lights_transparent_base_color"],
+    ["UCB_Interiors_2_baseColor", "interior_base_color"],
+    ["UCB_Interiors_2_metallicRoughness", "interior_metallic_roughness"],
+    ["Numberplates_Misk_U_baseColor", "number_plates_base_color"],
+    ["RB1c_Tire_1k_metallicRoughness", "tyre_metallic_roughness"],
+    ["RB1c_Tire_1k_baseColor", "tyre_base_color"]
+  ],
+  "features/environments/industrial_loop/art/town/sedan.glb": [
+    ["Fairheaven_LT80_Bodymat_specularf0", "body_specular"],
+    ["Fairheaven_LT80_Bodymat_metallicRoughness", "body_metallic_roughness"],
+    ["UCB_BOTTOM_GT_specularf0", "underbody_specular"],
+    ["UCB_BOTTOM_GT_normal", "underbody_normal"],
+    ["UCB_BOTTOM_GT_metallicRoughness", "underbody_metallic_roughness"],
+    ["UCB_BOTTOM_GT_baseColor", "underbody_base_color"],
+    ["UCB_Lights_and_Glass_Transperent_baseColor", "lights_opaque_base_color"],
+    ["Carbadges_misc_U_baseColor", "badges_base_color"],
+    ["UCB_Lights_and_Glass_Transperent_baseColor", "lights_transparent_base_color"],
+    ["UCB_Interior_Trim_metallicRoughness", "interior_trim_metallic_roughness"],
+    ["Numberplates_Misk_U_baseColor", "number_plates_base_color"],
+    ["RB1c_Tire_1k_metallicRoughness", "tyre_metallic_roughness"],
+    ["RB1c_Tire_1k_baseColor", "tyre_base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/carton.glb": [
+    ["cardboard_box_01_nor_gl", "normal"],
+    ["cardboard_box_01_diff", "base_color"],
+    ["cardboard_box_01_arm", "orm"]
+  ],
+  "features/environments/industrial_loop/art/depot/dock_leveller.glb": [
+    ["lambert2_baseColor", "frame_base_color"],
+    ["lambert4_baseColor", "deck_plate_base_color"],
+    ["lambert5_baseColor", "hazard_stripes_base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/dumpsters.glb": [
+    ["4Y_dumpster_tex_normal", "four_yard_normal"],
+    ["4Y_dumpster_tex_metallicRoughness", "four_yard_metallic_roughness"],
+    ["4Y_dumpster_tex_baseColor", "four_yard_base_color"],
+    ["6Y_dumpster_tex_normal", "six_yard_normal"],
+    ["6Y_dumpster_tex_metallicRoughness", "six_yard_metallic_roughness"],
+    ["6Y_dumpster_tex_baseColor", "six_yard_base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/forklift.glb": [
+    ["ForkLift_01_baseColor", "base_color"],
+    ["ForkLift_01_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/environments/industrial_loop/art/depot/pallet.glb": [
+    ["palette_mat_normal", "normal"],
+    ["palette_mat_diffuse", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/pallet_jack.glb": [
+    ["PalletJack_normal", "normal"],
+    ["PalletJack_baseColor", "base_color"],
+    ["PalletJack_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/environments/industrial_loop/art/depot/tractor_1980.glb": [
+    ["Material_0_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/depot/trailer_dryvan.glb": [
+    ["TIRE_1", "tyre_tread_base_color"],
+    ["TIRE_2", "wheel_base_color"]
+  ],
+  "features/environments/industrial_loop/art/gates/gate_motor/gate_motor.glb": [
+    ["lambert3_baseColor", "base_plate_base_color"],
+    ["lambert2_baseColor", "housing_base_color"]
+  ],
+  "features/environments/industrial_loop/art/gates/warning_light/warning_light.glb": [
+    ["material_emissive", "emissive"],
+    ["material_transmission", "transmission"],
+    ["material_normal", "normal"],
+    ["material_baseColor", "base_color"],
+    ["material_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/environments/industrial_loop/art/racking/racking.glb": [
+    ["aisle_signs", "aisle_signs"],
+    ["bay_labels", "bay_labels"],
+    ["board_edge", "board_edge"],
+    ["board_top", "board_top"],
+    ["carton_face", "carton_face"],
+    ["wire_deck", "wire_deck"],
+    ["upright_face", "upright_face"],
+    ["pallet_palette_mat_diffuse", "pallet_base_color"]
+  ],
+  "features/environments/industrial_loop/art/town/gas_pump.glb": [
+    ["Pompe_baseColor", "base_color"],
+    ["Pompe_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/environments/industrial_loop/art/town/payphone.glb": [
+    ["Phonebooth_metallicRoughness", "metallic_roughness"],
+    ["Phonebooth_baseColor", "base_color"]
+  ],
+  "features/environments/industrial_loop/art/trees/mountain_hemlock.glb": [
+    ["Tsuga_branch_normal", "branch_normal"],
+    ["Tsuga_branch_baseColor", "branch_base_color"],
+    ["Tsuga_brch_cut_1_normal", "branch_end_brown_normal"],
+    ["Tsuga_brch_cut_1_baseColor", "branch_end_brown_base_color"],
+    ["Tsuga_brch_cut_2_normal", "branch_end_grey_normal"],
+    ["Tsuga_brch_cut_2_baseColor", "branch_end_grey_base_color"],
+    ["Tsuga_dead_brch_1_normal", "dead_branch_normal"],
+    ["Tsuga_dead_brch_1_baseColor", "dead_branch_base_color"],
+    ["Tsuga_dead_brch_2_baseColor", "dead_branch_dark_base_color"],
+    ["Tsuga_dead_brch_3_baseColor", "dead_branch_light_base_color"],
+    ["Tsuga_fol_01_normal", "foliage_normal"],
+    ["Tsuga_fol_01_baseColor", "foliage_base_color"],
+    ["Tsuga_trunk_02_normal", "trunk_normal"],
+    ["Tsuga_trunk_02_baseColor", "trunk_base_color"],
+    ["Tsuga_trunk_cut_normal", "trunk_end_normal"],
+    ["Tsuga_trunk_cut_baseColor", "trunk_end_base_color"]
+  ],
+  "features/environments/industrial_loop/art/trees/red_alder.glb": [
+    ["chinese_hackberry_bark_nor_gl_2k", "bark_normal"],
+    ["red_alder_bark_diff", "bark_base_color"]
+  ],
+  "features/environments/industrial_loop/art/trees/western_red_cedar.glb": [
+    ["Leaves_normal", "leaves_normal"],
+    ["Leaves_baseColor", "leaves_base_color"],
+    ["Tree_normal", "bark_normal"],
+    ["Tree_baseColor", "bark_base_color"]
+  ],
+  "features/environments/industrial_loop/art/trees/young_firs.glb": [
+    ["Bark_Mat_normal", "bark_normal"],
+    ["Bark_Mat_baseColor", "bark_base_color"],
+    ["Brunches_Mat_normal", "branches_normal"],
+    ["Brunches_Mat_baseColor", "branches_base_color"]
+  ],
+  "features/missions/last_run/art/home/home_bin.glb": [
+    ["Scene_-_Root_normal", "normal"],
+    ["Scene_-_Root_baseColor", "base_color"],
+    ["Scene_-_Root_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_fern_large.glb": [
+    ["fern_02_nor_gl", "normal"],
+    ["fern_02_diff-fern_02_alpha", "base_color"],
+    ["fern_02_rough", "roughness"]
+  ],
+  "features/missions/last_run/art/home/home_fern_small.glb": [
+    ["fern_02_nor_gl", "normal"],
+    ["fern_02_diff-fern_02_alpha", "base_color"],
+    ["fern_02_rough", "roughness"]
+  ],
+  "features/missions/last_run/art/home/home_flowers.glb": [
+    ["shrub_01_nor_gl", "normal"],
+    ["shrub_01_diff-shrub_01_alpha", "base_color"],
+    ["shrub_01_rough", "roughness"]
+  ],
+  "features/missions/last_run/art/home/home_gnome.glb": [
+    ["garden_gnome_nor_gl", "normal"],
+    ["garden_gnome_diff_1k", "base_color"],
+    ["garden_gnome_metal-garden_gnome_rough", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_hose.glb": [
+    ["garden_hose_wall_mounted_01_nor_gl", "normal"],
+    ["garden_hose_wall_mounted_01_diff_1k", "base_color"],
+    ["garden_hose_wall_mounted_01_metal-garden_hose_wall_mounted_01_rough", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_hydrant.glb": [
+    ["fire_hydrant_nor_gl", "normal"],
+    ["fire_hydrant_diff_1k", "base_color"],
+    ["fire_hydrant_metal-fire_hydrant_rough", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_mailbox.glb": [
+    ["M_Mailbox_normal", "normal"],
+    ["M_Mailbox_baseColor", "base_color"],
+    ["M_Mailbox_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_planter.glb": [
+    ["planter_box_03_nor_gl", "normal"],
+    ["planter_box_03_diff_1k", "base_color"],
+    ["planter_box_03_metal-planter_box_03_rough", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_pole.glb": [
+    ["modular_electricity_poles_pieces_nor_gl_1k", "fittings_normal"],
+    ["modular_electricity_poles_pieces_diff_1k", "fittings_base_color"],
+    ["modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough", "fittings_metallic_roughness"],
+    ["modular_electricity_poles_nor_gl", "pole_normal"],
+    ["modular_electricity_poles_diff_1k", "pole_base_color"],
+    ["modular_electricity_poles_rough", "pole_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_pole_transformer.glb": [
+    ["modular_electricity_poles_pieces_nor_gl_1k", "fittings_normal"],
+    ["modular_electricity_poles_pieces_diff_1k", "fittings_base_color"],
+    ["modular_electricity_poles_pieces_metal-modular_electricity_poles_pieces_rough", "fittings_metallic_roughness"],
+    ["modular_electricity_poles_nor_gl", "pole_normal"],
+    ["modular_electricity_poles_diff_1k", "pole_base_color"],
+    ["modular_electricity_poles_rough", "pole_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_pot_low.glb": [
+    ["potted_plant_02_pot_nor_gl_1k", "pot_normal"],
+    ["potted_plant_02_pot_diff_1k", "pot_base_color"],
+    ["potted_plant_02_pot_rough_1k", "pot_roughness"],
+    ["potted_plant_02_leaves_nor_gl_1k", "leaves_normal"],
+    ["potted_plant_02_leaves_diff_1k", "leaves_base_color"],
+    ["potted_plant_02_leaves_rough_1k", "leaves_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_pot_tall.glb": [
+    ["potted_plant_01_leaves_nor_gl_1k", "leaves_normal"],
+    ["potted_plant_01_leaves_diff_1k", "leaves_base_color"],
+    ["potted_plant_01_leaves_rough_1k", "leaves_roughness"],
+    ["potted_plant_01_pot_nor_gl_1k", "pot_normal"],
+    ["potted_plant_01_pot_diff_1k", "pot_base_color"],
+    ["potted_plant_01_pot_rough_1k", "pot_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_rocking_chair.glb": [
+    ["Rockingchair_01_nor_gl", "normal"],
+    ["Rockingchair_01_diff_1k", "base_color"],
+    ["Rockingchair_01_metallic-Rockingchair_01_roughness", "metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_table_set.glb": [
+    ["outdoor_table_chair_set_01_chair_nor_gl_1k", "chair_normal"],
+    ["outdoor_table_chair_set_01_chair_diff_1k", "chair_base_color"],
+    ["outdoor_table_chair_set_01_chair_metal-outdoor_table_chair_set_01_chair_rough", "chair_metallic_roughness"],
+    ["outdoor_table_chair_set_01_table_nor_gl_1k", "table_normal"],
+    ["outdoor_table_chair_set_01_table_diff_1k", "table_base_color"],
+    ["outdoor_table_chair_set_01_table_metal-outdoor_table_chair_set_01_table_rough", "table_metallic_roughness"]
+  ],
+  "features/missions/last_run/art/home/home_watering_can.glb": [
+    ["watering_can_metal_01_nor_gl", "normal"],
+    ["watering_can_metal_01_diff_1k", "base_color"],
+    ["watering_can_metal_01_metal-watering_can_metal_01_rough", "metallic_roughness"]
+  ],
+  "features/vehicles/freight_van/art/iveco/iveco_cab.glb": [
+    ["Body_Interior_normal", "shell_normal"],
+    ["Body_Interior_metallicRoughness", "shell_metallic_roughness"],
+    ["Body_Interior_baseColor", "shell_base_color"],
+    ["Dashboard_normal", "dashboard_normal"],
+    ["Dashboard_metallicRoughness", "dashboard_metallic_roughness"],
+    ["Dashboard_baseColor", "dashboard_base_color"],
+    ["Interior_2_normal", "trim_normal"],
+    ["Interior_2_metallicRoughness", "trim_metallic_roughness"],
+    ["Interior_2_baseColor", "trim_base_color"],
+    ["Interior_normal", "controls_normal"],
+    ["Interior_metallicRoughness", "controls_metallic_roughness"],
+    ["Interior_baseColor", "controls_base_color"]
+  ],
+  "features/vehicles/freight_van/art/iveco/iveco_exterior.glb": [
+    ["Body_exterior_2_normal", "lower_body_normal"],
+    ["Body_exterior_2_metallicRoughness", "lower_body_metallic_roughness"],
+    ["Body_exterior_2_baseColor", "lower_body_base_color"],
+    ["Body_exterior_1_normal", "body_normal"],
+    ["Body_exterior_1_metallicRoughness", "body_metallic_roughness"],
+    ["Body_exterior_1_baseColor", "body_base_color"],
+    ["Lateral_door_normal", "side_door_normal"],
+    ["Lateral_door_metallicRoughness", "side_door_metallic_roughness"],
+    ["Lateral_door_baseColor", "side_door_base_color"],
+    ["Other_normal", "details_normal"],
+    ["Other_metallicRoughness", "details_metallic_roughness"],
+    ["Other_baseColor", "details_base_color"],
+    ["Window_normal", "windows_normal"],
+    ["Window_metallicRoughness", "windows_metallic_roughness"],
+    ["Window_baseColor", "windows_base_color"],
+    ["Front_door_metallicRoughness", "front_doors_metallic_roughness"],
+    ["Front_door_baseColor", "front_doors_base_color"],
+    ["Back_door_normal", "rear_doors_normal"],
+    ["Back_door_metallicRoughness", "rear_doors_metallic_roughness"],
+    ["Back_door_baseColor", "rear_doors_base_color"],
+    ["Wheel_normal", "wheels_normal"],
+    ["Wheel_metallicRoughness", "wheels_metallic_roughness"],
+    ["Wheel_baseColor", "wheels_base_color"]
+  ],
+  "features/weapons/pistol/pistol.glb": [
+    ["pistolLow_normal", "normal"],
+    ["pistolLow_baseColor", "base_color"],
+    ["pistolLow_metallicRoughness", "metallic_roughness"]
+  ],
+  "features/weapons/rifle/m16.glb": [
+    ["M16A3_normal", "normal"],
+    ["M16A3_metallicRoughness", "metallic_roughness"],
+    ["M16A3_baseColor", "base_color"]
+  ]
+}

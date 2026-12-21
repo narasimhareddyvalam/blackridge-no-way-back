@@ -1,0 +1,12 @@
+14:23:10 | INFO: Data are loaded, start creating Blender stuff
+14:23:10 | INFO: Blender create Mesh node Mesh
+14:23:10 | INFO: glTF import finished in 0.01s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:86: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:02.324  render           | Saved: 'logs/a10/places/stills/red_oil_drum.png'
+STILL: logs/a10/places/stills/red_oil_drum.png (BLENDER_EEVEE), 1 meshes, 1.41 x 0.56 x 1.80 m
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

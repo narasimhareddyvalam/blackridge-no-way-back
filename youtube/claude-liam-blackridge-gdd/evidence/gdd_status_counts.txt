@@ -1,0 +1,9 @@
+# Status labels in GDD.md at cae1d03f (SHA-256 a3f62159d6cd394d9277d4d4897b8a781596ef5668ebd1cba0705503b9b75b61), counted by evidence/count_status.py
+# A row is a table row whose first cell is an F, M, S or A ID; a label counts when it appears in bold. The author made every human decision on 2026-12-20.
+numbered rows: 95
+rows carrying tested (an automated check, or the author by hand): 88
+rows built, every one tested by the author in play: 93
+rows carrying the author's decision, approved by the author: 14 (F4.6, F4.7, F5.3, F6.6, F7.7, F9.16, M6, F12.6, F13.1, F13.3, F13.4, A14.1, A14.8, A15.4)
+rows carrying implemented alone: 0
+rows carrying proposed: 2 (F6.7, F9.16)
+rows with no label: 0

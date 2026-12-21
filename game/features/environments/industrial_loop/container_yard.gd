@@ -2,8 +2,10 @@ extends Node3D
 ## The container yard behind the valley road (docs/PHASE_BRIEF.md, Mission 2's step 4; the
 ## author's choices, #311-#312): an unattended night yard. Paved, fenced round in 2.4 m chain-link
 ## with barbed wire (`chain_link_fence.gd`), entered from the road by a short driveway through a
-## cantilever sliding gate that a keypad on a gooseneck pedestal opens, 4 m before it on the
-## driver's side, with its stop line, a camera on a pole and its signs. Inside, ISO containers
+## cantilever sliding gate with a keypad on a gooseneck pedestal, 4 m before it on the driver's
+## side, with its stop line, a camera on a pole and its signs. No one in the story has the keypad's
+## code since C73, so it keys nothing; the gate opens from inside, by its free-exit loop, for a
+## vehicle leaving. Inside, ISO containers
 ## (`build_containers.py`: 20 ft, 40 ft and 40 ft high cube, in faded plain colours, no shipping
 ## line's name) stand in two blocks two and three high, their doors to the lane between them,
 ## 16 m wide, under two high-mast lights. On the lane's west side a marked bay where Ethan leaves
@@ -21,23 +23,20 @@ const PARTS := preload(
 	"res://features/environments/industrial_loop/art/container_yard/containers.glb")
 const IVECO := preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
 const ART := "res://features/environments/industrial_loop/art/fitout/"
-const BEEP := preload("res://features/audio/shed/scanner_beep.wav")
-const MOTOR := preload("res://features/audio/shed/forklift_pump.wav")
+## The gate's motor (C85, generated for it; a forklift's pump, pitched down, stood in before).
+const MOTOR := preload("res://features/audio/scenes/gate_motor.wav")
 const GROUND := 0.0
 const PAVING_TOP := 0.02
 const YARD := Rect2(64.0, 132.0, 72.0, 26.0)
 const GATE_X := 100.0
 const GATE_WIDE := 6.0
 const DRIVEWAY := Rect2(97.0, 158.0, 6.0, 11.5)
-## The keypad on the driver's (west) side of a van coming in, 4 m before the gate, and its line.
+## The keypad on the driver's (west) side of a van coming in, 4 m before the gate, and its line:
+## the gate's hardware, keying nothing since C73 (its keying taken out at the author's word,
+## 2026-12-19: "fix them").
 const KEYPAD := Vector3(98.0, GROUND, 162.0)
 const KEYPAD_UP := 1.1
-const KEYPAD_REACH := 1.2
-const HOLD_OPEN := 20.0
 const STOP_Z := 162.5
-const STOP_WITHIN := 2.5
-const CODE := "4719"
-const KEY_SECONDS := 0.35
 ## A high-speed cantilever gate operator: 2 ft/s (0.6 m/s); the van can pass once it has 3 m.
 const GATE_SPEED := 0.6
 const PASSABLE := 3.0
@@ -106,7 +105,6 @@ const FLOOD_ANGLE := 46.0
 const FLOOD_RANGE := 50.0
 const CAMERA_POLE := Vector3(104.3, GROUND, 157.4)
 
-signal key_beeped
 signal swapped(left: Node3D)
 
 var vehicle: CharacterBody3D
@@ -120,15 +118,10 @@ var _gate: AnimatableBody3D
 var _sliding: Node3D
 var _gate_open := 0.0
 var _gate_target := 0.0
-var _keys_left := 0
-var _key_timer := 0.0
-var _window_down := false
 var _exiting := false
-var _beep: AudioStreamPlayer3D
 var _motor: AudioStreamPlayer3D
 var _dark_van: Node3D
 var _dark_left: Node3D
-var _hold_for := 0.0
 var _left: Node3D
 var _van_box := Vector3(2.0, 2.5, 6.0)
 var _van_box_at := Vector3(0.0, 1.25, 0.0)
@@ -170,11 +163,8 @@ func watch(van: CharacterBody3D) -> void:
 func reset() -> void:
 	_gate_open = 0.0
 	_gate_target = 0.0
-	_keys_left = 0
-	_window_down = false
 	_exiting = false
 	_place_gate()
-	_hold_for = 0.0
 	if _left != null:
 		_left.queue_free()
 		_left = null
@@ -216,10 +206,6 @@ func gate_opening() -> float:
 	return _gate_open
 
 
-func keying() -> bool:
-	return _keys_left > 0
-
-
 func vehicle_near() -> bool:
 	if not is_instance_valid(vehicle):
 		return false
@@ -228,36 +214,12 @@ func vehicle_near() -> bool:
 		and absf(front.x - GATE_X) < 25.0
 
 
-## Whether the van stands with its driver's window at the keypad, on the line.
-func vehicle_at_stop() -> bool:
-	if not is_instance_valid(vehicle):
-		return false
-	var front := vehicle.to_global(_front)
-	return absf(front.z - STOP_Z) < STOP_WITHIN and absf(front.x - GATE_X) < GATE_WIDE / 2.0
-
-
 ## Whether the whole van is inside the yard, past the gate.
 func vehicle_through() -> bool:
 	if not is_instance_valid(vehicle):
 		return false
 	return maxf(vehicle.to_global(_front).z, vehicle.to_global(_rear).z) < YARD.end.y \
 		and YARD.has_point(Vector2(vehicle.global_position.x, vehicle.global_position.z))
-
-
-## Ethan keys the code in, from the driver's seat (his window down) or on foot (`on_foot`): a
-## beep a key, then the gate; opened for a man on foot it holds open HOLD_OPEN seconds, as a
-## sliding gate's timer does, then shuts.
-func key_in(on_foot: bool = false) -> bool:
-	if keying() or _gate_target > 0.0:
-		return false
-	_keys_left = CODE.length()
-	_key_timer = KEY_SECONDS
-	_hold_for = HOLD_OPEN if on_foot else 0.0
-	if not on_foot and is_instance_valid(vehicle) \
-			and float(vehicle.get("left_window_target")) < 0.5:
-		vehicle.set("left_window_target", 1.0)
-		_window_down = true
-	return true
 
 
 ## Whether the van stands parked in the marked bay, square to it.
@@ -331,11 +293,6 @@ func dark_left() -> Node3D:
 	return _dark_left
 
 
-## Whether `at` (Ethan on foot) stands at the keypad, within reach of its buttons.
-func at_keypad(at: Vector3) -> bool:
-	return _flat(at).distance_to(_flat(KEYPAD)) <= KEYPAD_REACH
-
-
 ## Whether `at` (Ethan on foot) is at the driver's door of his own van, left in the bay.
 func at_left_door(at: Vector3) -> bool:
 	return _left != null and _flat(at).distance_to(_flat(_left.global_transform * DRIVER_DOOR)) \
@@ -379,23 +336,10 @@ func restore_unswapped(van: CharacterBody3D, load_van: Callable, dark_at: Transf
 
 
 func _physics_process(delta: float) -> void:
-	if _keys_left > 0:
-		_key_timer -= delta
-		if _key_timer <= 0.0:
-			_keys_left -= 1
-			_key_timer = KEY_SECONDS
-			_beep.play()
-			key_beeped.emit()
-			if _keys_left == 0:
-				_gate_target = GATE_WIDE
-	elif _gate_target == 0.0 and _on_exit_loop():
+	if _gate_target == 0.0 and _on_exit_loop():
 		_gate_target = GATE_WIDE
 		_exiting = true
-	elif _hold_for > 0.0 and gate_open():
-		_hold_for -= delta
-		if _hold_for <= 0.0:
-			_gate_target = 0.0
-	elif _gate_target > 0.0 and gate_open() and _hold_for <= 0.0 and _behind_the_gate():
+	elif _gate_target > 0.0 and gate_open() and _behind_the_gate():
 		_gate_target = 0.0
 		_exiting = false
 	var moving := not is_equal_approx(_gate_open, _gate_target)
@@ -407,9 +351,6 @@ func _physics_process(delta: float) -> void:
 		_motor.play()
 	elif not moving and _motor.playing:
 		_motor.stop()
-	if _window_down and gate_open() and is_instance_valid(vehicle):
-		_window_down = false
-		vehicle.set("left_window_target", 0.0)
 
 
 ## Whether a vehicle leaving opens the gate from inside: its front on the free-exit loop, facing
@@ -485,20 +426,11 @@ func _gate_and_keypad() -> void:
 	var keypad := Build.box(self, KEYPAD + Vector3(0.38, KEYPAD_UP, 0.0), Vector3(0.06, 0.22,
 		0.16), Build.material(Color(0.1, 0.1, 0.11), 0.5))
 	keypad.name = "Keypad"
-	_beep = AudioStreamPlayer3D.new()
-	_beep.name = "KeypadBeep"
-	_beep.stream = BEEP
-	_beep.pitch_scale = 0.6
-	_beep.bus = "Ambience"
-	_beep.volume_db = -6.0
-	add_child(_beep)
-	_beep.global_position = keypad.global_position
 	_motor = AudioStreamPlayer3D.new()
 	_motor.name = "GateMotor"
 	_motor.stream = MOTOR
-	_motor.pitch_scale = 0.55
 	_motor.bus = "Ambience"
-	_motor.volume_db = -14.0
+	_motor.volume_db = -12.0
 	add_child(_motor)
 	_motor.global_position = (_sliding.find_child("Motor", true, false) as Node3D).global_position \
 		+ Vector3.UP * 0.25
@@ -606,8 +538,9 @@ func _containers() -> void:
 
 ## Containers stacked elsewhere, as this yard's are (Mission 3's waterfront, #359): `stacks` holds
 ## [kind, the bottom box's place (its middle on the ground), how many high], each box painted as
-## this yard's, its marking strip and wear drawn from `seed`, each stack solid in `body`. Returns
-## the stacks' footprints.
+## this yard's (or in the paint an optional fourth element gives, as the wharf's white reefers),
+## its marking strip and wear drawn from `seed`, each stack solid in `body`. Returns the stacks'
+## footprints.
 func stack(parent: Node3D, body: StaticBody3D, stacks: Array, seed: int) -> Array[Rect2]:
 	var parts := PARTS.instantiate() as Node3D
 	var meshes := {}
@@ -630,6 +563,9 @@ func stack(parent: Node3D, body: StaticBody3D, stacks: Array, seed: int) -> Arra
 		for level in range(high):
 			var strip: Dictionary = strips[(count * 7 + seed) % strips.size()]
 			var livery: Array = (lines[int(strip["line"])] as Dictionary)["livery"]
+			if entry.size() > 3:
+				var paint: Color = entry[3]
+				livery = [paint.r, paint.g, paint.b]
 			var shade := 1.0 + wear.randf_range(-LIVERY_JITTER, LIVERY_JITTER)
 			var colour := Color(float(livery[0]) * shade, float(livery[1]) * shade,
 				float(livery[2]) * shade)

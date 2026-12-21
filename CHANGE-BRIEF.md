@@ -1,348 +1,199 @@
-# CHANGE-BRIEF.md: Game AI, taught (Assignment 9)
+# CHANGE-BRIEF.md: the final project, from brief to export (Assignment 10)
 
-**Date:** 2026-12-11
-**Status:** DRAFT, not committed. Claude Code drafted every section except §3 and §6, which are the
-author's to write in their own words (the handout: "You write the learning objectives, the exercise
-designs, and the tutorial's explanations, in your own words"). The author reviews the whole brief,
-then it is committed before any build step. Later changes go only in dated revisions at the end.
-Assignment 7's brief stays in history at tag `a7` (`git show a7:CHANGE-BRIEF.md`).
+**Status: approved by the author on 2026-12-18 ("the goal is to satisfy all final project
+requirements"), drafted that day by Claude Code from the records. Assignment 10 asks for this
+brief before the first agent run; it was gathered here near the end instead, so each part below
+quotes where it was first written, with the commit that shows it came before its code.**
 
-**The choice, the author's (2026-12-11):** "go with your recommendation, behaviour tree with
-suspicion meter". Values marked † are Claude Code's proposals for the author to check.
+**How this brief came to be.** Assignment 10's parts were briefed before their code, but in three
+places, each committed first. This file brings them together as the final project's brief and
+quotes each with the commit that shows it came first. What is new is marked *written
+2026-12-18*; it was written after the work and is not a prediction.
 
-**Relation to Assignment 8:** the pitch (`pitch/PROJECT-BRIEF.md`) was the game itself, not a
-teaching package or an AI system. This assignment delivers the pitch's "one compact fight" and the
-guards D6 set aside for it (`docs/PHASE_BRIEF.md:3870`, `ROADMAP.md:67`).
+| Part | Where it was written first | Committed |
+| --- | --- | --- |
+| The export target, the renderer, the export's predictions (P6 to P9) | Phase 1's brief, approved by the author on 2026-10-30, now `docs/PHASE_BRIEF.md` §1 to §7 | `f39cbf9`, 2026-10-30, before any of its code |
+| The save rules | `docs/PHASE_BRIEF.md`, "Revision 2026-11-02", approved on 2026-11-03; version 2 (missions in a row) | before any save code; `b4650fd`, 2026-11-04 |
+| The game-AI technique, its rules R1 to R17 and its test contract | Assignment 9's brief, `git show a9:CHANGE-BRIEF.md` | tag `a9` |
+| The four missions, the camera, the cinematics | `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`, approved on 2026-12-15 | before the rework's code |
 
-**The repository:** `blackridge-no-way-back`, not `walker-…`. Games changed before Assignment 4
-(FRICTIONAL.md, "2026-10-28 — Changing games for the final"; `ROADMAP.md` §12). The game is in
-`game/`, not the handout's `godot/`.
+Earlier briefs stay at their tags (`git show a5:CHANGE-BRIEF.md` … `git show a9:CHANGE-BRIEF.md`).
 
-## 1. The technique
+## 1. The element: Assignment 9's behaviour tree in the finished game
 
-**What it is.** A behaviour tree, written from scratch in GDScript (Godot 4.7.2 has none built in),
-fed by a suspicion meter.
+The technique is unchanged: a behaviour tree written from scratch (`game/shared/ai/`: Selector,
+Sequence, Condition, Action, Wait) fed by a suspicion meter, deciding for every guard in real play.
+It meets the brief's minimum for a behaviour-tree character: at least three behaviours with tree
+priorities (the patrol guards' Notice, Investigate and Patrol; the armed men's Attack, Alert, Chase
+and Patrol), hysteresis where a boundary could flicker (the meter rises in sight and drains out of
+it, so a man at the edge of a cone neither snaps to sure nor forgets at once), and read-only state
+the tests read (`state`, `sight`).
 
-- **The tree** decides what a guard does. Every tick it is walked from the root, and each node
-  answers with one of three results: SUCCESS, FAILURE, or RUNNING (still working, ask me again next
-  tick).
-  - A **Selector** tries its children in priority order until one does not fail.
-  - A **Sequence** runs its children in order until one does not succeed.
-  - **Conditions** check something ("do I see him?").
-  - **Actions** do something over time ("walk to the next patrol point").
-  - Because the tree is walked from the top every tick, a higher-priority branch (he is seen) takes
-    over from a lower one (patrol) the tick it becomes true.
-- **The suspicion meter** turns what a guard perceives into a number from 0 to 1. It rises while
-  Ethan is in the guard's sight cone with nothing solid between them, faster when he is near or
-  running, and drains when he is out of sight. The tree's conditions read the meter, never the raw
-  raycast, so "a glimpse" and "a long look" lead to different branches.
+**The scenes it now works in:** Mission 2's escape (three patrol guards, `escape.gd`); Mission 3's
+wharf fight; Mission 4's roadblock and the airfield's hangar (Adrian's armed men,
+`hangar_encounter.gd`).
 
-**Why it is worth teaching.** Behaviour trees are a standard way games organise NPC decisions; Halo 2
-is the case usually cited (Isla, GDC 2005: to be checked against the source before the film or the
-tutorial quotes it). They make priorities visible and scale better than one state machine with a
-transition from every state to every other. A learner who finished Assignment 7 has built a state
-machine for the player; this is the next step: a character the player does not control, deciding
-for itself.
+**What changes with other systems live around it** (*written 2026-12-18*):
+- the third-person camera and the cockpit on B (C71): the guards read Ethan's position, never the
+  camera;
+- crouching (C78): a guard looks for Ethan's chest, lower when he crouches, so low cover hides him;
+- the dark (the armed men's sight shortens where a mission sets it);
+- takedowns from behind and the three meters (rework spec §9.2 to §9.3);
+- the van, which blocks sight (layer 2), and Mission 2's office block;
+- the missions decide the game's state: `escape.gd` alone catches Ethan; `hangar_encounter.gd`
+  alone changes his health (CLAUDE.md, "One authority").
 
-**Where it does real work.** It replaces the guards' decision code, not their places, routes, models
-or the missions' rules (D6):
+## 2. The test contract (Assignment 9's, unchanged)
 
-| Scenario | Guards | What decides today | What the tree adds |
-| :-- | :-- | :-- | :-- |
-| **Mission 2, the escape (stealth)** | 3 unarmed patrol guards (`patrol_guard.gd`), placed by `escape.gd` | Nothing: they only walk and turn; `escape.gd:107-121` counts how long each one sees Ethan and decides "caught" | The meter moves into the guard; a guard who glimpses Ethan stops and turns to him, and if he slips out of sight, goes to where he was last seen, searches, then walks back to his round |
-| **Mission 3, the hangar (combat)** | 3 armed men (`armed_guard.gd`), placed by `hangar_encounter.gd` | A flat string state machine, `armed_guard.gd:203-221` (patrol, alert, chase, attack, down) | The same five behaviours as a tree, fed by the meter instead of an instant "seen" |
+Tests read each guard's `state` and `sight` (his meter, read-only), positions, and his board's
+`seen`; the debug view's answers only where R16 tests them. They move Ethan by key presses or as a
+labelled placement, never by setting a guard's internals. Every guard test runs at 60 fixed frames
+a second through `scripts/run-test.sh`; the meter is also checked at 30 ticks a second, so it is
+known to use `delta` (`test_ai_meter`).
 
-Who decides what stays as now: the guards decide only what they do; the missions still decide when
-Ethan is caught (`escape.gd`) or hurt (`hangar_encounter.gd`), from what the guards report.
+## 3. Save rules (written first; quoted from `docs/PHASE_BRIEF.md`, revision 2026-11-02, v2)
 
-## 2. The learner
+- **Path and format:** `user://progress.cfg` (Godot's ConfigFile text) for progress and
+  `user://settings.cfg` for settings; the version field is read before any other.
+- **Missing:** a new game. **Corrupt:** warn, stay playable, keep the bad file aside.
+  **Newer version:** warn, stay playable, and never overwrite it. **Unwritable:** warn and stay
+  playable.
+- **Writing:** the whole file validated before live state changes; a temporary file, then a rename
+  over the old one.
+- **Tests:** the save path is injectable; a test-mode session saves nothing unless the test sets a
+  path; `scripts/run-test.sh` runs every test with `HOME` at a scratch folder and fails if the real
+  save folder changes (the override verified on macOS on 2026-11-03).
 
-**Draft for the author to check:** a student who has finished this course's first seven assignments.
-- **Knows:** GDScript in Godot 4, nodes and scenes, `_physics_process` and `delta`, signals, running
-  a headless test through a wrapper, and a hand-written state machine (Assignment 7's player).
-- **Does not know:** how to make a character decide for itself, what a behaviour tree is, what
-  RUNNING means, or how to keep an AI deterministic enough to test.
-- **Has:** Godot 4.7.2 on a laptop and the repository; no other part of the game is needed
-  (`teach/` opens on its own).
+## 4. The export target and its renderer (Phase 1's, quoted)
 
-## 3. Learning objectives (the author's)
+- **Target:** macOS desktop. **Renderer:** Forward+, on Metal.
+- **Earlier features at risk:** none of Assignment 10's list; Forward+ supports decals, compute
+  shaders, particle trails and particle SDF collision. The switch from Compatibility (2026-10-30,
+  C12) came before the effects and animation, and every Assignment 5 suite and look check was rerun
+  after it.
+- **State expected:** "export-ready on this Mac, but only if the exported app launches and plays.
+  Otherwise source-ready, with the error kept as evidence."
 
-Written by the author (2026-12-11), pasted as given. The author asked for each to start "After the
-tutorial, the learner can…", so "Making"/"Setting" became "make"/"set"; no other word is changed.
-The check files' names are Claude Code's. Agents do not edit this section.
+## 5. The pitch ledger
 
-| # | After the tutorial, the learner can… | Exercise | Check |
-| :-- | :-- | :-- | :-- |
-| O1 | make a behaviour tree using selector, sequence and the three return statuses. | E1 | `check_tree.gd` |
-| O2 | make the guard notice the player and increase or decrease the suspicion meter based on what the guard sees. | E2 | `check_meter.gd` |
-| O3 | make the guard finish walking to a point before moving on to the next action. | E3 | `check_walk.gd` |
-| O4 | set the priority of behaviours so the guard stops patrolling when it notices the player. | E4 | `check_priority.gd` |
+Assignment 8's "will exist" list (`git show a8:pitch/PROJECT-BRIEF.md`), with what was expected
+when this brief was written (*written 2026-12-18, near the end: expectations at the time, not
+early predictions*):
 
-## 4. The implementation specification
+| Will exist | Expected |
+| --- | --- |
+| A current macOS export, measured on power and battery | Delivered if the author measures the exported build windowed; changed otherwise |
+| The author's own play of Missions 2 and 3, and its fixes; story improvements | Changed: four missions after the rework; delivered once the author's playtest is recorded |
+| A test report for all three missions that a stranger can rerun | Delivered, for four missions |
+| Voices for the story scenes | Dropped: subtitles, as the October design said |
 
-### 4.1 Observable rules
+## 6. Predictions
 
-Each rule is measurable; "one tick" is one physics tick (1/60 s, §8.2). Distances are flat (x, z).
+| # | Prediction | Written | Outcome |
+| --- | --- | --- | --- |
+| P6 | Without exclude filters the pack would ship `tests/` and `experiments/`; with the preset's filters it ships neither | Phase 1, `f39cbf9` | Held: the 2026-12-18 pack listing has no test or development file |
+| P7 | A fresh import creates only `game/.godot/` (ignored) and `.uid` files for new scripts, which are committed | Phase 1, `f39cbf9` | Held: the clean clone's import created exactly two `.uid` files, committed in `7e27dac` |
+| P8 | With templates, `--export-release` writes a macOS `.zip` that launches; without templates it stops with a missing-template error | Phase 1, `f39cbf9` | Held both ways: a run with `HOME` at the scratch folder stopped with "No export template found"; with the installed templates it built `Blackridge.zip`, which ran headless |
+| P9 | A 10-minute windowed drive at 1280×800 stays at or above 45 FPS | Phase 1, `f39cbf9` | Nearly, not as worded: on the final build (`c2b4f3f1`, on battery) the drive averaged 67.6 FPS and held 45 or more through 96% of its seconds, the slowest 32; before C89 it ran at 9 to 15 (PERFORMANCE.md) |
+| A1 | One gap Assignment 9's tests do not cover: what a searching guard walks through; he is no physics body, so nothing stops him at a surface | *2026-12-18*, before the audit ran | Held: `audit_guard_search.gd` found him inside the warehouse for 634 ticks in 5 searches |
+| A2 | Where the tests' runs save once persistence exists: under the scratch `HOME` (`.scratch-home/`), never the player's folder | Save rules, 2026-11-02 | Held in every run (`scripts/run-test.sh`'s check) |
+| A3 | `--export-pack` needs no templates and writes the pack; `--export-release` does | Phase 1 | Held (above) |
 
-**Both guard types**
-- **R1 Patrol.** With suspicion at 0 and nothing heard, a guard walks his route at 1.4 m/s and waits
-  at its ends (Mission 2: each guard's `wait` in `escape.gd`'s `GUARDS`; Mission 3: 2.5 s), as now.
-- **R2 The meter rises.** While Ethan's chest is inside a guard's cone with nothing solid between
-  them, suspicion rises by `rate × delta` each tick. `rate` is 1.0 per second from 5 m out to the
-  cone's edge, rising to 2.0 per second at 0 m†, and × 1.5 while Ethan moves faster than 2.5 m/s
-  (running)†.
-  - Cones as now: Mission 2 15 m and 50° either side; Mission 3 25 m and 60°.
-  - At 10 m, standing, a full meter takes 1.0 s: the same as Mission 2's `CATCH_AFTER` today, so
-    `test_escape.gd` E4 and E14 hold unchanged.
-- **R3 The meter falls.** Out of sight, suspicion falls by 0.5 per second to 0, as Mission 2's
-  `FORGET_RATE` does today.
-- **R4 Priority.** The tree is walked from the root every tick; a branch higher in it takes over
-  from a lower one on the same tick its condition becomes true.
-- **R5 Determinism.** The same scenario, seed and inputs give the same guard positions, meters and
-  branches, tick for tick, on two runs; the debug view on or off changes none of them.
+## 7. Failure cases and how they are caught
 
-**Mission 2's patrol guards (stealth; the guards are unarmed, C51)**
-- **R6 Notice.** Suspicion above 0: within one tick the guard stops and turns toward Ethan.
-- **R7 Caught, as now.** `escape.gd` reads each guard's meter: full (1.0 s of sight at 10 m) or Ethan
-  within 1.5 m, he is caught. The mission keeps that rule; the guard only reports.
-- **R8 Investigate.** Suspicion at or above 0.3† and Ethan out of sight: within one tick the guard
-  leaves his route and walks to the point where he last saw Ethan.
-- **R9 Search.** There, he stands and looks left and right for 4 s†, then walks back to the
-  nearest point of his route and resumes it (R1).
-- **R10 Hear.** Ethan running (faster than 2.5 m/s) within 6 m† of a guard who cannot see him: the
-  heard point becomes the place to investigate (R8), with suspicion raised to 0.3†.
+1. **A guard walks through something solid** while the tests pass: the audit measures his body's
+   clearance every tick (`audit_guard_search.gd`, `test_guard_search_clearance`).
+2. **A test writes the player's real save:** `scripts/run-test.sh` fails on any change to it.
+3. **The export ships tests or development scenes:** the pack listing is inspected.
+4. **Checks pass on top of script errors:** `scripts/run-test.sh` fails on any `SCRIPT ERROR`,
+   `SHADER ERROR` or `Failed loading resource` line.
+5. **A rename breaks a reference:** every suite reruns after it, and `check_names.py` keeps the
+   names.
 
-**Mission 3's armed men (combat)**
-- **R11 Alert.** Suspicion above 0: within one tick the man stops and turns toward Ethan (as now,
-  `alert`).
-- **R12 Attack.** Suspicion at or above 0.5 (0.5 s at 10 m, as `NOTICE` is today), Ethan seen and
-  within 18 m: he stands and fires every 1.1 s, the first shot 0.7 s after (as now).
-- **R13 Chase and search.** Seen but beyond 18 m, or a shot heard within 150 m, or Ethan lost for
-  1.2 s: he runs to the last known point, searches 5 s, then walks back to his round (as now).
-- **R14 Down.** Two body hits or one to the head: down, and the tree never runs for him again
-  (as now).
-- **R15 The words stay.** `state` still reads "patrol", "alert", "chase", "attack" or "down", taken
-  from the running branch, so `hangar_encounter.gd`'s `on_them()` and `test_hangar.gd` read it
-  unchanged.
+## 8. What must not change
 
-**The debug view**
-- **R16 Toggle.** A new input action, `ai_debug` on F3†, shows and hides it; it starts hidden. Over
-  each guard: the path of running nodes (green SUCCESS, red FAILURE, yellow RUNNING), the meter as a
-  bar, the sight cone, and a marker at the last known or heard point.
-- **R17 It only reads.** The view reads the tree and the meter and writes nothing (R5 covers it).
+The earlier layers and their tests: Assignment 5's shaders (the author's own), Assignment 6's
+effects, Assignment 7's clips, Assignment 9's technique and its rules, except where a dated
+revision below says why.
 
-### 4.2 Boundaries
+## Revision 2026-12-18: rule R8, after the audit
 
-Unchanged: Ethan's movement and his animations' one writer (`driver.gd`, Assignment 7), collision
-layers and shapes, every existing input action, the guards' models, places and routes (D6), the
-missions' rules and numbers (`CATCH_AFTER`, `NEAR`, the warning, health, damage, the hit chances,
-`FIRE_EVERY`), the save rules, the Assignment 5 shaders (`game/shaders/`), the Assignment 6 effects,
-and every existing test and its expectations, apart from predicted re-pins (§4.5), each in its own
-commit.
+The audit (A1) found the patrol guards walking through the warehouse to where they had seen Ethan
+over its lower part. **R8 now reads:** after a good look, a guard walks toward where he last saw
+Ethan only as far as his body can go in a straight line without meeting anything solid, stopping
+0.1 m short, and looks about from there. Assignment 9's S2, Ethan seen in the open, is unchanged
+and still passes; `test_guard_search_clearance` pins the new case (`604f100`, `d522923`).
 
-The only changes outside the new files: the guards' decision code is replaced by the tree;
-`escape.gd` reads each guard's meter instead of counting sight itself; `project.godot` gains
-`ai_debug` (a new control, needing the author's OK, which approving this brief gives); and
-`scripts/run-test.sh` gains `GODOT_PROJECT` (default `game`), so the same wrapper runs the starter
-and the solution.
+## Revision 2026-12-18, evening: props made for the game (C84)
 
-Each guard's `AnimationPlayer` has one writer: the guard's own script, through its actions.
+At the author's word ("lets do ourselves few things and add them"), three props and two clips were
+made for the game and placed on the harbour flats: the airfield's windsock (an FAA L-807 wind cone,
+flying on its own clip), a channel buoy (a USCG 5x11 lighted buoy riding the chop, its light "Fl G
+4s") and eight traffic cones by the harbour crane. The harbour mouth's pile beacons were found
+swapped and set red right returning. Nothing above changes: the props read no game state, none
+blocks a guard's sight or a mission's path (`test_made_props` P7 reads Mission 3's cover and the
+men's walks from `ambush.gd`), and the world's light budget holds (`test_place_machines` K4).
 
-### 4.3 The evidence split
+After them the full suite passed 177 of 177 at `f3656fd`, the playthrough reached the title screen,
+and the export was made again: a pack listing of 2,210 files with no test or development file,
+`Blackridge.zip` with SHA-256 `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0`,
+and the exported app ran 600 frames headless, exit 0 (P6 and P8 held again). The frame budget was
+rerun on the final build (`ace0af5`): a guard's own step takes 0.0073 ms, as at `a9`; the morning's
+slower reading came from a loaded machine (`PERFORMANCE.md`).
 
-| Rule | Checked by | How |
-| :-- | :-- | :-- |
-| R1 | headless | the patrol test: a guard left alone walks his route and waits at its ends, measured over time |
-| R2, R3 | headless | the meter test: Ethan placed at set distances, standing and running, at 60 and at 30 physics ticks per second (`Engine.physics_ticks_per_second`, set in the test; `--fixed-fps` alone leaves physics at 60, probed 2026-12-11, §6 E2); the meter's fill time within one tick of the rule; out of sight it drains |
-| R4 | headless | the priority test: a patrolling guard sees Ethan; the branch changes on the same tick |
-| R5 | headless | the determinism test: a scripted scenario run twice, and once with the debug view on; per-tick positions, meters and branches identical |
-| R6, R8, R9 | headless | the stealth test: by real key presses (`Input.parse_input_event`), Ethan steps into a cone and out again; the guard turns, walks to the last-seen point, searches, returns |
-| R7 | headless | `test_escape.gd` unchanged (E4, E5, E6, E14) |
-| R10 | headless | the hearing test: Ethan sprints behind a guard by key presses; the guard investigates |
-| R11-R15 | headless | `test_hangar.gd` unchanged (H4, H6), plus the combat test: alert, attack, chase from a heard shot, search, return, down |
-| R16 | headless + human | headless: F3 by a real key event shows and hides the view. Human: does the view show the decision the tests assert? (TEST-REPORT, HUMAN CHECK) |
-| R17 | headless | the determinism test (R5) |
-| All | human | the author plays both missions several times: does it do its job, and do the boundaries hold? |
+## Revision 2026-12-18, night: 57 more sound effects (C85)
 
-No test calls a guard's tree or decision function directly: every test runs the real game loop,
-moves Ethan by key presses where the player acts (or places him, as `test_escape.gd` does, where
-the test is about a guard's perception, labelled so), pins the frame rate, and seeds every random
-number generator.
+At the author's word ("add another 50-60 more sound effects. make sure they are nice and
+professional"; "do till our credits are over"), 57 sounds were generated by the author with
+ElevenLabs and wired into the game: the M16's own shot, its casings, impacts, empty click and
+reload; the takedown and a body falling; the menus' and the play screen's cues; the van's
+switches; vehicles heard on the road; the places' ambience; the cutscenes' events; and the ending's
+afternoon, which falls silent at the black. Nothing above changes: no sound reads or writes game
+state, the guards decide as before, and the world's light budget holds. `test_more_sounds` (11/11)
+pins them; the full suite passed 178 of 178. The export was made again on the build with them
+(`3580266`): a pack listing of 2,326 files with no test or development file, `Blackridge.zip` with
+SHA-256 `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`, the exported app 600
+frames headless, exit 0; the frame budget held (a guard's own step 0.0074 ms, as at `a9`).
 
-### 4.4 The budget
 
-- **Agents:** the design allows 3 guards at once (each encounter has 3). The price is also taken at
-  24 guards, a stress case, to show how it scales.
-- **Budget:** at 60 fps (16.7 ms a frame), the tree and the meter together take at most
-  **0.10 ms per guard per tick**†, so 0.3 ms at 3 guards, under 2% of the frame. Animation and
-  drawing are not counted.
-- **How it is measured (the handout's method, Assignment 6's script as the model):** an empty-scene
-  baseline, then each case after 60 warm-up frames for 300 timed frames, three repeats in three
-  fresh processes, all at `--fixed-fps 60`, the debug view off. Cases: empty scene; the encounter
-  with its guards frozen; the same with them thinking. Per-guard cost = (thinking − frozen) ÷ guards,
-  cross-checked by timing the tree's tick directly.
+## Revision 2026-12-19: Lily's walk (C86) and livelier places (C87)
 
-### 4.5 Predicted re-pins
+At the author's word, Lily was rigged again on Mixamo with the author's chosen clips (C86,
+`test_lily_walk`), and the places were made livelier with downloaded props ("make the locations
+more lively, add lot of props ... download already existing old abondanded places or oil rig
+places"; C87, `test_lively_places`): the airfield's derelict east corner, an old plane's wreck in
+the hangar, the hangar office furnished, a rig moored in the harbour, and props at the depot and
+the viewpoint where Maya meets Ethan. Nothing above changes: the props read no game state; they are
+solid where real things are and block the men's sight as walls do, and none stands on the men's
+posts or walks, the van's ways or a mission's marks (`test_lively_places` L2, L7, L8); the rig's
+lights are emission, so the world's light budget holds (`test_place_machines` K4). The full suite
+passed 180 of 180 (3,245 checks), and the playthrough reached the title screen.
 
-- **`test_escape_route.gd` R1** (the test bot that wins the escape by keys) may now be noticed and
-  investigated (R8). If so, the bot's route changes, not the rule, in its own commit.
-- Every other existing test is predicted unchanged. A change anywhere else is a failure to explain,
-  not to re-pin.
+## Revision 2026-12-19, evening and night: the play screen, the frame rate, the dial and a real neutral (C88 to C93)
 
-## 5. Pins before the change
+At the author's word, watching the game in a window: the line under the objective and its distance
+went, and the van got its health, shown with a heart (C88). The frame rate was measured in the
+game's window, 9.4 FPS on battery and 12.3 on power; trials found the cost in the 55 lamp rain
+colliders taking their height fields every frame, and at the author's word ("Yes, change it") they
+take them when moved, one setting in each of Assignment 6's six lamp rain scenes (C89: §8's earlier
+layers, changed here with the author's OK). Dial G took the speed number's place (C90), the meters
+on foot became an icon strip at the top right (C91), the van got a real neutral on Q, the lever one
+notch a press, its engine's sound turning free of the wheels in N (C92), and the rifle's card and
+the controls name the M16 (C93); each look was drawn first for the author to choose from. Nothing
+above changes otherwise: the guards decide as before, the missions decide the game's state, the
+light budget holds, and Phase 1's "Gear change blocked while moving" now reads the lever through N.
+P9 on the final build: nearly, not as worded (above; PERFORMANCE.md). After them the full suite passed (183 runs, 3,264 of 3,264 checks), the playthrough reached the title screen, and the export was made again at `318b6eb7`: a pack listing of 2,488 files with no test or development file, `Blackridge.zip` with SHA-256 `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`, and the exported app ran 600 frames headless, exit 0 (P6 and P8 held again).
 
-Before the guards change, a pin test records what they do today, committed on its own:
-- a Mission 2 guard's round over 60 s (positions every second);
-- a Mission 3 man's patrol, alert, attack and chase from set scenarios (state and position per
-  tick).
+## Revision 2026-12-20: the films and the submission
 
-The change then shows exactly which numbers moved, and the re-pin, if needed, is its own commit.
-
-## 6. The exercise plan (the author's)
-
-Written by the author (2026-12-11), pasted as given. Lines marked **[Claude Code]** are not the
-author's words: the author asked Claude Code to choose E1's measurable scenario and to make E2's
-check catch a wrong use of `delta`. Agents do not edit the author's lines.
-
-**E1 — Behaviour tree (O1)**
-- Starter gives: A guard with patrol points and incomplete selector and sequence functions.
-- Learner writes: How selector and sequence go through their children and return the correct
-  status.
-- Check: The guard picks the correct behaviour based on the situation.
-  - **[Claude Code]** Measured as: the guard walks from point A to point B, waits there 1 s and walks
-    back; when the player steps into his sight 8 m ahead, within 0.5 s he stops and turns to face
-    her within 15°; when she steps out of sight, within 0.5 s he walks his round again. E1's scene
-    uses a ready-made "can see the player" condition, not the meter, so E1 does not depend on E2.
-- Error hint: Check when the selector and sequence should stop going through their children.
-
-**E2 — Suspicion meter (O2)**
-- Starter gives: A guard that can see the player but the suspicion meter doesn't change.
-- Learner writes: How the meter increases when the guard sees the player and decreases when it
-  doesn't.
-- Check: The meter fills in one second at 10 metres and goes back to zero after two seconds out of
-  sight.
-  - **[Claude Code]** Run twice, at 60 and at 30 physics ticks per second (set inside the check with
-    `Engine.physics_ticks_per_second`). `--fixed-fps` alone does not catch the mistake: probed on
-    2026-12-11, at `--fixed-fps 30` physics still ticks 60 times a second, so a meter adding 1/60
-    per tick and one adding `delta` both read 1.98 after 2 s; with physics at 30 ticks per second
-    they read 0.50 and 1.00.
-- Error hint: Check if delta is being used while updating the meter.
-
-**E3 — Walking action (O3)**
-- Starter gives: A guard that starts its next action even before reaching the patrol point.
-- Learner writes: When the action should return RUNNING and when it should return SUCCESS.
-- Check: The guard reaches the patrol point before starting to wait.
-- Error hint: Check if the action is returning SUCCESS before reaching the point.
-
-**E4 — Behaviour priority (O4)**
-- Starter gives: A guard with all the behaviours working but in the wrong order.
-- Learner writes: The order in which the behaviours should be checked.
-- Check: The guard stops patrolling and turns towards the player within one physics tick.
-- Error hint: Check if patrolling has higher priority than noticing the player.
-
-**Order: the author's choice A (2026-12-11).** The exercises are done in order, E1 to E4, in one
-starter project, so the tutorial stays beginner-friendly and no code is duplicated. A later check
-whose earlier exercise is not done yet first says so ("Finish E1 first: …"), as an assertion.
-
-**Proof that each check fails for its own reason ([Claude Code], verified against the handout: it
-requires a failure "on an assertion" with a teaching message, "a script error is the wrong reason",
-and does not require independent exercises).** Each check gets three recorded runs in
-`logs/ai/exercises/`:
-1. the untouched starter: FAIL;
-2. a temporary copy of the starter with only the earlier exercises solved, never committed to
-   `teach/starter/`: FAIL, on the check's own assertion;
-3. the solution: PASS.
-
-## 7. Predictions
-
-### 7.1 Predicted learner challenges (compared with the tryout in `teach/REPORT.md`)
-
-| # | Challenge | Why we expect it |
-| :-- | :-- | :-- |
-| L1 | Mixing up Selector and Sequence ("or" and "and"), so patrol wins over chase | Both just "run children in order"; the difference is when they stop |
-| L2 | An action that returns SUCCESS instead of RUNNING while still walking, so the sequence moves on too early and the guard skips ahead | RUNNING has no equivalent in code they have written before |
-| L3 | Forgetting that a higher branch interrupting a running one must reset it, so the guard resumes a stale walk afterwards | Interruption is invisible until it goes wrong |
-| L4 | Filling the meter per frame instead of by `delta`, so it fills at a different speed at another frame rate | Assignment 7 timed in frames; this one times in seconds |
-
-### 7.2 Predicted failures in the implementation
-
-| # | Failure | The check that catches it |
-| :-- | :-- | :-- |
-| F1 | A Sequence that restarts from its first child every tick instead of resuming the running one: a patrol guard jitters at his first point | the patrol test (R1): distance walked over 20 s |
-| F2 | The meter counted per tick or per frame instead of by `delta`: fill time changes with the tick rate | the meter test at 60 and 30 physics ticks per second (R2) |
-| F3 | The debug view changes a decision (an extra raycast, an extra draw from a random generator) | the determinism test, view on and off (R5, R17) |
-| F4 | The tree writes game state (sets "caught" itself, or moves Ethan) | the structure test: no tree script writes outside its guard; `escape.gd` alone emits `caught` |
-| F5 | A Godot 3 name (`deg2rad`, `PoolVector2Array`, `yield`) | a failing check, or the class reference |
-| F6 | An unseeded `randi()` in a decision: runs differ | the determinism test (R5) |
-
-## 8. Questions from the handout
-
-1. **Is the technique built into Godot?** No. Godot 4.7.2 has no behaviour tree; every node class is
-   ours, in GDScript, so the tutorial shows the whole mechanism, not a wrapper around a built-in.
-   The guards' movement stays straight-line steering as now; Godot's navigation is not used.
-2. **On which clock does the AI decide, and at what cost?** Every physics tick (60 Hz): perception,
-   the meter and the tree tick together in the guard's `_physics_process`, the same clock as their
-   movement and as `escape.gd`'s catch, so nothing reads a value a tick old. A tree a few nodes deep
-   ticked 60 times a second for 3 guards is small; §4.4's budget is 0.1 ms per guard and the price
-   is measured, not assumed. The guards' `AnimationPlayer`s run on the process tick as Assignment
-   7's players do; the tree only asks for a clip, so a clip change lands on the next process frame,
-   at most one frame later.
-3. **What makes it deterministic enough to test?** A pinned frame rate (`--fixed-fps`), the physics
-   tick as the only clock, each guard's own `RandomNumberGenerator` seeded from its name (as
-   `armed_guard.gd` does now) and no global `randi()`, fixed spawn points and routes, and Ethan
-   moved by key events or placed at fixed points.
-4. **Which objectives can a headless check verify, and which only a learner?** A check can verify
-   that the learner's code makes a guard behave as the rule says. Only a real learner can show that
-   they understood why: that they can explain why a branch won, predict what a changed tree will do,
-   or design a tree for a behaviour the tutorial never showed (the challenge). The tryout and the
-   fresh-clone walkthrough carry those.
-
-## 9. What gets built (file plan)
-
-- `game/shared/ai/behaviour_tree/`: the node classes (base, Selector, Sequence, Condition, Action)
-  and the meter, used by both guard types.
-- `game/features/characters/patrol_guard/` and `syndicate_man/`: each guard's tree and its leaf
-  conditions and actions beside the guard.
-- `game/features/ui/ai_debug/`: the debug view.
-- `game/tests/`: the pins, one test per rule group (§4.3), and the cost script `cost_ai.gd`.
-- `teach/solution/` and `teach/starter/`: two standalone Godot projects, greybox only (boxes and
-  capsules), one scene per scenario (stealth, combat), the technique and its checks in `tests/`;
-  `teach/TUTORIAL.md` (the author), `teach/DEBUGGING.md`, `teach/REPORT.md`, a licence for `teach/`.
-- `logs/ai/`: every run's log, both projects' check logs kept.
-
-## 10. The film
-
-Explain → Show → Try, at most 15 minutes, made with the course's Brutalist godot-walkthrough
-workflow (walker modifier) for Show. **Its script is approved by the author before anything is
-captured or rendered** (the author, 2026-12-11). Windowed captures only with the author's OK.
-
-## 11. Open items
-
-- The learner (§2): the author's check.
-- Every † value.
-- Where the course's module material on behaviour trees and the Walker examples are, if the author
-  has them locally.
-- Who does the tryout, and when.
-- The due date.
-
-## Revisions
-
-**2026-12-12, R16 (the debug view), from the film's 4K frames (Claude Code's decision while
-building the film the author approved; `teach/DEBUGGING.md` entry 16).**
-- **What the frames showed:** the rows over a guard were 3D labels and overlapped at a distance,
-  and a far guard's rows covered a near guard's.
-- **R16 now reads:** over each guard within 30 m of the camera, a panel on screen pinned above
-  his head shows his name and branch, his meter and his tree's rows coloured by this tick's
-  answers; guards farther away show only their cone and marker.
-- **The test:** `test_ai_debug.gd` checks exactly that: a panel over every near guard, none over
-  a far one, the rows and the cones. R17 (the view changes no decision) is unchanged:
-  `test_ai_determinism.gd` 6/6.
-
-**2026-12-12, R16 again, from the film's second 4K takes (Claude Code's decision; `teach/DEBUGGING.md`
-entry 18).** Two near guards in line with the camera put their panels in the same place, and the
-text read doubled. R16 adds: no panel covers another; the nearest guard's panel keeps its place
-and a farther one moves beside it. `test_ai_debug.gd` checks it (failed on the old view, 4/4 now).
-The same takes showed a man who was down with his panel still reading "Attack RUNNING": his tree
-had stopped, so its last answers looked current. R16 adds: once a guard's tree stops running, his
-rows show no answers. `test_ai_combat.gd` checks it with F3 shown (failed on the old view, 5/5
-now; `teach/DEBUGGING.md` entry 19).
+Both films were made with the course's Brutalist workflows and the walker modifier from the game
+source of `318b6eb7`: the walkthrough (`claude-liam-blackridge-walkthrough.mp4`, 22:32) and the GDD
+film (`claude-liam-blackridge-gdd.mp4`, 7:54, rendered again after the approval), named with their SHA-256s and OneDrive links in
+README.md and SUBMISSION.md. The author played the finished game and its exported build and
+approved them ("i tested everything and everything is approved"; "i confirmed everything and
+everything is working, everything is done according to what i want"), so the human checks are
+done and the pitch ledger reads 2 delivered, 1 changed, 1 dropped, as Film 2 shows. Nothing above changes: `game/` and `teach/` at `a10` are those of
+`318b6eb7`, the commits after it change records and film notes only, and the export at
+`318b6eb7` (`Blackridge.zip`, SHA-256
+`ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`) is `a10`'s. The corrections the
+author flagged while watching the films continue on `develop` after the submission.

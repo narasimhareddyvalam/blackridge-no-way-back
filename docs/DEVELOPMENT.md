@@ -101,6 +101,37 @@ that compact scope.
   to `tools/.cache/`. Both output locations are ignored. Do not put generated
   output or editable Blender files inside the runtime project accidentally.
 
+### Naming
+
+Every file under `game/` says what it holds (the author, 2026-12-17: the professor checks how
+files are named, so no "animation 1, animation 2").
+
+- Files are lowercase `snake_case`, with no vendor IDs, default names or bare numbers
+  (`Material__12163`, `lambert2`, `Ch33_1001`, `barrel_03`). A number stays only when it means
+  something, such as a model year (`tractor_1980.glb`).
+- A model's textures are `<model>_<surface>_<channel>.<ext>`, the channel one of `base_color`,
+  `normal`, `metallic_roughness`, `orm`, `roughness`, `emissive`, `specular` or `transmission`;
+  a model with one surface leaves the surface out (`pistol_base_color.webp`). Poly Haven files
+  keep the library's map suffixes (`_diff`, `_nor_gl`, `_arm`, `_rough`, `_opacity`) and their
+  resolution.
+- Animation clips are PascalCase verb phrases (`Walk`, `EnterVan`, `TurnLeft90`), ending in
+  `-loop` where they cycle.
+- Takes of one sound that the game picks among at random are numbered after the first, which
+  keeps the plain name (`step_wet.wav`, `step_wet_2.wav`, `step_wet_3.wav`), as game audio
+  numbers its variations.
+- A downloaded or converted asset gets these names after it arrives: run
+  `python3 tools/art/name_model_images.py` for the images inside `.glb` models (its table,
+  `tools/art/model_image_names.json`, lists each source name beside the new one) and
+  `python3 tools/assets/name_polyhaven_assets.py` for Poly Haven folders and files (the catalog ID
+  stays in `tools/assets/*.json` and each `POLYHAVEN.md`), then Godot's import. Every file still
+  traces to its original.
+- `python3 tools/tests/check_names.py` checks every file under `game/` and every image and clip
+  inside its models. It reports, without checking, what earlier assignments keep as built:
+  `game/shaders/` and `game/experiments/`.
+- The exceptions are the uppercase documents (`README.md`, `ATTRIBUTION.md`, `POLYHAVEN.md`,
+  `MATERIALS.md`), license files, and `source_assets/`, which keeps vendor files under their
+  original names.
+
 ## Asset workflow
 
 The first visual pass uses `tools/art/build_first_drive_art.py` to author original
@@ -117,9 +148,10 @@ previous versions, so preserve later manual replacements first.
   `game/features/`. Export truly shared assets into `game/shared/assets/`.
   A character's exclusive sound belongs with that character; common playback
   behavior and project-wide audio belong in `features/audio/`.
-- Preserve source-to-export naming so an asset can be traced back to its editable
-  original. Use a consistent scale of one Godot 3D unit per meter; check transforms,
-  orientation, materials, animation, and collision after import.
+- Keep every asset traceable to its editable original: where an export is renamed
+  (see Naming), record the source's own name beside the new one. Use a consistent
+  scale of one Godot 3D unit per meter; check transforms, orientation, materials,
+  animation, and collision after import.
 - Export models explicitly from Blender. Keeping `.blend` files outside `game/`
   avoids making Godot's import step depend on a local Blender installation.
 - Configure Godot import options through the editor and track the resulting
@@ -143,13 +175,13 @@ exit code with logged errors is not a clean pass.
 The author requires an explanation and approval for each code-change batch.
 Validation and documentation updates were separately authorized on October 18,
 2026. Report findings and explain proposed code fixes before applying them. Keep
-[fractional.md](../fractional.md) chronological, with factual attribution and new
+[DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md) chronological, with factual attribution and new
 entries for reversals. Do not invent commits or write personal judgments in the
 author's voice. The current validation record is [VALIDATION.md](VALIDATION.md).
 
 The author also requires playable phase gates: provide a runnable entry point and
 clear review criteria, then wait for the author's actual playtest verdict before
-expanding. [PLAYTEST.md](PLAYTEST.md) records the current phase and pending review.
+expanding. [PLAYTEST.md](PLAYTEST.md) records Phase 1's review.
 The first-drive regression command and its temporary-file effects are documented
 in [tools/README.md](../tools/README.md). Passing that suite does not accept a phase
 on the author's behalf.
@@ -164,7 +196,7 @@ Reproduce a bug before fixing it, retest its original sequence, then cover nearb
 behavior. Add regression coverage for meaningful failures rather than every small
 edit. Never weaken a check merely to obtain a green result.
 
-Record actual playtest feedback and measurable evidence in `fractional.md` and
+Record actual playtest feedback and measurable evidence in `DEVELOPMENT_LOG.md` and
 the validation report. Do not claim universal best-practice compliance, visual
 approval, a coverage percentage, or a performance budget from assertion counts.
 On macOS with Compatibility, the Visual Profiler is unavailable; use the regular

@@ -1,0 +1,12 @@
+14:23:14 | INFO: Data are loaded, start creating Blender stuff
+14:23:14 | INFO: Blender create Mesh node gas_bottle_clean_gas_bottle_clean_0
+14:23:14 | INFO: glTF import finished in 0.01s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:86: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:01.600  render           | Saved: 'logs/a10/places/stills/gas_bottles.png'
+STILL: logs/a10/places/stills/gas_bottles.png (BLENDER_EEVEE), 1 meshes, 1.69 x 0.75 x 1.80 m
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

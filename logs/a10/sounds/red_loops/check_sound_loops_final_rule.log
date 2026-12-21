@@ -1,0 +1,27 @@
+PASS: crossing_bell.wav seam step 2869, the loop's 95th-percentile step 7017
+PASS: train_rumble.wav seam step 4223, the loop's 95th-percentile step 2650
+PASS: prop_whine.wav seam step 11418, the loop's 95th-percentile step 12212
+PASS: ../life/tin_roof_rain.wav seam step 9038, the loop's 95th-percentile step 21709
+PASS: ../life/canopy_rain.wav seam step 5610, the loop's 95th-percentile step 7617
+PASS: ../life/station_radio.wav seam step 64, the loop's 95th-percentile step 597
+PASS: ../life/depot_radio.wav seam step 113, the loop's 95th-percentile step 282
+PASS: ../life/reefer_hum.wav seam step 2400, the loop's 95th-percentile step 6075
+PASS: ../first_drive/engine.wav seam step 80, the loop's 95th-percentile step 121
+PASS: ../first_drive/rain.wav seam step 835, the loop's 95th-percentile step 2727
+PASS: ../first_drive/cabin_rain.wav seam step 26, the loop's 95th-percentile step 672
+PASS: ../first_drive/tires.wav seam step 20, the loop's 95th-percentile step 3163
+PASS: ../first_drive/wind.wav seam step 116, the loop's 95th-percentile step 1372
+PASS: ../first_drive/skid.wav seam step 613, the loop's 95th-percentile step 4147
+PASS: ../first_drive/horn.wav seam step 258, the loop's 95th-percentile step 2667
+PASS: ../first_drive/phone_ring.wav seam step 1179, the loop's 95th-percentile step 1789
+PASS: ../first_drive/breathing.wav seam step 9, the loop's 95th-percentile step 3613
+PASS: tin_roof_rain.wav seam level -0.2 dB against the loop's median (no lower than -1.5)
+PASS: canopy_rain.wav seam level -0.3 dB against the loop's median (no lower than -1.5)
+FAIL: engine.wav cross-fade level -2.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -8.1 dB against the loop's quietest tenth (no lower than -3)
+PASS: rain.wav cross-fade level 0.8 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.5 dB against the loop's quietest tenth (no lower than -3)
+PASS: cabin_rain.wav cross-fade level -0.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -0.9 dB against the loop's quietest tenth (no lower than -3)
+FAIL: tires.wav cross-fade level -6.5 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -2.7 dB against the loop's quietest tenth (no lower than -3)
+FAIL: wind.wav cross-fade level -8.0 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -3.7 dB against the loop's quietest tenth (no lower than -3)
+FAIL: skid.wav cross-fade level -1.5 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -2.2 dB against the loop's quietest tenth (no lower than -3)
+PASS: horn.wav cross-fade level 1.1 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 3.7 dB against the loop's quietest tenth (no lower than -3)
+SOUND LOOPS RESULT: 4 failures

@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: K1: the airfield's beacon at (960.0, 9.8, -122.0) turns 78° a second, 26.0 flashes a minute; lenses ["white", "green"]; no light in it (true)
+PASS: K2: 4 reefer units, 4 lit, 4 cabled to a plug post, 4 boxes at their measures; the hum by them (true)
+PASS: K3: 2 wharf cameras, switched off (true)
+FAIL: K4: 198 lights, 55 casting shadows (before the task: 197, 55)
+PASS: K5: the van's body swept from the gate to the berth meets nothing (true); every new machine off the lane and the apron (true)
+PLACE MACHINES RESULT: 4/5 passed; 1 failed
+WARNING: 40 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

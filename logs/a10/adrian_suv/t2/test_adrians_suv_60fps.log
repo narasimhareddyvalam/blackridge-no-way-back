@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: A1: with Lily aboard an SUV came after the van (true), lit on high beams (true), within 35 m (true), at least 15.2 m bumper to bumper
+PASS: A2: at the gate the SUV stopped (true), lit (true), Adrian from its driver's door (true), the SUV behind him from Ethan (true)
+PASS: A3: back to the title and Continue: no SUV of Adrian's left (<null>)
+ADRIANS SUV RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -3,10 +3,11 @@ extends SceneTree
 ## GAME_STORY's Acts III-IV; every word a draft, N03 decided as a draft): on Last Run's stage 1
 ## save, DRIVE TO THE DEPOT, where Maya (Rocketbox's Female_Adult_07, MIT) waits by her car; stopped
 ## by her, the confrontation plays (she routed his jobs; she is married to Adrian Vale; their
-## daughter Lily is five; Adrian has her) and ends days later; in the cab LISTEN TO THE RECORDING: E
+## daughter Lily is five; Adrian has her) and ends days later; in the cab FIND WHAT'S BUZZING: E
 ## shows Adrian's offer, Maya's refusal and the records of her changed routes and warnings; then
 ## MEET MAYA AT THE VIEWPOINT; stopped there the reconciliation plays (she does not ask; he
-## forgives; Adrian flies Lily out from the airfield tonight) and stage 2 is saved.
+## forgives; Adrian flies Lily out from the airfield tonight) and stage 2 is saved: the night
+## begins with ANSWER MAYA (rework Plan C part 4, spec §6.4 step 4: the tail became the intercept).
 
 const STAGE_ONE := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=1\n"
 const MAYA := "res://features/characters/maya/maya.glb"
@@ -58,18 +59,29 @@ func _run() -> void:
 		maya != null and maya.visible])
 	var heard := await _play_scene(meet, "confrontation")
 	_check(heard.contains("Adrian Vale") and heard.contains("Lily") and heard.contains("five")
-		and heard.to_lower().contains("routed") and not heard.contains("NO WAY BACK"),
+		and heard.contains("The jobs. The routes. They came through me.")
+		and not heard.contains("NO WAY BACK"),
 		"P2: stopped by her, the confrontation: her routing, Adrian Vale, Lily, five (%s)" % heard)
-	_check(_objective() == "LISTEN TO THE RECORDING" and (_hud.get("_hint") as Label).text
-		== "E  Listen to the recording", "P3a: days later, in the cab, LISTEN TO THE RECORDING (%s)"
-		% _objective())
+	_check(_objective() == "FIND WHAT'S BUZZING" and (_hud.get("_hint") as Label).text
+		== "E  Find what's buzzing", "P3a: days later, in the cab, FIND WHAT'S BUZZING: the phone "
+		+ "Maya left under the seat (C74) (%s)" % _objective())
 	await _press("interact")
-	await _frames(10)
+	var heard_memo: Array[String] = []
+	var waited := 0.0
+	while waited < 40.0 and not String(_hud.call("document_text")).contains("SENT FROM"):
+		var said := String(_hud.call("subtitle"))
+		if not said.is_empty() and (heard_memo.is_empty() or heard_memo[-1] != said):
+			heard_memo.append(said)
+		await physics_frame
+		waited += 1.0 / 60.0
 	var words := String(_hud.call("document_text"))
-	_check(words.contains("ADRIAN") and words.contains("No.") and words.to_lower().contains(
-		"route") and words.to_lower().contains("warning"), ("P3: E plays it: Adrian's offer, "
-		+ "Maya's refusal, the records of her changed routes and her warnings (%s)") % words
-		.replace("\n", " | "))
+	var offer := heard_memo.any(func(line: String) -> bool: return line.begins_with("ADRIAN:"))
+	_check(offer and heard_memo.has("MAYA: No.") and words.contains("They saw you")
+		and words.contains("BERTH 2 FLOODS") and words.contains("Hi, Uncle Ethan"), ("P3: E opens "
+		+ "Maya's phone (C74): her memo plays, Adrian's offer and her refusal (re-pinned: played "
+		+ "line by line, C78), then the warnings she sent him in Mission 2, the wharf's lighting "
+		+ "log, Lily's video (%s)") % words.replace("\n", " | "))
+	await _frames(150)
 	await _press("interact")
 	await _frames(20)
 	var view: Vector3 = _run_mission.get("viewpoint_meeting")
@@ -82,9 +94,8 @@ func _run() -> void:
 	saved.load(_scratch)
 	_check(heard.to_lower().contains("forgive") and heard.to_lower().contains("airfield")
 		and int(saved.get_value("run", "stage", -1)) == 2 and _objective()
-		== "INTERCEPT THE CONVOY", ("P5: at the viewpoint the reconciliation (%s); stage %s saved; "
-		+ "INTERCEPT THE CONVOY (%s)") % [heard, saved.get_value("run", "stage", -1),
-		_objective()])
+		== "ANSWER MAYA", ("P5: at the viewpoint the reconciliation (%s); stage %s saved; "
+		+ "ANSWER MAYA (%s)") % [heard, saved.get_value("run", "stage", -1), _objective()])
 	_finish()
 
 

@@ -3,19 +3,19 @@ extends Node3D
 const MODELS := "res://features/environments/industrial_loop/polyhaven/models/%s/%s.gltf"
 const SHADOW_RANGE := 30.0
 const PROPS: Array[Dictionary] = [
-	{"model": "fern_02", "count": 9500, "near": 3.5, "far": 22.0, "scale": Vector2(1.6, 2.4),
+	{"model": "fern", "count": 9500, "near": 3.5, "far": 22.0, "scale": Vector2(1.6, 2.4),
 		"visible": 55.0, "tile": 24.0, "shadows": false},
-	{"model": "dry_branches_medium_01", "count": 1500, "near": 3.6, "far": 24.0,
+	{"model": "dry_branches", "count": 1500, "near": 3.6, "far": 24.0,
 		"scale": Vector2(0.8, 1.3), "visible": 45.0, "tile": 24.0, "shadows": false},
-	{"model": "tree_stump_01", "count": 140, "near": 4.6, "far": 60.0, "scale": Vector2(0.8, 1.2),
+	{"model": "tree_stump", "count": 140, "near": 4.6, "far": 60.0, "scale": Vector2(0.8, 1.2),
 		"visible": 90.0, "tile": 24.0, "shadows": true},
-	{"model": "rock_moss_set_02", "count": 160, "near": 4.6, "far": 60.0,
+	{"model": "mossy_rocks", "count": 160, "near": 4.6, "far": 60.0,
 		"scale": Vector2(0.6, 1.4), "visible": 90.0, "tile": 24.0, "shadows": true},
 	{"model": "dead_tree_trunk", "count": 30, "near": 6.5, "far": 60.0, "scale": Vector2(0.9, 1.1),
 		"visible": 110.0, "tile": 24.0, "shadows": true},
-	{"model": "fern_02", "count": 2600, "near": 22.0, "far": 70.0, "scale": Vector2(1.4, 2.2),
+	{"model": "fern", "count": 2600, "near": 22.0, "far": 70.0, "scale": Vector2(1.4, 2.2),
 		"visible": 55.0, "tile": 24.0, "shadows": false, "clump": true},
-	{"model": "dry_branches_medium_01", "count": 500, "near": 22.0, "far": 70.0,
+	{"model": "dry_branches", "count": 500, "near": 22.0, "far": 70.0,
 		"scale": Vector2(0.8, 1.3), "visible": 40.0, "tile": 24.0, "shadows": false,
 		"clump": true},
 ]
@@ -24,6 +24,10 @@ const PROP_SCALE := 1.4
 const VERGE_REACH := 3.4
 
 var prop_count: int = 0
+## Where each stump, fallen trunk and pile of dry branches lies, as [model, its transform in the
+## world, its mesh's box],
+## read by `test_trees_off_roads` (a headless run keeps no multimesh's instances).
+var placed_pieces: Array = []
 var _segments: Array[PackedVector2Array] = []
 var _cumulative := PackedFloat32Array()
 var _terrain: Node3D
@@ -77,6 +81,9 @@ func build(road_points: PackedVector3Array, clearings: Array[Rect2], seed_value:
 				tiles[key] = []
 			tiles[key].append(Transform3D(turn, Vector3(point.x - centre.x, ground,
 				point.y - centre.y)) * parts[part][1])
+			if prop["model"] in ["tree_stump", "dead_tree_trunk", "dry_branches"]:
+				placed_pieces.append([prop["model"], Transform3D(turn, Vector3(point.x, ground,
+					point.y)) * parts[part][1], (parts[part][0] as Mesh).get_aabb()])
 		prop_count += placed - mown
 		for key: Vector3i in tiles:
 			_add(parts[key.z][0], tiles[key], _tile_centre(key, tile_size), prop["visible"],

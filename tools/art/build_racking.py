@@ -28,7 +28,7 @@ And the stock that stands in it, light enough for 616 places:
 
 - `RackPallet`: a GMA 48 x 40 in pallet (1.219 x 1.016 x 0.146 m), 48 in along local z: seven
   top boards and five bottom boards 5/8 in thick on three 1.5 x 3.5 in stringers, in the
-  depot pallet's wood (`art/depot/pallet_palette_mat_diffuse.jpg`).
+  depot pallet's wood (`art/depot/pallet_base_color.jpg`).
 - `BoardBundle060`, `BoardBundle090`, `BoardBundle110`: bundles of flat corrugated board 0.60,
   0.90 and 1.10 m tall, 1.25 x 1.04 m, overhanging the pallet a little as the photo's do, their
   sheets' edges (`board_edge.png`) and top sheet (`board_top.png`), two white straps round them.
@@ -382,7 +382,7 @@ def main():
     mats["sign"] = material("sign", (1, 1, 1), 0.0, 0.6, "aisle_signs.png")
     mats["label"] = material("label", (1, 1, 1), 0.0, 0.7, "bay_labels.png")
     mats["pallet"] = material("pallet", (1, 1, 1), 0.0, 0.85,
-                              "../depot/pallet_palette_mat_diffuse.jpg")
+                              "../depot/pallet_base_color.jpg")
     mats["board_edge"] = material("board_edge", (1, 1, 1), 0.0, 0.9, "board_edge.png")
     mats["board_top"] = material("board_top", (1, 1, 1), 0.0, 0.9, "board_top.png")
     mats["carton"] = material("carton", (1, 1, 1), 0.0, 0.88, "carton_face.png")

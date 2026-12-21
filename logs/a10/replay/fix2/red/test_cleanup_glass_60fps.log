@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: G1: the through-glass shot sees him through the shelter's glass and him and both men clear of its other parts at 27 places (60 blocked views: ["4 m past, -2 m across: a part (0.07, 2.35, 0.07) across", "4 m past, -2 m across: a part (0.07, 2.35, 0.07) across", "20 m past, +0 m across: a part (0.03, 0.78, 0.56) across", "20 m past, +0 m across: a part (0.03, 0.78, 0.56) across", "20 m past, +2 m across: a part (0.03, 0.78, 0.56) across", "20 m past, +2 m across: a part (0.03, 0.78, 0.56) across", "20 m past, +2 m across: a part (0.03, 0.78, 0.56) across", "20 m past, +2 m across: a part (0.03, 0.78, 0.56) across"])
+CLEANUP GLASS RESULT: 0/1 passed; 1 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -27,6 +27,12 @@ extends Node
 const RIFLE = preload("res://features/weapons/rifle/m16.glb")
 const POSE = preload("res://animations/ethan_rifle.tres")
 const RifleHold = preload("res://features/weapons/rifle/rifle_hold.gd")
+## The reload heard as his hands do it (C85): the empty magazine out at DROP, the fresh one seated
+## at SEAT, the charging handle let go at RELEASE, each once a reload, at the rifle.
+const RELOAD_SOUNDS: Array = [
+	[RifleHold.DROP, "rifle_mag_out", preload("res://features/audio/combat/rifle_mag_out.wav")],
+	[RifleHold.SEAT, "rifle_mag_in", preload("res://features/audio/combat/rifle_mag_in.wav")],
+	[RifleHold.RELEASE, "rifle_charge", preload("res://features/audio/combat/rifle_charge.wav")]]
 const BLEND := 0.2
 ## The gaits' own ground speeds (convert_mixamo.py prints them), so his feet keep their pace.
 const GAIT_SPEED := {"RifleWalk": 0.954, "RifleWalkBack": 1.058, "RifleRun": 3.018,
@@ -51,6 +57,10 @@ var _dropped: MeshInstance3D
 var _fall := Vector3.ZERO
 var _magazine_in_rifle := Transform3D.IDENTITY
 var _sliders: Array[MeshInstance3D] = []
+## How many times each reload sound has played, by name (the tests read it).
+var played := {}
+var _reload_cue := 0
+var _hands: AudioStreamPlayer3D
 var _slider_rest: Array[Transform3D] = []
 var _idle := "RifleIdleA"
 ## The speed his own player plays the gait legs() last chose, so his feet keep their ground.
@@ -72,6 +82,11 @@ func setup(model: Node3D, skeleton: Skeleton3D, legs_player: AnimationPlayer) ->
 	model.add_child(upper)
 	upper.add_animation_library("", POSE)
 	upper.animation_finished.connect(_finished)
+	_hands = AudioStreamPlayer3D.new()
+	_hands.name = "ReloadSound"
+	_hands.unit_size = 4.0
+	_hands.volume_db = -4.0
+	add_child(_hands)
 	rifle = RIFLE.instantiate() as Node3D
 	rifle.name = "Rifle"
 	add_child(rifle)
@@ -168,6 +183,9 @@ func update(delta: float, moving: bool) -> void:
 				_go("reload")
 			elif not want_aim and state == "aim":
 				_go("lower")
+		"raise", "lower", "hit":
+			if reloading:
+				_go("reload")
 		"reload":
 			if not reloading:
 				_go("aim" if want_aim else "ready")
@@ -176,6 +194,9 @@ func update(delta: float, moving: bool) -> void:
 	var frame := upper.current_animation_position * 30.0 if upper.is_playing() else 0.0
 	if state == "reload":
 		clip = "RifleReload"
+		_reload_sounds(frame)
+	else:
+		_reload_cue = 0
 	hold.set("slung", state in ["slung", "none"])
 	rifle.global_transform = hold.call("place", delta, clip, frame)
 	var travel: float = hold.call("charging_at", clip, frame)
@@ -184,6 +205,16 @@ func update(delta: float, moving: bool) -> void:
 		_sliders[i].global_transform = rifle.global_transform * Transform3D(rest.basis,
 			rest.origin + Vector3(0.0, 0.0, travel))
 	_magazines(clip, frame, delta)
+
+
+func _reload_sounds(frame: float) -> void:
+	while _reload_cue < RELOAD_SOUNDS.size() and frame >= float(RELOAD_SOUNDS[_reload_cue][0]):
+		var cue: Array = RELOAD_SOUNDS[_reload_cue]
+		_hands.stream = cue[2]
+		_hands.global_position = rifle.global_position
+		_hands.play()
+		played[cue[1]] = int(played.get(cue[1], 0)) + 1
+		_reload_cue += 1
 
 
 ## How far left of his feet the barrel points now (radians), for driver.gd to turn him so the
@@ -253,7 +284,7 @@ func _go(next: String) -> void:
 
 ## While he moves, the gaits carry the rifle and the upper body rests; it comes back when he stops.
 func _show_upper(moving: bool) -> void:
-	var resting := moving and state in ["ready", "aim", "fire", "raise", "lower"]
+	var resting := moving and state in ["ready", "aim"]
 	if resting and upper.is_playing():
 		upper.stop()
 	elif not resting and not upper.is_playing() and state not in ["none", "slung"]:

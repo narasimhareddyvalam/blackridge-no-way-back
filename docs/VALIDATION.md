@@ -1,5 +1,10 @@
 # First-drive validation — October 18, 2026
 
+For the December 13, 2026 animation and story pass, see
+[REALISM_REVIEW.md](REALISM_REVIEW.md#validation): 377/377 selected assertions,
+the 5/5 rescue skip variant, rendered checks, and explicit import/log limitations.
+The historical first-drive results below are retained.
+
 ## Current result
 
 The approved steering, audio-loop, and checkpoint-feedback fixes are implemented.
@@ -15,7 +20,8 @@ the selected references. Passing structural and behavioral checks does not
 override that verdict. Further visual code changes await an explained batch
 and approval.
 
-**Phase 1 functional playtest remains pending.** See
+**Phase 1 functional playtest was pending when this was written (2026-10-30); the author has
+played every phase since and approved the finished game (the author, 2026-12-20: "i tested everything and everything is approved"; "i confirmed everything and everything is working, everything is done according to what i want").** See
 [PLAYTEST.md](PLAYTEST.md) for launch instructions, controls, and acceptance checks.
 Automated success is not visual, audible, or user acceptance.
 

@@ -1,5 +1,1947 @@
 # HANDOFF.md
 
+## 2026-12-20, evening: the final project submitted (Claude Code, from the author's second account)
+
+**State.** Branch `a10-submit` (worktree `../blackridge-submit`, made from `24e3a9f6`), pull request
+#6 into `main`, awaiting the author's approval of the merge. The tag `a10` is on this branch's last
+commit. `game/` and `teach/` are `318b6eb7`'s (`git diff 318b6eb7 a10 -- game teach` is empty); the
+commits after it change records, film notes and logs only. The author's 28 corrections from watching
+the films stay uncommitted on `develop` in the main working tree (version 2; its own section below,
+"For Codex: finish the final project's submission").
+
+**The author's word.** "i tested everything and everything is approved"; "i confirmed everything and
+everything is working, everything is done according to what i want"; "i checked everything, so mark
+everything as complete" (2026-12-20). Every human check and decision in the records now cites these;
+older dated records keep their wording under a status note. Every item listed as open, pending or
+waiting in the entries below this one is settled by them.
+
+**Files changed** (this branch, after `24e3a9f6`): README.md, SUBMISSION.md (the fields, the films'
+and the export's links and SHA-256s; the author's summary untouched), TEST-REPORT.md, GDD.md,
+CHANGE-BRIEF.md (revision of 2026-12-20), FRICTIONAL.md (two facts-only entries, "Done next"
+lines), SOURCES.md, PERFORMANCE.md, CLAUDE.md ("Always follow best practices"), docs/ (status notes
+and closed checks), both films' records under `youtube/`, `tools/captures/film_*.gd`, logs under
+`logs/a10/clean_clone_a10/` and `logs/a10/night/clean_clone/`.
+
+**Media** (OneDrive, linked in README.md and SUBMISSION.md):
+- `claude-liam-blackridge-walkthrough.mp4`, 22:32, SHA-256
+  `9871c1450a3e26eb37873d31215fabd22447e4d7c5e5486b827424390b272019`;
+- `claude-liam-blackridge-gdd.mp4`, 7:54, rendered again after the approval, SHA-256
+  `0a9e335eeb6ed8dc32ab1f42886e3d44981b766496c98066d7c7d115a77e717b` (BUILD-LOG.md there);
+- `Blackridge.zip`, the export at `318b6eb7`, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`.
+Local copies in `~/Desktop/finalProjectVE/` (the first render of Film 2 kept there as
+`claude-liam-blackridge-gdd.first-render.mp4`; delete only on the author's word).
+
+**Commands run and their real results:**
+- Clean clone of `a10` from GitHub (2026-12-20 22:17-22:42 UTC, at `2b3f35c4`): `--import` of
+  `game/`, `teach/solution`, `teach/starter` exit 0; `git status --short` empty; main scene
+  `--quit-after 120` exit 0, 0 bad lines; `scripts/run-all-tests.sh --workers 3`: "ALL CHECKS: 0 not
+  as they should be", 183 runs, 3,264 of 3,264 checks; the teaching checks as they should be
+  (`logs/a10/clean_clone_a10/`).
+- `python3 -I tools/tests/check_names.py`: "NAMES RESULT: 2965 files checked, 0 failures";
+  `check_assets.py`: "ASSETS RESULT: 1139 assets checked, 0 failures".
+- The course's Frictional audit (`ad1df6f`): FRICTIONAL rows 15/15 in each rubric field; README
+  headings all recognised; PREDICTIONS.md, VERIFICATION.md and CONTRIBUTIONS.md not observed (not
+  required by the brief; the scan stops at 30,000 files).
+- Film 2: `./art godot-gdd --check` PASS, `bookend_check.py` PASS, the final's GATE T PASS.
+
+**The next run may rely on:** `a10`'s game and teaching projects reproducing from a clean clone; the
+records agreeing with both films and the export.
+
+**Unverified:** the exported app on another Mac (ad-hoc signed, not notarized); the frame rate in
+the exported app and on power; a screen reader; any player but the author.
+
+**Next:** the author's approval of PR #6; the Canvas note (the `a10` SHA, both film links,
+SUBMISSION.md, a source ZIP of the tag); then version 2 on `develop`.
+
+**Continued 2026-12-19, late evening: dial G, the meters' strip, the van's neutral (C90 to C92).**
+
+- **What** (the author, each look chosen from designs drawn on a canvas first): the corner's speed
+  number became dial G, an analog speedometer with the van's health in its gap and the heart and
+  per cent centred together under the gear (C90); on foot the meters became H2's icon strip at the
+  top right, a text message standing below it (C91); the gear in the dial is J2 with an N, R N D
+  side by side with the lever's letter lit (D amber, N white, R red); and the van got a real
+  neutral on Q, the lever one notch a press, D to N to R and back, R and D against the way the van
+  rolls only from a stop (C92: "A real neutral on Q"); in N the engine's sound revs with the
+  accelerator and idles otherwise ("yes fix the engine sound"); Mission 2's bay instructions say
+  "press Q until R lights"; the rifle's card and the controls name the M16 (C93: "yes change it
+  to M16").
+- **Files:** `van_gauge.gd`, `meter_icon.gd` and `meter_segments.gd` (new), `driving_hud.gd`,
+  `driving_audio.gd` (the engine in N), `the_wrong_cargo.gd` (the bay instructions), `freight_van.gd` (the lever, `gear_letter()`, the top speed in N), `instruments.gd` (the cab's
+  P R N D lights N), `front_menu.gd` (the Q line), `app/first_drive.gd`; tests
+  `test_neutral_gear.gd` (new, in the full run), `test_hud_polish.gd` (P4 to P6),
+  `test_van_health.gd` (V5), `test_bullet_holes.gd` (H5), ten tests and Phase 1's
+  `first_drive_integration.gd` pressing Q until the gear they need; the film and capture scripts
+  likewise (`film_kit.gd`'s `gear_to`).
+- **Checked:** `test_neutral_gear` 7/7, `test_hud_polish` 6/6, the suites that change gear or
+  read the dial, the meters, the texts, the driving audio or the controls (TEST-REPORT.md, C90 to
+  C93); full suite at `db0be0ec`: "ALL CHECKS: 0 not as they should be", 183 runs of 181 suites,
+  3,263 of 3,263 checks (`logs/a10/neutral/suite2/`); the final full suite, at `c2b4f3f1` after
+  the engine's sound and the M16's name: "ALL CHECKS: 0 not as they should be", 183 runs, 3,264 of
+  3,264 checks (`logs/a10/night/suite/`), and the playthrough reached the title screen (511 lines,
+  no STUCK; `logs/a10/night/playthrough/`). Stills in the game's window
+  (`logs/a10/vitals/window/`, `tools/captures/capture_vitals.gd`, the author's OK). The frame
+  rate on battery: 67.6 FPS on average (PERFORMANCE.md).
+- **The export** at `318b6eb7` (`logs/a10/night/export/`): a pack of 2,488 files with no test or
+  development file; `Blackridge.zip` 854.2 MB, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`; the exported app 600 frames
+  headless, exit 0. Next: the author's play of it, then the films.
+- **Unverified:** how the dial, the strip and the letters look to the author (the stills are
+  there to see); the film and capture scripts' gear changes (windowed, not run). In the stills'
+  N shot the van, coasting with no one steering, ran off the road and bumped to a stop.
+
+**Continued 2026-12-19, evening: the frame rate, the fresh review, the rain's colliders (C89).**
+
+- **The frame rate:** measured in the game's 1280x800 window by `tools/captures/measure_frame_rate.gd`
+  (new): 9.4 FPS on battery and 12.3 on power over a 10-minute drive; trials with settings set for
+  one run each found the cost in the 55 lamp rain colliders taking their height fields every frame
+  (PERFORMANCE.md, "Settings tried"). At the author's word ("Yes, change it") the six lamp rain
+  scenes take them when moved; the final build's 10-minute drive: on battery at `c2b4f3f1`, 67.6 FPS on
+  average, 576 of 600 seconds at 45 or more, the lowest 32 (P9 nearly, not as worded;
+  `logs/a10/framerate/at_c2b4f3f1/`); an earlier drive at `e170630c` read 39.5, falling below 30
+  for most of its second half, for reasons not established.
+- **The fresh review** (an agent that wrote none of it, read `f3656fd2..HEAD`'s code): one
+  Important, fixed test-first: a van limping at 15 km/h could never bring Mission 1's man out, so
+  the van limps at 20 km/h (the author's choice; `test_van_health` V4). One of its minors fixed
+  because the films show it: Lily jogs to the van in the ending at her pace (`test_lily_walk` L5).
+  **Deferred minors** (not fixed):
+  - One player per cue: the HUD's cues share one player, so the checkpoint cue is cut by the
+    objective chime at each of Mission 1's stops and the caught sting by a retry's chime; the
+    handgun's two shot players alternate, so each shot cuts the last and `max_polyphony` never
+    applies; `test_more_sounds` counts plays and cannot hear it.
+  - The objective chime plays over the title screen (at launch and on return to it).
+  - `test_lily_walk` L3's bounds (x0.7 to x1.45) are `lily.gd`'s own clamp, so that part cannot
+    fail; it misses the walk asked past x1.45 (feet slide a little near 0.8 m/s).
+  - The hangar's armed men run in straight lines when they hunt and can pass through the new
+    wreck and drums; L2 checks their patrol walks only.
+  - `tools/captures/film_mission_two.gd` calls the container yard's removed keypad methods (stale
+    since C73; not run).
+  - In `app/first_drive.gd`, `_take_down`'s doc comment sits above `_sound_at`.
+  - The van's health shows only in the view behind the van, not in the driver's seat.
+- **Checked:** the full suite at `e170630c`: "ALL CHECKS: 0 not as they should be", 182 runs,
+  3,253 of 3,253 checks (`logs/a10/final/suite/`); the playthrough reached the title screen (511
+  lines, no STUCK; `logs/a10/final/playthrough/`).
+- **Next:** the export, then the author's play of it, then the films.
+
+**Continued 2026-12-19: the play screen trimmed, the van's health, the roads clear (C88).**
+
+- **What** (the author, watching the game in a window: "remove these" of the objective's line
+  and its distance; "add vehicle health as well with health icon"; "make sure map works
+  correctly"; "make sure there are no trees on the road where van is suppose to be driven"; the
+  help line's "every control"; then "go ahead with that design. make sure to add icons"):
+  route hints gone from under the objectives, each title naming where to go (Mission 1 by its
+  stop); instructions kept; the distance beside the objective gone; the Esc line reworded; the
+  van's health (100; 4 a m/s of impact above 2; limps at 20 km/h at 0 since C89; recovered,
+  mended) shown beside its speed with a red heart, the heart by Ethan's bar too; the hill
+  road's one branch on the asphalt moved back; the map checked in a window at four places.
+- **Files:** `driving_hud.gd`, `health_icon.gd` (new), `drive_lessons.gd`, `freight_van.gd`,
+  `first_drive.gd` (app: the van's health to the readout), the three missions' objectives,
+  `ghat_dressing.gd` (the branch), `forest_floor.gd` and `roadside_forest.gd` (records the tree
+  scan reads), `test_van_health.gd` and `test_trees_off_roads.gd` (new), `test_guidance.gd` (G10),
+  `playthrough.gd` (Mission 1's titles), `tools/captures/capture_map_check.gd` and
+  `measure_frame_rate.gd` (new).
+- **Checked:** `test_van_health` 5/5, `test_trees_off_roads` 2/2, `test_guidance` 12/12,
+  `test_roadside` 4/4; full suite: at `e170630c` with the evening's fixes, "ALL CHECKS: 0 not as they
+  should be" (`logs/a10/final/suite/`; the first run, at `c4bb8b56`, failed `test_moments_dark` 7/8); the playthrough reached the title screen (511
+  lines, no STUCK; `logs/a10/hud/playthrough/`).
+- **The frame rate:** the battery run (`logs/a10/framerate/battery/`) read 9.4 FPS on the loop
+  road and 10.8-12.5 parked at the airfield, Low Power Mode off, the Mac warm and the window
+  possibly behind the terminal. The run on power waits for the charger and an idle Mac.
+- **Unverified:** how the van's health row and the heart look to the author. The window capture
+  (`logs/a10/hud/map/map_2.png`, bottom right) shows the row with its first icon, a van with a red
+  cross, which could read as an ambulance; the author chose a heart instead.
+
+**Continued 2026-12-19: livelier places (C87).**
+
+- **What** (the author: "make the locations more lively, add lot of props ... download already
+  existing old abondanded places or oil rig places"; "i dont like airfield and the hanger
+  office"; "its on now, go ahead"): the airfield's east corner gone derelict and unlit (an older
+  hangar built in code, panels gone, a door leaf hanging and one fallen; a fuel farm in a concrete
+  kerb; trailers, a shed, gas bottles, a burn barrel, oil drums); a P.166's wreck in the charter's
+  hangar; the hangar office furnished; a semi-submersible rig moored in the harbour, lit as an
+  obstruction by emission; a propane tank, drums and a car trailer at the depot by Maya's car; a
+  bench, a coin-operated viewer and an information board at the viewpoint.
+- **Files:** `tools/art/convert_lively_places.py` (new; rerun it from the root with Blender, then
+  Godot's import, then `configure_imports.py` on the new folders only); thirteen model folders in
+  `game/features/environments/harbour_flats/art/`; `airfield_dressing.gd` and `moored_rig.gd`
+  (new, built by `airfield.gd` and `harbour_flats.gd`); `industrial_loop/depot_dressing.gd` (new,
+  built by `industrial_loop.gd`); `ghat_dressing.gd` (the viewpoint); `game/shared/components/
+  prop_placer.gd` (new); `front_menu.gd` (credits); `test_lively_places.gd` (new, in the full run);
+  `test_menus.gd` (the new makers); ASSETS, the harbour's ATTRIBUTION, C87, GDD F4.7, TEST-REPORT,
+  CHANGE-BRIEF's revision; the design with its as-built notes
+  (`docs/superpowers/specs/2026-12-19-lively-places-design.md`).
+- **Correction to the entry below:** the rig in the game is Benkos's semi-submersible ("Oil Rig -
+  Low Poly", CC BY 4.0); Ghosttisti's fixed platform (497k faces) was downloaded but not used.
+- **Checked:** `test_lively_places` 8/8 (red first 0/6, then L7-L8 red at 6/8); `test_menus` 20/20
+  (red 19/20 first); 37 nearby suites, the light budget among them; the four tools checks 0
+  failures; full suite (`SCRATCH=<scratch>/suite_clones_places LOG_DIR=logs/a10/places/suite
+  scripts/run-all-tests.sh --workers 3`): "ALL CHECKS: 0 not as they should be", 184 logs, 180 of 180 suites, 3,245 of 3,245 checks (`logs/a10/places/suite2/`); the playthrough reached the title screen (511 lines, no STUCK; `logs/a10/places/playthrough/`).
+- **Unverified:** how the places look: a headless run draws nothing. The contact sheet of the
+  models is `logs/a10/places/stills/contact_sheet.png`; the placed corner, office, rig, depot and
+  viewpoint want the author's look in a window (with the author's OK), or in the films. The rig
+  cannot be seen from the viewpoint (the world is drawn to 350 m). No sounds were added.
+- **Next, in the author's order:** the frame rate (a windowed run, the author's OK first), the
+  export, the author's play of it, the films.
+
+**Continued 2026-12-19: Lily's walk rigged again (C86), and the places' downloads.**
+
+- **Lily** (the author: "i want to do rig animation for lily walk"; "lets do option A"; "downloaded
+  sad walk, use it"): her Rocketbox body, exported in its T-pose
+  (`source_assets/mixamo/lily/lily_for_mixamo.fbx`), rigged by Mixamo's auto-rigger on the
+  author's account, with Sad Idle, Sad Walk and Jogging; built by `convert_mixamo.py -- lily`.
+  `lily.gd` walks her up to 0.78 m/s and jogs her above; `epilogue_drive.gd`'s Seated folds her
+  Mixamo legs. Commits `402efe1d` (test, red first 0/4), `c2f7f630` (model and code).
+- **Checked:** `test_lily_walk` 4/4; every Lily suite and the menus pass; full suite
+  (`SCRATCH=<scratch>/suite_clones_lily LOG_DIR=logs/a10/lily/suite scripts/run-all-tests.sh
+  --workers 3`): "ALL CHECKS: 0 not as they should be", 183 logs, 3,237 of 3,237 checks. A
+  Blender still of her walk and jog is in `logs/a10/lily/stills/`; the author's look is open.
+- **The places** (the author: "make the locations more lively, add lot of props ... download
+  already existing old abondanded places or oil rig places"; "i dont like airfield and the hanger
+  office"): twelve models downloaded through Blender MCP, raw, outside Git, ten in
+  `source_assets/sketchfab/` (all CC BY: Ghosttisti's offshore oil rig platform, robertmasiboda's
+  Piaggio P-166 wreck, ixMkc1's rusted storage tank and chemical tanks, commonspence's propane
+  tank, SAWlauncher's site trailer, vitaliikohut.2's rusty car trailer, donnichols' worn shed,
+  ittoKubashi7's rusted pipes, step's gas bottles) and three in `source_assets/polyhaven/` (CC0:
+  Barrel 01, Barrel 03, Barrel Stove). Next: convert them, dress the airfield, the hangar office,
+  the depot and the viewpoint, credit and test them.
+
+**Continued 2026-12-19: the two small fixes, and the author's notes.**
+
+- **The windsock** (the author: "alright fix them first"): moved to 85 m south of the runway's
+  centreline, outside the PC-12's object-free area (500 ft wide; AC 150/5300-13B Chg 1, Tables 6-1
+  and G-3; AC 150/5340-30J 6.6.3.1; both circulars downloaded and read, cited in `airfield.gd`);
+  `test_made_props` P8 (`cc34c63e`, `6893f50a`).
+- **The container yard's keypad** keys nothing: its keying, unreachable since C73, and its beep
+  taken out; the pedestal, the stop line and the gate's free-exit loop kept; `test_container_yard`
+  C3, `test_more_sounds` M5 (`6c91904d`, `91514599`).
+- **Checked:** the full suite (`SCRATCH=<scratch>/suite_clones_fixes LOG_DIR=logs/a10/fixes/suite
+  scripts/run-all-tests.sh --workers 3`): "ALL CHECKS: 0 not as they should be", 182 logs, 3,233
+  of 3,233 checks; the playthrough reached the title screen (`logs/a10/fixes/playthrough/`).
+- **The author's notes** are in TEST-REPORT ("Author's checks and observations"), as written, less
+  the two limitations fixed today. The check rows record "i played and its done"; the exported
+  build's play waits for the final export. SUBMISSION's known limitations: the two fixed gaps are
+  gone, and the author's line on no external playtest is added.
+- **Left as found (deferred):** the yard's swap, bay and dark-van door code, and
+  `test_container_yard`'s swap and reload checks (not run), unused since C73 as the keypad was;
+  `tools/captures/film_mission_two.gd` follows the pre-C73 Mission 2 and no longer runs as written.
+  For later runs: `scripts/run-all-tests.sh` stops if `../blackridge-test-clones` is left from an
+  earlier run, so pass `SCRATCH`.
+- **Next:** Lily's rigged walk (Mixamo, on the author's login; her body for upload is
+  `source_assets/mixamo/lily/lily_for_mixamo.fbx`), then the airfield, the hangar office, the depot
+  and the viewpoint dressed (the author: "make it more lively"), then the frame rate, the export
+  and the films.
+
+**Continued 2026-12-19: the author's writing is in.**
+
+- `FRICTIONAL.md`: the author's reflection, "What I learned from iterative supervision", pasted
+  verbatim (`4671c1dd`).
+- `SOURCES.md`: the author's labor-separation disclosure and the five capacities, with the fixes the
+  author approved (`21be1f55`).
+- `SUBMISSION.md`: Assignment 10's form (Assignment 9's stays at tag `a9`), with the author's own
+  "Summary of my work" pasted verbatim, as the author wants it. The author says its claims are true,
+  including listening to the sounds and reviewing the guards in play ("they are true, i did all
+  those and you dont know"). TEST-REPORT's HUMAN CHECK rows wait for the author's notes.
+- **Still to fill in `SUBMISSION.md`:** the films' revision, links and SHA-256s; the exported
+  build's play note; the author's own known limitations. The tag's SHA goes in the Canvas note.
+- **Next:** the two small fixes and Lily's rigged walk; then the export, the author's play of it,
+  the films, the pull request and the tag `a10`.
+
+**Continued 2026-12-19: FRICTIONAL.md's record of iterations, and Lily's walk.**
+
+- **FRICTIONAL.md** (the author: "i also feel like you havent been updating fractional.md with our
+  decisions. so maybe you should write fractional.md like we had lot of iterations and kept
+  iterating it based on looks. take my approval first"; on the draft: "its fine keep it out"): a
+  section, "Iterations on how it looks, sounds and feels", recorded by Claude Code from the record,
+  facts only, retrospective. It holds 287 rounds from 2026-10-30 to 2026-12-19 in six dated
+  entries, by subject. Four read-only searches gathered them from the prompt log, the decisions,
+  HANDOFF and the commit messages. Every quote (178) was checked word for word against the
+  committed record, and every commit cited (121) exists. The rounds kept only in the local stash
+  of 2026-12-08 (Lily's walk, #475 to #482) are left out at the author's word. The course audit
+  after it: no findings.
+- **Lily's walk** (the author: "i want to do rig animation for lily walk at the end before video
+  because i am not satisfied with lily walk animation"): a rigged walk animation for Lily, made at
+  the end, before the films, with the two small fixes (the windsock's site, the yard's keypad).
+  After them: the full suite, the playthrough, the export made again with its SHA-256 and the
+  records that name it, the author's play of the exported build, then the films.
+
+**Continued 2026-12-19: the sound effects credited to the author, and FRICTIONAL.md.**
+
+- **The credits** (the author: "make sure the sound effects are credited to me"): the game's
+  credits screen (SOUND, `front_menu.gd`) now says Narasimha Reddy Valam generated the 97 sound
+  effects with ElevenLabs, and no longer says every other sound was made in code, untrue since
+  C85. `test_menus` pins both (red first, 19/20, `logs/a10/credits/red/`; then 20/20, and
+  `test_mouse_menus` 5/5, `logs/a10/credits/green/`). `game/features/audio/ATTRIBUTION.md` (new)
+  credits them beside the files; README, SOURCES, GDD (A15.1, A15.5), `docs/AUDIO.md` and ASSETS
+  use the same wording: the author generated them on their own paid plan and credits, Claude Code
+  wrote the prompts and the script.
+- **Full suite after it:** `LOG_DIR=logs/a10/credits/suite scripts/run-all-tests.sh --workers 3`:
+  "ALL CHECKS: 0 not as they should be"; 3,231 of 3,231 checks; every tools and teaching check as
+  it should be.
+- **The export is now behind the game** (the credits text changed): it is made again, with its
+  SHA-256 and the records that name it, after the two small fixes, before the films.
+- **FRICTIONAL.md:** the author's final-project entries and the five capacities (`e5207541`), then
+  the fixes the author approved (`ec07df21`). The course's audit: every row filled, 6 entries
+  marked retrospective, no findings; all 60 cited commits exist.
+- **Waiting on the author:** the FRICTIONAL section of look-driven iterations (proposed, not yet
+  approved); SOURCES' labor-separation disclosure; SUBMISSION's summary (`SUBMISSION.md` holds
+  Assignment 10's form, uncommitted); the frame-rate run; the play checks.
+
+**Continued 2026-12-19: the author's answers, and the writing opened for the author.**
+
+- **The generated sounds' licence is settled.** The author: "i used elevan labs paid plan".
+  `ASSETS.md` section 1 now says so and cites ElevenLabs' help centre (paid plans include a
+  commercial licence; sound effects made on one need no credit). `SOURCES.md` (its ElevenLabs row
+  now counts 97 sounds; the author's decisions run to C85), `GDD.md` (A15.4 and section 18; S16.5
+  now reads 178 of 178) and `docs/AUDIO.md` match.
+- **The two small gaps are fixed as the last step before the films** (the author: "fix them. do
+  this as last step before film"): the windsock, which may stand inside a real runway's
+  object-free area, and the container yard's keypad, which no mission uses. Until then they stay in
+  `SUBMISSION.md`'s known limitations. After the fix: the full suite, the playthrough, a new
+  export and its SHA-256, and every record that names the old one.
+- **The writing comes first** (the author: "lets finish the documentation first"):
+  `FRICTIONAL.md`, `SOURCES.md`'s labor-separation disclosure and `SUBMISSION.md`'s summary, in
+  the author's words. `SUBMISSION.md` now holds Assignment 10's form with the facts filled in
+  (Assignment 9's stays at tag `a9`); it is committed once the author has written their part. The
+  skeleton for `FRICTIONAL.md` is `FRICTIONAL.final-project-skeleton.md` in the session's scratch
+  folder.
+- **Checked:** `python3 -I tools/tests/check_first_drive_art.py` 0 failures; `check_names.py` 2,792
+  files, 0 failures; `check_sound_loops.py` 0 failures; `check_assets.py` 1,066 assets, 0 failures.
+  No game file changed, so the suite was not rerun.
+- **Still open:** the frame rate on power and on battery (a windowed run, with the author's OK);
+  the author's play checks; the films; the pull request; the tag, `a10` (the author, 2026-12-18
+  night: "no then just let it be a10").
+
+**Continued 2026-12-18, night: the rehearsal clean clone, at the author's word ("okay start the
+rehearsal clone now").**
+
+- `develop` as pushed (`290145a`), cloned from GitHub with a sparse checkout of `game/`, `scripts/`,
+  `tools/` and `teach/` (the script: `rehearsal.sh` in the session's scratch folder; its steps are
+  in `logs/a10/rehearsal/REHEARSAL.txt`).
+- **Results:** imports exit 0 (game, `teach/solution`, `teach/starter`); `git status --short`
+  empty; the main scene 120 frames, exit 0, no error lines; the full suite inside the clone 178 of
+  178, 3,231 of 3,231 checks, every tools and teaching check as it should be.
+- **The next run may rely on:** what is on GitHub rebuilding by itself. The final clone of `a10`
+  is still to run after the tag.
+
+**Continued 2026-12-18, night: 57 more sound effects (C85), at the author's word ("add another
+50-60 more sound effects. make sure they are nice and professional"; "do till our credits are over,
+how many ever we get do them").**
+
+- **Generated:** all 57, in one run of `python3 -I tools/make_sounds_elevenlabs.py --new`. The
+  credits held. Every prompt and where each sound plays are in `docs/AUDIO.md`. `ASSETS.md` credits
+  the author with generating them, and says the prompts and the script are Claude Code's.
+- **Wired:**
+  - **The gun and the fight:** `handgun.gd` (the M16's shots, casings, impacts, empty click),
+    `rifle_carry.gd` (reload frames 14, 47, 65), `armed_guard.gd` (a body falling),
+    `first_drive.gd` (the takedown).
+  - **The menus and the play screen:** `front_menu.gd` and `driving_hud.gd`. The app cues the
+    checkpoint, the mission complete and every failure.
+  - **The van and the traffic:** `freight_van.gd` gains the signals `gear_changed`,
+    `cabin_light_switched` and `engine_stopped`, which `driving_audio.gd` plays, along with the
+    rear doors. `game/shared/components/road_sound.gd` sits on the oncoming van and the SUVs.
+  - **The places:** placed with `PlaceSound` in `waterfront.gd`, `airfield.gd` (with Maya's code's
+    beeps and the gates' motors), `industrial_loop.gd`, `ghat_dressing.gd`, `town_station.gd`,
+    `transfer_yard.gd`, `warehouse.gd` and `office_block.gd` (with its fire door and coffee
+    machine).
+  - **The cutscenes and the ending:** `window_scene.gd`, `crossing_cleanup.gd` and `epilogue.gd`.
+    The ending's sounds use the Master bus and are freed at the black.
+  - **Stand-ins replaced:** in `container_yard.gd` and `compound.gd`, the gates and the keypad now
+    have their own sounds.
+- **Tests (real results):** `test_more_sounds` 11/11; `check_sound_loops.py` 0 failures; full suite
+  (`LOG_DIR=logs/a10/sounds2/suite scripts/run-all-tests.sh --workers 3`): 178 of 178, 3,231 of
+  3,231 checks, "ALL CHECKS: 0 not as they should be"; playthrough to the title screen (its
+  transcript moved to `logs/a10/sounds2/playthrough/` and the committed one restored).
+- **Export at `3580266`** (`logs/a10/sounds2/export/`): pack 2,326 files, none from tests,
+  experiments or previews; `Blackridge.zip` 835.8 MB, SHA-256
+  `c2e7471465bcf1a9b39344334a4781850bbcf7c6fb23e7062dccfcdc469d3a72`; the exported app 600 frames
+  headless, exit 0, no error lines. Cost scripts (`logs/a10/sounds2/cost/`): a guard's step 0.0074
+  ms, effects unmeasurable, the game 1.46 ms. README, TEST-REPORT, PERFORMANCE and CHANGE-BRIEF
+  carry them.
+- **Unverified:** how any of it sounds (the author listens); the levels in a windowed run.
+- **Watch out:** the new loops loop because their `.import` files set `loop_mode=2`. A new loop
+  needs the same.
+
+**Continued 2026-12-18, night: Assignment 10's CHANGE-BRIEF.md committed, the frame budget rerun,
+GDD.md updated, at the author's word ("the goal is to satisfy all final project requirements").**
+
+- **CHANGE-BRIEF.md** is now Assignment 10's brief: this morning's draft, approved, plus a dated
+  revision for C84 and the re-export. It says plainly that it was gathered near the end, with each
+  part quoting the commit that shows it came first.
+  - CLAUDE.md imports it (`@CHANGE-BRIEF.md`), as the course asks.
+  - References to earlier assignments' briefs in CLAUDE.md, README.md, TEST-REPORT.md, SOURCES.md
+    and PERFORMANCE.md now point at their tags (`git show a5:` ... `a9:CHANGE-BRIEF.md`).
+  - Code comments and older HANDOFF entries that name `CHANGE-BRIEF.md` were left as written: they
+    describe their own time, and the new brief points at `a9` for the guards' rules.
+- **PERFORMANCE.md and TEST-REPORT.md:** both cost scripts rerun on the final build (`ace0af5`,
+  `logs/a10/props/cost/`). A guard's own step takes 0.0073 ms, as at `a9`. The morning's "twice
+  `a9`" reading came from a loaded machine and is withdrawn; its numbers are kept.
+- **GDD.md:** the made props (F4.6, tested) and the C84 row; the tested label points at the final
+  suite.
+- **Waiting for the author:**
+  - the list of 57 new sound effects (proposed in chat, not started);
+  - the play checks, FRICTIONAL.md, the labor-separation note and the submission statements;
+  - the films, the PR and the tag `a10`.
+
+**Continued 2026-12-18, night: CLAUDE.md brought to the current game, at the author's word ("make
+sure claude.md contains to follow best practices rules"; on the quality report, "i want 100/100
+everywhere").**
+
+- **Files changed:** `CLAUDE.md` and `AGENTS.md`.
+  - **CLAUDE.md's new sections:** Best practices, a codebase map, the current commands (the full
+    suite, the playthrough, the tools checks, Blender, export) and the gotchas found on 2026-12-18.
+  - **Updated in CLAUDE.md:** every line reference, re-read from the code. It had pointed at
+    Assignment 9's old line numbers and at `test_ambush.gd`, which no longer exists.
+  - **AGENTS.md:** three stale lines updated: "repository setup only" became the built game,
+    and the M1 became the author's M4.
+  - Every rule kept; none loosened.
+- **Checked:** every path CLAUDE.md cites exists (48 checked); its line references match the
+  code. No game code changed, so no suite was rerun.
+- **The next run may rely on:** CLAUDE.md's commands as written.
+
+**Continued 2026-12-18, later in the evening: props and clips made for the game (C84), at the
+author's word: "i feel like we just add few more animations, props ourselves in the game. like
+small animations, props, lets do ourselves few things and add them so that it will look we did
+alot". Of four offered the author picked all four, then "okay proceed"; told the harbour mouth's
+lights stood swapped, "yes go ahead".**
+
+- **Design and plan:** `docs/superpowers/specs/2026-12-18-made-props-design.md` and
+  `docs/superpowers/plans/2026-12-18-made-props.md` (both corrected where the research and the
+  review showed them wrong).
+- **Claude Code's calls in building it:** the windsock rebuilt to the FAA's figures before its
+  first commit (the framed three-eighths never keyed; the bearing 4.88 m, not the plan's 5.5); the
+  buoy's light 8 ft up from the USCG's table (the plan's 3.35 m misread "5x11", which is diameter by
+  length); the cone's base 13.875 in and opening 1.25 in from JBC's drawing; the buoy's tower,
+  panels, reflector and lantern details, the colours, the floodlights' height and the spot's range
+  and angle chosen against the stills; the loop test compares the wrap to the clip's largest step
+  (loop wrap makes the plan's check always pass); P6 samples the flash forward, as play runs.
+- **What was built, each test first:**
+  - `ASSETS.md` section 12: the 60 scripts that build meshes at run time, each with what it
+    builds; `tools/tests/check_assets.py` checks each listed script constructs a mesh.
+  - The airfield's windsock (`game/features/environments/harbour_flats/art/windsock/`): an FAA
+    L-807 size 2 wind cone after AC 150/5345-27F (12 ft sock, 36 in throat, its first
+    three-eighths in a frame of three rings, the bearing 16 ft up, floodlights, a red light on
+    top), with its clip `game/animations/windsock_fly.tres` (6 s loop: the frame swings with the
+    gusts, the free sock flutters to its tail). `airfield.gd` places it where the code-built one
+    stood, keeps `windsock`, adds a spot on the sock and a collider on the mast.
+  - The channel buoy (`art/channel_buoy/`): a USCG 5x11 lighted buoy, green "3", its light 8 ft
+    up, with `game/animations/channel_buoy_ride.tres` (8 s loop: heave, roll, swing; the lens lit
+    0.4 s in every 4 s, emission only). `harbour_flats.gd` sets it at (1045, -2.6, 250), inside
+    the mouth on its green side.
+  - Eight traffic cones (`art/traffic_cone/`): MUTCD 28 in with the two white bands, on JBC's
+    base, on three sides of the harbour crane's working area (`waterfront.gd`'s `_cordon`), the
+    side behind the base left open for Mission 3's cover.
+  - `tools/art/build_harbour_props.py` (Blender, cites its sources), `make_harbour_clips.py`,
+    `render_prop_still.py`; `game/tests/test_made_props.gd` (P1-P7) added to `scripts/tests.txt`.
+- **Found and fixed on the way:** the harbour mouth's pile beacons stood swapped (red on a
+  returning ship's left); swapped to red right returning (P5 failed first). The first full suite
+  (`logs/a10/props/suite`, at `69b2c1f`) failed `test_place_machines` K4 (198 lights of 197): the
+  buoy's lamp was dropped, its flash emission only, as the rotating beacon's (`ba70557`). The
+  branch review (a fresh reviewer, read-only) found a cone 0.85 m from Mission 3's cover
+  (`ambush.gd`'s `COVER_AT`): the cordon was opened on that side and P7 now reads the cover, the
+  men's walks and the SUVs' swing from `ambush.gd` (`f3656fd`).
+- **Tests (real results):** `test_made_props` 7/7; `test_airfield` 5/5; `test_harbour_flats` 8/8;
+  `test_place_machines` 5/5. **Full suite at `f3656fd`** (`LOG_DIR=logs/a10/props/suite_final
+  scripts/run-all-tests.sh --workers 3`): 177 of 177 suites exit 0, 3,220 of 3,220 checks, no
+  `SCRIPT ERROR`, `SHADER ERROR` or `Failed loading resource`; art 0 failures, names 2,674 files 0
+  failures, sound loops 0, assets 1,009 assets 0 failures; every teaching check as it should be;
+  "ALL CHECKS: 0 not as they should be". **Playthrough** (`LOG_DIR=logs/a10/props/playthrough
+  scripts/run-test.sh playthrough.gd 60 2400`): exit 0, "reached the title screen", the bot
+  placed behind the crane's base at the cover beat; its one ERROR line ("material is null")
+  appears in earlier runs too.
+- **Export at `f3656fd`** (`logs/a10/props/export/`): pack 2,210 files, none from tests,
+  experiments or previews; `Blackridge.zip` 832.9 MB, SHA-256
+  `f45d2871d1e174f763fc10988ac4c9ae427d4ab52f3c4b967d1f8698bbbe90d0`; the exported app ran 600
+  frames headless, exit 0, no error lines. README and TEST-REPORT carry the new counts and checksum.
+- **The next run may rely on:** `test_made_props` failing if a prop's model, size, clip, loop or
+  place changes, or if a cone comes within 2.5 m of the cover; `make_harbour_clips.py` and
+  `build_harbour_props.py` regenerating the clips and models exactly (rerun Godot's import after a
+  model changes); `check_assets.py` counting 23 made models and 5 made clip libraries.
+- **Watch out:** `playthrough.gd` writes its transcript to `logs/a10/playthrough/playthrough.md`
+  whatever `LOG_DIR` says, overwriting the committed one; this run's copy was moved to
+  `logs/a10/props/playthrough/` and the committed file restored.
+- **Unverified:** the author's look at the stills (`logs/a10/props/windsock.png`,
+  `windsock_sock.png`, `channel_buoy.png`, `traffic_cone.png`); the props in a windowed run (none
+  was made); the windsock's site, which predates this work, may stand inside the runway's
+  object-free area. Deferred from the review: no test pins the mast's collider or the buoy having
+  none; the sock's joints may open about 7 mm at peak flutter (a 0.04 m overlap would close it);
+  `WINDSOCK_TOP` in `airfield.gd` repeats the model's bearing height. Commits on `develop`, not
+  pushed.
+
+**Continued 2026-12-18, evening: ASSETS.md, at the author's word: "my professor told we should add
+a file which differentiates everything we did vs assets we downloaded online / when i say assets i
+mean audio,animations,props etc etc".**
+
+- **Files changed:** `ASSETS.md` (new, at the root), `tools/tests/check_assets.py` (new),
+  `scripts/run-all-tests.sh` (runs the new check), `README.md` and `SOURCES.md` (link it),
+  `game/features/characters/ATTRIBUTION.md` and `game/features/missions/last_run/art/ATTRIBUTION.md`
+  (two missing credits); commits `9105815`, `b4b8135`, `9016d96` on `develop`, not pushed.
+- **What ASSETS.md says:** 1,004 asset files in `game/`: 166 made for the game, 40 generated
+  (ElevenLabs), 490 downloaded and changed (every character and its motion-captured clips, the
+  van, the other vehicles, the weapons, the Sketchfab props, a few derived textures, one shader's
+  adapted functions), 308 downloaded as-is (Poly Haven's models, textures and skies, the font,
+  one trial shader). No sound was downloaded.
+- **Found while writing it:** the booth guard (Rocketbox Security_Female_01) and the ending's
+  afternoon sky (Poly Haven) had no entry in their `ATTRIBUTION.md` (now added; the game's
+  credits already named both); the first built van and the Honda e cockpit are still in the
+  repository but not drawn (`test_cockpit` checks it; ASSETS.md says so); the Rain Puddles V3
+  shader in `game/experiments/` is a download (MIT), outside the export; `docs/AUDIO.md` does
+  not describe the `intercept/`, `life/` and `last_run/` sounds (ASSETS.md does; AUDIO.md
+  unchanged).
+- **Tests (real results):** `python3 -I tools/tests/check_assets.py`: seen failing on a removed
+  row, a misspelt path, a contradicted origin and a zeroed summary, then `ASSETS RESULT: 1004
+  assets checked, 0 failures`; the other tools checks after the change: art 0 failures, names
+  2,664 files 0 failures, sound loops 0 failures (`logs/a10/assets/`). No game code changed, so
+  the suites were not rerun.
+- **The next run may rely on:** `check_assets.py` failing whenever an asset is added to `game/`
+  without a row in ASSETS.md; its summary counts are checked, so a new asset also means updating
+  the summary table.
+- **Unverified:** the authors named for the afternoon sky come from Poly Haven's API, not its
+  page; whether each Sketchfab model's page still shows the same licence today was not rechecked.
+
+**Continued 2026-12-18, morning to afternoon: the final project's submission work (Assignment 10),
+at the author's word: "make sure everything is fixed and make sure i get full marks", with the
+brief pasted in full.**
+
+- **The course's audit tool:** cloned from github.com/nikbearbrown/frictional to
+  `~/Desktop/frictional` (outside this repository), identical to its `origin/main` (`ad1df6f`). It is
+  a static audit: it reads the folder, never runs it, and reports next steps. Run on this
+  repository it first flagged the README's missing headings, no licence, and four FRICTIONAL.md
+  rows; now only the FRICTIONAL.md rows remain, and those are the author's to write. Its scan
+  stops at 30,000 files (this repository tracks about 35,000, mostly `logs/`), and it reads the
+  last 250 commits only.
+- **The author's decisions (2026-12-18):** a copyright licence, all rights reserved; the final
+  CHANGE-BRIEF.md drafted for review, not committed; FRICTIONAL.md organised by Claude Code and
+  written by the author; `develop` pushed.
+- **What changed:**
+  - **GitHub's `develop` had the author's README commit of Dec 14** (`4d86b3f`, from the other
+    account): merged, not overwritten (`e0528c1`), and pushed.
+  - **The guards' audit** (the final project's own audit, `game/tests/audit_guard_search.gd`): in
+    Mission 2 the patrol guards walked through the warehouse when they searched (634 ticks inside
+    it in 5 searches). Rule R8 revised: a guard walks only as far as his body can go
+    (`_reachable`, a capsule swept with `cast_motion`); `test_guard_search_clearance` RED 2/3,
+    then 3/3; the audit then finds 0 ticks inside anything; Assignment 9's guard tests unchanged
+    and passing (`604f100`, `d522923`).
+  - **The HUD's weapon card** drew a pistol while Ethan carries the M16 (C68): it draws the rifle
+    (`8c31261`, `cb45726`).
+  - **`scripts/run-all-tests.sh`** and `scripts/tests.txt`: every documented check in one command,
+    the teaching checks included (`04ac2d7`).
+  - **LICENSE, GDD.md** (the October GDD's twenty sections, every feature with a status and its
+    evidence), **the README's front page** (every section the brief lists), **PERFORMANCE.md**
+    (the frame budget against `a6` and `a9`), **SOURCES.md** (the final project's tools and
+    contributions), **TEST-REPORT.md** (the final project's evidence table, the inspect-and-revise
+    cycles, the pitch ledger).
+  - **The export:** the pack listing and the release export with the installed templates
+    (`Blackridge.zip`, 832.8 MB, SHA-256 `fb558c4f…f85a`, git-ignored in `builds/`); the exported
+    app run headless.
+  - **The ElevenLabs MP3 originals left Git** (the brief keeps MP3 files out of GitHub); they stay
+    on the author's disk, git-ignored (`0bf96fc`).
+  - **Two `.uid` files** the clean clone's import created, committed (`7e27dac`).
+- **Tests (real results):**
+  - the guards: `test_guard_search_clearance` 3/3 (from 2/3), `test_ai_stealth` 9/9,
+    `test_ai_meter` 8/8, `test_ai_structure` 6/6, `test_escape` 12/12, `test_escape_route` 1/1,
+    `test_ai_combat` 5/5, `test_takedown` 4/4 (`logs/a10/audit/green`);
+  - `test_hud_polish` 3/3 (from 2/3, `logs/a10/hud_rifle/`);
+  - the export: pack 2,200 files, none of them tests; release exit 0 with the templates; the
+    exported app's headless run exit 0, 600 frames, no script errors (`logs/a10/export/`);
+  - the cost scripts: within budget, the guards twice `a9`'s cost (`logs/a10/cost/`);
+  - the clean clone (a sparse clone of `04ac2d7` from Git, imported from nothing): 176 of 176
+    suites, 3,213 of 3,213 checks, the tools checks passing, each teaching check passing on the
+    solution and failing on the starter on assertions only; two `.uid` files found and committed
+    (`logs/a10/clean_clone/`, TEST-REPORT.md);
+  - the course's audit after the work: only FRICTIONAL.md's rows remain.
+- **For the author, before Dec 20 11:59 PM:**
+  - **Review and approve the final CHANGE-BRIEF.md**, drafted at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/CHANGE-BRIEF.draft.md`;
+    once approved it replaces CHANGE-BRIEF.md and CLAUDE.md's "Current change" follows.
+  - **Write FRICTIONAL.md's final entries and the five capacities**, from the skeleton at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/FRICTIONAL.final-project-skeleton.md`,
+    and SOURCES.md's labor-separation disclosure.
+  - **The human checks:** play against the guards (stand at the edge of sight, hide, reappear while
+    he searches); quit, relaunch and Continue; menus by keyboard; play the exported build; one full
+    session from launch to the end.
+  - **The two films** (godot-walkthrough, godot-gdd) with the Brutalist workflows, then their
+    links, filenames and SHA-256 in the README and SUBMISSION.md (draft at
+    `/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/SUBMISSION.draft.md`).
+  - **Then:** a pull request `develop` → `main` for the author to approve, the tag `a10`, a clean
+    clone of `a10`, the source ZIP and Canvas.
+- **Unverified:**
+  - the GPU's frame time, windowed, on power and battery (the pitch's "measured on power and
+    battery");
+  - the exported app on another Mac (not notarized);
+  - how the sounds, the house and the HUD look and sound in play;
+  - a full (not sparse) clone of `a10`, which needs about 15 GB free.
+- **What the next run may rely on:**
+  - every suite green, from this tree and from a clean clone;
+  - `scripts/run-all-tests.sh --workers 3` runs every documented check, with its SUMMARY.txt;
+  - the course's audit: `~/Desktop/frictional/frictional audit <repo> --out <new folder>`.
+
+**Continued 2026-12-18, night: the ElevenLabs sounds (C80, "ElevenLabs, as you planned"; the
+author created the key that night).**
+
+- **What a player hears now:** the van, its doors, the starter, the handbrake, the phone, the
+  breathing and the footsteps are real recorded-style sounds generated with ElevenLabs. They
+  replace the synthesized placeholders, under the names the game already plays. That is 40 sounds:
+  the van's 19, the three new events, and three takes of each of the six footsteps.
+  - Each original is kept in `source_assets/audio/elevenlabs/` (1.5 MB).
+  - The music and the body's impact were not in the list and are unchanged.
+- **Fixed on the way:**
+  - **The horn** came back from ElevenLabs as two honks with silence between, so a held horn would
+    have pulsed. It was asked for again, once, with a firmer prompt, and is now one unbroken tone.
+  - **The steady loops** sagged where they wrap: the wind by 22 dB and the skid by 36 dB, because
+    the clip's own fade-out was crossfaded into its fade-in. The engine's firing pulse also
+    cancelled itself in the join. `tools/make_sounds_elevenlabs.py` now finishes each steady loop
+    in four steps: levelled, cut from the clip's steady middle, its end set in step with its head,
+    and an equal-power cross-fade.
+  - **Re-running is safe:** the tool asks for no sound twice (`--again` asks again).
+  - **The footsteps' second and third takes** are numbered (`step_wet_2.wav`), as game audio
+    numbers its variations. The name check allows a take's number only beside its first take.
+- **Built** (on `develop`, nothing pushed): the loop check 56885e7, the take rule 67c6768, the
+  sounds 374b3ee and their logs 11c990c.
+- **Tests (real results):**
+  - `tools/tests/check_sound_loops.py` now covers the game's nine loops: no jump at the wrap, no sag
+    or hole at the join, and the steady ones hold their level all the way round. Results: RED 7
+    failures on the first finish and on the first horn, then 0
+    (`logs/a10/sounds/red_loops`, `red_horn`, `green_horn`).
+  - `test_sound_states`: 7/7.
+  - Full suite with the new sounds: 177 of 177 exit 0, that is 175 Godot tests with no script or
+    shader errors, the art check and the name check (`logs/a10/sounds/suites`).
+  - Menus after the credits change: `test_menus` 20/20 and `test_mouse_menus` 5/5
+    (`logs/a10/sounds/menus`).
+- **For the author:**
+  - **Listen:** a generated sound isn't final until you say so (`docs/AUDIO.md`). The likeliest to
+    want another try are the horn, the phone ring and the breathing.
+  - **Licence:** commercial use depends on your ElevenLabs plan. Its terms give the free plan no
+    commercial licence and ask it to credit ElevenLabs; the credits now do.
+  - **The key** has Sound Effects access only (no User read), so Claude Code can't see your
+    remaining credits. Each sound's prompt and length are in `docs/AUDIO.md`.
+- **Unverified:** how the sounds sound. Only levels, lengths, seams and the game's wiring were
+  measured; nothing was heard.
+
+**Continued 2026-12-17, evening, to 12-18, night (building under C77 and the author's asks
+C80-C83): Rework Plan G finished and reviewed, Plan H (the play screen polished), the unused house
+and clerk deleted, the naming pass and the top level tidied.** The plan:
+`docs/superpowers/plans/2026-12-17-rework-g-finish.md` (its ledger, with every ruling and the final
+review's lines:
+`.superpowers/sdd/2026-12-17-rework-g-finish/progress.md`). Plan H and the naming pass followed the
+author's asks that night directly; their steps are in the commits below.
+
+- **The author's deadline (2026-12-17, night):** everything finished by **December 18 evening
+  EST**; the video on the nights of the 18th and 19th; submission **December 20, 11:59 PM**.
+  The professor will test the game with AI agents and gave a tool to validate the project (its
+  location not given yet), and will check how the files are structured and named.
+- **The naming pass. The author asked:** "professor told he will check the way we structure our
+  files and name our files. everything should be professional and best practices. for example it
+  cant be animation 1, animation 2 etc. it should be run_animation, walk_animation etc".
+  - **The rule** (`docs/DEVELOPMENT.md`, Naming): every file under `game/` is lowercase snake_case
+    and says what it holds; no vendor IDs, default names or bare numbers; a model's textures are
+    `<model>_<surface>_<channel>`; clips are PascalCase verb phrases.
+  - **The check:** `python3 tools/tests/check_names.py` reads every file under `game/` and every
+    image and clip inside its models. At 0546c1f it found 1,398 failures
+    (`logs/a10/naming/red/check_names.log`).
+  - **The textures inside the downloaded models:** 371, in 67 models, were named by their vendors
+    (`suburban_Material__12163_baseColor.png`, `ethan_Ch33_1001_Diffuse.webp`,
+    `patrol_guard_Material_2.webp`). Each is now named for the surface it covers and the channel it
+    holds (`suburban_grille_mesh_base_color.png`, `ethan_body_base_color.webp`,
+    `patrol_guard_uniform_base_color.webp`), the unclear ones named after looking at them, the
+    hemlock's look-alike variants by their measured colour. `tools/art/name_model_images.py` renames
+    the image inside each `.glb` (only its JSON chunk changes: geometry, clips and image bytes
+    proved identical) and moves the extracted file with `git mv`, so all 371 kept their import
+    settings and uids (compared one by one). Its table, `tools/art/model_image_names.json`, keeps
+    every source name beside the new one.
+  - **The Poly Haven assets:** the 17 with catalog numbers took plain names (`barrel_03` is
+    `steel_drum`, `fern_02` `fern`, `concrete_floor_worn_001` `worn_concrete_floor`,
+    `security_camera_01` `security_camera`), and the aircon unit's texture sets, the wine labels and
+    the home's gravel concrete followed. `tools/assets/name_polyhaven_assets.py` moved them and
+    pointed the `.gltf` files and 15 scripts at the new names. The catalog IDs stay in the fetch
+    lists and in each `POLYHAVEN.md`, which now has a table of the local names. The gravel concrete
+    gained its own `POLYHAVEN.md`.
+  - **The deer's clips** were the pack's (`Stand_Idle_02`, `Stand_Eating_01`,
+    `Trans_Stand_to_Sprint`, `Trans_TurnL`). They are now `Idle`, `Graze`, `Breathe`,
+    `SprintStart`, `TurnLeft` and `TurnRight`, in the model, `deer.gd`, `convert_deer.py` and the
+    credits.
+  - **The HUD's font** is `barlow_condensed_semibold.ttf`.
+  - **Ethan's two quick strafes** (Assignment 7's clips, renamed at the author's word,
+    2026-12-18): `RifleStrafe` and `RifleStrafe2` are `RifleQuickStrafeRight` and
+    `RifleQuickStrafeLeft`, measured by how his planted feet slide (right at 2.9 m/s, left at
+    1.8 m/s). Neither plays in the game; their loop modes in `ethan.glb.import` were kept.
+- **What a player gets from the night's earlier work** (Plan G's finish and Plan H):
+  - **The ending's home:**
+    - the house built for the game (`tools/art/build_family_house.py`), dressed by three shaders
+      written for it (painted wood, shingles, windows with a dim room, curtains, blinds and
+      screens);
+    - the neighbours in their own paint;
+    - the walk leads to the porch steps.
+  - **The drive Lily was promised:**
+    - oncoming traffic (sedans, box trucks, white vans, semis), only once out on the open road,
+      easing round parked cars, braking for the van, never into it;
+    - farms with a barn and silo built for the game, crop fields, signs and hazy ridges;
+    - the van kept to the road; S at a standstill backs it up, so the player can always get
+      round;
+    - the engine and the music loop, and the music fades at the empty driveway;
+    - the letterbox away while driving; Esc shows the pause menu over it.
+  - **The sound's wiring:**
+    - the outside rain muffled in the cab, opening with the door or a window and on foot;
+    - the roof drums inside, and outside the rain drums on the van's roof;
+    - on foot the engine comes from the van and fades with distance;
+    - the door's latch and clunk, the starter, the handbrake's ratchet;
+    - footsteps on what he walks on: even, softer crouched, never doubled.
+    - The sounds are ffmpeg placeholders; the ElevenLabs generator is ready.
+  - **The play screen (C83):**
+    - no lists of keys on the screen: instructions are short sentences in a dark rounded help box
+      at the upper left, with key caps, once in a new game when they first matter (B's view,
+      Esc's menu, the high beams, the wipers, crouching, the pistol);
+    - prompts for what can be done just now (E, T, R when stuck) at the bottom centre;
+    - while someone talks, the subtitle takes the objective's place;
+    - the pistol's card (its shape and rounds) at the upper right, health in green along the
+      map's foot, the escape's meters above the map;
+    - the speed as a large number with the gear in a key cap;
+    - **a GPS route on the map:** a narrow orange line along the roads (the author: "orange ... as
+      wider as the icon ... smooth ... shouldnt be wider than the road on the map"), its length in
+      the map's corner and beside the objective;
+    - **every menu works by mouse:** BACK buttons on Settings and Credits, the wheel scrolls the
+      credits.
+  - **The picks:**
+    - the controls list (B, crouch, aim, fire, reload);
+    - a gravel pull-off at the shelter's first place;
+    - Pilot_Male_01 kept;
+    - the people at work credited.
+- **The top level** (the author, 2026-12-18: "Tidy now, history in tags", then the corrected
+  list):
+  - `docs/ROADMAP.md` lists what the course wants at the top level, so these stay: the course's
+    documents (CHANGE-BRIEF, FRICTIONAL, HANDOFF, PERFORMANCE, SOURCES, SUBMISSION, TEST-REPORT);
+    `logs/`, `captures/` and `evidence/`, which those documents cite (HANDOFF cites `logs/` 330
+    times); and `youtube/`, the film workflow.
+  - `ROADMAP.md`, `fractional.md` (now `docs/DEVELOPMENT_LOG.md`, the roadmap's own §5.1
+    plan), `TUNING.md` and `LANGUAGE-NOTES.md` (now `docs/LANGUAGE_NOTES.md`) moved into `docs/`
+    unchanged, with every link updated. No relative link in the repository's documents is broken.
+  - `pitch/` and `prompts/` left `develop`; tags `a8` and `a5` keep them.
+  - The README's folder map shows the real layout. The top level went from 27 entries to 21.
+  - Left as written on purpose: HANDOFF's dated entries, `docs/AUTHOR_PROMPTS_AND_DECISIONS.md`,
+    the tests' comments that name `TUNING.md`, and CHANGE-BRIEF §3 and §6.
+- **Deleted at the author's word:**
+  - the unused house (strielecki's `family_house.glb` and its six textures) and the clerk avatar
+    (0546c1f);
+  - the crane's orphaned `harbour_crane_Crane_Spreader_4K_emissive.webp` and the empty
+    `game/app/.gitkeep` (064125b).
+- **Built** (on `develop`; nothing pushed):
+  - Plan G's last task and final review: 5dd994a, 03dcbf2 and dd1f01b.
+  - Plan H, the play screen:
+    - C83 recorded: a1be774;
+    - step 1, the instructions: 7db88ff and b0ae3e0;
+    - step 2, the GPS route: 8ae9c53 and 66290b7;
+    - step 3, clickable menus: 498f63a and 997bbb6.
+  - The house and clerk: b20ea03 and 0546c1f.
+  - The naming pass:
+    - the check: 1881794;
+    - tests following the renames: 749b02e, 0831df3 and 6fd7988;
+    - the models' textures: 49f820a;
+    - Poly Haven and the font: 9c04055;
+    - the deer: c4dd969;
+    - Ethan: 0815200;
+    - the leftovers: 064125b;
+    - `docs/DEVELOPMENT.md`: 2f3b9d1;
+    - three tests' `.uid` files: 5091991;
+    - the case-only renames, which macOS's case-blind file system had kept out of Git: ca84874.
+  - The top level: 24d7f6e.
+- **Tests (real results):**
+  - **Full suite before the naming pass**, at 997bbb6: 176 of 176 exit 0
+    (`logs/a10/polish/suites`). The playthrough reached the title.
+  - **Full suite on the renamed tree** (clones of the working tree on 0546c1f, taken before the
+    rifle rename and the leftovers): 175 Godot tests, the art check and the name check, 177 of 177
+    exit 0, no script or shader errors (`logs/a10/naming/suites`). The playthrough reached the
+    title screen (`logs/a10/naming/playthrough`).
+  - **Final full suite at 24d7f6e** (the later commits change only `logs/` and `HANDOFF.md`): 177
+    of 177 exit 0. That is 175 Godot tests with no script or shader errors, the art check at 0
+    failures, and the name check at 0 failures over 2,636 files (`logs/a10/naming/final`).
+  - **The clean-clone check** (`docs/ROADMAP.md` §4: "a clean clone ... imports and passes every
+    check"): `game/`, `tools/` and `scripts/` exported from 57df14d with `git archive` (tracked
+    files only, no Godot cache), imported by Godot from nothing (exit 0), then every suite run from
+    that copy: 177 of 177 exit 0, no script or shader errors (`logs/a10/naming/clean`).
+  - **RED, then GREEN:**
+    - `check_names` 1,398 failures at 0546c1f, then 0 failures over 2,632 files;
+    - `test_deer` 5/6, then 6/6;
+    - `check_first_drive_art` 1 failure, then 0.
+    - Logs: `logs/a10/naming/red*` and `green*`.
+  - **Proved, not assumed:**
+    - every renamed model differs only in its image (and, for the deer and Ethan, clip) names, with
+      geometry and image bytes identical;
+    - all 371 moved textures kept their import settings and uids after Godot's import.
+- **For the author:**
+  - **The final project's `SUBMISSION.md`** is still Assignment 9's text. Your roadmap says the
+    final project's `SUBMISSION.md` and `TEST-REPORT.md` start fresh at the root. The submission
+    text is yours to write; Claude Code can draft the test report's final section if you say so.
+  - **The professor's validation tool:** tell Claude Code where it is, and whether the game runs
+    from the project or an exported app, so it can be run before the 18th evening.
+  - **ElevenLabs:** put the key in `~/.elevenlabs_key`
+    (`! pbpaste > ~/.elevenlabs_key && chmod 600 ~/.elevenlabs_key`).
+    - Then `python3 tools/make_sounds_elevenlabs.py` generates 40 sounds; every prompt is in
+      `docs/AUDIO.md`.
+    - Then import, run `test_sound_states`, and listen.
+  - **Looks:**
+    - the house, the drive's farms and traffic, and the HUD (help box, weapon card, route) in play;
+    - the pull-off (unseen, because the crossing is dark).
+  - **Kept as built** (say if they should change):
+    - Ethan's `RifleIdleA` and `RifleIdleB`, Assignment 7's two alternating rifle idles in
+      `game/animations/ethan_rifle.tres`. They are lettered, not numbered.
+    - `game/experiments/`, Assignment 5's trials, which `test_materials` still reads.
+- **Unverified:**
+  - GPU frame time on the M4 with the drive's traffic, farms and 2.5 km view (no priced run);
+  - the sound mix by ear (the sounds are placeholders);
+  - how the route looks across the harbour flats (outside the baked map image);
+  - the AI agents' own way of playing;
+  - no windowed look since the renames. Only names changed, and the bytes were proved identical;
+  - the converters and the Poly Haven fetcher with the new names were not re-run
+    (`convert_deer.py`, `convert_mixamo.py`, `build_red_alder.py`, a fresh fetch). Both naming
+    tools skip what is already named, and `check_names` would catch a slip.
+- **What the next run may rely on:**
+  - every suite green at 24d7f6e, from the working copy and from a clean export; the playthrough
+    reaching the title;
+  - `python3 tools/tests/check_names.py` at 0 failures; run it after adding any asset;
+  - for a downloaded model, run `python3 tools/art/name_model_images.py` (add its rows to
+    `tools/art/model_image_names.json`); for a Poly Haven fetch, run
+    `python3 tools/assets/name_polyhaven_assets.py`. Then run
+    `Godot --headless --path game --import`;
+  - `tools/tests/show_home.gd`, `show_drive.gd` and `show_hud.gd` for windowed looks (each with
+    `--always-on-top`, or macOS stops redrawing a hidden window).
+
+**Continued 2026-12-17, midday to afternoon (building under C77, and the author's own asks): Plan E
+part 6, Mission 1's hit replayed by the shelter camera (C79), and part 7, the deer on the hill
+road.** The plans: `docs/superpowers/plans/2026-12-17-rework-e6-hit-replay.md` (task 4 is the
+shelter's move) and `docs/superpowers/plans/2026-12-17-rework-e7-the-deer.md`.
+
+- **The replay. The author asked:** "it should be seen from the van first and then ... a cctv camera
+  shot or something like that kind of giving a hint to user someone recorded it", then picked "go
+  with A, the replay".
+  - **What a player gets:**
+    - The hit from the van, as before.
+    - As the van comes to rest, the bus shelter's solar camera replays the last seconds as night
+      CCTV footage, about 4 s:
+      - black and white and grainy, with "CAM 04 HILL RD / BUS SHELTER", a blinking "• REC" and
+        "THU 23:52:0x" (canon's clock: the impact at 23:52:07);
+      - the van coming down the hill road at the camera, lights full on;
+      - the man stepping onto the crossing in its beams;
+      - the impact;
+      - the van coming on and passing beneath the camera. That frame holds a moment and fades.
+    - Then Ethan's shock, then "DRIVE.".
+    - E skips the footage after its first 1.5 s. It plays once, never on continuing from the hit's
+      checkpoint.
+  - **The shelter moved past the crossing.** On seeing the first footage, the author chose "Move
+    the shelter past the crossing". In that footage the camera stood behind the van, whose body hid
+    the impact, and the last 2 s went nearly black.
+    - It now stands 10 m past the crossing, the way the van comes down, so the camera faces the
+      oncoming van.
+    - Its first place stays a clearing, so the forest's trees (and the man's fall and the oncoming
+      van's hiding, which depend on them) are unchanged. The BUS STOP flag moved with it.
+    - The footage now ends as the van reaches the camera (the van stops out of its view).
+    - Mission 2's poster ending stops at the new place.
+  - **Built:**
+    - 9ce3c56 (the tape) and d08e8a9 (the shot), with re-pins c4177fc (`test_shock_pins` PIN4),
+      e6ab952 (`test_shock_state`) and 30613b4 (`test_collision`'s sight after the hit);
+    - C79 a771f1f; logs 85d9f9c;
+    - fix pass 9d3da9d (logs e3dde44);
+    - the window tools 7df1ac8 (`tools/tests/show_replay.gd`, `show_deer.gd`);
+    - the shelter's move: fb7f9c7 (the tests, with the reason) and e7ea4bc (the game and the
+      docs);
+    - the forest's two pins re-pinned for it, 22c4c59 (`test_roadside_trees` T8) and 9f5811b
+      (`test_harbour_flats` H8): its new place leaves out the 2 trees standing on it;
+    - logs aef8eeb;
+    - the move's own final review: fix pass e9a8b35, R4's tolerance eb1b316, logs c036866.
+  - **Tests:** `test_hit_replay` 15/15 (R1-R15); `test_cleanup_glass` 1/1 (new).
+  - **The final review** (a fresh Opus reviewer): one critical, two important and three raised.
+    All were fixed, each seen failing first:
+    - the camera looked along its own roof;
+    - the stamp read the dash clock;
+    - a duplicate "BR 048" label;
+    - the stop lamps lit through the approach;
+    - E skipping the footage at once;
+    - a recording that never ended after Continue.
+  - **The move's own final review** (a fresh Opus reviewer, on 7df1ac8..9f5811b): "with fixes".
+    It found no critical problem, four important ones and four minor ones. The move itself is
+    sound: the forest is untouched outside the new plot, Mission 2 follows the shelter, and the
+    thrown man never touches it at 20-70 km/h. Fixed, each seen failing first:
+    - R14 passed only because 40 km/h landed on the camera's frames. `reaches()` now gives the
+      first camera frame with the van at the camera, and R15 checks it.
+    - R13 measured the man inside the van's box collider. It now checks the camera's last frame
+      before the impact.
+    - The cleanup's through-glass shot was hidden by the shelter's posts or its timetable at some
+      hits. Its eye is now the nearest place behind the glass with a clear view (`_glass_eye()`).
+      `test_cleanup_glass` G1 checks 27 places, 4-36 m past the crossing.
+    - R12's braking check had been dropped on a false premise. It is restored.
+    - The held frame's wheels kept turning. It now holds still.
+    - R4's 1 mm failed at 39 km/h; it is now 1 cm, as the man's bodies.
+    - Wording: C79 had misread C38's "uphill side", which is the side of the road.
+- **The deer.** The author asked: "get a realistic animated one (I'd need to use your Blender) - do
+  it for me".
+  - A white-tailed doe, "Realistic Animated Doe 3D Model" by WildMesh 3D (Sketchfab, CC BY 4.0).
+    - She is credited in the game's credits and in `characters/ATTRIBUTION.md`.
+    - She was converted in Blender by `tools/art/convert_deer.py`: 0.90 m at the withers, 12 of
+      her 55 clips.
+  - In stage 0 she grazes on the right verge at road index 54, on the flat straight 58 m past the
+    deer-crossing sign.
+    - As the van's lights come on her, she walks into its lane, freezes, then bounds left across
+      the road into the trees.
+    - She moves by her clips' own root motion and never touches the van, at a crawl or at top
+      speed (K3-K5).
+    - Once per load; none from stage 1 on.
+  - **Built:** 41ec01f, logs 895945b; fix pass 29eff3c. **Tests:** `test_deer` 6/6.
+  - **The final review:** "not ready as committed". The critical finding: in play she was drawn
+    upside down under the road. That is fixed, with the important finding (the hooves check could
+    never fail) and two raised minors (idle per-frame work; vanishing in plain sight).
+- **Runs at e9a8b35, the fix pass** (exact commands, real results):
+  - `LOG_DIR=logs/a10/replay/fix2/green_final scripts/run-test.sh test_hit_replay.gd 60 700` at
+    eb1b316 → HIT REPLAY RESULT: 15/15 passed. It also passes at 42 and 38 km/h in clones
+    (`logs/a10/replay/fix2/kmh42`, `kmh38`).
+  - `LOG_DIR=logs/a10/replay/fix2/green scripts/run-test.sh test_cleanup_glass.gd 60 700` →
+    CLEANUP GLASS RESULT: 1/1 passed (RED first: 60 blocked views, `fix2/red`).
+  - Neighbours (`logs/a10/replay/fix2/near`): all 21 pass.
+  - `bash logs/a10/replay/fix2/suites/run_suites.sh <scratch>` at e9a8b35 → 168 runs, all exit 0
+    with 0 failures, no script or shader errors; the art and sound checks 0 failures.
+  - The playthrough (`logs/a10/replay/fix2/playthrough`) reached the title screen.
+- **Runs at e7ea4bc** (exact commands, real results):
+  - `LOG_DIR=logs/a10/replay/move/green_end scripts/run-test.sh test_hit_replay.gd 60 700` → HIT
+    REPLAY RESULT: 14/14 passed. With the shelter in its first place it fails R5, R13 and R14
+    (`logs/a10/replay/move/red_place`, 11/14).
+  - Neighbours (`logs/a10/replay/move/near`, `near2`):
+    - first_drive_regression 64/64; first_drive_integration 0 failures;
+    - mission_two 61/61, collision 44/44, ghat_road 33/33, save_rules 29/29, menus 20/20, shed_kit
+      17/17, crossing 12/12, hit_speeds 12/12, chase 11/11, drive_camera 9/9, cleanup 8/8, opening
+      7/7, deer 6/6, getaway 5/5, roadside 4/4;
+    - poster_end, last_run, hit_cut, bay_two_end, quit_mid_cutscene, shock_pins and shock_state
+      3/3 each.
+  - `bash logs/a10/replay/move/suites/run_suites.sh <scratch>` at e7ea4bc → 167 runs, 165 green.
+    Two forest pins failed, `test_roadside_trees` T8 and `test_harbour_flats` H8 (11477 trees
+    against 11479):
+    - the shelter's new place leaves out the 2 trees standing on it;
+    - every other collider was compared one by one and kept its x, y, z and radius
+      (`logs/a10/replay/move/repin/colliders_compared.txt`);
+    - both were re-pinned (22c4c59, 9f5811b) and pass 8/8 (`logs/a10/replay/move/repin`).
+  - `bash logs/a10/replay/move/suites2/run_suites.sh <scratch>` at 9f5811b → 167 runs, all exit 0
+    with 0 failures, no script or shader errors; the art and sound checks 0 failures.
+  - `LOG_DIR=logs/a10/replay/move/playthrough scripts/run-test.sh playthrough.gd 60 2400` →
+    PLAYTHROUGH RESULT: reached the title screen. The footage ran 4.1 s at 01:47, and the poster
+    was read at the new bus stop at 06:50.
+- **Looked at in a window** (Movie Maker, `tools/tests/show_replay.gd`, 40 km/h):
+  - The man stands lit at the crossing's edge in the oncoming glare, then walks into the van's
+    beams.
+  - His silhouette meets the van's front and is gone in the glare.
+  - The van comes on, its beams on the wet road and its cracked windshield seen from above, and
+    passes beneath the camera; the frame fades.
+  - The deer, from the cab (`show_deer.gd`): she steps into the beams upright and bounds left
+    across.
+- **For the author:**
+  - **Look at the footage:** re-record it with the usage in `tools/tests/show_replay.gd`'s header.
+    The impact is lit only by the van's own lights, as night CCTV without an infrared lamp would see
+    it. A clearer impact would need an infrared lamp on the camera during the footage, which is a
+    new light and needs your OK.
+  - **The deer's species:** the Cascades' roadside deer is the black-tailed deer; she is a
+    white-tail (her raised white tail shows it). Your call.
+  - **The pause menu's controls list** still lacks B, crouch, fire, aim and reload.
+  - **Blender** was left open with an unsaved scene (the doe's import); close it without saving.
+  - **The opening's "empty_shelter" shot** ("out of the empty shelter at the road") has always been
+    framed from the crossing's kerb, never from inside the shelter. Framed from the shelter's new
+    place, it would show the CCTV's own view before the hit. Your call; unchanged.
+  - **The shelter's first place** is left as a bare 10 × 10 m patch with no trees, kept so the
+    forest stays as it was. It sits in the background of the CCTV footage (about 30° off its axis),
+    the opening's "crossing" shot (about 11°) and the cleanup's "rise" (about 28°). It could be
+    dressed, for example as a gravel pull-off. Your look.
+  - Every ruling and deferred minor is in the E6 and E7 ledgers (`.superpowers/sdd/`).
+- **Deferred minors:**
+  - **E6:**
+    - only the tape's actors step at 15 fps, while the rain and grain run at the render rate;
+    - the shock cuts in hard after the footage's fade;
+    - `PHYSICS_FPS` is fixed at 60 in `hit_replay.gd`;
+    - quitting to the title mid-replay, and first person, are untested.
+  - **E7:**
+    - a van in the left lane or swerving left is untested (she clears it by only 0.1-0.3 s if it
+      accelerates);
+    - she ignores Ethan on foot.
+- **The next run may rely on:**
+  - the shelter's place: `bus_stop.gd`'s `SHELTER_AHEAD`; tests park at the crossing's index + 5;
+  - `hit_replay.gd`'s `reaches(point)` (on the camera's frames) and `show_at(t, still)`;
+  - Mission 1's `replay_shot()`, which ends at the camera and holds that frame still;
+  - `bus_stop.gd`'s `through_glass()` and `clear_of_shelter()`, and `crossing_cleanup.gd`'s
+    `_glass_eye()`.
+- **Unverified:**
+  - how either looks on the GPU at speed;
+  - the impact's readability in motion, a human look;
+  - hits at other speeds in a window. R1-R15 drive at 40 km/h (38 and 42 checked once). The
+    reviewer's probes showed hits at 25 km/h or less stop short of the camera, so the footage runs
+    to the stop; no test covers that path.
+- **What remains of the rework:**
+  - the epilogue drive and dawn, which wait for your lighting OK;
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
+**Continued 2026-12-17, mid-morning (building under C77): Plan E part 5, hold B's cinematic camera**
+(`docs/superpowers/plans/2026-12-17-rework-e5-hold-b.md`). Spec §9.1: "Hold B while driving: a
+cinematic camera that cuts between roadside, low and high angles every few seconds. Let go to get
+your view back." It was first in the cut order (§12), and there was time.
+- **What a player gets:**
+  - At the wheel, hold B (past the 0.3 s that tells a hold from a tap) and a cinematic camera takes
+    over while you keep driving. A tap still switches first and third person.
+  - It cuts every 3-4.5 s round three angles:
+    - **high:** behind and above the van, following its heading with a lag;
+    - **roadside:** a still camera at a person's height beside the road the van is about to pass,
+      panning as it goes by;
+    - **low:** a hand above the road at the van's rear corner, looking along its flank.
+  - Let go and your own view is back, unchanged (the camera behind the van, or the cockpit).
+  - It never stands inside anything solid (the depot's one-way walls included) or under the
+    hillside, and keeps a clear line to the van; a shot that loses its line cuts at once. Where no
+    angle is clear (backed tight against a wall) it shows nothing.
+  - Ethan is seen in his seat, the mirror glass isn't drawn, and the glare dims it as it dims the
+    camera behind the van.
+  - It doesn't show on foot, in a cutscene or moment, while getting in or out, at the ending, on the
+    title, or while Mission 1's man is out (the glare and his stepping out too late stay in your
+    own view). A moment, a scene or getting out ends it; that hold is spent until B is pressed
+    again.
+- **Built:**
+  - 604d288 (the plan; `game/features/cinematics/drive_camera.gd`; the app's `_follow_drive_shot()`;
+    `test_drive_camera`) and 41bce66 (its logs).
+  - Fix pass: 8645a2d, its logs 1833126.
+  - Tests: `test_drive_camera` 9/9 (RED 0/8 first). Its neighbours all pass; `test_view_switch`'s
+    V13 holds as written (it reads the view after B is let go).
+- **The final review** (a fresh Opus reviewer, reading only) said "with fixes": two important.
+  - Fixed, seen failing first (`logs/a10/holdb/fix/red`): the roadside camera could stand inside the
+    depot or a warehouse, whose walls are one-way trimesh collision (227 frames of it inside the
+    depot). Its line to the van is now looked along both ways.
+  - Not reproduced: shots cut by one lost frame. The forest's middle shots ran 4.48 and 3.63 s; a
+    new check (D9) guards the forest, the dock and the depot.
+  - After it, every suite at 8645a2d: 165 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/holdb/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending.
+- **For the author** (every ruling and minor is in the E5 ledger,
+  `.superpowers/sdd/2026-12-17-rework-e5-hold-b/progress.md`):
+  - **The look:** the lenses (55°, 50°, 72°), the high camera 9 m up and 13 m back, the 3-4.5 s
+    cadence and the hard cuts are drafts for your look; nothing headless sees framing.
+  - **Mission 1:** no cinematic camera from when the man appears (about 10-20 s before the
+    crossing). After the hit a hold can frame him lying on the road, as the mouse look behind the
+    van already can. Your tone call.
+  - **The pause menu's controls list** has no B (neither the tap nor the hold), nor crouch, fire,
+    aim or reload, so players can't find them there. The wording is yours.
+  - The HUD stays up under the cinematic camera; the speed readout shows only when it is held from
+    third person.
+- **Deferred minors:**
+  - in the forest, saplings and dead branches have no collision, so a roadside shot can stand in
+    foliage;
+  - a train, car or worker crossing a still roadside camera: the two-way line should catch it,
+    untested;
+  - letting go in a tight place can show one frame of the camera behind the van inside a wall;
+  - in first person the mouse still turns the hidden cockpit view during a hold;
+  - the door mirrors keep rendering during a first-person hold;
+  - a hold that began with no clear angle stays spent;
+  - the high shot jumps when a post or trunk crosses its line, as the camera behind the van does.
+- **What remains of the rework:**
+  - The deer: the library's roe deer has no animation (cut second).
+  - The epilogue drive and dawn: both wait for your lighting OK.
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
+**Continued 2026-12-17, morning (building under C77): Plan E part 4, the places' key workers**
+(`docs/superpowers/plans/2026-12-17-rework-e4-key-workers.md`). This is spec §9.4's people at work,
+what the author keeps first when background life must shrink (§12).
+- **What a player sees:** six new Microsoft Rocketbox avatars (MIT), cast from the library's own
+  previews, none sharing a face with anyone in the game. Each worker animates only within 60 m of
+  the camera.
+  - **The gas station:** a man fuelling his dark red sedan at the first pump, off the lane the van
+    drives. It is a repaint: the model is Maya's car.
+  - **The depot:**
+    - a van backed to door 01, the mechanic crouched at its front wheel under a work lamp (up for a
+      stretch now and then);
+    - the loading driver at door 02's edge with his paperwork on a clipboard, out of the way of the
+      van that starts Mission 2 in bay 2.
+  - **The wharf:** the gatehouse is now glazed, and the night watchman sits facing the gate, seen
+    from the access road as you drive in.
+  - **The airfield:** the charter pilot sits in the PC-12's left seat while its engine runs.
+- **Also fixed: the PC-12** (7ade6d3, found while seating the pilot). Its propeller had been
+  spinning 7 m out on the left wing, its nav lights sat at the nose and tail, its beacon stood off
+  to the side, and its collision lay across the wings. All four now follow the model's nose
+  (`test_pc12`), and the propeller's moment aims at the real nose.
+- **Built:**
+  - cee3bb5 plan; d9d4e1e (the models: `convert_rocketbox.py`'s six new jobs; the sources' record in
+    `source_assets/rocketbox/README.md` and `characters/ATTRIBUTION.md`); ec7922e (the workers,
+    `characters/worker/worker.gd`); 5543fd6 (suites, the pilot's tiles).
+  - Fix pass: 0295551.
+  - The PC-12: c541053 (its moment and N2 read `airfield.nose()`) and 7ade6d3.
+  - Tests: `test_worker_models` 4/4, `test_workers` 10/10, `test_pc12` 4/4.
+- **The final review** (a fresh Opus reviewer, with probes) said "with fixes": four important, three
+  raised. Fixed in one pass, each seen failing first (`logs/a10/workers/fix/red`):
+  - the in-the-way check couldn't catch a worker in the way; it now sweeps the van along each
+    place's ways;
+  - the loader mimed with empty hands, dead ahead of Mission 2's start;
+  - the watchman faced the fence;
+  - the pilot had been deferred on a wrong premise;
+  - the fuelling sedan wore Maya's car's own paint;
+  - the face check compared bytes and could never match across import formats;
+  - the new textures were uncompressed (now compressed for the GPU), and the depot van had no draw
+    distance (now 90 m).
+  - After it, every suite at 7ade6d3: 164 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/workers/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck.
+- **For the author:**
+  - **The pilot's look:** pick one of the library's five pilots in `logs/a10/workers/pilot_tiles.png`
+    and its note (Pilot_Male_01 stands in).
+  - **The clerk:** placed nowhere, because the store's windows are a flat picture; a real storefront
+    would be needed.
+  - **The gatehouse's new look:** you now see into it, where before it showed a glowing panel.
+  - **The work lamp:** it lights nothing (no new lights without your OK).
+  - **The credits:** the six new avatars aren't yet named in them; the MIT notice is there.
+  - Every ruling and minor is in the E4 ledger.
+- **Deferred minors:**
+  - the depot van's collision box is the old size;
+  - clip changes don't blend;
+  - the mechanic holds still while crouched;
+  - the fuelling car has no hose;
+  - the gatehouse has no door;
+  - the same people stand in the same places every night.
+- **What remains of the rework:**
+  - The deer: the library's roe deer has no animation, and the cut order drops it second. Hold-B is
+    dropped first.
+  - The epilogue drive and dawn: both wait for your lighting OK.
+  - Phase F: the timed GPU run with the screen unlocked (`logs/a10/gpu2/NOTE.txt`), your
+    playthrough, and fixes.
+
+**Continued 2026-12-17, morning (building under C77): Plan E part 3, the places' sounds and
+machines** (`docs/superpowers/plans/2026-12-17-rework-e3-sounds-and-machines.md`). These are spec
+§9.4's sounds and machines that need no new people: "the key workers and sounds" the author keeps
+first (§12).
+- **What a player hears:** each sound is synthesized for its place, provisional until the author
+  chooses final audio (`docs/AUDIO.md`).
+  - **The lumber yard:** rain ringing on the site office's corrugated iron roof.
+  - **The gas station:** the shop's radio on a pop station, inside the store, and rain drumming on
+    the canopy with its drip.
+  - **The depot:** a talk show on the radio by the docks, and an unseen truck backing behind the
+    depot, in bursts.
+  - **The wharf:** the reefers humming, and a ship's foghorn 400 m out every 70-110 s.
+  - None carries to the road's middle or to another place, except the beeper and the foghorn, which
+    carry by nature. The loops join without a click or a dip.
+- **What a player sees:**
+  - the airfield's rotating beacon on the hangar ridge: white and green, 26 flashes a minute, a
+    lighted land airport's;
+  - the wharf's four white reefers, each with its refrigeration unit, lit display and cable to a
+    plug post with a red socket;
+  - two switched-off cameras.
+  - No new light: still 197 lights, 55 casting shadows.
+- **Built:**
+  - ef2d175 plan; 0d7a027 (the sounds), fb001ce (the machines; `container_yard.gd`'s `stack()`
+    takes an optional paint).
+  - Fix pass: 90230f4 (K1's sampling, in its own commit) and 206dbc7.
+  - Files: `source_assets/audio/life/synthesize.py`, `game/features/audio/life/` (the seven sounds
+    and `place_sound.gd`), `rotating_beacon.gd`, `industrial_loop.gd`, `town_station.gd`,
+    `waterfront.gd`, `airfield.gd`, `container_yard.gd`, `check_sound_loops.py`.
+  - Tests: `test_place_sounds` 6/6, `test_place_machines` 5/5.
+- **The final review** (a fresh Opus reviewer, with probes) said "with fixes": two important. Fixed
+  in one pass, each seen failing first (`logs/a10/life/fix/red`):
+  - the beeper and foghorn checks couldn't see a replay (headless audio keeps a clip "playing" far
+    longer); they now count real soundings;
+  - the canopy's and the office roof's rain carried to the roads; their reaches are now 11.8 m and
+    12 m;
+  - the rain loops dipped 3 dB at every join (a breath every 8 s); they now cross-fade at equal
+    power.
+  - **Also fixed (1a9a171), found by the same review outside this part:** Dead Freight's two SUVs
+    drove through the container blocks as they swung in. Each now leaves its gap into the lane first
+    (`test_ambush_swing`).
+  - After it, every suite at 1a9a171: 161 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/life/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck.
+- **For the author** (the E3 ledger has every ruling and minor):
+  - **The sounds' levels and timbres are yours to tune by ear.** The foghorn reads −30 dB at the
+    service gate, and the pop station −30 dB at the payphone.
+  - **Reefer details to check against photos:** the grille's height, the corrugated dry-box body
+    (real reefers have smooth walls), the rigid cable, and the 45G1 code (a reefer's is 45R1).
+  - **The foghorn:** its grunt is a shore fog signal's, while a stopped ship sounds two prolonged
+    blasts.
+  - **The depot:** its sounds are faint where the player stands.
+  - The renderer's counts for these places wait for Phase F's windowed GPU run.
+- **Deferred minors:**
+  - the mast camera sits 9 cm into its pole;
+  - per-unit materials where shared ones would do;
+  - `docs/AUDIO.md` doesn't list the new sounds.
+- **Next:** Plan E part 4, the key workers (cee3bb5). New Rocketbox avatars are needed for each:
+  the clerk, the man fuelling, the mechanic, the loading driver, the wharf's watchman and the pilot.
+  The pilot's look goes to you as labelled tiles. The disk has 9.3 GB free.
+
+**Continued 2026-12-17, late morning (building under C77): Plan E part 2, the rest of the
+moments** (`docs/superpowers/plans/2026-12-17-rework-e2-more-moments.md`). With Part 1's five, every
+"Moment:" in spec §6 now plays; the standoff's slow motion was already built.
+- **What a player gets: four more moments** (each plays once per load; E skips it; R does nothing):
+  - **Mission 1:** told to stop at the viewpoint, and stopped there by driving to it, "the_valley"
+    (3 s) swings out from beside the van, up over the slope, toward the town. It doesn't play
+    after a Continue or an R recovery that puts the van there, until he drives.
+  - **Mission 2:** stopped dark on the viewpoint's lay-by, anywhere along its widened stretch, as a
+    chasing SUV that has lost him drives past within 30 m: "the_dark" (2.5 s) drops low ahead of
+    the van, looking back to the SUV's lamps. It doesn't play while an SUV still knows where he is.
+  - **Mission 3:** at GET OUT, the van within 8 m inside the wharf's open gate, lined up and with its
+    way clear: "the_wharf_gate" (2 s), low outside the gate.
+  - **Mission 4:** as the first man with a clear view of the high beams is dazzled: "the_beams"
+    (2 s), from behind his shoulder into the lamps.
+  - A van holding its line no longer rolls on a slope (it had rolled 1.76 m at the viewpoint).
+  - At the wheel no man can hurt him, so only his time in the van holds over the beams' moment, and
+    the men go on.
+- **Built:** c12482e plan; 2d5ea76, 3806427 and f8214cc; the fix pass d10f574 and 761f437.
+  - Re-pins in their own commits: `test_roadblock` B2 (1cce31c) and the playthrough bot (2c65019).
+    E would skip the beams' moment, so both now let it play out first.
+  - Files: `night_freight/first_drive.gd`, `the_wrong_cargo.gd`, `ambush.gd`, `roadblock.gd`,
+    `last_run.gd`, `pursuer.gd` (`knows`), `freight_van.gd`.
+  - Tests: `test_moments_dark` 8/8, `test_moments_fights` 6/6.
+- **The final review** (a fresh Opus reviewer, with headless probes) said "with fixes": four
+  important, nothing critical. One pass (761f437), each fix seen failing first
+  (`logs/a10/moments2/fix/red`):
+  - the dark's moment played for the SUV parked behind him in plain sight, and used itself up;
+  - Mission 1's moment record lasted the whole run of the game, not one load;
+  - nothing asked the player to stop at the viewpoint;
+  - only about ±4 m of the 36 m lay-by counted;
+  - the beams' camera stood inside a convoy car for the men on the cars' right (raised from minor).
+  - After it, every suite at 761f437: 158 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/moments2/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/moments2/fix/playthrough/playthrough.md`).
+  - Commands, from the repository root:
+    `LOG_DIR=logs/a10/moments2/fix/green2 scripts/run-test.sh test_moments_dark.gd 60 900`;
+    `bash logs/a10/moments2/fix/suites/run_suites.sh <new scratch folder>`.
+- **Rulings for the author** (the E2 ledger has all of them):
+  - The viewpoint's words ask him to stop, but the stage still moves on as built if he drives
+    through. Requiring the stop would change Mission 1's flow.
+  - E right after the high beams skips their moment and costs one more press to get out. Left for
+    your playtest.
+- **Deferred minors:**
+  - the wharf gate's camera stands on the north post's line, so a rare line from the south passes
+    through it;
+  - moments meant for a stopped van keep a creeping van's speed (up to about 1 m);
+  - small cleanups.
+- **Unverified (headless draws nothing):** how the four shots look; tree crowns have no collision,
+  so only your look can tell whether one hides a shot.
+- **Next:** Plan E part 3, background life. An audit against spec §9.4's table found what is
+  missing:
+  - the gas station has no clerk, nobody fuelling, no radio and no rain on its canopy;
+  - bay 2 at the depot has no forklift, mechanic, radio or reversing beepers;
+  - the wharf has no watchman, reefer hum or foghorn;
+  - the airfield has no rotating beacon or pilot;
+  - the hill road has no log truck or deer;
+  - the lumber yard's iron roof has no rain sound.
+
+**Continued 2026-12-17, morning (building under C77): the GPU search, and Plan E part 1, the
+moments** (`docs/superpowers/plans/2026-12-17-rework-e1-moments.md`):
+- **The GPU price (eb075a3), not yet timed.** The screen was locked, so the Metal HUD logged nothing
+  and macOS held the window to about 10 frames a second. What the renderer counts:
+  - in the shed's court, about 2,115 draw calls and 1.45 M primitives: the shed itself +1,569
+    draws, every shadow +774, the compound +1,109, the forest +296;
+  - 197 lights, 55 casting shadows.
+  - The timed run needs the screen unlocked, about 3 minutes; the command is in
+    `logs/a10/gpu2/NOTE.txt`. Nothing protected was changed: shadows, lighting and rain are the
+    author's.
+- **What a player gets: five short moments inside play** (1–3 s; E skips; R does nothing):
+  - Mission 2:
+    - the van bursting out through the opening gate, low outside it;
+    - the first SUV spinning out on the wet road at the gas station.
+  - Mission 3: every floodlight dying, high and wide over berth 2.
+  - Mission 4:
+    - the train thundering across the coastal crossing between him and the convoy;
+    - the PC-12's propeller across the flats at the decoy.
+  - Each plays once per load; a retry doesn't replay it.
+  - At the wheel the van holds its line: its speed is kept and its wheels go straight.
+  - Each moment at the wheel waits until the van's way is clear for the shot.
+  - While the floodlights' moment plays, the wharf's men hold still, and so does his time in the
+    van.
+  - A moment waits while he gets in or out of the van, or reads a page.
+  - Anything that moves Ethan (a retry, a scene) ends a playing moment first.
+- **Built:** c0df19b plan; 170bdc8, ee27fa7 (with the `test_decoy` re-pin f4b0acc), f7cc862.
+  - Fix pass: 53f6967 (the N1, N5 and N6 rays strengthened, in their own commit) and 3249acd.
+  - Files: `freight_van.gd` (`holding_line`, `clear_ahead`), the app (`play_moment`,
+    `_end_moment`), `last_run.gd`, `ambush.gd`, `hangar_encounter.gd` (`hold`),
+    `the_wrong_cargo.gd`, `pursuer.gd` (`spinning`).
+  - Tests: `test_moments` 7/7, `test_moments_last_run` 4/4, `test_moments_missions` 7/7.
+- **The final review** (a fresh Opus reviewer) said "with fixes": three critical, three important.
+  One pass (3249acd), each fix seen failing first (`logs/a10/moments/fix/red`, `red2`):
+  - the gate's moment fired 45.9 m from the gate, mid-turn out of door 3's bay;
+  - the floodlights' moment froze him in the floodlit open while the men hunted, and the van's 8 s
+    clock ran on (caught at 8.0 s);
+  - holding the line froze the steering: 68° of turn from a slight correction;
+  - the train's moment came in the race's deciding seconds;
+  - the camera handed back was the one from the moment's start, and retries didn't end a moment;
+  - the spin's camera could stand behind the van.
+  - After it, every suite at 3249acd: 156 runs, all exit 0 with 0 failures, no script or shader
+    errors; the art and sound checks 0 failures (`logs/a10/moments/fix/suites/SUMMARY.txt`).
+  - The playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/moments/fix/playthrough/playthrough.md`).
+  - Commands, from the repository root:
+    `LOG_DIR=logs/a10/moments/fix/green2 scripts/run-test.sh test_moments_missions.gd 60 900`;
+    `bash logs/a10/moments/fix/suites/run_suites.sh <new scratch folder>`.
+- **Rulings for the author** (the E1 ledger has all of them):
+  - The floodlights keep their timing (they start dying 4 s into play) and the moment plays as the
+    first one dies. Spec §7.4 says on foot a moment plays "while Ethan is in cover or still", so a
+    player already running is stopped mid-run, harmlessly, because the men hold too.
+  - Waiting for cover would lose the moment for most players. Starting the lights from cover would
+    change the fight's difficulty, which is the author's call.
+- **Deferred minors (the E1 ledger):**
+  - a scene started during a moment replaces it;
+  - a moment that can't start is still marked played;
+  - the exhaust idles during a moment at the wheel;
+  - the second SUV fires during the spin's moment;
+  - the HUD text timer runs while a moment hides the text;
+  - the page wait counts paused time;
+  - no test retries the ambush after its moment.
+- **Unverified (headless draws nothing):** how every moment looks; frame captures wait for the
+  author's OK.
+- **Next:** Plan E part 2 (c12482e): the valley at Mission 1's viewpoint, going dark at the lay-by,
+  the wharf's gate, the high beams from the men's side.
+
+**Continued 2026-12-17, early morning (building under C77): Plan D part 2, the window and the
+hangar office** (`docs/superpowers/plans/2026-12-17-rework-d2-window-and-office.md`):
+- **What a player gets:**
+  - **Mission 2, the window** (~8 s), replacing the caption that stood in since C73:
+    - His keys handed in, his pallet stands closed at door 3's bay, the crew at work by it.
+    - With his coffee by the window, the scene plays. Past his cup, through the glass, the pallet
+      opened: the stretch wrap cut, and three rifles in foam in the timber case the cartons hid.
+    - A long lens on a rifle lifted into the light.
+    - The reverse from the floor: a man turns to his silhouette in the window and brings his pistol
+      up at it, and the other turns.
+    - The warning follows, and the opened pallet stays.
+    - The pallet's two coming for him don't shoot through the window while he is in the room.
+  - **Mission 4, the hangar office** (~14 s):
+    - As Lily is found, her office is dressed: a desk and its lamp, her chair and backpack, the
+      minder seated back against the wall (a stand-in, her cap hidden), all of it solid.
+    - E by her plays the scene: his silhouette in the doorway against the hangar lights; the
+      minder; Lily past his legs; behind him, her face in the lamp, his line; the fade.
+    - Then up from black at the wheel with her aboard.
+  - Both scenes can be skipped by E, and R does nothing while a scene plays.
+- **Built** (45f9bfd plan; a825193, 3e98bd4, ccdbf0c; fix pass 4626ed5), each test seen failing
+  first (`logs/a10/cuts2/red`, `fix/red`):
+  - new files: `window_scene.gd` and `office_scene.gd`;
+  - Mission 2 asks the app for scenes, as Last Run does;
+  - `test_window_scene` 9/9, `test_office_scene` 8/8.
+  - Re-pins, each in its own commit: `test_no_swap` W10 and `test_office_escape` O1 (the caption
+    is now the scene), and `test_lily_rescue` L1 (the line comes about 10.4 s in).
+- **The final review** (a fresh Opus reviewer, with line-of-sight scripts) said "with fixes": one
+  critical, four important. I raised six minors to important. One pass (4626ed5):
+  - three of the office's four shots didn't show their subjects (the leaf, the front wall, his
+    neck);
+  - the reverse hid Ethan behind the load;
+  - the long lens aimed near the world's origin (found by the new framing test);
+  - a skip during the lift left a floating rifle;
+  - the office's fade flashed a frame of play;
+  - R during a scene broke the camera;
+  - the cup stood in the glass, and the rifles in foam were never seen;
+  - the men stared at empty floor before the scene;
+  - the minder's cap showed;
+  - the office's props had no collision.
+  - After it: every suite at 4626ed5, 153 runs, all 0 failures; the art and sound checks 0; the
+    playthrough reached the title screen (`logs/a10/cuts2/fix/`).
+- **Deferred minors (the D2 ledger):**
+  - stagings linger after leaving their mission;
+  - no window-scene fallback without the app;
+  - the van's load weight stays after unloading;
+  - cleanups: stale "caption" comments, a duplicated app lambda, a few long lines;
+  - in-app Quit then Continue mid-scene, untested.
+- **Next:** the GPU price run on power. The Dec 15 check found the shed's court at 11-12 frames a
+  second, about four times November's cost (`logs/a10/gpu/NOTE.txt`). I'll search by hiding groups
+  (rain volumes, forest, town, shadow-casting lights), then fix what isn't protected and report the
+  rest. Then Plan E's moments (the train and the floodlights first).
+
+**Continued 2026-12-17, night (building under C77; C78's order): Plan C part 2, Mission 2's escape
+through the office block** (`docs/superpowers/plans/2026-12-17-rework-c2-the-office-block.md`):
+- **What a player gets (Mission 2 at door 3):**
+  - Docked at door 3: HAND IN YOUR KEYS at the hatch, as built.
+  - WAIT IN THE DRIVERS' ROOM: up the east warehouse's man door steps; E opens the door, which
+    swings shut on its closer behind him. Inside, a TV, a table and chairs, and the coffee machine
+    by the window, which looks onto door 3's bay. E gets a coffee.
+  - Six seconds later the caption (Plan D's window cutscene stands in until it is built) and the
+    text: GET OUT OF THE DRIVERS' ROOM. The pallet's two men walk to the room's door, about 10 s.
+    Still in the room when the first gets there, he is caught.
+  - GET UPSTAIRS TO THE OFFICE: through the racking and up the open steel stair along the office
+    block's north face. Crouch and takedowns from behind are the app's, as built.
+  - Vale's crew are four armed men who shoot on sight after the meter's glance. Ethan is unarmed;
+    the crew's encounter alone changes his health. One man walks the racking's aisles and one the
+    corridor upstairs; the corridor man sees him on the stair's top and its landing through the
+    corridor's windows.
+  - TAKE YOUR KEYS: E at the key cabinet in the manager's office.
+  - GET DOWN TO YOUR VAN: E opens the fire door. Down the fire escape's two flights to the yard,
+    where the yard's patrols (Assignment 9's, unchanged) still catch him. Then round to door 3 and
+    board; DRIVE OUT as built.
+  - Caught (shot down, at the room's door, or by a yard patrol): the escape begins again from the
+    drivers' room, the keys back in the cabinet and the fire door shut.
+  - Inside the warehouse the van can't be boarded through the dock's wall, and the marker points
+    to the stair.
+- **Built** (ade2c80 plan; e0e729f..5999ae7; follow-up d19445a; fix pass 091d39d), each test
+  seen failing first (`logs/a10/office/red`, `red-idle`, `fix/red`):
+  - `office_block.gd` (new, inside the east warehouse): the drivers' room, the two-floor block
+    (corridor, manager's office, break room), the stair, double rows of the shed's racking parts,
+    and the fire escape.
+    - Every stair is 0.2 m risers and 0.28 m treads with a hidden incline, given to Ethan's feet.
+    - `warehouse.gd`: the man door swings open, the fire door's opening is cut in the west wall,
+      and the stand-in rack ends are gone.
+  - `crew.gd` (new): the four men in their own encounter.
+    - They stand by, ticking but blind to Ethan, until the warning, then hunt him.
+    - They walk a navigation mesh baked at runtime from the warehouse's solid parts, the stair
+      included, through a new optional `walker` on `armed_guard.gd`. It is empty for every other
+      mission's men, and the tree is unchanged.
+  - The new tests: `test_office_block` 8/8, `test_office_escape` 13/13, `test_crew_walk` 4/4.
+  - Re-pins the design requires, each in its own commit: `test_no_swap` W10 and W11 (15a7931,
+    48ac2ed) and `test_recover_escape` (de3ec91).
+- **The final review** (a fresh Opus reviewer) said "with fixes": no critical, three important.
+  I raised one minor to important. One fix pass (091d39d), each fix seen failing first:
+  - a man who lost Ethan where he couldn't reach (the fire escape) ran on the spot forever;
+  - boarding the van through door 3's wall from inside skipped the fire escape and the yard;
+  - the keys were offered through the corridor's wall;
+  - a knocked-out man still caught Ethan at the room's door.
+- **Results after the pass:**
+  - every suite at 091d39d: 151 runs, all exit 0 with 0 failures (`logs/a10/office/fix/suites`);
+  - the art check and the sound-loop check: 0 failures each;
+  - the playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/office/fix/playthrough/playthrough.md`).
+- **Deferred minors (in the C2 ledger):**
+  - "Open the door" at the transfer shed at stage 3 would open the compound's man door;
+  - the crew keeps ticking if Mission 2 is left mid-escape, as the yard's patrols do;
+  - a "fired already connected" engine error when two encounters run at once (not in play);
+  - the plan's and CLAUDE.md's "escape.gd alone emits caught": crew.gd has its own caught; the
+    author may amend the rule;
+  - the navigation bake runs synchronously at docking, and the block's boxes aren't shared
+    meshes (about 230 draws): price both in the GPU run;
+  - the man door's stair isn't given to Ethan's feet;
+  - before the warning he can wander the floor among a crew that ignores him (the author's call);
+  - the doorway catch isn't tested; a few lines of 100-101 columns.
+- **Rulings (all in the C2 ledger):**
+  - the drivers' room's window is in its east wall (onto door 3's bay) and its door is in its
+    south wall;
+  - the stair rises east from x 238.6;
+  - the racks are 20 ft frames;
+  - the fire escape is two flights with a 1.5 m landing (IBC 1011.8);
+  - E opens the man door and the fire door, and the man door closes behind him;
+  - the coffee step comes from spec step 10;
+  - the crew counts among the guards in play only from the warning;
+  - `_begin_escape()` stays the yard's patrols only (Assignment 9's tests call it);
+  - `DRIVERS_ROOM`'s y is 0.8, under the room's ceiling, for the app's ground ray;
+  - test_no_swap W13 needed no re-pin.
+- **The next run may rely on:**
+  - `office_block.gd`'s constants (`DRIVERS_ROOM`, `ROOM_DOOR`, `ROOM_WINDOW`, `STAIR_FOOT`,
+    `UPPER`, `KEY_CABINET`, `FIRE_DOOR`, `FIRE_FOOT`, `FIRE_OPENING`), `in_drivers_room`,
+    `stairs`, `open_fire_door`, `near_fire_door`, `reset`;
+  - `warehouse.gd`'s `open_man_door`, `close_man_door`, `shut_man_door`, `near_man_door`,
+    `west_door`;
+  - `crew.gd`'s `setup`, `reset`, `stand_by`, `begin`, `come_for_him`, `hunting`, `hide`, `men`,
+    `fight`, `caught`;
+  - the mission's `fight()`, `boarding_blocked`, `MAN_DOOR`, `COFFEE`, `ROOM_FLOOR`,
+    `ROOM_WAY_OUT`;
+  - `armed_guard.gd`'s `walker`.
+- **Unverified (the author's look and play):**
+  - the building's look (walls, racking, stair, fire escape, furniture);
+  - how the escape feels: the men's timing, the corridor man's view, crouch and takedowns
+    indoors;
+  - whether the window shows the pallet well enough before Plan D's cutscene replaces the
+    caption.
+- **Next:**
+  - Plan D part 2: "M2 the window" (8 s, replacing the caption) and "M4 the hangar office" (20 s;
+    its minder needs a character);
+  - then Plan E (life, moments; dawn and the epilogue drive need the author's OK);
+  - then F: the GPU price run on power, which also takes the navigation bake and the block's draw
+    count, plus every suite and the author's playthrough.
+
+**Continued 2026-12-17, night (building under C77; C78's order): Plan C part 3b, Adrian's SUV, and
+Plan C part 4, Mission 4's intercept** (`docs/superpowers/plans/2026-12-16-rework-c3b-adrians-suv.md`,
+`docs/superpowers/plans/2026-12-16-rework-c4-the-intercept.md`):
+- **3b, what a player gets:**
+  - With Lily aboard, Adrian's black SUV comes after the van across the airfield on high beams,
+    22 m back. It follows where the van drives, including a turn back round the hangar, and never
+    comes nearer than 4 m to its bumper.
+  - At the service gate it slides in on its own line to a stop 15 m inside the gate. Adrian steps
+    out of its driver's door once it has stopped, into its lights. A skipped gate scene finds it
+    already at its stop.
+- **3b's final review** (a fresh reviewer, live probes) said "not ready": 2 critical and 5
+  important. One fix pass followed (46ddfd3), each fix seen failing on the old code first
+  (`logs/a10/adrian_suv/fix/red`):
+  - Adrian floated 1.89 m up when the van stopped in the gate, because the ground rays hit the
+    SUV's roof.
+  - The SUV swung 146° in one tick and drove through him.
+  - Adrian walked before the SUV had stopped.
+  - The trail stalled when the van turned back, then cut through the hangar.
+  - The SUV closed on a van passing it.
+  - A skipped scene left the SUV still rolling in.
+  - The plan's 4 m to the bumper was restored.
+
+  Every suite afterwards: 144 runs, all exit 0, 0 failures (43d6cc0). The convoy cars parked on
+  the apron are gone with C4.
+- **C4, what a player gets (Mission 4's night):**
+  - Maya calls as the night begins (T answers): the convoy's route, the freight due on the port
+    line, the service gate's code. CUT THEM OFF.
+  - Within 40 m of the junction the race begins. The convoy drives north up the coastal road, and a
+    freight train comes out of a tunnel in the rim. It's a locomotive built to an SD40-2's
+    proportions with twelve container flatcars, at 13 m/s.
+  - Straight over at the junction into the back lots: a lane between a trailer lot, screened from
+    the road, and a container lot.
+  - Over the port line's back crossing before the train. The lamps start 20 s ahead and the arms
+    are down 9 s ahead; drive round them or through them, and they break off. The train then holds
+    the convoy at the coastal crossing, between you and them.
+  - BLOCK THE ROAD: the one-lane chute through roadworks on the coastal road (culvert works, jersey
+    barriers, a drum taper, signs each way, an arrow board, amber lamps). Stopping in it with the
+    lights off saves a checkpoint. WAIT.
+  - BLIND THEM: the convoy stops 12 m short and four men climb out and walk up. High beams in their
+    eyes leave them seeing 1 m; after 10 s of glare they look away, and they recover 3 s after it
+    leaves them. FIGHT on foot with the rifle. Staying in the van 8 s with one of them able to see
+    gets you shot.
+  - SEARCH THE CARS: cash in one boot, passports in the other, no Lily, a decoy. "She was never in
+    them." Across the flats the PC-12's propeller spins up, and Maya texts: the hangar office,
+    three men, leave the van at the gate.
+  - THE SERVICE GATE: her code saves stage 3 and gives GET INTO THE HANGAR at once. Maya waits at
+    the gate only once Lily is found.
+  - Losing: seen, the convoy through, or hit by the train sends you back on the east road for the
+    race again. Caught at the roadblock starts the roadblock again.
+- **Built:** tasks 1–7 (60c51b4..f45a52a), each test seen failing first (`logs/a10/intercept/red`,
+  `t1`–`t7`):
+  - `test_port_line` 4/4, `test_freight_train` 5/5, `test_back_lots` 4/4, `test_race` 6/6,
+    `test_roadblock` 7/7, `test_decoy` 6/6.
+  - Re-pins and retirements the design requires, each in its own commit:
+    - `test_harbour_flats` H2 leaves the roadworks out;
+    - `test_proof` P5 expects ANSWER MAYA;
+    - `test_hangar` H2 and H3: no gate talk;
+    - `test_lamp_rain_state`: 55 lamps;
+    - `test_convoy` and `test_maya_gun_lines` retired.
+  - `test_bullet_holes` H1 measured while the van still fell from its start. That was bisected to
+    task 2's added world content shifting the startup settle, and fixed with the reason (1a49696).
+- **Results:**
+  - Every suite at 87dae63: 148 runs, 146 exit 0. The two failures are the H1 timing and the lamp
+    count, both fixed and re-run (`logs/a10/intercept/recheck`). The art check had 0 failures.
+  - The first playthrough stuck at the roadblock. The 3.3 m chute blocked both van doors, so Ethan
+    could never get out. The chute is now 5.0 m (f45a52a).
+  - The second playthrough stuck on FIGHT: the roadblock's men weren't among the app's guards, so
+    there were no takedowns, no stealth meter and no marks. Fixed in 9b95a87; `test_roadblock` B7
+    went red, then green.
+  - The third playthrough reached the title screen after the ending, never stuck
+    (`logs/a10/intercept/playthrough3/playthrough.md`, 468 lines).
+- **C4's final review** (a fresh reviewer, live probes) said "with fixes": 2 critical, 1
+  important, 12 minor. I raised 3 of the minors to important because every player meets them. One
+  fix pass followed, each fix seen failing first (`logs/a10/intercept/red`, then
+  `logs/a10/intercept/fix`):
+  - A van stopped on a crossing was shoved 306 m down the line by the train with no crash; R4's
+    rail had pinned the van. The crash rule now tests the van's whole body, and the train halts
+    before it touches.
+  - The roadblock fight had no crosshair, rounds or health bar, and the meter read 100; `fight()`
+    was returning the hangar's encounter.
+  - The four men vanished the moment the last one fell. They now lie where they fell until a retry
+    or a reload.
+  - (raised) The convoy appeared in plain view as the race began. It now starts with the van still
+    in the cut, out of sight, and the train comes 2 s later to keep the margin.
+  - (raised) The PC-12's whine clicked every 2 s at its loop. It now holds its pitch over the loop;
+    `tools/tests/check_sound_loops.py` checks it.
+  - (raised) R mid-race, or a death in the hangar, sent the van to the viewpoint or the roadworks.
+    `recovery_pose` now follows the night.
+  - Deferred minors, all in the ledger:
+    - Ethan on foot is shoved by the train and the SUVs;
+    - the horn ends at the first crossing;
+    - a broken arm just disappears;
+    - the way out of the roadworks after the fight is untold;
+    - about 834 shadow-casting meshes (price them in the GPU run);
+    - per-tick work;
+    - a test rail inside a barrier;
+    - a few 101-column lines;
+    - the second boot's page, Ethan's line and Maya's text all arrive at once.
+  - After the pass:
+    - every suite at 591cd30: 148 runs, all exit 0 with 0 failures;
+    - the art check and the sound-loop check: 0 failures each;
+    - the playthrough reached the title screen after the ending, never stuck
+      (`logs/a10/intercept/fix/`).
+- **Rulings (all in the C4 ledger):**
+  - The portal is at x 703.4, on the embankment's mesh row.
+  - The warning is 20 s, the US minimum, not the plan's 15.
+  - The lamp in the lane's mouth now stands either side of it.
+  - After a lost race the van goes back 60 m short of the junction.
+  - Blocked means no 2.4 m gap left beside the van, at any heading.
+  - The chute is 5.0 m wide.
+  - The men look away after 10 s and hold their posts.
+  - The PC-12 has a propeller disc of its own.
+  - Its engine runs from the decoy until Lily is found.
+- **The next run may rely on:**
+  - `PortLine` (`point_at`, `along_of`, `set_warning`, `warning`, `gates_down/up`, `arms_broken`,
+    `lamps_lit`, `bell_playing`, `restore`, `CROSSINGS`, `LINE_Z`);
+  - `FreightTrain` (`setup(line, yard, wagons, seed)`, `run`, `halt`, `clear`, `occupies`,
+    `build_flatcar`);
+  - `Roadworks.passable_width`;
+  - the convoy's `start_race`, `arrive`, `stopped_short`, `failed`;
+  - the roadblock's `phase`, `car_at`, `search`, `searched`, `caught`;
+  - Last Run's stories `call`, `to_lots`, `race`, `block`, `wait`, `blind`, `fight`, `search`,
+    `service`; `retry_intercept`; `restore_place`;
+  - `airfield.start_engine/stop_engine/propeller_turning`.
+- **Unverified (the author's look and listen):**
+  - the train, the crossings, the lots and the roadworks, and the propeller disc;
+  - the synthesized sounds (bell, horn, rumble, whine);
+  - the race's timing and feel, and the dazzle's.
+  - The moments (the train between, the high beams seen from the men's side, the propeller) wait
+    for Plan E.
+
+**Continued 2026-12-16, evening (building under C77; C78's order): Plan C part 3, Mission 2's
+chase** (`docs/superpowers/plans/2026-12-16-rework-c3-the-chase.md`):
+- **What a player gets:**
+  - Out of the compound's gate, two black SUVs come out of the yard after the van on high beams
+    and follow it along the roads. Their men shoot from the windows: every hit leaves a hole in
+    the body, and the windshield's first hit stars it.
+  - A shot through the cab's glass costs Ethan 20 of his 100 health. Health shows alone beside the
+    map. At 0, a fade, and the chase starts again from the gate ("They shot you up. Again from the
+    gate." is a draft).
+  - The first SUV pulls alongside on straights and spins out on the wet road at the gas station.
+    The second can't hold the Hill Road's hairpins and falls back.
+  - At the viewpoint, pulled onto its widened bend with the lights off, the second SUV comes past
+    on high beams and loses him: PULL OVER AT THE BUS STOP. With the lights on, it stops behind
+    and keeps shooting. LOSE THEM now says west; east runs into the landslide.
+- **Built, each task tested first:**
+  - the pursuer (7afc64e, `test_pursuer.gd` 6/6);
+  - bullet holes and health alone (b627e4d, `test_bullet_holes.gd` 5/5);
+  - the chase (c7053cf, `test_chase.gd` 7/7);
+  - re-pins for the design: `test_getaway.gd` G2 and `test_poster_end.gd` W14 (18d294e). GO DARK
+    now ends when the chase loses him.
+- **Results:** every suite at 2c86483: 142 runs, all exit 0 with 0 failures, the art check 0
+  failures (`logs/a10/chase/suites/SUMMARY.txt`). The playthrough reached the title screen
+  (`logs/a10/chase/playthrough/playthrough.md`).
+- **Final review** (a fresh reviewer with five live probes): verdict "not ready", 2 critical and 6
+  important. The chase broke in ordinary play, and the 18 passing checks couldn't see it. Every
+  one is fixed in one pass, each with a check that failed first (`test_pursuer.gd` 11/11,
+  `test_chase.gd` 11/11):
+  - **Direction:** a drive-out from most of the gate lane sent both SUVs east, ending the chase
+    in 6 s, and turning east or U-turning lost them with the lights on. Now:
+    - the SUVs wait on the valley road just east of the driveway's mouth, never crossing the
+      compound's gate;
+    - they turn round when the van goes back past them;
+    - the spin-out happens where its sample is crossed.
+  - **Spacing:** the SUVs drove into a van stopped in their lane, and one parked inside a van
+    stopped at the GO DARK marker for good. Now they keep 2 m bumper to bumper, braking on their
+    stopping distance from the van and from each other, and they back off a van that reverses.
+  - Switching off in plain sight no longer loses them: they remember where they saw him stop.
+  - A van blocking their lane is found in their own beams. The GO DARK marker and words point to
+    the viewpoint's lay-by: "Pull off onto the viewpoint's lay-by and switch your lights off
+    (L)." is a draft.
+  - The second SUV sees past the first, and the lead keeps clear of the van's side alongside.
+  - Holes are cleared on Continue and New game.
+  - The first shot through the cab's glass now stars the windshield.
+  - The 5 minors and every ruling are in the C ledger
+    (`.superpowers/sdd/2026-12-16-rework-c3-the-chase/progress.md`).
+- **Rulings:**
+  - a lit van's glow is seen round a bend within 30 m, because the viewpoint sits in a hairpin;
+  - "pull into the viewpoint" means its lay-by's outer edge, 4 m off the road's middle. A van
+    in the road's middle there is found and shot.
+- **The next run may rely on:**
+  - `Pursuer.setup(suv, road, van, start, gap, grip, seed)`, `pulls_alongside`, `sees()`,
+    `spin_out_at()`, `fired`, `lost_van`;
+  - the van presentation's `add_hole()`, `clear_holes()`, `holes()`;
+  - `hud.show_meters(health, -1, -1)`;
+  - Mission 2's `pursuers`, `chase_health`, `chasing()`, `retry_chase()`, `chase_down`.
+- **Unverified (the author's look):** the chase's feel and pace, the marks' look, and the SUVs'
+  high beams sweeping past at the viewpoint. The moments (the spin's 1-3 s shot, the camera low as
+  the beams sweep) wait for Plan E (spec §12).
+- **Next:** Mission 4's SUV (Adrian's, across the airfield; C3 part 3b), C2, C4, Plan E, and the
+  GPU regression.
+
+**Continued 2026-12-16, afternoon and evening (the author's C78 answers; building under C77): the
+story fixes, the crouch key, and Plan D part 1** (`docs/superpowers/plans/2026-12-16-rework-d1-key-cutscenes.md`):
+- **The author's story fixes** (efe719c, 57647f6; the lines are drafts, C03):
+  - At the viewpoint Ethan throws "He trusts me" at Maya. She answers that Adrian stood over her
+    while she typed it, so Lily wouldn't pay, and that she cut the lights.
+  - Her memo is dated 21 NOV, after the rifles night.
+  - The leader's M texts are at 23:36-23:42, off the hit's 23:52 and the gate text's 23:58.
+  - "Lock it anyway, little sister." is said in Mission 1's call.
+  - The card HE TOLD THEM EVERYTHING is cut.
+- **Crouch is C held** (C78): on macOS Godot turns Ctrl+left-click into a right-click, so a
+  crouched Ethan couldn't fire. `crouch` is now the physical C key in `game/project.godot`; in the
+  van, C stays the right indicator. **If the Godot editor is open, reload the project.**
+- **Plan D part 1, built** (each task tested first; re-pins in their own commits):
+  - **Maya's voice memo, played** (3b30201, 314cc36): E (FIND WHAT'S BUZZING) shows her phone with
+    the memo PLAYING. Its lines play as subtitles: Adrian (the first time he is heard), "A long
+    silence.", her "No.". Then the rest of her phone, and Ethan's "...Maya." (a draft). The notice
+    that explained it is gone. `test_memo.gd` 4/4.
+  - **Mission 1's end, held on Ethan** (e547a1c, 49286ec): after the hit, parked in bay 2: wide on
+    the van in the rain (4 s), then Ethan frozen at the wheel through the cracked windshield (5.5 s
+    still, then a 3 s fade to black within the shot). The quiet ending keeps its hold.
+    `test_bay_two_end.gd` 3/3.
+  - **Meanwhile at the crossing** (fcf2e1f, d4c55cc): after the black, the dark van turns back up
+    the hill road. Two of Adrian's men cover the man on the road with a tarp, and the van's doors
+    close on him (the body never shown). The bus shelter's new solar camera's red LED goes out. A
+    phone lights a man's jaw: "BR zero four eight." (a draft). The van drives off, the camera rises
+    over the empty road, then the title. Skippable. `test_cleanup.gd` 5/5.
+- **Bugs found on the way, each fixed with a test that failed first:**
+  - Going to the title from a cutscene's end (an idle frame) let the title's pause switch the
+    physics off with moving bodies still queued for their callbacks. The first physics step after
+    Continue then printed 6 engine errors (`self_list.h:46`). The ending now goes to the title on a
+    physics frame, as the old ending did (`test_cleanup.gd` C5). The pause menu, opened by a key,
+    might do the same while bodies move; no test shows it (unverified).
+  - The bay shot handed play back before its fade, so the HUD showed during the fade to black. A
+    shot's new `out` (the cutscene director) fades it to black itself, and the HUD's new `cover()`
+    keeps it black as the cutscene ends.
+  - The camera's red LED was an OmniLight3D 13 m from the crossing, so the crossing was no longer
+    the dark stretch it is built as (`test_crossing.gd`). Now the LED glows and lights nothing.
+  - Re-pinned for the design: `test_collision.gd` waits 75 s for the title after Mission 1; the
+    cleanup comes first.
+- **The playthrough bot** now leaves out what a black screen hides, and marks any line that first
+  shows on a black screen (there are none). Its transcript at 6dc4663:
+  `logs/a10/cuts/playthrough/playthrough.md`, a new game to the title after the ending, the three
+  new scenes in it.
+- **Plan D part 1's final review** (a fresh reviewer with 8 live probes): 1 critical, 4 important,
+  6 minor. Fixed with tests that failed first (7876a40, c51206a):
+  - **Critical:** choosing Main menu from the pause menu during a cutscene left the cutscene
+    playing over the title and into the next session, lost Mission 2's opening for good, and
+    after the cleanup left a black screen. Going to the title now stops any cutscene
+    (`test_quit_mid_cutscene.gd` 3/3).
+  - **Critical (re-graded):** every cutscene's subtitle lay under the film's letterbox bar, so no
+    line spoken in any cutscene could be read. Subtitles now have their own layer above the bars
+    (`test_cleanup.gd` C6).
+  - The memo's page closed after 6 s, and E then got Ethan out of the van. The page now stays
+    while the memo plays, and E skips it (`test_memo.gd` 6/6).
+  - The dark van drove off backwards at up to 36 m/s. It now pulls away forwards (C7).
+  - The cleanup's staging now stands on the road (C8):
+    - the van is pitched with the grade;
+    - the men stand on the ground (standing, not the seated Sit);
+    - the tarp covers the body;
+    - the doors shot has no man in front of its camera;
+    - every jump in place falls on a cut.
+  - The 6 minors and every ruling are in the D ledger
+    (`.superpowers/sdd/2026-12-16-rework-d1-key-cutscenes/progress.md`).
+- **Results:** every suite after the fix pass, at c51206a: 139 runs, all exit 0 with 0 failures,
+  the art check 0 failures (`logs/a10/cuts/review/suites/SUMMARY.txt`). The playthrough at
+  c51206a reached the title screen, with no line on a black screen
+  (`logs/a10/cuts/playthrough/playthrough.md`). Commands, from the repository root: `bash
+  logs/a10/cuts/review/suites/run_suites.sh <scratch>` (every suite); one test:
+  `LOG_DIR=logs/a10/cuts scripts/run-test.sh <test>.gd 60 600`.
+- **Found, not fixed, for the author's look:** the armed men's model (`syndicate_man.glb`, used by
+  Missions 3 and 4's armed guards and the cleanup's two men) may float. Working out the skinned
+  mesh vertex by vertex, as the renderer draws it, puts its boots about 0.62 m above the ground
+  and makes it about 1.16 m tall, in its rest pose too. The same sum puts the man on the road's
+  sneakers and the patrol guard's soles at 0.00 m. One windowed look would confirm it. The fix
+  would be in the model's import (scale and offset), or one offset where the model is placed;
+  every armed-guard test would need checking.
+- **The next run may rely on:**
+  - `crossing.camera_light(on)`, `camera_lit()`, `camera_point()` (`bus_stop.gd`);
+  - `CrossingCleanup` (`stage()`, `shots()`, `follow()`; signals `spoke`, `quiet`);
+  - a cutscene shot's `out` (seconds faded to black at its end) and `hud.cover()`;
+  - `Scenes.MEMO_PLAYING`, `MEMO_LINES`, `MEMO_REACTION`, `PHONE_REST`; `run.skip_memo()`.
+- **Unverified (a headless run draws nothing; the author's look):**
+  - the cleanup's framing: the men's Sit clip as their crouch, the tarp a flat sheet, the camera's
+    look;
+  - the bay shot's framing;
+  - how the memo's subtitles read.
+  - New scripts have no `.uid` sidecars yet: `head_hider.gd`, Last Run's `opening_cutscene.gd`,
+    `chase_camera.gd`, `crossing_cleanup.gd`. The editor writes them; commit them as cc725e5 did.
+- **The author's to decide:** the draft lines (Maya's answer at the viewpoint, "...Maya.", "BR zero
+  four eight.", "A long silence."); whether the freeze on Dec 18 applies (spec §12: the
+  deliverables).
+- **Next:** C3, Mission 2's chase (`docs/superpowers/plans/2026-12-16-rework-c3-the-chase.md`,
+  written, not yet built). Then Mission 4's SUV (C3 part 3b), C2, C4, Plan E, and the GPU
+  regression.
+
+**Continued 2026-12-16, day (the author: "keep going, do the set pieces next"; building under
+C77): Plan B's review fixed, and Plan C part 1 built** (`docs/superpowers/plans/2026-12-16-rework-c1-set-pieces.md`):
+- **Plan B's final review** (a fresh reviewer on B1 and B2): 1 critical, 7 important, 6 minor. The
+  critical and important ones are fixed, each with a test that failed first (78ccc0e, 744e205):
+  - C1: Mission 2 couldn't be finished in play: the sealed van couldn't open its doors at the
+    warehouse. Now, as at a real consignee, the driver cuts the seal at the door: CUT THE SEAL (E),
+    then OPEN THE REAR DOORS (`test_seal_cut.gd` 4/4). **A story step the design didn't name: the
+    author's to confirm or change.**
+  - I1: the escape's catch rules no longer switch off for good after a step through the fence
+    (`test_escape.gd` E15).
+  - I2: R during the escape is the escape's retry (on foot in the drivers' room, the keys on the
+    board, the gate shut), not a drivable van (`test_recover_escape.gd` 2/2).
+  - I3-I5: Mission 2's end flags, Last Run's ending and the app's lines clear on the game's own
+    reload (`test_session_reload.gd` 3/3).
+  - I6: the van no longer stands on Adrian's mark at the gate (Plan C task 1).
+  - I7: Maya turns to her car when she stops, and Ethan's draft line reads "Get back to the car.
+    Don't let her look." (Lily is already in it, C74). **A draft for the author.**
+  - The 6 minors are in the B ledgers (`.superpowers/sdd/2026-12-16-rework-b*/progress.md`).
+- **Plan C part 1, built (each task tested first, re-pins in their own commits):**
+  - **The standoff, played** (744e205): the gate scene ends with Ethan's rifle on Adrian; HOLD
+    YOUR FIRE; no round fires until Adrian draws ("She's my daughter."); then time slows to 0.3
+    for 1.2 game seconds, the game's one slow motion (normal again on a hit, a loss, a retry, a
+    reload, leaving and while paused). A hit in 1.4 s: his fall under a beat of black, 5 s seen
+    from far off, home. Too slow: he fires first, a fade, the standoff again. After an on-foot
+    cutscene, play now returns to Ethan's own camera (it gave the van's).
+  - **Crouch and strength** (a5e0fe9): Left Ctrl held (the approved `crouch` action, added to
+    `game/project.godot`): slower, shorter, eyes low, knees bent, no sprint; stays down under a low
+    roof. Strength drains sprinting and refills resting; winded at 10 until 40. Guards look for his
+    chest at 0.8 m crouched, so a 1.1 m crate hides him.
+  - **Takedowns and the meters** (f5ba715): behind an unaware armed man, E "Take him down" (35
+    strength, knocked out, a 1 s close shot). HEALTH, STEALTH and STRENGTH show right of the map on
+    foot near guards.
+  - **Dead Freight's ambush, the designed fight** (4815b7c): a 6 s box-in cutscene (its beats now
+    happen even when skipped); GET TO COVER, unarmed; the floodlights die one by one with their
+    rain, and the men see 10 m in the dark; TAKE ONE DOWN gives him the gun he keeps; FIGHT YOUR WAY
+    OUT; CHECK HIS PHONE on the leader; GET OUT through the gate saves stage 1. Maya no longer hands
+    him a gun; her gate lines keep where Lily is and why she stays out (drafts).
+- **Results:**
+  - new tests: standoff 4/4, crouch and strength 4/4, takedown 4/4, wharf fight 7/7, seal cut 4/4,
+    recover in the escape 2/2, session reload 3/3;
+  - re-pins (own commits): test_rescue, test_ending, test_getaway G1, test_loading_bay L5,
+    test_hangar H3, test_maya_gun_lines (G2 and G3 retired, G5 added); test_ambush retired (the
+    wharf fight replaces it);
+  - **every suite: 131 runs at 43e7487, all exit 0 with 0 failures, the art check 0 failures
+    (`logs/a10/sets/suites/SUMMARY.txt`).**
+  - Commands, from the repository root: `bash logs/a10/sets/suites/run_suites.sh <scratch>` (every
+    suite, three workers); one test: `LOG_DIR=logs/a10/sets scripts/run-test.sh <test>.gd 60 400`.
+- **Plan C part 1's final review** (a fresh reviewer, with live probes): no critical findings, 4
+  important, 12 minor. Fixed with tests (529f3e3, 5a6e923):
+  - the rifle no longer follows Ethan into Missions 1-2 after New game or Restart
+    (`test_rifle_left_behind.gd` 2/2);
+  - the STEALTH bar now fills as a guard gets closer to firing, as spec §9.3 says (K4 re-pinned);
+  - the wharf's firing is tested (`test_wharf_fight.gd` A8, checked against a broken copy).
+  - **For the author:** on macOS, Godot turns Ctrl+left-click into a right-click, so while Left
+    Ctrl is held (crouch) a left click aims instead of firing. The spec says "hold Left Ctrl", so a
+    toggle, another key or a macOS-only workaround is the author's choice.
+  - The 12 minors are in the C ledger (`.superpowers/sdd/2026-12-16-rework-c1-set-pieces/progress.md`).
+  - Every suite after the fix pass: 133 runs, all exit 0 with 0 failures, the art check 0 failures
+    (`logs/a10/sets/final/SUMMARY.txt`).
+- **The playthrough bot** (`game/tests/playthrough.gd`, the author's "go through and play the game
+  and catch bugs"): it plays a new game through all four missions to the title after the ending,
+  pressing the player's keys and placing what it can't play (saying so). It writes everything the
+  screen shows to `logs/a10/playthrough/playthrough.md`. Run it with
+  `LOG_DIR=logs/a10/playthrough scripts/run-test.sh playthrough.gd 60 2400`. Not in the suite.
+  - Fixed from it: Last Run opened at the depot instead of the gas station's lot (636bf08,
+    `test_two_days_later.gd` 2/2); the checked run sheet was offered again at the gates (7de1a88,
+    `test_gate_prompts.gd` 2/2).
+- **A first-time reader** (a fresh agent that saw only the transcript) scored it 6.5/10. It
+  followed the big beats: the hit, the guilt, Maya's secret, the rescue, the confession. The plot
+  behind them lost it. **Story decisions for the author (C03), most important first:**
+  - Who sent "He trusts me" from Maya's number, if she said "No" to Adrian?
+  - Adrian's reason to kill Ethan: the memo is dated 19 NOV, before the 20 NOV rifles night (a
+    draft date; 21 NOV fixes it).
+  - M's texts at 23:52-23:58 share minutes with the hit (23:52) and "Gate's opening" (23:58), so
+    the player suspects the hit was a setup (draft times).
+  - The victim is "missing" though hit, and the footage's keeper is unknown: Plan D's cleanup at the
+    crossing answers both.
+  - "Sister" is never said, so Maya can read as Ethan's daughter.
+  - Mission 1 ends with no aftermath of the hit.
+  - Mission 4's turn is rushed: the proof is one document plus a notice that explains it.
+  - The confession is told three times.
+  - Adrian's death and the father get no final beat.
+  - The reader's full report: `logs/a10/playthrough/first_time_reader.md`.
+- **The next run may rely on:**
+  - one gun: the hangar encounter's Handgun, shared by the wharf's encounter
+    (`hangar_encounter.gd build_at`);
+  - `run.fight()` for whichever fight runs;
+  - `driver.crouched`, `strength`, `chest_height()`, `take_down()`;
+  - `armed_guard.can_be_taken_down()`, `taken_down()`, `sight_reach`;
+  - `waterfront.put_out()`, `light_all()`; `lamp_rain.set_dark()`;
+  - `hud.show_meters()`, `meters()`.
+- **Unverified (headless draws nothing; the author's look and play):**
+  - the crouch's look: a 0.35 m knee bend on the legs' IK, with no crouch clip;
+  - the takedown's look: PushStop as the strike;
+  - the far shot of Adrian's fall;
+  - the wharf fight's balance: whether he survives to the dark;
+  - the men carry pistols, though the spec says rifles;
+  - the crouch key set to the left Ctrl only.
+  - If the Godot editor is open, reload the project: `project.godot` gained `crouch`.
+- **The author's to decide:**
+  - who cuts the seal at the warehouse (C1);
+  - Ethan's and Maya's changed draft lines;
+  - the deliverables, the son's name, the Mixamo clips, Blender with the MCP add-on.
+- **Next:** Plan C part 2 (Mission 2's office block escape), C3 (SUVs that chase and shoot), C4
+  (Mission 4's intercept and train), Plan D (cinematic cutscenes), Plan E (life, dawn, the epilogue
+  drive), the GPU regression.
+
+**Continued 2026-12-16, 00:15-00:47 (the author: "keep going, finish missions 3 and 4"; stopped at
+8% battery, never plugged in): Plan B part 2 built** (`docs/superpowers/plans/2026-12-16-rework-b2-missions-three-four.md`):
+- **Two missions from Last Run's code:** Dead Freight, then Last Run (`mission_name()`; the save id
+  stays `last_run`). Dead Freight's opening card plays; LAST RUN / MISSION FOUR follows TWO DAYS
+  LATER.
+- **Dead Freight's gas station start:**
+  - FILL UP, then PAY INSIDE;
+  - the dispatcher's threat (berth 2, 01:40) and the video as a document;
+  - CALL THE NUMBER ON THE POSTER: the father answers, Ethan can't speak;
+  - then Maya's "Whatever they want, do it. Please." and the drive to the waterfront.
+- **Last Run opens on Maya's phone** (FIND WHAT'S BUZZING): her memo with C69's lines, the
+  Mission 2 warnings she sent, the wharf's lighting log, Lily's video.
+- **Lily without hand-holding:** a kneel at the office door, then a cut to the van with Lily
+  aboard (hidden), GET LILY OUT to the service gate; she is already in Maya's car, with no walk.
+- **The ending played:** CALL HIM (T): "It was me."; PUT THE GUN DOWN (E); then the reunion.
+- **Results:**
+  - new tests: four missions 3/3, gas station 6/6, ending call 4/4, Lily rescue 5/5;
+  - re-pins in their own commits: test_last_run, test_ambush, test_waterfront, test_proof,
+    test_ending, test_rescue (R2 and R3 retired);
+  - **every suite: 125 runs, all exit 0 with 0 failures, art check 0 failures
+    (`logs/a10/story2/suites/SUMMARY.txt`, revision b1128cb).**
+- **Stand-ins until later plans:**
+  - Maya still hands over the rifle at the service gate (Plan C's takedown replaces it);
+  - the phone video is a document, and the kneel and the police are lines and cuts (Plan D);
+  - Lily is hidden in the van, not seated;
+  - the cut into the van after the kneel has no fade.
+- **Next:** Plan C (set pieces), Plan D (cinematic cutscenes), Plan E (life, dawn, the epilogue
+  drive), the GPU regression.
+
+**This run (2026-12-15/16 night, the story, camera and cinematics rework; C71-C77; the author
+asleep, building under C77; it stopped at 00:05 with the Mac's battery at 18%, never plugged in):**
+- **Decided and written:**
+  - the design: `docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`;
+  - decisions C71-C77 in `docs/DESIGN_DECISIONS.md`;
+  - `CLAUDE.md` pointed at the rework;
+  - plans: `docs/superpowers/plans/2026-12-15-rework-a-camera.md` (A) and
+    `docs/superpowers/plans/2026-12-16-rework-b1-missions-one-two.md` (B, part 1);
+  - the wanted Mixamo clips: `docs/superpowers/plans/2026-12-16-clips-wanted.md`.
+- **Committed first, as found:** the Codex session's Dec 13 work (785a9ef), Assignment 9's `.uid`
+  sidecars (cf57b3a), the run sheet's 2 pallets (dc97b05).
+- **Built, Plan A (the camera):**
+  - third person behind the van by default; B (`switch_view`) switches first and third person anywhere;
+  - first person on foot, at his eyes, his head hidden for them only, and following his head
+    during clips;
+  - Ethan seated at the wheel, seen from outside, never in the cockpit's view (#355);
+  - the speed and gear readout in third person.
+- **Plan A's final review** (a fresh reviewer): one critical and four important findings, all fixed,
+  each with a test that failed first:
+  - the camera inside the van's hold;
+  - the camera jammed at the docks (it now rises over the roof);
+  - frozen mirror glass;
+  - a headless body in first-person clips;
+  - seated Ethan in the cab-eye cutscene shots;
+  - plus the shock test re-pinned.
+
+  Eight minor findings were deferred (in the plan's ledger, `.superpowers/sdd/`).
+- **Built, Plan B part 1 (Missions 1 and 2's story):**
+  - the hit seen through the windshield for 2 s in third person, then C67's shock shot;
+  - the father's lines over the seal (drafts, no names), the seal log signed, no bill of lading;
+  - the radio appeal;
+  - no van swap: keys handed in at door 3, the drivers' room, the rifles caption (a stand-in for
+    the cutscene), the warning text, the patrols (Assignment 9's guards unchanged), the keys taken
+    back, the gate opening;
+  - the end: LOSE THEM, GO DARK at the viewpoint, the bus shelter at the crossing, the MISSING
+    poster with his father's number ((360) 555-0172, a draft).
+- **Results (exact):**
+  - Baseline: 109 tests, all pass (`logs/a10/baseline/`).
+  - **At the night's end, every suite: 121 runs, all exit 0 with 0 failures, art check 0
+    failures (`logs/a10/night_end/SUMMARY.txt`).**
+  - Re-pins and retirements, each in its own commit with its reason:
+    - eight cockpit and seated-Ethan tests (377224f);
+    - test_sealing H6; test_inspection retired (572cdd2);
+    - test_getaway, test_last_run (82a622e);
+    - Assignment 9's guard tests (setup only, every count equal to its baseline); test_escape
+      (two yard checks retired); test_container_yard (swap checks retired); free exit,
+      loading bay, mission two (f3c47c7);
+    - test_shock_state (c051762).
+- **Found, for the author:**
+  - **Performance:** the GPU check (`logs/a10/gpu/NOTE.txt`) shows the game about four times
+    heavier than on 2026-11-11 at the same court view: 13.6 frames a second, 73.7 ms of GPU.
+    This is not the camera (third person is 11.8 ms cheaper than the cockpit); it needs a run on
+    power and a search.
+  - **Battery:** the Mac stayed on battery all night.
+- **Not done yet (next, in order):**
+  1. Plan B part 2, Missions 3 and 4's story: Dead Freight and Last Run shown as their own missions
+     with titles; the gas station opening; the video and the payphone; Maya's phone; Lily without
+     hand-holding; the ending's call and gun down.
+  2. Plan C, the set pieces: the office block, armed men, takedowns, crouch, meters, the SUV chase,
+     the ambush redesign, the intercept and train, the standoff.
+  3. Plan D, cinematic cutscenes, including the cleanup at the crossing.
+  4. Plan E, life, dawn and the epilogue drive.
+  5. The performance search.
+- **From the author:**
+  - whether the final project still needs the films, export, clean-clone check, pitch ledger and
+    documents by Dec 20;
+  - Chrome connected to the session for the Mixamo clips (or a download);
+  - Blender open with its MCP add-on updated;
+  - the son's name.
+- **The next run may rely on:**
+  - the camera: `van.view`, `van.get_camera()` by view, `get_cockpit_camera()`; `app.set_view()`,
+    `app.view_mode`; `driver.view`, `set_view()`, `pitch_limits()`, `ride()`, `dismount()`,
+    `riding`; `hud.set_drive_readout()`;
+  - Mission 2: `keys_handed_in`, `keys_taken`, `keys_away()`, `retry_on_foot()`,
+    `KEY_HATCH`, `DRIVERS_ROOM`, `KEY_BOARD`, `shelter`, `poster_read`, `radio_due()`,
+    `father_lines()`;
+  - the compound: `compound.let_out()`;
+  - the app: `app._play_lines()`; the `lines_due` signal.
+- **Unverified:**
+  - how any of it looks or plays (no windowed stills of the new camera or Mission 2's new steps);
+  - the mouse look (headless Godot cannot capture it);
+  - the stand-in positions of the key hatch, the drivers' room and the board against the patrols'
+    sight in real play.
+
 **This run (2026-11-23/24, #450-#467: Assignment 8, the pitch film, built overnight under #467):**
 - **Built:** the film `youtube/blackridge-pitch/exports/landscape/blackridge-pitch.mp4` (not in
   Git): 3840×2160, 30 fps, 218.5 s, 317,949,575 bytes, SHA-256

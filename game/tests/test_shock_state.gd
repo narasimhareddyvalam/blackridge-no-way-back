@@ -1,10 +1,12 @@
 extends SceneTree
 ## Assignment 7's state test for the shock (the fourth clip, C67), driven through the game with
-## real input as the pins are: when the van comes to rest after the hit, the shot plays: Ethan seen
-## seated (his model shown, his body still inactive in the van), his own player on shock/Shock,
-## the cutscene's camera current, both wrists on their places at the wheel's rim once the grip has
-## closed (#404; read where the IK's result shows, in skeleton_updated); when it ends (SHOCK_SECONDS) he is hidden again and the cab's
-## camera is back; and "DRIVE." still comes HOLD_SECONDS after the stop (PIN4 unchanged).
+## real input as the pins are: in the hold after the hit the shot plays (after the shelter camera's
+## footage since rework Plan E part 6, C79; re-pinned to read the shot by its name, not by seconds
+## from the stop): Ethan seen seated (his model shown, his body still inactive in the van), his own
+## player on shock/Shock, the cutscene's camera current, both wrists on their places at the wheel's
+## rim once the grip has closed (#404; read where the IK's result shows, in skeleton_updated); when
+## it ends he stays seated and the cab's camera is back; and "DRIVE." comes once both HOLD_SECONDS
+## and the hold's shots have passed (PIN4).
 
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
@@ -47,6 +49,7 @@ func _run() -> void:
 	_hud = _app.get_node("DrivingHud")
 	await process_frame
 	_app.call("_resume")
+	_app.call("_enter_van")
 	await physics_frame
 	var driver := _app.get("driver") as CharacterBody3D
 	_route.set("stage", Mission.ENCOUNTER_STAGE)
@@ -79,7 +82,7 @@ func _run() -> void:
 	var seen_seated := false
 	var playing_shock := false
 	var cutscene_camera := false
-	var after_hidden := false
+	var after_seated := false
 	var after_cab := false
 	var worst_grip := -1.0
 	var skeleton := driver.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
@@ -91,34 +94,49 @@ func _run() -> void:
 				skeleton.find_bone("mixamorig_%sHand" % ["Left", "Right"][side]))).origin)
 	var player := driver.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	var cut := _app.get("cutscene") as Node
+	var shock_at := -1.0
+	var shots_over := -1.0
 	clock = 0.0
-	while clock < 20.0 and hit:
+	while clock < 30.0 and hit:
 		await physics_frame
 		clock += TICK
 		if stopped_at < 0.0 and bool(_van.get("held")) and absf(float(_van.get("speed"))) < 0.05:
 			stopped_at = clock
-		if stopped_at >= 0.0 and clock - stopped_at > 0.5 and clock - stopped_at < 2.5:
+		var playing := bool(cut.get("playing"))
+		if playing and shock_at < 0.0 \
+				and String((cut.call("shot_names") as Array)[int(cut.get("shot"))]) == "shock":
+			shock_at = clock
+		if stopped_at >= 0.0 and shock_at >= 0.0:
+			if playing:
+				shots_over = -1.0
+			elif shots_over < 0.0:
+				shots_over = clock
+		if shock_at >= 0.0 and clock - shock_at > 0.5 and clock - shock_at < 2.5:
 			seen_seated = seen_seated or (driver.visible and not bool(driver.get("active")))
 			playing_shock = playing_shock or player.current_animation == "shock/Shock"
 			cutscene_camera = cutscene_camera or (cut.get("camera") as Camera3D).is_current()
 			for index in range(2):
 				worst_grip = maxf(worst_grip, wrists[index].distance_to(
 					(targets[index] as Node3D).global_position))
-		if stopped_at >= 0.0 and clock - stopped_at > 3.75 and clock - stopped_at < 3.95:
-			after_hidden = not driver.visible
+		if shots_over >= 0.0 and clock - shots_over > 0.05 and clock - shots_over < 0.25:
+			after_seated = driver.visible and bool(driver.get("riding"))
 			after_cab = (_van.call("get_camera") as Camera3D).is_current()
 		if bool(_route.get("fleeing")) and drive_at < 0.0:
 			drive_at = clock
+		if drive_at >= 0.0 and shots_over >= 0.0 and clock - shots_over >= 0.3:
 			break
-	check(("SHOCK STATE: as the van comes to rest the shot plays: Ethan seen seated (%s), his own "
+	check(("SHOCK STATE: in the hold the shot plays: Ethan seen seated (%s), his own "
 		+ "player on shock/Shock (%s), the cutscene's camera current (%s)") % [seen_seated,
 		playing_shock, cutscene_camera], hit and seen_seated and playing_shock and cutscene_camera)
 	check("SHOCK STATE: his wrists stay within %.3f m of their places at the rim (under 0.03)"
 		% worst_grip, worst_grip >= 0.0 and worst_grip < 0.03)
-	check(("SHOCK STATE: after it he is hidden again (%s), the cab's camera back (%s), and DRIVE. "
-		+ "comes %.2f s after the stop (HOLD_SECONDS %.1f)") % [after_hidden, after_cab,
-		drive_at - stopped_at, Mission.HOLD_SECONDS], after_hidden and after_cab
-		and absf(drive_at - stopped_at - Mission.HOLD_SECONDS) < 0.05)
+	var due := maxf(Mission.HOLD_SECONDS, shots_over - stopped_at)
+	check(("SHOCK STATE: after it he stays seated at the wheel, seen from outside (C75) (%s), the "
+		+ "view's camera back (%s), and DRIVE. comes %.2f s after the stop, once both "
+		+ "HOLD_SECONDS (%.1f) and the shots (over %.2f s in) have passed") % [after_seated,
+		after_cab, drive_at - stopped_at, Mission.HOLD_SECONDS, shots_over - stopped_at],
+		after_seated and after_cab and shots_over >= 0.0
+		and absf(drive_at - stopped_at - due) < 0.05)
 	_finish()
 
 

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PLAYTHROUGH: 427 lines written to /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/pt/logs/a10/playthrough/playthrough.md
+PLAYTHROUGH RESULT: reached the title screen
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

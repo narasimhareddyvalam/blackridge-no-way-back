@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: E1: the reunion plays (false), they speak, the hill road named (false), police lights coming (false), the statement card (false, the hill road false), SIX MONTHS LATER (false)
+FAIL: E2: the epilogue plays (none)
+ENDING RESULT: 0/2 passed; 2 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

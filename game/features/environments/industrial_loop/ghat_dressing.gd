@@ -1,9 +1,20 @@
 extends Node3D
 
 const GhatRoad = preload("ghat_road.gd")
+const Build = preload("res://shared/components/mesh_builder.gd")
+const Prop = preload("res://shared/components/prop_placer.gd")
+const BusStop = preload("bus_stop.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The forest at night along the ghat road (C85): the wet trees dripping, frogs and insects, heard
+## from the woods at these shares of the road's length, each in the trees on alternate sides; an
+## owl now and then from deeper in, near the top.
+const FOREST_AT: Array[float] = [0.2, 0.45, 0.7, 0.9]
+const FOREST_DB := -12.0
+const OWL_AT := 0.55
+const OWL_DB := -10.0
 const SIGNS = preload("art/road_signs.png")
-const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/rock_moss_set_02/" \
-	+ "rock_moss_set_02.gltf"
+const ROCKS := "res://features/environments/industrial_loop/polyhaven/models/mossy_rocks/" \
+	+ "mossy_rocks.gltf"
 const STONE := "res://features/environments/industrial_loop/polyhaven/textures/" \
 	+ "rustic_stone_wall/rustic_stone_wall_%s_1k.jpg"
 const CELLS := {"hairpin_left": 0, "hairpin_right": 1, "curve_left": 2, "curve_right": 3,
@@ -44,6 +55,9 @@ const DELINEATOR_STEP := 13
 const WARNING_LEAD := 30
 const CURVE_RADIUS := 45.0
 const CROSSING_LEAD := 15
+## The BUS STOP flag stands this many road samples beyond the shelter, the way the van comes down,
+## where a bus stopping at the shelter has its front door.
+const FLAG_BEYOND := 2
 const LANDSLIDE_LENGTH := 9
 const RUN_EXTENSION := 2
 const RUN_GAP := 6
@@ -51,8 +65,10 @@ const RUN_GAP := 6
 ## 200 ft (61 m) apart on straights and S = 3 sqrt(R - 50) ft on curves (MUTCD 3F.04); a
 ## weathered SPEED LIMIT 45 (R2-1) at the loop's start, its post leaning, and a clean one where
 ## the valley begins after the descent; deer crossings (W11-3) where the forest meets the road;
-## mile markers (D10-1) at the start and a mile on; dry branches on the verge, one just onto the
-## asphalt's edge; litter on the verges; a bin at the viewpoint's lay-by.
+## mile markers (D10-1) at the start and a mile on; dry branches on the verge, clear of the asphalt
+## (the one that lay just onto its edge moved back, the author, 2026-12-19: "make sure there are no
+## trees on the road where van is suppose to be driven"); litter on the verges; a bin at the
+## viewpoint's lay-by.
 const VALLEY_TANGENT := 61.0
 const VALLEY_TIGHTEST := 12.0
 const KEEP_CLEAR_GROW := 2.0
@@ -69,14 +85,29 @@ const TYRE := "res://features/environments/depot_yard/polyhaven/models/old_tyre/
 const BIN_BASE := 0.072
 ## Each branch: road sample, side, how far out from the asphalt's edge its middle lies.
 ## (The branches spread 0.88 m either side of their middle across the road, as measured.)
-const BRANCHES := [[150, -1.0, 1.1], [470, 1.0, 0.68], [900, -1.0, 1.2]]
+const BRANCHES := [[150, -1.0, 1.1], [470, 1.0, 1.1], [900, -1.0, 1.2]]
 ## Each piece of litter: model, sample, side, out from the asphalt's edge, lying on its side.
 const LITTER := [["can_rusted", 1000, -1.0, 0.7, true], ["plastic_bottle_gallon", 1025, 1.0, 0.9,
-	true], ["wine_bottles_01", 1040, -1.0, 0.6, true], ["old_tyre", 600, -1.0, 1.0, true],
+	true], ["wine_bottles", 1040, -1.0, 0.6, true], ["old_tyre", 600, -1.0, 1.0, true],
 	["can_rusted", 407, 1.0, 0.4, true]]
 const LAYBY_APEX := 405
 ## The lay-by's bin stands on its open side, the view's, away from the walls on its inner side.
 const LAYBY_SIDE := 1.0
+## The viewpoint at the lay-by (C87; the author, 2026-12-19: "even when maya confronts ethan ...
+## make the locations more lively"): on its open side, where nothing walls the view, a bench facing
+## the view (Poly Haven's "Modular Street Seating" by Stuart Attenborrow, CC0: one bench with its
+## back and arms), a coin-operated viewer on its post and an information board on two posts, as a
+## hill road's viewpoint has them; each on the ground beyond the verge, clear of where Maya waits
+## and her car. Each is (road sample, out from the asphalt's edge); the spots and the viewer's and
+## board's make are Claude Code's. They are set down once the world is built (deferred), on the
+## ground's bodies as they finally stand: the road's skirt is built after this dressing.
+const VIEW_BENCH := Vector2(400.0, 2.0)
+const VIEW_VIEWER := Vector2(408.0, 1.6)
+const VIEW_BOARD := Vector2(395.0, 2.4)
+const SEATING := "modular_street_seating"
+const BENCH_PARTS: Array[String] = ["crossbar", "legs_double", "legs_single",
+	"suspended_support_01", "back_support_r", "back_support_l", "arm_rest_01", "arm_rest_02",
+	"seat", "seat_back"]
 
 var guardrail_segments: int = 0
 var wall_segments: int = 0
@@ -139,6 +170,19 @@ func build(road: RefCounted, terrain: Node3D, concrete: Material, landslide_at: 
 	_branches()
 	_litter()
 	_layby_bin()
+	call_deferred("_viewpoint")
+	_forest_sounds()
+
+
+func _forest_sounds() -> void:
+	for index in range(FOREST_AT.size()):
+		var sample := clampi(roundi(FOREST_AT[index] * (_points.size() - 1)), 0, _points.size() - 1)
+		var side := 1.0 if index % 2 == 0 else -1.0
+		PlaceSound.place(self, "ForestNight%d" % (index + 1), "forest_night", FOREST_DB,
+			_beside(sample, side, 9.0) + Vector3.UP * 2.0, 15.0, 90.0)
+	var top := clampi(roundi(OWL_AT * (_points.size() - 1)), 0, _points.size() - 1)
+	PlaceSound.place(self, "Owl", "owl_hoot", OWL_DB, _beside(top, -1.0, 28.0) + Vector3.UP * 9.0,
+		12.0, 160.0, Vector2(50.0, 120.0), 20.0, 8531)
 
 
 func _drops(landslide: int, outside_rails: Array[Vector2]) -> Array[PackedByteArray]:
@@ -339,7 +383,7 @@ func _branches() -> void:
 		var index := _clear_of_barriers(int(branch[0]), side)
 		var at := _beside(index, side, float(branch[2]))
 		var turn: float = _road.heading_at(index) + deg_to_rad(8.0 * side)
-		_place(POLYHAVEN % ["dry_branches_medium_01", "dry_branches_medium_01"], "Branch",
+		_place(POLYHAVEN % ["dry_branches", "dry_branches"], "Branch",
 			Transform3D(Basis(Vector3.UP, turn), at), {"kind": "branch", "index": index})
 
 
@@ -357,7 +401,7 @@ func _litter() -> void:
 		var path := TYRE if asset == "old_tyre" else POLYHAVEN % [asset, asset]
 		var placed := _place(path, "Litter", Transform3D(turn * lying, at), {"kind": "litter",
 			"asset": asset, "index": index})
-		if asset == "wine_bottles_01":
+		if asset == "wine_bottles":
 			for bottle in placed.get_children():
 				if not String(bottle.name).ends_with("bordeaux"):
 					bottle.queue_free()
@@ -380,6 +424,65 @@ func _layby_bin() -> void:
 	var bag := _beside(LAYBY_APEX + 1, LAYBY_SIDE, 0.75)
 	_place(POLYHAVEN % ["trashbag", "trashbag"], "Litter", Transform3D(Basis(Vector3.UP, 0.7),
 		bag), {"kind": "litter", "asset": "trashbag", "index": LAYBY_APEX + 1})
+
+
+func _viewpoint() -> void:
+	var bench := (load(POLYHAVEN % [SEATING, SEATING]) as PackedScene).instantiate() as Node3D
+	bench.name = "ViewpointBench"
+	add_child(bench)
+	for part in bench.find_children("*", "MeshInstance3D", true, false):
+		if not BENCH_PARTS.has(String(part.name)):
+			part.free()
+	_view_item(bench, VIEW_BENCH, "bench")
+	Prop.solid(bench, Vector3(-1.16, 0.45, -0.05), Vector3(2.4, 0.9, 0.7))
+	var paint := Build.material(Color(0.17, 0.32, 0.22), 0.45)
+	var steel := Build.material(Color(0.22, 0.23, 0.24), 0.5)
+	var viewer := Node3D.new()
+	viewer.name = "CoinViewer"
+	add_child(viewer)
+	Build.cylinder(viewer, Vector3.UP * 0.02, 0.22, 0.04, steel).name = "Base"
+	Build.cylinder(viewer, Vector3.UP * 0.54, 0.07, 1.0, paint).name = "Post"
+	Build.box(viewer, Vector3.UP * 1.09, Vector3(0.12, 0.1, 0.12), steel).name = "Yoke"
+	Build.box(viewer, Vector3.UP * 1.26, Vector3(0.36, 0.26, 0.32), paint).name = "Head"
+	for side: float in [-1.0, 1.0]:
+		var lens := Build.cylinder(viewer, Vector3(side * 0.08, 1.28, 0.2), 0.055, 0.1, steel)
+		lens.rotation.x = PI / 2.0
+		lens.name = "LensHood"
+	Build.box(viewer, Vector3(0.0, 1.31, -0.19), Vector3(0.3, 0.1, 0.08), steel).name = \
+		"Eyepieces"
+	Build.box(viewer, Vector3(0.0, 1.13, -0.13), Vector3(0.12, 0.1, 0.06), steel).name = "CoinBox"
+	Prop.solid(viewer, Vector3.UP * 0.7, Vector3(0.4, 1.4, 0.45))
+	_view_item(viewer, VIEW_VIEWER, "viewer")
+	var timber := Build.material(Color(0.36, 0.27, 0.19), 0.85)
+	var board := Node3D.new()
+	board.name = "ViewpointBoard"
+	add_child(board)
+	for side: float in [-1.0, 1.0]:
+		Build.box(board, Vector3(side * 0.7, 1.0, 0.0), Vector3(0.1, 2.0, 0.1), timber).name = "Post"
+	Build.box(board, Vector3(0.0, 1.45, 0.0), Vector3(1.3, 0.85, 0.04), timber).name = "Board"
+	Build.box(board, Vector3(0.0, 1.42, -0.022), Vector3(1.2, 0.68, 0.004), Build.material(Color(
+		0.74, 0.8, 0.72), 0.8)).name = "Panel"
+	Build.box(board, Vector3(0.0, 1.8, -0.023), Vector3(1.2, 0.1, 0.004), Build.material(Color(
+		0.2, 0.3, 0.26), 0.8)).name = "Title"
+	Build.box(board, Vector3(0.0, 2.02, 0.0), Vector3(1.6, 0.04, 0.32), timber).name = "Cap"
+	Prop.solid(board, Vector3.UP * 1.0, Vector3(1.5, 2.0, 0.15))
+	_view_item(board, VIEW_BOARD, "board")
+
+
+## Stands `node` at `spot` (a road sample, out from the asphalt's edge) on the lay-by's open side,
+## its front (+z) to the view, on the ground (the ground's body where a ray finds it), listed.
+func _view_item(node: Node3D, spot: Vector2, kind: String) -> void:
+	var index := int(spot.x)
+	var at := _beside(index, LAYBY_SIDE, spot.y)
+	var space := get_world_3d().direct_space_state
+	var hit := space.intersect_ray(PhysicsRayQueryParameters3D.create(at + Vector3.UP * 4.0, at
+		+ Vector3.DOWN * 4.0, 1))
+	if not hit.is_empty():
+		at.y = (hit["position"] as Vector3).y
+	var out := (_frame(index)["right"] as Vector3) * LAYBY_SIDE
+	node.global_transform = Transform3D(Basis(Vector3.UP, atan2(out.x, out.z)), at)
+	Prop.fit(node, self, at)
+	roadside.append({"kind": kind, "index": index, "node": node, "at": node.global_position})
 
 
 ## The nearest sample to `index` with no rail or wall on `side` for 3 samples either way, so that
@@ -479,7 +582,8 @@ func _crossing_signs(index: int) -> void:
 		_sign("ahead", lead, side, 1.35, "plate", _road.heading_at(lead) + facing)
 		_sign("pedestrian", near, side, 2.15, "diamond", _road.heading_at(near) + facing)
 		_sign("arrow_down_left", near, side, 1.35, "plate", _road.heading_at(near) + facing)
-	_sign("bus_stop", posmod(index - 3, count), 1.0, 2.25, "flag")
+	_sign("bus_stop", posmod(index + BusStop.SHELTER_AHEAD + FLAG_BEYOND, count), 1.0, 2.25,
+		"flag")
 
 
 func _landslide(index: int) -> void:

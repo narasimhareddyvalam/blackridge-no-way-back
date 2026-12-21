@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: G1: out of the compound, in his van, white, its seal cut at the warehouse's door (the Plan B review's C1): LOSE THEM (LOSE THEM)
+PASS: G2: at the viewpoint, GO DARK; the lights off, PULL OVER AT THE BUS STOP (PULL OVER AT THE BUS STOP)
+PASS: G3: driving past the shelter at speed does not end the mission (passed true, ended false)
+FAIL: G4: stopped at the shelter, the poster read, the mission ends as Mission 1's: the HUD gone (false), the engine off (false); the save holds Mission 3's start (the_wrong_cargo, stage -1)
+FAIL: G5: then black, and back to the title screen, with no title card on the way (title false)
+GETAWAY RESULT: 3/5 passed; 2 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

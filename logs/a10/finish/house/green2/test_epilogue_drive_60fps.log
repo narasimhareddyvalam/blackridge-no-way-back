@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: D1: at 27.0 s the drive (true): the van on the street facing along it true, its camera current true, three heads in the cab (1.47 up, -0.45 across, 1.44 up, 0.60 across, 1.14 up, 0.06 across), the music true
+PASS: D2: W took the van 11.8 m in 3 s, A turned it 0.59 rad left, steered into the side it went 5.60 m from the road's middle (edge 5.6), still heading along it (0.98)
+PASS: D3: B to the driver's seat true, Ethan hidden from it true; B again behind true
+PASS: D4: the drive ended true, the epilogue went on at 35.2 s, the house's van shown false; the messages ["Found them.", "All three?", "Yes.", "Don\'t approach them. Not yet."], then ["black", "title"]
+EPILOGUE DRIVE RESULT: 4/4 passed; 0 failed
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

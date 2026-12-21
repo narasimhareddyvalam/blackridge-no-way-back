@@ -1,0 +1,160 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+FILM      1  take t6a from the stage 1 save (/private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/home_wrong_cargo_t6a/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back/film_a10_wrong_cargo.cfg)
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+INPUT      3  the mouse pointer moved to the window's bottom-right corner (1278.0, 798.0), off the menus
+FILM      4  OBJECTIVE DRIVE TO THE WAREHOUSE COMPOUND / 
+INPUT    121  Enter (Continue from the checkpoint)
+STATE    146  van:D
+FILM    265  loaded and sealed at the shed, at (-47.7, -0.1, 26.1) facing (0.0, 0.0, 1.0); DRIVE TO THE WAREHOUSE COMPOUND
+INPUT    265  W, A and D: out of the shed's yard by its exit lane, under the barrier
+INPUT   1529  W, A and D: west, north and east along the valley road to the compound
+FILM   1800  road: sample 1069 at (-86.1, -0.2, 79.0), 4.4 m/s, van health 100, chase health 100;
+FILM   2100  road: sample 1080 at (-101.6, -0.2, 95.0), 4.6 m/s, van health 100, chase health 100;
+FILM   2400  road: sample 1091 at (-108.0, -0.2, 116.9), 4.5 m/s, van health 100, chase health 100;
+FILM   2700  road: sample 1102 at (-104.5, -0.2, 138.4), 4.4 m/s, van health 100, chase health 100;
+FILM   3000  road: sample 1113 at (-92.0, -0.2, 156.2), 4.6 m/s, van health 100, chase health 100;
+FILM   3300  road: sample 1128 at (-64.9, -0.2, 167.9), 9.0 m/s, van health 100, chase health 100;
+FILM   3600  road: sample 1158 at (-4.9, -0.2, 169.7), 12.8 m/s, van health 100, chase health 100;
+FILM   3900  road: sample 1191 at (60.2, -0.2, 171.3), 13.0 m/s, van health 100, chase health 100;
+FILM   4200  road: sample 1223 at (124.1, -0.2, 172.9), 12.7 m/s, van health 100, chase health 100;
+FILM   4427  OBJECTIVE STOP AT THE BOOTH / Pull up level with the guard's window, then press E to hand the guard the run sheet.
+FILM   4450  at the compound's turn at (177.5, -0.2, 173.0); the booth's line x 199.45
+INPUT   4450  W, A and D: east along the road to the driveway, slowing
+INPUT   4706  A held full, W to keep 2 m/s: the left turn into the compound's driveway
+FILM   5021  turned into the driveway at x 199.60 z 167.21 (the line 199.45)
+INPUT   5021  W and S, A and D to hold the van on the booth's line: up to the guard's window, S to stop level with it
+FILM   5021  booth: x 199.60 z 167.21 heading 0.097 gap 16.15
+FILM   5051  booth: x 199.65 z 166.31 heading 0.028 gap 15.28
+FILM   5081  booth: x 199.66 z 165.50 heading 0.014 gap 14.47
+FILM   5111  booth: x 199.67 z 164.74 heading 0.003 gap 13.72
+FILM   5141  booth: x 199.67 z 163.99 heading -0.005 gap 12.98
+FILM   5171  booth: x 199.66 z 163.24 heading -0.011 gap 12.23
+FILM   5201  booth: x 199.65 z 162.49 heading -0.015 gap 11.48
+FILM   5231  booth: x 199.64 z 161.74 heading -0.018 gap 10.73
+FILM   5261  booth: x 199.63 z 160.99 heading -0.019 gap 9.98
+FILM   5291  booth: x 199.61 z 160.24 heading -0.019 gap 9.23
+FILM   5321  booth: x 199.60 z 159.49 heading -0.019 gap 8.48
+FILM   5351  booth: x 199.58 z 158.74 heading -0.019 gap 7.73
+FILM   5381  booth: x 199.57 z 157.99 heading -0.019 gap 6.98
+FILM   5411  booth: x 199.56 z 157.24 heading -0.019 gap 6.23
+FILM   5441  booth: x 199.54 z 156.49 heading -0.019 gap 5.48
+FILM   5471  booth: x 199.53 z 155.74 heading -0.019 gap 4.73
+FILM   5501  booth: x 199.51 z 154.99 heading -0.017 gap 3.98
+FILM   5531  booth: x 199.50 z 154.25 heading -0.016 gap 3.24
+FILM   5561  booth: x 199.49 z 153.58 heading -0.014 gap 2.57
+FILM   5591  booth: x 199.48 z 153.00 heading -0.013 gap 1.98
+FILM   5621  booth: x 199.48 z 152.49 heading -0.012 gap 1.48
+FILM   5651  booth: x 199.47 z 152.06 heading -0.011 gap 1.05
+FILM   5681  booth: x 199.47 z 151.71 heading -0.011 gap 0.70
+FILM   5711  booth: x 199.46 z 151.44 heading -0.010 gap 0.42
+FILM   5714  OBJECTIVE STOP AT THE BOOTH / Pull in closer to the booth: the guard can't reach your window from there.
+FILM   5724  OBJECTIVE STOP AT THE BOOTH / Stop here, level with the guard's window, then press E to hand the guard the run sheet.
+FILM   5741  booth: x 199.46 z 151.24 heading -0.010 gap 0.22
+FILM   5764  creeping to the window ended at (199.5, -0.1, 151.1) facing (-0.01, 0.0, -1.0), 0.00 m/s, against ["/root/FirstDrive/IndustrialLoop/HillTerrain/HillCollision at (199.4, 0.0, 148.6)"]
+FILM   5825  at the booth (true, gap 0.11); the radio's appeal heard on the way: true; STOP AT THE BOOTH
+INPUT   5825  E (hand the guard the run sheet)
+FILM   5826  OBJECTIVE WAIT AT THE GATE / The guard is checking the run sheet.
+FILM   6477  OBJECTIVE WAIT FOR THE GATE / The gate is sliding open.
+FILM   7076  OBJECTIVE DRIVE IN / The guard says door 3, the east warehouse.
+FILM   7137  the gate open; DRIVE IN
+INPUT   7137  W, A and D: in through the gate and across the yard past door 3, S to stop
+FILM   7322  OBJECTIVE CUT THE SEAL / The guard logged its number at the gate: stop, get out and press E at the back.
+FILM   8250  past door 3 at (254.3, -0.1, 141.5) facing (1.0, 0.0, 0.01); CUT THE SEAL
+INPUT   8250  S held to a stop, E (get out of the van)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1308)
+       [1] _step_out (res://app/first_drive.gd:1294)
+STATE   8268  clip:ExitVan
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+STATE   8460  foot
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+INPUT   8481  W held, the view turned to each point: to the van's rear doors
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+INPUT   8710  E (cut the seal)
+FILM   8713  OBJECTIVE OPEN THE REAR DOORS / They can't open once docked: stop, get out and press E at the back.
+INPUT   8801  E (open the rear doors)
+FILM   9761  OBJECTIVE BACK ONTO DOOR 3 / The east warehouse's open door: press Q until R lights, then back in slowly between the guides to the bumpers.
+INPUT   9791  W held, the view turned to each point: round the opened door to beside the van
+INPUT   9985  E (get in the van)
+STATE  10033  clip:EnterVan
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+STATE  10174  van:D
+FILM  10205  door 3's line x 248.00, bumpers z 131.63; BACK ONTO DOOR 3
+INPUT  10205  Q (the lever: D -> next notch)
+STATE  10206  van:N
+INPUT  10217  Q (the lever: N -> next notch)
+STATE  10218  van:R
+FILM  10229  the lever in R
+INPUT  10249  W held (the lever in R), A held full: backing round to face out from door 3
+INPUT  10712  S held to a stop (from 1.0 m/s)
+INPUT  10718  S held to a stop (from 0.1 m/s)
+INPUT  10718  Q (the lever: R -> next notch)
+STATE  10720  van:N
+INPUT  10729  Q (the lever: N -> next notch)
+STATE  10730  van:D
+FILM  10741  the lever in D
+INPUT  10761  W, A and D: forward to straighten in line with door 3
+INPUT  11037  S held to a stop (from 1.3 m/s)
+FILM  11045  lined up at (249.0, -0.1, 142.5) facing (-0.04, 0.0, 1.0)
+INPUT  11045  B (tap: the driver's seat: in R the view is the van's rear camera and its guides)
+FILM  11083  view first, camera @Camera3D@27846
+INPUT  11083  Q (the lever: D -> next notch)
+STATE  11084  van:N
+INPUT  11095  Q (the lever: N -> next notch)
+STATE  11096  van:R
+FILM  11107  the lever in R
+FILM  11130  backing with the camera RearCamera
+INPUT  11130  W held lightly (the lever in R), A and D to keep between the guides, S to ease: backing onto the dock
+FILM  11769  OBJECTIVE HAND IN YOUR KEYS / Get out (E) and take them to the dock office's hatch beside door 3.
+FILM  11949  at door 3: docked; stage 3; HAND IN YOUR KEYS / Get out (E) and take them to the dock office's hatch beside door 3.
+INPUT  11949  B (tap: back to the view behind the van)
+FILM  11989  view third, camera ChaseCamera
+FILM  12079  game time 201.3 s (12079 physics frames)
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 80 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 21 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/wrong_cargo_t6a.ogv
+6040 frames at 30 FPS (movie length: 00:03:21:10), recorded in 00:26:53 (12% of real-time speed).
+CPU render time: 13.93 seconds (average: 2.31 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 484.69 seconds (average: 80.25 ms/frame)
+--------------------------------------------------------------------------------

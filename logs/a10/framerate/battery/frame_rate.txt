@@ -1,0 +1,8 @@
+power at the start: Now drawing from 'Battery Power' /  -InternalBattery-0 (id=23593059)	57%; discharging; 3:28 remaining present: true
+renderer forward_plus, 3D scaling mode 4 at 0.75, window (1280.0, 800.0), vsync off, Apple M4 (Apple9)
+the van set back on the road 9 times
+power at the end: Now drawing from 'Battery Power' /  -InternalBattery-0 (id=23593059)	49%; discharging; 1:12 remaining present: true
+the loop road, 600 s: 5670 frames in 600.9 s, 9.4 FPS on average, slowest one-second stretch 1.0 FPS; frame time median 102.06 ms, slowest 5% from 124.38 ms, slowest 1% from 130.80 ms, longest 1002.31 ms
+parked: the airfield's apron, facing the hangar: 130 frames in 12.1 s, 10.8 FPS on average, slowest one-second stretch inf FPS; frame time median 92.85 ms, slowest 5% from 98.33 ms, slowest 1% from 99.53 ms, longest 100.26 ms
+parked: the airfield's derelict corner: 151 frames in 12.0 s, 12.5 FPS on average, slowest one-second stretch inf FPS; frame time median 79.78 ms, slowest 5% from 84.69 ms, slowest 1% from 85.39 ms, longest 85.46 ms
+parked: the track by the service gate, facing the rig: 151 frames in 12.1 s, 12.5 FPS on average, slowest one-second stretch inf FPS; frame time median 80.01 ms, slowest 5% from 84.50 ms, slowest 1% from 85.58 ms, longest 88.65 ms

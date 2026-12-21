@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+debug view shown: false; men: 3; Ethan at the apron's middle (960.0, 0.0, -154.0)
+Headless CPU price of the guards: wall time between frames, 300 measured after 60 to warm up, at a fixed 60 fps, the debug view off
+case                     mean ms    p95 ms    max ms   the men's states at the end
+empty scene               0.0049    0.0050    0.0640   {  }
+3 men, frozen             2.0464    2.5760    4.4870   { "patrol": 3 }
+3 men, thinking           2.2391    2.8930    3.1260   { "patrol": 3 }
+24 men, frozen            2.1469    2.7580    3.0900   { "patrol": 24 }
+24 men, thinking          3.2591    3.8700    4.5980   { "patrol": 14, "attack": 10 }
+PER MAN, 3 men: 0.0643 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0463 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0148, 0.0139, 0.0138 ms; mean 0.0142 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+COST RESULT: 5 cases measured
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

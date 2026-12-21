@@ -46,13 +46,16 @@ var warned := false
 var warnings_sent := 0
 var vehicle: CharacterBody3D
 var driver: CharacterBody3D
-## The compound's fence outline (x, z); once Ethan is out of it, through the cut, the guards
-## inside no longer catch him.
+## The compound's fence outline (x, z); while Ethan is out of it, through the cut, the guards
+## inside don't catch him; back in, they do again.
 var area := PackedVector2Array()
 var outside := false
 var _out_for := 0.0
 var _in_van_for := 0.0
 var _catching := false
+## Whether a guard reaching the van with Ethan still in it catches him (the first escape's trap);
+## the rework's escape starts with him out of it (C73), so the mission turns it off.
+var in_van_catch := true
 
 
 func _ready() -> void:
@@ -97,6 +100,8 @@ func _physics_process(delta: float) -> void:
 	if _catching or vehicle == null or driver == null:
 		return
 	if bool(vehicle.get("occupied")):
+		if not in_van_catch:
+			return
 		var lead := guards[0]
 		_in_van_for = _in_van_for + delta if bool(lead.get("arrived_first")) else 0.0
 		if _in_van_for >= IN_VAN_CATCH:
@@ -104,9 +109,8 @@ func _physics_process(delta: float) -> void:
 		return
 	if not bool(driver.get("active")):
 		return
-	if not area.is_empty() and not Geometry2D.is_point_in_polygon(Vector2(
-			driver.global_position.x, driver.global_position.z), area):
-		outside = true
+	outside = not area.is_empty() and not Geometry2D.is_point_in_polygon(Vector2(
+		driver.global_position.x, driver.global_position.z), area)
 	if outside:
 		return
 	_out_for += delta

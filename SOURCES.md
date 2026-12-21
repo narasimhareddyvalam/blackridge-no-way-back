@@ -1,8 +1,102 @@
 # SOURCES
 
-Assignment 9's work comes first, then Assignment 7's (tag `a7`), then Mission 2's (the final
-project's Phase 2), then Assignment 6, whose graded copy is at tag `a6`. Assignment 5's record
+The final project (Assignment 10) comes first, then Assignment 9's work, then Assignment 7's (tag
+`a7`), then Mission 2's (the final project's Phase 2), then Assignment 6, whose graded copy is at
+tag `a6`. Assignment 5's record
 follows with its text unchanged; its graded copy is at tag `a5`.
+
+# Final project (Assignment 10) — from brief to export (2026-10-28 to 2026-12-20)
+
+## Tools
+
+| Tool | Version | What it did |
+| --- | --- | --- |
+| Godot Engine | 4.7.2 stable (standard), Forward+ on Metal | The game, its tests and its export (MIT) |
+| Claude Code | Anthropic's Claude; the final stretch with Claude Opus 5.5 | Wrote most of the code, tests, tools and documents at the author's direction, in sessions that each end in `HANDOFF.md` |
+| OpenAI Codex | | Set up the repository in October 2026 (`AGENTS.md`, `docs/CLAUDE_HANDOFF.md`) and a few later steps |
+| ElevenLabs | Sound Effects API, 2026-12-18, the author's key, on the author's paid plan | The author generated the 97 sound effects with it, 40 (C80) and then 57 more (C85), from Claude Code's prompts (`docs/AUDIO.md`); originals in `source_assets/audio/elevenlabs/`; a paid plan includes a commercial licence (ASSETS.md, section 1) |
+| Blender | 5.2.2 LTS, run by scripts | Built the house, the farm, the van's fittings; converted every downloaded model (`tools/art/`) |
+| Blender MCP | | Searched and imported Sketchfab and Poly Haven models into Blender |
+| ffmpeg | 8.0.1 | Readied the sounds: mono, trimmed, loops joined in step |
+| Python | 3.14, numpy 2.5, Pillow 12.3 | The tools in `tools/`, the checks in `tools/tests/` |
+| Frictional | `ad1df6f` (github.com/nikbearbrown/frictional) | The course's audit, run on this repository before submitting |
+| Walker's `prompts/zelda-gdd.md` | github.com/nikbearbrown/walker | The rules GDD.md follows: statuses kept apart, stable IDs |
+| Brutalist | `ecb63431` (~/Desktop/brutalist.art), the course's workflows `godot-waikthrough` and `godot-gdd`, walker modifier | The two final films, `claude-liam-blackridge-walkthrough.mp4` and `claude-liam-blackridge-gdd.mp4` (README.md, "Demo films and the build"); their records in `youtube/claude-liam-blackridge-walkthrough/` and `youtube/claude-liam-blackridge-gdd/` |
+| Kokoro | `kokoro_onnx`, voice `am_onyx` (Liam), run locally | The films' narration, through Brutalist |
+| Remotion | 4.0.550 (upgraded from 4.0.535 with the author's OK, 2026-12-20) | Rendered Film 2's scenes, through Brutalist |
+| Cursor | | The editor the author wrote FRICTIONAL.md's notes, SOURCES.md's disclosure and SUBMISSION.md's summary in |
+
+## Assets
+
+[ASSETS.md](ASSETS.md) sorts every asset in the game by origin (made for this game, generated,
+downloaded and changed, downloaded as-is), with its source and licence;
+`tools/tests/check_assets.py` checks that it covers every file in `game/`. Every downloaded or
+generated asset is also credited beside it, with its source and licence:
+`game/features/characters/ATTRIBUTION.md` (the cast: Mixamo animations, Microsoft Rocketbox avatars
+under MIT, Sketchfab models under CC BY 4.0), the `ATTRIBUTION.md` files in
+`game/features/environments/*/art/`, `game/features/missions/last_run/art/`,
+`game/features/vehicles/freight_van/art/*/`, `game/features/weapons/rifle/` and
+`game/features/audio/` (the sounds), and the
+`POLYHAVEN.md` files (CC0; each lists its catalog ID beside the local name). The HUD's font is
+Barlow Condensed (SIL Open Font License, `game/features/ui/driving_hud/fonts/OFL.txt`). The house,
+the barn and silo, the signs and the generated textures were made for this game by its scripts.
+The 97 sound effects the author generated with ElevenLabs, on the author's paid plan, are the van,
+the doors, the phone and the footsteps, then the fight, the menus' cues, the places, the scenes'
+events and the ending's afternoon; the other 30 sounds were made in code. No asset's licence is
+known to be unresolved.
+
+## Human and AI contributions
+
+- **The author:** the story and the game's design; every decision recorded in
+  `docs/DESIGN_DECISIONS.md` (C11 to C85: the realism bar, four missions, the camera, the house
+  built for the game, the play screen, the sounds, the props made for the game); the shaders of
+  Assignment 5; the 97 sound effects, generated with ElevenLabs on the author's own paid plan and
+  credits; approving each step and judging how the game looks, sounds and plays.
+- **Claude Code:** the code, scenes, tests, tools, documents and audits, each at the author's
+  direction and approval; the naming pass; the guards' audit and its fix; the prompts for the
+  sound effects and the script that sends them and readies each one; the export and its records;
+  drafts of GDD.md and the final CHANGE-BRIEF.md for the author's review.
+- **What the author accepted, changed or rejected:** recorded per step in
+  `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` and `docs/DESIGN_DECISIONS.md`; for example, the author
+  rejected the Rocketbox patrol guards (#321) and the hands in the cab (#355), kept the copyright
+  licence over MIT, and chose the clean-up of the repository's top level.
+- **Playtesters:** none besides the author is recorded.
+
+## Labor-separation disclosure
+
+### Stage of labor separation reached
+
+I reached a supervised, AI-assisted development workflow in which I retained responsibility for the project's direction, design decisions, review and approval, while Claude Code carried out much of the implementation and supporting documentation.
+
+This was not a process in which I delegated the project and accepted whatever was produced. I established the requirements, chose between alternatives, set constraints, reviewed the results and requested changes when the implementation did not meet the intended standard. I also made substantial contributions directly, including the game's story and design, the Assignment 5 shaders, the 97 sound effects generated through my own ElevenLabs account, and the tutorial explanations for Assignment 9.
+
+Claude Code produced most of the game's code, scenes, tests, tools and technical documents. I directed that work through prompts and recorded the decisions, approvals, changes and rejections in `docs/AUTHOR_PROMPTS_AND_DECISIONS.md` and `docs/DESIGN_DECISIONS.md`. I used Codex for the repository's initial setup and selected later work. I did not treat generated output as automatically correct: I reviewed the results and used tests, audits and visual inspection to identify problems.
+
+The division of work was therefore between my responsibility for what the game should become and whether the results were acceptable, and AI assistance with much of the technical execution. I disclose that distinction rather than presenting AI-generated implementation as code I personally wrote.
+
+### Five Supervisory Capacities
+
+**1. Plausibility Auditing (PA)**
+
+I judged the result against the experience I wanted to create, not simply whether a feature technically existed. During the December 17 home-screen and route work, for example, I felt that the house looked too much like a model house and that the GPS route looked too pink and too wide. I asked for a more believable result, changed the route to orange and constrained its width so it would not exceed the road. These decisions show that I was evaluating the experience before accepting the implementation. The related work is recorded in `FRICTIONAL.md` and the design decisions around C80–C83.
+
+**2. Problem Formulation (PF)**
+
+I translated visual and gameplay intentions into constraints that could guide implementation. Assignment 5 provides a clear example: I established the shader brief, its visual targets, material plan and predictions before implementation. I specified the intended night-time presentation and the foggy-windshield effect, then reviewed the results against those expectations. The brief and shader work are recorded in Assignment 5's `CHANGE-BRIEF.md` (tag `a5`), including commit `2729c26`, and the shader implementations include `c055037` and `3bac73e`.
+
+**3. Tool Orchestration (TO)**
+
+I directed work in stages rather than treating the project as one large implementation request. I sequenced tasks, established what needed to be completed first, and used handoff documents to preserve context between sessions. The November 4 planning and handoff work is one example (`b4650fd`). The final stretch followed the same approach: I approved the direction, reviewed the intermediate results and then moved on to the next set of work. The task sequencing and handoffs are documented in `FRICTIONAL.md`, `HANDOFF.md` and the relevant session records.
+
+**4. Interpretive Judgment (IJ)**
+
+I made decisions about what the player should understand and what information the game should communicate. During the December story and dialogue revisions, I wanted conversations to connect more clearly to the characters and events rather than feel disconnected from the story. I also retained the father and pedestrian elements when choosing to continue the original story one mission at a time. These decisions involved judging whether the narrative communicated the intended context, not merely whether dialogue could be added. The relevant decisions and revisions are recorded around C69–C77.
+
+**5. Executive Integration (EI)**
+
+I held the semester's layers toward one game. On October 28, I moved the project toward the 3D driving and thriller direction that became *Blackridge: No Way Back*, rather than continuing with the earlier 2D horror direction. I also maintained the distinction between my contributions and AI-generated work, recorded the sources and licences of external assets, and rejected suggestions that did not fit the project. Examples include rejecting the proposed Rocketbox patrol guards and removing Ethan's hands from the cab after seeing them. I kept the asset credits and contribution records as part of the project rather than treating attribution as an afterthought.
+
+These capacities were not separate steps that happened only once. They were part of an ongoing process of deciding what to build, communicating constraints, directing implementation, evaluating results and taking responsibility for what I accepted into the project.
 
 # Assignment 9 — Teach one game-AI technique (2026-12-11 onward)
 
@@ -43,8 +137,8 @@ Each was found and checked to exist on 2026-12-12. Quote only what they say.
 - **The author:**
   - chose the technique from ten options: "go with your recommendation, behaviour tree with
     suspicion meter";
-  - wrote the learning objectives (`CHANGE-BRIEF.md` §3) and the four exercise designs with
-    their hints (§6);
+  - wrote the learning objectives (`git show a9:CHANGE-BRIEF.md` §3) and the four exercise designs
+    with their hints (§6);
   - chose to keep the exercises in order in one starter (choice A);
   - pointed out that physics ticks stay at 60 Hz whatever the frame rate, so E2's check must
     really catch a wrong use of `delta`;
@@ -72,7 +166,7 @@ Each was found and checked to exist on 2026-12-12. Quote only what they say.
 
 | Asset | Source | Authors (roles) | Licence | Date | Used in |
 | --- | --- | --- | --- | --- | --- |
-| `phone_ring.png` in `game/features/vehicles/freight_van/art/ring/` | drawn by `tools/art/make_phone_ring_sheet.py` (Pillow), committed beside it; six 64 x 64 cells, `hframes` 6, `vframes` 1 (`CHANGE-BRIEF.md` §2) | Claude Code wrote the script at the author's direction (#365-#366) | none needed: drawn for this game by code; the script is its provenance (`ATTRIBUTION.md` beside it) | 2026-11-22 | the dash's ringing phone, the `ring` clip (`game/animations/phone_ring.tres`) |
+| `phone_ring.png` in `game/features/vehicles/freight_van/art/ring/` | drawn by `tools/art/make_phone_ring_sheet.py` (Pillow), committed beside it; six 64 x 64 cells, `hframes` 6, `vframes` 1 (`git show a7:CHANGE-BRIEF.md` §2) | Claude Code wrote the script at the author's direction (#365-#366) | none needed: drawn for this game by code; the script is its provenance (`ATTRIBUTION.md` beside it) | 2026-11-22 | the dash's ringing phone, the `ring` clip (`game/animations/phone_ring.tres`) |
 | `EnterVan` in `game/features/characters/ethan/ethan.glb` | Mixamo's "Entering Car" (`source_assets/mixamo/Entering Car.fbx`), already credited in the game ("THE PEOPLE") | Adobe Mixamo; converted by `tools/art/convert_mixamo.py` | Mixamo's terms, as for Ethan's other clips | 2026-11-22 (its loop mode set in `ethan.glb.import`) | Ethan getting into the van |
 | `PistolIdle`, `PistolReload` (and `PistolAim`, its first frame) in `ethan.glb`, upper body in `game/animations/ethan_pistol.tres` | Mixamo's "Pistol Idle" and "Reloading" for Ch33 (`source_assets/mixamo/`), downloaded by the author with their Adobe account (#389) | Adobe Mixamo; converted by `tools/art/convert_mixamo.py`, the upper body kept by `tools/art/make_pistol_upper_body.gd` | Mixamo's terms, as for Ethan's other clips | 2026-11-22 | Ethan's pistol held and reloaded in Mission 3 |
 | `m16.glb` in `game/features/weapons/rifle/` | "M16 Assault Rifle" on Sketchfab (https://sketchfab.com/3d-models/339d0f7b21024387853dd926a5d51b50) | jeandiz (author) | CC BY 4.0 | 2026-11-22 (scaled to 1.00 m, textures 2K WebP; `ATTRIBUTION.md` beside it) | Ethan's rifle in Mission 3 (C68, #393-#394) |
@@ -142,13 +236,13 @@ else to follow best practice, and Claude Code drew them with a script instead (#
 ### Written or decided by the author
 
 - The choice of the four effects, which are graded, and the realism bar (#131–#141).
-- The draft of `CHANGE-BRIEF.md`, with its intent, timings, contrast, scale and predictions,
-  and the decisions written into it on 2026-11-07: both B effects graded; B1's condition, its
-  collision with splashes and its rain already falling; A2 moving with the van and firing at
-  the hit.
+- The draft of `CHANGE-BRIEF.md` (now `git show a6:CHANGE-BRIEF.md`), with its intent, timings,
+  contrast, scale and predictions, and the decisions written into it on 2026-11-07: both B effects
+  graded; B1's condition, its collision with splashes and its rain already falling; A2 moving with
+  the van and firing at the hit.
 - The request that all four effects be clearly visible, as in the real world (#144).
-- To come: the frame strips, the verdicts in `TUNING.md`, the checks in the running game, the GPU
-  price, Step 6's process shader and its answers, and the film.
+- Then delivered for `a6` (submitted 2026-11-08): the frame strips, the verdicts in `docs/TUNING.md`,
+  the checks in the running game, the GPU price, Step 6's process shader and its answers, and the film.
 
 ### Written by Claude Code
 
@@ -161,7 +255,7 @@ else to follow best practice, and Claude Code drew them with a script instead (#
 - The configuration, state and cost tests, `particle_readback.gd`, and the mutations.
 - The preview scenes in `game/previews/`, `scripts/capture-strips.sh`, the runner changes in
   `scripts/run-test.sh`, and the leak probe in `logs/particles/leak_probe/`.
-- The Assignment 6 sections of `TEST-REPORT.md`, `TUNING.md` (its predictions and comparisons),
+- The Assignment 6 sections of `TEST-REPORT.md`, `docs/TUNING.md` (its predictions and comparisons),
   this file, `README.md` and `HANDOFF.md`.
 
 # Assignment 5 — shaders, materials and the Godot Shading Language
@@ -170,7 +264,7 @@ else to follow best practice, and Claude Code drew them with a script instead (#
 
 *Blackridge: No Way Back*, as found on 2026-10-28 (commit `e81ec92`). It is
 the author's own game. Its earlier code, tools and docs were made with Codex
-and Claude at the author's direction; `fractional.md` records that history.
+and Claude at the author's direction; `docs/DEVELOPMENT_LOG.md` records that history.
 Assignments 2–4 used a different game; see `FRICTIONAL.md`.
 
 ## Tools
@@ -250,7 +344,7 @@ Credits files: `game/assets/textures/windshield/ATTRIBUTION.md`,
 - `game/shaders/night_cluster.gdshader` (`c055037`), and the reimport.
 - `game/shaders/foggy_windshield.gdshader` (`3bac73e`) and
   `hint_experiment.gdshader` (`1bc3d34`).
-- `LANGUAGE-NOTES.md` (`c23d4cd`, revised `e72e9d9`; Claude Code checked and
+- `docs/LANGUAGE_NOTES.md` (`c23d4cd`, revised `e72e9d9`; Claude Code checked and
   entered the Part A line numbers) and the annotations in
   `standard_generated.gdshader` (`4d8e568`; the shader itself was generated by
   Godot).
@@ -268,7 +362,7 @@ Credits files: `game/assets/textures/windshield/ATTRIBUTION.md`,
   - `tools/make_fog_textures.py` and the three fog textures with their import
     settings;
   - `light_fog.tres` and `heavy_fog.tres`, with the author's values from
-    CHANGE-BRIEF §5.8;
+    `a5`'s CHANGE-BRIEF §5.8;
   - the overlay hookup.
 - Hint experiment and captures:
   - `tools/make_hint_png.gd`, the hint-experiment scene and its materials;

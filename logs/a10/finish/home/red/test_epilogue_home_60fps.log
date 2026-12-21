@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: H1: the home's props, by kind {  }; short: ["Tree 0 of 8", "Drive 0 of 1", "Car 0 of 2", "Mailbox 0 of 1", "Bin 0 of 2", "Fence 0 of 2", "Garden 0 of 6", "Porch 0 of 3", "Toy 0 of 1", "Neighbour 0 of 2", "Pole 0 of 2", "Wire 0 of 2", "Hydrant 0 of 1", "Sidewalk 0 of 2"]
+FAIL: H2: every prop on the ground (0 props; off it: [])
+FAIL: H3: no prop between a shot's camera and what it looks at (11 shots; blocked: [])
+PASS: H4: the home's triangles 1571966 (budget 4500000)
+EPILOGUE HOME RESULT: 1/4 passed; 3 failed

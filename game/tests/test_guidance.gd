@@ -4,8 +4,9 @@ extends SceneTree
 ## where the player is (the van while driving, Ethan on foot as he walks), turned with the van at
 ## the wheel (not the driver's head) and with the camera on foot, smoothly, Ethan's arrow the way
 ## he faces; its roads and buildings drawn;
-## the objective beside it, not in the top-left corner; the control hints at the bottom right;
-## nothing of it on the title screen, the pause menu or in a cinematic.
+## the objective beside it, not in the top-left corner; instructions in the help box at the upper
+## left (C83); nothing of it on the title screen, the pause menu or in a cinematic. G12 (C83): the
+## GPS route on it, from the player along the world's roads to the objective, its length shown.
 
 const GROUND_TEXTURE := "res://features/ui/driving_hud/art/mission_map_ground.png"
 const GROUND_BOUNDS := "res://features/ui/driving_hud/art/mission_map_ground.json"
@@ -63,6 +64,7 @@ func _run() -> void:
 	var places: int = map.call("place_count")
 	_check(roads >= 1 and places >= 3, "G4: its roads and buildings drawn (%d roads, %d places)"
 		% [roads, places])
+	await _check_route(map, van)
 	var title := hud.get("_objective") as Label
 	var detail := hud.get("_detail") as Label
 	var beside := title != null and title.get_global_rect().position.x > circle.end.x \
@@ -70,10 +72,11 @@ func _run() -> void:
 		and detail.get_global_rect().position.x > circle.end.x
 	_check(beside, ("G5: the objective beside the map, not in the top-left corner (title at %s)")
 		% (title.get_global_rect().position if title != null else Vector2.ZERO))
-	var hint := hud.get("_hint") as Label
-	var hint_rect := hint.get_global_rect() if hint != null else Rect2()
-	_check(hint != null and hint_rect.end.x > screen.x * 0.7 and hint_rect.position.y
-		> screen.y * 0.8, "G6: the control hints at the bottom right (%s)" % hint_rect)
+	var help := hud.find_child("HelpBox", true, false) as Control
+	var help_rect := help.get_global_rect() if help != null else Rect2()
+	_check(help != null and help_rect.position.x < screen.x * 0.3 and help_rect.position.y
+		< screen.y * 0.3, "G6: instructions in the help box at the upper left (%s; C83)"
+		% help_rect)
 	hud.call("set_cinematic", true)
 	await process_frame
 	var cinematic_hidden := not map.is_visible_in_tree() and not title.is_visible_in_tree()
@@ -92,7 +95,8 @@ func _run() -> void:
 
 
 ## Step 2 (#358): the objective has its place in the world: a marker over it with its distance, a
-## pin on the map, the distance beside the objective; and a key prompt at the bottom centre when a
+## pin on the map, and no distance beside the objective (the author, 2026-12-19, "remove these";
+## the map's corner gives the route's length, C83); and a key prompt at the bottom centre when a
 ## key does something there (here E at the shed's booth window), the controls kept at the right.
 func _targets(hud: CanvasLayer, map: Control, van: Node3D) -> void:
 	var world := _app.get_node("IndustrialLoop")
@@ -105,17 +109,17 @@ func _targets(hud: CanvasLayer, map: Control, van: Node3D) -> void:
 	var target: Vector3 = hud.get("target")
 	var window: Vector3 = booth.call("opening_centre")
 	var marker := hud.get("objective_marker") as Control
-	var distance := Vector2(target.x - van.global_position.x, target.z - van.global_position.z) \
-		.length()
-	var chip := hud.get("_distance") as Label
-	var shown := chip != null and chip.is_visible_in_tree() and chip.text == "%d m" % roundi(distance)
+	var chip: Variant = hud.get("_distance")
+	var beside := chip is Label and (chip as Label).is_visible_in_tree()
+	var along := String(map.call("route_label")) if map.has_method("route_label") else ""
 	var pin: Vector2 = map.call("pin_at")
 	var rect: Rect2 = Rect2(Vector2.ZERO, map.get("MAP_SIZE"))
 	var pinned := pin != Vector2.INF and rect.grow(1.0).has_point(pin)
 	_check(target.distance_to(window) < 0.6 and marker != null and bool(marker.call("shown"))
-		and shown and pinned, ("G10: DRIVE TO THE TRANSFER SHED has its place, the booth's window "
-		+ "(%.1f m off): a marker over it, a pin on the map (%s), %s beside the objective")
-		% [target.distance_to(window), pin, chip.text if chip != null else "no distance"])
+		and not beside and pinned, ("G10: DRIVE TO THE TRANSFER SHED has its place, the booth's "
+		+ "window (%.1f m off): a marker over it, a pin on the map (%s), a distance beside the "
+		+ "objective %s (the map's corner: \"%s\")") % [target.distance_to(window), pin, beside,
+		along])
 	var out := booth.global_basis.x.normalized()
 	out.y = 0.0
 	out = out.normalized()
@@ -147,6 +151,30 @@ func _settle(frames: int) -> void:
 
 ## Driving: every frame the map is centred exactly where the van is and turned with the van, not
 ## with the driver's head, turning smoothly.
+func _check_route(map: Control, van: Node3D) -> void:
+	if not map.has_method("route_points"):
+		_check(false, "G12: the map shows no route (route_points)")
+		return
+	for frame in range(60):
+		await process_frame
+	var route: PackedVector3Array = map.call("route_points")
+	var road: PackedVector3Array = _app.get_node("IndustrialLoop").get("road_points")
+	var off := 0
+	for index in range(1, route.size() - 1):
+		var near := INF
+		for point in road:
+			near = minf(near, Vector2(point.x - route[index].x, point.z - route[index].z).length())
+		if near > 12.0:
+			off += 1
+	var start := Vector2(route[0].x - van.global_position.x, route[0].z
+		- van.global_position.z).length() if not route.is_empty() else INF
+	var drawn := map.find_child("Route", true, false) as Node3D
+	_check(route.size() >= 3 and start < 3.0 and off <= route.size() / 10 and drawn != null
+		and drawn.visible and String(map.call("route_label")) != "", ("G12: the GPS route on the "
+		+ "map, %d points from %.1f m off the van, %d off the roads, drawn %s, \"%s\"")
+		% [route.size(), start, off, drawn != null and drawn.visible, map.call("route_label")])
+
+
 func _drive(van: Node3D, map: Control) -> void:
 	var presentation := van.get_node("VanPresentation")
 	presentation.set("_look_target", Vector2(0.0, 0.9))

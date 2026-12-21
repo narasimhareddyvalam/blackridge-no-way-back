@@ -1,0 +1,170 @@
+first_drive_integration.gd         60   exit 0   BEHAVIOR RESULT: 0 failures | bad lines 0, ERROR: lines 2
+first_drive_regression.gd          60   exit 0   REGRESSION RESULT: 64/64 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_adrians_suv.gd                60   exit 0   ADRIANS SUV RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_combat.gd                  60   exit 0   AI COMBAT RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_debug.gd                   60   exit 0   AI DEBUG RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_determinism.gd             60   exit 0   AI DETERMINISM RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_meter.gd                   60   exit 0   AI METER RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_pins.gd                    60   exit 0   AI PINS RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_priority.gd                60   exit 0   AI PRIORITY RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_stealth.gd                 60   exit 0   AI STEALTH RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_structure.gd               60   exit 0   AI STRUCTURE RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_airfield.gd                   60   exit 0   AIRFIELD RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ambush_swing.gd               60   exit 0   AMBUSH SWING RESULT: 1/1 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_edges.gd            60   exit 0   ANIMATION EDGES RESULT: 48/48 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_pins.gd             60   exit 0   ANIMATION PINS RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_realism.gd          60   exit 0   ANIMATION REALISM RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_states.gd           60   exit 0   ANIMATION STATES RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_structure.gd        60   exit 0   ANIMATION STRUCTURE RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_back_lots.gd                  60   exit 0   BACK LOTS RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_bay_nine.gd                   60   exit 0   BAY NINE RESULT: 20/20 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_bay_two_end.gd                60   exit 0   BAY TWO END RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_booths.gd                     60   exit 0   BOOTHS RESULT: 31/31 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_bullet_holes.gd               60   exit 0   BULLET HOLES RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_cargo_opening.gd              60   exit 0   CARGO OPENING RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_chase.gd                      60   exit 0   CHASE RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_chase_walls.gd                60   exit 0   CHASE WALLS RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_cleanup.gd                    60   exit 0   CLEANUP RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_cockpit.gd                    60   exit 0   COCKPIT RESULT: 25/25 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_collision.gd                  60   exit 0   COLLISION RESULT: 44/44 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_compound.gd                   60   exit 0   COMPOUND RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_container_yard.gd             60   exit 0   CONTAINER YARD RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_crew_walk.gd                  60   exit 0   CREW WALK RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_crossing.gd                   60   exit 0   CROSSING RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_crouch_strength.gd            60   exit 0   CROUCH STRENGTH RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_dash_screen.gd                60   exit 0   DASH SCREEN RESULT: 16/16 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_decoy.gd                      60   exit 0   DECOY RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 3
+test_deer.gd                       60   exit 0   DEER RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_dock_worker.gd                60   exit 0   DOCK WORKER RESULT: 32/32 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_docking.gd                    60   exit 0   DOCKING RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_docks.gd                      60   exit 0   DOCKS RESULT: 15/15 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_drive_camera.gd               60   exit 0   DRIVE CAMERA RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ending.gd                     60   exit 0   ENDING RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ending_call.gd                60   exit 0   ENDING CALL RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_escape.gd                     60   exit 0   ESCAPE RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_escape_route.gd               60   exit 0   ESCAPE ROUTE RESULT: 1/1 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_exhaust_vapour_config.gd      60   exit 0   EXHAUST VAPOUR CONFIG RESULT: 44/44 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_exhaust_vapour_state.gd       60   exit 0   EXHAUST VAPOUR STATE RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_eye_shots.gd                  60   exit 0   EYE SHOTS RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_eyes_follow.gd                60   exit 0   EYES FOLLOW RESULT: 1/1 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_first_person.gd               60   exit 0   FIRST PERSON RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_flats_seam.gd                 60   exit 0   FLATS SEAM RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_forklift.gd                   60   exit 0   FORKLIFT RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_four_missions.gd              60   exit 0   FOUR MISSIONS RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_free_exit.gd                  60   exit 0   FREE EXIT RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_freight_train.gd              60   exit 0   FREIGHT TRAIN RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_gas_station.gd                60   exit 0   GAS STATION RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_gate_light.gd                 60   exit 0   GATE LIGHT RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_gate_prompts.gd               60   exit 0   GATE PROMPTS RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_gates.gd                      60   exit 0   GATES RESULT: 18/18 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_getaway.gd                    60   exit 0   GETAWAY RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ghat_road.gd                  60   exit 0   GHAT ROAD RESULT: 33/33 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_guidance.gd                   60   exit 0   GUIDANCE RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_handover.gd                   60   exit 0   HANDOVER RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hangar.gd                     60   exit 0   HANGAR RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_harbour_flats.gd              60   exit 0   HARBOUR FLATS RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_headlights.gd                 60   exit 0   HEADLIGHTS RESULT: 32/32 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hidden_suv.gd                 60   exit 0   HIDDEN SUV RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hit_cut.gd                    60   exit 0   HIT CUT RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hit_replay.gd                 60   exit 0   HIT REPLAY RESULT: 14/14 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hit_speeds.gd                 60   exit 0   HIT SPEEDS RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_lamp_rain_config.gd           60   exit 0   LAMP RAIN CONFIG RESULT: 588/588 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_lamp_rain_state.gd            60   exit 0   LAMP RAIN STATE RESULT: 16/16 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_last_run.gd                   60   exit 0   LAST RUN RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_lily_rescue.gd                60   exit 0   LILY RESCUE RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_loading.gd                    60   exit 0   LOADING RESULT: 35/35 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_loading_bay.gd                60   exit 0   LOADING BAY RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_materials.gd                  60   exit 0   MATERIALS RESULT: 92/92 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_maya_call.gd                  60   exit 0   CALL RESULT: 14/14 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_memo.gd                       60   exit 0   MEMO RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_menus.gd                      60   exit 0   MENUS RESULT: 20/20 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_mirrors.gd                    60   exit 0   MIRRORS RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_mission_two.gd                60   exit 0   MISSION TWO RESULT: 61/61 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moments.gd                    60   exit 0   MOMENTS RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moments_dark.gd               60   exit 0   MOMENTS DARK RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moments_fights.gd             60   exit 0   MOMENTS FIGHTS RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moments_last_run.gd           60   exit 0   MOMENTS LAST RUN RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moments_missions.gd           60   exit 0   MOMENTS MISSIONS RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_moon_roof_rain.gd             60   exit 0   MOON ROOF RAIN RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_night_dimming.gd              144  exit 0   NIGHT DIMMING RESULT: 30/30 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_night_dimming.gd              30   exit 0   NIGHT DIMMING RESULT: 30/30 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_night_dimming.gd              60   exit 0   NIGHT DIMMING RESULT: 30/30 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_no_swap.gd                    60   exit 0   NO SWAP RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_office_block.gd               60   exit 0   OFFICE BLOCK RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_office_escape.gd              60   exit 0   OFFICE ESCAPE RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_office_scene.gd               60   exit 0   OFFICE SCENE RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_on_foot.gd                    60   exit 0   ON FOOT RESULT: 54/54 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_oncoming_van.gd               60   exit 0   ONCOMING VAN RESULT: 21/21 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_opening.gd                    60   exit 0   OPENING RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_pallet_jack.gd                60   exit 0   PALLET JACK RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_pc12.gd                       60   exit 0   PC12 RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_place_machines.gd             60   exit 0   PLACE MACHINES RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_place_sounds.gd               60   exit 0   PLACE SOUNDS RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_port_line.gd                  60   exit 0   PORT LINE RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_poster_end.gd                 60   exit 0   POSTER END RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_proof.gd                      60   exit 0   PROOF RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_pursuer.gd                    60   exit 0   PURSUER RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_quit_mid_cutscene.gd          60   exit 0   QUIT MID CUTSCENE RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_race.gd                       60   exit 0   RACE RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_racking.gd                    60   exit 0   RACKING RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_radio_appeal.gd               60   exit 0   RADIO APPEAL RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_rain_physics.gd               60   exit 0   RAIN PHYSICS RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_rear_camera.gd                60   exit 0   REAR CAMERA RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_rear_doors.gd                 60   exit 0   REAR DOORS RESULT: 19/19 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_recover_escape.gd             60   exit 0   RECOVER ESCAPE RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_reload_edges.gd               60   exit 0   RELOAD EDGES RESULT: 21/21 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_reload_pins.gd                60   exit 0   RELOAD PINS RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_reload_readback.gd            60   exit 0   RELOAD READBACK RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_rescue.gd                     60   exit 0   RESCUE RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_riding.gd                     60   exit 0   RIDING RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_rifle_left_behind.gd          60   exit 0   RIFLE LEFT BEHIND RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_rig_readback.gd               60   exit 0   RIG READBACK RESULT: 14/14 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_ring_readback.gd              60   exit 0   RING READBACK RESULT: 15/15 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_road_canopy.gd                60   exit 0   ROAD CANOPY RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_roadblock.gd                  60   exit 0   ROADBLOCK RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_roadside.gd                   60   exit 0   ROADSIDE RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_roadside_trees.gd             60   exit 0   ROADSIDE TREES RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_roof_spill_config.gd          60   exit 0   ROOF SPILL CONFIG RESULT: 221/221 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_roof_spill_state.gd           60   exit 0   ROOF SPILL STATE RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_save_rules.gd                 60   exit 0   SAVE RULES RESULT: 29/29 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_scene_lines.gd                60   exit 0   SCENE LINES RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_seal_cut.gd                   60   exit 0   SEAL CUT RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_seal_father.gd                60   exit 0   SEAL FATHER RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_sealing.gd                    60   exit 0   SEALING RESULT: 15/15 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_session_reload.gd             60   exit 0   SESSION RELOAD RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_shed_fitout.gd                60   exit 0   SHED FITOUT RESULT: 23/23 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_shed_floor.gd                 60   exit 0   SHED FLOOR RESULT: 18/18 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_shed_kit.gd                   60   exit 0   SHED KIT RESULT: 17/17 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_shed_work.gd                  60   exit 0   SHED WORK RESULT: 25/25 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_shock_pins.gd                 60   exit 0   SHOCK PINS RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_shock_readback.gd             60   exit 0   SHOCK READBACK RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_shock_state.gd                60   exit 0   SHOCK STATE RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_stair.gd                      60   exit 0   STAIR RESULT: 33/33 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_standoff.gd                   60   exit 0   STANDOFF RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_story_fixes.gd                60   exit 0   STORY FIXES RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_suv_place.gd                  60   exit 0   SUV PLACE RESULT: 1/1 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_tail_lamps.gd                 60   exit 0   TAIL LAMPS RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_takedown.gd                   60   exit 0   TAKEDOWN RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_town.gd                       60   exit 0   TOWN RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_town_textures.gd              60   exit 0   TOWN TEXTURES RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_trail_follower.gd             60   exit 0   TRAIL FOLLOWER RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_two_days_later.gd             60   exit 0   TWO DAYS LATER RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_view_camera.gd                60   exit 0   VIEW CAMERA RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_view_readout.gd               60   exit 0   VIEW READOUT RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_view_switch.gd                60   exit 0   VIEW SWITCH RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_warehouses.gd                 60   exit 0   WAREHOUSES RESULT: 21/21 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_waterfront.gd                 60   exit 0   WATERFRONT RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_wet_ground.gd                 60   exit 0   WET GROUND RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_wharf_fight.gd                60   exit 0   WHARF FIGHT RESULT: 8/8 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_window_scene.gd               60   exit 0   WINDOW SCENE RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_windshield_water.gd           60   exit 0   WINDSHIELD WATER RESULT: 14/14 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_wiper_flick_config.gd         60   exit 0   WIPER FLICK CONFIG RESULT: 451/451 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_wiper_flick_state.gd          60   exit 0   WIPER FLICK STATE RESULT: 27/27 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_wipers.gd                     60   exit 0   WIPERS RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_worker_models.gd              60   exit 0   WORKER MODELS RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 0
+test_workers.gd                    60   exit 0   WORKERS RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_yard.gd                       60   exit 0   YARD RESULT: 13/13 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_yard_realism.gd               60   exit 0   YARD REALISM RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+check_first_drive_art.py exit 0 ART RESULT: 0 failures
+DONE
+sound loops exit 0

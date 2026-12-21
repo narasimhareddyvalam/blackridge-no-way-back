@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: H1: in third person, at the hit the view is Ethan's own through the windshield (cockpit)
+PASS: H2: after the shock's shot the camera behind the van comes back (chase)
+PASS: H3: in first person the cockpit is the view at the hit and after the shock (cockpit, cockpit)
+HIT CUT RESULT: 3/3 passed; 0 failed
+WARNING: 43 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,5 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: S1: both SUVs' swings keep clear of the containers (hits: ["SUV A from (906.0, 0.0, 182.0) to (960.0, 0.0, 205.0), stopped at 12%", "SUV B from (906.0, 0.0, 280.0) to (960.0, 0.0, 262.0), stopped at 12%"])
+AMBUSH SWING RESULT: 0/1 passed; 1 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

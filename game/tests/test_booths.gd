@@ -22,7 +22,7 @@ const SLIDES_LEAST := 0.4
 const AC_OUT := Vector2(0.3, 0.55)
 const ART := "res://features/environments/industrial_loop/art/booth/models/%s/%s.gltf"
 const AIRCON := "exterior_aircon_unit"
-const CAMERA := "security_camera_01"
+const CAMERA := "security_camera"
 ## The kit, the real models (Poly Haven, CC0), each resting where it belongs: on the counter, on
 ## a wall, or as stated.
 const KIT := {"WallClock": "wall_clock", "Notepads": "office_notepads",

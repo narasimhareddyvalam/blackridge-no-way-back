@@ -1,0 +1,510 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (13 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | barrel_01.glb[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | barrel_03.glb[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | barrel_stove.glb[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | car_trailer.glb[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | chemical_tanks.glb[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | gas_bottles.glb[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | moored_rig.glb[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | plane_wreck.glb[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | propane_tank.glb[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | rusted_pipes.glb[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | rusted_tank.glb[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | site_trailer.glb[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | worn_shed.glb[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (73 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  97% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+ERROR: Unrecognized UID: "uid://curakr82l3mtx".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://b2g5p5nprf68".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cymm7gq36p64c".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bmskt3k7fj7j5".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://didau4myqd4dy".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://g2yq6oua6pp3".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://ks5dugqs2xfi".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://3hhwtqqkbtul".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://dirrxuum4xckc".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://c433x3npa80jl".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://mrgkkaf1fwe6".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cjdkcgnc5o63k".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://qw14edo5pjbr".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cu0lugiln4jdu".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cihv40pioyxg1".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://0u8koktvt0w8".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://dbdeq7nbmuad0".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://b71mlmn187q0e".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bku546andoemb".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bo30miwxgmnnp".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://csv38qaaasum5".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://dsraq7n8kqkxa".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bm2lv2emknofu".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cljgjjmwt4no4".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://beumuor6whefb".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bi7n3qq7femiw".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://b3eks8ei0nptj".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bkrmu3ic1yag5".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://5m0a5ysaqsij".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://djpdescyknyd".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cl4a0ac2p77om".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://d2qa7k41wbrpq".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://tk1mmwrdwmxb".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bqciut4dqxks7".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bcq55lb3fb4pd".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://fvpsj1f3qrsq".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://vyowufifyd3t".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://t61sa1xnrri7".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cc1pwfqxuj78w".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://d2tjpcpxgjng".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cytnuh3hmbm5r".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://jsmdpep0xw2y".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cwvi4nrh7iky5".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://j5ulb3clyajg".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://dqbsj6ctr8t22".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cc5em4k2bm2mm".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cb6aau7evtfqr".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://wisyp08pdfyq".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cd53yc3adxtoo".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://ia5sfawqu5b3".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bfvp2iwnds3vy".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://cunqiufjhwkd7".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://b4hjltarx8m6x".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://dnjhlb5u3s55x".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://u0rp5hcp150v".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://4u7jf35l7jn4".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://brswaaslvw1p8".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://doss8550e7v1v".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://bv8dq551jcixw".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+ERROR: Unrecognized UID: "uid://d068xd5whta7t".
+   at: get_id_path (core/io/resource_uid.cpp:214)
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Started Preparing scenes for reload (1 steps)[39m[0m
+[   0% ] [90m[1mpreload_reimporting_scene[22m | Analyzing scene [empty][39m[0m
+[  50% ] [90m[1mpreload_reimporting_scene[22m | Preparation done.[39m[0m
+[92m[ DONE ][39m [1mpreload_reimporting_scene[22m
+[0m
+[   0% ] [90m[1mreimport[22m | cljgjjmwt4no4[39m[0m
+ERROR: Can't find file 'uid://cljgjjmwt4no4' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   1% ] [90m[1mreimport[22m | beumuor6whefb[39m[0m
+ERROR: Can't find file 'uid://beumuor6whefb' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   2% ] [90m[1mreimport[22m | bi7n3qq7femiw[39m[0m
+ERROR: Can't find file 'uid://bi7n3qq7femiw' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   4% ] [90m[1mreimport[22m | b4hjltarx8m6x[39m[0m
+ERROR: Can't find file 'uid://b4hjltarx8m6x' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   5% ] [90m[1mreimport[22m | b3eks8ei0nptj[39m[0m
+ERROR: Can't find file 'uid://b3eks8ei0nptj' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   6% ] [90m[1mreimport[22m | bkrmu3ic1yag5[39m[0m
+ERROR: Can't find file 'uid://bkrmu3ic1yag5' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   8% ] [90m[1mreimport[22m | cunqiufjhwkd7[39m[0m
+ERROR: Can't find file 'uid://cunqiufjhwkd7' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[   9% ] [90m[1mreimport[22m | 5m0a5ysaqsij[39m[0m
+ERROR: Can't find file 'uid://5m0a5ysaqsij' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  10% ] [90m[1mreimport[22m | djpdescyknyd[39m[0m
+ERROR: Can't find file 'uid://djpdescyknyd' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  12% ] [90m[1mreimport[22m | cl4a0ac2p77om[39m[0m
+ERROR: Can't find file 'uid://cl4a0ac2p77om' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  13% ] [90m[1mreimport[22m | bfvp2iwnds3vy[39m[0m
+ERROR: Can't find file 'uid://bfvp2iwnds3vy' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  14% ] [90m[1mreimport[22m | d2qa7k41wbrpq[39m[0m
+ERROR: Can't find file 'uid://d2qa7k41wbrpq' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  16% ] [90m[1mreimport[22m | tk1mmwrdwmxb[39m[0m
+ERROR: Can't find file 'uid://tk1mmwrdwmxb' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  17% ] [90m[1mreimport[22m | ia5sfawqu5b3[39m[0m
+ERROR: Can't find file 'uid://ia5sfawqu5b3' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  18% ] [90m[1mreimport[22m | bqciut4dqxks7[39m[0m
+ERROR: Can't find file 'uid://bqciut4dqxks7' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  20% ] [90m[1mreimport[22m | bcq55lb3fb4pd[39m[0m
+ERROR: Can't find file 'uid://bcq55lb3fb4pd' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  21% ] [90m[1mreimport[22m | fvpsj1f3qrsq[39m[0m
+ERROR: Can't find file 'uid://fvpsj1f3qrsq' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  22% ] [90m[1mreimport[22m | cd53yc3adxtoo[39m[0m
+ERROR: Can't find file 'uid://cd53yc3adxtoo' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  24% ] [90m[1mreimport[22m | vyowufifyd3t[39m[0m
+ERROR: Can't find file 'uid://vyowufifyd3t' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  25% ] [90m[1mreimport[22m | t61sa1xnrri7[39m[0m
+ERROR: Can't find file 'uid://t61sa1xnrri7' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  27% ] [90m[1mreimport[22m | cc1pwfqxuj78w[39m[0m
+ERROR: Can't find file 'uid://cc1pwfqxuj78w' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  28% ] [90m[1mreimport[22m | d2tjpcpxgjng[39m[0m
+ERROR: Can't find file 'uid://d2tjpcpxgjng' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  29% ] [90m[1mreimport[22m | cytnuh3hmbm5r[39m[0m
+ERROR: Can't find file 'uid://cytnuh3hmbm5r' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  31% ] [90m[1mreimport[22m | jsmdpep0xw2y[39m[0m
+ERROR: Can't find file 'uid://jsmdpep0xw2y' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  32% ] [90m[1mreimport[22m | wisyp08pdfyq[39m[0m
+ERROR: Can't find file 'uid://wisyp08pdfyq' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  33% ] [90m[1mreimport[22m | cwvi4nrh7iky5[39m[0m
+ERROR: Can't find file 'uid://cwvi4nrh7iky5' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  35% ] [90m[1mreimport[22m | j5ulb3clyajg[39m[0m
+ERROR: Can't find file 'uid://j5ulb3clyajg' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  36% ] [90m[1mreimport[22m | dqbsj6ctr8t22[39m[0m
+ERROR: Can't find file 'uid://dqbsj6ctr8t22' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  37% ] [90m[1mreimport[22m | cc5em4k2bm2mm[39m[0m
+ERROR: Can't find file 'uid://cc5em4k2bm2mm' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  39% ] [90m[1mreimport[22m | cb6aau7evtfqr[39m[0m
+ERROR: Can't find file 'uid://cb6aau7evtfqr' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  40% ] [90m[1mreimport[22m | d068xd5whta7t[39m[0m
+ERROR: Can't find file 'uid://d068xd5whta7t' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  41% ] [90m[1mreimport[22m | curakr82l3mtx[39m[0m
+ERROR: Can't find file 'uid://curakr82l3mtx' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  43% ] [90m[1mreimport[22m | b2g5p5nprf68[39m[0m
+ERROR: Can't find file 'uid://b2g5p5nprf68' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  44% ] [90m[1mreimport[22m | cymm7gq36p64c[39m[0m
+ERROR: Can't find file 'uid://cymm7gq36p64c' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  45% ] [90m[1mreimport[22m | bv8dq551jcixw[39m[0m
+ERROR: Can't find file 'uid://bv8dq551jcixw' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  47% ] [90m[1mreimport[22m | bmskt3k7fj7j5[39m[0m
+ERROR: Can't find file 'uid://bmskt3k7fj7j5' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  48% ] [90m[1mreimport[22m | didau4myqd4dy[39m[0m
+ERROR: Can't find file 'uid://didau4myqd4dy' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  50% ] [90m[1mreimport[22m | g2yq6oua6pp3[39m[0m
+ERROR: Can't find file 'uid://g2yq6oua6pp3' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  51% ] [90m[1mreimport[22m | doss8550e7v1v[39m[0m
+ERROR: Can't find file 'uid://doss8550e7v1v' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  52% ] [90m[1mreimport[22m | ks5dugqs2xfi[39m[0m
+ERROR: Can't find file 'uid://ks5dugqs2xfi' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  54% ] [90m[1mreimport[22m | 3hhwtqqkbtul[39m[0m
+ERROR: Can't find file 'uid://3hhwtqqkbtul' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  55% ] [90m[1mreimport[22m | dirrxuum4xckc[39m[0m
+ERROR: Can't find file 'uid://dirrxuum4xckc' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  56% ] [90m[1mreimport[22m | brswaaslvw1p8[39m[0m
+ERROR: Can't find file 'uid://brswaaslvw1p8' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  58% ] [90m[1mreimport[22m | c433x3npa80jl[39m[0m
+ERROR: Can't find file 'uid://c433x3npa80jl' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  59% ] [90m[1mreimport[22m | mrgkkaf1fwe6[39m[0m
+ERROR: Can't find file 'uid://mrgkkaf1fwe6' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  60% ] [90m[1mreimport[22m | cjdkcgnc5o63k[39m[0m
+ERROR: Can't find file 'uid://cjdkcgnc5o63k' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  62% ] [90m[1mreimport[22m | 4u7jf35l7jn4[39m[0m
+ERROR: Can't find file 'uid://4u7jf35l7jn4' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  63% ] [90m[1mreimport[22m | qw14edo5pjbr[39m[0m
+ERROR: Can't find file 'uid://qw14edo5pjbr' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  64% ] [90m[1mreimport[22m | cu0lugiln4jdu[39m[0m
+ERROR: Can't find file 'uid://cu0lugiln4jdu' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  66% ] [90m[1mreimport[22m | cihv40pioyxg1[39m[0m
+ERROR: Can't find file 'uid://cihv40pioyxg1' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  67% ] [90m[1mreimport[22m | u0rp5hcp150v[39m[0m
+ERROR: Can't find file 'uid://u0rp5hcp150v' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  68% ] [90m[1mreimport[22m | 0u8koktvt0w8[39m[0m
+ERROR: Can't find file 'uid://0u8koktvt0w8' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  70% ] [90m[1mreimport[22m | dbdeq7nbmuad0[39m[0m
+ERROR: Can't find file 'uid://dbdeq7nbmuad0' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  71% ] [90m[1mreimport[22m | b71mlmn187q0e[39m[0m
+ERROR: Can't find file 'uid://b71mlmn187q0e' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  72% ] [90m[1mreimport[22m | bku546andoemb[39m[0m
+ERROR: Can't find file 'uid://bku546andoemb' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  74% ] [90m[1mreimport[22m | bo30miwxgmnnp[39m[0m
+ERROR: Can't find file 'uid://bo30miwxgmnnp' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  75% ] [90m[1mreimport[22m | csv38qaaasum5[39m[0m
+ERROR: Can't find file 'uid://csv38qaaasum5' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  77% ] [90m[1mreimport[22m | dsraq7n8kqkxa[39m[0m
+ERROR: Can't find file 'uid://dsraq7n8kqkxa' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  78% ] [90m[1mreimport[22m | bm2lv2emknofu[39m[0m
+ERROR: Can't find file 'uid://bm2lv2emknofu' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  79% ] [90m[1mreimport[22m | dnjhlb5u3s55x[39m[0m
+ERROR: Can't find file 'uid://dnjhlb5u3s55x' during file reimport.
+   at: _reimport_file (editor/file_system/editor_file_system.cpp:2821)
+[  81% ] [90m[1mreimport[22m | worn_shed.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  82% ] [90m[1mreimport[22m | site_trailer.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  83% ] [90m[1mreimport[22m | rusted_tank.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  85% ] [90m[1mreimport[22m | rusted_pipes.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  86% ] [90m[1mreimport[22m | propane_tank.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  87% ] [90m[1mreimport[22m | plane_wreck.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  89% ] [90m[1mreimport[22m | moored_rig.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  90% ] [90m[1mreimport[22m | gas_bottles.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  91% ] [90m[1mreimport[22m | chemical_tanks.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  93% ] [90m[1mreimport[22m | car_trailer.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  94% ] [90m[1mreimport[22m | barrel_stove.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  95% ] [90m[1mreimport[22m | barrel_03.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  97% ] [90m[1mreimport[22m | barrel_01.glb[39m[0m
+[   0% ] [90m[1mimport[22m | Started Import Scene (104 steps)[39m[0m
+[   0% ] [90m[1mimport[22m | Importing Scene...[39m[0m
+[   1% ] [90m[1mimport[22m | Running Custom Script...[39m[0m
+[  99% ] [90m[1mimport[22m | Saving...[39m[0m
+[92m[ DONE ][39m [1mimport[22m
+[0m
+[  98% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (73 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

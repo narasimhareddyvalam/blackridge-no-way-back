@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: H1: a hole on the body makes a mark at the point, facing out (true), moving with the van (true)
+PASS: H2: the windshield's first hole stars it (true, marks 1 -> 1), the next leaves a frosted mark (true)
+PASS: H3: clear_holes() leaves 0 marks and the star at 0.00
+PASS: H4: after 30 holes 24 marks, the first gone (true)
+PASS: H5: show_meters(80, -1, -1) shows the rows [true, true, false, false, false, false] (health alone), reads (80.0, -1.0, -1.0)
+BULLET HOLES RESULT: 5/5 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

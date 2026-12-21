@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: after 10 s west the SUV is on the road (yes), 22.0 m behind (gap 16 ± 6); the van stopped, it comes no nearer than 1.9 m bumper to bumper
+PASS: P2: through the hairpin the low-grip SUV's gap grows 22.0 -> 44.0 m, the high-grip one's 22.0 -> 20.0 m (its gap 16)
+PASS: P3: lit 40 m ahead seen (true); dark and moving 40 m ahead seen (false), within 20 m (true); stopped dark 6 m off its line: seen (false), lost once (true) 20.2 m past, driving on (true); behind the hillside unseen (true), not lost (true)
+PASS: P4: 4 hits from behind, each on the van's surface (true), none on its glass (true); the same seed fires at the same moments (true, 4 hits); none unseen (true); alongside (true), a hit on the cab's glass (true)
+PASS: P5: spun out past sample 1180: turned 469°, stopped (true), 5.0 m off the road's middle, out (true), no shots after (true)
+PASS: P6: from the gate it reached the road after 1.3 s, then followed 16.0 m behind (gap 16 ± 8)
+PASS: P7: a van stopped dark in its lane: at least 1.8 m bumper to bumper; the van backing towards it: at least 9.6 m
+PASS: P8: the van turned round past it: it turned and followed after 5.9 s, lost (false), spun out (false), 16 m behind
+PASS: P9: lit, then stopped dark in plain sight: lost (false), at least 3.1 m bumper to bumper
+PASS: P10: two after one van: at least 10.3 m apart bumper to bumper; the second sees the van 100% of the time
+PASS: P11: alongside (true) at least 0.31 m clear of the van's side; with the van in the road's middle at least inf m
+PURSUER RESULT: 11/11 passed; 0 failed
+WARNING: 45 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

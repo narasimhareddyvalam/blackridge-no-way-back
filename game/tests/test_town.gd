@@ -17,6 +17,8 @@ extends SceneTree
 ##    pointing down, without shadows; the price sign, the store's fascia and its windows glow.
 ## N6 no real brand on any sign.
 ## N7 everything a van or a man could walk into is solid: each of the town's pieces has a body.
+## N8 the skyline beyond the town shows its lit windows, and no halo discs over them (the author,
+##    2026-12-19, seeing them from the hill road: "big large orange globes").
 
 const TownStation = preload("res://features/environments/industrial_loop/town_station.gd")
 const CANOPY_LEAST := 4.42
@@ -72,6 +74,7 @@ func _run() -> void:
 	_check_lights(town)
 	_check_brands()
 	_check_solid(town)
+	_check_skyline(world)
 	_finish()
 
 
@@ -246,6 +249,15 @@ func _check_solid(town: Node3D) -> void:
 				missing.append(String(node.name))
 	_check(missing.is_empty(), "N7 everything one could walk or drive into is solid (not: %s)"
 		% [missing])
+
+
+func _check_skyline(world: Node3D) -> void:
+	var windows := world.find_child("TownWindows", false, false) as MultiMeshInstance3D
+	var glows := world.find_child("TownGlows", true, false)
+	_check(windows != null and windows.multimesh != null and windows.multimesh.instance_count > 0
+		and glows == null, "N8: the skyline's lit windows (%d) and no halo discs over them (%s)" % [
+		windows.multimesh.instance_count if windows != null and windows.multimesh != null else 0,
+		"none" if glows == null else "TownGlows still there"])
 
 
 func _finish() -> void:

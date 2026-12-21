@@ -107,7 +107,7 @@ var _green_off := Build.material(Color(0.03, 0.18, 0.06), 0.4)
 func build(metal: Material) -> void:
 	_cladding = _surface(DEPOT_TEXTURES, "box_profile_metal_sheet", "2k", 2.0)
 	_cladding.albedo_texture = load(ART + "cladding_grey_diff_2k.jpg")
-	_concrete = _surface(DEPOT_TEXTURES, "concrete_wall_006", "2k", 2.5)
+	_concrete = _surface(DEPOT_TEXTURES, "concrete_wall", "2k", 2.5)
 	var shed_floor := ShedFloor.new()
 	shed_floor.name = "ShedFloor"
 	add_child(shed_floor)

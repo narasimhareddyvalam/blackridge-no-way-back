@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: X1: out of the gate, 2 SUVs behind (true), lit on high beams (true); LOSE THEM: West on the valley road to the Hill Road, and up the switchbacks.; meters (100.0, -1.0, -1.0)
+PASS: X2: through the glass health 100 -> 80 (the HUD 80); into the body 80; two holes (true)
+PASS: X3: at 0 health a fade (true), then at the gate true, health whole true, holes gone true, new SUVs true, LOSE THEM; R at 60: health 60, at the gate with the SUVs near (true)
+PASS: X4: the first SUV spun out at sample 1157 (the gas station, 1168); the second's gap on the hairpins 120 -> 199 m
+PASS: X5: stopped dark on the viewpoint's lay-by the SUV passed on high beams (true) and PULL OVER followed (true); lit, it stopped behind and fired (true), GO DARK staying (true); dark in the road's middle it stopped short and found him (true), GO DARK staying (true); the marker on the lay-by (true)
+PASS: X6: after the title and Continue at stage 4, 2 chasing SUVs in the world ["ChasingSuv1", "ChasingSuv2"], 2 pursuers ["/root/FirstDrive/TheWrongCargo/ChasingSuv1", "/root/FirstDrive/TheWrongCargo/ChasingSuv2"]
+PASS: X10: on Continue, no SUV in the yard behind the gate (0 frames)
+PASS: X7: with the poster read, 0 SUVs left
+PASS: X8: out of the gate at x 201, then west: both SUVs within 40 m, chasing, neither lost nor spun out (true); LOSE THEM
+PASS: X11: the lead's shots from alongside starred the windshield (true)
+PASS: X9: holes 1 before the title, 0 after Continue, a windshield hit stars it again (true); 0 after a New game
+CHASE RESULT: 11/11 passed; 0 failed
+WARNING: 93 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 28 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

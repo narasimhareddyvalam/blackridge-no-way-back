@@ -30,8 +30,8 @@ These instructions apply throughout this repository. Read more specific
 - Preserve the external originals, their filenames, and existing user work.
   Markdown conversions must preserve all content; follow the conversion guidance in
   `docs/DEVELOPMENT.md` before marking one complete.
-- Work is solo development by a beginner on a MacBook Air M1. Prefer the smallest
-  understandable implementation that satisfies the requested behavior.
+- Work is solo development by a beginner on a MacBook Air M4 (16 GB). Prefer the
+  smallest understandable implementation that satisfies the requested behavior.
 - Respect the design's minimum scope: one district, one drivable truck/van, three
   connected story missions, checkpoint saving, and one compact combat encounter.
   The twelve-week schedule and map dimensions are planning targets. Do not promote
@@ -39,8 +39,9 @@ These instructions apply throughout this repository. Read more specific
   procedural traffic, wanted-level police, and multiplayer are outside the first
   release. Preserve the story's unresolved questions rather than answering them
   through implementation assumptions.
-- The current stage is repository setup only. Do not add gameplay, placeholder
-  scenes or assets, dependencies, or feature implementations without a later task.
+- The game is built through the final project (Assignment 10): four missions, the
+  ending and the teaching projects. Add gameplay, assets, dependencies or features
+  only for a task the author gives; never add placeholder scenes or assets.
 
 ## Architecture and ownership
 
@@ -98,7 +99,7 @@ These instructions apply throughout this repository. Read more specific
 
 ## Performance and scale
 
-- Treat the MacBook Air M1 as a development constraint. Profile on actual hardware
+- Treat the MacBook Air M4 as a development constraint. Profile on actual hardware
   with representative content; do not promise an FPS target from an empty project.
 - Keep world content modular and the active simulation bounded. Do not preload
   an entire city or build a streaming framework before a measured need exists.

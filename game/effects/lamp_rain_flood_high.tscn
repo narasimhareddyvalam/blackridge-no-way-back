@@ -151,5 +151,5 @@ cull_mask = 4294967293
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -4, 0)
 size = Vector3(9, 10, 15)
 resolution = 0
-update_mode = 1
+update_mode = 0
 follow_camera_enabled = false

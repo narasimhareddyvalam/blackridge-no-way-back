@@ -31,7 +31,7 @@ the external original and the earlier verified project copy:
 `a0c7e4647d18903b8758b1ac762af0d5551c68c77cf78e5abe4ece339d5f568f`.
 
 The prompt history and author requests are recorded chronologically in
-[fractional.md](../../../fractional.md). Later cockpit-detail and BMW-dashboard
+[DEVELOPMENT_LOG.md](../../../docs/DEVELOPMENT_LOG.md). Later cockpit-detail and BMW-dashboard
 conversation screenshots have been described there. Exact prompts for files not
 shown in those screenshots have not been supplied; do not reconstruct them as
 verbatim author prompts.

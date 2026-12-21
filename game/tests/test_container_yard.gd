@@ -1,12 +1,14 @@
 extends SceneTree
 ## Mission 2's step 4 (docs/PHASE_BRIEF.md, "the container yard and the swap"; the author's
-## choices, #311-#312), on Mission 2's stage 1 save (loaded and sealed), by real key presses where
-## the player acts: the yard fenced round but at its gate; ISO 668 containers stacked squarely, no
-## stack over three high, the lane 16 m wide and nothing in the van's way; the gate shut until E
-## at the keypad from the stop line, Ethan's window down and a beep a key, then sliding open and
-## shutting behind the van; the bay and the dark van; the swap: one drivable van, the dark one, in
-## its paint, empty, the copy of his van within 1 cm of where it stood with its load and its seal,
-## the mirror cameras as before, stage 2 saved and its objective; and a reload at stage 2.
+## choices, #311-#312), re-pinned for the rework: the swap is gone (C73), and with it the gate by
+## the keypad, the dark van and the reload at stage 2. The yard stays as a place in the world,
+## checked here on Mission 2's stage 1 save: C1 fenced round in 2.4 m chain-link with barbed wire
+## but for its gate; C2 ISO 668 containers stacked squarely, no stack over three high, the lane
+## 16 m wide and nothing in the van's way, every stack, the fence and the shut gate solid; C3 its
+## keypad stands at the gate as the gate's hardware and keys nothing, since no one in the story has
+## its code after C73 (its keying taken out at the author's word, 2026-12-19: "fix them"), while
+## the gate still opens from inside, by its free-exit loop, for a van leaving and shuts behind it.
+## The swap's and the reload's old checks below are not run.
 
 const STAGE_ONE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=1\n"
 const STAGE_TWO := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=2\n"
@@ -20,9 +22,9 @@ const MOST_HIGH := 3
 const LANE := Vector2(92.0, 108.0)
 ## The van's way: in through the gate's width down to the bay, and across to the dark van.
 const VAN_WAY: Array[Rect2] = [Rect2(97.0, 142.0, 6.0, 16.0), Rect2(93.0, 134.0, 14.0, 8.5)]
-const BEFORE_LINE := Transform3D(Basis.IDENTITY, Vector3(100.0, 0.1, 165.3))
-const FAR_FROM_LINE := Transform3D(Basis.IDENTITY, Vector3(100.0, 0.1, 176.0))
-const INSIDE := Transform3D(Basis.IDENTITY, Vector3(100.0, 0.1, 150.0))
+## Inside the yard, its front over the free-exit loop, facing out; then out past the gate.
+const EXIT_POSE := Transform3D(Basis(Vector3.UP, PI), Vector3(100.0, 0.1, 152.0))
+const OUT_POSE := Transform3D(Basis(Vector3.UP, PI), Vector3(100.0, 0.1, 170.0))
 const BAY_POSE := Transform3D(Basis.IDENTITY, Vector3(95.0, 0.1, 138.0))
 const OFF_BAY := Transform3D(Basis.IDENTITY, Vector3(100.0, 0.1, 146.0))
 const DARK_VAN := Transform3D(Basis(Vector3.UP, PI), Vector3(104.5, 0.1, 140.0))
@@ -30,7 +32,6 @@ const DRIVER_DOOR := Vector3(-1.1, 0.0, -1.3)
 const DARK := Color(0.2, 0.21, 0.22)
 const SEAL_NUMBER := "4182260"
 const COPY_WITHIN := 0.01
-const CODE_KEYS := 4
 
 var _checks: int = 0
 var _failures: int = 0
@@ -39,7 +40,6 @@ var _app: Node3D
 var _van: CharacterBody3D
 var _yard: Node3D
 var _cargo: Node
-var _beeps := 0
 var _saved: Array[ConfigFile] = []
 var _objective := ""
 
@@ -68,9 +68,7 @@ func _run() -> void:
 	_check_fence()
 	_check_stacks()
 	await _check_solid()
-	await _check_gate()
-	await _check_swap()
-	await _check_reload()
+	await _check_keypad()
 	_finish()
 
 
@@ -94,8 +92,6 @@ func _start(save: String, leave: String = "_resume") -> void:
 			_saved.append(config))
 		_cargo.connect("objective_changed", func(title: String, detail: String) -> void:
 			_objective = title + " / " + detail)
-	if _yard != null and _yard.has_signal("key_beeped"):
-		_yard.connect("key_beeped", func() -> void: _beeps += 1)
 
 
 func _check_fence() -> void:
@@ -188,34 +184,27 @@ func _check_solid() -> void:
 		+ "dark van as big as his (not: %s)" % ", ".join(missed))
 
 
-func _check_gate() -> void:
-	_van.call("recover", FAR_FROM_LINE)
-	await _frames(20)
-	_check(not bool(_cargo.call("wants_interact")), "C3: away from the line, E at the keypad is "
-		+ "not offered")
-	_van.call("recover", BEFORE_LINE)
-	await _frames(20)
-	_check(bool(_yard.call("gate_shut")) and bool(_cargo.call("wants_interact")),
-		"C3: the gate shut, and E offered at the stop line")
-	_tap("interact")
-	await _frames(5)
-	var window_down := float(_van.get("left_window_target")) > 0.5
-	var waited := 0.0
-	while not bool(_yard.call("gate_open")) and waited < 20.0:
+func _check_keypad() -> void:
+	var post := _yard.find_child("KeypadPedestal", true, false) as Node3D
+	var pad := _yard.find_child("Keypad", true, false) as Node3D
+	var beep := _yard.find_child("KeypadBeep", true, false)
+	var keys := _yard.has_method("key_in") or _yard.has_signal("key_beeped")
+	_van.call("recover", EXIT_POSE)
+	var opening := 0.0
+	while not bool(_yard.call("gate_open")) and opening < 20.0:
 		await physics_frame
-		waited += 1.0 / 60.0
-	_check(window_down and _beeps == CODE_KEYS and bool(_yard.call("gate_open")),
-		"C3: E keys the code in, his window down, a beep a key (%d), and the gate slides open "
-		% _beeps + "(%.1f s)" % waited)
-	_van.call("recover", INSIDE)
-	await _frames(10)
-	_van.call("recover", OFF_BAY)
-	waited = 0.0
-	while not bool(_yard.call("gate_shut")) and waited < 20.0:
+		opening += 1.0 / 60.0
+	var opened := bool(_yard.call("gate_open"))
+	_van.call("recover", OUT_POSE)
+	var shutting := 0.0
+	while not bool(_yard.call("gate_shut")) and shutting < 20.0:
 		await physics_frame
-		waited += 1.0 / 60.0
-	_check(bool(_yard.call("gate_shut")) and float(_van.get("left_window_target")) < 0.5,
-		"C3: and shuts behind the van, the window up again (%.1f s)" % waited)
+		shutting += 1.0 / 60.0
+	_check(post != null and pad != null and beep == null and not keys and opened
+		and bool(_yard.call("gate_shut")), ("C3: the keypad stands at the gate as its hardware "
+		+ "(pedestal %s, keypad %s) and keys nothing (a keypad beep %s, keying %s); the gate "
+		+ "opens from inside by its free-exit loop for a van leaving (%.1f s) and shuts behind it "
+		+ "(%.1f s)") % [post != null, pad != null, beep != null, keys, opening, shutting])
 
 
 func _check_swap() -> void:

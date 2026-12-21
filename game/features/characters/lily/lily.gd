@@ -1,6 +1,8 @@
 extends Node3D
 ## Lily, Maya's daughter, five (Mission 3's step 7, docs/PHASE_BRIEF.md, 2026-11-22, #359-#360):
-## Rocketbox's Female_Child_01 (MIT, `lily.glb`, 1.12 m), with its breathing idle and its walk.
+## Rocketbox's Female_Child_01 (MIT, `lily.glb`, 1.12 m) on her own Mixamo rig (2026-12-19, the
+## author: "i want to do rig animation for lily walk"), with the clips the author chose on it: Sad
+## Idle, Sad Walk and Jogging (`tools/art/convert_mixamo.py`).
 ## Led by the hand (`lead`), she walks on the leader's own trail half a step behind him, out at his
 ## left side where there is room for her (not through a narrow door way, where she comes behind
 ## him), her right arm up and her hand in his (`hold_point`, where both hands meet, a little under her shoulder's
@@ -8,9 +10,17 @@ extends Node3D
 ## there and stands facing the way she is told. The node faces its +Z, as the Rocketbox models do.
 
 const MODEL = preload("lily.glb")
-## Her walk clip's ground speed at her height, and how fast she may go to catch up.
-const WALK_CLIP := 0.65
+## Her clips' ground speeds at her height (`convert_mixamo.py` prints them), how fast she may go
+## to catch up, where she breaks into a jog (EASE_OFF either side of JOG_FROM, so she does not
+## flicker between the two), and how far a clip may be sped up or slowed before it reads as
+## frantic or as slow motion.
+const WALK_CLIP := 0.499
+const JOG_CLIP := 1.222
 const CATCH_UP := 1.6
+const JOG_FROM := 0.78
+const EASE_OFF := 0.05
+const QUICKEST := 1.45
+const SLOWEST := 0.7
 const SIDE := 0.45
 const BEHIND := 0.3
 const TRAIL_STEP := 0.08
@@ -23,6 +33,7 @@ const BLEND := 0.25
 var following := false
 var leader: Node3D
 var _destination := Vector3.INF
+var _destination_pace := CATCH_UP
 var _trail: Array[Vector3] = []
 var _face_to := Vector3.ZERO
 var _model: Node3D
@@ -33,6 +44,7 @@ var _hand_target := Node3D.new()
 var _elbow := Node3D.new()
 var _hand_bone := -1
 var _hand_seen := Vector3.ZERO
+var _jogging := false
 
 
 func _ready() -> void:
@@ -41,15 +53,15 @@ func _ready() -> void:
 	add_child(_model)
 	_player = _model.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	_skeleton = _model.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	_hand_bone = _skeleton.find_bone("Bip01 R Hand")
+	_hand_bone = _skeleton.find_bone("mixamorig_RightHand")
 	for point: Node3D in [_hand_target, _elbow]:
 		point.top_level = true
 		add_child(point)
 	_arm.name = "HandInHis"
 	_arm.set_setting_count(1)
-	_arm.set_root_bone_name(0, "Bip01 R UpperArm")
-	_arm.set_middle_bone_name(0, "Bip01 R Forearm")
-	_arm.set_end_bone_name(0, "Bip01 R Hand")
+	_arm.set_root_bone_name(0, "mixamorig_RightArm")
+	_arm.set_middle_bone_name(0, "mixamorig_RightForeArm")
+	_arm.set_end_bone_name(0, "mixamorig_RightHand")
 	_arm.set_extend_end_bone(0, false)
 	_arm.active = false
 	_arm.influence = 0.0
@@ -69,10 +81,11 @@ func lead(by: Node3D) -> void:
 
 
 ## To `at`, then standing facing `face`; her hand let go.
-func go_to(at: Vector3, face: Vector3) -> void:
+func go_to(at: Vector3, face: Vector3, pace: float = CATCH_UP) -> void:
 	following = false
 	_destination = at
 	_face_to = face
+	_destination_pace = clampf(pace, 0.0, CATCH_UP)
 
 
 ## Where her palm is, in the world, as last drawn (after her arm's IK).
@@ -134,7 +147,8 @@ func _physics_process(delta: float) -> void:
 	var speed := 0.0
 	if target != Vector3.INF:
 		var to := Vector3(target.x - global_position.x, 0.0, target.z - global_position.z)
-		var step := minf(to.length(), CATCH_UP * delta)
+		var pace := CATCH_UP if following else _destination_pace
+		var step := minf(to.length(), pace * delta)
 		if to.length() > 0.03:
 			global_position += to.normalized() * step
 			speed = step / delta
@@ -148,8 +162,14 @@ func _physics_process(delta: float) -> void:
 		var wanted := atan2(facing.x, facing.z)
 		rotation.y = lerp_angle(rotation.y, wanted, 1.0 - exp(-TURN_RATE * delta))
 	if speed > 0.15:
-		_play("Walk", clampf(speed / WALK_CLIP, 0.6, 2.4))
+		if _jogging and speed < JOG_FROM - EASE_OFF:
+			_jogging = false
+		elif not _jogging and speed > JOG_FROM + EASE_OFF:
+			_jogging = true
+		var clip_pace := JOG_CLIP if _jogging else WALK_CLIP
+		_play("Jog" if _jogging else "Walk", clampf(speed / clip_pace, SLOWEST, QUICKEST))
 	else:
+		_jogging = false
 		_play("Idle")
 	_hold(delta)
 

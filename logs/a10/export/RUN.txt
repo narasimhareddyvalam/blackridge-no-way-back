@@ -1,0 +1,28 @@
+pack start 2026-12-18T15:25:32Z, revision d522923b
+export-pack exit 0
+release start 2026-12-18T15:26:32Z
+export-release exit 1
+end 2026-12-18T15:26:35Z
+builds/macos:
+total 685344
+drwxr-xr-x@  4 narasimhareddyvalam  staff        128 Nov  1 12:28 .
+drwxr-xr-x@ 11 narasimhareddyvalam  staff        352 Dec 18 10:25 ..
+drwxr-xr-x@  3 narasimhareddyvalam  staff         96 Nov  1 12:28 Blackridge- No Way Back.app
+-rw-r--r--@  1 narasimhareddyvalam  staff  350894372 Nov  1 12:28 Blackridge.zip
+
+builds/pack:
+total 1540176
+drwxr-xr-x@  3 narasimhareddyvalam  staff         96 Dec 18 10:26 .
+drwxr-xr-x@ 11 narasimhareddyvalam  staff        352 Dec 18 10:25 ..
+-rw-r--r--@  1 narasimhareddyvalam  staff  772589285 Dec 18 10:26 blackridge_pack.zip
+release (real HOME) start 2026-12-18T15:27:05Z, revision d522923b
+export-release (real HOME) exit 0
+end 2026-12-18T15:28:25Z
+total 1638664
+drwxr-xr-x@  4 narasimhareddyvalam  staff        128 Dec 18 10:27 .
+drwxr-xr-x@ 11 narasimhareddyvalam  staff        352 Dec 18 10:25 ..
+drwxr-xr-x@  3 narasimhareddyvalam  staff         96 Nov  1 12:28 Blackridge- No Way Back.app
+-rw-r--r--@  1 narasimhareddyvalam  staff  832767031 Dec 18 10:28 Blackridge.zip
+fb558c4f42748ad88e94ac02e9107c011d3e8b63b108b74db47749adf4a2f85a  builds/macos/Blackridge.zip
+2a91b1ee3fbccc253f0c5df4be980d0d982e62f723be38dd690ee7bf429237ba  builds/pack/blackridge_pack.zip
+exported app exit 0

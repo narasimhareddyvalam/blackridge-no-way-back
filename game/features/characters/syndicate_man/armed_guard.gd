@@ -21,6 +21,11 @@ extends Node3D
 ## head all of it (`shot`); at nothing he falls and lies there (`down`), the tree no longer runs,
 ## and no round stops at him again. The node faces its -Z. The tree only decides what he does:
 ## the mission (`hangar_encounter.gd`) decides what his shots do to Ethan.
+## Unaware, he can be taken down from behind (spec §9.2; `can_be_taken_down`, `taken_down`): he
+## falls as when shot and lies there, knocked out, not killed.
+## Indoors the mission may give him a `walker` (rework Plan C part 2): he then goes where it says,
+## round what stands in his way and on the floor, and a point he can get no nearer to counts as
+## reached; what he decides is the tree's, as ever.
 
 signal fired_at(hit: bool, from: Vector3)
 
@@ -34,9 +39,15 @@ const Action = preload("res://shared/ai/behaviour_tree/action.gd")
 const Wait = preload("res://shared/ai/behaviour_tree/wait.gd")
 const Meter = preload("res://shared/ai/suspicion_meter.gd")
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
+## His body striking the ground as the Fall clip lays him down (C85), FALL_THUD seconds in.
+const FALL = preload("res://features/audio/combat/body_fall.wav")
+const FALL_THUD := 0.7
 ## The layer a round stops at him on (`handgun.gd`'s STOPS).
 const TARGETS := 16
 const SOLID := 1 | 2
+## Where he looks for a man's chest, above his feet, when the man doesn't say (Ethan does, lower
+## crouched: `chest_height`).
+const CHEST := 1.2
 const EYE := 1.62
 const SHOULDERS := 1.42
 const HEAD_FROM := 1.5
@@ -62,6 +73,13 @@ const WAIT := 2.5
 const ATTACK_AT := 0.5
 ## The tree's top branches, in priority order, by the `state` each names.
 const BRANCHES := ["attack", "alert", "chase", "patrol"]
+## A takedown (spec §9.2): Ethan within TAKEDOWN_REACH, more than TAKEDOWN_BEHIND off the way he
+## faces, and the man less sure than TAKEDOWN_UNSURE.
+const TAKEDOWN_REACH := 1.3
+const TAKEDOWN_BEHIND := deg_to_rad(120.0)
+const TAKEDOWN_UNSURE := 0.3
+## With a `walker`, how long he may get no nearer before the point counts as reached.
+const STALLED_AFTER := 0.6
 
 var model_path := MODEL.resource_path
 var start := Transform3D.IDENTITY
@@ -79,6 +97,15 @@ var meter := Meter.new()
 var board := {}
 ## Sure there is a shooter (a shot heard, a hit, or the meter at ATTACK_AT): he shoots on sight.
 var hostile := false
+var knocked_out := false
+## How far he sees: SIGHT, less in the dark (the mission's to set: Dead Freight's wharf, its
+## floodlights out).
+var sight_reach := SIGHT
+## Where he steps next from where he stands toward a point, `step` metres along the floor, round
+## what stands in his way: func(from: Vector3, toward: Vector3, step: float) -> Vector3. Empty:
+## straight there, on the level.
+var walker: Callable
+var _stalled := 0.0
 var _leg := 0
 var _step := 1
 var _timer := 0.0
@@ -89,6 +116,10 @@ var _player: AnimationPlayer
 var _body: AnimatableBody3D
 var _aim: Node3D
 var _sound: AudioStreamPlayer3D
+## How many times each of his sounds has played, by name (the tests read it).
+var played := {}
+var _fall_sound: AudioStreamPlayer3D
+var _thud_in := 0.0
 var _flash: OmniLight3D
 var _flash_left := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -127,6 +158,11 @@ func _ready() -> void:
 	_sound.stream = SHOT
 	_sound.unit_size = 30.0
 	add_child(_sound)
+	_fall_sound = AudioStreamPlayer3D.new()
+	_fall_sound.stream = FALL
+	_fall_sound.unit_size = 6.0
+	_fall_sound.volume_db = -2.0
+	add_child(_fall_sound)
 	_flash = OmniLight3D.new()
 	_flash.light_color = Color(1.0, 0.78, 0.45)
 	_flash.light_energy = 0.0
@@ -182,7 +218,10 @@ func reset() -> void:
 	_drawn = false
 	_unseen = 0.0
 	_searched = 0.0
+	_stalled = 0.0
 	shots_fired = 0
+	knocked_out = false
+	sight_reach = SIGHT
 	_rng.seed = hash(String(name))
 	meter.reset()
 	board = {"tick": 0, "delta": 0.0, "seen": false}
@@ -204,12 +243,32 @@ func sees(point: Vector3) -> bool:
 	var eye := global_position + Vector3.UP * EYE
 	var to := point - eye
 	var flat := Vector3(to.x, 0.0, to.z)
-	if flat.length() > SIGHT or flat.length() < 0.01:
+	if flat.length() > sight_reach or flat.length() < 0.01:
 		return false
 	if facing().angle_to(flat.normalized()) > HALF_ANGLE:
 		return false
 	var query := PhysicsRayQueryParameters3D.create(eye, point, SOLID)
 	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## Whether Ethan at `from` can take him down: unaware (not hostile, his meter under
+## TAKEDOWN_UNSURE), Ethan within reach and behind him.
+func can_be_taken_down(from: Vector3) -> bool:
+	if state == "down" or hostile or meter.value >= TAKEDOWN_UNSURE:
+		return false
+	var to := Vector3(from.x - global_position.x, 0.0, from.z - global_position.z)
+	var ahead := Vector3(facing().x, 0.0, facing().z)
+	if to.length() > TAKEDOWN_REACH or to.length() < 0.01 or ahead.length() < 0.01:
+		return false
+	return ahead.normalized().angle_to(to.normalized()) > TAKEDOWN_BEHIND
+
+
+## Taken down from behind: he falls and lies there, knocked out, not killed; his tree stops.
+func taken_down() -> void:
+	if state == "down":
+		return
+	knocked_out = true
+	_fall()
 
 
 ## A round from `from` stopped at him at `point`: the head or the body.
@@ -247,9 +306,16 @@ func _fall() -> void:
 	(_body.get_child(0) as CollisionShape3D).set_deferred("disabled", true)
 	_player.speed_scale = 1.0
 	_player.play("Fall", BLEND)
+	_thud_in = FALL_THUD
 
 
 func _physics_process(delta: float) -> void:
+	if _thud_in > 0.0:
+		_thud_in -= delta
+		if _thud_in <= 0.0:
+			_fall_sound.global_position = global_position + Vector3.UP * 0.3
+			_fall_sound.play()
+			played["body_fall"] = int(played.get("body_fall", 0)) + 1
 	if _flash_left > 0.0:
 		_flash_left -= delta
 		if _flash_left <= 0.0:
@@ -274,7 +340,7 @@ func _physics_process(delta: float) -> void:
 	state = BRANCHES[tree.winner] if tree.winner >= 0 else "patrol"
 	_aim.set("wanted", 1.0 if state == "attack" else 0.0)
 	if state == "attack" and target != null:
-		var to := target.global_position + Vector3.UP * 1.2 - (global_position
+		var to := target.global_position + Vector3.UP * _chest_of(target) - (global_position
 			+ Vector3.UP * SHOULDERS)
 		_aim.set("pitch", atan2(to.y, Vector2(to.x, to.z).length()))
 
@@ -282,7 +348,11 @@ func _physics_process(delta: float) -> void:
 func _sees_target() -> bool:
 	if target == null or (target_active.is_valid() and not bool(target_active.call())):
 		return false
-	return sees(target.global_position + Vector3.UP * 1.2)
+	return sees(target.global_position + Vector3.UP * _chest_of(target))
+
+
+func _chest_of(who: Node3D) -> float:
+	return float(who.call("chest_height")) if who.has_method("chest_height") else CHEST
 
 
 func _can_shoot() -> bool:
@@ -340,12 +410,15 @@ func _knows_where(_actor: Object, _now: Dictionary) -> bool:
 ## Runs to where Ethan was seen or heard, then turns slowly on the spot for SEARCH seconds.
 func _hunt(_actor: Object, now: Dictionary) -> int:
 	var delta := float(now["delta"])
-	if _flat_to(last_known) > 1.0:
+	if _flat_to(last_known) > 1.0 and _stalled < STALLED_AFTER:
 		_move_toward(last_known, RUN_SPEED, delta)
 		_play("Run", RUN_SPEED / RUN_CLIP)
 		_searched = 0.0
 		return BT.RUNNING
+	if _stalled >= STALLED_AFTER:
+		last_known = global_position
 	_play("Idle")
+	_stalled = 0.0
 	_searched += delta
 	_yaw += delta * 0.8
 	rotation.y = _yaw
@@ -373,7 +446,8 @@ func _walk(_actor: Object, now: Dictionary) -> int:
 		_play("Idle")
 		return BT.RUNNING
 	var point := route[_leg]
-	if _flat_to(point) < 0.3:
+	if _flat_to(point) < 0.3 or _stalled >= STALLED_AFTER:
+		_stalled = 0.0
 		return BT.SUCCESS
 	_move_toward(point, WALK_SPEED, float(now["delta"]))
 	_play("Walk", WALK_SPEED / WALK_CLIP)
@@ -406,6 +480,13 @@ func _fire() -> void:
 
 
 func _move_toward(point: Vector3, speed: float, delta: float) -> void:
+	if walker.is_valid():
+		var next: Vector3 = walker.call(global_position, point, speed * delta)
+		var gone := _flat_to(next)
+		_stalled = _stalled + delta if gone < speed * delta * 0.1 else 0.0
+		_turn_toward(next if gone > 0.001 else point, delta)
+		global_position = next
+		return
 	_turn_toward(point, delta)
 	var to := Vector3(point.x - global_position.x, 0.0, point.z - global_position.z)
 	global_position += to.normalized() * minf(speed * delta, to.length())

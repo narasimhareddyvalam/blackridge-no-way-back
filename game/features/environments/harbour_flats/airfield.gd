@@ -16,6 +16,29 @@ const Build = preload("res://shared/components/mesh_builder.gd")
 const Fence = preload("res://features/environments/industrial_loop/chain_link_fence.gd")
 const SlidingGate = preload("res://features/environments/industrial_loop/sliding_gate.gd")
 const PLANE = preload("art/pc12/pc12.glb")
+const RotatingBeacon = preload("rotating_beacon.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The derelict east corner, the props in the hangar and the office's furniture (C87).
+const AirfieldDressing = preload("airfield_dressing.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const PILOT = preload("res://features/characters/pilot/pilot.glb")
+## The charter pilot in the PC-12's left seat while its engine runs (rework Plan E part 4; spec
+## §9.4), in the plane's own frame: its fuselage runs along its -x to the nose, its left is +z;
+## seated as the booth's guard is (his seat 0.64 m above where he stands), his head behind the
+## windshield.
+const PILOT_SEAT := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(-1.7, 0.81, 0.35))
+const WHINE = preload("res://features/audio/intercept/prop_whine.wav")
+## The PC-12's propeller at its nose (its local -z, the model has none of its own: a disc, 2.67 m
+## across, as a turning propeller shows at night), how long it takes to turn up, where its whine
+## loops from once it has (Mission 4's decoy, rework Plan C part 4).
+## The propeller's hub, given (as the nav lights and the beacon are) in the parts' frame, whose -z
+## runs to the nose: `_frame`, a quarter turn under the plane, whose model's fuselage runs along
+## its own -x.
+const PROP_AT := Vector3(0.0, 2.0, -7.15)
+const PROP_RADIUS := 1.335
+const SPIN_UP := 6.0
+const WHINE_LOOP_FROM := 6.0
+const PROP_HAZE := 0.22
 const AREA := Rect2(760.0, -295.0, 530.0, 215.0)
 const TOP := -0.1
 const RUNWAY_FROM := Vector3(775.0, 0.0, -250.0)
@@ -28,6 +51,8 @@ const TAXI_WIDTH := 10.5
 const HANGAR_AT := Vector3(960.0, 0.0, -112.0)
 const HANGAR_SIZE := Vector3(32.0, 8.0, 26.0)
 const RIDGE := 1.8
+## The rotating beacon on the hangar ridge's south end, over the apron (rework Plan E part 3).
+const BEACON_AT := Vector3(960.0, 9.8, -122.0)
 const DOOR_OPENING := Vector2(22.0, 6.8)
 const BAY := 6.5
 const OFFICE_SIZE := Vector3(6.0, 3.0, 4.5)
@@ -44,7 +69,31 @@ const SERVICE_WIDE := 5.0
 ## The gates' counterweight tail and travel, as the compound's (`compound.gd`).
 const GATE_TAIL := 3.0
 const GATE_SPEED := 0.6
-const WINDSOCK := Vector3(1060.0, 0.0, -274.0)
+## The windsock, sited as the FAA sites a primary wind cone: outside the runway's safety area,
+## object-free area and obstacle-free zone, which a primary wind cone may not stand in (AC
+## 150/5340-30J 6.6.3.1.2; AC 150/5300-13B Chg 1, Table 6-1), and readily visible to pilots
+## (6.6.3.1.1). The PC-12 (16.3 m span, 4,740 kg) is a small aircraft of design group II, whose
+## object-free area is 500 ft (152.4 m) wide (Table G-3): the windsock stands 85 m south of the
+## centreline, its sock clear of that area when it swings toward the runway, east of the apron,
+## alongside the runway between its ends. Claude Code's pick of the spot (2026-12-19); it stood
+## 24 m off the centreline before.
+const WINDSOCK := Vector3(1060.0, 0.0, -165.0)
+const WINDSOCK_MODEL = preload("art/windsock/windsock.glb")
+const WINDSOCK_CLIPS = preload("res://animations/windsock_fly.tres")
+## The windsock's bearing above its foot (the model's swivel) and its floodlights' light.
+const WINDSOCK_TOP := 4.88
+const WINDSOCK_FLOOD := 2.0
+## The airfield's own sounds (C85) and their levels.
+const FLUTTER_DB := -14.0
+const BEACON_MOTOR_DB := -22.0
+const FIELD_WIND_DB := -16.0
+const RATTLE_DB := -16.0
+## Maya's code keyed in at the service gate (C85): four quick beeps as the gate starts; each gate's
+## motor heard while its leaf moves.
+const KEY_BEEP = preload("res://features/audio/scenes/keypad_beep.wav")
+const GATE_MOTOR = preload("res://features/audio/scenes/gate_motor.wav")
+const CODE_LENGTH := 4
+const BEEP_EVERY := 0.2
 const WHITE := Color(1.0, 0.95, 0.85)
 const GREEN := Color(0.2, 1.0, 0.45)
 
@@ -65,21 +114,36 @@ var hangar_lights: Array[Node3D] = []
 ## hangar's door, as a general-aviation apron is lit for night work.
 var apron_lights: Array[Node3D] = []
 var office: Node3D
+var dressing: Node3D
 ## The office's door way, in the world (its middle on the floor), and how wide it is.
 var office_door := Vector3.ZERO
 var office_door_width := OFFICE_DOOR
 var plane: Node3D
+var pilot: Node3D
+var _frame: Node3D
 var fence_runs: Array = []
 var gate := GATE
 var service_gate := SERVICE_GATE
 var keypad: Node3D
 var _body: StaticBody3D
 var _gates := {}
+## How many times each of the airfield's event sounds has played, by name (the tests read it).
+var played := {}
+var _gate_motors := {}
+var _keypad_sound: AudioStreamPlayer3D
+var _beeps_left := 0
+var _beep_in := 0.0
 ## The freight track from the coastal road along the flats to the service gate (step 5).
 const TRACK: Array[Vector3] = [Vector3(726.0, 0.0, -40.0), Vector3(990.0, 0.0, -40.0),
 	Vector3(990.0, 0.0, -78.0)]
 var _beacon: OmniLight3D
 var _clock := 0.0
+## Whether the PC-12's engine is running, and how far its propeller has turned up (0 to 1).
+var engine_running := false
+var _spin := 0.0
+var _prop: MeshInstance3D
+var _prop_haze: StandardMaterial3D
+var _whine: AudioStreamPlayer3D
 
 
 ## Builds it: `asphalt` the roads', `slab` the hangar's floor, `cladding` its walls, `metal` its
@@ -91,13 +155,41 @@ func build(asphalt: Material, slab: Material, cladding: Material, metal: Materia
 	add_child(_body)
 	_runway(asphalt)
 	_apron_and_taxiway(asphalt)
-	_windsock(metal)
+	_windsock()
 	_hangar(slab, cladding, metal)
+	_rotating_beacon(metal)
 	_office(cladding)
 	_apron_lights(metal)
 	_plane()
 	_fence(concrete, metal)
 	_access(asphalt, lamp_post)
+	_airfield_sounds()
+	dressing = AirfieldDressing.new()
+	dressing.name = "Dressing"
+	add_child(dressing)
+	dressing.call("build", self, slab, cladding, metal, concrete)
+
+
+## The airfield's own sounds (C85): the windsock's fabric flapping at the sock, the beacon's motor
+## on the hangar's ridge, the wind across the open field, the fence rattling by the gate.
+func _airfield_sounds() -> void:
+	PlaceSound.place(self, "WindsockFlutter", "windsock_flutter", FLUTTER_DB, windsock.to_global(
+		Vector3(2.2, WINDSOCK_TOP, 0.0)), 3.0, 35.0)
+	PlaceSound.place(self, "BeaconMotor", "beacon_motor", BEACON_MOTOR_DB, to_global(BEACON_AT),
+		2.0, 15.0)
+	PlaceSound.place(self, "FieldWind", "airfield_wind", FIELD_WIND_DB, to_global(Vector3(
+		AREA.get_center().x, 2.0, AREA.get_center().y)), 60.0, 300.0)
+	PlaceSound.place(self, "FenceRattle", "fence_rattle", RATTLE_DB, to_global(GATE
+		+ Vector3(0.0, 1.2, 8.0)), 3.0, 30.0, Vector2(14.0, 35.0), 9.0, 8511)
+
+
+## The aerodrome's rotating beacon on the hangar's ridge (spec §9.4).
+func _rotating_beacon(metal: Material) -> void:
+	var beacon := RotatingBeacon.new()
+	beacon.name = "RotatingBeacon"
+	add_child(beacon)
+	beacon.global_position = to_global(BEACON_AT)
+	beacon.call("build", metal)
 
 
 func inside(at: Vector3) -> bool:
@@ -184,31 +276,39 @@ func _apron_and_taxiway(asphalt: Material) -> void:
 		- HANGAR_SIZE.z / 2.0), DOOR_OPENING.x, asphalt, "HangarFront")
 
 
-func _windsock(metal: Material) -> void:
+## The windsock made for the game (tools/art/build_harbour_props.py, an FAA L-807 size 2 wind cone)
+## where the old one stood, flying toward +x in the storm by its own clip ("fly",
+## tools/art/make_harbour_clips.py), which its player alone keys; its floodlights' light falls on
+## the sock from the lamps at the mast's top, and its mast is solid.
+func _windsock() -> void:
 	windsock = Node3D.new()
 	windsock.name = "Windsock"
 	add_child(windsock)
-	windsock.position = WINDSOCK
-	Build.cylinder(windsock, Vector3.UP * 3.0, 0.06, 6.0, metal)
-	var sock := MeshInstance3D.new()
-	var cone := CylinderMesh.new()
-	cone.top_radius = 0.45
-	cone.bottom_radius = 0.18
-	cone.height = 3.6
-	sock.mesh = cone
-	var orange := StandardMaterial3D.new()
-	orange.albedo_color = Color(0.95, 0.38, 0.08)
-	orange.roughness = 0.85
-	sock.material_override = orange
-	sock.rotation = Vector3(0.0, 0.0, -PI / 2.0 + 0.25)
-	sock.position = Vector3(1.75, 5.6, 0.0)
-	windsock.add_child(sock)
-	var lamp := OmniLight3D.new()
-	lamp.light_color = WHITE
-	lamp.light_energy = 0.5
-	lamp.omni_range = 5.0
-	windsock.add_child(lamp)
-	lamp.position = Vector3(0.0, 6.3, 0.0)
+	windsock.position = WINDSOCK + Vector3.UP * TOP
+	var model := WINDSOCK_MODEL.instantiate() as Node3D
+	model.name = "Model"
+	windsock.add_child(model)
+	var sway := AnimationPlayer.new()
+	sway.name = "SockAnimation"
+	sway.add_animation_library("", WINDSOCK_CLIPS)
+	model.add_child(sway)
+	sway.play("fly")
+	var flood := SpotLight3D.new()
+	flood.name = "SockFlood"
+	flood.light_color = WHITE
+	flood.light_energy = WINDSOCK_FLOOD
+	flood.spot_range = 5.0
+	flood.spot_angle = 50.0
+	windsock.add_child(flood)
+	flood.position = Vector3(0.0, WINDSOCK_TOP + 0.55, 0.0)
+	flood.basis = Basis.looking_at(Vector3(2.4, WINDSOCK_TOP, 0.0) - flood.position, Vector3.UP)
+	var shape := CylinderShape3D.new()
+	shape.radius = 0.06
+	shape.height = WINDSOCK_TOP
+	var collision := CollisionShape3D.new()
+	collision.shape = shape
+	collision.position = windsock.position + Vector3.UP * WINDSOCK_TOP / 2.0
+	_body.add_child(collision)
 
 
 ## A steel portal-frame hangar: floor, ribbed walls, a pitched roof on frames every BAY, the front's
@@ -366,8 +466,17 @@ func _plane() -> void:
 	plane.name = "PC12"
 	add_child(plane)
 	plane.global_transform = PLANE_AT.translated(Vector3.UP * TOP)
+	pilot = Worker.new()
+	pilot.name = "Pilot"
+	plane.add_child(pilot)
+	pilot.call("setup", PILOT, plane.global_transform * PILOT_SEAT, [["SitIdle", 0.0]], 5105)
+	pilot.visible = false
+	_frame = Node3D.new()
+	_frame.name = "PartsFrame"
+	plane.add_child(_frame)
+	_frame.rotation.y = PI / 2.0
 	var shape := BoxShape3D.new()
-	shape.size = Vector3(1.7, 2.3, 13.0)
+	shape.size = Vector3(13.0, 2.3, 1.7)
 	var collision := CollisionShape3D.new()
 	collision.shape = shape
 	collision.transform = PLANE_AT.translated(Vector3.UP * 1.3)
@@ -378,13 +487,81 @@ func _plane() -> void:
 		nav.light_color = lamp[1]
 		nav.light_energy = 0.6
 		nav.omni_range = 3.0
-		plane.add_child(nav)
+		_frame.add_child(nav)
 		nav.position = lamp[0]
 	_beacon = OmniLight3D.new()
 	_beacon.light_color = Color(1.0, 0.08, 0.05)
 	_beacon.omni_range = 9.0
-	plane.add_child(_beacon)
+	_frame.add_child(_beacon)
 	_beacon.position = Vector3(0.0, 4.4, 5.8)
+	_propeller()
+
+
+func _propeller() -> void:
+	var disc := CylinderMesh.new()
+	disc.top_radius = PROP_RADIUS
+	disc.bottom_radius = PROP_RADIUS
+	disc.height = 0.02
+	disc.radial_segments = 32
+	_prop_haze = StandardMaterial3D.new()
+	_prop_haze.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_prop_haze.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_prop_haze.cull_mode = BaseMaterial3D.CULL_DISABLED
+	_prop_haze.albedo_color = Color(0.62, 0.64, 0.67, 0.0)
+	_prop = MeshInstance3D.new()
+	_prop.name = "PropellerDisc"
+	_prop.mesh = disc
+	_prop.material_override = _prop_haze
+	_prop.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_frame.add_child(_prop)
+	_prop.position = PROP_AT
+	_prop.rotation.x = PI / 2.0
+	_prop.visible = false
+	_whine = AudioStreamPlayer3D.new()
+	var looped := WHINE.duplicate() as AudioStreamWAV
+	looped.loop_mode = AudioStreamWAV.LOOP_FORWARD
+	looped.loop_begin = roundi(WHINE_LOOP_FROM * looped.mix_rate)
+	looped.loop_end = roundi(looped.get_length() * looped.mix_rate)
+	_whine.stream = looped
+	_whine.unit_size = 18.0
+	_whine.max_distance = 600.0
+	_frame.add_child(_whine)
+	_whine.position = PROP_AT
+
+
+## Where the PC-12's propeller turns, in the world (its moment's shot aims there).
+func nose() -> Vector3:
+	return _prop.global_position
+
+
+## The PC-12's engine started: its propeller turning up over SPIN_UP (`at_once`: already turning),
+## its whine rising.
+func start_engine(at_once := false) -> void:
+	if engine_running and not at_once:
+		return
+	engine_running = true
+	_spin = 1.0 if at_once else 0.0
+	if pilot != null:
+		pilot.visible = true
+	_prop.visible = true
+	_prop_haze.albedo_color.a = PROP_HAZE * _spin
+	_whine.play(WHINE_LOOP_FROM if at_once else 0.0)
+
+
+## Its engine stopped, its propeller still.
+func stop_engine() -> void:
+	engine_running = false
+	_spin = 0.0
+	if pilot != null:
+		pilot.visible = false
+	if _prop != null:
+		_prop.visible = false
+		_whine.stop()
+
+
+## How far the PC-12's propeller has turned up (0 to 1; 0 with its engine stopped).
+func propeller_turning() -> float:
+	return _spin if engine_running else 0.0
 
 
 func _fence(concrete: Material, metal: Material) -> void:
@@ -418,6 +595,25 @@ func _fence(concrete: Material, metal: Material) -> void:
 		sliding.rotation.y = -PI / 2.0 if opening[2] == Vector3.FORWARD else 0.0
 		sliding.call("build", wide, GATE_TAIL, concrete)
 		_gates[at] = [sliding, 0.0, 0.0, wide]
+		var motor := AudioStreamPlayer3D.new()
+		motor.name = "GateMotor"
+		motor.stream = GATE_MOTOR
+		motor.bus = &"Ambience"
+		motor.volume_db = -12.0
+		motor.unit_size = 3.0
+		sliding.add_child(motor)
+		var housing := sliding.find_child("Motor", true, false) as Node3D
+		motor.global_position = (housing.global_position if housing != null
+			else sliding.global_position) + Vector3.UP * 0.25
+		_gate_motors[at] = motor
+	_keypad_sound = AudioStreamPlayer3D.new()
+	_keypad_sound.name = "ServiceKeypad"
+	_keypad_sound.stream = KEY_BEEP
+	_keypad_sound.bus = &"Ambience"
+	_keypad_sound.volume_db = -6.0
+	_keypad_sound.unit_size = 2.0
+	add_child(_keypad_sound)
+	_keypad_sound.position = SERVICE_GATE + Vector3(-SERVICE_WIDE / 2.0 - 0.6, 1.3, 0.0)
 	keypad = Node3D.new()
 	keypad.name = "Keypad"
 	add_child(keypad)
@@ -446,6 +642,8 @@ func gate_open() -> bool:
 
 
 func open_service() -> void:
+	_beeps_left = CODE_LENGTH
+	_beep_in = 0.0
 	_slide(SERVICE_GATE, true)
 
 
@@ -471,8 +669,16 @@ func _move_gates(delta: float) -> void:
 		var was: float = entry[1]
 		entry[1] = move_toward(was, float(entry[2]), GATE_SPEED * delta)
 		var sliding := entry[0] as Node3D
-		sliding.call("moving_now", not is_equal_approx(was, float(entry[1])))
+		var moving := not is_equal_approx(was, float(entry[1]))
+		sliding.call("moving_now", moving)
 		sliding.call("set_open", float(entry[1]))
+		var motor := _gate_motors.get(at) as AudioStreamPlayer3D
+		if motor != null and moving != motor.playing:
+			if moving:
+				motor.play()
+				played["gate_motor"] = int(played.get("gate_motor", 0)) + 1
+			else:
+				motor.stop()
 
 
 func _access(asphalt: Material, lamp_post: Callable) -> void:
@@ -488,10 +694,20 @@ func _access(asphalt: Material, lamp_post: Callable) -> void:
 
 func _physics_process(delta: float) -> void:
 	_move_gates(delta)
+	if _beeps_left > 0:
+		_beep_in -= delta
+		if _beep_in <= 0.0:
+			_keypad_sound.play()
+			played["keypad_beep"] = int(played.get("keypad_beep", 0)) + 1
+			_beeps_left -= 1
+			_beep_in = BEEP_EVERY
 
 
 func _process(delta: float) -> void:
 	if _beacon == null:
 		return
+	if engine_running and _spin < 1.0:
+		_spin = minf(_spin + delta / SPIN_UP, 1.0)
+		_prop_haze.albedo_color.a = PROP_HAZE * _spin
 	_clock = fmod(_clock + delta, 1.2)
 	_beacon.light_energy = 3.0 if _clock < 0.12 else 0.0

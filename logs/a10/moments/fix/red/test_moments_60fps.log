@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: the moment played (true); the van held its line (speed off by 0.0%, heading by 0.00°); after it W drives (true)
+PASS: M2: no moment over another scene (shots ["other_scene"])
+PASS: M3: skipped by E, control back at once (true), the van keeping its speed (11.9 of 12.0 m/s)
+PASS: M4: R during a moment does nothing: still playing (true), the van went on 3.8 m, not recovered
+FAIL: M5: a moment begun mid-steer (steering 0.40) played (true); the van held its heading (off by 68.46°)
+FAIL: M8: the van can't say whether its way ahead is clear (no clear_ahead)
+FAIL: M6: asked for as he steps out, the moment played (true), not while he was getting out (false); after it his own camera is current (false)
+MOMENTS RESULT: 4/7 passed; 3 failed
+WARNING: 15 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 4 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

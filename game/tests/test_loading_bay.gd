@@ -198,29 +198,28 @@ func _check_docking(house: Node3D) -> void:
 	var saved := not _saved.is_empty() and int(_saved[_saved.size() - 1].get_value("cargo",
 		"stage", -1)) == 3
 	_check(good["gap"] <= DOCKED_WITHIN and good["angle"] <= 3.0 and good["offset"] <= 0.1
-		and red_lit and saved and said.begins_with("GET OUT AND RUN")
+		and red_lit and saved and said.begins_with("HAND IN YOUR KEYS")
 		and String(_cargo.call("place_reached")) == "The warehouse compound", "L4: backed onto door "
 		+ "3 (%.3f m, %.1f°, %.2f m off), its signal red, stage 3 saved, the objective " % [
-		good["gap"], good["angle"], good["offset"]] + "the escape's GET OUT AND RUN (%s)" % said)
+		good["gap"], good["angle"], good["offset"]] + "HAND IN YOUR KEYS (C73) (%s)" % said)
 
 
 func _check_reload() -> void:
 	await _start(STAGE_THREE)
 	await _frames(30)
 	var rear := _van.to_global(VAN_REAR)
-	var yard := _app.get_node("IndustrialLoop").get("container_yard") as Node3D
-	var copy := yard.call("left_van") as Node3D
+	var white := (_van.get_node("VanPresentation").call("paint") as Color).is_equal_approx(
+		Color.WHITE)
 	_check(rear.z - BUMPERS <= DOCKED_WITHIN + 0.05 and absf(rear.x - DOOR) < 0.1
-		and bool(_van.get("rear_doors_open")) and copy != null
-		and str(copy.get_meta("seal_number", "")) != "" and bool(_compound.call("gate_shut"))
-		and _objective().begins_with("GET OUT AND RUN"), "L5: reloaded at stage 3: the dark "
-		+ "van docked at door 3 (%.3f m), its doors open, his own van sealed in the " % (rear.z
-		- BUMPERS) + "yard, the gate shut")
+		and bool(_van.get("rear_doors_open")) and white and not bool(_van.get("sealed"))
+		and bool(_compound.call("gate_shut")) and _objective().begins_with("HAND IN YOUR KEYS"),
+		"L5: reloaded at stage 3: his own van, white (C73: no swap), its seal cut at the door (the "
+		+ "Plan B review's C1), docked at door 3 "
+		+ "(%.3f m), its doors open, the gate shut, HAND IN YOUR KEYS" % (rear.z - BUMPERS))
 
 
 func _back_onto_door(top: float, stop_at: float = 0.0) -> Dictionary:
-	if int(_van.get("gear")) > 0:
-		await _key(KEY_Q)
+	await _gear_to(-1)
 	var deepest := INF
 	var arrived := 0.0
 	var still := 0.0
@@ -263,8 +262,7 @@ func _steer(rear: Vector3) -> void:
 
 
 func _pull_forward() -> void:
-	if int(_van.get("gear")) < 0:
-		await _key(KEY_Q)
+	await _gear_to(1)
 	Input.action_press("accelerate")
 	await _seconds(1.5)
 	Input.action_release("accelerate")
@@ -278,6 +276,14 @@ func _press(action: String, held: bool) -> void:
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

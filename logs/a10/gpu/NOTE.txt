@@ -1,0 +1,28 @@
+The GPU check after the camera (rework Plan A, task 7; C77), 2026-12-15 night, Claude Code, while the
+author was away (C77 allows windowed runs then).
+
+Conditions: MacBook Air, Apple M4, ON BATTERY (41% then 39%, discharging; power.txt), Low Power Mode
+off; the game's 1280x800 window with MetalFX at 0.75, vsync on; Apple's Metal Performance HUD
+logging each frame's GPU time (MTL_HUD_ENABLED=1 MTL_HUD_LOG_ENABLED=1).
+
+Commands, from the repository root:
+  MTL_HUD_ENABLED=1 MTL_HUD_LOG_ENABLED=1 HOME="$PWD/.scratch-home" \
+    /Applications/Godot.app/Contents/MacOS/Godot --path game --resolution 1280x800 \
+    --script res://tests/gpu_price_depot.gd -- --only=VC --cycles=40 > run_vc.log 2>&1
+  python3 tools/tests/gpu_price.py run_vc.log > RESULT.txt
+  (and --only=P2 --cycles=10 > run_p2_compare.log; RESULT_p2_compare.txt)
+
+VC (third person at the wheel shown, the cockpit with its mirrors hidden; the van in the transfer
+shed's court facing the docks; 40 cycles of 1 s blocks): third person costs 11.756 ms LESS GPU time a
+frame than the cockpit (95% interval -12.663 to -10.850): 82.5 ms against 94.1 ms. Measured, not
+judged (no budget). The cockpit's door mirrors (two views drawn 30 and 15 times a second) and the
+cab's glass are not drawn in third person.
+
+FINDING, not about the camera: both views run at 11-12 frames a second. The same court view as
+November's P2 measurement (logs/phase_2/step2c_p2/gpu_price/, 2026-11-11, also on battery): then
+19.0 ms of GPU a frame (52.5 frames a second), now 73.7 ms (13.6). Part 2's own price is unchanged
+(0.887 ms now, 0.843 then), so the whole scene's cost has grown about four times since 2026-11-11.
+Candidates, unmeasured: the rain rebuild (#354, denser drops and new volumes, left unpriced until
+the mission's end by the author's rule #296), the town (#267) and the forest seen past the shed, and
+lighting changes since. A run on power and a search by hiding groups (rain volumes, forest, town,
+shadow-casting lights) is the next step; it changes nothing protected without the author's OK.

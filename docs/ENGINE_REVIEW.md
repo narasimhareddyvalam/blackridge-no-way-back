@@ -54,7 +54,8 @@ deliberately only after the hardware target and proposed test are settled.
 Preserve existing work and Blender installation/preferences/files throughout.
 
 The author was asked whether research should include paid assets or remain
-free-only. Budget preference is pending. No purchase authority is inferred.
+free-only. Budget preference was settled on 2026-10-30: free CC0 and CC BY assets only. No purchase
+authority is inferred.
 
 Further free-model leads were found, but not selected: a 2017 VW Crafter listing
 advertises an interior, about 149,300 triangles and CC Attribution. Its detail

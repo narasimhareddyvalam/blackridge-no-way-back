@@ -1,0 +1,5 @@
+test_on_foot.gd:60:0
+test_pallet_jack.gd:60:0
+test_first_person.gd:60:0
+test_ai_combat.gd:60:0
+test_ai_debug.gd:60:0

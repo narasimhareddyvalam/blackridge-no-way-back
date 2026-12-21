@@ -1,0 +1,4 @@
+test_gate_prompts.gd:60:0
+test_gates.gd:60:0
+test_compound.gd:60:0
+test_loading_bay.gd:60:0

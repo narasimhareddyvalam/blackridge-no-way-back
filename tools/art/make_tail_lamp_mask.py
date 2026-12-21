@@ -1,5 +1,5 @@
 """The van's tail lamps lit as a real van's (#343, #344): the masks of the Iveco lens texture
-(`iveco_exterior_Window_baseColor.webp`, which the tail lamps share with the windows) that
+(`iveco_exterior_windows_base_color.webp`, which the tail lamps share with the windows) that
 `tail_lamp.gdshader` lights them by. Red: where the texture is the lamp's red lens, as bright as
 its red (so the glow keeps the lens's prisms), at least FLOOR; the tail and stop glow there.
 Green: where it is the clear section's solid chrome reflector (neutral grey, not see-through); the
@@ -16,7 +16,7 @@ import sys
 from PIL import Image, ImageFilter
 
 ART = pathlib.Path("game/features/vehicles/freight_van/art/iveco")
-SOURCE = ART / "iveco_exterior_Window_baseColor.webp"
+SOURCE = ART / "iveco_exterior_windows_base_color.webp"
 TARGET = ART / "tail_lamp_masks.png"
 ## Red: its red channel at least this bright and this many times its green and its blue.
 RED_LEAST = 0.35

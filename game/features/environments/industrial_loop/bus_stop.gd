@@ -5,14 +5,38 @@ const GhatRoad = preload("ghat_road.gd")
 const BIN := "res://features/environments/depot_yard/polyhaven/models/metal_trash_can/" \
 	+ "metal_trash_can.gltf"
 const LENGTH := 3.0
-const SHELTER_BACK := 5
+## The shelter stands SHELTER_AHEAD road samples (10 m) past the crossing, the way the van comes
+## down, so its camera faces the oncoming van (C79; the author's choice on seeing the footage, its
+## camera having stood behind the van, whose body hid the hit). Its first place, FIRST_BACK samples
+## before the crossing, stays a clearing in the forest, so the forest's draws, and the trees, the
+## man's fall and the van's sight resting on them, are as they were; the new place is cleared after
+## the draw (`cleared_after`).
+const SHELTER_AHEAD := 5
+const FIRST_BACK := 5
 const SHELTER := Vector3(3.2, 2.35, 1.6)
 const SETBACK := 1.3
+## The shelter's solar camera (spec §9.4; its footage of the hit is Mission 3's video): on an arm
+## off the roof's road-side corner, its red LED blinking while it records (CAMERA_BLINK on, then
+## the same off), glowing but lighting nothing, so the crossing stays a dark stretch; the
+## crossing's cleanup puts it out (`camera_light`).
+const CAMERA_AT := Vector3(1.7, 2.6, 1.12)
+const CAMERA_BLINK := 0.8
+## Its footage is seen from this far ahead of its head, clear of its own housing.
+const LENS_AHEAD := 0.2
+## The close-up of it in the cleanup (from, then to), each from its place: ahead of its head
+## (level), out toward the road, and down; in front of its head, a slow push in.
+const CLOSE_UP: Array[Vector3] = [Vector3(0.6, 0.8, 0.2), Vector3(0.5, 0.7, 0.18)]
 const GLASS_HEIGHT := 1.75
 const KERB_OUT := 0.35
 const PATH_WIDTH := 1.3
 const PATH_LENGTH := 26.0
 const PATH_STEP := 1.0
+## The pull-off at the shelter's first place (rework Plan G, task 5): gravel from the asphalt's edge
+## PULL_OFF_IN out to PULL_OFF_OUT, PULL_OFF_REACH road samples either way along it (inside the
+## place's clearing, so no tree stands on it and the forest's draws are as they were).
+const PULL_OFF_IN := 0.05
+const PULL_OFF_OUT := 4.0
+const PULL_OFF_REACH := 2
 const TIMETABLE := "BLACKRIDGE TRANSIT\nROUTE 4  HILL ROAD - TOWN\n\nWEEKDAYS\n" \
 	+ "5:40  6:40  7:40  8:40\n12:10  3:10  5:10\n7:10  9:10  11:40"
 
@@ -23,9 +47,20 @@ var right := Vector3.RIGHT
 var half_width: float = 0.0
 var kerb := Vector3.ZERO
 var clearings: Array[Rect2] = []
+## Ground the forest clears after its draw: the shelter's place.
+var cleared_after: Array[Rect2] = []
 
 var _steel := StandardMaterial3D.new()
+var _camera: Node3D
+var _head: Node3D
+var _led: MeshInstance3D
+var _camera_on := true
+var _blink := 0.0
 var _glass := StandardMaterial3D.new()
+## The shelter's glass, and every other part of it (frame, roof, rails, bench, timetable, bin, slab
+## and camera), for what is seen through it.
+var _panes: Array[MeshInstance3D] = []
+var _solid: Array[MeshInstance3D] = []
 
 
 func build(road: RefCounted, terrain: Node3D, near: Vector2, concrete: Material,
@@ -40,7 +75,9 @@ func build(road: RefCounted, terrain: Node3D, near: Vector2, concrete: Material,
 	kerb = centre + right * (half_width + KERB_OUT)
 	_materials()
 	_shelter(road, terrain, concrete)
+	_aim_camera()
 	_path(terrain, gravel)
+	_pull_off(road, terrain, gravel)
 
 
 func paint(asphalt: ShaderMaterial) -> void:
@@ -61,10 +98,9 @@ func _materials() -> void:
 
 func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	var points: PackedVector3Array = road.points
-	var at_index := posmod(index - SHELTER_BACK, points.size())
+	var at_index := posmod(index + SHELTER_AHEAD, points.size())
 	var frame := _frame(points, at_index)
-	var reach: float = road.half_widths[at_index] + GhatRoad.VERGE + SETBACK + SHELTER.z * 0.5
-	var at: Vector3 = points[at_index] + frame[1] * reach
+	var at := _shelter_place(road, at_index)
 	at.y = terrain.height_at(at.x, at.z)
 	var shelter := Node3D.new()
 	shelter.name = "Shelter"
@@ -80,7 +116,7 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 			Build.box(shelter, Vector3(x * (length * 0.5 - 0.05), height * 0.5,
 				z * (depth * 0.5 - 0.05)), Vector3(0.07, height, 0.07), _steel, true)
 	var roof := Build.box(shelter, Vector3(0, height + 0.05, 0.05),
-		Vector3(length + 0.3, 0.06, depth + 0.4), Build.material(Color("2b3033"), 0.45))
+		Vector3(length + 0.3, 0.06, depth + 0.4), Build.material(Color("2b3033"), 0.45), true)
 	roof.rotation.x = -0.05
 	var glass_y := 0.25 + GLASS_HEIGHT * 0.5
 	Build.box(shelter, Vector3(0, glass_y, -depth * 0.5 + 0.03),
@@ -97,7 +133,113 @@ func _shelter(road: RefCounted, terrain: Node3D, concrete: Material) -> void:
 	var bin := (load(BIN) as PackedScene).instantiate() as Node3D
 	bin.position = Vector3(length * 0.5 + 0.45, 0.07, depth * 0.5 + 0.1)
 	shelter.add_child(bin)
-	clearings.append(_rect_around(at, 5.0))
+	_build_camera(shelter)
+	for part: MeshInstance3D in shelter.find_children("*", "MeshInstance3D", true, false):
+		if part.material_override == _glass:
+			_panes.append(part)
+		else:
+			_solid.append(part)
+	var first := _shelter_place(road, posmod(index - FIRST_BACK, points.size()))
+	clearings.append(_rect_around(first, 5.0))
+	cleared_after.append(_rect_around(at, 5.0))
+
+
+## Where a shelter stands beside the road at the sample `at_index`: back from its verge, on the
+## right.
+func _shelter_place(road: RefCounted, at_index: int) -> Vector3:
+	var points: PackedVector3Array = road.points
+	var reach: float = road.half_widths[at_index] + GhatRoad.VERGE + SETBACK + SHELTER.z * 0.5
+	return points[at_index] + _frame(points, at_index)[1] * reach
+
+
+func _build_camera(shelter: Node3D) -> void:
+	_camera = Node3D.new()
+	_camera.name = "SolarCamera"
+	_camera.position = CAMERA_AT
+	shelter.add_child(_camera)
+	var housing := Build.material(Color("3a3f44"), 0.5)
+	Build.box(_camera, Vector3(0.0, -0.12, -0.18), Vector3(0.04, 0.04, 0.4), _steel)
+	_head = Node3D.new()
+	_head.name = "Head"
+	_camera.add_child(_head)
+	Build.box(_head, Vector3.ZERO, Vector3(0.12, 0.11, 0.22), housing)
+	Build.box(_head, Vector3(0.0, 0.0, 0.12), Vector3(0.07, 0.07, 0.03), Build.material(
+		Color("0d0f11"), 0.2))
+	var panel := Build.box(_head, Vector3(0.0, 0.16, -0.12), Vector3(0.36, 0.015, 0.26),
+		Build.material(Color("16233a"), 0.25))
+	panel.rotation.x = -0.45
+	_led = Build.box(_head, Vector3(0.04, 0.045, 0.111), Vector3(0.012, 0.012, 0.006),
+		Build.luminous(Color(1.0, 0.08, 0.05), 4.0))
+
+
+## The camera's head turned on its arm to the crossing it watches (its lens is the head's +Z).
+func _aim_camera() -> void:
+	_head.global_basis = Basis.looking_at(_head.global_position - centre, Vector3.UP)
+
+
+## The camera recording (its light blinking) or put out.
+func camera_light(on: bool) -> void:
+	_camera_on = on
+	_blink = 0.0
+	_show_led(on)
+
+
+func camera_lit() -> bool:
+	return _camera_on
+
+
+## Whether the line from `from` to `to` passes the shelter's glass.
+func through_glass(from: Vector3, to: Vector3) -> bool:
+	return _crosses(_panes, from, to)
+
+
+## Whether the line from `from` to `to` misses every part of the shelter but its glass.
+func clear_of_shelter(from: Vector3, to: Vector3) -> bool:
+	return not _crosses(_solid, from, to)
+
+
+static func _crosses(parts: Array[MeshInstance3D], from: Vector3, to: Vector3) -> bool:
+	for part in parts:
+		var inverse := part.global_transform.affine_inverse()
+		if part.get_aabb().intersects_segment(inverse * from, inverse * to) != null:
+			return true
+	return false
+
+
+func camera_point() -> Vector3:
+	return _camera.global_position if _camera != null else Vector3.INF
+
+
+## The camera's own view, for its footage (Mission 1's replay): from just ahead of its lens,
+## looking out of it.
+func camera_view() -> Transform3D:
+	var out := _head.global_basis.z
+	return Transform3D(Basis.looking_at(out, Vector3.UP), _head.global_position + out * LENS_AHEAD)
+
+
+## The cleanup's close-up of the camera (CLOSE_UP), each view looking at its lens.
+func camera_close_up() -> Array[Transform3D]:
+	var lens := _camera.global_position
+	var facing := Vector3(_head.global_basis.z.x, 0.0, _head.global_basis.z.z).normalized()
+	var views: Array[Transform3D] = []
+	for step in CLOSE_UP:
+		var at := lens + facing * step.x - right * step.y + Vector3.DOWN * step.z
+		views.append(Transform3D(Basis.looking_at(lens - at, Vector3.UP), at))
+	return views
+
+
+func _show_led(on: bool) -> void:
+	if _led != null:
+		_led.visible = on
+
+
+func _process(delta: float) -> void:
+	if not _camera_on or _led == null:
+		return
+	_blink += delta
+	if _blink >= CAMERA_BLINK * 2.0:
+		_blink = 0.0
+	_show_led(_blink < CAMERA_BLINK)
 
 
 func _bench(shelter: Node3D, length: float, depth: float) -> void:
@@ -153,6 +295,49 @@ func _path(terrain: Node3D, gravel: Material) -> void:
 	path.material_override = gravel
 	path.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(path)
+
+
+## A gravel pull-off where the shelter first stood, before it moved past the crossing (C79): the
+## road's right side widened with gravel laid on the ground, following the road's curve, where a
+## car can stop off the road.
+func _pull_off(road: RefCounted, terrain: Node3D, gravel: Material) -> void:
+	var points: PackedVector3Array = road.points
+	var count := points.size()
+	var first := index - FIRST_BACK
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var across := int(ceil(PULL_OFF_OUT - PULL_OFF_IN))
+	var previous: Array[Vector3] = []
+	for step in range(-PULL_OFF_REACH * 2, PULL_OFF_REACH * 2 + 1):
+		var t := step * 0.5
+		var k := t - floorf(t)
+		var a := posmod(first + floori(t), count)
+		var b := posmod(first + floori(t) + 1, count)
+		var middle: Vector3 = points[a].lerp(points[b], k)
+		var side: Vector3 = (_frame(points, a)[1] as Vector3).lerp(_frame(points, b)[1],
+			k).normalized()
+		var half: float = lerpf(road.half_widths[a], road.half_widths[b], k)
+		var row: Array[Vector3] = []
+		for column in range(across + 1):
+			var out := half + lerpf(PULL_OFF_IN, PULL_OFF_OUT, float(column) / across)
+			var point: Vector3 = middle + side * out
+			point.y = terrain.height_at(point.x, point.z) + 0.03
+			row.append(point)
+		if not previous.is_empty():
+			for column in range(across):
+				for vertex: Vector3 in [previous[column], row[column + 1], previous[column + 1],
+						previous[column], row[column], row[column + 1]]:
+					tool.set_normal(Vector3.UP)
+					tool.set_uv(Vector2(vertex.x, vertex.z))
+					tool.add_vertex(vertex)
+		previous = row
+	tool.generate_tangents()
+	var pull_off := MeshInstance3D.new()
+	pull_off.name = "PullOff"
+	pull_off.mesh = tool.commit()
+	pull_off.material_override = gravel
+	pull_off.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(pull_off)
 
 
 func _rect_around(at: Vector3, reach: float) -> Rect2:

@@ -34,3 +34,20 @@ Attribution is not required; authors are recorded for credits.
 | models | [utility_box_02](https://polyhaven.com/a/utility_box_02) | Utility Box 02 | 1k | James Ray Cock | 2029240 |
 | textures | [painted_plaster_wall](https://polyhaven.com/a/painted_plaster_wall) | Painted Plaster Wall | 2k | Amal Kumar | 9341235 |
 | textures | [painted_brick](https://polyhaven.com/a/painted_brick) | Painted Brick | 2k | Amal Kumar | 9842615 |
+
+## Local names
+
+The files are named for what they are in the game (`docs/DEVELOPMENT.md`, Naming; renamed by
+`tools/assets/name_polyhaven_assets.py`). Each row's catalog ID is the asset linked above.
+
+| Poly Haven asset | Here |
+| --- | --- |
+| dry_branches_medium_01 | `models/dry_branches/` |
+| fern_02 | `models/fern/` |
+| rock_moss_set_02 | `models/mossy_rocks/` |
+| tree_stump_01 | `models/tree_stump/` |
+| utility_box_02 | `models/green_utility_box/` |
+| wine_bottles_01 | `models/wine_bottles/` (labels: clearwater_crystals, ftero_vinea_cabernet, ftero_vinea_champagne, intertwine) |
+| brushed_concrete_03 | `textures/brushed_concrete/` |
+| forest_leaves_04 | `textures/forest_leaves/` |
+| rock_wall_02 | `textures/rock_wall/` |

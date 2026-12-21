@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Finding 5: the ambush's shots from the cab's eye (berth, go) hide the seated Ethan
+PASS: Finding 5: Mission 2's opening's last shot, easing into the player's camera, hides him
+EYE SHOTS RESULT: 2/2 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

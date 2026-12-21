@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Q1: models with their clips: ["clerk", "customer", "mechanic", "loader", "watchman", "pilot"] of ["clerk", "customer", "mechanic", "loader", "watchman", "pilot"]
+PASS: Q2: models standing at the origin: ["clerk", "customer", "mechanic", "loader", "watchman", "pilot"]
+PASS: Q3: no face twice (shared colour maps: [])
+WORKER MODELS RESULT: 3/3 passed; 0 failed

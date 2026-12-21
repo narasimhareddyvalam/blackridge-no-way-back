@@ -1,0 +1,46 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+FILM      3  take t1b from the save: [save] version=2 mission="night_freight"  [drive] stage=1 
+FILM      4  OBJECTIVE: STOP AT THE VIEWPOINT
+FILM      4  STAGE: 1
+FILM    151  the title: Continue offered true (Night Freight · The switchbacks)
+INPUT    151  Enter (CONTINUE)
+FILM    176  at the wheel at (482.2, 25.5, -24.4): STOP AT THE VIEWPOINT
+STATE    176  van:D
+INPUT    265  W, A and D held as analog actions: up the hairpins toward the viewpoint, keeping right, slower in the bends
+FILM    652  HELP: Press B to switch between the view behind the van and the driver's seat.
+FILM   1212  HELP: Press ESC at any time to pause and see the controls.
+INPUT   3128  S and D: slowing, pulled over onto the viewpoint's widened bend, S held to a stop
+FILM   3146  OBJECTIVE: DRIVE OVER THE PASS
+FILM   3146  NOTICE: Checkpoint saved
+FILM   3146  STAGE: 2
+FILM   3418  stopped at the viewpoint, 3.8 m from its mark: DRIVE OVER THE PASS
+FILM   3426  SHOT: the_valley (3.0 s)
+FILM   3426  the valley's moment plays (nothing pressed)
+STATE   3426  cutscene:the_valley van:D
+FILM   3608  (cutscene over)
+STATE   3608  van:D
+INPUT   3757  W, A and D held: back onto the road and on over the pass, keeping right
+FILM   6296  OBJECTIVE: DRIVE DOWN THE DESCENT
+FILM   6296  NOTICE: Checkpoint saved
+FILM   6296  STAGE: 3
+FILM   6651  take t1b over: 6648 physics frames, 110.8 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 80 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 21 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/night_freight_t1b.ogv
+3326 frames at 30 FPS (movie length: 00:01:50:26), recorded in 00:10:50 (16% of real-time speed).
+CPU render time: 4.74 seconds (average: 1.43 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 161.29 seconds (average: 48.49 ms/frame)
+--------------------------------------------------------------------------------

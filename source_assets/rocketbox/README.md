@@ -108,3 +108,24 @@ Downloaded 2026-11-22 by Claude Code, from the same library: `Business_Male_03/`
 `Animations/all_animations_max_motextr_static/`) in `Animations/`. `tools/art/convert_rocketbox.py`'s
 `adrian` job writes `game/features/characters/adrian/adrian.glb`.
 - **Committed:** the converted model and its textures; the downloads stay out of Git.
+
+## The places' key workers (rework Plan E part 4)
+
+Downloaded 2026-12-17 by Claude Code, from the same library's `master` branch, each its
+`Export/<name>.fbx` and its colour, normal and specular (and opacity or helmet) textures, cast
+from the library's own previews (spec §10: background people are Claude Code's call; the pilot's
+look waits for the author's choice):
+
+| Folder | From `Assets/Avatars/` | Role | Size |
+| --- | --- | --- | ---: |
+| `Female_Adult_02/` | `Adults/Female_Adult_02/` | the gas station's clerk | 77 MB |
+| `Male_Adult_04/` | `Adults/Male_Adult_04/` | the man fuelling his car | 89 MB |
+| `Construction_Male_05/` | `Professions/Construction_Male_05/` | the depot's mechanic (hard hat dropped) | 91 MB |
+| `Delivery_Male_01/` | `Professions/Delivery_Male_01/` | the depot's loading driver | 73 MB |
+| `Male_Adult_05/` | `Adults/Male_Adult_05/` | the wharf's night watchman | 89 MB |
+| `Pilot_Male_01/` | `Professions/Pilot_Male_01/` | the charter pilot (a stand-in) | 73 MB |
+
+Their clips are the ones already in `Animations/`. `tools/art/convert_rocketbox.py`'s `clerk`,
+`customer`, `mechanic`, `loader`, `watchman` and `pilot` jobs write
+`game/features/characters/<role>/<role>.glb`.
+- **Committed:** the converted models and their textures; the downloads stay out of Git.

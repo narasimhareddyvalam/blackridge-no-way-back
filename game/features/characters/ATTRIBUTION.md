@@ -124,6 +124,32 @@ job) on 2026-11-16, at the author's request:
   plate by two-bone IK and his head turned the way he backs (`forklift_truck.gd`,
   `look_travel.gd`).
 
+## The compound's booth guard
+
+`compound_guard/compound_guard.glb`, with the textures Godot extracts next to it, is made from the
+Microsoft Rocketbox avatar library (Mission 2's step 5, part A, added on 2026-11-18;
+`docs/PHASE_BRIEF.md`, "The guard"):
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox: the avatar
+  `Assets/Avatars/Professions/Security_Female_01` and the animation
+  `Assets/Animations/all_animations_max_motextr_static/f_sit_chair_breathe_01.max.fbx`
+  (`source_assets/rocketbox/README.md`).
+- **Licence:** MIT, copyright (c) 2020 Microsoft (`source_assets/rocketbox/LICENSE.md`); the
+  in-game credits name her and carry the notice.
+
+### Changes
+
+Claude Code converted her with `tools/art/convert_rocketbox.py` (its `compound_guard` job):
+
+- **The clip:** the seated breathing idle baked onto her bone by bone, named `SitIdle-loop`.
+- **Her pistol:** left out, its faces cut in the converter, as Mission 2 has no guns (C51).
+- **Materials and textures:** one roughness per part (head 0.56, uniform 0.72, hat 0.6);
+  textures halved to 1024 pixels as WebP; turned to face the model's front.
+- **In the game:** seated in the warehouse compound's gate booth (`compound.gd`), a stand-in (D6).
+
+The entry was added on 2026-12-18, when `ASSETS.md` was written: she had been credited in the
+game's credits and in `docs/PHASE_BRIEF.md`, but not here.
+
 ## The compound's patrol guards (Mission 2's step 6, #358)
 
 - **Model:** "Security Guard - Rigged 3D Model" by qsardor57913,
@@ -188,6 +214,11 @@ Claude Code converted them with `tools/art/convert_rocketbox.py` (its `maya` and
   kept.
 - **Lily:** scaled from 1.43 m to 1.12 m, a five-year-old's height; her Bip02 bones renamed
   Bip01 for the clips; 7,102 triangles.
+- **Lily, 2026-12-19** (the author: "i want to do rig animation for lily walk"): her Rocketbox body,
+  exported in its T-pose, rigged by Mixamo's auto-rigger on the author's account, with the clips
+  the author chose there: Sad Idle, Sad Walk and Jogging (Adobe's Mixamo terms, as Ethan's).
+  `tools/art/convert_mixamo.py` (its `lily` job) builds her; her Rocketbox textures and roughness
+  are kept. The Rocketbox clips f_idle_breathe_01 and f_walk_neutral_01 are no longer hers.
 - **Materials:** textures halved to 1024 pixels as WebP.
 
 ## Adrian (Mission 3's step 7, #359)
@@ -204,3 +235,53 @@ Claude Code converted them with `tools/art/convert_rocketbox.py` (its `maya` and
 Claude Code converted him with `tools/art/convert_rocketbox.py` (its `adrian` job) on
 2026-11-22: 7,810 triangles; normal maps kept; textures halved to 1024 pixels as WebP. In the
 game (`adrian.gd`) his right arm is raised by IK to draw the men's pistol.
+
+## The places' key workers
+
+`customer/customer.glb`, `mechanic/mechanic.glb`, `loader/loader.glb`, `watchman/watchman.glb`
+and `pilot/pilot.glb`, each with the textures Godot extracts next to it, are made from the
+Microsoft Rocketbox avatar library (rework Plan E part 4; spec §10: background people are Claude
+Code's call, cast from the library's previews; Pilot_Male_01 kept as the pilot, Claude Code's
+pick at the author's word, 2026-12-17). A clerk (Female_Adult_02), never placed, was removed at
+the author's word on 2026-12-18.
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox: the avatars
+  `Assets/Avatars/Adults/Male_Adult_04` (the man
+  fuelling), `Professions/Construction_Male_05` (the mechanic), `Professions/Delivery_Male_01`
+  (the loading driver), `Adults/Male_Adult_05` (the watchman) and `Professions/Pilot_Male_01`
+  (the pilot), downloaded on 2026-12-17, and the animations already here
+  (`source_assets/rocketbox/README.md`).
+- **Licence:** MIT, copyright (c) 2020 Microsoft (`source_assets/rocketbox/LICENSE.md`); the
+  in-game credits carry the notice.
+
+### Changes
+
+Claude Code converted them with `tools/art/convert_rocketbox.py` (its `customer`, `mechanic`,
+`loader`, `watchman` and `pilot` jobs) on 2026-12-17: 6,800-8,940 triangles each;
+normal maps kept; textures halved to 1024 pixels as WebP; the mechanic's hard hat deleted with
+its faces (a mechanic at a depot wears none).
+
+## The deer on the hill road (rework Plan E part 7, spec §6.1)
+
+- **Model:** "Realistic Animated Doe 3D Model" by WildMesh 3D,
+  https://sketchfab.com/3d-models/realistic-animated-doe-3d-model-b6172618aa304473a4cf7b9246c0a218
+  (fetched 2026-12-17 through Sketchfab's download API with the author's key in the Blender MCP
+  add-on, `source_assets/sketchfab/35_doe/`).
+- **Licence:** CC BY 4.0 (Sketchfab's "CC Attribution"; commercial use allowed); the in-game
+  credits name the author ("THE DEER ON THE HILL ROAD").
+
+### Changes
+
+Claude Code converted it with `tools/art/convert_deer.py` on 2026-12-17, at the author's word
+("The deer: get a realistic animated one ... do it for me"):
+
+- **The rig:** the Sketchfab conversion's mirror undone (an empty scaled -1 on every axis and
+  turned half round, a left-right flip that would turn her inside out in Godot), and a stray hidden
+  icosphere dropped.
+- **Her size:** scaled to a white-tailed doe's 0.90 m at the withers, her hooves at the origin,
+  facing -Y (a glTF model's front).
+- **The clips:** twelve of her 55 kept: WalkSlow, Walk, Trot, Run, Sprint, Idle, Breathe and Graze
+  looping; JumpStand, SprintStart and the two turns once. Their travel stays on her root
+  bone, RigRoot_01, and the game moves her by it.
+- **Textures:** written as WebP, compressed for the GPU in Godot.
+- **In the game:** `deer/deer.gd`, placed by Mission 1 (`night_freight/first_drive.gd`).

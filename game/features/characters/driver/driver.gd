@@ -5,6 +5,7 @@ const PushGait = preload("res://features/characters/driver/push_gait.gd")
 const StairSteps = preload("res://features/characters/driver/stair_steps.gd")
 const FeetFlat = preload("res://features/characters/driver/feet_flat.gd")
 const AnkleWatch = preload("res://features/characters/driver/ankle_watch.gd")
+const HeadHider = preload("head_hider.gd")
 const HandleClear = preload("res://features/characters/driver/handle_clear.gd")
 const Stance = preload("res://features/characters/driver/stance.gd")
 const HandGrip = preload("res://features/characters/driver/hand_grip.gd")
@@ -51,6 +52,24 @@ const STOOPED := 1.3
 const EYE := 1.55
 const STOOPED_EYE := 1.05
 const EYE_RATE := 2.0
+## Crouched (C75, C77; spec §9.2): his walk's share; how far his body drops on bent knees, and how
+## fast; where a guard looks for his chest standing and crouched; the room a standing head needs.
+const CROUCH_PACE := 0.55
+const CROUCHED_DROP := 0.35
+const CROUCHED_RATE := 1.5
+const STANDING_CHEST := 1.2
+const CROUCHED_CHEST := 0.8
+const HEAD_ROOM := Vector3(0.5, 0.5, 0.5)
+## Strength (spec §9.3): its most; spent per second sprinting; back per second walking, and
+## standing still unwatched; winded at or under WINDED_AT, no sprint until BREATH_BACK.
+const STRENGTH := 100.0
+const SPRINT_COST := 18.0
+const REST_GAIN := 12.0
+const STILL_GAIN := 24.0
+const WINDED_AT := 10.0
+const BREATH_BACK := 40.0
+## A takedown from behind (spec §9.2): its strength.
+const TAKEDOWN_COST := 35.0
 const HANDS_RATE := 4.0
 const ELBOW_OUT := 0.5
 const ELBOW_UP := 0.75
@@ -69,6 +88,16 @@ const BOOM_IN := 7.0
 const CAMERA_WALLS := 8
 const LOOK_AHEAD := 0.6
 const ARM_MARGIN := 0.2
+## First person on foot (C75): the camera at his eyes, on his look pivot (EYE high) a little up
+## and forward, so it is at his face; its lens; and how far each view may look down and up.
+const EYE_CAMERA := Vector3(0.0, 0.1, -0.12)
+const EYE_FOV := 75.0
+const EYE_NEAR := 0.03
+const FIRST_PITCH := Vector2(-1.3, 1.2)
+const THIRD_PITCH := Vector2(-0.5, 0.6)
+## Seated at the wheel while he drives (C75): his body on a render layer of its own, drawn by the
+## camera behind the van and by cutscenes, never by the cockpit's camera (#355), which leaves it out.
+const RIDER_LAYER := 512
 const KNEE_AHEAD := 1.0
 const KNEE_UP := 0.5
 const STILL := 0.12
@@ -130,11 +159,34 @@ var stooping: bool = false:
 		if value == stooping:
 			return
 		stooping = value
-		var capsule := _collision.shape as CapsuleShape3D
-		capsule.height = STOOPED if value else STANDING
-		_collision.position.y = capsule.height / 2.0
+		_fit_capsule()
+## Crouched (C78: C held, on foot, not in a clip): slower, his capsule and eyes as when
+## he stoops, his knees bent, no sprint; let go under something low, he stays down until there is
+## room to stand.
+var crouched: bool = false:
+	set(value):
+		if value == crouched:
+			return
+		crouched = value
+		_fit_capsule()
+## His strength (spec §9.3): spent sprinting and on takedowns, back as he rests; `winded` once it
+## runs low. `watched` (the app's) is whether a guard has him in sight: he gets it back slower.
+var strength := STRENGTH
+var winded := false
+var watched := false
+var _taking_down := false
+## The player's view on foot (C75): "third", the spring arm's camera, or "first", at his eyes.
+var view: String = "third"
 var _pivot: Node3D
 var _camera: Camera3D
+var _eye_camera: Camera3D
+var _head_hider: Node
+## Seated at the wheel while he drives (C75): read only; ride() and dismount() change it.
+var riding := false
+var _ride_van: Node3D
+var _seat := Transform3D.IDENTITY
+var _ride_points: Array[Transform3D] = []
+var _ride_layers: Dictionary = {}
 var _arm: SpringArm3D
 var _passing: Array[RID] = []
 var _model: Node3D
@@ -178,6 +230,8 @@ var _watch: AnkleWatch
 var _handle_clear: HandleClear
 var _stance: Stance
 var _crouch := 0.0
+var _bend := 0.0
+var _head_query: PhysicsShapeQueryParameters3D
 var _fingers: HandGrip
 var _glide := 0.0
 var _glide_speed := 0.0
@@ -259,16 +313,32 @@ func _ready() -> void:
 	_camera.fov = 70
 	_camera.position = Vector3(0.0, 0.0, ARM_LENGTH)
 	_boom.add_child(_camera)
+	_eye_camera = Camera3D.new()
+	_eye_camera.name = "EyeCamera"
+	_eye_camera.fov = EYE_FOV
+	_eye_camera.near = EYE_NEAR
+	_eye_camera.position = EYE_CAMERA
+	_pivot.add_child(_eye_camera)
+	_head_hider = HeadHider.new()
+	_head_hider.name = "HeadFromHisEyes"
+	_head_hider.set("eye_camera", _eye_camera)
+	_skeleton.add_child(_head_hider)
 	set_active(false)
 
 
 func set_active(value: bool) -> void:
+	dismount()
 	active = value
 	visible = value
 	set_physics_process(value)
 	set_process(value)
 	_collision.set_deferred("disabled", not value)
 	stooping = false
+	crouched = false
+	_bend = 0.0
+	if value:
+		strength = STRENGTH
+		winded = false
 	_eye = EYE
 	_glide = 0.0
 	_glide_speed = 0.0
@@ -281,6 +351,7 @@ func set_active(value: bool) -> void:
 	_player.speed_scale = 1.0
 	_route.clear()
 	_scripted = false
+	_taking_down = false
 	_model.position = Vector3.ZERO
 	_hold.influence = 0.0
 	_hold.active = false
@@ -296,7 +367,21 @@ func set_active(value: bool) -> void:
 	_end_stair()
 	_play("Idle")
 	if value:
-		_camera.make_current()
+		get_camera().make_current()
+
+
+## The view on foot (C75), made current at once while he is the one in play.
+func set_view(mode: String) -> void:
+	view = mode
+	var limits := pitch_limits()
+	_pivot.rotation.x = clampf(_pivot.rotation.x, limits.x, limits.y)
+	if active:
+		get_camera().make_current()
+
+
+## How far his view may look down and up (radians): farther from his own eyes than from behind.
+func pitch_limits() -> Vector2:
+	return FIRST_PITCH if view == "first" else THIRD_PITCH
 
 
 func face(direction: Vector3) -> void:
@@ -617,7 +702,7 @@ func push_step(motion: Vector3, facing: Vector3, delta: float) -> Vector3:
 	_hold_step(delta)
 	if facing.length_squared() > 0.01:
 		_model.rotation.y = atan2(facing.x, facing.z)
-	_eye = move_toward(_eye, STOOPED_EYE if stooping else EYE, EYE_RATE * delta)
+	_eye = move_toward(_eye, STOOPED_EYE if stooping or crouched else EYE, EYE_RATE * delta)
 	_glide_steps(delta)
 	_crouch_under_roof(delta)
 	return global_position - before
@@ -639,6 +724,10 @@ func pass_through(body: CollisionObject3D, on: bool) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_update_crouch()
+	if _taking_down and clip_finished():
+		_taking_down = false
+		finish_clip()
 	if _scripted or pushing or handling:
 		return
 	var direction := Vector3.ZERO
@@ -651,11 +740,15 @@ func _physics_process(delta: float) -> void:
 		direction = _pivot.global_basis * Vector3(movement.x, 0, movement.y)
 		direction.y = 0
 		direction = direction.normalized()
-		if Input.is_action_pressed("sprint") and not aiming and lead_pace <= 0.0:
+		if Input.is_action_pressed("sprint") and not aiming and lead_pace <= 0.0 \
+				and not crouched and not winded:
 			pace = RUN_SPEED
+		elif crouched:
+			pace = WALK_SPEED * CROUCH_PACE
 		if lead_pace > 0.0:
 			pace = lead_pace
 	var moving := direction.length_squared() > 0.1
+	_breathe(delta, moving, pace >= RUN_SPEED)
 	var climbing := _find_stair(direction, moving)
 	_steps.hurry = pace > WALK_SPEED
 	if climbing:
@@ -663,6 +756,7 @@ func _physics_process(delta: float) -> void:
 			_steps.pace_weight(global_position))
 	velocity.x = direction.x * pace
 	velocity.z = direction.z * pace
+	var motion_start := Vector2(global_position.x, global_position.z)
 	var before := global_position.y
 	var grounded := is_on_floor()
 	if _step_top < INF:
@@ -675,6 +769,10 @@ func _physics_process(delta: float) -> void:
 			_step_up(Vector3(velocity.x, 0.0, velocity.z))
 	move_and_slide()
 	_hold_step(delta)
+	var travelled := Vector2(global_position.x, global_position.z) - motion_start
+	var ground_speed := travelled.length() / maxf(delta, 0.0001)
+	if not climbing:
+		moving = ground_speed > STILL
 	if grounded and is_on_floor() and not climbing and get_floor_normal().y > 0.99 \
 			and global_position.y - before < -SNAP_DOWN:
 		_glide -= global_position.y - before
@@ -685,9 +783,15 @@ func _physics_process(delta: float) -> void:
 			1.0 - exp(-delta * TURN_RATE * 2.0))
 		if not with_rifle and _aim_arms != null:
 			_aim_arms.set("pitch", _pivot.rotation.x + ARM_TILT)
+	elif view == "first" and _route.is_empty():
+		_model.rotation.y = lerp_angle(_model.rotation.y, _pivot.rotation.y + PI,
+			1.0 - exp(-delta * TURN_RATE * 2.0))
 	elif moving:
 		_model.rotation.y = lerp_angle(_model.rotation.y, atan2(direction.x, direction.z),
 			1.0 - exp(-delta * TURN_RATE))
+		if view == "first":
+			_pivot.rotation.y = lerp_angle(_pivot.rotation.y, atan2(-direction.x, -direction.z),
+				1.0 - exp(-delta * TURN_RATE))
 	if climbing and moving and _player.current_animation != _steps.clip():
 		_player.play(_steps.clip(), BLEND)
 		var start := _steps.entry if _steps.entry >= 0.0 else _steps.start_frame(direction)
@@ -695,7 +799,7 @@ func _physics_process(delta: float) -> void:
 		if start >= 0.0:
 			_player.seek(start / StairSteps.FPS, false)
 	elif with_rifle and not climbing:
-		var legs: Array = _rifle.call("legs", direction, moving, pace, pace > WALK_SPEED)
+		var legs: Array = _rifle.call("legs", direction, moving, ground_speed, pace > WALK_SPEED)
 		_play(legs[0])
 	else:
 		_play(("Run" if pace > WALK_SPEED and not climbing else _steps.clip() if climbing
@@ -705,14 +809,36 @@ func _physics_process(delta: float) -> void:
 		_player.speed_scale = float(_rifle.get("legs_speed"))
 	else:
 		_player.speed_scale = lerpf(1.0, _steps.rate(), _steps.influence) if climbing \
-			and moving else (pace / WALK_SPEED if lead_pace > 0.0 and moving else 1.0)
+			and moving else (ground_speed / (RUN_SPEED if pace > WALK_SPEED else WALK_SPEED)
+			if moving else 1.0)
+	if not stooping:
+		_eye = move_toward(_eye, STOOPED_EYE if crouched else EYE, EYE_RATE * delta)
 	_glide_steps(delta)
 	_place_feet(direction, moving, delta)
 
 
 func _process(delta: float) -> void:
+	if riding:
+		_follow_seat()
+		return
+	_eyes_with_head()
 	_ease_camera(delta)
 	_rifle.call("update", delta, _moving)
+
+
+## In first person, while a clip carries him (getting in or out of the van), the camera at his eyes
+## goes with his head, a little up and forward of its bone, so his own clips are what you see (C75;
+## Plan A's review, finding 4); otherwise it rests on his look pivot.
+func _eyes_with_head() -> void:
+	if view != "first":
+		return
+	if not _scripted:
+		_eye_camera.position = EYE_CAMERA
+		return
+	var head := _skeleton.global_transform * _skeleton.get_bone_global_pose(
+		_skeleton.find_bone("mixamorig_Head"))
+	_eye_camera.global_position = head.origin + _facing() * -EYE_CAMERA.z \
+		+ Vector3.UP * EYE_CAMERA.y
 
 
 ## His camera comes in at once when something stands between it and him, and eases back out,
@@ -779,10 +905,14 @@ func _walk_frame() -> float:
 	return _player.current_animation_position * StairSteps.FPS
 
 
-## His legs' IK and his soles set where his stair steps put them, his hips lowered with them.
+## His legs' IK and his soles set where his stair steps put them, his hips lowered with them; off
+## a stair, crouched (or rising from it), his knees bent with his feet kept on the floor.
 func _place_feet(direction: Vector3, moving: bool, delta: float) -> void:
 	if not _steps.active():
-		_feet_free()
+		if crouched or _bend > 0.0:
+			_crouch_under_roof(delta)
+		else:
+			_feet_free()
 		return
 	var frame := _walk_frame()
 	var animated := _watch.ankles if _watch.seen else _ankle_points()
@@ -807,29 +937,105 @@ func _place_feet(direction: Vector3, moving: bool, delta: float) -> void:
 
 
 ## Under a low roof, as much lower as his bent back still leaves his head too high
-## (`handle_clear.gd`'s `crouch_wanted`), by bending his knees: his body lowered, his legs' IK
-## keeping his feet where his clip has them on the floor; up again as the roof allows.
+## (`handle_clear.gd`'s `crouch_wanted`), or crouched (CROUCHED_DROP), by bending his knees: his
+## body lowered, his legs' IK keeping his feet where his clip has them on the floor; up again as
+## the roof allows or as he stands.
 func _crouch_under_roof(delta: float) -> void:
 	var wanted := 0.0
 	if _handle_clear.crouch_wanted > -INF:
 		wanted = clampf(_crouch + _handle_clear.crouch_wanted + CROUCH_ROOM, 0.0, CROUCH_MOST)
 	_crouch = move_toward(_crouch, wanted, CROUCH_RATE * delta)
-	_model.position.y = _glide - _crouch
-	_watch.active = _crouch > 0.0
+	_bend = move_toward(_bend, CROUCHED_DROP if crouched else 0.0, CROUCHED_RATE * delta)
+	var down := maxf(_crouch, _bend)
+	_model.position.y = _glide - down
+	_watch.active = down > 0.0
 	if not _watch.active:
 		_watch.seen = false
-	if _crouch <= 0.0 or not _watch.seen:
+	if down <= 0.0 or not _watch.seen:
 		_legs.active = false
 		_legs.influence = 0.0
 		return
 	var facing := _facing()
 	var left := Vector3.UP.cross(facing)
 	for side in range(2):
-		_leg_targets[side].global_position = _watch.ankles[side] + Vector3.UP * _crouch
+		_leg_targets[side].global_position = _watch.ankles[side] + Vector3.UP * down
 		_leg_poles[side].global_position = global_position + facing * KNEE_AHEAD \
 			+ Vector3.UP * KNEE_UP + left * StairSteps.SIDES[side]
 	_legs.active = true
 	_legs.influence = 1.0
+
+
+func _fit_capsule() -> void:
+	if _collision == null:
+		return
+	var capsule := _collision.shape as CapsuleShape3D
+	capsule.height = STOOPED if stooping or crouched else STANDING
+	_collision.position.y = capsule.height / 2.0
+
+
+## C held on foot, out of any clip, he crouches; let go, he stands once there is room.
+func _update_crouch() -> void:
+	if active and not riding and not _scripted and not pushing and not handling \
+			and Input.is_action_pressed("crouch"):
+		crouched = true
+	elif crouched and _room_to_stand():
+		crouched = false
+
+
+## Whether a standing head fits above him here: nothing in the space from a crouched head's height
+## to a standing one's, his own body and what he passes through left out.
+func _room_to_stand() -> bool:
+	if _head_query == null:
+		var box := BoxShape3D.new()
+		box.size = HEAD_ROOM
+		_head_query = PhysicsShapeQueryParameters3D.new()
+		_head_query.shape = box
+	var skip: Array[RID] = [get_rid()]
+	skip.append_array(_passing)
+	_head_query.exclude = skip
+	_head_query.collision_mask = collision_mask
+	_head_query.transform = Transform3D(Basis.IDENTITY, global_position
+		+ Vector3.UP * (STANDING - HEAD_ROOM.y / 2.0))
+	return get_world_3d().direct_space_state.intersect_shape(_head_query, 1).is_empty()
+
+
+## His strength this tick: spent sprinting, winded at WINDED_AT; else back, faster standing still
+## unwatched; his wind back at BREATH_BACK.
+func _breathe(delta: float, moving: bool, sprinting: bool) -> void:
+	if sprinting and moving:
+		strength = maxf(0.0, strength - SPRINT_COST * delta)
+		if strength <= WINDED_AT:
+			winded = true
+	else:
+		var gain := STILL_GAIN if not moving and not watched else REST_GAIN
+		strength = minf(STRENGTH, strength + gain * delta)
+	if winded and strength >= BREATH_BACK:
+		winded = false
+
+
+## How high above his feet a guard looks for his chest: lower crouched or stooped.
+func chest_height() -> float:
+	return CROUCHED_CHEST if crouched or stooping else STANDING_CHEST
+
+
+## A takedown from behind (spec §9.2): his push at the man's back (the push's stop, standing in
+## for a strike until its clip comes), facing him, for TAKEDOWN_COST of his strength.
+func take_down(guard: Node3D) -> void:
+	var to := guard.global_position - global_position
+	to.y = 0.0
+	spend_strength(TAKEDOWN_COST)
+	_taking_down = true
+	play_clip("PushStop", to.normalized() if to.length() > 0.01 else _facing())
+
+
+## Spends `amount` of his strength if he has it (a takedown); false, and nothing spent, if not.
+func spend_strength(amount: float) -> bool:
+	if strength < amount:
+		return false
+	strength -= amount
+	if strength <= WINDED_AT:
+		winded = true
+	return true
 
 
 func _end_stair() -> void:
@@ -973,12 +1179,15 @@ func _play(clip: String) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if active and event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		var limits := pitch_limits()
 		_pivot.rotation.y -= event.relative.x * 0.002
-		_pivot.rotation.x = clampf(_pivot.rotation.x - event.relative.y * 0.002, -0.5, 0.6)
+		_pivot.rotation.x = clampf(_pivot.rotation.x - event.relative.y * 0.002, limits.x,
+			limits.y)
 
 
+## The camera of his view on foot (C75): at his eyes in first person, else behind him on its arm.
 func get_camera() -> Camera3D:
-	return _camera
+	return _eye_camera if view == "first" else _camera
 
 
 ## His weapon up to aim, or down (Mission 3's step 6); `gun` is the gun he carries. With the rifle
@@ -1047,10 +1256,75 @@ func _bone_at(bone: String) -> Vector3:
 
 
 func end_seated() -> void:
+	if riding:
+		_sit_still()
+		return
 	_hold.influence = 0.0
 	_hold.active = false
 	_player.play("Idle")
 	visible = active
+
+
+## Seated at the wheel while he drives (C75): placed and holding the wheel as for the shock
+## (play_seated), still, and carried with the van; his body drawn on RIDER_LAYER, without shadows.
+func ride(van: Node3D, eye: Vector3, rim: Array[Vector3]) -> void:
+	play_seated(van, eye, rim)
+	_ride_van = van
+	var from_van := van.global_transform.affine_inverse()
+	_seat = from_van * global_transform
+	_ride_points.clear()
+	for point: Node3D in _hold_targets + _hold_poles:
+		_ride_points.append(from_van * point.global_transform)
+	_ride_layers.clear()
+	for node in _model.find_children("*", "VisualInstance3D", true, false):
+		var mesh := node as VisualInstance3D
+		_ride_layers[mesh] = [mesh.layers, (mesh as GeometryInstance3D).cast_shadow
+			if mesh is GeometryInstance3D else 0]
+		mesh.layers = RIDER_LAYER
+		if mesh is GeometryInstance3D:
+			(mesh as GeometryInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	riding = true
+	_sit_still()
+	set_process(true)
+
+
+## Out of the seat: drawn as before, his hands let go; set_active() then puts him on his feet.
+func dismount() -> void:
+	if not riding:
+		return
+	riding = false
+	global_basis = Basis.IDENTITY
+	_model.position = Vector3.ZERO
+	_model.rotation = Vector3.ZERO
+	for mesh: VisualInstance3D in _ride_layers:
+		if is_instance_valid(mesh):
+			mesh.layers = int(_ride_layers[mesh][0])
+			if mesh is GeometryInstance3D:
+				(mesh as GeometryInstance3D).cast_shadow = _ride_layers[mesh][1]
+	_ride_layers.clear()
+	_hold.influence = 0.0
+	_hold.active = false
+	_player.play("Idle")
+	visible = active
+	set_process(active)
+
+
+func _sit_still() -> void:
+	visible = true
+	_player.play("shock/Shock")
+	_player.seek(0.0, true)
+	_player.pause()
+	_hold.active = true
+
+
+func _follow_seat() -> void:
+	if not is_instance_valid(_ride_van):
+		return
+	var van := _ride_van.global_transform
+	global_transform = van * _seat
+	var points := _hold_targets + _hold_poles
+	for index in range(mini(points.size(), _ride_points.size())):
+		points[index].global_transform = van * _ride_points[index]
 
 
 ## A round has hit him: his flinch, with the rifle out (the hangar's hurt).
@@ -1085,10 +1359,14 @@ func muzzle() -> Vector3:
 	return _aim_arms.call("muzzle")
 
 
-## His camera turned so the middle of the screen (the crosshair) lies on `point`.
+## His camera turned so the middle of the screen (the crosshair) lies on `point`: the camera of
+## his view (C75), the one behind him tilted on its arm, the one at his eyes not.
 func aim_toward(point: Vector3) -> void:
+	var eyes := get_camera()
+	var tilt := 0.0 if eyes == _eye_camera else ARM_TILT
+	var limits := pitch_limits()
 	for attempt in range(4):
-		var to := point - _camera.global_position
+		var to := point - eyes.global_position
 		_pivot.rotation.y = atan2(-to.x, -to.z)
-		_pivot.rotation.x = clampf(atan2(to.y, Vector2(to.x, to.z).length()) - ARM_TILT, -0.5,
-			0.6)
+		_pivot.rotation.x = clampf(atan2(to.y, Vector2(to.x, to.z).length()) - tilt, limits.x,
+			limits.y)

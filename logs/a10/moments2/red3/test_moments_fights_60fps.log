@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: V5: driven out at the wharf's gate the moment plays (["the_wharf_gate"]), the van in its frame (true) and clear (true), its heading held (off 0.00°)
+PASS: V6: caught, then out at the gate again: not replayed (shots [])
+PASS: V7: as the first man is dazzled the moment plays (["the_beams"]); the van's lamps in its frame (true) and clear (true), his head in its frame (true)
+PASS: V8: dazzled again (true), the moment not replayed (shots [])
+FAIL: V9: the men not frozen over the gate's moment (false) nor the beams' (false)
+MOMENTS FIGHTS RESULT: 4/5 passed; 1 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

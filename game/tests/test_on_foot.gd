@@ -6,13 +6,13 @@ const NEAR_DOOR := Vector3(-3.4, 0.0, 0.6)
 const WALK_FACING := Vector3(1.0, 0.0, -0.37)
 const RUN_SHEET := "BLACKRIDGE FREIGHT DEPOT\nRUN SHEET - NIGHT\n\n" \
 	+ "Driver ......... E. COLE\nVan ............ BR 048\n" \
-	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 14 pallets, sawn timber\n" \
+	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 2 pallets, sawn timber\n" \
 	+ "Deliver to ..... Freight depot, bay 2\nRoute .......... Over the pass\n" \
 	+ "                 (valley road closed)\n\nSigned ........."
 const OFFICE_TEXTURES := {
 	"siding": ["weathered_plank_siding", 1.57], "roof": ["corrugated_iron", 1.12],
 	"door": ["rough_pine_door", 2.0], "deck": ["stair_planks", 1.2],
-	"concrete": ["brushed_concrete_03", 2.0],
+	"concrete": ["brushed_concrete", 2.0],
 }
 const OFFICE_FRONT := 1.8
 const ROUND_THE_FRONT: Array[Vector3] = [Vector3(1.9, 0.0, -3.3), Vector3(-1.9, 0.0, -3.3),
@@ -194,8 +194,10 @@ func _check_run_sheet() -> void:
 		"A moment later he signs it \"E. Cole\", and the objective becomes getting in the van")
 	await _tap("interact")
 	await _seconds(0.3)
-	_check(not bool(_hud.call("document_visible")) and _hint().begins_with("WASD  Walk"),
-		"E puts the sheet away, and the hint teaches walking (%s)" % _hint())
+	_check(not bool(_hud.call("document_visible")) and _hint() == ""
+		and String(_hud.call("help_text")) == "",
+		("E puts the sheet away, and no list of keys is written on the screen (hint \"%s\", help "
+		+ "\"%s\"; C83)") % [_hint(), _hud.call("help_text")])
 	var guide := _guide()
 	_check(guide.shown() and guide.label().begins_with("VAN") and guide.distance() > 8.0
 		and guide.distance() < 20.0,
@@ -327,6 +329,8 @@ func _check_walking() -> void:
 ## Walking and running, each foot stays on its own side, its ankle at least OWN_SIDE from his hips'
 ## middle line, as a man's heels pass 0.08-0.12 m apart (#287): never crossing over.
 func _check_stance() -> void:
+	var start := _driver.global_position
+	var look := (_driver.get("_pivot") as Node3D).rotation
 	var skeleton := _driver.get_node("Ethan").find_children("*", "Skeleton3D", true,
 		false)[0] as Skeleton3D
 	var least := {}
@@ -346,18 +350,26 @@ func _check_stance() -> void:
 		least[way] = minf(least.get(way, INF), side)
 	skeleton.skeleton_updated.connect(watch)
 	for way: String in ["Walk", "Run"]:
+		_driver.global_position = _app.call("_on_ground", _van.to_global(NEAR_DOOR))
+		_driver.velocity = Vector3.ZERO
+		_driver.call("look_toward", -_van.global_basis.z)
+		var move_start := _driver.global_position
 		Input.action_press("accelerate")
 		if way == "Run":
 			Input.action_press("sprint")
 		await _seconds(0.3)
 		skeleton.set_meta("stance_watch", true)
 		await _seconds(STANCE_SECONDS)
+		_check(_driver.global_position.distance_to(move_start) > 0.5,
+			"Stance fixture actually moves through the %s clip" % way)
 		skeleton.set_meta("stance_watch", false)
 		Input.action_release("sprint")
 		Input.action_release("accelerate")
 		await _seconds(0.5)
-		_driver.call("look_toward", -_flat(_driver.global_basis.z))
 	skeleton.skeleton_updated.disconnect(watch)
+	_driver.global_position = start
+	_driver.velocity = Vector3.ZERO
+	(_driver.get("_pivot") as Node3D).rotation = look
 	_check(least.size() == 2 and least.values().min() >= OWN_SIDE,
 		("Walking and running each foot stays on its own side, its ankle at least %.2f m from "
 		+ "his hips' middle line (%s)") % [OWN_SIDE, str(least)])
@@ -401,7 +413,7 @@ func _check_boarding() -> void:
 		% lamp_lit)
 	_check(guide_hidden, "The guide to the van hides while he gets in")
 	await process_frame
-	_check(_van.occupied and not _driver.visible
+	_check(_van.occupied and bool(_driver.get("riding"))
 		and root.get_viewport().get_camera_3d() == _van.call("get_camera"),
 		"After the cut the player sits in the driver's seat (%.1f s)" % waited)
 	_check(is_zero_approx(float(_van.driver_door)) and is_zero_approx(door.rotation.y),
@@ -431,8 +443,9 @@ func _check_ignition() -> void:
 
 func _check_driving() -> void:
 	await _seconds(0.3)
-	_check(_hint().begins_with("W / S  Accelerate / brake"),
-		"In the seat, the hint teaches the pedals and the wheel (%s)" % _hint())
+	_check(_hint() == "" and String(_hud.call("help_text")) == "",
+		("In the seat, no pedals and wheel are spelled out on the screen (hint \"%s\", help \"%s\"; "
+		+ "C83)") % [_hint(), _hud.call("help_text")])
 	Input.action_press("accelerate")
 	await _seconds(1.5)
 	Input.action_release("accelerate")

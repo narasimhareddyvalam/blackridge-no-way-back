@@ -1,0 +1,44 @@
+The GPU price run on power (the rework's F; C77 allows windowed runs while the author is away),
+2026-12-17 ~06:00, Claude Code.
+
+Conditions: MacBook Air, Apple M4, ON POWER (power.txt), 1280x800 window, MetalFX 0.75, vsync on.
+
+1. The timed search FAILED TO MEASURE: the screen was locked (CGSSessionScreenIsLocked = Yes). The
+   Metal HUD logs a frame's GPU time only while the game's window is in front, and with the screen
+   locked it never is (run_search.log: 0 HUD lines; RESULT_search.txt is empty). macOS also
+   throttles the hidden window to about 10 frames a second, and Godot's own viewport GPU timer reads
+   0 then, so no timing taken while locked means anything.
+   To run it with the screen unlocked (about 3 minutes; it takes the screen), from the repository
+   root:
+     MTL_HUD_ENABLED=1 MTL_HUD_LOG_ENABLED=1 HOME="$PWD/.scratch-home" \
+       /Applications/Godot.app/Contents/MacOS/Godot --path game --resolution 1280x800 \
+       --script res://tests/gpu_price_depot.gd -- --only=D9,SH,FO,CP,CY,RN --cycles=10 \
+       > logs/a10/gpu2/run_search_unlocked.log 2>&1
+     python3 tools/tests/gpu_price.py logs/a10/gpu2/run_search_unlocked.log
+   Each case is a group shown and hidden in alternating 1 s blocks: D9 the transfer shed, SH every
+   light's shadows, FO the forest, CP the compound, CY the container yard, RN the lamps' rain
+   volumes (new: RN, FO, TN, GR, HF, SH; gpu_price_depot.gd).
+
+2. What the renderer COUNTS (reported even while locked; run_counts.log, --counts, 3 cycles each).
+   Draw calls, objects and primitives per frame, each group shown against hidden, from its usual
+   view (the court for D9/FO/SH/TN/GR/HF; inside the shed for RN; the compound's court for CP; the
+   driveway for CY):
+     D9  the transfer shed   +1569 draws  +0.81 M primitives  (court total ~2115 draws, 1.45 M)
+     SH  every shadow         +774 draws  +0.71 M primitives
+     CP  the compound        +1109 draws  +0.35 M
+     CY  the container yard   +600 draws  +0.09 M
+     FO  the forest           +296 draws  +0.21 M
+     RN  the rain volumes        0 draws  +0.22 M (inside the shed)
+     TN, GR, HF                  0 (culled from the court)
+   In the whole world: 197 lights, 55 of them casting shadows (1 directional, 52 spot, 2 omni);
+   132 particle systems with 1.55 M particles of capacity, of which the lamp rain runs only the 8
+   nearest volumes within 65 m (lamp_rain.gd).
+
+3. Reading (not yet measured in milliseconds): the shed's own geometry and the shadow passes are
+   the most work the renderer counts. What the counts cannot see is the cost per pixel: shading
+   under ~197 lights, the rain's transparent drops, the wet shaders and the post effects. The timed
+   run above will price each. Shadows, the lighting choices (#270-#271) and the rain (Assignment 6's
+   effects, protected as built) are the author's, so nothing was changed. Options to put to the
+   author once priced: fade far lights' shadows out with distance (Light3D distance fade); fewer
+   shadow-casting spot lights (the docks' and floods' only); fewer active rain volumes than
+   MOST_ACTIVE 8.

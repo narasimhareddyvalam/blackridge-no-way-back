@@ -1,0 +1,6 @@
+test_takedown.gd:60:0
+test_ai_debug.gd:60:0
+test_no_swap.gd:60:0
+test_lily_rescue.gd:60:0
+test_ai_pins.gd:60:0
+test_on_foot.gd:60:0

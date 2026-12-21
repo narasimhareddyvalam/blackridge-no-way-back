@@ -47,6 +47,7 @@ func _run() -> void:
 	await process_frame
 	await process_frame
 	_app.call("_begin")
+	_start_escape_as_before()
 	await _frames(10)
 	_driver = _app.get("driver") as CharacterBody3D
 	_escape = (_app.get("cargo") as Node).get("escape") as Node
@@ -133,3 +134,15 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+
+## The escape as Assignment 9 met it (C73 moved its start after the keys and the warning): the
+## mission brought there at once, Ethan still in the van at door 3, the van a trap again and the
+## escape's own warning to come, so the guards' rules are tested as they were.
+func _start_escape_as_before() -> void:
+	var cargo := _app.get("cargo") as Node
+	cargo.set("keys_handed_in", true)
+	cargo.call("_begin_escape")
+	var escape := cargo.get("escape") as Node
+	escape.set("in_van_catch", true)
+	escape.set("warned", false)

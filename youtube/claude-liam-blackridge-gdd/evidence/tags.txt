@@ -1,0 +1,6 @@
+a10 -> 2b3f35c48407ca4d06ca149384a1fa747f07652d  2026-12-20 Each film's own OneDrive link in README and SUBMISSION, in place of the folder's (the author gave both links) (agent)
+a5 -> a2dd6846704c7c943edba7ff7a25311292e79ad0  2026-10-29 Film link (OneDrive) in README and SUBMISSION; game source unchanged (agent)
+a6 -> 0216d2316bb0fc6b6d52dd8c1d1c26766878a44b  2026-11-08 The fresh-clone check of 1237471, the handout's: --import exit 0, every suite with the recorded counts, exit 0, no SCRIPT or SHADER ERROR; recorded i
+a7 -> fb6aa82c0db4513b3499cdfc66d07b064ab9202d  2026-11-22 Prompt #425 logged (agent)
+a8 -> 0a1c50ec7ce3c5b561d910c10db5c604adda1d95  2026-11-24 Assignment 8 submission, completed: the film's OneDrive link in pitch/README.md, the toolkit's gate reports in pitch/gates/ (GATE T PASS, Gate V 0/0,
+a9 -> 45b910c815c0aeccddbd94a7fd772e0158649bf4  2026-12-12 The film's OneDrive link in README and SUBMISSION (agent): claude-liam-blackridge-ai-walkthrough.mp4, SHA-256 8a13d27cb8dd2309e55d6877c61c277a7ea8700

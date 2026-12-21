@@ -58,9 +58,10 @@ func _run() -> void:
 	await process_frame
 	await _key(KEY_ENTER)
 	await _seconds(1.0)
+	_app.call("set_view", "first")
 	_van.call("recover", Transform3D(Basis(Vector3.UP, PI), COURT))
 	await _seconds(1.0)
-	await _shift()
+	await _shift_to(-1)
 	await _seconds(0.5)
 	_check_camera()
 	_check_bumper()
@@ -245,14 +246,19 @@ func _check_slope() -> void:
 		+ "it, rising %.2f m)") % [RAMP_TILT, worst, rise])
 
 
-func _shift() -> void:
-	for pressed in [true, false]:
-		var event := InputEventAction.new()
-		event.action = "change_gear"
-		event.pressed = pressed
-		Input.parse_input_event(event)
+## Moves the lever by the game's own gear key, a notch a press, until it is in `gear` (1 drive,
+## 0 neutral, -1 reverse).
+func _shift_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			break
+		for pressed in [true, false]:
+			var event := InputEventAction.new()
+			event.action = "change_gear"
+			event.pressed = pressed
+			Input.parse_input_event(event)
+			await process_frame
 		await process_frame
-	await process_frame
 
 
 func _key(code: Key) -> void:

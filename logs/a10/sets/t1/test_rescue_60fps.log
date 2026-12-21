@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R1: stage 4: Lily in the office (true), no man about (0), the van at the service gate (14.0 m), Maya there (true), FIND LILY (FIND LILY)
+PASS: R5: pausing the retreat freezes both Maya and Lily
+FAIL: R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, no walk); Ethan waits
+FAIL: R4: at Maya the scene plays (true), Adrian comes (true), draws (false), one shot (0), black (false), he is down (false), Lily with Maya (false), home (standoff)
+RESCUE RESULT: 2/4 passed; 2 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -29,3 +29,19 @@ Attribution is not required; authors are recorded for credits.
 | textures | [metal_plate_02](https://polyhaven.com/a/metal_plate_02) | Metal Plate 02 | 2k | Rob Tuytel | 7615399 |
 | textures | [rubber_tiles](https://polyhaven.com/a/rubber_tiles) | Rubber Tiles | 1k | Amal Kumar | 1467931 |
 | hdris | [rooftop_night](https://polyhaven.com/a/rooftop_night) | Rooftop Night | 2k | Greg Zaal | 6509158 |
+
+## Local names
+
+The files are named for what they are in the game (`docs/DEVELOPMENT.md`, Naming; renamed by
+`tools/assets/name_polyhaven_assets.py`). Each row's catalog ID is the asset linked above.
+
+| Poly Haven asset | Here |
+| --- | --- |
+| barrel_03 | `models/steel_drum/` |
+| cardboard_box_01 | `models/cardboard_box/` |
+| utility_box_01 | `models/blue_utility_box/` |
+| asphalt_02 | `textures/asphalt/` |
+| concrete_floor_worn_001 | `textures/worn_concrete_floor/` |
+| concrete_wall_006 | `textures/concrete_wall/` |
+| metal_plate_02 | `textures/rusty_metal_plate/` |
+| exterior_aircon_unit, its texture sets `_01`, `_02`, `_rusted_01`, `_rusted_02` | `models/exterior_aircon_unit/textures/`: `casing`, `grille`, `rusted_casing`, `rusted_grille` (and `_01_opacity` as `grille_opacity`) |

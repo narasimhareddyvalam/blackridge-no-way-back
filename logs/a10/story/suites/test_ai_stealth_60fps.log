@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SCRIPT ERROR: Cannot call method 'get' on a null value.
+          at: _run (res://tests/test_ai_stealth.gd:46)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_ai_stealth.gd:46)
+              [1] _seconds (res://tests/test_ai_stealth.gd:285)
+FAIL: test timed out
+AI STEALTH RESULT: -1/0 passed; 1 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

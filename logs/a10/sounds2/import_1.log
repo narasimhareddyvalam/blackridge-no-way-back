@@ -1,0 +1,199 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (57 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | body_fall.wav[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | casing_drop.wav[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | impact_concrete.wav[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | impact_metal.wav[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | rifle_charge.wav[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | rifle_empty.wav[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | rifle_mag_in.wav[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | rifle_mag_out.wav[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | rifle_shot.wav[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | rifle_shot_2.wav[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | takedown_struggle.wav[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | cabin_light_click.wav[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | engine_off.wav[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | gear_shift.wav[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | rear_door_close.wav[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | rear_door_open.wav[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | airfield_wind.wav[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | beacon_motor.wav[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | birds_afternoon.wav[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | coffee_machine.wav[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | container_clank.wav[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | crane_hum.wav[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | dog_bark_distant.wav[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | dog_bark_suburb.wav[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | drain_gurgle.wav[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | fence_rattle.wav[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | fender_creak.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | fluorescent_buzz.wav[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | forest_night.wav[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | gutter_drip.wav[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | kids_distant.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | mower_distant.wav[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | owl_hoot.wav[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | power_hum.wav[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | screen_door.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | sodium_buzz.wav[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | thunder_distant.wav[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | thunder_distant_2.wav[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | vehicle_wet_road.wav[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | water_lapping.wav[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | windsock_flutter.wav[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | wind_chimes.wav[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | crate_pry.wav[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | fire_door_bar.wav[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | gate_motor.wav[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | keypad_beep.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | tarp_rustle.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | wrap_cut.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | caught_sting.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | checkpoint_saved.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | menu_back.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | menu_move.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | menu_select.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | mission_complete.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | objective_chime.wav[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | pause_open.wav[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | text_message.wav[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (57 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  46% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | gutter_drip.wav[39m[0m
+[   1% ] [90m[1mreimport[22m | kids_distant.wav[39m[0m
+[   3% ] [90m[1mreimport[22m | mower_distant.wav[39m[0m
+[   5% ] [90m[1mreimport[22m | owl_hoot.wav[39m[0m
+[   6% ] [90m[1mreimport[22m | power_hum.wav[39m[0m
+[   8% ] [90m[1mreimport[22m | screen_door.wav[39m[0m
+[  10% ] [90m[1mreimport[22m | sodium_buzz.wav[39m[0m
+[  12% ] [90m[1mreimport[22m | thunder_distant.wav[39m[0m
+[  13% ] [90m[1mreimport[22m | thunder_distant_2.wav[39m[0m
+[  15% ] [90m[1mreimport[22m | vehicle_wet_road.wav[39m[0m
+[  17% ] [90m[1mreimport[22m | water_lapping.wav[39m[0m
+[  18% ] [90m[1mreimport[22m | windsock_flutter.wav[39m[0m
+[  20% ] [90m[1mreimport[22m | wind_chimes.wav[39m[0m
+[  22% ] [90m[1mreimport[22m | crate_pry.wav[39m[0m
+[  24% ] [90m[1mreimport[22m | fire_door_bar.wav[39m[0m
+[  25% ] [90m[1mreimport[22m | gate_motor.wav[39m[0m
+[  27% ] [90m[1mreimport[22m | keypad_beep.wav[39m[0m
+[  29% ] [90m[1mreimport[22m | tarp_rustle.wav[39m[0m
+[  31% ] [90m[1mreimport[22m | wrap_cut.wav[39m[0m
+[  32% ] [90m[1mreimport[22m | caught_sting.wav[39m[0m
+[  34% ] [90m[1mreimport[22m | checkpoint_saved.wav[39m[0m
+[  36% ] [90m[1mreimport[22m | menu_back.wav[39m[0m
+[  37% ] [90m[1mreimport[22m | menu_move.wav[39m[0m
+[  39% ] [90m[1mreimport[22m | menu_select.wav[39m[0m
+[  41% ] [90m[1mreimport[22m | mission_complete.wav[39m[0m
+[  43% ] [90m[1mreimport[22m | objective_chime.wav[39m[0m
+[  44% ] [90m[1mreimport[22m | pause_open.wav[39m[0m
+[  46% ] [90m[1mreimport[22m | text_message.wav[39m[0m
+[  48% ] [90m[1mreimport[22m | body_fall.wav[39m[0m
+[  50% ] [90m[1mreimport[22m | casing_drop.wav[39m[0m
+[  51% ] [90m[1mreimport[22m | impact_concrete.wav[39m[0m
+[  53% ] [90m[1mreimport[22m | impact_metal.wav[39m[0m
+[  55% ] [90m[1mreimport[22m | rifle_charge.wav[39m[0m
+[  56% ] [90m[1mreimport[22m | rifle_empty.wav[39m[0m
+[  58% ] [90m[1mreimport[22m | rifle_mag_in.wav[39m[0m
+[  60% ] [90m[1mreimport[22m | rifle_mag_out.wav[39m[0m
+[  62% ] [90m[1mreimport[22m | rifle_shot.wav[39m[0m
+[  63% ] [90m[1mreimport[22m | rifle_shot_2.wav[39m[0m
+[  65% ] [90m[1mreimport[22m | takedown_struggle.wav[39m[0m
+[  67% ] [90m[1mreimport[22m | cabin_light_click.wav[39m[0m
+[  68% ] [90m[1mreimport[22m | engine_off.wav[39m[0m
+[  70% ] [90m[1mreimport[22m | gear_shift.wav[39m[0m
+[  72% ] [90m[1mreimport[22m | rear_door_close.wav[39m[0m
+[  74% ] [90m[1mreimport[22m | rear_door_open.wav[39m[0m
+[  75% ] [90m[1mreimport[22m | airfield_wind.wav[39m[0m
+[  77% ] [90m[1mreimport[22m | beacon_motor.wav[39m[0m
+[  79% ] [90m[1mreimport[22m | birds_afternoon.wav[39m[0m
+[  81% ] [90m[1mreimport[22m | coffee_machine.wav[39m[0m
+[  82% ] [90m[1mreimport[22m | container_clank.wav[39m[0m
+[  84% ] [90m[1mreimport[22m | crane_hum.wav[39m[0m
+[  86% ] [90m[1mreimport[22m | dog_bark_distant.wav[39m[0m
+[  87% ] [90m[1mreimport[22m | dog_bark_suburb.wav[39m[0m
+[  89% ] [90m[1mreimport[22m | drain_gurgle.wav[39m[0m
+[  91% ] [90m[1mreimport[22m | fence_rattle.wav[39m[0m
+[  93% ] [90m[1mreimport[22m | fender_creak.wav[39m[0m
+[  94% ] [90m[1mreimport[22m | fluorescent_buzz.wav[39m[0m
+[  96% ] [90m[1mreimport[22m | forest_night.wav[39m[0m
+[  98% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (57 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

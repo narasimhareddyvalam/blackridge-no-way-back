@@ -8,7 +8,7 @@ extends SceneTree
 
 const SHADER := "res://features/vehicles/freight_van/tail_lamp.gdshader"
 const MASKS := "res://features/vehicles/freight_van/art/iveco/tail_lamp_masks.png"
-const LENS := "res://features/vehicles/freight_van/art/iveco/iveco_exterior_Window_baseColor.webp"
+const LENS := "res://features/vehicles/freight_van/art/iveco/iveco_exterior_windows_base_color.webp"
 const PIECES: Array[String] = ["TailLamps", "RearIndicatorLeft", "RearIndicatorRight"]
 ## A face is red lens when its texture is red (its red at least this, and this many times its green
 ## and blue), chrome reflector when it is solid neutral grey, cover when it is see-through; a mask

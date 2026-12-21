@@ -20,7 +20,7 @@ extends Node
 const SHADER := preload("shed_floor.gdshader")
 const Racking := preload("racking.gd")
 const FLOOR_TEXTURES := "res://features/environments/depot_yard/polyhaven/textures/" \
-	+ "concrete_floor_worn_001/concrete_floor_worn_001_%s_2k.jpg"
+	+ "worn_concrete_floor/worn_concrete_floor_%s_2k.jpg"
 ## The shed's floor (`transfer_building.gd`): the dock floor's slab from the office's end to the
 ## drive-in lane, round bay 9's lift pit, and the lane's, the dock face, the docks and the doors.
 const DOCK := Rect2(-82.0, -9.75, 37.3, 29.5)

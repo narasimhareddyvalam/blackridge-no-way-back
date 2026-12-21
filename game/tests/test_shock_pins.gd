@@ -2,9 +2,11 @@ extends SceneTree
 ## Assignment 7's pins for the shock clip (CHANGE-BRIEF.md, the revision #377-#383), written and
 ## committed before the clip: what Mission 1 does after the hit now, driven through the game with
 ## real input, so they must still pass once the shot through the windshield plays inside the hold.
-##   PIN4 the hold: the van stops after the hit and holds 4.0 s (HOLD_SECONDS) before "DRIVE.";
-##        throughout it Ethan stays in the van (occupied, his body inactive) and E does nothing;
-##        at "DRIVE." the checkpoint is saved where the van stands.
+##   PIN4 the hold: the van stops after the hit and holds until 4.0 s (HOLD_SECONDS) and the shots
+##        in the hold have both passed, then "DRIVE." (re-pinned for rework Plan E part 6, C79: the
+##        shelter camera's footage plays before the shock, so the hold can outlast 4.0 s);
+##        throughout it Ethan stays in the van (occupied, his body inactive) and E never gets him
+##        out (it skips a shot); at "DRIVE." the checkpoint is saved where the van stands.
 
 const Mission = preload("res://features/missions/night_freight/first_drive.gd")
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
@@ -79,12 +81,19 @@ func _run() -> void:
 	var stayed := true
 	var e_pressed := false
 	var objective_in_hold := ""
+	var cut := _app.get("cutscene") as Node
+	var shots_over := -1.0
 	clock = 0.0
 	while clock < 20.0 and hit:
 		await physics_frame
 		clock += TICK
 		if stopped_at < 0.0 and bool(_van.get("held")) and absf(float(_van.get("speed"))) < 0.05:
 			stopped_at = clock
+		if stopped_at >= 0.0:
+			if bool(cut.get("playing")):
+				shots_over = -1.0
+			elif shots_over < 0.0:
+				shots_over = clock
 		if stopped_at >= 0.0 and drive_at < 0.0:
 			stayed = stayed and bool(_van.get("occupied")) and not bool(driver.get("active"))
 			if not e_pressed and clock - stopped_at > 1.5:
@@ -97,13 +106,15 @@ func _run() -> void:
 			drive_at = clock
 			break
 	var held := drive_at - stopped_at
-	check(("PIN4: after the hit (%s) the van stops and holds %.2f s (HOLD_SECONDS %.1f) before "
-		+ "the objective reads %s; in the hold it read '%s'") % [hit, held, Mission.HOLD_SECONDS,
-		_objective(), objective_in_hold], hit and stopped_at >= 0.0
-		and absf(held - Mission.HOLD_SECONDS) < 0.05 and _objective() == "DRIVE."
+	var due := maxf(Mission.HOLD_SECONDS, shots_over - stopped_at)
+	check(("PIN4: after the hit (%s) the van stops and holds %.2f s, until both HOLD_SECONDS (%.1f) "
+		+ "and its shots (over %.2f s in) have passed, before the objective reads %s; in the hold "
+		+ "it read '%s'") % [hit, held, Mission.HOLD_SECONDS, shots_over - stopped_at,
+		_objective(), objective_in_hold], hit and stopped_at >= 0.0 and shots_over >= 0.0
+		and absf(held - due) < 0.05 and _objective() == "DRIVE."
 		and objective_in_hold != "DRIVE.")
-	check("PIN4: throughout the hold Ethan stays in the van, his body inactive, and E does nothing"
-		+ " (%s, pressed %s)" % [stayed, e_pressed], stayed and e_pressed
+	check("PIN4: throughout the hold Ethan stays in the van, his body inactive, and E never gets "
+		+ "him out (%s, pressed %s)" % [stayed, e_pressed], stayed and e_pressed
 		and bool(_van.get("occupied")))
 	await _frames(5)
 	var saved := ConfigFile.new()

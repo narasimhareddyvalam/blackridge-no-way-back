@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: L1: rain on the lumber yard office's roof: missing
+FAIL: L2: the gas station's radio: missing; rain on its canopy: missing
+FAIL: L3: the depot's radio: missing; the reversing beeper behind the docks (false), 0 burst(s) in 60 s
+FAIL: L4: the reefers' hum: missing
+FAIL: L5: the foghorn over the water (false), sounded at [] s
+FAIL: L6: each new player's reach within its place: []
+PLACE SOUNDS RESULT: 0/6 passed; 6 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

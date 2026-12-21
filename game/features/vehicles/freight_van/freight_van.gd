@@ -6,12 +6,34 @@ signal wiper_swept
 signal collided(strength: float)
 signal window_operated
 signal engine_started
+## The gear lever moved, the cabin light switched, the engine switched off (C85: each heard).
+signal gear_changed
+signal cabin_light_switched
+signal engine_stopped
 ## A rear door's sound as Ethan works it (part B): "release" as its handle frees the latch,
 ## "stay" as the stay on the side catches it, "unhook" as he tugs it off, "latch" as it shuts.
 signal rear_door_sounded(kind: String)
 
 const TURN_FLOOR_CLEARANCE: float = 0.1
+## The way ahead of a moment (rework Plan E): the van's body swept from WAY_FLOOR_CLEARANCE up, so
+## kerbs and the road's own rise pass under it, and CLEAR_MARGIN beyond the distance it holds.
+const WAY_FLOOR_CLEARANCE: float = 0.5
+const CLEAR_MARGIN: float = 2.0
 const SLOPE_GRAVITY: float = 9.8
+## The van's health (the author, 2026-12-19: "add vehicle health as well with health icon"; Claude
+## Code's design, approved: "go ahead with that design"): full at MAX_HEALTH; a crash takes
+## DAMAGE_PER for each m/s of its impact above DAMAGE_FROM (a parking bump nothing, a 50 km/h wall
+## about half); at 0 the van limps at LIMP_SPEED until `recover` mends it (the pause menu's Recover
+## van, a retry, a loaded checkpoint). LIMP_SPEED stays above Mission 1's MIN_STEP_SPEED, so even a
+## wrecked van brings the man out at the crossing (the fresh review; the author: "Limp at 20 km/h";
+## its reverse, 18 km/h, is slower already). Claude Code's figures.
+const MAX_HEALTH: float = 100.0
+const DAMAGE_FROM: float = 2.0
+const DAMAGE_PER: float = 4.0
+const LIMP_SPEED: float = 20.0 / 3.6
+## Below this speed (m/s) the van counts as stopped, and the lever may go from N into the gear
+## against the way it rolled.
+const LEVER_STOP: float = 0.4
 const WIPER_PARK: float = -1.55
 const WIPER_SWEEP: float = 1.72
 const WIPER_CYCLES: Array[float] = [0.0, 0.75, 1.1]
@@ -33,8 +55,18 @@ const WINDOW_HOLD := Vector3(-0.95, 1.4, -0.78)
 @export var maximum_steering: float = 0.52
 
 var occupied: bool = true
+## The view at the wheel (C75): "third", the camera behind the van, or "first", the cockpit.
+var view: String = "third"
 var engine_on: bool = true
 var held: bool = false
+## While a moment plays at the wheel (spec §7.4, rework Plan E part 1): the van holds its line, its
+## speed kept (no drag, no slope's pull) and its wheels straight, no input taken.
+var holding_line: bool = false
+## Shown where the shelter camera's tape had it (Mission 1's replay, show_replay): its driving
+## paused.
+var replaying: bool = false
+var health: float = MAX_HEALTH
+var _live: Array = []
 var clock: float = CLOCK_START
 var scripted: bool = false
 var locked: bool = false
@@ -60,6 +92,8 @@ var seal_number: String = ""
 var speed: float = 0.0
 var actual_speed: float = 0.0
 var steering: float = 0.0
+## The gear lever's place: 1 drive (D), 0 neutral (N), -1 reverse (R) (the author, 2026-12-19:
+## "A real neutral on Q").
 var gear: int = 1
 var headlights_on: bool = true
 var high_beams: bool = false
@@ -74,6 +108,8 @@ var indicator: int = 0
 var hazards_on: bool = false
 var indicator_lit: bool = false
 var braking: bool = false
+## Whether the player holds the handbrake up just now (its ratchet, `driving_audio.gd`).
+var handbrake_pulled: bool = false
 var horn_on: bool = false
 var input_enabled: bool = false
 
@@ -83,10 +119,14 @@ var _ignition: float = -1.0
 var _wiper_half: int = 0
 var _turn_started: bool = false
 var _collision_cooldown: float = 0.0
+## Where the lever goes on from N when stopped: -1 into R after it came from D, 1 into D after R.
+var _lever_heading: int = -1
 var _visual: Node3D
 var _door_hands: RearDoorHands
 var _turn_query := PhysicsShapeQueryParameters3D.new()
 var _turn_shape_pose: Transform3D
+var _way_query := PhysicsShapeQueryParameters3D.new()
+var _way_shape_pose: Transform3D
 
 
 ## The point at the driver's window a sheet is held out from, in the world (#355).
@@ -112,15 +152,28 @@ func _ready() -> void:
 	_turn_query.exclude = [get_rid()]
 	_turn_query.collision_mask = collision_mask
 	_turn_query.margin = 0.005
+	var way_shape := BoxShape3D.new()
+	way_shape.size = physical_shape.size - Vector3.UP * WAY_FLOOR_CLEARANCE
+	_way_shape_pose = collision.transform
+	_way_shape_pose.origin.y += WAY_FLOOR_CLEARANCE * 0.5
+	_way_query.shape = way_shape
+	_way_query.exclude = [get_rid()]
+	_way_query.collision_mask = collision_mask
+	_way_query.margin = 0.005
 
 
 func _physics_process(delta: float) -> void:
 	clock += delta
+	if replaying:
+		_visual.update_vehicle(delta)
+		return
 	_collision_cooldown = maxf(0.0, _collision_cooldown - delta)
-	var active := occupied and input_enabled and not held and not scripted
+	var active := occupied and input_enabled and not held and not scripted and not holding_line
 	throttle = Input.get_action_strength("accelerate") if active and engine_on else 0.0
 	var brake := Input.get_action_strength("brake") if active else 0.0
-	var handbrake := Input.is_action_pressed("handbrake") if active else not scripted
+	var handbrake := Input.is_action_pressed("handbrake") if active \
+		else not scripted and not holding_line
+	handbrake_pulled = active and handbrake
 	var requested_steer := Input.get_axis("steer_right", "steer_left") if active else 0.0
 	if scripted:
 		throttle = scripted_throttle
@@ -131,16 +184,20 @@ func _physics_process(delta: float) -> void:
 		foot_on_brake = false
 	braking = brake > 0.0 or handbrake or foot_on_brake
 	horn_on = active and Input.is_action_pressed("horn")
-	if not locked:
+	if holding_line:
+		steering = 0.0
+	elif not locked:
 		steering = move_toward(steering, requested_steer, delta * 2.0)
-	var speed_limit := maximum_speed if gear > 0 else reverse_speed
-	var pull := slope_pull() * delta
+	var speed_limit := reverse_speed if gear < 0 else maximum_speed
+	if health <= 0.0:
+		speed_limit = minf(speed_limit, LIMP_SPEED)
+	var pull := 0.0 if holding_line else slope_pull() * delta
 	if braking:
 		speed = move_toward(speed + pull, 0.0,
 			(LOCKED_GRIP if locked else brake_deceleration) * delta)
 	else:
 		var drive_force := throttle * acceleration * gear
-		var drag := 0.28 + absf(speed) * 0.035 + speed * speed * 0.001
+		var drag := 0.0 if holding_line else 0.28 + absf(speed) * 0.035 + speed * speed * 0.001
 		speed = move_toward(speed, 0.0, drag * delta)
 		speed = clampf(speed + drive_force * delta + pull, -reverse_speed, speed_limit)
 	if chocked and speed > 0.0:
@@ -162,6 +219,8 @@ func _physics_process(delta: float) -> void:
 			if impact > 1.0 and _collision_cooldown <= 0.0:
 				collided.emit(impact)
 				_collision_cooldown = 0.6
+				if not scripted and impact > DAMAGE_FROM:
+					health = maxf(0.0, health - (impact - DAMAGE_FROM) * DAMAGE_PER)
 			speed *= clampf(1.0 - impact / maxf(absf(speed), 0.1), 0.0, 0.9)
 	_update_accessories(delta)
 	_visual.update_vehicle(delta)
@@ -202,6 +261,18 @@ func slope_pull() -> float:
 	return SLOPE_GRAVITY * get_floor_normal().dot(-global_basis.z)
 
 
+## Whether the van can hold its line for `seconds` at its speed and meet nothing (rework Plan E's
+## moments): its body swept straight along its way, over the ground's slope.
+func clear_ahead(seconds: float) -> bool:
+	var way := -global_basis.z * (-1.0 if speed < 0.0 else 1.0)
+	if is_on_floor():
+		way = way.slide(get_floor_normal())
+	_way_query.transform = global_transform * _way_shape_pose
+	_way_query.motion = way.normalized() * (absf(speed) * seconds + CLEAR_MARGIN)
+	var free := get_world_3d().direct_space_state.cast_motion(_way_query)
+	return free.size() < 2 or free[0] >= 1.0
+
+
 func _rotation_blocked(yaw: float) -> bool:
 	if is_zero_approx(yaw):
 		return false
@@ -213,9 +284,8 @@ func _rotation_blocked(yaw: float) -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not occupied or not input_enabled or not event.is_pressed() or event.is_echo():
 		return
-	if event.is_action_pressed("change_gear") and absf(speed) < 0.4:
-		gear *= -1
-		switch_operated.emit()
+	if event.is_action_pressed("change_gear"):
+		_move_lever()
 	elif event.is_action_pressed("headlights"):
 		_cycle_headlights()
 		switch_operated.emit()
@@ -224,7 +294,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		switch_operated.emit()
 	elif event.is_action_pressed("cabin_light"):
 		cabin_light = not cabin_light
-		switch_operated.emit()
+		cabin_light_switched.emit()
 	elif event.is_action_pressed("indicator_left"):
 		_set_indicator(-1)
 	elif event.is_action_pressed("indicator_right"):
@@ -238,6 +308,28 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("window_right"):
 		right_window_target = 1.0 - right_window_target
 		window_operated.emit()
+
+
+## Q moves the lever one notch along R N D, as on a real automatic: from D or R into N at any
+## speed, where the engine drives nothing and the van rolls free; from N into the gear the way the
+## van rolls (D forward, R backward), and with it stopped on to the next notch, R after D and D
+## after R: a gear against the way the van rolls needs a stop. Each notch is heard.
+func _move_lever() -> void:
+	if gear != 0:
+		_lever_heading = -gear
+		gear = 0
+	elif speed > LEVER_STOP:
+		gear = 1
+	elif speed < -LEVER_STOP:
+		gear = -1
+	else:
+		gear = _lever_heading
+	gear_changed.emit()
+
+
+## The lever's letter on the van's displays: "D", "N" or "R".
+func gear_letter() -> String:
+	return "R" if gear < 0 else ("N" if gear == 0 else "D")
 
 
 func _cycle_headlights() -> void:
@@ -265,6 +357,8 @@ func _restart_blink() -> void:
 
 
 func switch_off() -> void:
+	if engine_on:
+		engine_stopped.emit()
 	engine_on = false
 	_ignition = -1.0
 	headlights_on = false
@@ -331,6 +425,8 @@ func wiper_cycles() -> float:
 
 
 func recover(at: Transform3D) -> void:
+	replaying = false
+	health = MAX_HEALTH
 	_door_hands.cancel()
 	global_transform = at
 	velocity = Vector3.ZERO
@@ -341,12 +437,15 @@ func recover(at: Transform3D) -> void:
 	lock_curvature = 0.0
 	foot_on_brake = false
 	gear = 1
+	_lever_heading = -1
 	indicator = 0
 	hazards_on = false
 	rear_doors_open = false
 	chocked = false
 	_turn_started = false
 	reset_physics_interpolation()
+	if _visual != null and _visual.chase_camera != null:
+		_visual.chase_camera.call("snap")
 
 
 ## The hasp across the rear doors, where a bolt seal goes through them (step 2e-3), in the world.
@@ -358,6 +457,11 @@ func seal_point() -> Vector3:
 func put_seal(number: String) -> void:
 	sealed = true
 	seal_number = number
+
+
+## The seal cut off the hasp at the consignee's door (its number kept, as logged).
+func cut_seal() -> void:
+	sealed = false
 
 
 ## Ethan (`driver`) opens the rear doors by hand (part B, `rear_door_hands.gd`); false if a job on
@@ -443,7 +547,34 @@ func remove_load(kg: float, at_z: float) -> void:
 	load_kg = left
 
 
+## Shown at `pose`, where the shelter camera's tape had it (Mission 1's replay), its wheels turning
+## at `wheels`, its steering and its stop lamps as they were then: its own driving paused, where it
+## really stands and how kept for end_replay().
+func show_replay(pose: Transform3D, wheels: float, steer: float, stopping: bool) -> void:
+	if not replaying:
+		replaying = true
+		_live = [global_transform, actual_speed, steering, braking]
+	global_transform = pose
+	actual_speed = wheels
+	steering = steer
+	braking = stopping
+
+
+func end_replay() -> void:
+	if replaying:
+		replaying = false
+		global_transform = _live[0]
+		actual_speed = _live[1]
+		steering = _live[2]
+		braking = _live[3]
+
+
+## The camera of the view at the wheel (C75): behind the van in third person, the cockpit's in first.
 func get_camera() -> Camera3D:
+	return _visual.chase_camera if view == "third" else _visual.driving_camera
+
+
+func get_cockpit_camera() -> Camera3D:
 	return _visual.driving_camera
 
 

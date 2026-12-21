@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: the windsock made for the game (res://features/environments/harbour_flats/art/windsock/windsock.glb) at (1060.0, -0.1, -274.0), its sock 3.660 m long with a 0.906 x 0.906 m throat, framed for its first 1.372 m, its swivel 4.88 m up
+PASS: P2: the windsock plays "fly" from res://animations/windsock_fly.tres, looping (true), tracks ["WindsockSwivel/WindsockSock1/WindsockSock2/WindsockSock3/WindsockSock4/WindsockSock5:rotation", "WindsockSwivel/WindsockSock1/WindsockSock2/WindsockSock3/WindsockSock4:rotation", "WindsockSwivel/WindsockSock1/WindsockSock2/WindsockSock3:rotation", "WindsockSwivel/WindsockSock1/WindsockSock2:rotation", "WindsockSwivel:rotation"], the wrap from its last key to its first 1.00 times its largest step; game scripts naming its parts []
+PASS: P3: the frame swings 5.8 degrees either side; the tail turns through 12.0 degrees, the first free segment 3.0; the tail at most 0.19 m below the throat
+MADE PROPS RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

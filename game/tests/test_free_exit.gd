@@ -95,10 +95,10 @@ func _check_yard() -> void:
 	_van.call("recover", Transform3D(OUT, YARD_INSIDE))
 	await _frames(20)
 	var run := await _drive_out(YARD_GATE_Z, func() -> bool: return bool(yard.call("gate_open")))
-	_check(run["through"] and not run["blocked"] and run["waited"]
-		and run["said"] == "WAIT FOR THE GATE", "X5: driven out of the container yard, the van "
-		+ "waits on the loop while the gate slides open (the objective: %s), then " % run["said"]
-		+ "drives out (front %.2f m past its line)" % run["front"])
+	_check(run["through"] and not run["blocked"] and run["waited"], "X5: driven out of the "
+		+ "container yard, the van waits on the loop while the gate slides open, then drives out "
+		+ "(front %.2f m past its line); the yard is off Mission 2's route (C73), so no " % run[
+		"front"] + "objective speaks of it (%s)" % run["said"])
 	var waited := 0.0
 	while not bool(yard.call("gate_shut")) and waited < 20.0:
 		await physics_frame
@@ -112,8 +112,7 @@ func _check_yard() -> void:
 ## near the gate, stopping short of it until `is_open` says it is open, then on until the whole
 ## van is 4 m past it.
 func _drive_out(gate_z: float, is_open: Callable) -> Dictionary:
-	if int(_van.get("gear")) < 0:
-		await _key(KEY_Q)
+	await _gear_to(1)
 	var blocked := false
 	var waited := false
 	var said := ""
@@ -150,6 +149,14 @@ func _press(action: String, held: bool) -> void:
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

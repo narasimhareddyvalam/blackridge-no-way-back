@@ -31,6 +31,16 @@ const INTERIOR = preload("art/town/store_interior.png")
 const PUMP = preload("art/town/gas_pump.glb")
 const PAYPHONE = preload("art/town/payphone.glb")
 const SEDAN = preload("art/town/sedan.glb")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const CUSTOMER = preload("res://features/characters/customer/customer.glb")
+## The man fuelling his car (rework Plan E part 4; spec §9.4): his sedan on the north island's
+## outer side (the town's north is smaller z) at the first pump, off the lane between the islands
+## that the van drives, he between its filler and the pump; the sedan painted a dark red, not left
+## in the model's own paint, which is Maya's car's.
+const FUELLING_PAINT := Color(0.3, 0.05, 0.06)
+const FUELLING_CAR := Vector3(12.6, 0.0, 176.1)
+const CUSTOMER_AT := Vector3(13.5, 0.0, 177.6)
 const DEPOT_MODELS := "res://features/environments/depot_yard/polyhaven/models/%s/%s.gltf"
 const LOOP_MODELS := "res://features/environments/industrial_loop/polyhaven/models/%s/%s.gltf"
 const PLASTER := "res://features/environments/industrial_loop/polyhaven/textures/" \
@@ -110,10 +120,54 @@ func build(terrain: Node3D) -> void:
 	_price_sign()
 	_shops()
 	_parking()
+	_sounds()
+	_fuelling()
 
 
 func _height(x: float, z: float) -> float:
 	return _terrain.height_at(x, z) if _terrain != null else 0.0
+
+
+## A customer fuelling his sedan at the first pump, on a wet night (spec §9.4's "a man fuelling").
+func _fuelling() -> void:
+	var ground := _height(FUELLING_CAR.x, FUELLING_CAR.z)
+	var car := SEDAN.instantiate() as Node3D
+	car.name = "FuellingCar"
+	add_child(car)
+	car.global_transform = Transform3D(Basis(Vector3.UP, -PI / 2.0), to_global(FUELLING_CAR
+		+ Vector3.UP * (ground + 0.02)))
+	var paint := StandardMaterial3D.new()
+	paint.albedo_color = FUELLING_PAINT
+	paint.metallic = 0.55
+	paint.roughness = 0.3
+	for mesh: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+		for index in range(mesh.mesh.get_surface_count()):
+			var own := mesh.mesh.surface_get_material(index)
+			if own != null and own.resource_name.begins_with("Fairheaven_LT80_Body"):
+				mesh.set_surface_override_material(index, paint)
+	var size := _extent(car)
+	_body(car, "FuellingCarBody", size["size"], size["centre"])
+	var man := Worker.new()
+	man.name = "Customer"
+	add_child(man)
+	man.setup(CUSTOMER, Transform3D(Basis(Vector3.UP, PI), to_global(CUSTOMER_AT + Vector3.UP
+		* (_height(CUSTOMER_AT.x, CUSTOMER_AT.z) + 0.02))), [["Idle", 0.0]], 5101, true)
+
+
+## The shop's radio inside the store, as loud as the shed's; rain on the canopy's deck, heard from
+## under it (rework Plan E part 3; spec §9.4). Neither carries to the valley road's middle (the
+## radio's 23.7 m off, the deck's 11.9 m), so neither swells up as the van drives past.
+func _sounds() -> void:
+	var store := STORE.get_center()
+	PlaceSound.place(self, "StationRadio", "station_radio", -16.0, to_global(Vector3(store.x,
+		_height(store.x, store.y) + KERB + 1.5, store.y)), 2.0, 20.0)
+	var deck := CANOPY.get_center()
+	PlaceSound.place(self, "CanopyRain", "canopy_rain", -8.0, to_global(Vector3(deck.x,
+		_height(deck.x, deck.y) + CANOPY_UNDER + FASCIA, deck.y)), 4.0, 11.8)
+	var box := find_child("UtilityBox", false, false) as Node3D
+	if box != null:
+		PlaceSound.place(self, "UtilityHum", "power_hum", -22.0, box.global_position
+			+ Vector3.UP * 0.8, 1.5, 10.0)
 
 
 func _ground() -> void:
@@ -245,7 +299,7 @@ func _store() -> void:
 	spill.omni_range = 7.0
 	spill.shadow_enabled = false
 	store.add_child(spill)
-	var box := (load(LOOP_MODELS % ["utility_box_02", "utility_box_02"]) as PackedScene) \
+	var box := (load(LOOP_MODELS % ["green_utility_box", "green_utility_box"]) as PackedScene) \
 		.instantiate() as Node3D
 	box.name = "UtilityBox"
 	add_child(box)

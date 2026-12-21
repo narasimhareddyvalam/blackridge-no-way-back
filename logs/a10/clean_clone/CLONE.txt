@@ -1,0 +1,28 @@
+The clean-clone check, 2026-12-18 (scripts below run by Claude Code; see TEST-REPORT.md).
+
+How: git clone --no-checkout of this repository at 04ac2d72 into an empty scratch folder, a
+sparse checkout of game/, scripts/, tools/ and teach/ (captures/, youtube/ and the rest left out
+only for disk space: a full checkout is about 15 GB), Godot's --import of each project from
+nothing with HOME at a scratch folder, git status --short, a short main-scene run, then
+scripts/run-all-tests.sh --workers 3 inside the clone.
+
+The clone's own record. It was written to RUN.txt during the run, then overwritten when the
+suite runner's RUN.txt was copied back over it; these lines are restored from the run's output as
+printed at 2026-12-18T15:40Z. The import logs and the main-scene log beside this file are the
+originals.
+
+clone at 04ac2d72
+4.7.2.stable.official.ed1daf0bf
+import game exit 0
+import teach/solution exit 0
+import teach/starter exit 0
+== git status --short after import:
+?? game/tests/audit_guard_search.gd.uid
+?? game/tests/test_guard_search_clearance.gd.uid
+main scene --quit-after 120 exit 0
+
+The two .uid files were committed in 7e27dac. The suites: SUMMARY.txt (176 suites exit 0, 3,213
+of 3,213 checks, no SCRIPT ERROR, SHADER ERROR or Failed loading resource line; the three tools
+checks pass; each of Assignment 9's four exercise checks passes on teach/solution and fails on
+teach/starter on assertions only; "ALL CHECKS: 0 not as they should be"); RUN.txt (its start and
+end).

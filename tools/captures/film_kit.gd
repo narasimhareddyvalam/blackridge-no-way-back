@@ -159,6 +159,14 @@ func drive_road(to: int, cruise: float, slowest: float = 4.5, limit: float = 600
 	return false
 
 
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func gear_to(gear: int) -> void:
+	for step in range(3):
+		if int(van.get("gear")) == gear:
+			return
+		await press("change_gear")
+
+
 ## Stuck against something: backs up a car's length, wheel turned away from where it was going.
 func _back_off(aim: Vector3) -> void:
 	release()
@@ -166,8 +174,7 @@ func _back_off(aim: Vector3) -> void:
 	Input.action_press("brake")
 	await until(func() -> bool: return absf(float(van.get("speed"))) < 0.1, 3.0)
 	release()
-	if int(van.get("gear")) > 0:
-		await press("change_gear")
+	await gear_to(-1)
 	Input.action_press("steer_right" if local.x < 0.0 else "steer_left", 1.0)
 	Input.action_press("accelerate", 0.6)
 	await seconds(1.6)
@@ -175,8 +182,7 @@ func _back_off(aim: Vector3) -> void:
 	Input.action_press("brake")
 	await until(func() -> bool: return absf(float(van.get("speed"))) < 0.1, 3.0)
 	release()
-	if int(van.get("gear")) < 0:
-		await press("change_gear")
+	await gear_to(1)
 
 
 ## Drives through `points` in order at `speed` (a polyline off the loop road); stops at the last

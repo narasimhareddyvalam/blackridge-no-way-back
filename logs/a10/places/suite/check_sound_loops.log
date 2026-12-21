@@ -1,0 +1,52 @@
+PASS: crossing_bell.wav seam step 2869, the loop's 95th-percentile step 7017
+PASS: train_rumble.wav seam step 4223, the loop's 95th-percentile step 2650
+PASS: prop_whine.wav seam step 11418, the loop's 95th-percentile step 12212
+PASS: ../life/tin_roof_rain.wav seam step 9038, the loop's 95th-percentile step 21709
+PASS: ../life/canopy_rain.wav seam step 5610, the loop's 95th-percentile step 7617
+PASS: ../life/station_radio.wav seam step 64, the loop's 95th-percentile step 597
+PASS: ../life/depot_radio.wav seam step 113, the loop's 95th-percentile step 282
+PASS: ../life/reefer_hum.wav seam step 2400, the loop's 95th-percentile step 6075
+PASS: ../first_drive/engine.wav seam step 1, the loop's 95th-percentile step 129
+PASS: ../first_drive/rain.wav seam step 3450, the loop's 95th-percentile step 3818
+PASS: ../first_drive/cabin_rain.wav seam step 167, the loop's 95th-percentile step 921
+PASS: ../first_drive/tires.wav seam step 90, the loop's 95th-percentile step 3357
+PASS: ../first_drive/wind.wav seam step 59, the loop's 95th-percentile step 1634
+PASS: ../first_drive/skid.wav seam step 2347, the loop's 95th-percentile step 3796
+PASS: ../first_drive/horn.wav seam step 171, the loop's 95th-percentile step 2627
+PASS: ../first_drive/phone_ring.wav seam step 1179, the loop's 95th-percentile step 1789
+PASS: ../first_drive/breathing.wav seam step 9, the loop's 95th-percentile step 3613
+PASS: ../life/vehicle_wet_road.wav seam step 154, the loop's 95th-percentile step 9197
+PASS: ../life/water_lapping.wav seam step 254, the loop's 95th-percentile step 764
+PASS: ../life/crane_hum.wav seam step 16, the loop's 95th-percentile step 489
+PASS: ../life/sodium_buzz.wav seam step 11636, the loop's 95th-percentile step 14032
+PASS: ../life/windsock_flutter.wav seam step 93, the loop's 95th-percentile step 221
+PASS: ../life/beacon_motor.wav seam step 60, the loop's 95th-percentile step 603
+PASS: ../life/airfield_wind.wav seam step 537, the loop's 95th-percentile step 2668
+PASS: ../life/gutter_drip.wav seam step 928, the loop's 95th-percentile step 2273
+PASS: ../life/drain_gurgle.wav seam step 1480, the loop's 95th-percentile step 3474
+PASS: ../life/forest_night.wav seam step 564, the loop's 95th-percentile step 3427
+PASS: ../life/power_hum.wav seam step 6847, the loop's 95th-percentile step 4911
+PASS: ../life/fluorescent_buzz.wav seam step 3419, the loop's 95th-percentile step 9984
+PASS: ../life/coffee_machine.wav seam step 681, the loop's 95th-percentile step 882
+PASS: ../life/birds_afternoon.wav seam step 116, the loop's 95th-percentile step 2247
+PASS: ../life/mower_distant.wav seam step 760, the loop's 95th-percentile step 2514
+PASS: ../life/kids_distant.wav seam step 90, the loop's 95th-percentile step 701
+PASS: ../scenes/gate_motor.wav seam step 22, the loop's 95th-percentile step 1406
+PASS: tin_roof_rain.wav seam level -0.2 dB against the loop's median (no lower than -1.5)
+PASS: canopy_rain.wav seam level -0.3 dB against the loop's median (no lower than -1.5)
+PASS: ../first_drive/engine.wav cross-fade level 1.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 1.4 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -5.7 dB against its median (no lower than -10)
+PASS: ../first_drive/rain.wav cross-fade level -0.1 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 1.4 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -3.7 dB against its median (no lower than -10)
+PASS: ../first_drive/cabin_rain.wav cross-fade level 0.5 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 2.3 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -8.7 dB against its median (no lower than -10)
+PASS: ../first_drive/tires.wav cross-fade level 0.7 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 4.1 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -7.9 dB against its median (no lower than -10)
+PASS: ../first_drive/wind.wav cross-fade level -0.7 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -0.1 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -1.9 dB against its median (no lower than -10)
+PASS: ../first_drive/skid.wav cross-fade level -1.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -1.4 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -3.9 dB against its median (no lower than -10)
+PASS: ../first_drive/horn.wav cross-fade level 0.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.5 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -0.9 dB against its median (no lower than -10)
+PASS: ../life/vehicle_wet_road.wav cross-fade level 0.1 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.4 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -1.1 dB against its median (no lower than -10)
+PASS: ../life/crane_hum.wav cross-fade level 0.8 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.3 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -2.7 dB against its median (no lower than -10)
+PASS: ../life/sodium_buzz.wav cross-fade level -0.4 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -0.1 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -1.0 dB against its median (no lower than -10)
+PASS: ../life/beacon_motor.wav cross-fade level 1.0 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.3 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -5.2 dB against its median (no lower than -10)
+PASS: ../life/power_hum.wav cross-fade level 1.0 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 1.2 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -1.9 dB against its median (no lower than -10)
+PASS: ../life/fluorescent_buzz.wav cross-fade level 0.5 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 1.2 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -5.5 dB against its median (no lower than -10)
+PASS: ../life/mower_distant.wav cross-fade level 1.0 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms 0.6 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -1.4 dB against its median (no lower than -10)
+PASS: ../scenes/gate_motor.wav cross-fade level 0.6 dB against the loop's median 0.5 s (no lower than -1.5), its quietest 50 ms -2.5 dB against the loop's quietest tenth (no lower than -3), the loop's quietest 50 ms -7.3 dB against its median (no lower than -10)
+SOUND LOOPS RESULT: 0 failures

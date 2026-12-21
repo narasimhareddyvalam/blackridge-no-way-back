@@ -12,10 +12,15 @@ const JUNCTION := Vector3(726.0, 0.0, 151.7)
 const COASTAL: Array[Vector3] = [Vector3(726.0, 0.0, 300.0), Vector3(726.0, 0.0, -270.0)]
 const QUAY_EDGE_X := 1000.0
 ## Less the 72 trees whose boughs reached over the road (#469), left out after their draws; every
-## other tree in place (`test_roadside_trees.gd` T8: the other colliders compared one by one).
-const TREES := 55148
-const TREE_SUM := Vector3(50785788.0, 0.0, -1456964.0)
+## other tree in place (`test_roadside_trees.gd` T8: the other colliders compared one by one). Less
+## the 2 trees on the bus shelter's new place past the crossing (C79), left out the same way.
+const TREES := 55142
+const TREE_SUM := Vector3(50784492.0, 0.0, -1458884.0)
 const LAMP_EVERY := 45.0
+## The roadworks' lane closure on the coastal road (rework Plan C part 4, spec §6.4 step 6: "Block
+## the road (the narrow stretch)"): its barriers stand on the road by design, so H2 leaves z -46 to
+## -106 out.
+const ROADWORKS := Vector2(-106.0, -46.0)
 
 var _checks: int = 0
 var _failures: int = 0
@@ -49,7 +54,7 @@ func _run() -> void:
 		_finish()
 		return
 	_check_road([FROM, JUNCTION], "H1: the east road from the loop's east end to the coastal road")
-	_check_road(COASTAL, "H2: the coastal road along the flats")
+	_check_road(COASTAL, "H2: the coastal road along the flats", ROADWORKS)
 	_check_banks()
 	_check_sea(flats)
 	_check_rim()
@@ -60,8 +65,9 @@ func _run() -> void:
 
 
 ## Along `points`: ground under the middle and both lanes every 4 m, its height steady (no step over
-## 0.3 m in 4 m, no grade over 8%), and nothing standing on the road up to 4 m.
-func _check_road(points: Array[Vector3], what: String) -> void:
+## 0.3 m in 4 m, no grade over 8%), and nothing standing on the road up to 4 m; but between z
+## `skip.x` and `skip.y`.
+func _check_road(points: Array[Vector3], what: String, skip := Vector2(INF, INF)) -> void:
 	var worst_step := 0.0
 	var worst_grade := 0.0
 	var holes := 0
@@ -75,6 +81,9 @@ func _check_road(points: Array[Vector3], what: String) -> void:
 		var side := (b - a).normalized().cross(Vector3.UP)
 		for step in range(steps + 1):
 			var at := a.lerp(b, float(step) / steps)
+			if at.z >= skip.x and at.z <= skip.y:
+				last = INF
+				continue
 			for lane in [-2.5, 0.0, 2.5]:
 				var hit := _down(at + side * lane)
 				if hit.is_empty():
@@ -97,6 +106,8 @@ func _check_road(points: Array[Vector3], what: String) -> void:
 			if not _space.intersect_shape(box, 1).is_empty():
 				blocked += 1
 		length += a.distance_to(b)
+	if skip.x != INF:
+		length -= skip.y - skip.x
 	_check(holes == 0 and blocked == 0 and worst_step < 0.3 and worst_grade < 0.08, ("%s: %.0f m, "
 		+ "solid under every lane (%d holes), clear (%d blocked), steady (worst step %.2f m, grade "
 		+ "%.1f%%)") % [what, length, holes, blocked, worst_step, worst_grade * 100.0])

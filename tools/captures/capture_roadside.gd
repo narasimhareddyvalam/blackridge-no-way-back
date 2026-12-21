@@ -49,7 +49,7 @@ func _run() -> void:
 			targets.append([kind, int(sign["index"]), sign["at"]])
 	for item: Dictionary in dressing.get("roadside"):
 		var label := String(item.get("asset", item["kind"]))
-		if label in ["branch", "plastic_bottle_gallon", "wine_bottles_01", "bin"] \
+		if label in ["branch", "plastic_bottle_gallon", "wine_bottles", "bin"] \
 				and not targets.any(func(t: Array) -> bool: return t[0] == label):
 			targets.append([label, int(item["index"]), item["at"]])
 	var valley: Array = dressing.get("valley_delineators")

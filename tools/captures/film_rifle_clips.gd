@@ -122,8 +122,8 @@ func _run() -> void:
 	_hold.set("slung", false)
 	for gait in [["RifleWalk", "Walk"], ["RifleWalkBack", "Walk backwards"], ["RifleRun", "Run"],
 			["RifleRunBack", "Run backwards"], ["RifleStrafeLeft", "Strafe left"],
-			["RifleStrafeRight", "Strafe right"], ["RifleStrafe", "Strafe"],
-			["RifleStrafe2", "Strafe (2)"], ["RifleTurnLeft", "Turn left"],
+			["RifleStrafeRight", "Strafe right"], ["RifleQuickStrafeRight", "Quick strafe right"],
+			["RifleQuickStrafeLeft", "Quick strafe left"], ["RifleTurnLeft", "Turn left"],
 			["RifleTurnRight", "Turn right 45"]]:
 		_legs.play(gait[0], BLEND)
 		await _say("%s (%s, whole body)" % [gait[1], gait[0]], 2.0)

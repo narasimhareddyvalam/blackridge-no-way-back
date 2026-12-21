@@ -1,5 +1,12 @@
 # Playable phase gates
 
+> **Status at submission (2026-12-20, recorded by Claude Code):** this is a dated record, kept as
+> written. Every check, verdict, playtest or approval it shows as pending, waiting or to come was
+> settled by the final submission: the author played the finished game and its exported build and
+> approved it ("i tested everything and everything is approved"; "i confirmed everything and
+> everything is working, everything is done according to what i want"). The current state is in
+> TEST-REPORT.md, GDD.md and README.md.
+
 ## Working agreement — October 18, 2026
 
 The author wants to play and judge the game in phases. Each phase needs a clear
@@ -7,7 +14,7 @@ purpose, a runnable entry point, checks for the affected behavior, and an author
 playtest before expansion. Codex explains the next implementation batch and gets
 approval first. Feedback on the current phase determines its remaining fixes.
 
-Update [fractional.md](../fractional.md), the current validation report, and any
+Update [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md), the current validation report, and any
 affected guides as work happens. Keep automated results, Codex's visual review,
 and the author's verdict separate. Record only reviews that actually occurred.
 
@@ -34,7 +41,7 @@ Keep the same engine, renderer, window size, controls, and code throughout a
 session. Record the date, phase/work batch, Mac model, window size, and whether
 you ran from the editor. The configured viewport is 1280 × 800; note window or
 display scaling differences if known. There is currently no Git commit hash;
-use the work-batch description from `fractional.md` rather than inventing one.
+use the work-batch description from `DEVELOPMENT_LOG.md` rather than inventing one.
 
 For the first functional pass, use the default-sized window. Later, check another
 window size separately for clipped menus and unreadable instruments. Do not change

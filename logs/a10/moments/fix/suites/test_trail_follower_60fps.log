@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: F1: on the van's path (at most 0.09 m off it), 13.6 m behind (gap 12 ± 3), wheels on the ground (0.00 m)
+PASS: F2: the van stopped, at least 3.8 m bumper to bumper (3.5); backing towards it at 5 m/s, at least 3.5 m (3.0)
+PASS: F3: stop_at: stopped (true) 0.00 m from its place, 0.0° off
+PASS: F4: the van turning back west round the hangar: the SUV moving after 1.1 s (5), within 14.0 m of the van from 12 s (40), into the hangar false
+PASS: F5: the SUV's own move closed on a van under 2 m away: backing past it, 0 ticks; turning back past it, 0 ticks
+TRAIL FOLLOWER RESULT: 5/5 passed; 0 failed
+WARNING: 31 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 5 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

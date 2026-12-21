@@ -1,0 +1,20 @@
+test_takedown.gd                   60   exit 0   TAKEDOWN RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_combat.gd                  60   exit 0   AI COMBAT RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hangar.gd                     60   exit 0   HANGAR RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_debug.gd                   60   exit 0   AI DEBUG RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_escape.gd                     60   exit 0   ESCAPE RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_stealth.gd                 60   exit 0   AI STEALTH RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_no_swap.gd                    60   exit 0   NO SWAP RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_seal_cut.gd                   60   exit 0   SEAL CUT RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_standoff.gd                   60   exit 0   STANDOFF RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_lily_rescue.gd                60   exit 0   LILY RESCUE RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_gas_station.gd                60   exit 0   GAS STATION RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_rescue.gd                     60   exit 0   RESCUE RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_pins.gd                    60   exit 0   AI PINS RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_determinism.gd             60   exit 0   AI DETERMINISM RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_crouch_strength.gd            60   exit 0   CROUCH STRENGTH RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_on_foot.gd                    60   exit 0   ON FOOT RESULT: 54/54 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ending_call.gd                60   exit 0   ENDING CALL RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_recover_escape.gd             60   exit 0   RECOVER ESCAPE RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+check_first_drive_art.py exit 0 ART RESULT: 0 failures
+DONE

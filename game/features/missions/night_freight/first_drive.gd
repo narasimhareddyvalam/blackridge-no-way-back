@@ -23,6 +23,8 @@ const TARGETS: Array[Vector3] = [Vector3(482.24, 25.4, -24.37), Vector3(458.48, 
 const HEADINGS: Array[float] = [0.2508, 0.2966, 1.5538, -2.6609, PI]
 const DIRECTIONS: Array[String] = ["THE SWITCHBACKS", "THE VIEWPOINT", "THE PASS",
 	"THE DESCENT", "PARK AT THE DEPOT"]
+const STOPS: Array[String] = ["DRIVE TO THE SWITCHBACKS", "STOP AT THE VIEWPOINT",
+	"DRIVE OVER THE PASS", "DRIVE DOWN THE DESCENT", "PARK AT THE DEPOT"]
 const START := Transform3D(Basis(Vector3.UP, PI / 2), Vector3(568.0, -0.02, 123.5))
 const OncomingVan = preload("res://features/vehicles/oncoming_van/oncoming_van.gd")
 const ENCOUNTER_STAGE := 3
@@ -35,12 +37,27 @@ const SEARCH := Vector2i(680, 900)
 const ONCOMING_END := 690
 const ETA_FLOOR := 6.0
 const Pedestrian = preload("res://features/characters/pedestrian/pedestrian.gd")
+const HitReplay = preload("hit_replay.gd")
+const Deer = preload("res://features/characters/deer/deer.gd")
+## The doe of stage 0 (spec §6.1's deer, rework Plan E part 7): the road's index where she grazes,
+## 58 m past the deer-crossing sign (index 25), before Maya's call (CALL_AT), with forest on both
+## sides; this far out on the right verge from the road's edge.
+const DEER_AT := 54
+const DEER_OUT := 0.7
+## The shelter camera's footage (Plan E part 6): its name on the frame, its lens, how long it holds
+## its last frame, and its fade to black.
+const SHELTER_CAMERA := "CAM 04   HILL RD / BUS SHELTER"
+const FOOTAGE_FOV := 62.0
+const FOOTAGE_HOLD := 0.8
+const FOOTAGE_OUT := 0.6
+## E, a driver's first key after a crash, doesn't skip the footage before this.
+const FOOTAGE_SKIP_AFTER := 1.5
 const PhoneCall = preload("phone_call.gd")
 const CALL_AT := 91
 const CALL_SEARCH := Vector2i(0, 300)
 const RUN_SHEET := "BLACKRIDGE FREIGHT DEPOT\nRUN SHEET - NIGHT\n\n" \
 	+ "Driver ......... E. COLE\nVan ............ BR 048\n" \
-	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 14 pallets, sawn timber\n" \
+	+ "Pick-up ........ Lumber yard, Hill Road\nLoad ........... 2 pallets, sawn timber\n" \
 	+ "Deliver to ..... Freight depot, bay 2\nRoute .......... Over the pass\n" \
 	+ "                 (valley road closed)\n\nSigned ........."
 const RUN_SHEET_SIGNATURE := "E. Cole"
@@ -56,7 +73,7 @@ const MAYA_CALL: Array = [
 	["MAYA", "Maybe. I'll let you know."],
 	["ETHAN", "Lock your door tonight."],
 	["MAYA", "I'm twenty-five."],
-	["ETHAN", "Lock it anyway."],
+	["ETHAN", "Lock it anyway, little sister."],
 	["MAYA", "Drive safe, okay?"],
 ]
 const MIN_STEP_SPEED := 4.5
@@ -68,6 +85,15 @@ const LOCK_PAST := 5
 const STEP_HORIZON := 1.9
 const LOCK_LOOK := 6
 const REACTION := 0.5
+## The viewpoint's moment (spec §6.1 step 4; rework Plan E part 2): the van stopped within
+## VIEWPOINT_NEAR of the viewpoint (TARGETS[1]); where the valley and its town lie from there (as
+## Mission 4's reconciliation looks); its length, seconds.
+const VIEWPOINT_NEAR := 15.0
+const VIEWPOINT_STOPPED := 0.3
+## Driven, not placed: the van has gone faster than this since the load or the last recovery.
+const VIEWPOINT_DRIVEN := 2.0
+const VALLEY := Vector3(200.0, 8.0, 90.0)
+const VALLEY_MOMENT := 3.0
 
 var vehicle: CharacterBody3D
 var road: RefCounted
@@ -75,6 +101,20 @@ var crossing: Node3D
 var oncoming: Node3D
 var pedestrian: Node3D
 var fleeing: bool = false
+## The app's (rework Plan E): plays a moment inside play, a one-shot shot (spec §7.4).
+var play_moment: Callable
+## The hit as the bus shelter's camera recorded it, from the man's appearing to the van's stop.
+var replay := HitReplay.new()
+## Where its footage stops playing the tape (seconds into it): the van at the camera or stopped.
+var _footage_end := 0.0
+## Whether a cutscene plays (the app's): the van is held after the hit until none does.
+var cutscene_playing: Callable
+var deer: Node3D
+var _deer_due := true
+## The moments played since this load, each once; whether the van has been driven since it was
+## placed (a load, a recovery), so the valley's moment waits for a stop he drives to.
+var _moments := {}
+var _driven := false
 var checkpoint_path: String = ""
 var playable_area := Rect2()
 var progress_read: SaveFile.Read = SaveFile.Read.OFF
@@ -95,10 +135,15 @@ var _progress: SaveFile
 func _ready() -> void:
 	phone_call.name = "PhoneCall"
 	add_child(phone_call)
+	replay.name = "HitReplay"
+	add_child(replay)
 
 
 func configure(van: CharacterBody3D) -> void:
 	vehicle = van
+	_deer_due = true
+	_moments.clear()
+	_driven = false
 	_load_checkpoint()
 	vehicle.recover(recovery_pose)
 	vehicle.foot_on_brake = fleeing
@@ -121,6 +166,11 @@ func _process(delta: float) -> void:
 	if stage == ENCOUNTER_STAGE and not _encounter_done and road != null and crossing != null \
 			and not phone_call.active and _entering_encounter():
 		_send_oncoming()
+	_driven = _driven or absf(vehicle.speed) > VIEWPOINT_DRIVEN
+	if not _moments.has("valley") and _driven and stage <= 2 \
+			and absf(vehicle.speed) < VIEWPOINT_STOPPED \
+			and at.distance_to(Vector2(TARGETS[1].x, TARGETS[1].z)) < VIEWPOINT_NEAR:
+		_moment("valley", _valley_shot())
 	if at.distance_to(Vector2(target.x, target.z)) > (5.0 if stage == 4 else 13.0):
 		return
 	if stage == 4:
@@ -139,6 +189,9 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_instance_valid(vehicle):
 		return
+	if _deer_due and road != null:
+		_deer_due = false
+		_place_deer()
 	if _coast_for >= 0.0:
 		_coast(delta)
 	if is_instance_valid(oncoming):
@@ -149,9 +202,10 @@ func _physics_process(delta: float) -> void:
 		_watch_lock()
 	if _held_for >= 0.0 and absf(vehicle.speed) < 0.05:
 		if is_zero_approx(_held_for):
+			replay.stop_recording()
 			came_to_rest.emit()
 		_held_for += delta
-		if _held_for >= HOLD_SECONDS:
+		if _held_for >= HOLD_SECONDS and not vehicle.replaying and not _cutscene_on():
 			_held_for = -1.0
 			vehicle.held = false
 			vehicle.foot_on_brake = true
@@ -160,6 +214,72 @@ func _physics_process(delta: float) -> void:
 				vehicle.global_position + Vector3.UP * 0.1)
 			_save_checkpoint(false)
 			_update_objective()
+
+
+## The bus shelter camera's footage of the hit, from the tape (Plan E part 6): its lens held still
+## on the crossing as the tape plays, until the van reaches the camera (it faces the van; past
+## there the van is out of its view and the road dark) or stops short of it; that frame held a
+## moment, fading to black. Nothing where there is no tape.
+func replay_shot() -> Dictionary:
+	if not replay.has_tape() or crossing == null:
+		return {}
+	var lens: Transform3D = crossing.call("camera_view")
+	_footage_end = replay.reaches(crossing.call("camera_point"))
+	return {"name": "shelter_camera", "seconds": _footage_end + FOOTAGE_HOLD, "out": FOOTAGE_OUT,
+		"fov": Vector2(FOOTAGE_FOV, FOOTAGE_FOV), "from": lens, "to": lens,
+		"cctv": {"label": SHELTER_CAMERA, "stamp": _footage_stamp}, "tick": _footage_at,
+		"skip_after": FOOTAGE_SKIP_AFTER}
+
+
+func _footage_at(t: float) -> void:
+	replay.show_at(minf(t, _footage_end), t >= _footage_end)
+
+
+func _footage_stamp(t: float) -> String:
+	return replay.stamp_at(minf(t, _footage_end))
+
+
+## The doe at the verge for stage 0, once per load; none from stage 1 on.
+func _place_deer() -> void:
+	if is_instance_valid(deer):
+		deer.queue_free()
+	deer = null
+	if stage != 0 or complete:
+		return
+	var right := Basis(Vector3.UP, road.heading_at(DEER_AT)).x
+	deer = Deer.new()
+	deer.name = "Deer"
+	add_child(deer)
+	deer.vehicle = vehicle
+	deer.place(road.points[DEER_AT] + right * (road.half_widths[DEER_AT] + DEER_OUT), -right)
+
+
+func _cutscene_on() -> bool:
+	return cutscene_playing.is_valid() and bool(cutscene_playing.call())
+
+
+## A moment (spec §7.4), once since this load.
+func _moment(key: String, shot: Dictionary) -> void:
+	if _moments.has(key) or not play_moment.is_valid():
+		return
+	_moments[key] = true
+	play_moment.call(shot)
+
+
+## "The camera swings out over the valley, showing the road down to the depot" (spec §6.1): from
+## beside the van on the valley's side, out and up over the slope, looking down the valley.
+func _valley_shot() -> Dictionary:
+	var at := vehicle.global_position
+	var out := Vector3(VALLEY.x - at.x, 0.0, VALLEY.z - at.z).normalized()
+	var near := at + out * 4.5 + Vector3.UP * 1.6
+	var far := at + out * 16.0 + Vector3.UP * 15.0
+	return {"name": "the_valley", "seconds": VALLEY_MOMENT, "fov": Vector2(48.0, 50.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _view(near, VALLEY + Vector3.UP * 20.0),
+		"to": _view(far, VALLEY)}
+
+
+func _view(eye: Vector3, at: Vector3) -> Transform3D:
+	return Transform3D(Basis.looking_at(at - eye, Vector3.UP), eye)
 
 
 func _entering_encounter() -> bool:
@@ -253,9 +373,11 @@ func _spawn_pedestrian() -> void:
 	add_child(pedestrian)
 	pedestrian.wait_at(crossing.kerb, -crossing.right)
 	pedestrian.struck.connect(_on_struck)
+	replay.record(vehicle, pedestrian)
 
 
 func _on_struck(speed: float) -> void:
+	replay.mark_impact()
 	vehicle.locked = false
 	vehicle.scripted = true
 	vehicle.scripted_throttle = 0.0
@@ -265,11 +387,13 @@ func _on_struck(speed: float) -> void:
 	struck.emit(speed)
 
 
+## Each stop's objective names it (the author, 2026-12-19, of the line that said "Freight depot,
+## bay 2. Next: the switchbacks.": "remove these"); only the last says what to do there.
 func _update_objective() -> void:
-	var title := "RETURN TO THE DEPOT"
-	var detail := "Freight depot, bay 2. Next: " + DIRECTIONS[stage].to_lower() + "."
+	var title: String = STOPS[stage]
+	var detail := ""
 	if stage == 4:
-		detail = "Turn into the depot yard. Stop inside the marked parking bay."
+		detail = "Turn into the depot yard and stop inside the marked parking bay."
 	if fleeing:
 		title = "DRIVE."
 		detail = ""
@@ -299,6 +423,7 @@ func _nearest_index(at: Vector3, span: Vector2i = SEARCH) -> int:
 
 
 func _clear_oncoming() -> void:
+	replay.clear()
 	_encounter_done = false
 	_held_for = -1.0
 	_coast_for = -1.0
@@ -314,7 +439,10 @@ func _clear_oncoming() -> void:
 
 
 func restart() -> void:
+	_deer_due = true
 	_clear_oncoming()
+	_moments.clear()
+	_driven = false
 	_called = false
 	phone_call.stop()
 	stage = 0
@@ -328,7 +456,10 @@ func restart() -> void:
 
 
 func reload() -> void:
+	_deer_due = true
 	_clear_oncoming()
+	_moments.clear()
+	_driven = false
 	_called = false
 	phone_call.stop()
 	stage = 0
@@ -344,6 +475,8 @@ func reload() -> void:
 
 
 func recover() -> void:
+	replay.clear()
+	_driven = false
 	if not (is_instance_valid(pedestrian) and pedestrian.hit):
 		_clear_oncoming()
 	vehicle.recover(recovery_pose)
@@ -413,6 +546,7 @@ func _load_checkpoint() -> void:
 	recovery_pose = config.get_value("drive", "recovery")
 	_spawn_pedestrian()
 	pedestrian.lie_as(config.get_value("drive", "body"))
+	replay.clear()
 	vehicle.get_node("VanPresentation").restore_crack(config.get_value("drive", "crack"))
 
 

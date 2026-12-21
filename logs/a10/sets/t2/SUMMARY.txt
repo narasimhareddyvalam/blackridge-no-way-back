@@ -1,0 +1,18 @@
+test_crouch_strength.gd            60   exit 0   CROUCH STRENGTH RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_on_foot.gd                    60   exit 0   ON FOOT RESULT: 54/54 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_stealth.gd                 60   exit 0   AI STEALTH RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_escape.gd                     60   exit 0   ESCAPE RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_pallet_jack.gd                60   exit 0   PALLET JACK RESULT: 11/11 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_loading.gd                    60   exit 0   LOADING RESULT: 35/35 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_stair.gd                      60   exit 0   STAIR RESULT: 33/33 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_first_person.gd               60   exit 0   FIRST PERSON RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_animation_realism.gd          60   exit 0   ANIMATION REALISM RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_rear_doors.gd                 60   exit 0   REAR DOORS RESULT: 19/19 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_ai_combat.gd                  60   exit 0   AI COMBAT RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_pins.gd                    60   exit 0   AI PINS RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_hangar.gd                     60   exit 0   HANGAR RESULT: 9/9 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_debug.gd                   60   exit 0   AI DEBUG RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_ai_determinism.gd             60   exit 0   AI DETERMINISM RESULT: 6/6 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_standoff.gd                   60   exit 0   STANDOFF RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 2
+check_first_drive_art.py exit 0 ART RESULT: 0 failures
+DONE

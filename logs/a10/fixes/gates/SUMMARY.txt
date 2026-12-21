@@ -1,0 +1,14 @@
+test_gate_prompts.gd               60   exit 0   GATE PROMPTS RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_handover.gd                   60   exit 0   HANDOVER RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_booths.gd                     60   exit 0   BOOTHS RESULT: 31/31 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_gates.gd                      60   exit 0   GATES RESULT: 18/18 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_no_swap.gd                    60   exit 0   NO SWAP RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_seal_cut.gd                   60   exit 0   SEAL CUT RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_compound.gd                   60   exit 0   COMPOUND RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_recover_escape.gd             60   exit 0   RECOVER ESCAPE RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_escape.gd                     60   exit 0   ESCAPE RESULT: 12/12 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_loading_bay.gd                60   exit 0   LOADING BAY RESULT: 10/10 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_getaway.gd                    60   exit 0   GETAWAY RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_radio_appeal.gd               60   exit 0   RADIO APPEAL RESULT: 2/2 passed; 0 failed | bad lines 0, ERROR: lines 1
+check_first_drive_art.py exit 0 ART RESULT: 0 failures
+DONE

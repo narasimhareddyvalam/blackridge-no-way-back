@@ -1,0 +1,23 @@
+FAIL: ASSETS.md:231: game/features/environments/harbour_flats/art/moored_rig/ does not exist
+FAIL: ASSETS.md:232: game/features/environments/harbour_flats/art/plane_wreck/ does not exist
+FAIL: ASSETS.md:233: game/features/environments/harbour_flats/art/rusted_tank/ does not exist
+FAIL: ASSETS.md:233: game/features/environments/harbour_flats/art/chemical_tanks/ does not exist
+FAIL: ASSETS.md:234: game/features/environments/harbour_flats/art/propane_tank/ does not exist
+FAIL: ASSETS.md:235: game/features/environments/harbour_flats/art/site_trailer/ does not exist
+FAIL: ASSETS.md:236: game/features/environments/harbour_flats/art/car_trailer/ does not exist
+FAIL: ASSETS.md:237: game/features/environments/harbour_flats/art/worn_shed/ does not exist
+FAIL: ASSETS.md:238: game/features/environments/harbour_flats/art/rusted_pipes/ does not exist
+FAIL: ASSETS.md:239: game/features/environments/harbour_flats/art/gas_bottles/ does not exist
+FAIL: ASSETS.md:240: game/features/environments/harbour_flats/art/red_oil_drum/ does not exist
+FAIL: ASSETS.md:240: game/features/environments/harbour_flats/art/blue_oil_drum/ does not exist
+FAIL: ASSETS.md:240: game/features/environments/harbour_flats/art/barrel_stove/ does not exist
+FAIL: ASSETS.md:398: game/features/environments/harbour_flats/airfield_dressing.gd does not exist
+FAIL: ASSETS.md:401: game/features/environments/harbour_flats/moored_rig.gd does not exist
+FAIL: ASSETS.md's summary: Downloaded and changed, Models: written 90, counted 77
+FAIL: ASSETS.md's summary: Downloaded and changed, Images: written 466, counted 406
+FAIL: ASSETS.md's summary: Downloaded and changed, All files: written 563, counted 490
+Made: All files 171, Clip libraries 5, Images 75, Models 23, Shaders 38, Sounds 30
+Generated: All files 97, Sounds 97
+Downloaded and changed: All files 490, Clip libraries 2, Images 406, Model data 4, Models 77, Shaders 1
+Downloaded as-is: All files 308, Fonts 1, Images 232, Model data 36, Models 36, Shaders 1, Skies 2
+ASSETS RESULT: 1066 assets checked, 18 failures

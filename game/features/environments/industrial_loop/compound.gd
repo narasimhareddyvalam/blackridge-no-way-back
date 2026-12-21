@@ -17,13 +17,15 @@ const SlidingGate = preload("sliding_gate.gd")
 const LED_FLOOD := preload("res://features/environments/industrial_loop/art/gates/led_flood/led_flood.glb")
 const Booth = preload("guard_booth.gd")
 const Warehouse = preload("warehouse.gd")
+const OfficeBlock = preload("office_block.gd")
 const DockJudge = preload("dock_judge.gd")
 const TRAILER := preload("res://features/environments/industrial_loop/art/depot/trailer_dryvan.glb")
 const FORKLIFT := preload("res://features/environments/industrial_loop/art/depot/forklift.glb")
 const DUMPSTERS := preload("res://features/environments/industrial_loop/art/depot/dumpsters.glb")
 const PALLET := preload("res://features/environments/industrial_loop/art/depot/pallet.glb")
 const Guard = preload("res://features/characters/compound_guard/compound_guard.glb")
-const MOTOR := preload("res://features/audio/shed/forklift_pump.wav")
+## The gate's motor (C85, generated for it; a forklift's pump, pitched down, stood in before).
+const MOTOR := preload("res://features/audio/scenes/gate_motor.wav")
 const GROUND := 0.0
 const PAVING_TOP := 0.02
 ## The fence's outline on the ground (x, z), clockwise from the step's north-east corner.
@@ -113,6 +115,9 @@ const DUMPSTER_BOX := Vector3(1.75, 1.54, 4.36)
 var vehicle: CharacterBody3D
 var driver_eye: Node3D
 var booth: Node3D
+## Mission 2's office block inside the east warehouse (rework Plan C part 2, `office_block.gd`).
+var office_block: Node3D
+var _concrete: Material
 var _window_open := false
 var judge: Node
 
@@ -128,6 +133,7 @@ var _sliding: Node3D
 var _motor: AudioStreamPlayer3D
 var _gate_open := 0.0
 var _gate_target := 0.0
+var _letting_out := false
 var _check_left := -1.0
 var _window_down := false
 var _front := Vector3(0.0, 0.0, -2.5)
@@ -135,6 +141,7 @@ var _rear := Vector3(0.0, 0.0, 3.0)
 
 
 func build(surface: Material, concrete: Material, metal: Material, wall: Material) -> void:
+	_concrete = concrete
 	_body = StaticBody3D.new()
 	_body.name = "CompoundBody"
 	add_child(_body)
@@ -219,7 +226,8 @@ func _led_flood(label: String, pivot: Vector3, target: Vector3) -> void:
 	light.spot_attenuation = 0.8
 
 
-## The two warehouses on `footprints` (x, z), `heights` high (part B), west then east.
+## The two warehouses on `footprints` (x, z), `heights` high (part B), west then east; inside the
+## east one Mission 2's office block, its fire door cut through the east one's west wall.
 func build_warehouses(footprints_xz: Array[Rect2], heights: Array[float], metal: Material) -> void:
 	for index in range(footprints_xz.size()):
 		var house := Warehouse.new()
@@ -228,10 +236,16 @@ func build_warehouses(footprints_xz: Array[Rect2], heights: Array[float], metal:
 		var docks: Array[float] = []
 		docks.assign(DOCK_XS[index])
 		var open := OPEN_DOCK if index == 1 else -1
+		if index == 1:
+			house.west_door = OfficeBlock.FIRE_OPENING
 		house.build(footprints_xz[index], heights[index], docks, MAN_DOOR_XS[index], 1.0, metal,
 			open)
 		_footprints.append(footprints_xz[index])
 	var east := get_node(WAREHOUSE_NAMES[1]) as Node3D
+	office_block = OfficeBlock.new()
+	office_block.name = "OfficeBlock"
+	east.add_child(office_block)
+	office_block.call("build", _concrete, metal)
 	var bumpers: Vector2 = east.call("open_bumpers")
 	judge = DockJudge.new()
 	judge.name = "DoorThreeJudge"
@@ -266,6 +280,7 @@ func watch(van: CharacterBody3D) -> void:
 func reset() -> void:
 	_gate_open = 0.0
 	_gate_target = 0.0
+	_letting_out = false
 	_check_left = -1.0
 	_window_down = false
 	_place_gate()
@@ -288,6 +303,11 @@ func gate_open() -> bool:
 
 func gate_shut() -> bool:
 	return _gate_open <= 0.01
+
+
+## Whether the gate is on its way open (the sheet checked, or a van being let out).
+func gate_opening() -> bool:
+	return _gate_target > 0.0 and not gate_open()
 
 
 func checking() -> bool:
@@ -341,6 +361,21 @@ func vehicle_through() -> bool:
 
 
 ## Ethan hands the guard the run sheet through his window: she checks it, then opens the gate.
+## The gate opened from inside for a van to leave (C73: someone opens it for Ethan); it shuts once
+## the van is out past it.
+func let_out() -> void:
+	_letting_out = true
+	_gate_target = GATE_WIDE
+
+
+## The gate shut at once and no longer letting a van out (the escape begun again, C73).
+func shut_now() -> void:
+	_letting_out = false
+	_gate_target = 0.0
+	_gate_open = 0.0
+	_place_gate()
+
+
 func hand_run_sheet() -> bool:
 	if checking() or _gate_target > 0.0:
 		return false
@@ -359,7 +394,10 @@ func _physics_process(delta: float) -> void:
 			_check_left = -1.0
 			_gate_target = GATE_WIDE
 			run_sheet_checked.emit()
-	elif _gate_target > 0.0 and gate_open() and _behind_the_gate():
+	elif _letting_out and gate_open() and _out_past_the_gate():
+		_letting_out = false
+		_gate_target = 0.0
+	elif not _letting_out and _gate_target > 0.0 and gate_open() and _behind_the_gate():
 		_gate_target = 0.0
 	var moving := not is_equal_approx(_gate_open, _gate_target)
 	_gate_open = move_toward(_gate_open, _gate_target, GATE_SPEED * delta)
@@ -391,6 +429,12 @@ func _gaze() -> Vector3:
 			return driver_eye.global_position
 		return vehicle.to_global(Vector3(-0.5, 1.6, -1.0))
 	return (booth.get("screen") as Node3D).global_position
+
+
+func _out_past_the_gate() -> bool:
+	if not is_instance_valid(vehicle):
+		return true
+	return minf(vehicle.to_global(_front).z, vehicle.to_global(_rear).z) > GATE_Z + CLEAR_BEHIND
 
 
 func _behind_the_gate() -> bool:
@@ -575,9 +619,8 @@ func _gate_leaf() -> void:
 	_motor = AudioStreamPlayer3D.new()
 	_motor.name = "GateMotor"
 	_motor.stream = MOTOR
-	_motor.pitch_scale = 0.55
 	_motor.bus = "Ambience"
-	_motor.volume_db = -14.0
+	_motor.volume_db = -12.0
 	add_child(_motor)
 	_motor.global_position = (_sliding.find_child("Motor", true, false) as Node3D).global_position \
 		+ Vector3.UP * 0.25

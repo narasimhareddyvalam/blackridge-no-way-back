@@ -239,7 +239,7 @@ func _check_air() -> void:
 		_van.actual_speed * 3.6] + "window (%d of %d)" % [_fx.runoffs_thrown - thrown,
 		_fx.flicks_fired - fired])
 	await _stop()
-	await _tap("change_gear")
+	await _gear_to(-1)
 	Input.action_press("accelerate")
 	await _seconds(2.0)
 	await process_frame
@@ -369,6 +369,14 @@ func _until(condition: Callable, limit: float) -> void:
 	while not condition.call() and waited < limit:
 		await physics_frame
 		waited += 1.0 / 60.0
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _tap("change_gear")
 
 
 func _tap(action: String) -> void:

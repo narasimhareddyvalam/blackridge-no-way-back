@@ -7,6 +7,10 @@ extends Node
 ## A shot whose `to` is "player" ends on the player's own camera, read each frame, so the hand-off
 ## has no cut. While it plays the HUD is hidden and Ethan's keys held; E, Enter or Space skips it.
 ## When it ends, played through or skipped, the player's camera, the HUD and his keys come back.
+## A shot's `out` fades it to black over its last seconds, for a cutscene the game leaves in black.
+## A shot's `tick` is called with its time each frame (a replay keeping step with it); its `cctv`
+## ({label, stamp}) shows it as security footage, `stamp` called with its time for the clock. The
+## first shot's `skip_after` keeps E from skipping the cutscene before that many seconds.
 
 signal finished(skipped: bool)
 
@@ -29,6 +33,7 @@ var _player_camera: Camera3D
 var _lights: Array[Node3D] = []
 var _texts: Array[String] = []
 var _hidden_driver := false
+var _skip_after := 0.0
 
 
 func _ready() -> void:
@@ -52,6 +57,8 @@ func play(shots: Array, hud: CanvasLayer, driver: Node3D, player_camera: Camera3
 	_driver = driver
 	_player_camera = player_camera
 	_texts.clear()
+	_skip_after = float((shots[0] as Dictionary).get("skip_after", 0.0)) if not shots.is_empty() \
+		else 0.0
 	for each: Dictionary in shots:
 		for key in ["card", "caption", "full_card"]:
 			if each.has(key):
@@ -92,7 +99,11 @@ func _enter(index: int) -> void:
 	_t = 0.0
 	var each: Dictionary = _shots[index]
 	film.set_black(bool(each.get("black", false)))
+	if not each.has("cctv"):
+		film.hide_cctv()
 	film.set_grade(float(each.get("exposure", 1.0)), float(each.get("gamma", 0.92)))
+	if each.has("cctv"):
+		film.show_cctv(String((each["cctv"] as Dictionary).get("label", "")))
 	if each.has("card"):
 		var card: Array = each["card"]
 		film.show_card(card[0], card[1])
@@ -128,9 +139,15 @@ func _process(delta: float) -> void:
 	if not playing:
 		return
 	_t += delta
-	film.show_skip(_elapsed() >= SKIP_AFTER)
+	film.show_skip(_elapsed() >= maxf(SKIP_AFTER, _skip_after))
 	var each: Dictionary = _shots[shot]
 	var seconds := float(each["seconds"])
+	if each.has("tick"):
+		(each["tick"] as Callable).call(_t)
+	if each.has("cctv"):
+		var stamp: Variant = (each["cctv"] as Dictionary).get("stamp")
+		if stamp is Callable:
+			film.set_stamp(String((stamp as Callable).call(_t)))
 	if each.has("card") and _t >= seconds - FilmLook.CARD_FADE - 0.4:
 		film.hide_card()
 	var hold := float(each.get("hold", 0.0))
@@ -149,14 +166,18 @@ func _process(delta: float) -> void:
 
 ## How black the frame is at this moment of the shot: up from black at its start (none for the
 ## first, which is black anyway) and down to black at its end (none for the last, which hands to
-## play); a shot held black under its title stays black until `hold` and then fades up.
+## play, unless its `out` fades it to black over that many last seconds); a shot held black under
+## its title stays black until `hold` and then fades up.
 func _dip_at(each: Dictionary, seconds: float, hold: float) -> float:
 	var amount := 0.0
 	if hold > 0.0:
 		amount = 1.0 - smoothstep(hold, hold + DIP * 2.0, _t)
 	elif shot > 0:
 		amount = 1.0 - smoothstep(0.0, DIP, _t)
-	if shot + 1 < _shots.size() and not bool(each.get("black", false)):
+	var out := float(each.get("out", 0.0))
+	if out > 0.0:
+		amount = maxf(amount, smoothstep(seconds - out, seconds, _t))
+	elif shot + 1 < _shots.size() and not bool(each.get("black", false)):
 		amount = maxf(amount, smoothstep(seconds - DIP, seconds, _t))
 	return amount
 
@@ -203,7 +224,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
-		_finish(true)
+		if _elapsed() >= _skip_after:
+			_finish(true)
 
 
 ## Skips the cutscene to its end.
@@ -212,7 +234,19 @@ func skip() -> void:
 		_finish(true)
 
 
+## Ends a playing cutscene at once, as a reset does (the title, a new game): play's camera, the
+## HUD and his keys come back, and `finished` is not emitted, so nothing waiting on it acts.
+func stop() -> void:
+	if playing:
+		_restore()
+
+
 func _finish(skipped: bool) -> void:
+	_restore()
+	finished.emit(skipped)
+
+
+func _restore() -> void:
 	playing = false
 	set_process(false)
 	_clear_lights()
@@ -226,7 +260,6 @@ func _finish(skipped: bool) -> void:
 		_hud.call("set_cinematic", false)
 	if is_instance_valid(_driver):
 		_driver.set("held", false)
-	finished.emit(skipped)
 
 
 func _clear_lights() -> void:

@@ -14,5 +14,5 @@ An earlier supplied ChatGPT conversation screenshot records the author's request
 "i feel its too realistic all images, remember its for a game." It does not
 provide an individual rejection reason for each file; none is invented here.
 
-The chronological decisions remain in [fractional.md](../../../../fractional.md).
+The chronological decisions remain in [DEVELOPMENT_LOG.md](../../../../docs/DEVELOPMENT_LOG.md).
 Codex inspected filenames and counts here, not every rejected image's content.

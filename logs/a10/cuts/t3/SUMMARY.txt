@@ -1,0 +1,13 @@
+test_cleanup.gd                    60   exit 0   CLEANUP RESULT: 4/4 passed; 0 failed | bad lines 0, ERROR: lines 7
+test_bay_two_end.gd                60   exit 0   BAY TWO END RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_opening.gd                    60   exit 0   OPENING RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_cargo_opening.gd              60   exit 0   CARGO OPENING RESULT: 7/7 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_poster_end.gd                 60   exit 0   POSTER END RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 2
+test_hit_cut.gd                    60   exit 0   HIT CUT RESULT: 3/3 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_riding.gd                     60   exit 0   RIDING RESULT: 5/5 passed; 0 failed | bad lines 0, ERROR: lines 1
+test_maya_call.gd                  60   exit 0   CALL RESULT: 14/14 passed; 0 failed | bad lines 0, ERROR: lines 2
+first_drive_regression.gd          60   exit 0   REGRESSION RESULT: 64/64 passed; 0 failed | bad lines 0, ERROR: lines 1
+first_drive_integration.gd         60   exit 0   BEHAVIOR RESULT: 0 failures | bad lines 0, ERROR: lines 2
+test_save_rules.gd                 60   exit 0   SAVE RULES RESULT: 29/29 passed; 0 failed | bad lines 0, ERROR: lines 2
+check_first_drive_art.py exit 0 ART RESULT: 0 failures
+DONE

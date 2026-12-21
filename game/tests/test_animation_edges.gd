@@ -99,10 +99,13 @@ func _trial(boundary: int, offset: int, interrupt: String) -> void:
 			if interrupt == "E":
 				_post("interact", false)
 			var ended_in_window := false
+			var on_foot := _driver.global_position
 			for tick in range(18):
 				await physics_frame
 				ended_in_window = ended_in_window or bool(_van.get("occupied"))
-			var moved := _driver.global_position.distance_to(before)
+				if not bool(_van.get("occupied")):
+					on_foot = _driver.global_position
+			var moved := on_foot.distance_to(before)
 			var nearer := _driver.global_position.distance_to(spot) <= before.distance_to(spot) \
 				+ 0.01
 			var later := _frame()
@@ -121,9 +124,9 @@ func _trial(boundary: int, offset: int, interrupt: String) -> void:
 				detail = ("ignored: moved %.3f m, the clip ran on (%s at frame %.1f, seated in the "
 					+ "window %s), seated %s") % [moved, clip_then, later, ended_in_window, seated]
 			elif interrupt == "W":
-				ok = bool(_van.get("occupied")) and not _driver.visible
-				detail = "boarding over when handled: the van takes W (occupied %s, hidden %s)" % [
-					_van.get("occupied"), not _driver.visible]
+				ok = bool(_van.get("occupied")) and bool(_driver.get("riding"))
+				detail = "boarding over when handled: the van takes W (occupied %s, seated %s)" % [
+					_van.get("occupied"), _driver.get("riding")]
 			else:
 				var out := not bool(_van.get("occupied")) or clip_then == "ExitVan"
 				ok = out or (bool(_van.get("occupied")) and clip_then != "EnterVan")

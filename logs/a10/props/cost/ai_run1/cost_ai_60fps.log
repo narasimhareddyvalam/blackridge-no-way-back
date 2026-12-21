@@ -1,0 +1,20 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+debug view shown: false; men: 3; Ethan at the apron's middle (960.0, 0.0, -154.0)
+Headless CPU price of the guards: wall time between frames, 300 measured after 60 to warm up, at a fixed 60 fps, the debug view off
+case                     mean ms    p95 ms    max ms   the men's states at the end
+empty scene               0.0021    0.0030    0.0040   {  }
+3 men, frozen             0.9973    1.2630    1.9930   { "patrol": 3 }
+3 men, thinking           1.0455    1.2980    1.3780   { "patrol": 3 }
+24 men, frozen            0.9869    1.2380    1.2800   { "patrol": 24 }
+24 men, thinking          1.5646    1.8350    2.1570   { "patrol": 14, "attack": 10 }
+PER MAN, 3 men: 0.0161 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0241 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0074, 0.0073, 0.0072 ms; mean 0.0073 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+COST RESULT: 5 cases measured
+WARNING: 25 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

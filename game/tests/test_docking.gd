@@ -69,15 +69,16 @@ func _run() -> void:
 	await process_frame
 	await _key(KEY_ENTER)
 	await _seconds(1.0)
+	_app.call("set_view", "first")
 	_bay = _app.get_node("IndustrialLoop").get("transfer_shed").get("bay_nine")
 	await _place(START_GAP, 0.0)
-	await _key(KEY_Q)
+	await _gear_to(-1)
 	await _seconds(0.5)
 	_check_stop_line()
 	var straight := await _back_to_line(0.0)
 	await _pull_forward()
 	await _place(START_GAP, TURNED)
-	await _key(KEY_Q)
+	await _gear_to(-1)
 	await _seconds(0.3)
 	var turned := await _back_to_line(0.0)
 	var by_line: float = VanBay.DOCKED_WITHIN - BRAKED
@@ -89,7 +90,7 @@ func _run() -> void:
 		turned["angle"]])
 	await _pull_forward()
 	await _place(START_GAP, 0.0)
-	await _key(KEY_Q)
+	await _gear_to(-1)
 	await _seconds(0.3)
 	var short := await _back_to_line(SHORT)
 	var said := _objective()
@@ -181,7 +182,7 @@ func _back_to_line(short: float) -> Dictionary:
 
 
 func _pull_forward() -> void:
-	await _key(KEY_Q)
+	await _gear_to(1)
 	_press("accelerate", true)
 	await _seconds(2.0)
 	_press("accelerate", false)
@@ -275,6 +276,14 @@ func _press(action: String, on: bool) -> void:
 		Input.action_press(action)
 	else:
 		Input.action_release(action)
+
+
+## Moves the lever by Q, a notch a press, until it is in `gear` (1 drive, 0 neutral, -1 reverse).
+func _gear_to(gear: int) -> void:
+	for press in range(3):
+		if int(_van.get("gear")) == gear:
+			return
+		await _key(KEY_Q)
 
 
 func _key(code: Key) -> void:

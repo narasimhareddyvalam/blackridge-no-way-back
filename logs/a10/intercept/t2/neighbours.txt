@@ -1,0 +1,5 @@
+art exit 0
+test_harbour_flats.gd exit 0
+test_port_line.gd exit 0
+test_flats_seam.gd exit 0
+test_collision.gd exit 0

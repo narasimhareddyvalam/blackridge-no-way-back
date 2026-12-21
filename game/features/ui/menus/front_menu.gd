@@ -21,6 +21,8 @@ const SHADE := Color(0.012, 0.02, 0.027)
 const LEFT := 96.0
 const BAR := 0.1
 const ITEM_WIDTH := 440.0
+## The BACK button's foot above the screen's bottom edge (over the key hints' bar).
+const BACK_FOOT := 92.0
 const VOLUME_STEP := 5.0
 const STUDIO := "NRVALAM WORKS"
 const ROCKETBOX_LICENSE := ("Permission is hereby granted, free of charge, to any person "
@@ -37,12 +39,15 @@ const ROCKETBOX_LICENSE := ("Permission is hereby granted, free of charge, to an
 	+ "ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN "
 	+ "THE SOFTWARE.")
 const CONTROLS := [["W / S", "Accelerate / brake"], ["A / D", "Steer"],
-	["W A S D", "Walk, on foot"], ["SHIFT", "Run"], ["Q", "Forward / reverse (stop first)"],
+	["W A S D", "Walk, on foot"], ["SHIFT", "Run"], ["Q", "Gear lever: D, N, R (stop for R)"],
 	["SPACE", "Handbrake"], ["Z / C", "Left / right indicator"], ["X", "Hazard lights"],
 	["L", "Headlights: low / high / off"], ["V", "Wipers: low / high / off"],
 	["I", "Cabin light"], ["J / K", "Driver / passenger window"], ["H", "Horn"],
-	["MOUSE", "Look around"], ["F", "Center view"], ["E", "Get in / out (stop first)"],
-	["T", "Answer a call"], ["R", "Recover to the last checkpoint"], ["ESC", "Pause"]]
+	["MOUSE", "Look around"], ["F", "Center view"], ["B", "Behind the van / driver's seat"],
+	["E", "Get in / out (stop first)"], ["C", "Crouch, on foot"],
+	["RIGHT MOUSE", "Aim, with the M16"], ["LEFT MOUSE", "Fire, while aiming"],
+	["R", "Reload, with the M16"], ["T", "Answer a call"],
+	["R", "Recover to the last checkpoint"], ["ESC", "Pause"]]
 const HINTS := {
 	"title": [[["↑", "↓"], "Select"], [["Enter"], "Confirm"]],
 	"pause": [[["↑", "↓"], "Select"], [["Enter"], "Confirm"], [["Esc"], "Resume"]],
@@ -51,8 +56,20 @@ const HINTS := {
 	"confirm": [[["←", "→"], "Select"], [["Enter"], "Confirm"], [["Esc"], "Cancel"]],
 }
 
+## The menus' sounds (C85, `game/features/audio/ui/`): a tick as the focus moves (not when a screen
+## opens and takes the focus itself), a chime as a button is pressed, a softer click going back, a
+## low whoosh as the pause menu opens. On the Master bus; the menus run while the game is paused.
+const UI_SOUNDS := {
+	"menu_move": [preload("res://features/audio/ui/menu_move.wav"), -16.0],
+	"menu_select": [preload("res://features/audio/ui/menu_select.wav"), -11.0],
+	"menu_back": [preload("res://features/audio/ui/menu_back.wav"), -13.0],
+	"pause_open": [preload("res://features/audio/ui/pause_open.wav"), -10.0]}
 var _screen: String = ""
 var _origin: String = "title"
+## How many times each menu sound has played, by name (the tests read it).
+var played := {}
+var _menu_sound: AudioStreamPlayer
+var _opened_frame := -10
 var _screens: Dictionary = {}
 var _return_focus: Control
 var _confirmed := Callable()
@@ -146,6 +163,7 @@ func show_pause(mission: String, objective: String, detail: String, next: String
 	_last.text = last
 	_last_saved = last
 	_origin = "pause"
+	_sound("pause_open")
 	_open("pause", _resume)
 
 
@@ -167,9 +185,11 @@ func back() -> bool:
 	match _screen:
 		"settings":
 			settings_left.emit()
+			_sound("menu_back")
 			_open(_origin, _return_focus)
 			return true
 		"credits", "confirm":
+			_sound("menu_back")
 			_open(_origin, _return_focus)
 			return true
 		"title":
@@ -223,8 +243,29 @@ func _open(name: String, focus: Control) -> void:
 	_blur.visible = name != "title"
 	visible = true
 	_hints(HINTS[name])
+	_opened_frame = Engine.get_process_frames()
 	if focus != null and focus.is_visible_in_tree():
 		focus.grab_focus.call_deferred()
+
+
+## Plays the menu sound `name`.
+func _sound(name: String) -> void:
+	if _menu_sound == null:
+		_menu_sound = AudioStreamPlayer.new()
+		_menu_sound.name = "MenuSound"
+		_menu_sound.max_polyphony = 2
+		add_child(_menu_sound)
+	var entry: Array = UI_SOUNDS[name]
+	_menu_sound.stream = entry[0]
+	_menu_sound.volume_db = entry[1]
+	_menu_sound.play()
+	played[name] = int(played.get(name, 0)) + 1
+
+
+## The focus moved to a button: a tick, unless a screen has just opened and taken the focus.
+func _moved() -> void:
+	if Engine.get_process_frames() - _opened_frame > 2:
+		_sound("menu_move")
 
 
 func _open_settings(from: Control) -> void:
@@ -299,7 +340,12 @@ func _nudge(event: InputEvent, slider: HSlider) -> void:
 
 func _scroll_credits(event: InputEvent) -> void:
 	var step := 0.0
-	if event.is_action_pressed("ui_down", true):
+	var wheel := event as InputEventMouseButton
+	if wheel != null and wheel.pressed and wheel.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+		step = 40.0
+	elif wheel != null and wheel.pressed and wheel.button_index == MOUSE_BUTTON_WHEEL_UP:
+		step = -40.0
+	elif event.is_action_pressed("ui_down", true):
 		step = 40.0
 	elif event.is_action_pressed("ui_up", true):
 		step = -40.0
@@ -406,6 +452,7 @@ func _build_pause() -> void:
 func _build_settings() -> void:
 	var screen := _screen_node("Settings")
 	screen.add_child(_heading("SettingsTitle", "SETTINGS"))
+	_add_back(screen)
 	var tabs := HBoxContainer.new()
 	tabs.name = "Tabs"
 	tabs.position = Vector2(LEFT, 206.0)
@@ -457,7 +504,7 @@ func _build_credits() -> void:
 	_credits = RichTextLabel.new()
 	_credits.name = "CreditsText"
 	_credits.position = Vector2(LEFT, 206.0)
-	_credits.size = Vector2(760.0, 490.0)
+	_credits.size = Vector2(760.0, 440.0)
 	_credits.bbcode_enabled = true
 	_credits.scroll_active = true
 	_credits.focus_mode = Control.FOCUS_ALL
@@ -484,6 +531,7 @@ func _build_credits() -> void:
 	for state in ["grabber", "grabber_highlight", "grabber_pressed"]:
 		bar.add_theme_stylebox_override(state, grip)
 	screen.add_child(_credits)
+	_add_back(screen)
 
 
 func _build_confirm() -> void:
@@ -561,14 +609,38 @@ func _credits_text() -> String:
 		+ "2015-Unmarked\" by David_Holiday, licensed CC BY 4.0: the black SUVs, repainted. "
 		+ "\"Pilatus PC 12/47\" by helijah, licensed CC BY 4.0: the plane at the airfield, "
 		+ "repainted. Blackridge is not affiliated with Chevrolet, Liebherr or Pilatus.")
+	_section(lines, "THE AIRFIELD'S OLD CORNER AND THE RIG", "\"Oil Rig - Low Poly\" by Benkos: "
+		+ "the rig moored in the harbour. \"Piaggio P-166 Portofino wrecked Airplane\" by "
+		+ "robertmasiboda: the old plane's wreck in the hangar. \"Rusted Tank storage\" and "
+		+ "\"Chemical tank\" by ixMkc1, \"Propane Tank\" by commonspence, \"Trailer\" by "
+		+ "SAWlauncher, \"PSX Low-Poly Rusty Car Trailer\" by vitaliikohut.2, \"Worn Shed PBR "
+		+ "Game-Ready\" by donnichols, \"Old rusted hangar pipes\" by ittoKubashi7 and \"Gas "
+		+ "Bottles Set\" by step: the airfield's derelict corner, its fuel farm, trailers, shed, "
+		+ "pipes and gas bottles. All licensed CC BY 4.0, each sized and reduced for the game. The "
+		+ "drums and the burn barrel are Poly Haven's, by Jorge Camacho, Serhii Khromov and MP, "
+		+ "released CC0.")
 	_section(lines, "THE MEN AT THE HARBOUR", "\"guard\" by bumstrum, licensed CC BY 4.0: the men "
 		+ "waiting at berth 2 and at the airfield, and their pistols, given the walk, run, idle "
 		+ "and fall of Ethan's own Mixamo clips.")
-	_section(lines, "THE FAMILY HOME", "\"Suburban House V2\" by strielecki, licensed CC BY 4.0: "
-		+ "the house six months later.")
+	_section(lines, "THE FAMILY HOME", "The house six months later and its neighbours were built "
+		+ "for this game: their siding, windows, shutters, porch, doors and roofs made in Blender by "
+		+ "a script, their paint, shingles and windows drawn by the game's own shaders. \"Home US "
+		+ "Mailbox\" by glowbox3d, \"wheelie bin game asset\" by sameegh779 and \"Kid's Scooter\" by "
+		+ "pamruta, licensed CC BY 4.0: its mailbox, its bins and Lily's scooter, each reduced for "
+		+ "the game. The street's poles, hydrant, plants and garden things, the afternoon sky and "
+		+ "the worn concrete are from Poly Haven, released CC0 by its artists.")
+	_section(lines, "THE DEER ON THE HILL ROAD", "\"Realistic Animated Doe 3D Model\" by "
+		+ "WildMesh 3D (Sketchfab: WildMesh_3D), licensed CC BY 4.0: the doe that steps into the "
+		+ "van's lights, scaled to a white-tailed doe's height, with twelve of her own clips.")
 	_section(lines, "MAYA, LILY AND ADRIAN", "Maya is Female_Adult_07, Lily is Female_Child_01 "
-		+ "and Adrian is Business_Male_03, from the Microsoft Rocketbox avatar library, with its "
-		+ "idles, its talk and its walk, released under the MIT license above.")
+		+ "and Adrian is Business_Male_03, from the Microsoft Rocketbox avatar library, released "
+		+ "under the MIT license above: Maya and Adrian with its idles, its talk and its walk, "
+		+ "Lily rigged with Adobe Mixamo's auto-rigger and moving with Mixamo animations.")
+	_section(lines, "THE PEOPLE AT WORK", "The man fuelling at the gas station is Male_Adult_04, "
+		+ "the depot's mechanic is Construction_Male_05 and its loading driver Delivery_Male_01, "
+		+ "the wharf's night watchman is Male_Adult_05 and the charter pilot Pilot_Male_01, from "
+		+ "the Microsoft Rocketbox avatar library, with its idles and its work, released under "
+		+ "the MIT license above.")
 	_section(lines, "THE CONTAINER YARD", "\"CONTAINER LOADER\" by jinjinjin (Sketchfab: "
 		+ "thejinjinjin), licensed CC BY 4.0: the yard's top-loader, its spreader drawn in. The "
 		+ "boxes' markings are set in Barlow Condensed by The Barlow Project Authors, released "
@@ -595,7 +667,11 @@ func _credits_text() -> String:
 		+ "props from Poly Haven, released CC0 by its artists.")
 	_section(lines, "INTERIOR MODEL", "\"FREE // Honda E (Detailed Interior) 2021\" by Alex "
 		+ "Murias (Sketchfab: Xlay3D), licensed CC BY 4.0, used while the cab was being built.")
-	_section(lines, "SOUND", "Every sound was made in code for this game.")
+	_section(lines, "SOUND", "Sound effects generated for this game by Narasimha Reddy Valam "
+		+ "with ElevenLabs (elevenlabs.io), 97 in all, from the van, the rain, the phone and the "
+		+ "footsteps to the rifle, the fight, the menus, the traffic, the harbour, the airfield, "
+		+ "the town, the forest, the scenes and the afternoon at the end. The music and every "
+		+ "other sound were made in code for this game.")
 	_section(lines, "ENGINE", "Made with Godot Engine, godotengine.org. Godot is distributed "
 		+ "under the MIT license:")
 	lines.append(_plain_text(Engine.get_license_text()))
@@ -673,6 +749,23 @@ func _text(name: String, words: String, font: Font, size: int, colour: Color) ->
 	return label
 
 
+## A BACK button at the screen's lower left for the mouse (C83: "make sure everything is
+## clickable"), as Esc does; it takes no keyboard focus, so the arrow keys move through the screen as
+## before.
+func _add_back(screen: Control) -> void:
+	var button := _item("BackButton", "‹  BACK", "Back")
+	button.focus_mode = Control.FOCUS_NONE
+	button.custom_minimum_size = Vector2(160.0, 40.0)
+	button.anchor_top = 1.0
+	button.anchor_bottom = 1.0
+	button.offset_left = LEFT
+	button.offset_right = LEFT + 160.0
+	button.offset_top = -BACK_FOOT - 40.0
+	button.offset_bottom = -BACK_FOOT
+	button.pressed.connect(func() -> void: back())
+	screen.add_child(button)
+
+
 func _item(name: String, words: String, spoken: String) -> Button:
 	var button := Button.new()
 	button.name = name
@@ -689,6 +782,8 @@ func _item(name: String, words: String, spoken: String) -> Button:
 	for state in ["font_hover_color", "font_focus_color", "font_pressed_color",
 			"font_hover_pressed_color"]:
 		button.add_theme_color_override(state, WHITE)
+	button.focus_entered.connect(_moved)
+	button.pressed.connect(_sound.bind("menu_select"))
 	return button
 
 
@@ -717,6 +812,8 @@ func _tab(name: String, words: String, spoken: String, group: ButtonGroup) -> Bu
 	for state in ["font_hover_color", "font_focus_color", "font_pressed_color",
 			"font_hover_pressed_color"]:
 		tab.add_theme_color_override(state, WHITE)
+	tab.focus_entered.connect(_moved)
+	tab.pressed.connect(_sound.bind("menu_select"))
 	return tab
 
 

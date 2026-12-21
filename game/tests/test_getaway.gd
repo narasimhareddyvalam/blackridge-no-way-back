@@ -1,13 +1,13 @@
 extends SceneTree
-## Mission 2's step 7, the getaway and the ending (docs/PHASE_BRIEF.md's Mission 2 brief: "out of
-## the container yard, west past the depot and up the hill road. The mission ends near road sample
-## 990. Ending: a quiet beat in the cab, with no title (C04)"; #358), on Mission 2's stage 4 save
-## (his van taken back in the yard's bay): DRIVE OUT, marked at the hill road; near it PULL OVER;
-## passing it at speed does not end the mission; stopped there it ends as Mission 1 does, the cab
-## quiet, the screen fading to black with no title, and the save holds Mission 3's start (#359).
+## Mission 2's getaway and its ending, re-pinned for the rework (C72, C73; design §6.2): on Mission
+## 2's stage 4 save (out of the compound): LOSE THEM; at the viewpoint GO DARK, and with the lights
+## off, once the chase has passed and lost him (Plan C part 3), PULL OVER AT THE BUS STOP; passing
+## the crossing's shelter at speed does not end the mission;
+## stopped there with the poster read it ends as Mission 1 does, the cab quiet, the screen fading to
+## black with no title (C04), and the save holds Mission 3's start (#359).
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=4\n"
-const SAMPLE := 990
+const VIEWPOINT := Vector3(458.48, 43.6, -114.17)
 const STOP_WITHIN := 12.0
 
 var _checks: int = 0
@@ -45,48 +45,56 @@ func _run() -> void:
 	_app.call("_begin")
 	await _frames(20)
 	_van = _app.get_node("FreightVan") as CharacterBody3D
-	var points: PackedVector3Array = _app.get_node("IndustrialLoop").get("road_points")
-	var end := points[SAMPLE]
-	var target: Vector3 = _hud.get("target")
 	var white := (_van.get_node("VanPresentation").call("paint") as Color).is_equal_approx(
 		Color.WHITE)
-	_check(_objective().begins_with("DRIVE OUT") and Vector2(target.x - end.x, target.z - end.z)
-		.length() < 1.0 and bool(_van.get("occupied")) and white and bool(_van.get("sealed")),
-		("G1: his van taken back, in it, white and sealed: DRIVE OUT (%s), marked at road sample "
-		+ "990 (%.1f m off)") % [_objective(), Vector2(target.x - end.x, target.z - end.z)
-		.length()])
-	var along := (points[SAMPLE - 4] - points[SAMPLE + 4]).normalized()
-	var approach := points[SAMPLE + 30]
-	_van.call("recover", Transform3D(Basis.looking_at(along, Vector3.UP), approach
-		+ Vector3.UP * 0.1))
+	_check(_objective() == "LOSE THEM" and bool(_van.get("occupied")) and white
+		and not bool(_van.get("sealed")), ("G1: out of the compound, in his van, white, its seal "
+		+ "cut at the warehouse's door (the Plan B review's C1): LOSE THEM (%s)") % _objective())
+	_van.call("recover", _at_the_viewpoint())
+	_van.set("headlights_on", true)
 	await _frames(20)
-	_check(_objective().begins_with("PULL OVER"), "G2: near the hill road, PULL OVER (%s)"
-		% _objective())
-	var run_up := points[SAMPLE + 8]
-	var aim := Vector3(end.x - run_up.x, 0.0, end.z - run_up.z).normalized()
-	_van.call("recover", Transform3D(Basis.looking_at(aim, Vector3.UP), run_up + Vector3.UP
-		* 0.1))
+	var go_dark := _objective() == "GO DARK"
+	var presses := 0
+	while bool(_van.get("headlights_on")) and presses < 4:
+		await _press("headlights")
+		presses += 1
+		await _frames(10)
+	await _frames(30)
+	await _chase_past()
+	_check(go_dark and _objective() == "PULL OVER AT THE BUS STOP", ("G2: at the viewpoint, GO "
+		+ "DARK; the lights off, PULL OVER AT THE BUS STOP (%s)") % _objective())
+	var crossing := _app.get_node("IndustrialLoop").get("crossing") as Node3D
+	var road: RefCounted = _app.get_node("IndustrialLoop").get("road")
+	var points: PackedVector3Array = road.points
+	var shelter := (crossing.get_node("Shelter") as Node3D).global_position
+	var at_index := int(crossing.get("index")) + 5
+	var basis := Basis(Vector3.UP, road.call("heading_at", at_index - 30))
+	_van.call("recover", Transform3D(basis, points[at_index - 30] + basis.x + Vector3.UP * 0.1))
 	await _frames(10)
-	Input.action_press("accelerate")
+	var keeper: RefCounted = preload("res://tests/lane_keeper.gd").new(road, at_index - 30)
 	var passed := false
 	var ended_at_speed := false
 	var waited := 0.0
 	while waited < 25.0:
+		_van.set("speed", 9.0)
+		keeper.call("steer", _van, 1.0)
 		await physics_frame
 		waited += 1.0 / 60.0
-		var at := _van.global_position
-		if Vector2(at.x - end.x, at.z - end.z).length() < STOP_WITHIN \
+		if _van.global_position.distance_to(shelter) < STOP_WITHIN \
 				and absf(float(_van.get("speed"))) > 3.0:
 			passed = true
 		ended_at_speed = ended_at_speed or bool(_app.get("_ending"))
-		if passed and Vector2(at.x - end.x, at.z - end.z).length() > STOP_WITHIN + 3.0:
+		if passed and _van.global_position.distance_to(shelter) > STOP_WITHIN + 3.0:
 			break
-	Input.action_release("accelerate")
-	_check(passed and not ended_at_speed, ("G3: driving past it at speed does not end the "
-		+ "mission (passed %s, ended %s)") % [passed, ended_at_speed])
-	_van.call("recover", Transform3D(Basis.looking_at(along, Vector3.UP), end + Vector3.UP * 0.1
-		- along * 4.0))
+	keeper.call("release")
+	_van.set("speed", 0.0)
+	_check(passed and not ended_at_speed, ("G3: driving past the shelter at speed does not end "
+		+ "the mission (passed %s, ended %s)") % [passed, ended_at_speed])
+	basis = Basis(Vector3.UP, road.call("heading_at", at_index))
+	_van.call("recover", Transform3D(basis, points[at_index] + basis.x + Vector3.UP * 0.1))
+	Input.action_press("handbrake")
 	await _frames(30)
+	await _press("interact")
 	var ending := false
 	var cinematic := false
 	waited = 0.0
@@ -102,7 +110,7 @@ func _run() -> void:
 	var stage: int = saved.get_value("run", "stage", -1)
 	var mission: String = saved.get_value("save", "mission", "")
 	_check(ending and cinematic and quiet and mission == "last_run" and stage == 0,
-		("G4: stopped there, the mission ends as Mission 1's: the HUD gone (%s), the engine off "
+		("G4: stopped at the shelter, the poster read, the mission ends as Mission 1's: the HUD gone (%s), the engine off "
 		+ "(%s); the save holds Mission 3's start (%s, stage %d)") % [cinematic, quiet,
 		mission, stage])
 	var titled := false
@@ -115,9 +123,23 @@ func _run() -> void:
 	var cutscene := _app.get("cutscene") as Node
 	if cutscene != null:
 		said = " ".join(cutscene.call("all_texts"))
+	Input.action_release("handbrake")
 	_check(titled and not said.contains("BLACKRIDGE: NO WAY BACK"), ("G5: then black, and back "
 		+ "to the title screen, with no title card on the way (title %s)") % titled)
 	_finish()
+
+
+func _press(action: String) -> void:
+	var event := InputEventAction.new()
+	event.action = action
+	event.pressed = true
+	Input.parse_input_event(event)
+	await process_frame
+	event = InputEventAction.new()
+	event.action = action
+	event.pressed = false
+	Input.parse_input_event(event)
+	await physics_frame
 
 
 func _objective() -> String:
@@ -140,3 +162,29 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+## The chase lost at the viewpoint (spec §6.2 step 17, as test_chase.gd X5 plays it): the first SUV
+## out (it spun out at the gas station), the second coming down the road from 80 m above, past
+## the dark van on the widened bend; up to 25 s for PULL OVER AT THE BUS STOP.
+func _chase_past() -> void:
+	var chasers: Array = (_app.get("cargo") as Node).get("pursuers")
+	if chasers.size() == 2:
+		(chasers[0] as Node).set("out", true)
+		var tail := chasers[1] as Node
+		tail.set("_joining", false)
+		tail.set("_dir", -1)
+		tail.set("distance", 444.0 * 2.0)
+		tail.set("speed", 15.0)
+	var time := 0.0
+	while time < 25.0 and _objective() != "PULL OVER AT THE BUS STOP":
+		await physics_frame
+		time += 1.0 / 60.0
+
+
+## The van stopped on the viewpoint's widened bend, 4 m off the road's middle (out of a passing
+## SUV's lane), facing down the road.
+func _at_the_viewpoint() -> Transform3D:
+	var points: PackedVector3Array = (_app.get_node("IndustrialLoop").get("road") as RefCounted) \
+		.points
+	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
+	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)

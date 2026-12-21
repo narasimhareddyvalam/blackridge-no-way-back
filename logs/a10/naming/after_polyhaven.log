@@ -1,0 +1,14 @@
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Breathing_01-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Eating_01-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Stand_Idle_02-loop" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_Stand_to_Sprint" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_TurnL" is not a PascalCase verb phrase
+FAIL: game/features/characters/deer/deer.glb: clip "Trans_TurnR" is not a PascalCase verb phrase
+FAIL: game/features/characters/ethan/ethan.glb: clip "RifleStrafe2" is not a PascalCase verb phrase
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp: not lowercase snake_case
+FAIL: game/features/environments/harbour_flats/art/harbour_crane/harbour_crane_Crane_Spreader_4K_emissive.webp.import: not lowercase snake_case
+FAIL: game/features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf: not lowercase snake_case
+FAIL: game/features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf.import: not lowercase snake_case
+KEPT: game/shaders/ (Assignment 5, hand-written by the author; agents never touch it)
+KEPT: game/experiments/ (Assignment 5 trials kept as submitted)
+NAMES RESULT: 2635 files checked, 11 failures

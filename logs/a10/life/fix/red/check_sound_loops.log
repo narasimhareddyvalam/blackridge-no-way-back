@@ -1,0 +1,11 @@
+PASS: crossing_bell.wav seam step 2869, the loop's 95th-percentile step 7017
+PASS: train_rumble.wav seam step 4223, the loop's 95th-percentile step 2650
+PASS: prop_whine.wav seam step 11418, the loop's 95th-percentile step 12212
+PASS: ../life/tin_roof_rain.wav seam step 9038, the loop's 95th-percentile step 21619
+PASS: ../life/canopy_rain.wav seam step 5610, the loop's 95th-percentile step 7585
+PASS: ../life/station_radio.wav seam step 64, the loop's 95th-percentile step 597
+PASS: ../life/depot_radio.wav seam step 113, the loop's 95th-percentile step 282
+PASS: ../life/reefer_hum.wav seam step 2400, the loop's 95th-percentile step 6075
+FAIL: tin_roof_rain.wav seam level -3.0 dB against the loop's median (no lower than -1.5)
+FAIL: canopy_rain.wav seam level -2.6 dB against the loop's median (no lower than -1.5)
+SOUND LOOPS RESULT: 2 failures

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: SHOCK STATE: as the van comes to rest the shot plays: Ethan seen seated (true), his own player on shock/Shock (true), the cutscene's camera current (true)
+PASS: SHOCK STATE: his wrists stay within 0.021 m of their places at the rim (under 0.03)
+PASS: SHOCK STATE: after it he is hidden again (true), the cab's camera back (true), and DRIVE. comes 4.00 s after the stop (HOLD_SECONDS 4.0)
+SHOCK STATE RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

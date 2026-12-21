@@ -1,0 +1,8 @@
+The forest's colliders (x y z radius, every CollisionShape3D under RoadsideForest's StaticBody3Ds),
+dumped by a probe that builds the app scene, at 7df1ac8 (the shelter 10 m before the crossing)
+and at e7ea4bc (10 m past it, its plot cleared after the forest's draw), then compared as
+multisets of exact lines:
+colliders before 9494, after 9492
+only before: ['48.406 34.260 -85.439 0.082', '56.090 34.921 -85.702 0.227']
+only after: []
+the shelter's new plot (cleared_after): x 47.69 to 57.69, z -88.96 to -78.96; both gone colliders lie inside it

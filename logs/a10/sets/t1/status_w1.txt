@@ -1,0 +1,3 @@
+test_ending.gd:60:1
+test_ending_call.gd:60:0
+test_ai_pins.gd:60:0

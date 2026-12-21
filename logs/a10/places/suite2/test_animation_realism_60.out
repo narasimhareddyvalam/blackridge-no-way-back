@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Walking while drawing reaches aim and permits firing
+PASS: Releasing aim while walking finishes lowering to ready
+PASS: Shot audio originates at the visible rifle muzzle
+PASS: Muzzle light is visible at the rifle muzzle
+PASS: Walking during recoil then releasing aim returns to ready
+PASS: Reload during raising starts the reload pose immediately
+PASS: Reload completes with a full magazine and aim restored
+PASS: A wall stops Ethan's feet as well as his body
+PASS: Moving clear of the wall resumes walking
+PASS: Retry clears the previous shot's muzzle flash
+ANIMATION REALISM RESULT: 10/10 passed; 0 failed
+WARNING: 6 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

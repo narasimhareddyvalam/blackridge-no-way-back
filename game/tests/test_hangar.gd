@@ -2,10 +2,11 @@ extends SceneTree
 ## Mission 3's step 6: the guard encounter at the hangar (docs/PHASE_BRIEF.md, 2026-11-22,
 ## #359-#360; GAME_DESIGN §8: "one handgun, hitscan ... ammunition, reload, health and one guard
 ## archetype with patrol/alert/chase/attack states"; GAME_STORY's Act V: "a compact guard
-## encounter"). On Last Run's stage 3 save the van is back at the airfield's service gate, open, and
-## Maya waits there by her car; on foot, E talks to her and she hands him his gun (since C68 a rifle,
-## 30 in the magazine and a spare 30, #403; it was Adrian's pistol, 15 and 15; in the
-## magazine, one spare magazine). Right mouse aims, left mouse fires along the crosshair, R reloads.
+## encounter"). On Last Run's stage 3 save the van is back at the airfield's service gate, open;
+## Maya is not there (re-pinned for rework Plan C part 4, spec §6.4 steps 9-10: no talk at the gate
+## before the hangar, she waits there only once Lily is found); out of the van, his rifle is his own
+## since the wharf (C68: 30 in the magazine and a spare 30, #403; it was Adrian's pistol, 15 and 15).
+## Right mouse aims, left mouse fires along the crosshair, R reloads.
 ## Adrian's three men patrol the apron: a man who sees him or hears a shot chases, and in range
 ## stops and shoots; two body hits put a man down, as does one to the head, and he stays down.
 ## Ethan's health at nothing and all begins again at the service gate. Driving the van onto the
@@ -96,21 +97,22 @@ func _on_mouse(action: String, button: MouseButton) -> bool:
 	return false
 
 
-## H2 (reload at stage 3): the van at the service gate, open; Maya by her car there; MAYA.
+## H2 (reload at stage 3): the van at the service gate, open; Maya not there; GET INTO THE HANGAR.
 func _check_reload() -> void:
 	var gate: Vector3 = _field.get("service_gate")
 	await _frames(30)
 	var maya := _run_mission.get("maya") as Node3D
 	var van_near := _flat(_van.global_position, gate) < 16.0
 	var maya_near := maya != null and maya.visible and _flat(maya.global_position, gate) < 9.0
-	_check(van_near and bool(_field.call("service_open")) and maya_near and _objective() == "MAYA",
-		("H2: reloaded at stage 3, the van at the service gate (%.1f m), open (%s), Maya by her "
-		+ "car there (%s), MAYA (%s)") % [_flat(_van.global_position, gate),
-		_field.call("service_open"), maya_near, _objective()])
+	_check(van_near and bool(_field.call("service_open")) and not maya_near
+		and _objective() == "GET INTO THE HANGAR", ("H2: reloaded at stage 3, the van at the "
+		+ "service gate (%.1f m), open (%s), Maya not there (%s), %s") % [_flat(
+		_van.global_position, gate), _field.call("service_open"), not maya_near, _objective()])
 
 
-## H3: on foot by Maya, E talks to her; she hands him the rifle (C68): 30 and a spare 30; the HUD shows
-## it; GET INTO THE HANGAR.
+## H3: out of the van at the gate the rifle is already his since the wharf (spec §6.3, Maya no
+## longer gives him a gun), 30 and a spare 30, refilled at the gate; the HUD shows it; GET INTO THE
+## HANGAR, with no talk first (re-pinned for rework Plan C part 4: the gate talk goes, §6.4).
 func _check_maya(encounter: Node) -> void:
 	await _press("interact")
 	var waited := 0.0
@@ -118,23 +120,16 @@ func _check_maya(encounter: Node) -> void:
 		await physics_frame
 		waited += 1.0 / 60.0
 	await _seconds(0.5)
-	var maya := _run_mission.get("maya") as Node3D
-	_place_ethan(maya.global_position + maya.global_basis.z * 1.4, maya.global_position)
-	await _frames(20)
-	var offered := (_hud.get("_hint") as Label).text
-	await _press("interact")
 	var gun := encounter.get("handgun") as Node
-	waited = 0.0
-	while not bool(gun.get("armed")) and waited < 30.0:
-		await physics_frame
-		waited += 1.0 / 60.0
+	var already := bool(gun.get("armed"))
 	await _frames(10)
 	var ammo := _hud.call("ammo_text") as String
-	_check(offered == "E  Talk to Maya" and bool(gun.get("armed")) and int(gun.get("magazine"))
-		== ROUNDS and int(gun.get("reserve")) == ROUNDS and ammo == "%d / %d" % [ROUNDS, ROUNDS]
-		and _objective() == "GET INTO THE HANGAR", ("H3: by Maya (%s) E talks; she hands him the "
-		+ "rifle (%s), %d and %d spare, the HUD %s; %s") % [offered, gun.get("armed"),
-		gun.get("magazine"), gun.get("reserve"), ammo, _objective()])
+	var offered := String(_run_mission.call("foot_action", _driver.global_position))
+	_check(bool(_driver.get("active")) and already and int(gun.get("magazine")) == ROUNDS
+		and int(gun.get("reserve")) == ROUNDS and ammo == "%d / %d" % [ROUNDS, ROUNDS]
+		and _objective() == "GET INTO THE HANGAR" and offered == "", ("H3: out of the van the "
+		+ "rifle already his (%s), %d and %d spare, the HUD %s; %s, nothing to talk about (\"%s\")")
+		% [already, gun.get("magazine"), gun.get("reserve"), ammo, _objective(), offered])
 
 
 ## H4: aimed at a man's chest 8 m off, two shots: the first hits and he comes for him, the second

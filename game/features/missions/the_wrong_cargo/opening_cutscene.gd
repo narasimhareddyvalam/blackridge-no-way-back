@@ -32,6 +32,6 @@ static func shots(van: Node3D) -> Array:
 			"from": _look(van.to_global(Vector3(0.9, 1.9, -4.6)), glass),
 			"to": _look(van.to_global(Vector3(0.6, 1.85, -4.2)), glass)},
 		{"name": "title", "seconds": 8.0, "fov": Vector2(40.0, 40.0), "full_card": TITLE,
-			"hold": 3.6, "exposure": 1.2, "gamma": 0.8,
+			"hold": 3.6, "exposure": 1.2, "gamma": 0.8, "hide_driver": true,
 			"from": _look(high, body), "to": "player"},
 	]

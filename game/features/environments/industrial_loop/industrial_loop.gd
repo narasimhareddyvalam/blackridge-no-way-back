@@ -5,6 +5,14 @@ const ASPHALT = preload("wet_ground.gdshader")
 const RIPPLES = preload("art/wet_ground/ripple_data.png")
 const WALL = preload("industrial_wall.gdshader")
 const DepotDetail = preload("depot_detail.gd")
+## The depot's yard made livelier where Maya waits (C87).
+const DepotDressing = preload("depot_dressing.gd")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+const Worker = preload("res://features/characters/worker/worker.gd")
+const MECHANIC = preload("res://features/characters/mechanic/mechanic.glb")
+const LOADER = preload("res://features/characters/loader/loader.glb")
+const DEPOT_VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
+const DockWorker = preload("res://features/characters/dock_worker/dock_worker.gd")
 const CONCRETE_COLOR = preload("art/concrete_albedo.png")
 const CONCRETE_NORMAL = preload("art/concrete_normal.png")
 const ASPHALT_COLOR = preload("art/asphalt_albedo.png")
@@ -71,13 +79,43 @@ const MOON_LAYER := 4
 const VAN_PARKING := Vector3(568.0, -0.02, 123.5)
 const SITE_OFFICE := Vector3(552.0, -0.12, 117.5)
 const OFFICE_PLOT := Rect2(SITE_OFFICE.x - 5.0, SITE_OFFICE.z - 3.5, 10.0, 7.5)
+## The places' sounds (rework Plan E part 3; spec §9.4): rain on the site office's iron roof, as
+## loud as on the shed's; the depot's radio by its docks, as the shed's; an unseen truck backing
+## behind the depot, in bursts.
+const ROOF_RAIN_DB := -8.0
+## The office's roof rain is silent at the hill road's middle, 12.5 m off.
+const OFFICE_RAIN_REACH := 12.0
+const RADIO_DB := -16.0
+const BEEPER_DB := -14.0
+const DEPOT_RADIO := Vector3(-22.5, 1.5, 112.0)
+## The depot's key workers (rework Plan E part 4): a van backed to door 01 with the mechanic
+## crouched at its front wheel under his work lamp; the loading driver at door 02 checking his
+## paperwork. The van's body as the freight van's (an Iveco Daily, 5.99 x 2.01 x 2.6 m).
+const DEPOT_VAN_AT := Vector3(-45.0, 0.0, 109.1)
+const DEPOT_VAN_BOX := Vector3(2.01, 2.6, 5.99)
+const MECHANIC_AT := Vector3(-46.6, 0.0, 107.1)
+const WORK_LAMP := Vector3(-46.45, 0.0, 106.1)
+## The loader stands at door 02's east edge, out of the heading of a van parked in bay 2 (Mission
+## 2 starts there facing the door), his paperwork on the dock worker's clipboard. The depot's
+## van is drawn within VAN_RANGE, as the yards' parked vehicles are.
+const LOADER_AT := Vector3(-25.5, 0.0, 111.3)
+const VAN_RANGE := 90.0
+const YARD_BEEPER := Vector3(-40.0, 1.5, 128.0)
+## The storm's distant thunder now and then from two sides, heard across the whole map, and a dog
+## barking somewhere behind the town (C85).
+const THUNDER: Array = [[Vector3(-800.0, 400.0, -1200.0), "thunder_distant", Vector2(45.0, 110.0),
+	25.0, 8521], [Vector3(1700.0, 400.0, 900.0), "thunder_distant_2", Vector2(60.0, 140.0), 75.0,
+	8522]]
+const THUNDER_DB := -4.0
+const DOG_AT := Vector3(40.0, 4.0, 240.0)
+const DOG_DB := -8.0
 const SHEET_STAND := 0.7
 const OFFICE_TEXTURES := {
 	"siding": ["weathered_plank_siding", 1.57, "2k"],
 	"roof": ["corrugated_iron", 1.12, "1k"],
 	"door": ["rough_pine_door", 2.0, "1k"],
 	"deck": ["stair_planks", 1.2, "1k"],
-	"concrete": ["brushed_concrete_03", 2.0, "1k"],
+	"concrete": ["brushed_concrete", 2.0, "1k"],
 }
 const OFFICE_PAINT := {
 	"trim": Color("8e897d"), "sign": Color("0b3321"), "letters": Color("ddd6c0"),
@@ -114,8 +152,6 @@ const VIEW_CLEARINGS: Array[Rect2] = [Rect2(420, -140, 75, 55), Rect2(395, -112,
 	Rect2(368, -82, 70, 50), Rect2(340, -52, 72, 50), Rect2(312, -22, 74, 50)]
 const SKYLINE_Z := 207.0
 const SKYLINE_PLOT := Rect2(-112, 197, 556, 44)
-const GLOW_SIZE := 16.0
-const GLOW_FROM := 150.0
 const LANDSLIDE_AT := Vector2(330, 166)
 const CROSSING_AT := Vector2(64.0, -79.0)
 const CURVE_RAILS: Array[Vector2] = [Vector2(55.0, 44.0), Vector2(6.0, 68.0),
@@ -135,6 +171,7 @@ var dressing: Node3D
 var crossing: Node3D
 var playable_area := PLAYABLE_AREA
 var depot_position := Vector3(-28.0, 0.0, 91.0)
+var depot_dressing: Node3D
 var clearings: Array[Rect2] = []
 var run_sheet_at := Vector3.ZERO
 var run_sheet_spot := Vector3.ZERO
@@ -425,7 +462,7 @@ func _edge_at(line: PackedVector3Array, x: float, area: Rect2) -> Vector3:
 func _hill_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
 	material.shader = GROUND
-	for pair: Array in [["ground", "forest_leaves_04"], ["rock", "rock_wall_02"]]:
+	for pair: Array in [["ground", "forest_leaves"], ["rock", "rock_wall"]]:
 		material.set_shader_parameter(pair[0] + "_color", _texture(pair[1], "diff"))
 		material.set_shader_parameter(pair[0] + "_normal", _texture(pair[1], "nor_gl"))
 		material.set_shader_parameter(pair[0] + "_arm", _texture(pair[1], "arm"))
@@ -510,46 +547,6 @@ func _town_windows(windows: Array[Transform3D], tints: Array[Color]) -> void:
 	lights.multimesh = multimesh
 	lights.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(lights)
-	_town_glows()
-
-
-func _town_glows() -> void:
-	var gradient := Gradient.new()
-	gradient.set_color(0, Color(1.0, 0.86, 0.62, 1.0))
-	gradient.set_color(1, Color(1.0, 0.7, 0.4, 0.0))
-	var halo := GradientTexture2D.new()
-	halo.gradient = gradient
-	halo.fill = GradientTexture2D.FILL_RADIAL
-	halo.fill_from = Vector2(0.5, 0.5)
-	halo.fill_to = Vector2(0.5, 0.0)
-	var glow := StandardMaterial3D.new()
-	glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	glow.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
-	glow.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	glow.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	glow.albedo_texture = halo
-	glow.albedo_color = Color(3.0, 2.4, 1.7)
-	glow.disable_fog = true
-	var quad := QuadMesh.new()
-	quad.size = Vector2.ONE * GLOW_SIZE
-	quad.material = glow
-	var spots: Array[Transform3D] = []
-	for index in range(24):
-		var x := SKYLINE_PLOT.position.x + 12.0 + index * 22.5 + _random.randf_range(-4.0, 4.0)
-		spots.append(Transform3D(Basis.IDENTITY, Vector3(x, _random.randf_range(16.0, 24.0),
-			SKYLINE_PLOT.position.y + 12.0)))
-	var multimesh := MultiMesh.new()
-	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = quad
-	multimesh.instance_count = spots.size()
-	for index in range(spots.size()):
-		multimesh.set_instance_transform(index, spots[index])
-	var glows := MultiMeshInstance3D.new()
-	glows.name = "TownGlows"
-	glows.multimesh = multimesh
-	glows.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	glows.visibility_range_begin = GLOW_FROM
-	add_child(glows)
 
 
 func _depot() -> void:
@@ -561,6 +558,16 @@ func _depot() -> void:
 	var sign := Build.text(self, "BLACKRIDGE  /  FREIGHT DEPOT",
 		Vector3(-29, 6.8, 112.25), 60, Color("e3d5af"))
 	sign.rotation.y = PI
+	PlaceSound.place(self, "DepotRadio", "depot_radio", RADIO_DB, to_global(DEPOT_RADIO), 2.0, 30.0)
+	_depot_workers()
+	PlaceSound.place(self, "YardBeeper", "reversing_beeper", BEEPER_DB, to_global(YARD_BEEPER),
+		6.0, 45.0, Vector2(20.0, 40.0), 8.0, 4101)
+	for index in range(THUNDER.size()):
+		var storm: Array = THUNDER[index]
+		PlaceSound.place(self, "Thunder%d" % (index + 1), storm[1], THUNDER_DB, to_global(storm[0]),
+			900.0, 6000.0, storm[2], storm[3], storm[4])
+	PlaceSound.place(self, "DistantDog", "dog_bark_distant", DOG_DB, to_global(DOG_AT), 10.0,
+		250.0, Vector2(40.0, 95.0), 30.0, 8523)
 	for x in [-45, -30, -15]:
 		Build.box(self, Vector3(x, 2.4, 112.45), Vector3(9, 4.8, 0.15), _metal)
 		for y in range(1, 10):
@@ -573,6 +580,10 @@ func _depot() -> void:
 	_direction_sign(Vector2(470, 128), "BLACKRIDGE PASS  3/4 MI", "SWITCHBACKS  /  9% GRADE")
 	_direction_sign(Vector2(205, -199), "BLACKRIDGE PASS", "ELEV 1,200 FT")
 	_direction_sign(Vector2(40, 68), "FREIGHT DEPOT", "NEXT LEFT")
+	depot_dressing = DepotDressing.new()
+	depot_dressing.name = "DepotDressing"
+	add_child(depot_dressing)
+	depot_dressing.call("build")
 	for at in TOWN_LAMPS:
 		_lamp_post(at, PI / 2)
 	_bend_lamps(WEST_BEND_LAMPS[0], WEST_BEND_LAMPS[1])
@@ -673,6 +684,48 @@ func _lumber_yard() -> void:
 	_site_office()
 
 
+## The depot at night (spec §9.4: "a mechanic under a work light, another driver loading").
+func _depot_workers() -> void:
+	var van := DEPOT_VAN.instantiate() as Node3D
+	van.name = "DepotVan"
+	add_child(van)
+	van.global_transform = Transform3D(Basis.IDENTITY, to_global(DEPOT_VAN_AT))
+	for part: MeshInstance3D in van.find_children("*", "MeshInstance3D", true, false):
+		part.visibility_range_end = VAN_RANGE
+	var body := StaticBody3D.new()
+	body.name = "DepotVanBody"
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = DEPOT_VAN_BOX
+	shape.shape = box
+	shape.position = Vector3.UP * DEPOT_VAN_BOX.y / 2.0
+	body.add_child(shape)
+	van.add_child(body)
+	var mechanic := Worker.new()
+	mechanic.name = "Mechanic"
+	add_child(mechanic)
+	mechanic.setup(MECHANIC, Transform3D(Basis(Vector3.UP, PI / 2.0), to_global(MECHANIC_AT)),
+		[["CrouchIn", Vector2(25.0, 45.0)], ["CrouchOut", 0.0], ["Idle", Vector2(5.0, 9.0)]],
+		5102, true)
+	var glow := StandardMaterial3D.new()
+	glow.albedo_color = Color(0.9, 0.86, 0.7)
+	glow.emission_enabled = true
+	glow.emission = Color(1.0, 0.93, 0.8)
+	glow.emission_energy_multiplier = 3.0
+	var lamp := Build.box(self, to_global(WORK_LAMP + Vector3.UP * 0.18), Vector3(0.22, 0.16,
+		0.06), _metal)
+	lamp.name = "WorkLamp"
+	lamp.look_at(to_global(DEPOT_VAN_AT + Vector3(-1.0, 0.4, -2.0)), Vector3.UP)
+	Build.box(lamp, Vector3(0.0, 0.0, -0.031), Vector3(0.18, 0.12, 0.005), glow).name = "Lens"
+	var loader := Worker.new()
+	loader.name = "Loader"
+	add_child(loader)
+	loader.setup(LOADER, Transform3D(Basis(Vector3.UP, PI), to_global(LOADER_AT)), [["Check", 0.0],
+		["Idle", Vector2(6.0, 12.0)]], 5103, true)
+	loader.hold(load(DockWorker.CLIPBOARD) as PackedScene, DockWorker.HAND, DockWorker.HOLD,
+		"Clipboard")
+
+
 func _site_office() -> void:
 	var at := SITE_OFFICE
 	clearings.append(OFFICE_PLOT)
@@ -686,6 +739,8 @@ func _site_office() -> void:
 		var part := shell.mesh.surface_get_material(surface).resource_name
 		shell.set_surface_override_material(surface, _office_material(part))
 	_office_lights(office)
+	PlaceSound.place(self, "OfficeRoofRain", "tin_roof_rain", ROOF_RAIN_DB,
+		to_global(SITE_OFFICE + Vector3.UP * 3.1), 3.0, OFFICE_RAIN_REACH)
 	var sheet := office.get_node("RunSheet") as Node3D
 	run_sheet_at = office.transform * sheet.position
 	run_sheet_spot = office.transform * Vector3(sheet.position.x, 0.0,
@@ -785,6 +840,10 @@ func _harbour_flats() -> void:
 		container_yard, lamp_rain, _lamp_post)
 	harbour_flats.call("build_airfield", _road_asphalt, _yard_surface,
 		_wall_material(Color("8e9496")), _metal, _concrete, _lamp_post)
+	harbour_flats.call("build_port_line", _concrete, _metal)
+	harbour_flats.call("park_yard_cars", container_yard)
+	harbour_flats.call("build_intercept", _road_asphalt, _concrete, _metal, container_yard,
+		_lamp_post)
 
 
 ## Whether `at` (x, z) is somewhere the van may be: the valley and hills, or the harbour flats and
@@ -966,6 +1025,8 @@ func map_roads() -> Array[PackedVector3Array]:
 			Vector3(100.0, 0.0, 158.0), Vector3(200.0, 0.0, 146.0)]:
 		roads.append(PackedVector3Array([gate, road_points[_nearest_road(Vector2(gate.x,
 			gate.z))]]))
+	if harbour_flats != null:
+		roads.append_array(harbour_flats.call("map_roads"))
 	return roads
 
 
@@ -1088,9 +1149,11 @@ func _forest() -> void:
 	forest = RoadsideForest.new()
 	forest.name = "RoadsideForest"
 	add_child(forest)
+	var plots: Array[Rect2] = [TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
+		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT]
+	plots.append_array(crossing.cleared_after)
 	forest.build(road_points, FOREST_CLEARANCE, clearings, TERRAIN_AREA.grow(-4.0),
-		PLAYABLE_AREA, 42019, terrain, [TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
-		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT] as Array[Rect2])
+		PLAYABLE_AREA, 42019, terrain, plots)
 	forest_floor = ForestFloor.new()
 	forest_floor.name = "ForestFloor"
 	add_child(forest_floor)
@@ -1098,9 +1161,7 @@ func _forest() -> void:
 	for index in range(road_points.size()):
 		mowed.append(RoadsideGrass.MOWED if road.sections[index] == GhatRoad.Section.VALLEY
 			else 0.0)
-	forest_floor.build(road_points, clearings, 42020, terrain, mowed,
-		[TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
-		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT] as Array[Rect2])
+	forest_floor.build(road_points, clearings, 42020, terrain, mowed, plots)
 	grass = RoadsideGrass.new()
 	grass.name = "RoadsideGrass"
 	add_child(grass)

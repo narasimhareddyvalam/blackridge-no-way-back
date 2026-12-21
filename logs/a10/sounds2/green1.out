@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: 57 of 57 sounds of the batch load (missing [])
+PASS: M2: the harbour: water at the quay 3 of 3, a fender 1, the crane's hum 1, the masts' ballasts 4 of 4, a container clank 1, the fence 1, the one-shots repeating (true)
+PASS: M3: the airfield: the windsock's flutter at the sock (true), the beacon's motor at the beacon (true), the field's wind 1, the fence 1
+MORE SOUNDS RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

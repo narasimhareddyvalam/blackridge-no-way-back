@@ -6,9 +6,12 @@ extends SceneTree
 ## lights coming; a card: that night he told the police everything, the hill road included (N05's
 ## draft); SIX MONTHS LATER. Then the family home on a late afternoon in sunlight, its own world
 ## (no rain): Maya and Ethan's exchange word for word, Lily's "Uncle Ethan! You promised we'd go
-## for a drive!", the van leaving; the empty driveway held; the black sedan across the street, the
+## for a drive!", the drive they leave on (played: W held while it lasts, C80); the empty driveway
+## held; the black sedan across the street, the
 ## man photographing the house; the phone's four messages word for word; he drives away; absolute
 ## black held two beats; only then BLACKRIDGE: NO WAY BACK; then the title screen.
+## E6 (the final review): Esc during the drive brings the pause menu up over the epilogue's own
+## world, and Esc again goes back to the drive.
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"last_run\"\n\n[run]\nstage=4\n"
 const FAMILY := "This time, it's not about looking after you. It's about being a family."
@@ -59,24 +62,45 @@ func _run() -> void:
 	_finish()
 
 
-## Lily's hand taken, at Maya: the gate scene plays to its end.
+## Lily driven to the service gate (C74: no hand-holding): the gate scene plays to its end; the
+## standoff (spec §6.4, task 12): one round once Adrian's pistol is up; then the ending's call (T)
+## and the gun put down (E), which the reunion now waits for (C74).
 func _to_the_gate_scene() -> void:
 	var lily := _run_mission.get("lily") as Node3D
-	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
-	await _frames(20)
-	await _press("interact")
-	var maya := _run_mission.get("maya") as Node3D
-	_app.call("_stand_ethan", maya.global_position + Vector3(1.0, 0.0, -3.5), maya.global_position)
-	await _frames(2)
-	lily.global_position = _driver.global_position + Vector3(-0.45, 0.0, 0.3)
+	await _to_the_gate_by_van(lily)
 	var waited := 0.0
-	while String(_run_mission.get("story")) != "home" and waited < 80.0:
+	while String(_run_mission.get("story")) != "standoff" and waited < 80.0:
 		await physics_frame
 		waited += 1.0 / 60.0
+	await _win_the_standoff()
+	waited = 0.0
+	while String(_run_mission.get("story")) != "home" and waited < 30.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	await _frames(5)
+	await _press("answer_call")
+	waited = 0.0
+	while (_hud.get("_objective") as Label).text != "PUT THE GUN DOWN" and waited < 30.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	await _press("interact")
 
 
-## E1: after it, the reunion: their words, police lights coming, the statement card, SIX MONTHS
-## LATER.
+func _win_the_standoff() -> void:
+	var adrian := _run_mission.get("adrian") as Node3D
+	var waited := 0.0
+	while not (bool(adrian.get("drawn")) and float(adrian.get("_raise")) > 0.95) \
+			and waited < 15.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	_driver.call("aim_toward", adrian.global_position + Vector3.UP * 1.3)
+	await _frames(1)
+	await _press("fire")
+
+
+## E1: after it, the reunion: their words (the hill road named in his), police lights coming, no
+## card HE TOLD THEM EVERYTHING (re-pinned: the author cut it, C78; the call and his line tell it),
+## SIX MONTHS LATER.
 func _check_night() -> void:
 	var cutscene := _app.get("cutscene") as Node
 	var heard: Array[String] = []
@@ -98,13 +122,11 @@ func _check_night() -> void:
 	var texts: Array = cutscene.call("all_texts")
 	var statement := texts.any(func(text: String) -> bool: return "EVERYTHING" in text)
 	var later := texts.has("SIX MONTHS LATER")
-	var hill := texts.any(func(text: String) -> bool: return "HILL ROAD" in text)
 	var spoke := heard.any(func(line: String) -> bool: return line.begins_with("MAYA:")) \
 		and heard.any(func(line: String) -> bool: return "hill road" in line)
-	_check(played and spoke and lights and statement and hill and later, ("E1: the reunion plays "
-		+ "(%s), they speak, the hill road named (%s), police lights coming (%s), the statement "
-		+ "card (%s, the hill road %s), SIX MONTHS LATER (%s)") % [played, spoke, lights, statement,
-		hill, later])
+	_check(played and spoke and lights and not statement and later, ("E1: the reunion plays "
+		+ "(%s), they speak, the hill road named (%s), police lights coming (%s), no statement "
+		+ "card (%s), SIX MONTHS LATER (%s)") % [played, spoke, lights, not statement, later])
 
 
 ## E2-E5: the home in sunlight, its own world without rain; the story's words; the phone's four
@@ -124,9 +146,21 @@ func _check_home() -> void:
 	var title_at := -1.0
 	var title_before_black := false
 	var clock := 0.0
-	while bool(epilogue.get("playing")) and clock < 140.0:
+	var paused_checked := false
+	while is_instance_valid(epilogue) and bool(epilogue.get("playing")) and clock < 140.0:
 		await physics_frame
 		clock += 1.0 / 60.0
+		if not is_instance_valid(epilogue):
+			break
+		var driving := epilogue.get("road_drive") != null
+		if driving and not paused_checked:
+			paused_checked = true
+			await _check_pause(epilogue)
+		if driving != Input.is_action_pressed("accelerate"):
+			if driving:
+				Input.action_press("accelerate")
+			else:
+				Input.action_release("accelerate")
 		for text: String in epilogue.call("texts_now"):
 			if not shown.has(text):
 				shown.append(text)
@@ -155,6 +189,27 @@ func _check_home() -> void:
 		and titled and not AudioServer.is_bus_mute(AudioServer.get_bus_index("Ambience")),
 		("E5: absolute black at %.1f s, the title %.1f s after it and never before, then the title "
 		+ "screen (%s), the sound back") % [black_at, title_at - black_at, titled])
+
+
+func _check_pause(epilogue: Node) -> void:
+	await _frames(20)
+	await _press("pause")
+	await _frames(10)
+	var paused := paused_tree()
+	var menu := _hud.get("menu") as Control
+	var layer := (epilogue.get("_layer") as CanvasLayer).layer
+	var over := _hud.layer > layer and menu != null and menu.is_visible_in_tree() \
+		and bool(_hud.get("menu_visible"))
+	await _press("pause")
+	await _frames(10)
+	var back := not paused_tree() and epilogue.get("road_drive") != null
+	_check(paused and over and back, ("E6: Esc during the drive paused it %s with the menu over the "
+		+ "epilogue %s (the menu's layer %d, the epilogue's %d); Esc again, back to the drive %s")
+		% [paused, over, _hud.layer, layer, back])
+
+
+func paused_tree() -> bool:
+	return paused
 
 
 func _press(action: String) -> void:
@@ -186,3 +241,24 @@ func _finish() -> void:
 	if FileAccess.file_exists(_scratch):
 		DirAccess.remove_absolute(_scratch)
 	quit(1 if _failures > 0 else 0)
+
+
+## The way to the gate since the rework (C74): kneel by Lily at the office door; then, at the wheel
+## with her aboard, drive to the service gate and stop there, and the gate scene begins.
+func _to_the_gate_by_van(lily: Node3D) -> void:
+	_app.call("_stand_ethan", lily.global_position + Vector3(0.0, 0.0, -1.2), lily.global_position)
+	await _frames(20)
+	await _press("interact")
+	var van := _app.get_node("FreightVan") as CharacterBody3D
+	var waited := 0.0
+	while not van.occupied and waited < 15.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	var gate: Vector3 = (_run_mission.get("airfield") as Node).get("service_gate")
+	van.call("recover", Transform3D(Basis.IDENTITY, gate + Vector3(0.0, 0.1, -6.0)))
+	Input.action_press("handbrake")
+	waited = 0.0
+	while String(_run_mission.get("story")) != "gate_scene" and waited < 10.0:
+		await physics_frame
+		waited += 1.0 / 60.0
+	Input.action_release("handbrake")

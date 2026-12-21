@@ -1,0 +1,15 @@
+Copyright (c) 2026 Narasimha Reddy Valam. All rights reserved.
+
+This notice covers the author's own contributions to Blackridge: No Way Back: its code, scenes,
+shaders, story, design documents, and the art, sound and models made for this game. No licence to
+copy, modify, distribute or sell them is granted without the author's written permission. You may
+read the source and run the game to review it.
+
+Third-party material in this repository keeps its own licence and is not covered by this notice:
+the Godot Engine (MIT), Poly Haven assets (CC0), models from Sketchfab and other sources (each
+under the licence its page states, most CC BY 4.0), Mixamo animations, Microsoft Rocketbox
+avatars (MIT), the Barlow Condensed font (SIL Open Font License), and the sounds generated with
+ElevenLabs. Each is named, with its source and licence, in SOURCES.md and in the ATTRIBUTION.md,
+POLYHAVEN.md and OFL.txt files beside it.
+
+The teaching package in teach/ is licensed separately, under the MIT License in teach/LICENSE.

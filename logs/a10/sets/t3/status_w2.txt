@@ -1,0 +1,6 @@
+test_hangar.gd:60:0
+test_ai_stealth.gd:60:0
+test_standoff.gd:60:0
+test_rescue.gd:60:0
+test_crouch_strength.gd:60:0
+test_recover_escape.gd:60:0

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: the phone shows the memo playing (MAYA'S PHONE  ·  VOICE MEMO  ·  21 NOV 23:14  ·  1:52 |  | PLAYING), its lines in order from Adrian's (ADRIAN: Bring him to berth 2. One more run. Lily comes home after.), Maya's "No." at 4, no notice explaining it ("")
+PASS: M3: after the memo, the phone shows what she sent, the lighting log and Lily's video (true), Ethan says it (true), MEET MAYA AT THE VIEWPOINT
+PASS: M3 (skipped): skipped,  the phone shows what she sent, the lighting log and Lily's video (true), Ethan says it (true), MEET MAYA AT THE VIEWPOINT
+PASS: M2: a pause holds the memo's line ("ADRIAN: Bring him to berth 2. One more run. Lily comes home after." -> "ADRIAN: Bring him to berth 2. One more run. Lily comes home after."); after the title and Continue none plays on ("")
+MEMO RESULT: 4/4 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

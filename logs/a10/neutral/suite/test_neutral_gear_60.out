@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: G1: from D, Q gives N, then R, then N, then D, the van standing still, each notch heard once (0 N, -1 R, 0 N, 1 D; heard 4)
+PASS: G2: standing in N the accelerator moves the van 0.000 m, without it 0.000 m, in D 5.75 m; from D to N at 40.0 km/h it rolls on at 39.8 and slows to 34.4 km/h in 2 s with the accelerator held, where in D it reaches 56.2
+PASS: G3: rolling at 20 km/h Q gives N, then D (not R); stopped, Q gives N, then R
+PASS: G4: the dial reads the lever, R N D left to right under KM/H, centred, above the heart, the one in use lit and the others dark (D: dial D, read "0 km/h  D"; N: dial N, read "0 km/h  N"; R: dial R, read "0 km/h  R"; letters at [(89.29412, 154.0), (110.0, 154.0), (130.7059, 154.0)]; heart's top 175.352935791016)
+PASS: G5: the controls card names the lever's places on Q ("Gear lever: D, N, R (stop for R)")
+NEUTRAL GEAR RESULT: 5/5 passed; 0 failed
+WARNING: 93 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 26 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

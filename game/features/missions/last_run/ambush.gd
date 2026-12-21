@@ -1,61 +1,99 @@
 extends Node
-## Mission 3's step 3, part B: the ambush at berth 2 (docs/PHASE_BRIEF.md, 2026-11-21, #359-#360).
-## The van stopped in berth 2, the trap closes in a cutscene: two black SUVs waiting between the
-## stacks light up, three men in dark jackets come out with pistols, one at the driver's window
-## grabbing for the door; shots, one into the windshield; the man's phone falls into the cab as
-## Ethan floors it. Then the escape: one SUV races round to block the gate; out through it first and
-## he is away (`escaped`), there first and they have him (`caught`): all is put back at the berth
-## and the escape begins again without the cutscene. The men shoot as he goes; nothing in the game
-## is harmed by it but the glass. Words and choices are Claude Code's (#359), drafts.
+## Dead Freight's ambush at berth 2 (spec §6.3, tasks 6-11; rework Plan C part 1, task 4; built on
+## Mission 3's step 3, docs/PHASE_BRIEF.md, #359-#360). The van stopped in berth 2, the trap closes
+## in a SCENE-second cutscene: two black SUVs light up between the stacks and swing in to box the
+## van, four of Adrian's men step out, a shot cracks the windshield. Then play:
+##   cover: GET TO COVER, unarmed; staying in the van STAY_IN_VAN seconds, he is shot. From
+##     LIGHTS_OUT_AFTER every floodlight dies, FLOOD_EVERY apart, the masts' rain with them, and in
+##     the dark the men see DARK_SIGHT metres;
+##   takedown: TAKE ONE DOWN: a takedown from behind (the app's, spec §9.2) gives him the man's gun,
+##     the rifle he keeps from here on (the hangar encounter's, shared);
+##   fight: FIGHT YOUR WAY OUT; their leader has the phone;
+##   phone: the leader down, CHECK HIS PHONE (the mission shows it, `read_phone`);
+##   out: GET OUT: in the van out through the gate he is away (`escaped_now`).
+## Down in the fight (the men's encounter alone changes his health), or shot in the van, he is
+## caught (`caught`): it begins again in the van at the berth, unarmed, the lights on, without the
+## cutscene. The cutscene's beats happen at their times even if it is skipped. The men are
+## Assignment 9's armed guards with their pistols (no rifle hold for them yet). Who cut the lights
+## stays a mystery here (spec §6.3). Words and choices are Claude Code's drafts (C03).
 
 signal caught
 signal escaped_now
 
 const SUV = preload("res://features/vehicles/scripted_suv/scripted_suv.gd")
-const MAN = preload("res://features/characters/syndicate_man/syndicate_man.glb")
-const PISTOL = preload("res://features/weapons/pistol/pistol.glb")
+const Encounter = preload("hangar_encounter.gd")
 const SHOT = preload("res://features/audio/last_run/pistol_shot.wav")
 const GLASS = preload("res://features/audio/last_run/glass_hit.wav")
 const GATE := Vector3(840.0, 0.0, 200.0)
+## The gate's moment (spec §6.3 step 11): within GATE_NEAR inside it, heading within GATE_LINED_UP
+## degrees of straight out; its length, seconds.
+const GATE_NEAR := 8.0
+const GATE_LINED_UP := 30.0
+const GATE_MOMENT := 2.0
 const AT_BERTH := 3.0
 const STOPPED := 0.4
-## Where the SUVs wait between the stacks, facing the lane, and where the first rolls out to.
+## Where the SUVs wait between the stacks, and the way each swings in to stop at a front corner of
+## the berth, nose in, boxing the van: out of its gap into the lane first, clear of the blocks.
 const SUV_A := Transform3D(Basis(Vector3.UP, PI), Vector3(906.0, 0.0, 182.0))
 const SUV_B := Transform3D(Basis.IDENTITY, Vector3(906.0, 0.0, 280.0))
-const SUV_A_OUT: Array[Vector3] = [Vector3(906.0, 0.0, 206.0)]
-## The second SUV's way round to the gate, and where it stops across it.
-const BLOCK_ROUTE: Array[Vector3] = [Vector3(906.0, 0.0, 250.0), Vector3(872.0, 0.0, 213.0),
-	Vector3(848.0, 0.0, 204.0), Vector3(843.6, 0.0, 200.0)]
-const BLOCK_AT := Transform3D(Basis(Vector3.UP, PI), Vector3(843.6, 0.0, 200.0))
-const BLOCK_SPEED := 7.0
-const BLOCK_DELAY := 1.0
-const RETRY_DELAY := 3.0
-const CAUGHT_AFTER := 1.5
-## The men's posts: one by the driver's window (placed from the van), two by the SUVs.
-const MEN_AT: Array[Vector3] = [Vector3.ZERO, Vector3(913.0, 0.0, 214.0),
-	Vector3(914.0, 0.0, 252.0)]
-const WINDOW_POST := Vector3(-1.75, 0.0, -0.75)
-## The cutscene's moments, seconds from its start.
-const LIGHTS_AT := 3.0
-const MEN_STEP_AT := 5.5
-const SHOTS_AT := 8.0
-const FIRE_EVERY := 0.9
+const ROUTE_A: Array[Vector3] = [Vector3(906.0, 0.0, 197.0), Vector3(960.0, 0.0, 205.0),
+	Vector3(990.0, 0.0, 221.0)]
+const ROUTE_B: Array[Vector3] = [Vector3(906.0, 0.0, 263.0), Vector3(960.0, 0.0, 262.0),
+	Vector3(990.0, 0.0, 243.0)]
+const SWING_SPEED := 22.0
+## The men: where each steps out beside the SUVs, and the points he walks, out into the dark; the
+## first is their leader, the phone on him.
+const POSTS := [
+	[Vector3(984.0, 0.0, 223.0), [Vector3(984.0, 0.0, 223.0), Vector3(972.0, 0.0, 232.0),
+		Vector3(984.0, 0.0, 241.0)]],
+	[Vector3(997.0, 0.0, 225.0), [Vector3(997.0, 0.0, 225.0), Vector3(966.0, 0.0, 226.0),
+		Vector3(956.0, 0.0, 200.0)]],
+	[Vector3(984.0, 0.0, 241.5), [Vector3(984.0, 0.0, 241.5), Vector3(974.0, 0.0, 254.0),
+		Vector3(972.0, 0.0, 271.0)]],
+	[Vector3(997.0, 0.0, 240.0), [Vector3(997.0, 0.0, 240.0), Vector3(995.0, 0.0, 275.0),
+		Vector3(960.0, 0.0, 292.0)]],
+]
+## Behind the crane's base, out of the berth's light: where GET TO COVER points.
+const COVER_AT := Vector3(982.0, 0.0, 268.5)
+## The cutscene's moments, seconds from its start, and its length.
+const LIGHTS_AT := 0.6
+const SWING_AT := 0.8
+const MEN_AT := 3.6
+const SHOT_AT := 5.0
+const SCENE := 6.0
+## Play: the floodlights die from LIGHTS_OUT_AFTER, FLOOD_EVERY apart; how far the men see then;
+## how long he may sit in the van; how near the leader's body his phone is read.
+const LIGHTS_OUT_AFTER := 4.0
+const FLOOD_EVERY := 0.6
+const DARK_SIGHT := 10.0
+const STAY_IN_VAN := 8.0
+const PHONE_REACH := 1.6
 
 var suvs: Array[Node3D] = []
-var men: Array[Node3D] = []
-var phone_in_cab := false
-var escaped := false
-var caught_count := 0
+## The men's encounter (built in `setup`) and their leader.
+var fight: Node
+var leader: Node3D
 var phase := "waiting"
+var caught_count := 0
+var escaped := false
+var phone_read := false
 var vehicle: CharacterBody3D
+var driver: CharacterBody3D
 var berth := Vector3.ZERO
+var waterfront: Node3D
+var gun: Node3D
 ## Plays a cutscene's shots (the app's director), and says whether one is playing.
 var play_cutscene: Callable
+## Plays a moment inside play by its name (the mission's, each once since its load; rework Plan E).
+var play_moment: Callable
 var cutscene_playing: Callable
+## Whether one of the moments is playing (the app's, through the mission).
+var moment_playing: Callable
 var _clock := 0.0
 var _events := 0
-var _blocked_for := 0.0
-var _fire := 0.0
+var _floods_out := 0
+var _in_van := 0.0
+var _held := false
 var _shot_player: AudioStreamPlayer3D
 var _glass_player: AudioStreamPlayer3D
 var _flash: OmniLight3D
@@ -67,17 +105,6 @@ func _ready() -> void:
 		add_child(suv)
 		suv.place(at)
 		suvs.append(suv)
-	for index in range(MEN_AT.size()):
-		var man := MAN.instantiate() as Node3D
-		man.name = "SyndicateMan%d" % (index + 1)
-		man.set_meta("model", MAN.resource_path)
-		add_child(man)
-		man.rotation.y = PI
-		_arm(man)
-		var player := man.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
-		player.play("Idle")
-		man.visible = false
-		men.append(man)
 	_shot_player = AudioStreamPlayer3D.new()
 	_shot_player.stream = SHOT
 	_shot_player.unit_size = 30.0
@@ -94,51 +121,74 @@ func _ready() -> void:
 	add_child(_flash)
 
 
-## A pistol in the man's right hand.
-func _arm(man: Node3D) -> void:
-	var skeleton := man.find_children("*", "Skeleton3D", true, false)[0] as Skeleton3D
-	var hand := BoneAttachment3D.new()
-	hand.bone_name = "mixamorig_RightHand"
-	skeleton.add_child(hand)
-	var pistol := PISTOL.instantiate() as Node3D
-	pistol.name = "Pistol"
-	hand.add_child(pistol)
-	pistol.position = Vector3(0.0, 0.08, 0.03)
+## The van, Ethan, the waterfront and his gun (the hangar encounter's); the men built once.
+func setup(van: CharacterBody3D, ethan: CharacterBody3D, front: Node3D, shared: Node3D) -> void:
+	vehicle = van
+	driver = ethan
+	waterfront = front
+	berth = front.get("berth")
+	gun = shared
+	if fight != null:
+		return
+	fight = Encounter.new()
+	fight.name = "WharfFight"
+	add_child(fight)
+	fight.set("hears_van", false)
+	fight.call("build_at", front, ethan, van, POSTS, shared)
+	fight.connect("down_and_out", _caught)
+	leader = (fight.get("guards") as Array)[0] as Node3D
+	leader.name = "Leader"
 
 
-## All as before the van came: the SUVs dark in their places, the men out of sight.
+## All as before the van came: the SUVs dark in their places, the men out of sight, the lights on.
 func reset() -> void:
 	phase = "waiting"
 	escaped = false
-	phone_in_cab = false
+	phone_read = false
 	_clock = 0.0
 	_events = 0
-	_blocked_for = 0.0
+	_floods_out = 0
+	_in_van = 0.0
+	_hold(false)
 	suvs[0].call("place", SUV_A)
 	suvs[1].call("place", SUV_B)
 	for suv in suvs:
 		suv.call("set_lights", false)
-	for man in men:
-		man.visible = false
+	if waterfront != null:
+		waterfront.call("light_all")
+	if fight != null:
+		fight.call("reset")
+		fight.call("set_running", false)
 
 
-## Back at the berth after being caught: the trap already sprung, the escape on again.
+## Back in the van at the berth after he was caught: the trap sprung, the lights on, unarmed.
 func retry() -> void:
-	_blocked_for = 0.0
 	escaped = false
-	suvs[0].call("place", Transform3D(SUV_A.basis, SUV_A_OUT[0]))
-	suvs[1].call("place", SUV_B)
+	phone_read = false
+	_floods_out = 0
+	_in_van = 0.0
+	_hold(false)
+	waterfront.call("light_all")
+	fight.call("reset")
+	gun.set("armed", false)
+	fight.call("set_running", true)
 	for suv in suvs:
 		suv.call("set_lights", true)
-	_post_men()
-	phase = "retry"
+	_box_in()
+	phase = "cover"
 	_clock = 0.0
 
 
-func gate_blocked() -> bool:
-	return phase in ["escape", "retry"] and bool(suvs[1].call("arrived")) \
-		and Vector2(suvs[1].global_position.x - BLOCK_AT.origin.x,
-		suvs[1].global_position.z - BLOCK_AT.origin.z).length() < 0.5
+## Whether Ethan at `at` is by the downed leader, his phone to read.
+func near_leader(at: Vector3) -> bool:
+	return phase == "phone" and leader.global_position.distance_to(at) < PHONE_REACH
+
+
+## The leader's phone read (the mission showed it): GET OUT.
+func read_phone() -> void:
+	if phase == "phone":
+		phone_read = true
+		phase = "out"
 
 
 func _physics_process(delta: float) -> void:
@@ -152,90 +202,166 @@ func _physics_process(delta: float) -> void:
 				_spring()
 		"scene":
 			_clock += delta
-			_scene_events()
+			_scene_events(false)
 			if _clock > 1.0 and not bool(cutscene_playing.call()):
-				_begin_escape(BLOCK_DELAY)
-		"retry":
-			_clock += delta
-			if _clock >= RETRY_DELAY:
-				_begin_escape(0.0)
-		"escape":
-			_escape(delta)
+				_scene_events(true)
+				_begin_play()
+		"cover", "takedown", "fight", "phone", "out":
+			_play(delta)
 
 
 func _spring() -> void:
 	phase = "scene"
 	_clock = 0.0
 	_events = 0
-	_post_men()
-	for man in men:
-		man.visible = false
+	_floods_out = 0
+	_hold(false)
+	waterfront.call("light_all")
+	fight.call("reset")
+	fight.call("set_running", false)
 	play_cutscene.call(_shots())
 
 
-func _post_men() -> void:
-	for index in range(men.size()):
-		var man := men[index]
-		man.visible = true
-		var at := MEN_AT[index]
-		if index == 0:
-			at = vehicle.to_global(WINDOW_POST)
-		man.global_position = Vector3(at.x, 0.0, at.z)
-		var look := vehicle.global_position - man.global_position
-		man.rotation.y = atan2(look.x, look.z)
-
-
-func _scene_events() -> void:
-	if _events == 0 and _clock >= LIGHTS_AT:
+## The cutscene's beats at their times; `all`, when it has ended (played or skipped), every one
+## not yet happened, at once.
+func _scene_events(all: bool) -> void:
+	if _events == 0 and (all or _clock >= LIGHTS_AT):
 		_events = 1
 		for suv in suvs:
 			suv.call("set_lights", true)
-	if _events == 1 and _clock >= MEN_STEP_AT:
+	if _events == 1 and (all or _clock >= SWING_AT):
 		_events = 2
-		for man in men:
-			man.visible = true
-		suvs[0].call("drive", SUV_A_OUT, 3.0)
-	if _events == 2 and _clock >= SHOTS_AT:
+		suvs[0].call("drive", ROUTE_A, SWING_SPEED)
+		suvs[1].call("drive", ROUTE_B, SWING_SPEED)
+	if _events == 2 and (all or _clock >= MEN_AT):
 		_events = 3
-		_shoot(men[1])
+		fight.call("set_running", true)
+	if _events == 3 and (all or _clock >= SHOT_AT):
+		_events = 4
+		_shoot(leader)
 		var glass := vehicle.to_global(Vector3(0.35, 1.75, -1.75))
 		(vehicle.get_node("VanPresentation") as Node).call("crack_at", glass, 0.45)
 		_glass_player.global_position = glass
 		_glass_player.play()
-		phone_in_cab = true
 
 
-func _begin_escape(delay: float) -> void:
-	phase = "escape"
-	_clock = -delay
-	suvs[0].call("place", Transform3D(SUV_A.basis, SUV_A_OUT[0]))
+func _begin_play() -> void:
+	_box_in()
+	phase = "cover"
+	_clock = 0.0
+	_in_van = 0.0
 
 
-func _escape(delta: float) -> void:
+## "Every floodlight dies, one by one. The dark saves him." (spec §6.3): high and wide over the
+## berth from the land's side, behind his cover, its masts going dark.
+func _floods_shot() -> Dictionary:
+	var centre := Vector3.ZERO
+	var lamps: Array = waterfront.get("floods")
+	for lamp: Node3D in lamps:
+		centre += lamp.global_position
+	centre /= maxf(lamps.size(), 1)
+	var away := COVER_AT - centre
+	away.y = 0.0
+	away = away.normalized()
+	var eye := centre + away * 58.0 + Vector3.UP * 36.0
+	return {"name": "the_floodlights", "seconds": 3.0, "fov": Vector2(62.0, 56.0),
+		"exposure": 1.35, "gamma": 0.78,
+		"from": Transform3D(Basis.looking_at(centre + Vector3.DOWN * 4.0 - eye, Vector3.UP), eye),
+		"to": Transform3D(Basis.looking_at(centre + Vector3.DOWN * 5.0 - eye, Vector3.UP),
+			eye + Vector3.UP * 1.0)}
+
+
+## Each SUV where its swing ends, nose in at a front corner of the berth.
+func _box_in() -> void:
+	for index in range(suvs.size()):
+		var route: Array[Vector3] = ROUTE_A if index == 0 else ROUTE_B
+		var ahead := route[-1] - route[-2]
+		suvs[index].call("place", Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP),
+			route[-1]))
+
+
+func _play(delta: float) -> void:
 	_clock += delta
-	if _clock >= 0.0 and bool(suvs[1].call("arrived")) and not gate_blocked():
-		suvs[1].call("drive", BLOCK_ROUTE, BLOCK_SPEED)
-	if gate_blocked():
-		suvs[1].global_transform = BLOCK_AT
-	if vehicle.global_position.x < GATE.x - 2.0:
-		escaped = true
-		phase = "away"
-		escaped_now.emit()
+	var count := int(waterfront.call("flood_count"))
+	if _floods_out < count and _clock >= LIGHTS_OUT_AFTER + _floods_out * FLOOD_EVERY:
+		waterfront.call("put_out", _floods_out)
+		_floods_out += 1
+		if _floods_out == 1 and play_moment.is_valid():
+			play_moment.call("floodlights", _floods_shot())
+		if _floods_out == count:
+			for man: Node3D in fight.get("guards"):
+				man.set("sight_reach", DARK_SIGHT)
+	_hold(phase != "out" and moment_playing.is_valid() and bool(moment_playing.call()))
+	if not _held:
+		if phase != "out" and bool(vehicle.get("occupied")) and bool(fight.call("any_up")):
+			_in_van += delta
+			if _in_van >= STAY_IN_VAN:
+				_caught()
+				return
+		else:
+			_in_van = 0.0
+	match phase:
+		"cover", "takedown":
+			for man: Node3D in fight.get("guards"):
+				if bool(man.get("knocked_out")):
+					fight.call("arm")
+					phase = "fight"
+					return
+			if phase == "cover" and _floods_out >= count:
+				phase = "takedown"
+		"fight":
+			if String(leader.get("state")) == "down":
+				phase = "phone"
+		"out":
+			if play_moment.is_valid() and _out_through_gate():
+				play_moment.call("wharf_gate", _gate_shot())
+			if bool(vehicle.get("occupied")) and vehicle.global_position.x < GATE.x - 2.0:
+				phase = "away"
+				escaped = true
+				fight.call("set_running", false)
+				escaped_now.emit()
+
+
+## Whether the van is going out through the gate (spec §6.3's moment): within GATE_NEAR of it on
+## the inside, between its posts, heading out, rolling forward, and its way clear for the shot.
+func _out_through_gate() -> bool:
+	var at := vehicle.global_position
+	return (bool(vehicle.get("occupied")) and float(vehicle.get("speed")) > 1.0 and at.x > GATE.x
+		and at.x < GATE.x + GATE_NEAR
+		and absf(at.z - GATE.z) < float(waterfront.get("GATE_WIDE")) / 2.0
+		and vehicle.global_basis.z.x > cos(deg_to_rad(GATE_LINED_UP))
+		and bool(vehicle.call("clear_ahead", GATE_MOMENT)))
+
+
+## "The van smashes out through the gate" (spec §6.3 step 11): low outside the gate on its north
+## side, clear of the gatehouse, looking back in as the van bursts through.
+func _gate_shot() -> Dictionary:
+	var eye := GATE + Vector3(-7.0, 0.6, 3.5)
+	return {"name": "the_wharf_gate", "seconds": GATE_MOMENT, "fov": Vector2(46.0, 52.0),
+		"exposure": 1.3, "gamma": 0.8, "from": _look(eye, GATE + Vector3(2.0, 1.4, 0.0)),
+		"to": _look(eye, GATE + Vector3(-3.0, 1.2, 0.0))}
+
+
+## A moment inside play (spec §7.4: on foot it plays while he is still): the men hold where they
+## stand, no step and no shot, and so does his time in the van, until it ends; the floodlights die
+## on, as the shot shows. Not at GET OUT: the gate's moment finds him in the van, where no man can
+## hurt him, and the men go on.
+func _hold(on: bool) -> void:
+	if on != _held:
+		_held = on
+		fight.call("hold", on)
+
+
+func _caught() -> void:
+	if phase in ["caught", "away"]:
 		return
-	_fire -= delta
-	if _fire <= 0.0:
-		_fire = FIRE_EVERY
-		_shoot(men[1 + randi() % 2])
-	if gate_blocked():
-		_blocked_for += delta
-		if _blocked_for >= CAUGHT_AFTER:
-			caught_count += 1
-			phase = "caught"
-			caught.emit()
+	phase = "caught"
+	caught_count += 1
+	caught.emit()
 
 
 func _shoot(man: Node3D) -> void:
-	var muzzle := man.global_position + Vector3.UP * 1.35 + man.global_basis.z * 0.6
+	var muzzle := man.global_position + Vector3.UP * 1.35 - man.global_basis.z * 0.6
 	_shot_player.global_position = muzzle
 	_shot_player.play()
 	_flash.global_position = muzzle
@@ -243,34 +369,30 @@ func _shoot(man: Node3D) -> void:
 	create_tween().tween_property(_flash, "light_energy", 0.0, 0.08)
 
 
-## The trap's shots, worked out from the van in its bay: in the cab, quiet; from behind it the
-## SUVs' lights flaring between the stacks; low at the men coming out; close on the driver's window,
-## the man at it; then up to the player's own camera.
+## The trap's shots (SCENE seconds), worked out from the van in its bay: in the cab, quiet, the SUVs'
+## lights flaring between the stacks; high over the quay as they swing in to box it; low at the men
+## stepping out; then the cab again as the windshield cracks, up to the player's own camera. The
+## shots from the cab's eye hide Ethan, who sits at the wheel drawn for every camera but the
+## cockpit's (C75).
 func _shots() -> Array:
 	var eye := vehicle.to_global(Vector3(-0.45, 1.8, -0.72))
 	var ahead := vehicle.to_global(Vector3(0.0, 1.5, -20.0))
-	var gap := SUV_A.origin + Vector3(-3.0, 2.4, 44.0)
-	var stacks := SUV_A.origin + Vector3.UP * 1.0
-	var low := MEN_AT[1] + Vector3(-4.5, 0.7, 7.0)
-	var window := vehicle.to_global(Vector3(-2.6, 1.6, -2.4))
+	var high := berth + Vector3(14.0, 9.0, -16.0)
+	var low: Vector3 = POSTS[2][0] + Vector3(-5.0, 0.7, -3.0)
+	var men: Vector3 = POSTS[2][0] + Vector3.UP * 1.3
 	return [
-		{"name": "berth", "seconds": LIGHTS_AT, "fov": Vector2(48.0, 46.0), "exposure": 1.3,
-			"gamma": 0.8, "from": _look(eye, ahead), "to": _look(eye + Vector3(0.0, 0.02, 0.0),
-			ahead)},
-		{"name": "lights", "seconds": MEN_STEP_AT - LIGHTS_AT, "fov": Vector2(40.0, 34.0),
-			"exposure": 1.2, "gamma": 0.85, "from": _look(gap, stacks),
-			"to": _look(gap + Vector3(0.0, -0.5, -3.0), stacks)},
-		{"name": "men", "seconds": SHOTS_AT - MEN_STEP_AT, "fov": Vector2(30.0, 30.0),
-			"exposure": 1.3, "gamma": 0.8, "lights": [{"at": MEN_AT[1] + Vector3(2.5, 2.2, 1.5),
+		{"name": "berth", "seconds": 1.6, "fov": Vector2(48.0, 46.0), "exposure": 1.3,
+			"gamma": 0.8, "hide_driver": true, "from": _look(eye, ahead),
+			"to": _look(eye + Vector3(0.0, 0.02, 0.0), ahead)},
+		{"name": "box", "seconds": 2.0, "fov": Vector2(42.0, 38.0), "exposure": 1.2,
+			"gamma": 0.85, "from": _look(high, berth + Vector3.UP), "to": _look(high
+			+ Vector3(-2.0, -1.0, 2.0), berth + Vector3.UP)},
+		{"name": "men", "seconds": 1.4, "fov": Vector2(32.0, 30.0), "exposure": 1.3,
+			"gamma": 0.8, "lights": [{"at": men + Vector3(2.5, 1.0, -1.5),
 			"colour": Color(0.55, 0.7, 1.0), "energy": 1.5, "range": 5.0}],
-			"from": _look(low, MEN_AT[1] + Vector3.UP * 1.3),
-			"to": _look(low + Vector3(0.0, 0.2, 0.6), MEN_AT[1] + Vector3.UP * 1.4)},
-		{"name": "window", "seconds": 2.6, "fov": Vector2(34.0, 30.0), "exposure": 1.3,
-			"gamma": 0.8, "from": _look(window, vehicle.to_global(Vector3(-0.95, 1.5, -0.8))),
-			"to": _look(window + Vector3(0.0, 0.1, 0.3), vehicle.to_global(Vector3(-0.95, 1.5,
-			-0.8)))},
-		{"name": "go", "seconds": 1.6, "fov": Vector2(40.0, 40.0), "from": _look(eye, ahead),
-			"to": "player"},
+			"from": _look(low, men), "to": _look(low + Vector3(0.0, 0.2, 0.6), men)},
+		{"name": "go", "seconds": SCENE - 5.0, "fov": Vector2(44.0, 44.0), "hide_driver": true,
+			"from": _look(eye, ahead), "to": "player"},
 	]
 
 

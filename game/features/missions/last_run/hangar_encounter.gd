@@ -8,6 +8,10 @@ extends Node
 ## round that hits takes DAMAGE of Ethan's HEALTH; at nothing he is down (`down_and_out`), and the
 ## app begins it again at the service gate (`reset`). The van driven onto the airfield past the
 ## gate, they hear it (`heard_van`). Words and choices are Claude Code's (#359), drafts.
+## At the service gate, the standoff (spec §6.4, task 12; `stand_off`): his rifle held up without
+## the right mouse, left mouse firing, and no round fired while `fire_locked` (until Adrian draws).
+## Dead Freight's wharf has an encounter of its own, built from posts (`build_at`), sharing this
+## one's gun: the rifle Ethan takes there is the one he keeps (spec §6.3).
 
 signal down_and_out
 signal heard_van
@@ -28,18 +32,15 @@ var running := false
 var airfield: Node3D
 var driver: CharacterBody3D
 var vehicle: CharacterBody3D
+var standing_off := false
+var fire_locked := false
+## Whether the van driven in past the gate is heard (the airfield's; not the wharf's).
+var hears_van := true
 var _out := false
 
 
 ## Its men at their posts and the handgun, on `airfield`.
 func build(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D) -> void:
-	airfield = field
-	driver = ethan
-	vehicle = van
-	handgun = Handgun.new()
-	handgun.name = "Handgun"
-	add_child(handgun)
-	handgun.fired.connect(_shot_fired)
 	var hangar: Vector3 = field.get("hangar_at")
 	var size: Vector3 = field.get("hangar_size")
 	var apron: Rect2 = field.get("apron")
@@ -54,6 +55,23 @@ func build(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D) -> void:
 		[Vector3(east + 5.0, 0.0, front + 8.0), [Vector3(east + 5.0, 0.0, front + 6.0),
 			Vector3(east + 5.0, 0.0, hangar.z + size.z / 2.0 - 3.0)]],
 	]
+	build_at(field, ethan, van, posts)
+
+
+## Its men at `posts` (each [where he stands, the points he walks]) on `field`'s ground, and Ethan's
+## gun: `gun` if given (shared, not owned), else its own.
+func build_at(field: Node3D, ethan: CharacterBody3D, van: CharacterBody3D, posts: Array,
+		gun: Node3D = null) -> void:
+	airfield = field
+	driver = ethan
+	vehicle = van
+	if gun != null:
+		handgun = gun
+	else:
+		handgun = Handgun.new()
+		handgun.name = "Handgun"
+		add_child(handgun)
+	handgun.fired.connect(_shot_fired)
 	for index in range(posts.size()):
 		var guard := Guard.new()
 		guard.name = "AdriansMan%d" % (index + 1)
@@ -97,6 +115,15 @@ func set_running(on: bool) -> void:
 		_aim(false)
 
 
+## A moment inside play (the ambush's): the men on the field hold where they stand, no step and
+## no shot, until it ends.
+func hold(on: bool) -> void:
+	if not running:
+		return
+	for guard in guards:
+		guard.process_mode = Node.PROCESS_MODE_DISABLED if on else Node.PROCESS_MODE_INHERIT
+
+
 ## Past the office's door (stage 4): the men still on their feet gone from the airfield, the men
 ## put down left lying where they fell; the gun still his.
 func stand_down() -> void:
@@ -105,6 +132,13 @@ func stand_down() -> void:
 	for guard in guards:
 		guard.process_mode = Node.PROCESS_MODE_DISABLED
 		guard.visible = String(guard.get("state")) == "down"
+
+
+## The standoff at the service gate begun (its fire locked) or over.
+func stand_off(on: bool) -> void:
+	standing_off = on
+	fire_locked = on
+	_aim(on and armed_on_foot())
 
 
 ## Maya's pistol in his hands.
@@ -117,6 +151,8 @@ func arm() -> void:
 func reset() -> void:
 	health = HEALTH
 	_out = false
+	standing_off = false
+	fire_locked = false
 	handgun.call("refill")
 	for guard in guards:
 		guard.call("reset")
@@ -144,8 +180,13 @@ func on_them() -> bool:
 	return false
 
 
+## Whether any of its men is still on his feet.
+func any_up() -> bool:
+	return guards.any(func(guard: Node3D) -> bool: return String(guard.get("state")) != "down")
+
+
 func armed_on_foot() -> bool:
-	return running and bool(handgun.armed) and _ethan_out()
+	return (running or standing_off) and bool(handgun.armed) and _ethan_out()
 
 
 func _ethan_out() -> bool:
@@ -158,6 +199,8 @@ func _fired_at(hit: bool, _from: Vector3) -> void:
 
 
 func _shot_fired(at: Vector3) -> void:
+	if not running:
+		return
 	for guard in guards:
 		guard.call("heard", at)
 
@@ -168,9 +211,11 @@ func _aim(on: bool) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if not running:
+	if not running and not standing_off:
 		return
-	_aim(armed_on_foot() and Input.is_action_pressed("aim"))
+	_aim(armed_on_foot() and (standing_off or Input.is_action_pressed("aim")))
+	if not running or not hears_van:
+		return
 	if vehicle != null and bool(vehicle.get("occupied")) and not _out:
 		var gate: Vector3 = airfield.get("service_gate")
 		if bool(airfield.call("inside", vehicle.global_position)) \
@@ -187,8 +232,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		if bool(driver.call("can_reload")):
 			handgun.call("reload")
 		get_viewport().set_input_as_handled()
-	elif event.is_action_pressed("fire") and Input.is_action_pressed("aim"):
-		if bool(driver.call("can_fire")):
+	elif event.is_action_pressed("fire") and (standing_off or Input.is_action_pressed("aim")):
+		if not fire_locked and bool(driver.call("can_fire")):
 			_fire()
 		get_viewport().set_input_as_handled()
 

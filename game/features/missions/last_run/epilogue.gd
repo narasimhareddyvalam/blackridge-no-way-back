@@ -3,13 +3,15 @@ extends Node
 ## "Resolution" and "Final cinematic"; C04, C42): six months later, the family's modest home on the
 ## outskirts in late-afternoon sun. It is a world of its own (`world`, drawn in a SubViewport over
 ## the whole screen), so the night, its rain, its fog and its grade are left as they are: a sky, a
-## low warm sun, the house (strielecki's "Suburban House V2", CC BY 4.0), lawn, a concrete drive and
-## the street, cedars and alders, moving boxes by the door, Ethan's van in the drive.
+## low warm sun, the house (built for this game, C82), lawn, a concrete drive and the street,
+## cedars and alders, moving boxes by the door, Ethan's van in the drive.
 ##
 ## The scene, as GAME_STORY writes it: they finish unpacking; Maya tells Ethan he no longer has to
 ## look after her, and he answers in the story's words; Lily interrupts in hers; he takes the keys
-## and they leave laughing, the drive's own music under the van as it goes down the road. The
-## camera stays on the empty driveway longer than expected and the music fades; slowly the frame
+## and they leave laughing, and the player drives the van down the street and out on the open
+## road with Maya and Lily beside him (`epilogue_drive.gd`, C80), the drive's own music looping
+## under it, the letterbox gone while he drives. Back at the house the camera stays on the empty
+## driveway longer than expected and the music fades; slowly the frame
 ## finds a black sedan across the street and, through its windshield, a man photographing the
 ## house, his phone held up before his face and the glass's daylight glare over him (his face
 ## never seen); his phone's four messages, word for word; he lowers it,
@@ -18,12 +20,25 @@ extends Node
 
 signal finished
 
-const HOUSE = preload("art/house/family_house.glb")
+const PlaceSound = preload("res://features/audio/life/place_sound.gd")
+## The family home, built for this game (C82, `tools/art/build_family_house.py`), dressed in the
+## game's own shaders in its own paint (`house/house_look.gd`).
+const HOUSE = preload("art/house/built_house.glb")
+const HouseLook = preload("house/house_look.gd")
+## The family home's paint (C82): sage siding, white trim, a charcoal roof, a red front door,
+## shutters near black.
+const PAINT := {"siding": Color(0.5, 0.57, 0.5), "trim": Color(0.93, 0.92, 0.88),
+	"roof": Color(0.17, 0.17, 0.18), "door": Color(0.45, 0.1, 0.09),
+	"shutters": Color(0.1, 0.12, 0.11)}
+## The porch's steps reach the front walk this far in front of the house's front wall.
+const STEPS_OUT := 2.06
 const VAN = preload("res://features/vehicles/freight_van/art/iveco/iveco_exterior.glb")
 const SEDAN = preload("res://features/environments/industrial_loop/art/town/sedan.glb")
 const ETHAN = preload("res://features/characters/ethan/ethan.glb")
 const MAYA = preload("res://features/characters/maya/maya.glb")
 const LILY = preload("res://features/characters/lily/lily.glb")
+## Her clips' paces and rates (`lily.gd`), so in the ending she walks or jogs at the pace she moves.
+const LilyPace = preload("res://features/characters/lily/lily.gd")
 const WATCHER = preload("res://features/characters/syndicate_man/syndicate_man.glb")
 const CARTON = preload("res://features/environments/industrial_loop/art/depot/carton.glb")
 const CEDAR = preload("res://features/environments/industrial_loop/art/trees/western_red_cedar.glb")
@@ -36,11 +51,30 @@ const ENGINE = preload("res://features/audio/first_drive/engine.wav")
 const GRASS = preload("res://features/environments/industrial_loop/polyhaven/textures/"
 	+ "leafy_grass/leafy_grass_diff_1k.jpg")
 const ASPHALT = preload(
-	"res://features/environments/depot_yard/polyhaven/textures/asphalt_02/asphalt_02_diff_2k.jpg")
+	"res://features/environments/depot_yard/polyhaven/textures/asphalt/asphalt_diff_2k.jpg")
 const CONCRETE = preload("res://features/environments/depot_yard/polyhaven/textures/"
-	+ "concrete_floor_worn_001/concrete_floor_worn_001_diff_2k.jpg")
-const LETTERING = preload("res://features/ui/driving_hud/fonts/BarlowCondensed-SemiBold.ttf")
+	+ "worn_concrete_floor/worn_concrete_floor_diff_2k.jpg")
+const LETTERING = preload("res://features/ui/driving_hud/fonts/barlow_condensed_semibold.ttf")
+const SKY = preload("art/sky/lonely_road_afternoon_puresky_2k.hdr")
+## "Gravel Concrete 03" (Poly Haven, CC0), 2.1 m across: the drive, the paths, the sidewalks.
+const WORN = preload("art/home/textures/gravel_concrete_diff_1k.jpg")
+const WORN_NORMAL = preload("art/home/textures/gravel_concrete_nor_gl_1k.jpg")
+const WORN_ROUGH = preload("art/home/textures/gravel_concrete_rough_1k.jpg")
+## The sky's sun: its height, and where across its picture it is; where it is to stand (from the
+## house, toward the street and the drive's side); the light's colour, strength and the haze.
+const SKY_SUN := deg_to_rad(9.05)
+const SKY_SUN_U := 0.6
+const SUN_FROM := Vector3(-0.906, 0.0, -0.423)
+const SKY_ENERGY := 1.0
+const SUN_COLOUR := Color(1.0, 0.86, 0.7)
+const SUN_ENERGY := 3.2
+const AMBIENT := 0.8
+const EXPOSURE := 0.85
+const HAZE := 0.0016
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
+const HomeDressing = preload("home_dressing.gd")
+const EpilogueDrive = preload("epilogue_drive.gd")
+const RoadLife = preload("road/road_life.gd")
 ## The watcher's shoulders as he sits, and his arms raised to hold the phone before his face.
 const SEATED_SHOULDERS := 1.12
 const PHONE_UP := 0.22
@@ -48,12 +82,28 @@ const MUTED: Array[String] = ["Vehicle", "Ambience", "Music"]
 const TITLE := "BLACKRIDGE: NO WAY BACK"
 ## Where things stand: the house's front along z = 0 facing -z, the drive on its -x side, the
 ## street's middle at STREET_Z; the sedan across it, facing -x as cars on that side park.
-const HOUSE_AT := Vector3(-6.7, 0.38, 0.0)
+const HOUSE_AT := Vector3(0.0, 0.0, 0.5)
 const STREET_Z := -24.0
 const STREET_WIDE := 7.5
 const DRIVE_X := -9.5
 const VAN_AT := Vector3(-9.5, 0.0, -6.5)
 const PORCH := Vector3(4.6, 0.0, -1.7)
+## The street's own afternoon (C85): birds in the yard's trees, a mower and children far off, the
+## porch's chimes, the east neighbour's screen door and the west neighbour's dog now and then. On
+## the Master bus (the ending mutes the night's buses), and gone at the black, which holds in
+## silence before the title. Each: name, file, level, place, unit, reach, repeat, first, seed.
+const AFTERNOON: Array = [
+	["Birds", "birds_afternoon", -12.0, Vector3(-6.0, 5.0, 8.0), 12.0, 60.0, Vector2.ZERO, 0.0, 0],
+	["Mower", "mower_distant", -16.0, Vector3(70.0, 1.0, 30.0), 25.0, 220.0, Vector2.ZERO, 0.0,
+		0],
+	["Children", "kids_distant", -18.0, Vector3(-80.0, 1.2, -40.0), 25.0, 220.0, Vector2.ZERO,
+		0.0, 0],
+	["WindChimes", "wind_chimes", -16.0, PORCH + Vector3(0.0, 2.4, 0.0), 3.0, 25.0,
+		Vector2(9.0, 22.0), 3.0, 8541],
+	["ScreenDoor", "screen_door", -14.0, Vector3(34.0, 1.2, 0.0), 6.0, 80.0, Vector2(35.0, 80.0),
+		14.0, 8542],
+	["NeighbourDog", "dog_bark_suburb", -12.0, Vector3(-38.0, 1.0, 12.0), 8.0, 120.0,
+		Vector2(30.0, 75.0), 22.0, 8543]]
 const SEDAN_AT := Vector3(16.0, 0.0, -26.6)
 ## The watcher in the sedan's driver's seat (the car's left, the model facing its +z), from the
 ## car.
@@ -66,12 +116,19 @@ const LINES: Array = [
 ]
 const MESSAGES: Array = [[56.5, true, "Found them."], [58.6, false, "All three?"],
 	[60.6, true, "Yes."], [64.0, false, "Don't approach them. Not yet."]]
+## The drive Lily was promised (rework Plan G, task 2; C80): played from "They leave laughing",
+## the clock held while it lasts; then the empty driveway's shot.
+const DRIVE_AT := 27.0
+const BACK_AT := 35.0
 const BLACK_AT := 73.0
 const TITLE_AT := 75.2
 const END_AT := 81.5
 
 var playing := false
 var world: Node3D
+## The drive while it plays (`epilogue_drive.gd`).
+var road_drive: Node3D
+var _driven := false
 var _viewport: SubViewport
 var _layer: CanvasLayer
 var _black: ColorRect
@@ -90,7 +147,11 @@ var _sedan: Node3D
 var _screen: MeshInstance3D
 var _arms: Node3D
 var _music: AudioStreamPlayer
+## The letterbox's two bars, away while the player drives (rework spec §7.2: they "slide away when
+## control returns").
+var _bars: Array[Control] = []
 var _engine: AudioStreamPlayer
+var _afternoon: Array[AudioStreamPlayer3D] = []
 var _texts: Array[String] = []
 var _shown: Array[String] = []
 var _moves: Array = []
@@ -135,6 +196,7 @@ func _build(size: Vector2i) -> void:
 	_layer.add_child(holder)
 	_viewport = SubViewport.new()
 	_viewport.own_world_3d = true
+	_viewport.audio_listener_enable_3d = true
 	_viewport.size = size
 	_viewport.msaa_3d = Viewport.MSAA_2X
 	holder.add_child(_viewport)
@@ -143,6 +205,7 @@ func _build(size: Vector2i) -> void:
 	_viewport.add_child(world)
 	_light_the_world()
 	_lay_out()
+	_afternoon_sounds()
 	_camera = Camera3D.new()
 	_camera.fov = 40.0
 	_camera.far = 900.0
@@ -152,33 +215,65 @@ func _build(size: Vector2i) -> void:
 	_overlay()
 
 
+func _afternoon_sounds() -> void:
+	for entry: Array in AFTERNOON:
+		var sound := PlaceSound.place(world, entry[0], entry[1], entry[2], entry[3], entry[4],
+			entry[5], entry[6], entry[7], entry[8])
+		sound.bus = &"Master"
+		_afternoon.append(sound)
+
+
+## The late afternoon (C81, the author: "the lighting and the sky is not realistic"): a photographed
+## sky ("Lonely Road Afternoon (Pure Sky)", Poly Haven, CC0) lighting the world, turned so its low
+## sun (SKY_SUN: 9 degrees up, at its picture's SKY_SUN_U) stands where the house's front catches it
+## (SUN_FROM, from the street's side and the drive's); the sun itself lit at the same place, warm,
+## its shadows soft; occlusion, bounce light, a little glow, and haze toward the horizon.
 func _light_the_world() -> void:
-	var sky := ProceduralSkyMaterial.new()
-	sky.sky_top_color = Color(0.36, 0.52, 0.74)
-	sky.sky_horizon_color = Color(0.86, 0.78, 0.66)
-	sky.ground_horizon_color = Color(0.62, 0.58, 0.5)
-	sky.ground_bottom_color = Color(0.22, 0.2, 0.18)
-	sky.sun_angle_max = 20.0
+	var sky := PanoramaSkyMaterial.new()
+	sky.panorama = SKY
+	sky.energy_multiplier = SKY_ENERGY
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_SKY
 	environment.sky = Sky.new()
 	environment.sky.sky_material = sky
+	environment.sky.radiance_size = Sky.RADIANCE_SIZE_256
+	var toward := Vector3(SUN_FROM.x, 0.0, SUN_FROM.z).normalized()
+	var picture := (SKY_SUN_U - 0.5) * TAU
+	var wanted := atan2(toward.x, toward.z)
+	environment.sky_rotation = Vector3(0.0, wanted + picture, 0.0)
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	environment.ambient_light_energy = 0.9
+	environment.ambient_light_energy = AMBIENT
+	environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	environment.tonemap_mode = Environment.TONE_MAPPER_AGX
-	environment.tonemap_exposure = 1.0
+	environment.tonemap_exposure = EXPOSURE
 	environment.ssao_enabled = true
+	environment.ssao_radius = 1.2
+	environment.ssao_intensity = 1.6
+	environment.ssil_enabled = true
+	environment.ssil_intensity = 0.8
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.25
+	environment.glow_bloom = 0.04
+	environment.glow_hdr_threshold = 1.6
+	environment.fog_enabled = true
+	environment.fog_mode = Environment.FOG_MODE_EXPONENTIAL
+	environment.fog_density = HAZE
+	environment.fog_sky_affect = 0.0
+	environment.fog_aerial_perspective = 0.85
 	var setting := WorldEnvironment.new()
 	setting.environment = environment
 	world.add_child(setting)
 	var sun := DirectionalLight3D.new()
 	sun.name = "LateAfternoonSun"
-	sun.light_color = Color(1.0, 0.87, 0.7)
-	sun.light_energy = 2.2
+	sun.light_color = SUN_COLOUR
+	sun.light_energy = SUN_ENERGY
+	sun.light_angular_distance = 0.6
 	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 120.0
+	sun.shadow_blur = 1.2
+	sun.directional_shadow_max_distance = 140.0
 	world.add_child(sun)
-	sun.rotation = Vector3(deg_to_rad(-20.0), deg_to_rad(-115.0), 0.0)
+	var from := Vector3(toward.x * cos(SKY_SUN), sin(SKY_SUN), toward.z * cos(SKY_SUN))
+	sun.basis = Basis.looking_at(-from, Vector3.UP)
 
 
 func _material(texture: Texture2D, tile: float, rough: float) -> StandardMaterial3D:
@@ -187,6 +282,18 @@ func _material(texture: Texture2D, tile: float, rough: float) -> StandardMateria
 	surface.uv1_scale = Vector3(tile, tile, tile)
 	surface.uv1_triplanar = true
 	surface.roughness = rough
+	return surface
+
+
+## Weathered concrete, its grain and pits in relief, in squares of its real 2.1 m.
+func _worn_concrete() -> StandardMaterial3D:
+	var surface := StandardMaterial3D.new()
+	surface.albedo_texture = WORN
+	surface.normal_enabled = true
+	surface.normal_texture = WORN_NORMAL
+	surface.roughness_texture = WORN_ROUGH
+	surface.uv1_triplanar = true
+	surface.uv1_scale = Vector3.ONE / 2.1
 	return surface
 
 
@@ -210,19 +317,31 @@ func _lay_out() -> void:
 	_slab(Vector3(0.0, -0.05, -20.0), Vector3(300.0, 0.1, 300.0), _lawn())
 	var asphalt := _material(ASPHALT, 0.2, 0.8)
 	var concrete := _material(CONCRETE, 0.35, 0.85)
-	_slab(Vector3(0.0, 0.01, STREET_Z), Vector3(300.0, 0.06, STREET_WIDE), asphalt)
+	var worn := _worn_concrete()
+	_slab(Vector3(-45.0, 0.01, STREET_Z), Vector3(210.0, 0.06, STREET_WIDE), asphalt)
 	for side in [-1.0, 1.0]:
-		_slab(Vector3(0.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(300.0, 0.15,
-			0.2), concrete)
-	var drive_from := -1.0
+		_slab(Vector3(-45.0, 0.07, STREET_Z + side * (STREET_WIDE / 2.0 + 0.1)), Vector3(210.0,
+			0.15, 0.2), concrete)
+	var drive_from := 1.0
 	var drive_to := STREET_Z + STREET_WIDE / 2.0
 	_slab(Vector3(DRIVE_X, 0.03, (drive_from + drive_to) / 2.0), Vector3(3.8, 0.08, drive_from
-		- drive_to), concrete)
-	_slab(Vector3(PORCH.x, 0.02, (PORCH.z + drive_to) / 2.0 + 2.0), Vector3(1.2, 0.06, PORCH.z
-		- drive_to - 4.0), concrete)
+		- drive_to), worn)
+	var walk_from := HOUSE_AT.z - STEPS_OUT
+	var walk_to := drive_to + 2.95
+	_slab(Vector3(PORCH.x, 0.02, (walk_from + walk_to) / 2.0), Vector3(1.2, 0.06, walk_from
+		- walk_to), worn)
 	var house := HOUSE.instantiate() as Node3D
 	world.add_child(house)
 	house.position = HOUSE_AT
+	HouseLook.dress(house, PAINT)
+	var probe := ReflectionProbe.new()
+	probe.name = "Reflections"
+	probe.size = Vector3(110.0, 24.0, 48.0)
+	probe.position = Vector3(0.0, 8.0, -12.0)
+	probe.origin_offset = Vector3(0.0, -5.0, 6.0)
+	probe.max_distance = 160.0
+	probe.update_mode = ReflectionProbe.UPDATE_ONCE
+	world.add_child(probe)
 	for spot: Array in [[CEDAR, Vector3(-16.0, 0.0, 6.0), 0.3],
 			[CEDAR, Vector3(13.0, 0.0, 9.0), 1.7], [ALDER, Vector3(-14.5, 0.0, -10.0), 2.4], [ALDER, Vector3(11.0, 0.0, -12.0), 0.8],
 			[CEDAR, Vector3(30.0, 0.0, -40.0), 1.1], [CEDAR, Vector3(-4.0, 0.0, -42.0), 2.9],
@@ -240,8 +359,8 @@ func _lay_out() -> void:
 		var tree := _tree(forest[index % forest.size()])
 		tree.position = at
 		tree.rotation.y = index * 1.9
-	for box: Array in [[Vector3(5.6, 0.0, -2.1), 0.1], [Vector3(6.1, 0.0, -2.5), 0.5],
-			[Vector3(5.8, 0.3, -2.2), 0.3], [Vector3(3.4, 0.0, -2.3), 1.2]]:
+	for box: Array in [[Vector3(5.78, 0.45, 0.14), 0.1], [Vector3(6.12, 0.45, -0.45), 0.45],
+			[Vector3(5.8, 0.79, 0.12), 0.35], [Vector3(3.4, 0.0, -2.2), 1.2]]:
 		var carton := CARTON.instantiate() as Node3D
 		world.add_child(carton)
 		carton.position = box[0]
@@ -322,13 +441,19 @@ func _lay_out() -> void:
 	_maya = _person(MAYA)
 	_lily = _person(LILY)
 	_music = AudioStreamPlayer.new()
-	_music.stream = MUSIC
+	_music.stream = RoadLife.looped(MUSIC)
 	_music.volume_db = -10.0
 	add_child(_music)
 	_engine = AudioStreamPlayer.new()
 	_engine.stream = ENGINE
 	_engine.volume_db = -18.0
 	add_child(_engine)
+	var dressing := HomeDressing.new()
+	dressing.name = "Dressing"
+	world.add_child(dressing)
+	dressing.build({"street_z": STREET_Z, "street_wide": STREET_WIDE, "drive_x": DRIVE_X,
+		"porch": PORCH, "concrete": worn, "tree": _tree,
+		"trees": {"cedar": CEDAR, "alder": ALDER, "fir": FIR, "hemlock": HEMLOCK}})
 
 
 ## One tree: its file's first full mesh only (each holds a far stand-in, and the fir and alder
@@ -357,6 +482,24 @@ func _play(person: Node3D, clip: String) -> void:
 	var player := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
 	if player.current_animation != clip and player.has_animation(clip):
 		player.play(clip, 0.3)
+
+
+## `person` walking at `pace` (m/s); Lily walks or, faster than her walk, jogs, at the rate that
+## keeps her feet to the ground (`lily.gd`'s paces; the fresh review of 2026-12-19 found her sad walk
+## sliding 2.4 to 3.2 times here). The others walk as before.
+func _play_moving(person: Node3D, pace: float) -> void:
+	if person != _lily:
+		_play(person, "Walk")
+		return
+	var jog := pace > LilyPace.JOG_FROM
+	_play(person, "Jog" if jog else "Walk")
+	_rate(person, clampf(pace / (LilyPace.JOG_CLIP if jog else LilyPace.WALK_CLIP),
+		LilyPace.SLOWEST, LilyPace.QUICKEST))
+
+
+func _rate(person: Node3D, rate: float) -> void:
+	var player := person.find_children("*", "AnimationPlayer", true, false)[0] as AnimationPlayer
+	player.speed_scale = rate
 
 
 ## Where each of them starts: Maya on the porch, Lily on the lawn, Ethan coming from the van with
@@ -425,6 +568,7 @@ func _overlay() -> void:
 			bar.anchor_bottom = 1.0
 			bar.offset_top = -132.0
 		_layer.add_child(bar)
+		_bars.append(bar)
 	_subtitle = _label(24, Color(0.95, 0.95, 0.92))
 	_subtitle.anchor_left = 0.0
 	_subtitle.anchor_right = 1.0
@@ -482,12 +626,23 @@ func _label(size: int, colour: Color) -> Label:
 func _process(delta: float) -> void:
 	if not playing:
 		return
+	if road_drive != null:
+		if not bool(road_drive.get("done")):
+			return
+		_back_from_drive()
 	_clock += delta
 	_black.visible = _clock < 0.8 or _clock >= BLACK_AT
+	if _clock >= BLACK_AT and not _afternoon.is_empty():
+		for sound in _afternoon:
+			sound.queue_free()
+		_afternoon.clear()
 	_frame_camera()
 	_walk(delta)
 	_say()
 	_drive(delta)
+	if _clock >= DRIVE_AT and not _driven:
+		_start_drive()
+		return
 	_watch()
 	if _clock >= TITLE_AT and not _title.visible:
 		_title.visible = true
@@ -522,6 +677,7 @@ func _walk(delta: float) -> void:
 			points.remove_at(0)
 			if points.is_empty():
 				_play(person, "Idle")
+				_rate(person, 1.0)
 				var face: Vector3 = move[4]
 				var look := face - person.position
 				person.rotation.y = atan2(look.x, look.z)
@@ -529,7 +685,7 @@ func _walk(delta: float) -> void:
 		person.position += to.normalized() * minf(to.length(), float(move[3]) * delta)
 		person.rotation.y = lerp_angle(person.rotation.y, atan2(to.x, to.z), 1.0 - exp(-8.0
 			* delta))
-		_play(person, "Walk")
+		_play_moving(person, float(move[3]))
 
 
 func _say() -> void:
@@ -575,39 +731,66 @@ func _note(text: String) -> void:
 		_shown.append(text)
 
 
-## The van down the drive and away along the street, the drive's music under it; the cast in it.
+## At "They leave laughing" (27 s) the cast leave the scene for the drive and its music begins,
+## looping through the drive; back at the empty driveway it fades (39-43 s).
 func _drive(delta: float) -> void:
 	if _clock >= 27.0 and _ethan.visible:
 		for person in [_ethan, _maya, _lily]:
 			person.visible = false
 		_music.play()
-	if _clock >= 27.6 and _clock < 36.0:
-		var path: Array[Vector3] = [VAN_AT, Vector3(DRIVE_X, 0.0, STREET_Z + 1.9), Vector3(DRIVE_X
-			+ 6.0, 0.0, STREET_Z + 1.9), Vector3(80.0, 0.0, STREET_Z + 1.9)]
-		var speed := minf(2.0 + (_clock - 27.6) * 2.2, 13.0)
-		_follow(_van, path, speed * delta)
 	if _clock >= 39.0 and _clock < 43.0:
 		_music.volume_db = lerpf(-10.0, -60.0, (_clock - 39.0) / 4.0)
 	elif _clock >= 43.0 and _music.playing:
 		_music.stop()
 
 
-func _follow(car: Node3D, path: Array[Vector3], step: float) -> void:
-	var best := 1
-	for index in range(1, path.size()):
-		var a := path[index - 1]
-		var b := path[index]
-		var along := (car.position - a).dot((b - a).normalized())
-		if along < a.distance_to(b) - 0.2:
-			best = index
-			break
-	var target := path[best]
-	var to := Vector3(target.x - car.position.x, 0.0, target.z - car.position.z)
-	if to.length() < 0.01:
-		return
-	car.position += to.normalized() * minf(step, to.length())
-	var yaw := atan2(-to.x, -to.z)
-	car.rotation.y = lerp_angle(car.rotation.y, yaw, 0.12)
+## The drive begins: the house's van gone from the drive, the van on the street with the three of
+## them in it, the player at the wheel.
+func _start_drive() -> void:
+	_driven = true
+	_van.visible = false
+	_subtitle.text = ""
+	road_drive = EpilogueDrive.new()
+	road_drive.name = "TheDrive"
+	world.add_child(road_drive)
+	road_drive.call("begin", Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(DRIVE_X + 6.0, 0.0,
+		STREET_Z + 1.9)), STREET_Z, _layer, [CEDAR, FIR, HEMLOCK, ALDER, CEDAR], _parked())
+	for bar in _bars:
+		bar.visible = false
+
+
+## The cars parked beside the street (x, z): the watcher's sedan and the neighbours' cars at the
+## kerbs, from their meshes.
+func _parked() -> Array[Rect2]:
+	var cars: Array[Node3D] = [_sedan]
+	var dressing := world.get_node_or_null("Dressing")
+	if dressing != null:
+		for child: Node in dressing.get_children():
+			if String(child.name).begins_with("Car") \
+					and absf((child as Node3D).global_position.z - STREET_Z) < 6.0:
+				cars.append(child as Node3D)
+	var rects: Array[Rect2] = []
+	for car in cars:
+		var first := true
+		var rect := Rect2()
+		for mesh: MeshInstance3D in car.find_children("*", "MeshInstance3D", true, false):
+			var box := mesh.global_transform * mesh.get_aabb()
+			var flat := Rect2(box.position.x, box.position.z, box.size.x, box.size.z)
+			rect = flat if first else rect.merge(flat)
+			first = false
+		if not first:
+			rects.append(rect)
+	return rects
+
+
+## Back at the house after the drive, at the empty driveway's shot.
+func _back_from_drive() -> void:
+	road_drive.queue_free()
+	road_drive = null
+	_camera.make_current()
+	_clock = BACK_AT
+	for bar in _bars:
+		bar.visible = true
 
 
 ## The man photographing the house (his phone's glow at his face), then the engine, and away.

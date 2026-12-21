@@ -23,6 +23,165 @@ effect kept (C21; prediction P9 in `CHANGE-BRIEF.md`).
 The Air slows itself down when hot. The same unchanged scene measured 21 FPS cool, and
 10–14 FPS after many back-to-back runs. Compare only numbers taken in one sitting.
 
+## 2026-12-19: P9 on the final build, a 10-minute windowed drive, on battery and on power
+
+**P9 nearly holds on the final build, not as worded.** P9 (Phase 1, `f39cbf9`): "A 10-minute
+windowed drive at 1280×800 stays at or above 45 FPS". Before C89 the game ran at about 9 to 15 FPS
+in its window, held back by the GPU (the CPU's share is 1.4 to 1.5 ms a frame, 2026-12-18 below);
+the trials below found the cost in the lamp rain's colliders. On the final build, after C89, the
+drive averaged 67.6 FPS on battery and held 45 or more through 96% of its seconds, the slowest
+second 32 FPS ("The final build", below). The first two drives below are from before C89.
+
+- **Tool:** `tools/captures/measure_frame_rate.gd` (new): the game in its 1280×800 window, MetalFX
+  at 0.75 as the project sets it, vsync off; the van driven round the loop road for 600 s by the
+  tests' lane keeper at a speed set by the road's curvature (14 m/s on the straights, 9 in bends,
+  6 in the hairpins), Mission 1's route paused so no scene stops it; then 12 s parked at each of
+  three places of the harbour flats (C87). macOS 27.2.1. With the author's OK ("lets do frame
+  rate"; "plugged in now, go ahead").
+- **On battery** (57% to 49%, Low Power Mode off; the Mac warm after two full suites and Blender
+  renders; the window may have been behind the terminal at times, so the run on power brought it
+  to the front every 10 s): the loop road **9.4 FPS** on average (5,670 frames in 600.9 s), median
+  frame 102 ms, the slowest 5% from 124 ms, the slowest 1% from 131 ms, one stretch of a second at
+  1 FPS; parked: the apron 10.8 FPS, the derelict corner 12.5, the service gate facing the rig
+  12.5 (`logs/a10/framerate/battery/`).
+- **On power** (charging, 36% to 54%; the window kept in front): the loop road **12.3 FPS** on
+  average (7,362 frames in 600.0 s), median frame 77 ms, the slowest 5% from 98 ms, the slowest 1%
+  from 102 ms, the slowest second 10 FPS; parked: the apron 13.6 FPS, the derelict corner 15.1,
+  the service gate facing the rig 15.2 (`logs/a10/framerate/power/`).
+- In both runs the lane keeper lost the road 9 times in the hairpins and the van was set back on
+  it; the frames were counted through it.
+- What costs the GPU, and what lowering it would buy, is under "Settings tried", below.
+
+**Settings tried** (2026-12-19, on power, the Mac warm; each a 60 s drive on the loop road and the
+three parked views, with `measure_frame_rate.gd`'s `--try=`, set for that run only; FPS on
+average; `logs/a10/framerate/trials/`):
+
+| Tried | The drive | The apron | The derelict corner | The service gate |
+| :-- | --: | --: | --: | --: |
+| The game as it is | 10.3 | 10.6 | 11.5 | 11.5 |
+| Render scale 0.5 (MetalFX at half) | 10.6 | 10.7 | 11.7 | 11.7 |
+| No screen-space reflections | 10.5 | 10.7 | 11.6 | 11.6 |
+| No shadows but the moon's | 10.4 | 10.6 | 11.5 | 11.6 |
+| All three | 10.9 | 10.9 | 11.8 | 11.8 |
+| No shadows from the moon | 10.2 | 10.5 | 11.3 | 11.2 |
+| The forest, its floor and the grass hidden | 76.8 | 52.2 | 85.0 | 73.1 |
+| The trees hidden | 61.9 | 50.5 | 86.2 | 83.1 |
+| The forest floor hidden | 9.9 | 10.3 | 11.5 | 11.6 |
+| The grass hidden | 10.0 | 10.2 | 11.2 | 10.7 |
+| The lamp rain's 55 colliders taking their height field when moved | 64.3 | 68.2 | 106.0 | 105.3 |
+| The lamp rain hidden (its colliders still updating) | 9.5 | 10.3 | 11.1 | 11.2 |
+
+Nothing that scales with pixels mattered (half the render scale gained 3%). Hiding the trees gave
+the frames back even 300 m from the forest, which nothing in the forest's own drawing explains:
+each lamp's rain (Assignment 6, B1) carries a `GPUParticlesCollisionHeightField3D` set to take its
+height field every frame (`update_mode = 1`), which draws the geometry under the lamp from above,
+the forest's trees with it, every frame, wherever the camera is; Godot's own description of that
+mode warns of its cost. Taking it when moved gave the frames back; hiding the rain did not (a
+hidden collider still updates). At the author's word (C89) the six lamp rain scenes take it when
+moved; the lamps never move, so each takes it once, and the rain no longer splashes on the van's
+roof under a lamp.
+
+**The final build** (`c2b4f3f1`, after C88 to C93; on battery, 95% to 87%, Low Power Mode off,
+nothing else running but Blender open and idle; the author: "its full charge, so continue"): the
+loop road **67.6 FPS** on average (40,549 frames in 600.0 s), median frame 14.3 ms, the slowest 5%
+from 20.3 ms, the slowest 1% from 27.8 ms, the longest 80.4 ms; 576 of its 600 seconds at 45 FPS
+or more and 24 below (the lowest 32 FPS, 12 of them in a row from 259 s), none below 30; parked:
+the apron 72.2 FPS, the derelict corner 166.8, the service gate facing the rig 162.2
+(`logs/a10/framerate/at_c2b4f3f1/`). The van was set back on the road 9 times, as before.
+
+An earlier drive after C89, at `e170630c` (2026-12-19 from about 22:01 UTC, as that build's full
+suite and playthrough ended; battery 94% at the start, the charger in by the end): 39.5 FPS on
+average, but after its first minutes most seconds fell below 30 (354 of 600 below 45, 347 below
+30; the median second 24 FPS); parked 29.8, 47.5 and 47.6 (`logs/a10/framerate/final/`). Between
+the two builds the game changed in the town's 24 glow billboards, gone (`a35c47b7`), the HUD (the
+dial and the strip, drawn in code), the van's lever, the engine's sound and some words. What made
+the earlier drive fall is not established: the Mac warm from the suite, the charger plugged in
+during it and the window behind another are possible, and none was measured.
+
+**P9 on the final build: nearly, not as worded.** The drive averaged 67.6 FPS and held 45 or more
+through 96% of its seconds, but 24 seconds fell below 45 (to 32), so it did not stay at or above
+45 throughout. It was not rerun on power.
+
+## 2026-12-18: the final project's frame budget (Assignment 10)
+
+**Rerun on the final build, 2026-12-18 at 19:57 UTC (`ace0af5`, after the props made for the game,
+C84).** The same scripts and modes, logged under `logs/a10/props/cost/` (the morning's logs are
+kept). This rerun is the reading to use; the morning's, below, is kept as it was taken.
+
+| | `a9` (run 1, 2, 3) | Morning, `d522923` | Evening, `ace0af5` (run 1, 2, 3) |
+| :-- | --: | --: | --: |
+| Per man per frame, 3 men | 0.0300, 0.0247, 0.0132 ms | 0.0400, 0.0774, 0.0643 ms | 0.0161, 0.0219, 0.0262 ms |
+| Per man per frame, 24 men | 0.0275, 0.0291, 0.0258 ms | 0.0487, 0.0924, 0.0463 ms | 0.0241, 0.0247, 0.0332 ms |
+| One man's own step, timed directly (mean) | 0.0074, 0.0074, 0.0072 ms | 0.0143, 0.0149, 0.0142 ms | 0.0073, 0.0074, 0.0073 ms |
+| The particle script: the game with every effect off | 0.459 ms (`a6`) | 2.793 ms | 1.418 ms |
+| The four effect cases against it | within the rounds' spread | within the spread | +0.023 to +0.084 ms, within the spread (up to 0.304 ms) |
+
+**What changed the reading.** No guard code changed between the two runs, yet one man's own step
+fell from 0.0145 to 0.0073 ms, the same as at `a9`, and the game with every effect off from 2.8 to
+1.4 ms. The morning's runs most likely shared the machine with other work (that morning's session
+ran exports and suites); the evening's ran on a quiet machine. So the morning's conclusion, that a
+man costs about twice what he did at `a9`, does not hold: per man the final build costs what `a9`
+did, every run is within the 0.1 ms budget (the worst, 24 men, at 33% of it), and the effects still
+cost nothing the CPU can measure. The game itself costs three times what it did at `a6` headless,
+1.4 ms a frame (8% of a 60 FPS frame), because the world grew from one drive to four missions.
+Two lessons stand: a cost number needs the machine's state beside it, and the spread between
+processes is wide enough that a range, not one run, is the reading. The GPU's share was then read
+in the game's window, as frame rate (2026-12-19, above).
+
+**Again with the 57 more sound effects (C85), 2026-12-18 at 20:57 UTC (`3580266`).** Per man per
+frame 0.0229, 0.0209, 0.0290 ms at 3 men and 0.0262, 0.0270, 0.0262 ms at 24; one man's own step
+0.0074 ms in each run; the four effect cases within the rounds' spread (+0.033 ms at most against
+up to 0.134 ms of spread); the game with every effect off 1.460 ms. The sounds cost the CPU nothing
+these scripts can measure; the reading above stands (`logs/a10/sounds2/cost/`).
+
+**The morning's run, as taken.**
+
+The brief asks for Assignment 6's particle cost script and Assignment 9's AI cost script on the
+final build, against their `a6` and `a9` numbers. Both ran on `d522923` (the final game's code;
+the commits after it change documents, tests, the HUD's weapon card and the sounds), headless at
+`--fixed-fps 60`, through `scripts/run-test.sh`, by `bash logs/a10/cost/run_cost.sh`: the AI
+script in three fresh processes one after another, as at `a9`, then the particle script once, as
+at `a6` (it alternates its own three rounds). Headless, nothing is drawn, so every number is the
+CPU's share only; the GPU's share was read later in the game's window, as frame rate (2026-12-19, above).
+
+**The guards (`game/tests/cost_ai.gd`, Mission 4's airfield, Last Run stage 3).** Per man per
+frame = (thinking − frozen) ÷ men. Budget: 0.1 ms per man per frame (Assignment 9's brief,
+`git show a9:CHANGE-BRIEF.md` §4.4).
+
+| | `a9` (run 1, 2, 3) | Final build (run 1, 2, 3) |
+| :-- | --: | --: |
+| Per man per frame, 3 men | 0.0300, 0.0247, 0.0132 ms | 0.0400, 0.0774, 0.0643 ms |
+| Per man per frame, 24 men | 0.0275, 0.0291, 0.0258 ms | 0.0487, 0.0924, 0.0463 ms |
+| One man's own step, timed directly (mean) | 0.0074, 0.0074, 0.0072 ms | 0.0143, 0.0149, 0.0142 ms |
+| Within the 0.1 ms budget | every run | every run |
+
+Every run is still within the budget, but a man costs about twice what he did at `a9`: his own
+step went from 0.0074 to 0.0145 ms. Since `a9` the rework gave the armed men more to do each tick:
+sight that shortens in the dark (`sight_reach`), the takedown checks, the stall check when a man
+cannot get through, and the three meters. The worst run, 24 men at 0.0924 ms, is 92% of the
+budget; the design never has more than 3 men at once, the worst of which ran at 0.0774 ms. The
+runs vary between processes by more than at `a9` (0.040 to 0.077 ms for the same 3 men), so read
+the range, not one number.
+
+**The particle effects (`game/tests/cost_effects.gd`, Mission 1's first drive).**
+
+| | `a6` | Final build |
+| :-- | --: | --: |
+| The game with every effect off | 0.459 ms | 2.793 ms |
+| A1 (two bursts) against it | −0.001 ms | −0.004 ms |
+| A2 (one burst) | −0.002 ms | −0.038 ms |
+| B1 (eight lamp volumes) | −0.005 ms | −0.075 ms |
+| B2 (full throttle) | +0.013 ms | −0.058 ms |
+| How much the rounds vary | up to 0.039 ms | up to 0.237 ms |
+
+The effects still cost nothing the CPU can measure: each reads the same as every effect off,
+inside the rounds' spread. The game itself costs six times what it did at `a6`, 2.8 ms a frame
+headless, because the world grew from one drive to four missions with workers, traffic, guards and
+places; 2.8 ms is 17% of a 60 FPS frame on the CPU. A headless run processes no GPU particles, as
+at `a6`, so what the effects cost the GPU is not in these numbers.
+
+Logs: `logs/a10/cost/` (`RUN.txt`, `ai_run1` to `ai_run3`, `effects`).
+
 ## 2026-10-31: performance pass (Run 9)
 
 **Before:** 20.8 FPS parked (48 ms per frame), with 5,319 draw calls and 15.2M triangles
@@ -206,8 +365,9 @@ So the driver's mirror updates 30 times a second. In the final build `capture_mi
 69.8 FPS parked at the start and 74.8 FPS with a van behind. Evidence:
 `evidence/phase_1/mirror/run33/mirror_captures.txt`.
 
-## Not yet verified
+## Limits of these measurements
 
-- A 10-minute windowed drive on a warm Mac (P9). The slowest 5% of frames (17–19 ms) sit
-  just above the 16.7 ms budget for 60 FPS, so a hot machine may show occasional drops.
-- Other hardware, and an exported build.
+- Other hardware, and the exported build's frame rate (the 2026-12-19 runs are of the game run
+  from source in a window; the export was run headless).
+- The GPU's own time per part (lights, shadows, reflections, rain) on the final build, with
+  Apple's Metal HUD; the 2026-12-19 trials time whole settings instead.

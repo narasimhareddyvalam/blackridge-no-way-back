@@ -69,7 +69,7 @@ PREVIEW = {
     "roof": ("corrugated_iron", "1k", 1.12),
     "door": ("rough_pine_door", "1k", 2.0),
     "deck": ("stair_planks", "1k", 1.2),
-    "concrete": ("brushed_concrete_03", "1k", 2.0),
+    "concrete": ("brushed_concrete", "1k", 2.0),
 }
 COLOURS = {
     "trim": (0.5, 0.48, 0.43), "metal": (0.16, 0.17, 0.18), "glass": (0.6, 0.66, 0.7),

@@ -1,0 +1,3 @@
+test_standoff.gd:60:0
+test_lily_rescue.gd:60:0
+test_hangar.gd:60:0

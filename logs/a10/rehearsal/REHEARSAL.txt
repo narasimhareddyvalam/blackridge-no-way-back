@@ -1,0 +1,13 @@
+start 2026-12-18T21:03:59Z
+clone exit 0
+checkout develop exit 0, at 290145a
+4.7.2.stable.official.ed1daf0bf
+import game exit 0
+import teach/solution exit 0
+import teach/starter exit 0
+== git status --short after import:
+main scene --quit-after 120 exit 0
+main scene bad lines: 0
+run-all-tests exit 0
+ALL CHECKS: 0 not as they should be
+end 2026-12-18T21:16:34Z

@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: E1: Adrian down, the reunion waits: CALL HIM (CALL HIM), and E alone does nothing
+PASS: E2: T calls the number from the poster, and Ethan says it: "It was me."
+PASS: E3: E during the call does not put the gun down
+PASS: E4: then PUT THE GUN DOWN (PUT THE GUN DOWN), and E begins the reunion (reunion)
+ENDING CALL RESULT: 4/4 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

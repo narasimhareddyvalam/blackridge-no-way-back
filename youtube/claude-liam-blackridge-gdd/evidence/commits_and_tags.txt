@@ -1,0 +1,22 @@
+# git log -1 for each commit and tag the film cites (read at cae1d03f)
+7385eb8  2026-10-28 20:19:55 -0400  Record the game change for the final in fractional.md (agent)
+2729c26  2026-10-28 23:00:16 -0400  CHANGE-BRIEF: night dimming + foggy windshield spec and predictions (author's text)
+c055037  2026-10-29 10:08:22 -0400  Night dimming shader, hand-written
+301c250  2026-11-03 11:48:37 -0500  Save rules, written before any save code (author-approved #107; agent)
+b4650fd  2026-11-04 18:23:26 -0500  Save rules, version 2: missions in a row, written before any code (agent)
+8cc458c  2026-12-15 22:27:49 -0500  The story, camera and cinematics rework's design (docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md), approved by the author on 2026-12-15 ('ok', then 'keep going finish up th
+14a0f92  2026-12-15 22:29:49 -0500  The rework's decisions recorded as C71-C77 (four missions; the pedestrian, the father and who saw, answering N01-N02; Mission 2 and the scope change; Missions 3-4, answering N03-N05 with C70's 
+66290b7  2026-12-17 21:02:42 -0500  Rework Plan H, the play screen polished, step 2 (C83): the GPS route. The world's roads (the loop, its gate links, and now the flats' east and coastal roads, the waterfront's access, the back l
+f39cbf9  2026-10-30 22:21:51 -0400  Phase 1 brief and CLAUDE.md before code; roadmap: portfolio structure (author-approved; agent)
+604f100  2026-12-18 10:25:08 -0500  Assignment 10's audit of the guards in the finished game, and its test. New game/tests/audit_guard_search.gd (measures, asserts nothing): in Mission 2's escape (stage 3, as Assignment 9 met it)
+d522923  2026-12-18 10:25:08 -0500  Mission 2's patrol guards stop short of solid things when they search (Assignment 10's evidence-based revision; rule R8 revised: he walks toward where he last saw Ethan only as far as his body 
+7e27dac  2026-12-18 10:40:56 -0500  Godot's .uid sidecars for audit_guard_search.gd and test_guard_search_clearance.gd: the clean-clone check found them as the only files an import creates that were not committed (git status --sh
+3580266  2026-12-18 15:56:03 -0500  Records for the 57 sound effects: README (178 suites, 3,231 checks), TEST-REPORT's C85 row, CHANGE-BRIEF's revision, HANDOFF (agent)
+1db35483  2026-12-19 16:48:40 -0500  The lamp rain's height fields taken when moved (C89): update_mode 1 (always) to 0 (when moved) in the six lamp rain scenes, one line each, at the author's word ("Yes, change it"); the lamps do 
+1305701c  2026-12-19 19:32:03 -0500  test_neutral_gear G6: a gear against the way the van rolls needs a stop; backing up in R, Q gives N, then R again while it still rolls back, never D. Why: the full suite's Phase 1 integration c
+db0be0ec  2026-12-19 19:32:41 -0500  From N the van's lever goes into the gear the way the van rolls, D forward and R backward, and only with it stopped on to the next notch (R after D, D after R): a gear against the way the van r
+c2b4f3f1  2026-12-19 19:48:44 -0500  The rifle's card names his gun M16 beside its rounds, no longer PISTOL, and the controls card reads "Aim, with the M16" and "Reload, with the M16" (the author: "yes change it to M16"; his gun i
+318b6eb7  2026-12-19 20:20:28 -0500  Records for the evening and night of 2026-12-19 (C88 to C93): DESIGN_DECISIONS C90 to C93 (dial G, the meters' strip, the van's neutral with its engine free in N, the M16 named); TEST-REPORT ro
+50d18a33  2026-12-19 20:23:34 -0500  The export made again at 318b6eb7, after C88 to C93: pack listing 2,488 files with no test or development file; Blackridge.zip 854.2 MB, SHA-256 ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2
+
+# tags: a10 a5 a6 a7 a8 a9 (no a10 yet)

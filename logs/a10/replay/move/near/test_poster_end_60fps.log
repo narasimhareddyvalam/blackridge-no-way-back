@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: W14: out of the compound, LOSE THEM (LOSE THEM), at the viewpoint GO DARK (GO DARK), and with the lights off PULL OVER AT THE BUS STOP (PULL OVER AT THE BUS STOP)
+FAIL: W15: at the shelter at speed nothing happens (PULL OVER AT THE BUS STOP); stopped, LOOK AT THE POSTER, and E shows the MISSING poster with his father's number (); shelter (52.69354, 31.63314, -83.9646), van 20.7 m from it, speed 0.00, stopped asked PULL OVER AT THE BUS STOP
+FAIL: W16: reading it ends the mission (false), Last Run's start saved (the_wrong_cargo)
+POSTER END RESULT: 1/3 passed; 2 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

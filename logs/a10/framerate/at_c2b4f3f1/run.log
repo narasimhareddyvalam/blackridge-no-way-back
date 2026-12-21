@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+power at the start: Now drawing from 'Battery Power' /  -InternalBattery-0 (id=23593059)	95%; discharging; 3:56 remaining present: true
+tried: nothing (the game as it is)
+renderer forward_plus, 3D scaling mode 4 at 0.75, window (1280.0, 800.0), vsync off, Apple M4 (Apple9)
+the van set back on the road 9 times
+power at the end: Now drawing from 'Battery Power' /  -InternalBattery-0 (id=23593059)	87%; discharging; 2:18 remaining present: true
+the loop road, 600 s: 40549 frames in 600.0 s, 67.6 FPS on average, slowest one-second stretch 32.0 FPS; frame time median 14.28 ms, slowest 5% from 20.26 ms, slowest 1% from 27.79 ms, longest 80.40 ms
+parked: the airfield's apron, facing the hangar: 867 frames in 12.0 s, 72.2 FPS on average, slowest one-second stretch 72.0 FPS; frame time median 13.84 ms, slowest 5% from 14.71 ms, slowest 1% from 17.36 ms, longest 17.99 ms
+parked: the airfield's derelict corner: 2004 frames in 12.0 s, 166.8 FPS on average, slowest one-second stretch 164.1 FPS; frame time median 6.14 ms, slowest 5% from 7.33 ms, slowest 1% from 9.89 ms, longest 12.81 ms
+parked: the track by the service gate, facing the rig: 1948 frames in 12.0 s, 162.2 FPS on average, slowest one-second stretch 158.6 FPS; frame time median 6.30 ms, slowest 5% from 7.52 ms, slowest 1% from 11.22 ms, longest 17.91 ms
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)

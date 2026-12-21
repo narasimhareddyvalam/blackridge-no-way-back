@@ -12,3 +12,13 @@ Attribution is not required; authors are recorded for credits.
 | models | [office_notepads](https://polyhaven.com/a/office_notepads) | Office Notepads | 1k | Ulan Cabanilla | 1332895 |
 | models | [modified_thermos](https://polyhaven.com/a/modified_thermos) | Modified Thermos | 1k | Alex Weber | 2329536 |
 | models | [medical_box](https://polyhaven.com/a/medical_box) | Medical Box | 1k | Ulan Cabanilla | 1975384 |
+
+## Local names
+
+The files are named for what they are in the game (`docs/DEVELOPMENT.md`, Naming; renamed by
+`tools/assets/name_polyhaven_assets.py`). Each row's catalog ID is the asset linked above.
+
+| Poly Haven asset | Here |
+| --- | --- |
+| security_camera_01 | `models/security_camera/` |
+| exterior_aircon_unit, its texture sets `_01`, `_02`, `_rusted_01`, `_rusted_02` | `models/exterior_aircon_unit/textures/`: `casing`, `grille`, `rusted_casing`, `rusted_grille` (and `_01_opacity` as `grille_opacity`) |

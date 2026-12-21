@@ -6,7 +6,10 @@ extends SceneTree
 ## pool, and with the post scene under the depot's wall lights scatters less light since those
 ## lamps became realistic (#150, #154). Also the feature neither A effect uses: collision with a
 ## height field, and splashes through a sub-emitter; the drops collide as rigid bodies, since
-## Godot 4.7.2 fires a collision sub-emitter only then, and fade once they stop (#156).
+## Godot 4.7.2 fires a collision sub-emitter only then, and fade once they stop (#156). The height
+## field is taken when the collider moves, not every frame (the author, 2026-12-19, C89: the 55
+## lamps re-taking theirs every frame held the whole game near 10 FPS in its window; once, the
+## drive measured 64; the rain no longer splashes on the van's roof under a lamp).
 
 const Readback = preload("res://tests/particle_readback.gd")
 const SLANT := Vector3(0.08, -0.997, 0.0)
@@ -114,9 +117,9 @@ func _check_variant(path: String, variant: Dictionary) -> void:
 			"%s collider is %s at %s (found %s at %s)" % [root, variant["collider"],
 			variant["collider_at"], collider.size, collider.position])
 		_check(collider.resolution == GPUParticlesCollisionHeightField3D.RESOLUTION_256
-			and collider.update_mode == GPUParticlesCollisionHeightField3D.UPDATE_MODE_ALWAYS
+			and collider.update_mode == GPUParticlesCollisionHeightField3D.UPDATE_MODE_WHEN_MOVED
 			and not collider.follow_camera_enabled,
-			"%s collider: 256 resolution, updated always, not following the camera" % root)
+			"%s collider: 256 resolution, updated when moved, not following the camera" % root)
 		_check(collider.cull_mask & WATER_ON_GLASS == 0,
 			"%s collider leaves the water on the van's glass alone (its mask leaves out " % root
 			+ "layer %d), so only a wiper blade clears it" % WATER_ON_GLASS)

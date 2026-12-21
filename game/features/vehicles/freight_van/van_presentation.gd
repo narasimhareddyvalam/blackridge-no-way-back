@@ -33,6 +33,7 @@ const BOOT_SECONDS := 1.2
 const MIRROR_GLASS: Array[Mesh] = [preload("art/iveco/mirror_glass_left.tres"),
 	preload("art/iveco/mirror_glass_right.tres")]
 const MIRROR_SHADER = preload("mirror_glass.gdshader")
+const ChaseCamera = preload("chase_camera.gd")
 const MIRROR_LAYER := 8
 const MIRROR_LIFT := 0.002
 const MIRROR_PIXELS := 640
@@ -190,6 +191,13 @@ const LOOK_DOWN := -0.55
 const CAMERA_TILT := 0.15
 const CRACK_GROWTH := 6.0
 const CRACK_AREA := Rect2(-0.7, -0.42, 1.2, 0.82)
+## Bullet holes (spec §9.2): the most kept (the oldest go first), the star a first shot through the
+## windshield sets in its crack, and the marks' sizes (m): a hole in the steel with its bright rim,
+## a frosted star in the glass.
+const MAX_HOLES := 24
+const STAR := 0.45
+const HOLE_SIZE := 0.06
+const FROST_SIZE := 0.12
 const NO_CRACK := Vector2(9.0, 9.0)
 const DAZZLE := 1.2
 const ADAPT_ATTACK := 3.0
@@ -206,6 +214,8 @@ const COWL := 0.1
 const HEAD_WATCH := 1.0
 
 var driving_camera: Camera3D
+## The camera behind the van, the view at the wheel in third person (C75).
+var chase_camera: Camera3D
 var rear_camera: Camera3D
 var _rear_guides: CanvasLayer
 var navigation: Control
@@ -291,6 +301,10 @@ var _lean: float = 0.0
 var _leaning: bool = false
 var _crack: float = 0.0
 var _crack_target: float = 0.0
+var _holes: Array[MeshInstance3D] = []
+var _starred := false
+var _hole_look: StandardMaterial3D
+var _frost_look: StandardMaterial3D
 var _front := AnimatableBody3D.new()
 var _head: Node3D
 var _head_watch: float = -1.0
@@ -474,6 +488,14 @@ func _camera() -> void:
 	driving_camera.attributes = CameraAttributesPractical.new()
 	_look.add_child(driving_camera)
 	driving_camera.make_current()
+	chase_camera = ChaseCamera.new()
+	chase_camera.name = "ChaseCamera"
+	chase_camera.near = 0.05
+	chase_camera.far = driving_camera.far
+	chase_camera.attributes = CameraAttributesPractical.new()
+	chase_camera.cull_mask = 0xFFFFF & ~MIRROR_LAYER
+	chase_camera.set("vehicle", vehicle)
+	add_child(chase_camera)
 
 
 func _displays() -> void:
@@ -537,14 +559,15 @@ func _parking_guides() -> Control:
 	return guides
 
 
-## In reverse, with the driver at the wheel, the game's view is the rear camera; out of it, his
-## own view again. Out of the van his own camera is someone else's to choose.
+## In reverse, with the driver at the wheel in first person, the game's view is the rear camera;
+## out of it, his own view again. In third person the camera behind the van stays (C75). Out of the
+## van his own camera is someone else's to choose.
 func _follow_gear() -> void:
-	var reversing: bool = vehicle.gear < 0 and vehicle.occupied
+	var reversing: bool = vehicle.gear < 0 and vehicle.occupied and vehicle.view == "first"
 	if reversing and driving_camera.current:
 		rear_camera.make_current()
 	elif not reversing and rear_camera.current and vehicle.occupied:
-		driving_camera.make_current()
+		(vehicle.get_camera() as Camera3D).make_current()
 	_rear_guides.visible = rear_camera.current
 
 
@@ -915,6 +938,8 @@ func _update_glare(delta: float) -> void:
 	var rate := ADAPT_ATTACK if peak > _adapt else ADAPT_RELEASE
 	_adapt = lerpf(_adapt, peak, 1.0 - exp(-delta * rate))
 	driving_camera.attributes.exposure_multiplier = 1.0 / (1.0 + DAZZLE * _adapt)
+	if chase_camera != null:
+		chase_camera.attributes.exposure_multiplier = driving_camera.attributes.exposure_multiplier
 	_glass.set_shader_parameter("glare_points", points)
 	_glass.set_shader_parameter("glare_power", _glare)
 
@@ -1431,7 +1456,8 @@ func _mark_layer(node: Node, layer: int) -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not is_instance_valid(vehicle) or not vehicle.occupied or not vehicle.input_enabled:
+	if not is_instance_valid(vehicle) or not vehicle.occupied or not vehicle.input_enabled \
+			or vehicle.view != "first":
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_look_target.x = clampf(_look_target.x - event.relative.y * 0.002, -0.55, LOOK_UP)
@@ -1494,7 +1520,117 @@ func clear_crack() -> void:
 	_head_watch = -1.0
 	_crack = 0.0
 	_crack_target = 0.0
+	_starred = false
 	_glass.set_shader_parameter("crack_amount", 0.0)
+
+
+## A bullet's hole where it hit, `at`, facing out along `normal`: the first shot through the cab's
+## glass stars the windshield (its crack, at its nearest point: the bullet's way out); a shot on
+## glass leaves a frosted star there (not where the windshield's star is); on the body, a hole with
+## the steel bright round it. The marks ride with the van.
+func add_hole(at: Vector3, normal: Vector3, glass: bool) -> void:
+	if glass and not _starred:
+		_starred = true
+		crack_at(at, STAR)
+		if _hits_windshield(at):
+			return
+	var mark := MeshInstance3D.new()
+	var quad := QuadMesh.new()
+	var size := FROST_SIZE if glass else HOLE_SIZE
+	quad.size = Vector2(size, size)
+	mark.mesh = quad
+	mark.material_override = _frost_material() if glass else _hole_material()
+	mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mark)
+	var up := Vector3.UP if absf(normal.normalized().dot(Vector3.UP)) < 0.95 else Vector3.FORWARD
+	mark.global_transform = Transform3D(Basis.looking_at(-normal, up), at + normal * 0.004)
+	_holes.append(mark)
+	while _holes.size() > MAX_HOLES:
+		_holes.pop_front().queue_free()
+
+
+## Every bullet's mark gone, and the windshield's star (a retry's van).
+func clear_holes() -> void:
+	for mark in _holes:
+		mark.queue_free()
+	_holes.clear()
+	if _starred:
+		_starred = false
+		clear_crack()
+
+
+func holes() -> int:
+	return _holes.size()
+
+
+func hole_marks() -> Array[MeshInstance3D]:
+	return _holes
+
+
+func _hits_windshield(at: Vector3) -> bool:
+	var local := _windshield.global_transform.affine_inverse() * at
+	return absf(local.z) < 0.15 and CRACK_AREA.grow(0.1).has_point(Vector2(local.x, local.y))
+
+
+func _hole_material() -> StandardMaterial3D:
+	if _hole_look == null:
+		_hole_look = _mark_material(_drawn_hole(), false)
+	return _hole_look
+
+
+func _frost_material() -> StandardMaterial3D:
+	if _frost_look == null:
+		_frost_look = _mark_material(_drawn_frost(), true)
+	return _frost_look
+
+
+func _mark_material(texture: Texture2D, glass: bool) -> StandardMaterial3D:
+	var look := StandardMaterial3D.new()
+	look.albedo_texture = texture
+	look.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	look.roughness = 0.35 if glass else 0.5
+	look.metallic = 0.0 if glass else 0.4
+	look.cull_mode = BaseMaterial3D.CULL_DISABLED if glass else BaseMaterial3D.CULL_BACK
+	return look
+
+
+## A hole punched in painted steel: dark in the middle, the bare steel bright round it, a soft
+## smudge of torn paint outside.
+static func _drawn_hole() -> ImageTexture:
+	var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	for y in range(64):
+		for x in range(64):
+			var r := Vector2(x - 31.5, y - 31.5).length()
+			var colour := Color(0.0, 0.0, 0.0, 0.0)
+			if r < 9.0:
+				colour = Color(0.02, 0.02, 0.02, 1.0)
+			elif r < 13.0:
+				colour = Color(0.62, 0.63, 0.65, 1.0)
+			elif r < 22.0:
+				colour = Color(0.12, 0.12, 0.13, 0.55 * (1.0 - (r - 13.0) / 9.0))
+			image.set_pixel(x, y, colour)
+	return ImageTexture.create_from_image(image)
+
+
+## A bullet's star in laminated glass: a frosted spot, cracks out from it, and a ring of them.
+static func _drawn_frost() -> ImageTexture:
+	var image := Image.create(64, 64, false, Image.FORMAT_RGBA8)
+	image.fill(Color(1.0, 1.0, 1.0, 0.0))
+	for y in range(64):
+		for x in range(64):
+			var r := Vector2(x - 31.5, y - 31.5).length()
+			if r < 5.0:
+				image.set_pixel(x, y, Color(0.92, 0.94, 0.96, 0.92))
+			elif absf(r - 15.0) < 0.8:
+				image.set_pixel(x, y, Color(0.9, 0.92, 0.95, 0.35))
+	for spoke in range(7):
+		var angle := TAU * spoke / 7.0 + 0.4 * sin(spoke * 2.3)
+		for step in range(5, 30):
+			var x := int(31.5 + cos(angle) * step)
+			var y := int(31.5 + sin(angle) * step)
+			image.set_pixel(clampi(x, 0, 63), clampi(y, 0, 63), Color(0.95, 0.96, 0.98,
+				0.75 * (1.0 - step / 34.0)))
+	return ImageTexture.create_from_image(image)
 
 
 ## A steel hasp across the rear doors where they meet, just under the handle, each half on its
@@ -1742,7 +1878,7 @@ func update_vehicle(delta: float) -> void:
 			* mirror_poses[index]
 	for glass in _mirror_glasses:
 		glass.visible = vehicle.occupied
-	if not vehicle.occupied:
+	if not vehicle.occupied or vehicle.view != "first":
 		return
 	for index in range(mirrors.size()):
 		_mirror_clock[index] += delta

@@ -5,7 +5,12 @@ const PROGRESS := "user://progress.cfg"
 const SETTINGS := "user://settings.cfg"
 const OLD_WORDS: Array[String] = ["PROTOTYPE", "prototype", "freight loop", "industrial loop",
 	"Begin / continue drive", "Drive again", "First drive"]
-const KEYS: Array[String] = ["W / S", "A / D", "SPACE", "Z / C", "J / K", "MOUSE", "SHIFT", "ESC"]
+const KEYS: Array[String] = ["W / S", "A / D", "SPACE", "Z / C", "J / K", "MOUSE", "SHIFT", "ESC",
+	"LEFT MOUSE", "RIGHT MOUSE"]
+## What the keys added since do (rework Plan G, task 5): B's view, crouching, the pistol's fire,
+## aim and reload.
+const ACTIONS: Array[String] = ["Behind the van / driver's seat", "Crouch", "Fire", "Aim",
+	"Reload"]
 const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", "Poly Haven",
 	"Alex Murias", "Microsoft Rocketbox", "Construction_Male_08", "Construction_Male_07",
 	"Security_Female_01",
@@ -14,8 +19,16 @@ const CREDITED: Array[String] = ["NRVALAM WORKS", "Max", "CC BY 4.0", "Mixamo", 
 	"Marcel Bankmann", "PlantCatalog", "lolipop_1707", "SirSonat", "SavinienBerault", "evan4129",
 	"Daniel Zhabotinsky", "GregorJan", "Melon Polygons", "dudecon", "barism09", "Rylae Shylna", "x4vier28", "jinjinjin", "Barlow",
 	"The Street Light Man", "qsardor57913", "TGVMisterH", "David_Holiday", "bumstrum", "helijah",
-	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "strielecki",
-	"Godot Engine", "MIT"]
+	"Female_Adult_07", "Female_Child_01", "Business_Male_03", "WildMesh 3D",
+	"glowbox3d", "sameegh779", "pamruta",
+	"Benkos", "robertmasiboda", "ixMkc1", "commonspence", "SAWlauncher", "vitaliikohut.2",
+	"donnichols", "ittoKubashi7", "Gas Bottles Set", "Jorge Camacho", "Serhii Khromov",
+	"Male_Adult_04", "Construction_Male_05", "Delivery_Male_01", "Male_Adult_05", "Pilot_Male_01",
+	"Narasimha Reddy Valam", "ElevenLabs", "Godot Engine", "MIT"]
+## Makers whose work the game no longer uses: the family home and its neighbours are built for the
+## game (C82). And the old sound credit, untrue since the author's 57 sounds of C85.
+const UNUSED: Array[String] = ["strielecki", "mbuannoart", "Suburban House",
+	"Every other sound was made in code"]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -157,7 +170,7 @@ func _check_settings() -> void:
 	var listed := _shown("ControlsList") and not _shown("Master")
 	var missing: Array[String] = []
 	var controls := _text_of("ControlsList")
-	for key in KEYS:
+	for key in KEYS + ACTIONS:
 		if not controls.contains(key):
 			missing.append(key)
 	_check(on_audio == "AudioTab" and _focus() == "ControlsTab" and listed and missing.is_empty(),
@@ -180,14 +193,21 @@ func _check_credits() -> void:
 	for name in CREDITED:
 		if not text.contains(name):
 			missing.append(name)
+	var stale: Array[String] = []
+	for name in UNUSED:
+		if text.contains(name):
+			stale.append(name)
 	var scroll: RichTextLabel = _menu.find_child("CreditsText", true, false)
 	var top := scroll.get_v_scroll_bar().value if scroll != null else 0.0
 	await _key(KEY_DOWN)
 	await _key(KEY_DOWN)
 	var moved := scroll != null and scroll.get_v_scroll_bar().value > top
-	_check(on_credits == "Credits" and _screen() == "credits" and missing.is_empty() and moved,
-		"Credits name the studio, the van, the characters, the textures, the cockpit model and "
-		+ "the engine's licence, and Down scrolls them (missing: %s)" % ", ".join(missing))
+	_check(on_credits == "Credits" and _screen() == "credits" and missing.is_empty()
+		and stale.is_empty() and moved,
+		"Credits name the studio, the van, the characters, the textures, the cockpit model, the "
+		+ "author's sound effects and the engine's licence, nothing the game no longer uses, and "
+		+ "Down scrolls them (missing: %s; no longer used: %s)" % [", ".join(missing),
+			", ".join(stale)])
 	await _key(KEY_ESCAPE)
 	_check(_screen() == "title" and _focus() == "Credits",
 		"Esc leaves Credits for the title, with focus back on Credits")
