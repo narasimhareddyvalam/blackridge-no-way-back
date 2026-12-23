@@ -1,0 +1,946 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATE      2  title van:D
+INPUT      3  the mouse moved to the window's bottom-right corner (1279, 799), off the menus
+FILM      4  objective: DRIVE TO THE DEPOT
+INPUT     34  held: nothing
+INPUT     91  Enter (Continue from the checkpoint)
+FILM     95  continued: Dead Freight, stage 1, story "depot", van (-28.0, 0.1, 93.0), Ethan (0.0, 0.0, 0.0)
+STATE    116  van:D
+FILM    183  turning round on the coastal road at van (726.0, -0.3, 60.0), Ethan (723.7, 0.0, 59.0)
+INPUT    183  D held, W 0.45 (forward, the wheel right round, to face east)
+INPUT    189  held: W 0.45, D
+INPUT    406  held: S 0.40, D
+INPUT    437  held: W 0.45, D
+INPUT    468  held: S
+INPUT    469  Q (the lever: N)
+STATE    470  van:N
+INPUT    471  Q (the lever: R)
+INPUT    472  A held, W 0.45 (back, the wheel left round, to face south)
+STATE    472  van:R
+INPUT    499  held: W 0.45, A
+INPUT    777  Q (the lever: N)
+INPUT    778  held: nothing
+STATE    778  van:N
+INPUT    779  Q (the lever: D)
+FILM    780  turned at van (724.7, -0.3, 47.6), Ethan (727.1, 0.0, 48.3), yaw -173 deg
+INPUT    780  W, S, A, D (analog, steering for each point in turn) at up to 12 m/s: south to the junction and west on the east road
+STATE    780  van:D
+INPUT    809  held: W, D 0.30
+INPUT    840  held: W, D 0.20
+INPUT    871  held: W, D 0.10
+INPUT    902  held: W, D 0.05
+INPUT    933  held: W, D 0.00
+INPUT    964  held: W
+INPUT    995  held: W 0.85, D 0.00
+INPUT   1026  held: W 0.55
+INPUT   1057  held: W 0.45
+INPUT   1088  held: W 0.35, D 0.00
+INPUT   1119  held: W 0.30
+INPUT   1150  held: W 0.30, A 0.05
+INPUT   1181  held: W 0.25
+INPUT   1305  held: W 0.25, A 0.00
+INPUT   1398  held: W 0.25, D 0.30
+INPUT   1429  held: W 0.25, D 0.15
+INPUT   1460  held: W 0.25, D
+INPUT   1522  held: W 0.25, A 0.35
+INPUT   1553  held: W 0.25, A 0.40
+INPUT   1584  held: W 0.25, A 0.10
+INPUT   1615  held: W 0.25, A 0.05
+INPUT   1646  held: W 0.25
+INPUT   1708  held: W 0.25, A 0.00
+INPUT   1739  held: W 0.25
+INPUT   1832  held: W 0.25, A 0.00
+INPUT   1894  held: W 0.25, A 0.05
+INPUT   1925  held: W 0.25
+INPUT   1956  held: W 0.25, A 0.00
+INPUT   2014  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s: onto the loop at its east end
+INPUT   2018  held: S, D 0.80
+INPUT   2049  held: S 0.40, D 0.85
+INPUT   2080  held: D
+INPUT   2111  held: D 0.80
+INPUT   2142  held: D 0.50
+INPUT   2173  held: D 0.35
+INPUT   2204  held: D 0.30
+INPUT   2215  W, S, A, D (analog, steering for each point in turn) at up to 12 m/s: round the loop's join
+INPUT   2235  held: W, A
+INPUT   2297  held: W, A 1.00
+INPUT   2328  held: W, A 0.25
+INPUT   2359  held: W 0.70, A 0.10
+INPUT   2390  held: W 0.50, A 0.05
+INPUT   2421  held: W 0.35, A 0.05
+INPUT   2452  held: W 0.30, A 0.05
+INPUT   2514  held: W 0.25
+INPUT   2545  held: W 0.25, A 0.00
+INPUT   2547  W, S, A, D (analog, the road's lane 0.7 m right of its middle, a few metres ahead) at up to 14 m/s, the loop road forward to sample 1028: over the hill, west
+INPUT   2576  held: W 0.50, D 0.00
+INPUT   2607  held: W 0.45, D 0.00
+INPUT   2638  held: W 0.40
+INPUT   2669  held: W 0.40, D 0.00
+INPUT   2700  held: W 0.40
+INPUT   2731  held: W 0.30
+INPUT   2762  held: W 0.25
+INPUT   2886  held: W 0.35
+INPUT   2917  held: nothing
+INPUT   2948  held: A 0.00
+INPUT   2979  held: nothing
+INPUT   3041  held: A 0.00
+INPUT   3072  held: nothing
+INPUT   3103  held: D 0.05
+INPUT   3134  held: D 0.10
+INPUT   3165  held: D 0.05
+INPUT   3196  held: D 0.10
+INPUT   3227  held: D 0.15
+INPUT   3320  held: W 0.25, D 0.15
+INPUT   3382  held: W 0.25, D 0.20
+INPUT   3444  held: W 0.25, D 0.15
+INPUT   3475  held: W 0.25, D 0.20
+INPUT   3506  held: W 0.25, D 0.15
+INPUT   3537  held: W 0.25, D 0.20
+INPUT   3568  held: W 0.25, D 0.15
+INPUT   3599  held: W 0.40, D 0.15
+INPUT   3630  held: W 0.55, D 0.15
+INPUT   3661  held: W, D 0.15
+INPUT   3692  held: W 0.80, D 0.10
+INPUT   3723  held: D 0.05
+INPUT   3878  held: D 0.00
+INPUT   3909  held: nothing
+INPUT   3940  held: W 0.25, A 0.05
+INPUT   3971  held: W 0.25, A 0.10
+INPUT   4064  held: W 0.40, A 0.25
+INPUT   4095  held: W 0.50, A 0.25
+INPUT   4126  held: W 0.60, A 0.25
+INPUT   4157  held: W 0.65, A 0.25
+INPUT   4188  held: W 0.65, A 0.20
+INPUT   4250  held: W 0.80, A 0.25
+INPUT   4281  held: W 0.75, A 0.15
+INPUT   4312  held: W 0.80, A 0.10
+INPUT   4343  held: W 0.75, A 0.10
+INPUT   4374  held: W 0.70, A 0.05
+INPUT   4405  held: W 0.60, A 0.05
+INPUT   4436  held: W 0.50, A 0.05
+INPUT   4467  held: W 0.40, A 0.05
+INPUT   4498  held: W 0.50, A 0.05
+INPUT   4529  held: W 0.65, A 0.05
+INPUT   4560  held: W 0.75, A 0.05
+INPUT   4591  held: W, A 0.05
+INPUT   4653  held: W 0.45, A 0.05
+INPUT   4684  held: S 0.45, A 0.05
+INPUT   4715  held: S 0.35, A 0.05
+INPUT   4746  held: A 0.05
+INPUT   4808  held: W 0.25
+INPUT   4870  held: W 0.30, D 0.05
+INPUT   4901  held: W 0.30
+INPUT   4932  held: W 0.35, D 0.05
+INPUT   5056  held: W 0.30, D 0.10
+INPUT   5087  held: W 0.30, D 0.15
+INPUT   5118  held: W 0.30, D 0.10
+INPUT   5149  held: W 0.30, D 0.15
+INPUT   5180  held: W 0.30, D 0.20
+INPUT   5211  held: W 0.30, D 0.30
+INPUT   5242  held: W 0.30, D 0.35
+INPUT   5273  held: W 0.30, D 0.45
+INPUT   5304  held: W 0.30, D 0.50
+INPUT   5335  held: W 0.25, D 0.55
+INPUT   5366  held: W 0.25, D 0.60
+INPUT   5459  held: W 0.25, D 0.55
+INPUT   5490  held: W 0.25, D 0.50
+INPUT   5521  held: W 0.25, D 0.45
+INPUT   5552  held: W 0.25, D 0.65
+INPUT   5583  held: W 0.35, D 0.55
+INPUT   5614  held: W 0.50, D 0.45
+INPUT   5645  held: W 0.55, D 0.40
+INPUT   5676  held: W 0.60, D 0.35
+INPUT   5707  held: W 0.65, D 0.35
+INPUT   5738  held: W, D 0.25
+INPUT   5769  held: W, D 0.20
+INPUT   5800  held: W, D 0.10
+INPUT   5831  held: W, D 0.05
+INPUT   5862  held: W
+INPUT   5893  held: W 0.80
+INPUT   5924  held: W 0.65
+INPUT   5955  held: W 0.60
+INPUT   5986  held: W 0.55
+INPUT   6110  held: W 0.40
+INPUT   6141  held: W 0.35
+INPUT   6172  held: W 0.35, D 0.00
+INPUT   6203  held: W 0.40, D 0.00
+INPUT   6234  held: W 0.45
+INPUT   6265  held: W 0.50, D 0.00
+INPUT   6296  held: W 0.75, D 0.05
+INPUT   6327  held: W 0.75, D 0.00
+INPUT   6358  held: W 0.30, D 0.00
+INPUT   6389  held: W 0.25
+INPUT   6513  held: A 0.05
+INPUT   6668  held: W 0.25, A 0.05
+INPUT   6699  held: W 0.25
+INPUT   6761  held: W 0.30, A 0.00
+INPUT   6792  held: W 0.30
+INPUT   6823  held: W 0.30, A 0.05
+INPUT   6854  held: W 0.35, A 0.05
+INPUT   6885  held: W 0.30, A 0.05
+INPUT   6916  held: W 0.30, A 0.10
+INPUT   6947  held: W 0.30, A 0.15
+INPUT   6978  held: W 0.30, A 0.20
+INPUT   7009  held: W 0.30, A 0.25
+INPUT   7040  held: W 0.30, A 0.30
+INPUT   7071  held: W 0.30, A 0.40
+INPUT   7102  held: W 0.30, A 0.25
+INPUT   7133  held: W 0.30, A 0.30
+INPUT   7164  held: W 0.25, A 0.35
+INPUT   7195  held: W 0.25, A 0.40
+INPUT   7226  held: W 0.25, A 0.45
+INPUT   7257  held: W 0.25, A 0.50
+INPUT   7381  held: W 0.25, A 0.70
+INPUT   7412  held: W 0.30, A 0.60
+INPUT   7443  held: W 0.45, A 0.70
+INPUT   7474  held: W 0.60, A 0.55
+INPUT   7505  held: W 0.65, A 0.45
+INPUT   7536  held: W 0.70, A 0.35
+INPUT   7567  held: W 0.95, A 0.30
+INPUT   7598  held: W 0.85, A 0.15
+INPUT   7629  held: W 0.85, A 0.10
+INPUT   7660  held: A 0.05
+INPUT   7722  held: A 0.00
+INPUT   7753  held: W 0.30, A 0.00
+INPUT   7784  held: W 0.45, A 0.00
+INPUT   7815  held: W 0.70, A 0.05
+INPUT   7846  held: W, A 0.10
+INPUT   7908  held: W 0.90, A 0.15
+INPUT   7939  held: A 0.10
+INPUT   7970  held: A 0.05
+INPUT   8001  held: A 0.00
+INPUT   8032  held: nothing
+INPUT   8063  held: W 0.30, D 0.05
+INPUT   8094  held: W 0.55, D 0.10
+INPUT   8125  held: W 0.60, D 0.10
+INPUT   8156  held: W 0.80, D 0.10
+INPUT   8187  held: W 1.00, D 0.15
+INPUT   8218  held: W, D 0.10
+INPUT   8249  held: W 0.25, D 0.05
+INPUT   8280  held: D 0.05
+INPUT   8311  held: nothing
+INPUT   8373  held: W 0.25
+INPUT   8404  held: W 0.25, D 0.00
+INPUT   8466  held: W 0.30, D 0.00
+INPUT   8497  held: W 0.30
+INPUT   8621  held: W 0.30, D 0.05
+INPUT   8652  held: W 0.30, D 0.10
+INPUT   8683  held: W 0.30, D 0.15
+INPUT   8714  held: W 0.30, D 0.10
+INPUT   8745  held: W 0.30, D 0.20
+INPUT   8776  held: W 0.30, D 0.25
+INPUT   8807  held: W 0.30, D 0.35
+INPUT   8838  held: W 0.30, D 0.45
+INPUT   8869  held: W 0.30, D 0.50
+INPUT   8900  held: W 0.30, D 0.60
+INPUT   8931  held: W 0.25, D 0.60
+INPUT   9024  held: W 0.25, D 0.80
+INPUT   9055  held: W 0.25, D 0.75
+INPUT   9086  held: W 0.35, D 0.65
+INPUT   9117  held: W 0.50, D 0.75
+INPUT   9148  held: W 0.65, D 0.60
+INPUT   9179  held: W 0.70, D 0.45
+INPUT   9210  held: W 0.80, D 0.35
+INPUT   9241  held: W, D 0.25
+INPUT   9272  held: W, D 0.15
+INPUT   9303  held: W, D 0.05
+INPUT   9365  held: W, D 0.00
+INPUT   9396  held: W 0.75
+INPUT   9427  held: W 0.35
+INPUT   9458  held: W 0.25
+INPUT   9551  held: W 0.25, A 0.00
+INPUT   9582  held: S 0.20, A 0.05
+INPUT   9644  held: A 0.05
+INPUT   9737  held: W 0.25, A 0.05
+INPUT   9768  held: W 0.25, A 0.00
+INPUT   9799  held: W 0.25, D 0.05
+INPUT   9830  held: W 0.30
+INPUT   9923  held: W 0.30, A 0.05
+INPUT   9985  held: W 0.30, A 0.10
+INPUT  10016  held: W 0.30, A 0.25
+INPUT  10078  held: W 0.30, A 0.20
+INPUT  10109  held: W 0.30, A 0.25
+INPUT  10140  held: W 0.25, A 0.35
+INPUT  10171  held: W 0.25, A 0.45
+INPUT  10202  held: W 0.25, A 0.55
+INPUT  10233  held: W 0.25, A 0.65
+INPUT  10264  held: W 0.25, A 0.75
+INPUT  10295  held: W 0.25, A 0.80
+INPUT  10357  held: W 0.25, A 0.75
+INPUT  10388  held: W 0.25, A 0.70
+INPUT  10419  held: W 0.25, A 0.80
+INPUT  10450  held: W 0.25, A 0.60
+INPUT  10481  held: W 0.35, A 0.45
+INPUT  10512  held: W 0.40, A 0.35
+INPUT  10543  held: W 0.45, A 0.30
+INPUT  10574  held: W 0.50, A 0.25
+INPUT  10605  held: W 0.65, A 0.30
+INPUT  10636  held: W 0.65, A 0.25
+INPUT  10667  held: W 0.80, A 0.20
+INPUT  10698  held: W 0.75, A 0.10
+INPUT  10760  held: W 0.65, A 0.05
+INPUT  10853  held: W 0.70, A 0.05
+INPUT  10884  held: W 0.80, A 0.05
+INPUT  10946  held: W 0.85, A 0.05
+INPUT  10977  held: W 0.25, A 0.05
+INPUT  11008  held: nothing
+INPUT  11101  held: W 0.25
+INPUT  11132  held: W 0.25, D 0.05
+INPUT  11163  held: W 0.30, D 0.05
+INPUT  11194  held: W 0.45, D 0.05
+INPUT  11225  held: W 0.55, D 0.05
+INPUT  11256  held: W 0.65, D 0.10
+INPUT  11287  held: W 0.75, D 0.10
+INPUT  11318  held: W 0.70, D 0.05
+INPUT  11349  held: W 0.65, D 0.05
+INPUT  11380  held: W 0.55, D 0.05
+INPUT  11411  held: W 0.50, D 0.05
+INPUT  11442  held: W 0.45
+INPUT  11473  held: W 0.40
+INPUT  11504  held: W 0.40, D 0.05
+INPUT  11566  held: W 0.50, D 0.05
+INPUT  11597  held: W 0.75, D 0.05
+INPUT  11628  held: W 0.85, D 0.05
+INPUT  11659  held: W, D 0.05
+INPUT  11690  held: W 0.65, D 0.05
+INPUT  11721  held: W 0.25
+INPUT  11752  held: nothing
+INPUT  11845  held: W 0.25, A 0.05
+INPUT  11907  held: W 0.40, A 0.05
+INPUT  11938  held: W 0.65, A 0.05
+INPUT  11969  held: W 0.80, A 0.05
+INPUT  12000  held: W 0.95, A 0.05
+INPUT  12031  held: W, A 0.10
+INPUT  12062  held: W 0.75, A 0.05
+INPUT  12093  held: W 0.25, A 0.00
+INPUT  12124  held: W 0.25
+INPUT  12155  held: W 0.50
+INPUT  12186  held: W 0.95, D 0.05
+INPUT  12217  held: W 0.35, D 0.00
+INPUT  12248  held: nothing
+INPUT  12279  held: D 0.00
+INPUT  12310  held: nothing
+INPUT  12372  held: A 0.05
+INPUT  12434  held: A 0.00
+INPUT  12465  held: A 0.05
+INPUT  12496  held: W 0.25, A 0.05
+INPUT  12527  held: W 0.30, A 0.05
+INPUT  12558  held: W 0.40, A 0.05
+INPUT  12589  held: W 0.45, A 0.10
+INPUT  12620  held: W 0.55, A 0.10
+INPUT  12651  held: W 0.60, A 0.10
+INPUT  12682  held: W 0.80, A 0.10
+INPUT  12713  held: W 0.80, A 0.05
+INPUT  12744  held: W 0.55, A 0.05
+INPUT  12775  held: A 0.00
+INPUT  12837  held: A 0.05
+INPUT  12868  held: A 0.00
+INPUT  12899  held: A 0.05
+INPUT  12930  held: W 0.25, A 0.05
+INPUT  12961  held: W 0.35, A 0.05
+INPUT  12992  held: W 0.40, A 0.05
+INPUT  13023  held: W 0.50, A 0.00
+INPUT  13054  held: W 0.45
+INPUT  13085  held: W 0.25
+INPUT  13116  held: nothing
+INPUT  13147  held: A 0.00
+INPUT  13178  held: nothing
+INPUT  13240  held: S 0.20
+INPUT  13271  held: S 0.35, A 0.05
+INPUT  13302  held: A 0.00
+INPUT  13333  held: A 0.05
+INPUT  13364  held: A 0.00
+INPUT  13395  held: nothing
+INPUT  13457  held: A 0.00
+INPUT  13488  held: A 0.05
+INPUT  13581  held: S 0.20, A 0.10
+INPUT  13612  held: A 0.15
+INPUT  13643  held: A 0.20
+INPUT  13674  held: A 0.50
+INPUT  13705  held: A 0.55
+INPUT  13736  held: A 0.85
+INPUT  13767  held: A 0.75
+INPUT  13798  held: A 0.85
+INPUT  13829  held: A 0.80
+INPUT  13860  held: A 0.50
+INPUT  13891  held: W 0.25, A 0.45
+INPUT  13922  held: W 0.30, A 0.40
+INPUT  13953  held: W 0.55, A 0.30
+INPUT  13984  held: W 0.50, A 0.20
+INPUT  14015  held: W 0.65, A 0.15
+INPUT  14046  held: W 0.80, A 0.10
+INPUT  14077  held: W 0.65, A 0.05
+INPUT  14108  held: W 0.40, A 0.05
+INPUT  14139  held: W 0.25, A 0.05
+INPUT  14170  held: W 0.25, A 0.00
+INPUT  14201  held: A 0.00
+INPUT  14232  held: nothing
+INPUT  14294  held: W 0.25, A 0.00
+INPUT  14325  held: W 0.25
+INPUT  14356  held: nothing
+INPUT  14480  held: A 0.00
+INPUT  14511  held: S 0.35, A 0.05
+INPUT  14542  held: A 0.00
+INPUT  14573  held: A 0.05
+INPUT  14604  held: nothing
+INPUT  14666  held: D 0.00
+INPUT  14697  held: D 0.05
+INPUT  14728  held: D 0.00
+INPUT  14759  held: D 0.10
+INPUT  14790  held: D 0.15
+INPUT  14821  held: D 0.10
+INPUT  14852  held: D 0.30
+INPUT  14883  held: D 0.35
+INPUT  14914  held: D 0.40
+INPUT  14945  held: D 0.55
+INPUT  14976  held: D 0.50
+INPUT  15007  held: D 0.65
+INPUT  15038  held: D 0.55
+INPUT  15069  held: D 0.45
+INPUT  15100  held: D 0.60
+INPUT  15131  held: D 0.50
+INPUT  15162  held: D 0.45
+INPUT  15193  held: D 0.60
+INPUT  15224  held: W 0.25, D 0.55
+INPUT  15255  held: W 0.50, D 0.95
+INPUT  15286  held: W, D 0.60
+INPUT  15317  held: W 0.75, D 0.30
+INPUT  15348  held: D 0.10
+INPUT  15379  held: nothing
+INPUT  15410  held: A 0.05
+INPUT  15441  held: W 0.25, A 0.05
+INPUT  15472  held: W 0.25, A 0.10
+INPUT  15503  held: W 0.40, A 0.05
+INPUT  15534  held: W 0.85, A 0.10
+INPUT  15565  held: W 0.25, A 0.05
+INPUT  15596  held: S 0.25, A 0.05
+INPUT  15627  held: nothing
+INPUT  15689  held: D 0.05
+INPUT  15720  held: W 0.25, D 0.05
+INPUT  15751  held: W 0.40, D 0.05
+INPUT  15782  held: W 0.35, D 0.05
+INPUT  15813  held: nothing
+INPUT  15906  held: A 0.05
+INPUT  15999  held: A 0.00
+INPUT  16061  held: S 0.40, A 0.00
+INPUT  16092  held: S 0.20, A 0.05
+INPUT  16123  held: A 0.05
+INPUT  16185  held: nothing
+INPUT  16340  held: A 0.05
+INPUT  16402  held: A 0.15
+INPUT  16433  held: A 0.25
+INPUT  16464  held: A 0.55
+INPUT  16495  held: A 0.60
+INPUT  16526  held: A 0.90
+INPUT  16557  held: A 0.85
+INPUT  16588  held: A 0.70
+INPUT  16619  held: A 0.75
+INPUT  16650  held: A 0.65
+INPUT  16681  held: A 0.45
+INPUT  16712  held: W 0.25, A 0.40
+INPUT  16743  held: W 0.30, A 0.30
+INPUT  16774  held: W 0.55, A 0.35
+INPUT  16805  held: W 0.55, A 0.20
+INPUT  16836  held: W 0.80, A 0.15
+INPUT  16867  held: W, A 0.10
+INPUT  16898  held: W 0.65, A 0.05
+INPUT  16929  held: W 0.30, A 0.05
+INPUT  16960  held: nothing
+INPUT  16991  held: A 0.00
+INPUT  17022  held: A 0.05
+INPUT  17053  held: A 0.00
+INPUT  17177  held: W 0.25
+INPUT  17208  held: W 0.30, A 0.00
+INPUT  17239  held: nothing
+INPUT  17270  held: S 0.25
+INPUT  17301  held: nothing
+INPUT  17394  held: D 0.00
+INPUT  17425  held: D 0.05
+INPUT  17456  held: S 0.30
+INPUT  17487  held: nothing
+INPUT  17549  held: S 0.25, D 0.05
+INPUT  17580  held: nothing
+INPUT  17611  held: D 0.05
+INPUT  17766  held: D 0.10
+INPUT  17828  held: D 0.15
+INPUT  17859  held: D 0.20
+INPUT  17890  held: D 0.45
+INPUT  17952  held: D 0.40
+INPUT  17983  held: D 0.55
+INPUT  18014  held: D 0.50
+INPUT  18045  held: D 0.65
+INPUT  18076  held: D 0.55
+INPUT  18107  held: D 0.50
+INPUT  18138  held: D 0.65
+INPUT  18169  held: D 0.60
+INPUT  18200  held: D 0.55
+INPUT  18231  held: W 0.50, D 0.90
+INPUT  18262  held: W, D 0.55
+INPUT  18293  held: W 0.70, D 0.30
+INPUT  18324  held: S 0.20, D 0.05
+INPUT  18355  held: nothing
+INPUT  18386  held: A 0.05
+INPUT  18510  held: W 0.25, A 0.10
+INPUT  18572  held: W 0.35, A 0.10
+INPUT  18603  held: W 0.65, A 0.10
+INPUT  18634  held: W 0.70, A 0.05
+INPUT  18665  held: W 0.25, A 0.05
+INPUT  18696  held: A 0.00
+INPUT  18727  held: S 0.30
+INPUT  18758  held: nothing
+INPUT  18851  held: A 0.05
+INPUT  18913  held: W 0.95, A 0.10
+INPUT  18944  held: W 0.55, A 0.10
+INPUT  18975  held: S 0.35, A 0.10
+INPUT  19006  held: S 0.25, A 0.05
+INPUT  19037  held: A 0.05
+INPUT  19068  held: A 0.00
+INPUT  19099  held: nothing
+INPUT  19130  held: D 0.05
+INPUT  19161  held: W 0.25, D 0.05
+INPUT  19223  held: W 0.25, D 0.15
+INPUT  19254  held: W 0.25, D 0.20
+INPUT  19285  held: W 0.45, D 0.25
+INPUT  19316  held: W 0.50, D 0.20
+INPUT  19347  held: W 0.80, D 0.20
+INPUT  19378  held: W, D 0.20
+INPUT  19409  held: W, D 0.10
+INPUT  19440  held: W 0.50, D 0.05
+INPUT  19471  held: W 0.60
+INPUT  19502  held: W 0.75
+FILM  19512  the loop road: at sample 1028 (van (-5.5, -0.2, 67.9), Ethan (-6.4, 0.1, 70.3))
+INPUT  19512  W, S, A, D (analog, steering for each point in turn) at up to 5 m/s: into the depot's yard, to Maya
+INPUT  19533  held: S 0.95, A
+INPUT  19564  held: A
+INPUT  19626  held: nothing
+INPUT  19657  held: D 0.35
+INPUT  19688  held: D 0.20
+INPUT  19719  held: D 0.10
+INPUT  19750  held: D 0.05
+STATE  19894  cutscene:confrontation_wide
+FILM  19895  objective: MAYA
+FILM  19897  cutscene: the confrontation (TWO DAYS LATER, MISSION FOUR)
+INPUT  19905  held: nothing
+FILM  20016  subtitle: ETHAN: Whose phone was that, Maya? Your number's in it.
+FILM  20256  subtitle: MAYA: The jobs. The routes. They came through me.
+STATE  20256  cutscene:confrontation_ethan
+FILM  20465  subtitle: ETHAN: They tried to kill me tonight.
+FILM  20645  subtitle: MAYA: I know. I'm married, Ethan. To Adrian Vale.
+STATE  20678  cutscene:confrontation_maya
+FILM  20879  subtitle: ETHAN: Vale. Vale Freight.
+FILM  21023  subtitle: MAYA: We have a daughter. Lily. She's five.
+FILM  21227  subtitle: ETHAN: She's five? You've had a daughter for five years?
+STATE  21280  cutscene:confrontation_two
+FILM  21432  subtitle: MAYA: He has her. If I don't do what he says...
+FILM  21648  subtitle: ETHAN: So you chose. Her over me.
+FILM  21828  subtitle: MAYA: That's not what this is. Please. Listen to it. Then decide.
+STATE  22002  cutscene:confrontation_leave
+FILM  22080  subtitle: ETHAN: I raised you, Maya.
+FILM  22248  subtitle: ETHAN: Don't call me.
+STATE  22424  cutscene:confrontation_days
+STATE  22666  cutscene:confrontation_title
+FILM  22968  cutscene over: the confrontation (TWO DAYS LATER, MISSION FOUR)
+STATE  22968  van:D
+FILM  22969  objective: FIND WHAT'S BUZZING
+FILM  22978  prompt: E  Find what's buzzing
+INPUT  23087  E (Find what's buzzing)
+FILM  23088  objective: 
+FILM  23088  subtitle: ADRIAN: Bring him to berth 2. One more run. Lily comes home after.
+STATE  23088  document van:D
+FILM  23090  the voice memo
+FILM  23358  subtitle: MAYA: You said she'd come home last time.
+FILM  23546  subtitle: ADRIAN: This time it's him or her. Choose.
+FILM  23730  subtitle: : A long silence.
+FILM  23844  subtitle: MAYA: No.
+FILM  23916  subtitle: ADRIAN: You'd pick your brother over your own daughter?
+FILM  24146  subtitle: MAYA: I won't buy her life with his. And I won't leave her with you.
+FILM  24453  objective: MEET MAYA AT THE VIEWPOINT
+FILM  24453  subtitle: ETHAN: ...Maya.
+FILM  24453  her text and the rest of her phone; reading
+FILM  24813  backing out of the bay at van (50.9, -0.1, 184.6), Ethan (53.2, 0.1, 185.6)
+INPUT  24813  W, S, A, D (analog, steering for each point in turn) at up to 3 m/s backwards: straight back out of the bay
+INPUT  24813  Q (the lever: N)
+STATE  24814  van:N
+INPUT  24817  Q (the lever: R)
+STATE  24818  van:R
+INPUT  24834  held: W 0.85
+INPUT  24865  held: W 0.50
+INPUT  24896  held: W 0.35
+INPUT  24927  held: W 0.25
+INPUT  24989  held: nothing
+INPUT  25135  Q (the lever: N)
+STATE  25136  van:N
+INPUT  25137  Q (the lever: D)
+INPUT  25138  D held, W 0.45 (forward, the wheel right round, to face west)
+STATE  25138  van:D
+INPUT  25144  held: W 0.45, D
+INPUT  25392  held: S 0.40, D
+INPUT  25423  held: S
+INPUT  25426  W, S, A, D (analog, steering for each point in turn) at up to 5 m/s: along the forecourt and out of the east driveway
+INPUT  25454  held: W, D 0.60
+INPUT  25485  held: W 0.80, D 0.45
+INPUT  25516  held: W 0.50, D 0.40
+INPUT  25547  held: W 0.35, A 0.05
+INPUT  25578  held: W 0.25, A 0.05
+INPUT  25609  held: W 0.25, A 0.00
+INPUT  25640  held: W 0.25, D 0.25
+INPUT  25671  held: W 0.25, D 0.15
+INPUT  25702  held: W 0.25, D
+INPUT  25733  held: D
+INPUT  25764  held: W 0.25, D 0.75
+INPUT  25795  held: W 0.25, A 0.95
+INPUT  25826  held: W 0.25, A
+INPUT  25919  held: W 0.25, A 0.85
+INPUT  25950  held: A 0.75
+INPUT  25957  W, S, A, D (analog, the road's lane 0.7 m right of its middle, a few metres ahead) at up to 13 m/s, the loop road backward to sample 406: back over the hill to the viewpoint
+INPUT  25981  held: W, D 0.70
+INPUT  26012  held: W, D 0.45
+INPUT  26043  held: W, D 0.15
+INPUT  26074  held: W, D 0.05
+INPUT  26105  held: W 0.65
+INPUT  26136  held: W 0.45, A 0.00
+INPUT  26167  held: W 0.35, A 0.00
+INPUT  26198  held: W 0.30, A 0.00
+INPUT  26229  held: A 0.00
+INPUT  26260  held: nothing
+INPUT  26291  held: A 0.00
+INPUT  26322  held: nothing
+INPUT  26415  held: D 0.05
+INPUT  26508  held: D 0.10
+INPUT  26570  held: D 0.15
+INPUT  26632  held: W 0.25, D 0.15
+INPUT  26725  held: D 0.15
+INPUT  26787  held: W 0.25, D 0.15
+INPUT  26818  held: W 0.25, D 0.20
+INPUT  26849  held: D 0.20
+INPUT  26911  held: W 0.25, D 0.20
+INPUT  26942  held: W 0.25, D 0.15
+INPUT  27004  held: D 0.15
+INPUT  27035  held: W 0.25, D 0.15
+INPUT  27128  held: D 0.20
+INPUT  27159  held: W 0.25, D 0.20
+INPUT  27190  held: D 0.20
+INPUT  27221  held: W 0.25, D 0.15
+INPUT  27345  held: D 0.15
+INPUT  27376  held: D 0.20
+INPUT  27438  held: W 0.25, D 0.15
+INPUT  27469  held: D 0.15
+INPUT  27531  held: W 0.25, D 0.15
+INPUT  27624  held: W 0.25, D 0.10
+INPUT  27655  held: D 0.20
+INPUT  27717  held: W 0.25, D 0.15
+INPUT  27779  held: D 0.15
+INPUT  27841  held: W 0.25, D 0.15
+INPUT  27934  held: D 0.20
+INPUT  27965  held: W 0.25, D 0.20
+INPUT  28058  held: D 0.15
+INPUT  28120  held: W 0.25, D 0.15
+INPUT  28213  held: W 0.30, D 0.20
+INPUT  28244  held: W 0.35, D 0.20
+INPUT  28275  held: W 0.35, D 0.15
+INPUT  28306  held: W 0.50, D 0.25
+INPUT  28337  held: W 0.50, D 0.15
+INPUT  28368  held: W 0.70, D 0.15
+INPUT  28399  held: W, D 0.10
+INPUT  28430  held: W, D 0.05
+INPUT  28461  held: W 0.35
+INPUT  28492  held: W 0.50
+INPUT  28523  held: W 0.55
+INPUT  28554  held: W 0.60
+INPUT  28585  held: W 0.25
+INPUT  28616  held: nothing
+INPUT  28678  held: W 0.50
+INPUT  28709  held: nothing
+INPUT  28802  held: D 0.00
+INPUT  28833  held: nothing
+INPUT  28864  held: A 0.05
+INPUT  28895  held: A 0.00
+INPUT  28926  held: A 0.10
+INPUT  28988  held: W 0.25, A 0.10
+INPUT  29050  held: W 0.45, A 0.20
+INPUT  29081  held: W 0.50, A 0.25
+INPUT  29112  held: W, A 0.20
+INPUT  29143  held: W, A 0.15
+INPUT  29174  held: W 0.70, A 0.10
+INPUT  29205  held: A 0.10
+INPUT  29236  held: A 0.05
+INPUT  29267  held: nothing
+INPUT  29298  held: D 0.05
+INPUT  29329  held: W 0.25, D 0.10
+INPUT  29360  held: W 0.45, D 0.10
+INPUT  29391  held: W 0.65, D 0.10
+INPUT  29422  held: W 0.90, D 0.05
+INPUT  29453  held: W, D 0.05
+INPUT  29484  held: W 0.75
+INPUT  29515  held: W 0.60
+INPUT  29546  held: nothing
+INPUT  29639  held: D 0.00
+INPUT  29670  held: nothing
+INPUT  29701  held: D 0.05
+INPUT  29732  held: W 0.25, D 0.05
+INPUT  29794  held: W 0.30, D 0.05
+INPUT  29825  held: W 0.35, D 0.05
+INPUT  29856  held: W 0.40, D 0.05
+INPUT  29887  held: W 0.50, D 0.05
+INPUT  29918  held: W, D 0.15
+INPUT  29949  held: W, D 0.10
+INPUT  29980  held: W 0.25, D 0.05
+INPUT  30011  held: D 0.05
+INPUT  30073  held: W 0.25, D 0.05
+INPUT  30135  held: W 0.30, D 0.10
+INPUT  30166  held: W 0.30, D 0.05
+INPUT  30197  held: W 0.35, D 0.05
+INPUT  30259  held: W 0.35, A 0.00
+INPUT  30290  held: W 0.35, A 0.10
+INPUT  30321  held: W 0.35, A 0.20
+INPUT  30352  held: W 0.35, A 0.15
+INPUT  30383  held: W 0.35, A 0.20
+INPUT  30414  held: W 0.35, A 0.25
+INPUT  30445  held: W 0.35, A 0.35
+INPUT  30476  held: W 0.35, A 0.40
+INPUT  30507  held: W 0.30, A 0.45
+INPUT  30538  held: W 0.30, A 0.50
+INPUT  30662  held: W 0.25, A 0.50
+INPUT  30755  held: W 0.25, A 0.45
+INPUT  30848  held: W 0.25, A 0.40
+INPUT  30910  held: W 0.30, A 0.35
+INPUT  30941  held: W 0.35, A 0.45
+INPUT  30972  held: W 0.65, A 0.40
+INPUT  31003  held: W 0.75, A 0.30
+INPUT  31034  held: W 0.85, A 0.20
+INPUT  31065  held: W 0.90, A 0.15
+INPUT  31096  held: W 0.95, A 0.10
+INPUT  31127  held: W 0.70, A 0.10
+INPUT  31158  held: W 0.60, A 0.05
+INPUT  31251  held: W 0.65, A 0.05
+INPUT  31313  held: W 0.70, A 0.05
+INPUT  31344  held: W 0.80, A 0.05
+INPUT  31375  held: W 0.80, A 0.00
+INPUT  31406  held: W 0.85, A 0.00
+INPUT  31437  held: W 0.60
+INPUT  31468  held: W 0.45
+INPUT  31499  held: W 0.35
+INPUT  31530  held: W 0.40
+INPUT  31592  held: W 0.45
+INPUT  31623  held: W 0.50, D 0.00
+INPUT  31685  held: W 0.55, D 0.00
+INPUT  31716  held: W 0.55
+INPUT  31747  held: W 0.60, D 0.00
+INPUT  31778  held: W 0.65, D 0.00
+INPUT  31809  held: W 0.65
+INPUT  31840  held: W 0.25
+INPUT  31871  held: D 0.00
+INPUT  31902  held: nothing
+INPUT  32026  held: W 0.25
+INPUT  32088  held: W 0.25, D 0.00
+INPUT  32119  held: W 0.30, D 0.05
+INPUT  32181  held: W 0.35, D 0.10
+INPUT  32212  held: W 0.35, D 0.15
+INPUT  32243  held: W 0.35, D 0.20
+INPUT  32274  held: W 0.35, D 0.10
+INPUT  32305  held: W 0.30, D 0.15
+INPUT  32336  held: W 0.30, D 0.20
+INPUT  32398  held: W 0.30, D 0.35
+INPUT  32460  held: W 0.30, D 0.20
+INPUT  32491  held: W 0.30, D 0.30
+INPUT  32522  held: W 0.25, D 0.35
+INPUT  32553  held: W 0.25, D 0.45
+INPUT  32584  held: W 0.25, D 0.50
+INPUT  32615  held: W 0.25, D 0.60
+INPUT  32646  held: W 0.30, D 0.65
+INPUT  32677  held: W 0.30, D 0.95
+INPUT  32708  held: W 0.30, D 0.90
+INPUT  32739  held: W 0.30, D 0.80
+INPUT  32770  held: W 0.40, D 0.75
+INPUT  32801  held: W 0.60, D 0.70
+INPUT  32832  held: W 0.80, D 0.45
+INPUT  32863  held: W, D 0.35
+INPUT  32894  held: W, D 0.15
+INPUT  32925  held: W, D 0.10
+INPUT  32956  held: W 0.90, D 0.05
+INPUT  32987  held: W 0.65, D 0.00
+INPUT  33018  held: W 0.50, D 0.00
+INPUT  33049  held: W 0.45, D 0.00
+INPUT  33080  held: W 0.45
+INPUT  33111  held: W 0.45, D 0.05
+INPUT  33173  held: W 0.50, D 0.00
+INPUT  33235  held: W 0.90, D 0.05
+INPUT  33266  held: W, D 0.05
+INPUT  33297  held: W 0.35, D 0.05
+INPUT  33328  held: W 0.25, D 0.00
+INPUT  33359  held: nothing
+INPUT  33390  held: W 0.25
+INPUT  33421  held: W 0.25, A 0.05
+INPUT  33452  held: W 0.35, A 0.05
+INPUT  33483  held: W 0.65, A 0.05
+INPUT  33514  held: W 0.95, A 0.05
+INPUT  33545  held: W, A 0.05
+INPUT  33576  held: W 0.25, A 0.05
+INPUT  33607  held: nothing
+INPUT  33669  held: A 0.00
+INPUT  33700  held: nothing
+INPUT  33731  held: W 0.25, D 0.05
+INPUT  33762  held: W 0.35, D 0.05
+INPUT  33793  held: W 0.65, D 0.05
+INPUT  33824  held: W, D 0.10
+INPUT  33855  held: W 0.25, D 0.05
+INPUT  33886  held: D 0.05
+INPUT  33917  held: D 0.00
+INPUT  33948  held: D 0.05
+INPUT  33979  held: W 0.25, D 0.10
+INPUT  34041  held: W 0.30, D 0.05
+INPUT  34072  held: W 0.35, D 0.05
+INPUT  34134  held: W 0.35, A 0.00
+INPUT  34165  held: W 0.35, A 0.10
+INPUT  34196  held: W 0.35, A 0.20
+INPUT  34227  held: W 0.30, A 0.10
+INPUT  34258  held: W 0.30, A 0.20
+INPUT  34289  held: W 0.30, A 0.25
+INPUT  34320  held: W 0.30, A 0.30
+INPUT  34351  held: W 0.30, A 0.35
+INPUT  34382  held: W 0.30, A 0.40
+INPUT  34413  held: W 0.30, A 0.45
+INPUT  34506  held: W 0.25, A 0.45
+INPUT  34723  held: W 0.25, A 0.65
+INPUT  34785  held: W 0.25, A 0.60
+INPUT  34816  held: W 0.40, A 0.55
+INPUT  34847  held: W 0.60, A 0.60
+INPUT  34878  held: W 0.75, A 0.45
+INPUT  34909  held: W 0.90, A 0.30
+INPUT  34940  held: W, A 0.20
+INPUT  34971  held: W, A 0.10
+INPUT  35033  held: W, A 0.05
+INPUT  35064  held: W 1.00, A 0.05
+INPUT  35095  held: W 0.80
+INPUT  35126  held: W 0.70, A 0.00
+INPUT  35157  held: W 0.55
+INPUT  35188  held: W 0.50
+INPUT  35219  held: W 0.45
+INPUT  35281  held: W 0.40
+INPUT  35312  held: W 0.45
+INPUT  35374  held: W 0.45, D 0.00
+INPUT  35405  held: W 0.45
+INPUT  35436  held: W 0.45, D 0.00
+INPUT  35467  held: W 0.50
+INPUT  35498  held: W 0.25
+INPUT  35529  held: nothing
+INPUT  35560  held: S 0.25, D 0.00
+INPUT  35591  held: nothing
+INPUT  35715  held: W 0.25, D 0.05
+INPUT  35777  held: W 0.25, D 0.10
+INPUT  35808  held: W 0.30, D 0.10
+INPUT  35839  held: W 0.30, D 0.05
+INPUT  35870  held: W 0.30, D 0.10
+INPUT  35901  held: W 0.30, D 0.15
+INPUT  35932  held: W 0.30, D 0.10
+INPUT  35963  held: W 0.30, D 0.15
+INPUT  36025  held: W 0.30, D 0.30
+INPUT  36118  held: W 0.25, D 0.20
+INPUT  36149  held: W 0.25, D 0.30
+INPUT  36180  held: W 0.25, D 0.40
+INPUT  36211  held: W 0.25, D 0.50
+INPUT  36242  held: W 0.25, D 0.55
+INPUT  36273  held: W 0.25, D 0.65
+INPUT  36304  held: W 0.30, D 0.65
+INPUT  36335  held: W 0.30, D 0.90
+INPUT  36366  held: W 0.30, D 0.80
+INPUT  36397  held: W 0.30, D 0.70
+INPUT  36428  held: W 0.55, D 0.70
+INPUT  36459  held: W 0.65, D 0.50
+INPUT  36490  held: W 0.75, D 0.30
+INPUT  36521  held: W, D 0.25
+INPUT  36552  held: W, D 0.10
+INPUT  36583  held: W, D 0.05
+INPUT  36614  held: W 0.80, D 0.05
+INPUT  36645  held: W 0.75, D 0.05
+INPUT  36676  held: W 0.70, D 0.00
+INPUT  36707  held: W 0.80, D 0.00
+INPUT  36738  held: W 0.75, D 0.00
+INPUT  36769  held: W 0.70
+INPUT  36800  held: W 0.60
+INPUT  36831  held: W 0.45, D 0.00
+INPUT  36862  held: W 0.30
+INPUT  36893  held: W 0.25
+INPUT  36955  held: W 0.25, D 0.05
+INPUT  36986  held: W 0.25
+INPUT  37017  held: W 0.25, D 0.05
+INPUT  37048  held: W 0.45, D 0.05
+INPUT  37079  held: W 0.55, D 0.05
+INPUT  37110  held: W 0.65, D 0.05
+INPUT  37141  held: W 0.80, D 0.05
+INPUT  37172  held: W 0.65, D 0.00
+INPUT  37203  held: W 0.25, D 0.00
+INPUT  37234  held: nothing
+INPUT  37327  held: D 0.00
+INPUT  37358  held: D 0.05
+INPUT  37451  held: D 0.10
+INPUT  37482  held: D 0.05
+INPUT  37513  held: W 0.25, D 0.10
+INPUT  37575  held: W 0.35, D 0.10
+INPUT  37606  held: W 0.35, D 0.05
+INPUT  37637  held: W 0.45, D 0.10
+INPUT  37668  held: W 0.70, D 0.10
+INPUT  37699  held: W 0.80, D 0.10
+INPUT  37730  held: W 0.85, D 0.05
+INPUT  37761  held: W 0.25, D 0.00
+INPUT  37792  held: nothing
+INPUT  37854  held: W 0.25
+INPUT  37885  held: W 0.55, A 0.05
+INPUT  37916  held: A 0.05
+INPUT  37947  held: nothing
+INPUT  38009  held: D 0.05
+INPUT  38133  held: W 0.25, D 0.05
+INPUT  38164  held: W 0.30, D 0.05
+INPUT  38195  held: W 0.35, D 0.05
+INPUT  38226  held: W 0.60, D 0.05
+INPUT  38257  held: nothing
+INPUT  38381  held: A 0.05
+INPUT  38536  held: A 0.00
+INPUT  38567  held: A 0.05
+INPUT  38598  held: A 0.00
+INPUT  38660  held: A 0.05
+INPUT  38815  held: W 0.25, A 0.05
+INPUT  38846  held: W 0.40, A 0.05
+INPUT  38877  held: W 0.45, A 0.05
+INPUT  38908  held: W 0.25, A 0.05
+INPUT  38939  held: nothing
+INPUT  39063  held: D 0.00
+INPUT  39094  held: D 0.05
+INPUT  39125  held: D 0.00
+INPUT  39156  held: D 0.05
+INPUT  39249  held: nothing
+INPUT  39280  held: D 0.05
+INPUT  39373  held: D 0.15
+INPUT  39466  held: D 0.20
+INPUT  39559  held: D 0.35
+INPUT  39590  held: D 0.20
+INPUT  39621  held: D 0.50
+FILM  39662  the loop road: at sample 406 (van (455.4, 43.7, -117.9), Ethan (457.9, 44.0, -118.3))
+INPUT  39683  held: S
+STATE  39694  cutscene:reconciliation_wide
+FILM  39696  cutscene: the reconciliation
+INPUT  39714  held: nothing
+FILM  39816  subtitle: MAYA: I'm not asking you to forgive me.
+FILM  40008  subtitle: MAYA: I thought about saying yes. I need you to know that.
+STATE  40056  cutscene:reconciliation_maya
+FILM  40235  subtitle: ETHAN: I heard.
+FILM  40355  subtitle: ETHAN: I heard you say no, too.
+FILM  40523  subtitle: ETHAN: Then why 'He trusts me'? That was your number.
+FILM  40727  subtitle: MAYA: He stood over me while I typed it. If I didn't, Lily would pay. So I sent you in. And I cut the lights.
+STATE  40778  cutscene:reconciliation_ethan
+FILM  41052  subtitle: ETHAN: I forgive you. But I can't just trust you like I did.
+FILM  41292  subtitle: MAYA: I know.
+FILM  41412  subtitle: MAYA: He knows I turned. He's taking Lily tonight. A private plane, from the airfield.
+STATE  41440  cutscene:reconciliation_two
+FILM  41688  subtitle: ETHAN: Then we bring her home.
+FILM  41856  subtitle: MAYA: Bring her home. And come home yourself.
+FILM  42222  cutscene over: the reconciliation
+STATE  42222  van:D
+FILM  42223  objective: ANSWER MAYA
+FILM  42223  notice: Checkpoint saved
+FILM  42223  checkpoint at stage 2: ANSWER MAYA
+FILM  42403  RESULT ok (706.7 s of game time)
+RESULT ok
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+EXIT 0

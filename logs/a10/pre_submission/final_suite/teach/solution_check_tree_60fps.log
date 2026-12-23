@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+Exercise 1 (O1): the Selector and the Sequence, watched through the guard.
+PASS: E1a: the guard walks from A to B, waits there 1 s, turns round and walks back to A. He walked 22.97 m in 20 s; reached B: after 7.58 s; stood there 1.92 s (1 s and his turn: 1.0 to 2.2 s allowed); back at A: after 15.97 s.
+PASS: E1b: when he sees the player (after 1.45 s), the guard, walking his round until then (true), stops within 0.5 s (true) and faces her (0° off; 15° allowed).
+PASS: E1c: when she is out of sight again (after 0.40 s), within 0.5 s the guard walks his round again: he moved 0.32 m.
+CHECK_TREE RESULT: 3/3 passed; 0 failed

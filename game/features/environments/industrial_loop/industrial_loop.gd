@@ -35,6 +35,7 @@ const OFFICE_HEIGHT := 3.6
 const HillTerrain = preload("hill_terrain.gd")
 const GhatDressing = preload("ghat_dressing.gd")
 const BusStop = preload("bus_stop.gd")
+const ForestTrack = preload("forest_track.gd")
 const LampRain = preload("lamp_rain.gd")
 const SiteOffice = preload("art/office/site_office.glb")
 const Streetlight = preload("art/streetlight/streetlight.glb")
@@ -178,6 +179,10 @@ var run_sheet_spot := Vector3.ZERO
 var office_transform := Transform3D.IDENTITY
 var forest: Node3D
 var forest_floor: Node3D
+## Mission 2's hideout off the hill road (`forest_track.gd`), and every plot the forest cleared
+## after its draws (the track's among them).
+var forest_track: Node3D
+var forest_plots: Array[Rect2] = []
 ## The coastal strip east of the rim (Mission 3's step 2), its waterfront and airfield to come.
 var harbour_flats: Node3D
 var _road_asphalt: Material
@@ -1152,8 +1157,17 @@ func _forest() -> void:
 	var plots: Array[Rect2] = [TownStation.PLOT, CONTAINER_YARD_PLOT, COMPOUND_PLOT,
 		COMPOUND_DRIVE_PLOT, EAST_CUT_PLOT]
 	plots.append_array(crossing.cleared_after)
+	plots.append_array(ForestTrack.clearing(road))
+	forest_plots = plots
 	forest.build(road_points, FOREST_CLEARANCE, clearings, TERRAIN_AREA.grow(-4.0),
 		PLAYABLE_AREA, 42019, terrain, plots)
+	forest_track = ForestTrack.new()
+	forest_track.name = "ForestTrack"
+	add_child(forest_track)
+	var track_surface := _surface("leaf_scattered_gravel", 2.2, false)
+	track_surface.albedo_color = Color(0.34, 0.31, 0.28)
+	track_surface.cull_mode = BaseMaterial3D.CULL_DISABLED
+	forest_track.build(road, terrain, track_surface, forest)
 	forest_floor = ForestFloor.new()
 	forest_floor.name = "ForestFloor"
 	add_child(forest_floor)

@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+Exercise 4 (O4): the order of the branches is their priority.
+FAIL: E4: Finish Exercise 1 first: after 2.5 s the guard's tree has not chosen a branch (he is 'idle'), so the Selector and Sequence in bt/ are not done yet. Exercise 4 needs them.
+CHECK_PRIORITY RESULT: 0/1 passed; 1 failed

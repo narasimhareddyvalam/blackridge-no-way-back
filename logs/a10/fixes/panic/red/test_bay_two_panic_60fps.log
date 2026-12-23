@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: P1: the clip library res://animations/ethan_panic.tres exists
+ERROR: Error calling method from 'all': 'GDScript::<anonymous lambda>': Cannot convert argument 1 from Object to Object.
+   at: all (core/variant/array.cpp:708)
+   GDScript backtrace (most recent call first):
+       [0] _ending_checks (res://tests/test_bay_two_panic.gd:328)
+FAIL: P2: in "frozen" his own player on panic/Panic in 0 of 474 frames, running (-1.00 to -1.00 s), seated (true), his wrists within 0.000 m of the rim (under 0.03); the app asks driver.gd (false); the game scripts naming the clip []
+FAIL: P3: the shot's camera at most 2.58 m from his head (1.5), his head in front of it (true) and in the middle of the frame (yes); a key of 2.1 or more within 1.0 m of his head (false), none casting shadows (true), gone at the crossing (false)
+FAIL: P4: the shots ["bay_two", "frozen", "far"]; in "yard" the van seen (false), nothing solid between (true), the man on the road not in it (true), no words (true); the crossing shown (true), the longest black from "frozen" 2.18 s (0.5 at most)
+BAY TWO PANIC RESULT: 0/4 passed; 4 failed
+WARNING: 99 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 31 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: the video arrives on a phone held in frame (true), its screen a SubViewport shown on it (true), playing (true) for about 14 s (14.0 s)
+PASS: P1b: in place of the text note (its page shown: false; the clip's words kept for it: true), the TEXT kept beside the phone ("Talk to the police and this goes with yo", clear of it: true)
+PASS: P2: its camera is the shelter camera's own view (true, fov 62.0), the CCTV time "THU  23:52:00" and REC shown (true)
+PASS: P3: at the hit (7.0 s in) the van, the man and the crossing are in the frame (["van", "man", "crossing"]), the van's nose at the man (0.12 m)
+PASS: P3b: then the video holds the frame and zooms in on the van's plate, BR 048, until it is 156 px across a 480 px frame
+PASS: P1c: it plays its 14.0 s and puts the phone away (true), its van and man gone from the crossing (true), the world's lights as before (230, 230)
+PASS: P5: the phone only displays: the mission, the van and Ethan as they were (true), the real van never replayed (true), the save untouched
+PASS: P4: the MISSING poster shows a photo (true) rendered from the man's own model (true), head and shoulders (true), on the poster beside its words (true), the words unchanged (true)
+PASS: P4b: another page shows no photo, its words as they were (true)
+PHONE VIDEO RESULT: 9/9 passed; 0 failed
+WARNING: 28 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

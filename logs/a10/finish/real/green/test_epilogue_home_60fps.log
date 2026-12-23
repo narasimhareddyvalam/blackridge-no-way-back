@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: H1: the home's props, by kind { "Sidewalk": 2, "Drive": 3, "Car": 3, "Mailbox": 1, "Bin": 2, "Garden": 10, "Porch": 4, "Hose": 1, "Toy": 1, "Hydrant": 1, "Fence": 3, "Neighbour": 2, "Pole": 3, "Wire": 6, "Tree": 15, "Lawn": 1 }; short: []
+PASS: H2: every prop on the ground (58 props; off it: [])
+PASS: H3: no prop between a shot's camera and what it looks at (11 shots; blocked: [])
+PASS: H4: the home's triangles 3432857 (budget 4500000)
+EPILOGUE HOME RESULT: 4/4 passed; 0 failed

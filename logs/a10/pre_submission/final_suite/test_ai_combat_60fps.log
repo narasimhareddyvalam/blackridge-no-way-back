@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: R13: a shot he cannot see: he heard where it came from (true), runs there (true), searches there standing (true), turning 230 degrees, for 5.03 s (5 s)
+PASS: R13: then he gives up and walks his round again (patrol, Walk)
+PASS: R16: his panel says DOWN and no row answers on this tick (true): ADRIANSMAN1: DOWN | suspicion ░░░░░░░░░░ 0.00 | Attack  — | Alert  — | Chase  — |     Knows where he was?  — |     Run there and search  — |     Give up  — | Patrol  —
+PASS: R14: two rounds put him down (true); in plain sight 8 m off for 2 s he stays down and still (true) and fires nothing (0 shots)
+PASS: R15: every state any man reported was one of ["patrol", "alert", "chase", "attack", "down"] (all were)
+AI COMBAT RESULT: 5/5 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -27,7 +27,7 @@ daughter hostage.
 | **4 · Last Run** | Ethan forgives Maya, and together they get Lily back the night Adrian tries to fly her out |
 
 Story cutscenes, an epilogue and a final stinger tie the missions together. The design is in
-[GDD.md](GDD.md), every feature labelled proposed, implemented, tested or human decision pending.
+[GDD.md](GDD.md), every feature labelled proposed, implemented or tested, every human decision made by the author.
 
 **Engine:** Godot 4.7.2 stable (standard, GDScript). **Renderer:** Forward+ on Metal, with MetalFX
 temporal upscaling on macOS. **Made on:** a MacBook Air M4 (16 GB), macOS.
@@ -175,9 +175,9 @@ Assignment 8's pitch (`git show a8:pitch/PROJECT-BRIEF.md`) promised four things
 | Will exist | Status |
 | --- | --- |
 | A current macOS export, measured on power and battery | **Changed**: exported and run; the game's frame rate measured in its window, not the exported app's (before C89 9.4 FPS on battery and 12.3 on power; on the final build 67.6 on battery) |
-| The author's own play of Missions 2 and 3, and its fixes; story improvements | **Changed**: the story reworked into four missions; the author's playtest still to record |
+| The author's own play of Missions 2 and 3, and its fixes; story improvements | **Delivered**, for four missions: the story reworked into four (C71 to C83); the author played everything, iterated and approved it (2026-12-20), and the fixes from that play are C88 to C101 |
 | A test report for all three missions that a stranger can rerun | **Delivered**, for four missions |
-| Voices for the story scenes | **Dropped**: subtitles, as the design said |
+| Voices for the story scenes | **Delivered**: every spoken line voiced with ElevenLabs, a voice for each speaker, the subtitles kept (C94) |
 
 The evidence for each is in [TEST-REPORT.md](TEST-REPORT.md).
 
@@ -274,8 +274,8 @@ instruments, live-view camera wiring, windows, wipers, lights, synthesized audio
 a depot test objective, and basic third-person entry/exit.
 
 The approved steering, audio-loop, checkpoint-feedback, and measured-speed fixes
-are implemented. The retained regression suite passes **64/64 checks**. This is
-ready for the author's **Phase 1 playtest**, with acceptance still pending:
+are implemented. The retained regression suite passes **64/64 checks**. It was then
+ready for the author's **Phase 1 playtest**:
 [how to launch and what to try](docs/PLAYTEST.md). Graphics, perceived audio
 quality, normal application-data persistence across launches, full driving
 completion, and sustained M1 performance remain unverified. See the
@@ -289,9 +289,9 @@ audio may be generated or selected in ElevenLabs at the author's direction;
 The first approved visual pass now replaces the van/cockpit primitives with
 authored GLBs and adds surface maps, depot detail, approximate local reflections,
 and revised glass/rain shading. [VISUALS.md](docs/VISUALS.md) explains the code,
-asset sources, Blender startup limitation, and pending graphical review. This
+asset sources, Blender startup limitation, and the graphical review that followed. This
 pass was rejected by the author as still unrealistic; target-hardware profiling
-also remains pending. Automated checks do not establish visual acceptance.
+came later (PERFORMANCE.md). Automated checks do not establish visual acceptance.
 
 Explain each implementation batch and obtain approval before changing code.
 The chronological [development record](docs/DEVELOPMENT_LOG.md) tracks requests, approvals,

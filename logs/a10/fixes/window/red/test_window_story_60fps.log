@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: W1: the shots ["through_glass", "long_lens", "reverse"] in order ["ethan_window", "through_glass", "case_opened", "long_lens", "ethan_reacts", "reverse", "steps_back"], under one grade (["1.25/0.82", "1.3/0.8"]), 8.0 s in all
+FAIL: W2: the men's feet on the floor in 962 samples, the worst 0.654 m off it (limit 0.05); feet hidden behind the pallet's cartons or case in the reverse: 0
+FAIL: W3: the rifle inside the long lens's frame in 72 of 73 samples
+PASS: W4: before the reverse his arm is lowered (aim [0.0, 0.0]), by its end the first man faces the window ([0.00000893750237, 0.00000361042807] deg) with his pistol raised (aim [1.0, 0.0], drawn true), the second turned ([0.00000893750237, 0.00000361042807] deg)
+PASS: W5: no camera inside geometry ([])
+WINDOW STORY RESULT: 2/5 passed; 3 failed
+WARNING: 98 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 29 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

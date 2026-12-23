@@ -1,0 +1,616 @@
+{
+ "note": "Gameplay beats cut from the takes (captures/a10/takes4k, padded to 3840x2160 by capture/scripts/pad_takes.sh). in/out are take seconds = physics frame / 60 (checked: the opening's cut to lamp_in_the_water is video frame 570 = 19.000 s = STATE 1140). labels null = from the take's STATE lines; a labels list replaces them, and with auto_after the STATE labels follow from that beat second; windows are [from, to, label, subline] in beat seconds. notes [from, to, subline] put a subline beside the label showing in that window: the cutscene shots seen through glass (the author, 2026-12-20).",
+ "beats": [
+  {
+   "id": "B02",
+   "take": "night_freight_t1",
+   "in": 0.0,
+   "out": 14.95,
+   "labels": [
+    [
+     0.0,
+     14.95,
+     "FRONT DOOR · KEYBOARD",
+     "The title by keyboard alone: Settings, the controls, New game"
+    ]
+   ]
+  },
+  {
+   "id": "B03",
+   "take": "night_freight_t1",
+   "in": 14.95,
+   "out": 64.25,
+   "labels": null,
+   "notes": [
+    [
+     36.217,
+     41.25,
+     "From inside the van: Ethan, a blur beyond the wet windshield"
+    ]
+   ]
+  },
+  {
+   "id": "B04",
+   "take": "night_freight_t1",
+   "in": 64.25,
+   "out": 86.3,
+   "labels": null
+  },
+  {
+   "id": "B05",
+   "take": "night_freight_t1",
+   "in": 86.3,
+   "out": 102.25,
+   "labels": [
+    [
+     0.0,
+     8.8,
+     "PARTICLES · A6",
+     "The exhaust vapour follows the throttle"
+    ],
+    [
+     8.8,
+     15.95,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "A doe in the lights"
+    ]
+   ]
+  },
+  {
+   "id": "B06",
+   "take": "night_freight_t1",
+   "in": 102.25,
+   "out": 120.5,
+   "labels": [
+    [
+     0.0,
+     4.2,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "B: the driver's seat"
+    ],
+    [
+     4.2,
+     8.6,
+     "PARTICLES · A6",
+     "The wiper flick: water thrown off each stroke"
+    ],
+    [
+     8.6,
+     13.0,
+     "SHADER · A5",
+     "The night dashboard's dimming, hand-written"
+    ],
+    [
+     13.0,
+     15.15,
+     "SHADER · A5",
+     "The foggy windshield overlay, hand-written"
+    ],
+    [
+     15.15,
+     18.25,
+     "ANIMATION · A7",
+     "The phone's ring on the dash: the sprite clip"
+    ]
+   ]
+  },
+  {
+   "id": "B07",
+   "take": "night_freight_t1",
+   "in": 120.5,
+   "out": 150.0,
+   "labels": [
+    [
+     0.0,
+     29.5,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Maya's call"
+    ]
+   ]
+  },
+  {
+   "id": "B08",
+   "take": "night_freight_t1",
+   "in": 150.0,
+   "out": 168.4,
+   "labels": [
+    [
+     0.0,
+     4.7,
+     "PARTICLES · A6",
+     "A hard stop: the roof's water spills onto the glass"
+    ],
+    [
+     4.7,
+     7.1,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Maya's call"
+    ],
+    [
+     7.1,
+     18.4,
+     "FRONT DOOR · KEYBOARD",
+     "Esc: the pause menu and the controls page"
+    ]
+   ]
+  },
+  {
+   "id": "B09",
+   "take": "night_freight_t1b",
+   "in": 49.5,
+   "out": 62.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Up the switchbacks"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B10",
+   "take": "night_freight_t2",
+   "in": 43.5,
+   "out": 70.2,
+   "labels": [
+    [
+     0.0,
+     1.8,
+     "TIME CUT",
+     "Over the pass"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B11",
+   "take": "night_freight_t2",
+   "in": 70.2,
+   "out": 86.0,
+   "labels": [
+    [
+     0.0,
+     15.8,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Q, a notch a press: N, then R, back, then D"
+    ]
+   ]
+  },
+  {
+   "id": "B12",
+   "take": "night_freight_t3",
+   "in": 54.0,
+   "out": 127.817,
+   "labels": [
+    [
+     0.0,
+     1.8,
+     "TIME CUT",
+     "Down to the depot"
+    ]
+   ],
+   "auto_after": 1.8,
+   "notes": [
+    [
+     38.634,
+     46.667,
+     "The bus shelter's camera, in its night view"
+    ]
+   ]
+  },
+  {
+   "id": "B13",
+   "take": "night_freight_t4",
+   "in": 2.5,
+   "out": 33.633,
+   "labels": [
+    [
+     0,
+     3.97,
+     "SAVE · RESTART",
+     "The game closed and launched again: Continue from the save"
+    ]
+   ],
+   "auto_after": 3.97,
+   "notes": [
+    [
+     14.033,
+     19.067,
+     "Close on the van's new windshield, beaded with rain"
+    ]
+   ]
+  },
+  {
+   "id": "B14",
+   "take": "wrong_cargo_t5",
+   "in": 44.0,
+   "out": 67.0,
+   "labels": [
+    [
+     0,
+     23.0,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "The transfer shed's booth: E hands over the run sheet"
+    ]
+   ]
+  },
+  {
+   "id": "B15",
+   "take": "wrong_cargo_t5",
+   "in": 107.5,
+   "out": 135.0,
+   "labels": [
+    [
+     0,
+     8.2,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Press Q until R lights"
+    ],
+    [
+     8.2,
+     27.5,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Reverse from the driver's seat: the rear camera and its guides"
+    ]
+   ]
+  },
+  {
+   "id": "B16",
+   "take": "wrong_cargo_t5",
+   "in": 139.5,
+   "out": 165.0,
+   "labels": [
+    [
+     0,
+     25.5,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "The loading chain: the chock, the side door, the pallet jack"
+    ]
+   ]
+  },
+  {
+   "id": "B16B",
+   "take": "wrong_cargo_t5",
+   "in": 165.0,
+   "out": 198.0,
+   "labels": [
+    [
+     0,
+     33.0,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "The pallet jack: pushed up the ramp, onto the lift, into the hold"
+    ]
+   ]
+  },
+  {
+   "id": "B17",
+   "take": "wrong_cargo_t5",
+   "in": 334.0,
+   "out": 357.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "The pallet loaded and strapped"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B18",
+   "take": "wrong_cargo_t6a",
+   "in": 92.0,
+   "out": 123.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Along the valley road"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B19",
+   "take": "wrong_cargo_t6b",
+   "in": 12.0,
+   "out": 51.0,
+   "labels": [
+    [
+     0.0,
+     1.8,
+     "TIME CUT",
+     "Docked at door 3"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B19B",
+   "take": "wrong_cargo_t6b",
+   "in": 51.0,
+   "out": 64.633,
+   "labels": null
+  },
+  {
+   "id": "B20",
+   "take": "wrong_cargo_t6b",
+   "in": 64.633,
+   "out": 91.2,
+   "labels": [
+    [
+     0.0,
+     3.567,
+     "FAILURE · RETRY",
+     "Caught: back at the escape's checkpoint"
+    ]
+   ],
+   "auto_after": 3.567
+  },
+  {
+   "id": "B20B",
+   "take": "wrong_cargo_t6b",
+   "in": 91.2,
+   "out": 109.467,
+   "labels": null
+  },
+  {
+   "id": "B21",
+   "take": "wrong_cargo_t6b",
+   "in": 129.467,
+   "out": 169.133,
+   "labels": [
+    [
+     0.0,
+     1.8,
+     "TIME CUT",
+     "The keys taken"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B22",
+   "take": "wrong_cargo_t7",
+   "in": 255.3,
+   "out": 270.3,
+   "labels": null
+  },
+  {
+   "id": "B23",
+   "take": "wrong_cargo_t7",
+   "in": 462.5,
+   "out": 487.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Up the hill road"
+    ],
+    [
+     1.8,
+     17.5,
+     "GAMEPLAY · SCRIPTED INPUT",
+     "Into the forest track; lights off (L)"
+    ]
+   ],
+   "auto_after": 17.5
+  },
+  {
+   "id": "B24",
+   "take": "wrong_cargo_t7",
+   "in": 604.5,
+   "out": 621.5,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Back over the pass"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B25",
+   "take": "last_run_t8a",
+   "in": 2.25,
+   "out": 19.0,
+   "labels": null
+  },
+  {
+   "id": "B26",
+   "take": "last_run_t8a",
+   "in": 19.0,
+   "out": 56.0,
+   "labels": null
+  },
+  {
+   "id": "B26B",
+   "take": "last_run_t8a",
+   "in": 56.0,
+   "out": 102.6,
+   "labels": null
+  },
+  {
+   "id": "B27",
+   "take": "last_run_t8a",
+   "in": 473.567,
+   "out": 496.167,
+   "labels": [
+    [
+     0.0,
+     1.8,
+     "TIME CUT",
+     "To the waterfront"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B28",
+   "take": "last_run_t8a",
+   "in": 496.167,
+   "out": 517.067,
+   "labels": null
+  },
+  {
+   "id": "B28B",
+   "take": "last_run_t8a",
+   "in": 517.067,
+   "out": 553.667,
+   "labels": null
+  },
+  {
+   "id": "B29",
+   "take": "last_run_t8b",
+   "in": 330.0,
+   "out": 383.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "To the depot"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B30",
+   "take": "last_run_t8b",
+   "in": 383.0,
+   "out": 410.0,
+   "labels": null
+  },
+  {
+   "id": "B31",
+   "take": "last_run_t8b",
+   "in": 655.0,
+   "out": 706.7,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "To the viewpoint"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B32",
+   "take": "last_run_t9",
+   "in": 2.0,
+   "out": 34.0,
+   "labels": null
+  },
+  {
+   "id": "B33",
+   "take": "last_run_t9",
+   "in": 204.0,
+   "out": 220.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Through the back lots, ahead of the freight train"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B33B",
+   "take": "last_run_t9",
+   "in": 220.0,
+   "out": 229.0,
+   "labels": null
+  },
+  {
+   "id": "B34",
+   "take": "last_run_t9",
+   "in": 229.0,
+   "out": 246.5,
+   "labels": null
+  },
+  {
+   "id": "B34B",
+   "take": "last_run_t9",
+   "in": 246.5,
+   "out": 266.0,
+   "labels": null
+  },
+  {
+   "id": "B35",
+   "take": "last_run_t10",
+   "in": 2.0,
+   "out": 40.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "To the airfield's service gate"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B36",
+   "take": "last_run_t10",
+   "in": 72.0,
+   "out": 109.0,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "Past the hangar"
+    ]
+   ],
+   "auto_after": 1.8
+  },
+  {
+   "id": "B37",
+   "take": "last_run_t10",
+   "in": 109.0,
+   "out": 149.0,
+   "labels": null
+  },
+  {
+   "id": "B38",
+   "take": "last_run_t10",
+   "in": 149.0,
+   "out": 198.0,
+   "labels": null
+  },
+  {
+   "id": "B39",
+   "take": "last_run_t10",
+   "in": 198.0,
+   "out": 240.0,
+   "labels": null
+  },
+  {
+   "id": "B40",
+   "take": "last_run_t10",
+   "in": 262.0,
+   "out": 322.8,
+   "labels": [
+    [
+     0,
+     1.8,
+     "TIME CUT",
+     "The drive Lily was promised"
+    ]
+   ],
+   "auto_after": 1.8
+  }
+ ]
+}

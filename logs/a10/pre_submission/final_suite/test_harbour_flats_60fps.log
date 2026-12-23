@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: H1: the east road from the loop's east end to the coastal road: 115 m, solid under every lane (0 holes), clear (0 blocked), steady (worst step 0.11 m, grade 2.7%)
+PASS: H2: the coastal road along the flats: 510 m, solid under every lane (0 holes), clear (0 blocked), steady (worst step 0.20 m, grade 5.0%)
+PASS: H3: the cut through the rim has sloped banks (steepest 0.85 m a metre), the road's ground at -0.12 m
+PASS: H4: the sea east of the quay, 2.5 m below its edge, reaching 4000 m
+PASS: H5: the rim comes down to the flats with no gap along x 655-670 (0 gaps)
+PASS: H6: the east road and the flats are playable (true, true), the open sea not (false)
+PASS: H7: 20 lamps light both roads, lit (true), the widest gap 40 m
+PASS: H8: no tree west of the cut has moved (55142 trees, (50784492.0, 0.0, -1458884.0))
+HARBOUR FLATS RESULT: 8/8 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

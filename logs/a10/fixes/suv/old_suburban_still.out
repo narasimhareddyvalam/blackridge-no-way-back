@@ -1,0 +1,40 @@
+13:29:21 | INFO: Data are loaded, start creating Blender stuff
+13:29:21 | INFO: Blender create Mesh node Object_0.002
+13:29:21 | INFO: Blender create Mesh node Object_1.002
+13:29:21 | INFO: Blender create Mesh node Object_2.003
+13:29:21 | INFO: Blender create Mesh node Object_3.003
+13:29:21 | INFO: Blender create Mesh node Object_4.003
+13:29:21 | INFO: Blender create Mesh node Object_5.003
+13:29:21 | INFO: Blender create Mesh node Object_6.003
+13:29:21 | INFO: Blender create Mesh node Object_7.001
+13:29:21 | INFO: Blender create Mesh node Object_8.001
+13:29:21 | INFO: Blender create Mesh node Object_9
+13:29:21 | INFO: Blender create Mesh node Object_10
+13:29:21 | INFO: Blender create Mesh node Object_11
+13:29:21 | INFO: Blender create Mesh node Object_12
+13:29:21 | INFO: Blender create Mesh node Object_13
+13:29:21 | INFO: Blender create Mesh node Object_14
+13:29:21 | INFO: Blender create Mesh node Object_15
+13:29:21 | INFO: Blender create Mesh node Object_16
+13:29:21 | INFO: Blender create Mesh node Object_17
+13:29:21 | INFO: Blender create Mesh node Object_18
+13:29:21 | INFO: Blender create Mesh node Object_19
+13:29:21 | INFO: Blender create Mesh node Object_20
+13:29:21 | INFO: Blender create Mesh node Object_21
+13:29:21 | INFO: Blender create Mesh node Object_22
+13:29:21 | INFO: Blender create Mesh node Object_23
+13:29:21 | INFO: Blender create Mesh node Object_24
+13:29:21 | INFO: Blender create Mesh node Object_25
+13:29:21 | INFO: Blender create Mesh node Object_26
+13:29:21 | INFO: Blender create Mesh node Object_27
+13:29:21 | INFO: glTF import finished in 0.08s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:24: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/render_prop_still.py:86: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+00:05.277  render           | Saved: 'logs/a10/fixes/suv/old_suburban_still.png'
+STILL: logs/a10/fixes/suv/old_suburban_still.png (BLENDER_EEVEE), 28 meshes, 3.04 x 5.70 x 1.89 m
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup  1   --  1.15s user 0.54s system 28% cpu 6.021 total

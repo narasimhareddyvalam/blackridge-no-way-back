@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: Q1: Main menu during the cleanup: on the title (in boots: true; cutscene playing false, bars false, staging false); Continue plays Mission 2's opening (true); after it black 0.00, bars false, playing false, held false, staging false
+PASS: Q2: Main menu during the held shot in bay 2: on the title (in frozen: true; cutscene playing false, bars false, staging false); Continue plays Mission 2's opening (true); after it black 0.00, bars false, playing false, held false, staging false
+PASS: Q3: Main menu during the cleanup, then New game: on the title (in boots: true; cutscene playing false, bars false, staging false); after the opening black 0.00, bars false, playing false, held false, staging false
+QUIT MID CUTSCENE RESULT: 3/3 passed; 0 failed
+WARNING: 23 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

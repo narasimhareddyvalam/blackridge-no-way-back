@@ -1,0 +1,18 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: G1: no lamp is a globe: no sphere and no billboard anywhere in the van (0 spheres, 2 billboards)
+PASS: G1: its lenses are our van's lit lens, glowing by emission, projector and reflector both lit on its high beams ((1.0, 1.0))
+FAIL: G1: the glare comes from the lamp units themselves, the projector and the reflector bowl on each lens (0 of 4 on the lens)
+FAIL: G1: at 300 m its lamps are one bright point that falls off, not a disc (0.00 at the lamps, 0.00 half a degree out, 0.00 a degree and a half out)
+PASS: G2: its two lights point along its forward (1.0000, 1.0000, 0.9998, 0.9998) with our van's beam patterns, colour, spread and energy, on high and low beams
+FAIL: G3: at 30 m it washes most of the view (0% of it at 0.1 of white or more) but leaves the view's edges (bottom corners 0.00, 0.00) and the van's outline (its roof's corners 0.00, 0.00) readable, nothing over 0.9 (brightest 0.00)
+FAIL: G3: the glare is drawn over the world and under the HUD (layer none, the HUD's 1), centred on each lamp unit
+FAIL: G3: as it nears with its high beams toward the eye, the glare rises (300 m -1.00, 200 m -1.00, 120 m -1.00, 80 m -1.00)
+FAIL: G3: close, it dazzles almost fully (0.75 or more) but never past 0.9 of white (50 m -1.00, 30 m -1.00, 20 m -1.00, 12 m -1.00)
+FAIL: G3: no glare and nothing drawn when it faces away (-1.00, -1 drawn), once it has passed (-1.00, -1) or behind a wall (-1.00, -1); back as the wall goes (-1.00)
+FAIL: G4: the light budget holds: the van holds its two headlamps and no other light (2 lights, 0 casting shadows), its glare drawn, not lit
+ONCOMING GLARE RESULT: 2/11 passed; 9 failed
+WARNING: 12 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

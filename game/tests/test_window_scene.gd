@@ -5,8 +5,10 @@ extends SceneTree
 ## lifted into the light. Reverse, from the floor up: a man looks up at Ethan's silhouette in the
 ## window. He points; others turn."). From a stage 3 save, the keys handed in and the coffee taken
 ## by E in the drivers' room:
-## W1 after the wait the window's scene plays: its shots through_glass, long_lens and reverse; Ethan
-##    at the window; the crew's own men out of sight while its actors play; no caption.
+## W1 after the wait the window's scene plays: its seven shots in story order (ethan_window,
+##    through_glass, case_opened, long_lens, ethan_reacts, reverse, steps_back; test_window_story.gd
+##    pins their order and what they show; changed 2026-12-20 from the three shots they grew from);
+##    Ethan at the window; the crew's own men out of sight while its actors play; no caption.
 ## W2 played through: his pallet opened at door 3's bay with three rifles, the van unloaded; the
 ##    text, GET OUT OF THE DRIVERS' ROOM, the crew hunting him from its posts.
 ## W4 caught after it: back in the drivers' room, the scene not played again, the pallet still
@@ -17,15 +19,19 @@ extends SceneTree
 ## W0 before the scene, from the hand-in on: his pallet at the bay, closed, the van's load hidden, the
 ##    pallet's two facing it.
 ## W8 the shots show their subjects: in the reverse Ethan's head at the window clear of the load; the
-##    long lens with no man in frame while the rifle rises; through the glass the cup in frame and
-##    clear of the pane, the rifles' tops showing over the case's near side.
+##    long lens with the second man, who lifts the rifle, in its frame (changed 2026-12-20: it was
+##    "no man in frame" while the rifle rose by itself, which it no longer does: his hands lift
+##    it); through the glass the cup in frame and clear of the pane, the rifles' tops showing over
+##    the case's near side.
 ## W7 R during the scene does nothing: it plays on, Ethan at the window, out of the van.
-## W6 skipped during the lift (4 s in): the rifle back at rest in its foam with the others.
+## W6 skipped during the lift (9.5 s in, changed from 4 s with the new timeline): the rifle back at
+##    rest in its foam with the others.
 
 const STAGE_THREE := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=3\n"
 const PALLET := Vector3(248.15, 1.22, 125.3)
 const AT_WINDOW := Vector3(237.6, 1.22, 129.6)
-const SHOTS: Array[String] = ["through_glass", "long_lens", "reverse"]
+const SHOTS: Array[String] = ["ethan_window", "through_glass", "case_opened", "long_lens",
+	"ethan_reacts", "reverse", "steps_back"]
 
 var _checks: int = 0
 var _failures: int = 0
@@ -59,7 +65,7 @@ func _run() -> void:
 	var playing := await _until(func() -> bool: return bool(_director.get("playing")), 10.0)
 	_check_framing()
 	await _check_scene(playing)
-	await _until(func() -> bool: return not bool(_director.get("playing")), 15.0)
+	await _until(func() -> bool: return not bool(_director.get("playing")), 25.0)
 	await _seconds(0.5)
 	_check_after("W2: played through")
 	await _check_caught_after()
@@ -76,7 +82,7 @@ func _run() -> void:
 	await _start(STAGE_THREE)
 	await _to_the_wait()
 	await _until(func() -> bool: return bool(_director.get("playing")), 10.0)
-	await _seconds(2.0)
+	await _seconds(6.0)
 	await _press("recover")
 	await _seconds(1.0)
 	var at := _driver.global_position
@@ -84,7 +90,7 @@ func _run() -> void:
 	_check(bool(_director.get("playing")) and by_window and not _van.occupied, ("W7: R during the "
 		+ "scene does nothing: still playing (%s), Ethan at the window (%s), in the van %s") % [
 		_director.get("playing"), by_window, _van.occupied])
-	await _seconds(1.0)
+	await _seconds(2.5)
 	await _press("interact")
 	await _until(func() -> bool: return not bool(_director.get("playing")), 5.0)
 	await _seconds(0.3)
@@ -160,23 +166,23 @@ func _check_before_the_scene() -> void:
 func _check_framing() -> void:
 	var shots: Array = _director.get("_shots")
 	var staging := _cargo.get("_window") as Node3D
-	if shots.size() < 3 or staging == null:
+	if shots.size() < 7 or staging == null:
 		_check(false, "W8: the window's shots and staging to check (none)")
 		return
 	var head := Vector3(AT_WINDOW.x, 1.22 + 1.62, AT_WINDOW.z)
-	var reverse: Dictionary = shots[2]
+	var reverse: Dictionary = shots[5]
 	var seen := true
 	for key in ["from", "to"]:
 		var eye := (reverse[key] as Transform3D).origin
 		var query := PhysicsRayQueryParameters3D.create(eye, head, 1)
 		seen = seen and _app.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 	var men: Array = staging.get("men")
-	var lens: Dictionary = shots[1]
+	var lens: Dictionary = shots[3]
 	var man_out := true
 	for key in ["from", "to"]:
-		man_out = man_out and not _in_frame(lens[key], lens["fov"], (men[0] as Node3D)
-			.global_position + Vector3.UP * 1.3)
-	var glass: Dictionary = shots[0]
+		man_out = man_out and _in_frame(lens[key], lens["fov"], (men[1] as Node3D)
+			.global_position + Vector3.UP * 1.35)
+	var glass: Dictionary = shots[1]
 	var cup := staging.find_child("CoffeeCup", true, false) as Node3D
 	var cup_seen := cup != null and _in_frame(glass["from"], glass["fov"], cup.global_position)
 	var pane := 238.3 - 0.012
@@ -184,7 +190,7 @@ func _check_framing() -> void:
 	var rifle := staging.get("rifle") as Node3D
 	var showing := rifle != null and _over_the_side((glass["from"] as Transform3D).origin, rifle)
 	_check(seen and man_out and cup_seen and cup_clear and showing, ("W8: in the reverse Ethan's "
-		+ "head clear of the load (%s); the long lens with no man in frame (%s); through the glass "
+		+ "head clear of the load (%s); the long lens with the man who lifts the rifle in frame (%s); through the glass "
 		+ "the cup in frame (%s) and clear of the pane (%s), the rifles showing over the case's "
 		+ "side (%s)") % [seen, man_out, cup_seen, cup_clear, showing])
 

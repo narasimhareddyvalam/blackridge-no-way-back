@@ -21,6 +21,11 @@ extends SceneTree
 ##    over every part of the man on the road while it's down; no man within 1.5 m of the camera in
 ##    "doors"; and no man jumping into view (appearing, or moving 0.5 m in a frame) outside a
 ##    cut's dip.
+## (Made clear, 2026-12-20, the author: "make it clear visible like a night vision camera":)
+## C9 in play, the director's camera films the through-glass shot through the shelter camera's
+##    night view (adjustment on, saturation about 0) under that camera's footage frame (its name,
+##    REC and a clock), every other shot through its own film night (no adjustment), and nothing is
+##    left on the camera once the scene is over.
 
 const LANE := 1.0
 const RUN_IN := 30
@@ -52,6 +57,9 @@ var _tarp_short := ""
 var _doorway := INF
 var _pops := ""
 var _was := {}
+var _night_faults: Array[String] = []
+var _nights_seen := 0
+var _left_bare := false
 
 
 class Catcher extends Logger:
@@ -109,6 +117,7 @@ func _run() -> void:
 				_crossing.get("centre")) < 40.0
 			staged = staged or (near and (cleanup.get("men") as Array).size() == 2)
 			_measure(cleanup, name)
+		_watch_night(name)
 		await physics_frame
 		time += 1.0 / 60.0
 	var body := _route.get("pedestrian") as Node3D
@@ -118,6 +127,7 @@ func _run() -> void:
 		+ "(%s), the camera's light on (%s) then out (%s), the man gone after (%s)") % [shots,
 		staged, said, lit_first, out_in_scene, gone])
 	await _until(func() -> bool: return bool(_app.get("_on_title")), 20.0)
+	_left_bare = (_cutscene.get("camera") as Camera3D).environment == null
 	_check(bool(_app.get("_on_title")), "C2: then the title screen")
 	await _open()
 	await _hit_and_park()
@@ -153,6 +163,10 @@ func _run() -> void:
 		+ "man to the doors "
 		+ "shot's camera %.2f m; a man jumping into view: %s") % [_worst_tyre, _or_none(_feet_off),
 		_or_none(_tarp_short), _doorway, _or_none(_pops)])
+	_check(_nights_seen > 0 and _night_faults.is_empty() and _left_bare, ("C9: in play the "
+		+ "through-glass shot through the shelter camera's night view under its footage frame, "
+		+ "the others through their film nights (%d frames watched, faults: %s); none left on "
+		+ "the camera after (%s)") % [_nights_seen, _night_faults.slice(0, 3), _left_bare])
 	_finish()
 
 
@@ -204,6 +218,25 @@ func _measure(cleanup: Node, shot: String) -> void:
 				_tarp_short = "%s at (%.2f, %.2f, %.2f) of a %s sheet" % [bone.name, local.x,
 					local.y, local.z, size]
 				break
+
+
+## One frame of the played-through cleanup, for C9 (frames at a cut's darkest skipped: a shot's
+## night comes on with its first tick, under the dip).
+func _watch_night(shot: String) -> void:
+	var film := _cutscene.get("film") as Node
+	if not SEVEN.has(shot) or float(film.call("dip")) > 0.9:
+		return
+	_nights_seen += 1
+	var seen := (_cutscene.get("camera") as Camera3D).environment
+	var texts: Array = film.call("cctv_texts")
+	if shot == "through_glass":
+		var vision := seen != null and seen.adjustment_enabled \
+			and seen.adjustment_saturation <= 0.05
+		if not vision or texts.size() != 3 or texts[0] != Mission.SHELTER_CAMERA \
+				or not String(texts[2]).contains(":"):
+			_night_faults.append("through_glass: vision %s, footage %s" % [vision, texts])
+	elif seen == null or seen.adjustment_enabled or not texts.is_empty():
+		_night_faults.append("%s: night %s, footage %s" % [shot, seen != null, texts])
 
 
 func _subtitle_covered() -> bool:

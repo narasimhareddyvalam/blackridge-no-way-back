@@ -13,6 +13,7 @@ extends SceneTree
 ## Run: LOG_DIR=logs/a10/playthrough scripts/run-test.sh playthrough.gd 60 2400
 
 const LaneKeeper = preload("res://tests/lane_keeper.gd")
+const TownStation = preload("res://features/environments/industrial_loop/town_station.gd")
 const BY_THE_DOOR := Vector3(-2.0, 0.0, -0.5)
 const AT_THE_DOORS := Vector3(0.0, 0.0, 4.2)
 const IN_THE_YARD := Transform3D(Basis(Vector3.UP, PI), Vector3(248.0, 0.1, 140.5))
@@ -214,8 +215,8 @@ func _step() -> void:
 			_park(OUT_OF_THE_GATE, "out through the compound's gate")
 			await _wait(2.0)
 		"LOSE THEM":
-			_park(_viewpoint_edge(), "west and up the hill road to the viewpoint, onto its "
-				+ "widened bend, the SUVs behind")
+			_park(_in_the_track(), "west and up the hill road, into the forest track before the "
+				+ "viewpoint and deep among its trees, the SUVs behind")
 			await _wait(2.0)
 		"GO DARK":
 			var presses := 0
@@ -243,7 +244,7 @@ func _step() -> void:
 			await _stand(_run.get("PUMP_AT"), "the pump")
 			await _press("interact")
 		"PAY INSIDE":
-			await _stand(_run.get("COUNTER_AT"), "the counter inside")
+			await _walk_in()
 			await _press("interact")
 		"CALL THE NUMBER ON THE POSTER":
 			await _stand(_run.get("PAYPHONE_AT"), "the payphone")
@@ -653,6 +654,30 @@ func _stand(at: Vector3, where: String) -> void:
 	await _wait(0.3)
 
 
+## Into the gas station's store and to its counter, where he pays (the author, 2026-12-20: "where
+## ethan can walk into and pay"): placed on the sidewalk before its door, then walked in with W
+## held, his view turned toward the doorway and then the counter, through the door that swings
+## open as he comes.
+func _walk_in() -> void:
+	var door: Vector3 = TownStation.DOOR_AT
+	var counter: Vector3 = _run.get("COUNTER_AT")
+	await _stand(door + Vector3(0.0, 0.0, -1.3), "the sidewalk before the store's door")
+	_note("BOT: walks Ethan in through the store's door to the counter (W held)")
+	for point: Vector3 in [door + Vector3(0.0, 0.0, 0.9), counter]:
+		var waited := 0.0
+		while waited < 8.0:
+			var to := Vector3(point.x - _driver.global_position.x, 0.0,
+				point.z - _driver.global_position.z)
+			if to.length() < 0.5:
+				break
+			_driver.call("look_toward", to.normalized())
+			Input.action_press("accelerate")
+			await _wait(1.0 / 60.0)
+			waited += 1.0 / 60.0
+	Input.action_release("accelerate")
+	await _wait(0.3)
+
+
 func _park(pose: Transform3D, where: String) -> void:
 	_note("BOT: drives the van %s (placed)" % where)
 	_van.call("recover", pose)
@@ -719,23 +744,35 @@ func _finish() -> void:
 
 ## The viewpoint's widened bend, 4 m off the road's middle (out of a passing SUV's lane), facing
 ## down the road.
-func _viewpoint_edge() -> Transform3D:
-	var points: PackedVector3Array = (_world.get("road") as RefCounted).points
-	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
-	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)
+## The van at the forest track's hideout, nose in along the track (GO DARK since 2026-12-20, at
+## the author's word: `forest_track.gd`).
+func _in_the_track() -> Transform3D:
+	var track := _world.get("forest_track") as Node3D
+	var line: PackedVector3Array = track.get("centre_line")
+	var hideout: Vector3 = track.get("hideout")
+	var index := 0
+	for at in range(line.size()):
+		if line[at].distance_to(hideout) < line[index].distance_to(hideout):
+			index = at
+	var ahead := line[mini(index + 1, line.size() - 1)] - line[maxi(index - 1, 0)]
+	ahead.y = 0.0
+	return Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP), hideout
+		+ Vector3.UP * 0.3)
 
 
-## The chase reaching the dark viewpoint (placed, as the bot can't drive the whole climb): the
-## first SUV out at the gas station, the second coming down from 80 m above, past the van.
+## The chase reaching the dark hideout (placed, as the bot can't drive the whole climb): the
+## first SUV out at the gas station, the second coming up the hill road from 80 m back, past the
+## forest track's mouth.
 func _chase_past() -> void:
 	var chasers: Array = (_app.get("cargo") as Node).get("pursuers")
 	if chasers.size() < 2:
 		return
 	(chasers[0] as Node).set("out", true)
 	var tail := chasers[1] as Node
+	var mouth: int = (_world.get("forest_track") as Node3D).get("MOUTH_SAMPLE")
 	tail.set("_joining", false)
 	tail.set("_dir", -1)
-	tail.set("distance", 444.0 * 2.0)
+	tail.set("distance", (mouth + 40) * 2.0)
 	tail.set("speed", 15.0)
-	_note("BOT: the first SUV spun out at the gas station; the second comes down the hill road "
-		+ "past the dark viewpoint (placed)")
+	_note("BOT: the first SUV spun out at the gas station; the second comes up the hill road "
+		+ "past the forest track where the van stands dark (placed)")

@@ -1,0 +1,106 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: No loader found for resource: res://features/environments/industrial_loop/art/store/drinks_cooler/drinks_cooler.glb (expected type: unknown)
+   at: _load (core/io/resource_loader.cpp:332)
+   GDScript backtrace (most recent call first):
+       [0] _furnish (res://features/environments/industrial_loop/town_station.gd:497)
+       [1] _store (res://features/environments/industrial_loop/town_station.gd:331)
+       [2] build (res://features/environments/industrial_loop/town_station.gd:172)
+       [3] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+       [4] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+       [5] _start (res://tests/test_four_missions.gd:86)
+       [6] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _start (res://tests/test_four_missions.gd:86)
+              [7] _run (res://tests/test_four_missions.gd:33)
+PASS: M1: Mission 3's start plays Dead Freight's opening (THE NEXT NIGHT | BLACKRIDGE | DEAD FREIGHT | MISSION THREE), the heading reads DEAD FREIGHT, and the save no longer asks for it
+PASS: M2: past the confrontation, the heading reads LAST RUN (LAST RUN)
+PASS: M3: the confrontation's cards name Last Run after TWO DAYS LATER (["TWO DAYS LATER BLACKRIDGE", "LAST RUN MISSION FOUR"])
+FOUR MISSIONS RESULT: 3/3 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+REAL SAVE FOLDER CHANGED: /Users/narasimhareddyvalam/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back

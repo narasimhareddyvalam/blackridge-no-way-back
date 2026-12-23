@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R15: the footage's end 1.533 s, 13.00 camera frames after the impact (on one: true); its frame 92 with the nose at or past the point: true, the camera frame before short of it: true
+PASS: R1: the hit leaves a tape (true): the impact 2.50 s in, 1.88 s of it after the impact for the 1.90 s the van took to stop
+PASS: R2: shown 1 s before the impact his hips are 0.000 m from where they were; at the impact the van 0.000 m from where it stood; at the start the van 27.9 m back up the road
+PASS: R3: while shown his ragdoll's bodies move 0.0000 m and the van 0.00000 m by itself (replaying: true)

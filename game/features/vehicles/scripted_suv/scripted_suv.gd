@@ -1,30 +1,30 @@
 extends AnimatableBody3D
-## A scripted black SUV (Mission 3, #359): "Chevrolet Suburban 2015 - Unmarked" by David_Holiday
-## (CC BY 4.0), its 2015 dimensions (5.70 m long, 2.04 m wide, 1.89 m high), painted black. It
-## drives the points it is given at a set speed, turning to its way as it goes, solid to the van
-## (the body moves it, so the van is pushed or stopped as by a real car); its headlights (low
-## beams, as the van's) and tail lamps light when `set_lights` says, their lenses glowing where a
-## 2015 Suburban's are (measured from the model: the low beams' round projectors beside the
-## grille, turned back with the nose; the tail lamps upright on the rear corners). The node faces its -Z, as Godot's
-## vehicles do. Hidden, it is not solid (the convoy waits hidden on the coastal road, #448).
+## A scripted black SUV (Mission 3, #359; its look the author's word, 2026-12-20: "download the
+## cars from internet, nice looking large suvs realistic cars"): "2021 Cadillac Escalade" by
+## David_Holiday (Sketchfab, CC BY 4.0), converted by tools/art/convert_suv.py to GM's size
+## (5.382 m long, 2.059 m wide without its mirrors, 1.948 m high, wheelbase 3.071 m), painted
+## black, its windows tinted. It drives the points it is given at a set speed, turning to its way
+## as it goes, solid to the van (the body moves it, so the van is pushed or stopped as by a real
+## car; the box is the body's, mirrors aside); its headlights (low beams, as the van's) and tail
+## lamps light when `set_lights` says, the model's own lamps glowing (HeadLampLeft/Right,
+## TailLampLeft/Right): the beams start inside the head lamps, the red lights inside the tail
+## lamps (measured from the model). The node faces its -Z, as Godot's vehicles do. Hidden, it is
+## not solid (the convoy waits hidden on the coastal road, #448).
 
-const MODEL = preload("res://features/environments/harbour_flats/art/suburban/suburban.glb")
+const MODEL = preload("res://features/vehicles/scripted_suv/art/escalade/escalade.glb")
 const RoadSound = preload("res://shared/components/road_sound.gd")
-const SIZE := Vector3(2.04, 1.89, 5.7)
-const HEADLIGHT_AT := Vector3(0.72, 0.86, -2.78)
-const TAIL_AT := Vector3(0.78, 1.0, 2.84)
+const SIZE := Vector3(2.09, 1.97, 5.382)
+const HEADLIGHT_AT := Vector3(0.76, 1.1, -2.5)
+const TAIL_AT := Vector3(0.8, 1.35, 2.42)
 const HEADLIGHT_ENERGY := 6.0
 const HEADLIGHT_REACH := 45.0
 ## High beams (a chase): their reach and strength.
 const HIGH_REACH := 90.0
 const HIGH_ENERGY := 9.0
 const TURN_RATE := 1.6
-## The lenses: each one's middle (x mirrored), size, and turn about y (mirrored).
-const HEAD_LENS := Vector3(0.77, 1.07, -2.555)
-const HEAD_LENS_SIZE := Vector3(0.085, 0.085, 0.02)
-const HEAD_LENS_TURN := -35.0
-const TAIL_LENS := Vector3(0.86, 1.12, 2.705)
-const TAIL_LENS_SIZE := Vector3(0.13, 0.5, 0.03)
+## The model's lamps, lit by `set_lights`.
+const HEAD_LAMPS: Array[String] = ["HeadLampLeft", "HeadLampRight"]
+const TAIL_LAMPS: Array[String] = ["TailLampLeft", "TailLampRight"]
 const TAIL_RED := Color(1.0, 0.04, 0.02)
 const HEAD_WHITE := Color(1.0, 0.95, 0.86)
 
@@ -38,6 +38,8 @@ var _headlights: Array[SpotLight3D] = []
 var _tails: Array[OmniLight3D] = []
 var _tail_glass: StandardMaterial3D
 var _head_glass: StandardMaterial3D
+var _head_lamps: Array[MeshInstance3D] = []
+var _tail_lamps: Array[MeshInstance3D] = []
 var _collision: CollisionShape3D
 
 
@@ -74,44 +76,24 @@ func _ready() -> void:
 		add_child(tail)
 		tail.position = Vector3(TAIL_AT.x * side, TAIL_AT.y, TAIL_AT.z)
 		_tails.append(tail)
-	_tail_glass = _glass(Color(0.28, 0.02, 0.02))
-	_head_glass = _glass(Color(0.55, 0.56, 0.58))
-	for side in [-1.0, 1.0]:
-		_lens("TailLens", Vector3(TAIL_LENS.x * side, TAIL_LENS.y, TAIL_LENS.z), TAIL_LENS_SIZE,
-			0.0, _tail_glass, false)
-		_lens("HeadLens", Vector3(HEAD_LENS.x * side, HEAD_LENS.y, HEAD_LENS.z), HEAD_LENS_SIZE,
-			HEAD_LENS_TURN * side, _head_glass, true)
+	_tail_glass = _glass(Color(0.28, 0.02, 0.02), TAIL_RED, 3.0)
+	_head_glass = _glass(Color(0.55, 0.56, 0.58), HEAD_WHITE, 6.0)
+	for named in HEAD_LAMPS:
+		_head_lamps.append(model.get_node(named) as MeshInstance3D)
+	for named in TAIL_LAMPS:
+		_tail_lamps.append(model.get_node(named) as MeshInstance3D)
 	set_lights(false)
 
 
-func _glass(colour: Color) -> StandardMaterial3D:
+## A lamp's glass lit: its colour, and its glow's colour and strength.
+func _glass(colour: Color, glow: Color, strength: float) -> StandardMaterial3D:
 	var glass := StandardMaterial3D.new()
 	glass.albedo_color = colour
 	glass.roughness = 0.15
+	glass.emission_enabled = true
+	glass.emission = glow
+	glass.emission_energy_multiplier = strength
 	return glass
-
-
-## A lens: a flat box, or a round disc facing along z (a projector's).
-func _lens(named: String, at: Vector3, size: Vector3, turn: float, glass: Material,
-		round: bool) -> void:
-	var lens := MeshInstance3D.new()
-	lens.name = named
-	if round:
-		var disc := CylinderMesh.new()
-		disc.top_radius = size.x / 2.0
-		disc.bottom_radius = size.x / 2.0
-		disc.height = size.z
-		disc.radial_segments = 20
-		lens.mesh = disc
-	else:
-		var box := BoxMesh.new()
-		box.size = size
-		lens.mesh = box
-	lens.material_override = glass
-	lens.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(lens, true)
-	lens.position = at
-	lens.rotation = Vector3(PI / 2.0 if round else 0.0, deg_to_rad(turn), 0.0)
 
 
 func set_lights(on: bool) -> void:
@@ -121,12 +103,10 @@ func set_lights(on: bool) -> void:
 		beam.visible = on
 	for tail in _tails:
 		tail.light_energy = 0.6 if on else 0.0
-	_tail_glass.emission_enabled = on
-	_tail_glass.emission = TAIL_RED
-	_tail_glass.emission_energy_multiplier = 3.0
-	_head_glass.emission_enabled = on
-	_head_glass.emission = HEAD_WHITE
-	_head_glass.emission_energy_multiplier = 6.0
+	for lamp in _head_lamps:
+		lamp.material_override = _head_glass if on else null
+	for lamp in _tail_lamps:
+		lamp.material_override = _tail_glass if on else null
 
 
 ## Its headlights on high beam (a chase's, lighting far up the road) or back on low.

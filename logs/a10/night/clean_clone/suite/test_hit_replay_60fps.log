@@ -1,0 +1,23 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R15: the footage's end 1.533 s, 13.00 camera frames after the impact (on one: true); its frame 92 with the nose at or past the point: true, the camera frame before short of it: true
+PASS: R1: the hit leaves a tape (true): the impact 2.50 s in, 1.88 s of it after the impact for the 1.90 s the van took to stop
+PASS: R2: shown 1 s before the impact his hips are 0.000 m from where they were; at the impact the van 0.000 m from where it stood; at the start the van 27.9 m back up the road
+PASS: R3: while shown his ragdoll's bodies move 0.0000 m and the van 0.00000 m by itself (replaying: true)
+PASS: R4: after the replay the van is 0.0000 m from where it stopped, his bodies 0.0022 m from where they lay; released, W takes the van to 3.8 m/s
+PASS: R8: the shelter camera's head 0.0 degrees off the crossing; the cleanup's close-up 36.8 degrees off its front, a clear line to the lens true
+PASS: R9: the van shows its number once, its own plate on the left rear door; lettered beside it: []
+PASS: R5: the replay from the shelter camera in the CCTV look: 0.20 m from the lens, 3 of 3 places in view with clear lines (the crossing, the impact, the van's front plate; missed []), its shelter across the frame at [], bars false, texts ["CAM 04   HILL RD / BUS SHELTER", "• REC", "THU  23:52:05"]
+PASS: R6: the shots ["shelter_camera", "shock"], then "DRIVE." 1 frames after the last ended (never during one: true; the van held throughout: true); the tape let go after (true)
+PASS: R12: in the replay the stop lamps show braking before the impact: false, and once Ethan brakes, before the van reaches the camera: true; the wheels turn 104.96 radians
+PASS: R14: through the footage's last moment the van's nose is 0.02 m past the camera's plane across its way (one camera frame's travel 0.79 m), its wheels turning 0.00 radians, the time on it ["THU  23:52:07"] (the held frame's THU  23:52:07); it stopped 2.4 m past the camera
+PASS: R13: on the camera's last frame before the impact it sees him: the line from its lens to his hips meets nothing
+PASS: R10: Continue from the hit's checkpoint plays nothing, keeps no tape (true) and records nothing (true)
+PASS: R11: E 0.3 s into the replay doesn't skip it (still playing: true)
+PASS: R7: E in the replay after its first 1.5 s brings the van back to where it stopped (0.0000 m) and ends the replay (true); then the shots ["shelter_camera", "shock"] and "DRIVE." (true)
+HIT REPLAY RESULT: 15/15 passed; 0 failed
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 14 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

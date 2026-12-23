@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: V1 the body is the downloaded model (res://features/vehicles/scripted_suv/art/escalade/escalade.glb, the Model instanced from it true, the body's surfaces 20, at least 6), no box or cylinder mesh under the SUV (0)
+PASS: V2 GM's size: 5.382 m long (5.382), 2.089 m wide without the mirrors (2.059), 1.970 m high (1.948), each within 5% (off 0.0%, 1.5%, 1.1%)
+PASS: V3 the lights at the model's lamps: beams true (HeadLampLeft at (-0.76, 1.1, -2.5) in [P: (-1.020947, 0.408801, -2.634842), S: (0.562865, 0.892913, 0.604369)], HeadLampRight at (0.76, 1.1, -2.5) in [P: (0.485298, 0.408802, -2.634759), S: (0.562815, 0.892912, 0.604418)]); tails true (TailLampLeft at (-0.8, 1.35, 2.42) in [P: (-1.006718, 0.869649, 2.049508), S: (0.483119, 1.058665, 0.53703)], TailLampRight at (0.8, 1.35, 2.42) in [P: (0.550145, 0.869649, 2.0496), S: (0.483093, 1.058665, 0.537051)]); lit the lamps glow true, unlit they do not true
+PASS: V4 the wheels on the ground: lowest 0.000 m (the model's 0.000), within 0.02 of the road; diameter 0.834 m (0.834) and wheelbase 3.055 m (3.071), within 5%
+PASS: V5 the collision covers the body: box [P: (-1.045, 0.0, -2.691), S: (2.09, 1.97, 5.382)], body [P: (-1.044858, 0.000351, -2.691), S: (2.089474, 1.969599, 5.381681)]; holds it true, at most 0.10 m larger true, solid while shown true
+PASS: V6 slimmed: 89666 triangles (at most 120000), 1 images, all WebP true, the largest 512 px (at most 1024)
+SUV MODEL RESULT: 6/6 passed; 0 failed

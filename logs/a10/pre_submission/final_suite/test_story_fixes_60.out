@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: F1: at the viewpoint Ethan throws "He trusts me" (line 4) and Maya answers (line 5); in order (true), over by 39.0 s of the scene's 42.0 s
+PASS: F2: the voice memo is dated 21 NOV
+PASS: F3: the M texts are off 23:52 and 23:58
+PASS: F4: "sister" is said in Mission 1's call
+PASS: F5: no card HE TOLD THEM EVERYTHING (cards ["SIX MONTHS LATER", "BLACKRIDGE"])
+STORY FIXES RESULT: 5/5 passed; 0 failed

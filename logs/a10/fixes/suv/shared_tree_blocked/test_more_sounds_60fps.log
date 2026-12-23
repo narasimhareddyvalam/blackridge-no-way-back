@@ -1,0 +1,3047 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: 57 of 57 sounds of the batch load (missing [])
+SCRIPT ERROR: Parse Error: Could not preload resource script "res://features/environments/industrial_loop/forest_track.gd".
+          at: GDScript::reload (res://features/environments/industrial_loop/industrial_loop.gd:38)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_more_sounds.gd:88)
+SCRIPT ERROR: Parse Error: Could not resolve script "res://features/environments/industrial_loop/forest_track.gd".
+          at: GDScript::reload (res://features/environments/industrial_loop/industrial_loop.gd:38)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_more_sounds.gd:88)
+ERROR: Failed to load script "res://features/environments/industrial_loop/industrial_loop.gd" with error "Parse error".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_more_sounds.gd:88)
+SCRIPT ERROR: Invalid access to property or key 'road' on a base object of type 'Node3D'.
+          at: _ready (res://app/first_drive.gd:220)
+          GDScript backtrace (most recent call first):
+              [0] _ready (res://app/first_drive.gd:220)
+              [1] _run (res://tests/test_more_sounds.gd:91)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+FAIL: M2: the harbour: water at the quay 0 of 3, a fender 0, the crane's hum 0, the masts' ballasts 0 of 4, a container clank 0, the fence 0, the one-shots repeating (false)
+FAIL: M3: the airfield: the windsock's flutter at the sock (false), the beacon's motor at the beacon (false), the field's wind 0, the fence 0
+FAIL: M4: the valley: thunder from afar 0 of 2, a dog 0, the forest 0 of 4, an owl 0, a drain 0, gutters 0, the transformer 0
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+FAIL: M5: the office's fixtures 0, its fire door 0, its coffee 0; the yard's and compound's gates on their own motors, the yard's keypad silent (false); Maya's code 0 beeps of 4, the service gate's motor 0
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+PASS: M6: the M16's shot 1, casings 1, the impact 0 (hit false), the empty click 1; the reload's sounds at frames { "rifle_mag_out": 14, "rifle_mag_in": 47, "rifle_charge": 65 } (out 14, in 47, the handle 65); the fallen man's thud 1
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+PASS: M7: the pause menu's whoosh 1, focus ticks 1, presses 1, back 1
+PASS: M8: a new objective chimes 1 time(s) when set twice, a text's tone 1, a checkpoint 1; failure handlers cueing the sting 6 of 6, the drive's completion its sting (true)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+PASS: M9: the gear 1, the cabin light 1, the rear doors 1 and 1, the engine off 1; a vehicle heard moving (true) and silent standing (true); the SUVs carry it (true), the oncoming van too (true)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+PASS: M10: the window's scene: the wrap 1, the crate 1; the crossing's tarp laid with its sound (true)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+PASS: M11: the ending's afternoon sounds 6 of 6 on the Master bus in its own world, 0 left at the black
+MORE SOUNDS RESULT: 7/11 passed; 4 failed
+SCRIPT ERROR: Cannot call method 'has_method' on a null value.
+          at: _mission_name (res://app/first_drive.gd:491)
+          GDScript backtrace (most recent call first):
+              [0] _mission_name (res://app/first_drive.gd:491)
+              [1] _process (res://app/first_drive.gd:1444)
+SCRIPT ERROR: Cannot call method 'call' on a null value.
+          at: _process (res://app/first_drive.gd:1447)
+          GDScript backtrace (most recent call first):
+              [0] _process (res://app/first_drive.gd:1447)
+ERROR: 5 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

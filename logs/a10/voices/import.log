@@ -1,0 +1,358 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | Started Registering global classes... (9 steps)[39m[0m
+[   0% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  10% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  20% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  30% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  40% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  50% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  60% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  70% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[  80% ] [90m[1mupdate_scripts_classes[22m | [39m[0m
+[92m[ DONE ][39m [1mupdate_scripts_classes[22m
+[0m
+[   0% ] [90m[1m_update_scan_actions[22m | Started Scanning actions... (106 steps)[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | adrian_and_you_brought_him_adc844.wav[39m[0m
+[   0% ] [90m[1m_update_scan_actions[22m | adrian_bring_him_to_berth_7a2b3f.wav[39m[0m
+[   1% ] [90m[1m_update_scan_actions[22m | adrian_eleven_years_i_built_c21ae2.wav[39m[0m
+[   2% ] [90m[1m_update_scan_actions[22m | adrian_maya_beec9d.wav[39m[0m
+[   3% ] [90m[1m_update_scan_actions[22m | adrian_she_s_my_daughter_92f3fd.wav[39m[0m
+[   4% ] [90m[1m_update_scan_actions[22m | adrian_this_time_it_s_03e250.wav[39m[0m
+[   5% ] [90m[1m_update_scan_actions[22m | adrian_you_d_pick_your_760e14.wav[39m[0m
+[   6% ] [90m[1m_update_scan_actions[22m | dock_hand_he_takes_the_night_3f50ec.wav[39m[0m
+[   7% ] [90m[1m_update_scan_actions[22m | dock_hand_my_son_hasn_t_08e2e2.wav[39m[0m
+[   8% ] [90m[1m_update_scan_actions[22m | dock_hand_police_say_give_it_b55bf7.wav[39m[0m
+[   9% ] [90m[1m_update_scan_actions[22m | dock_hand_seal_log_sign_by_ae9971.wav[39m[0m
+[  10% ] [90m[1m_update_scan_actions[22m | dock_hand_sorry_long_night_my_107aa5.wav[39m[0m
+[  11% ] [90m[1m_update_scan_actions[22m | dock_hand_you_drive_the_hill_b1479a.wav[39m[0m
+[  12% ] [90m[1m_update_scan_actions[22m | ethan_come_by_sunday_i_83f9c5.wav[39m[0m
+[  13% ] [90m[1m_update_scan_actions[22m | ethan_don_t_52c359.wav[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | ethan_don_t_call_me_a766e5.wav[39m[0m
+[  14% ] [90m[1m_update_scan_actions[22m | ethan_getting_gas_412243.wav[39m[0m
+[  15% ] [90m[1m_update_scan_actions[22m | ethan_get_back_to_the_72de9f.wav[39m[0m
+[  16% ] [90m[1m_update_scan_actions[22m | ethan_is_she_with_them_8ef99a.wav[39m[0m
+[  17% ] [90m[1m_update_scan_actions[22m | ethan_it_s_over_adrian_f6b045.wav[39m[0m
+[  18% ] [90m[1m_update_scan_actions[22m | ethan_it_was_me_a9d855.wav[39m[0m
+[  19% ] [90m[1m_update_scan_actions[22m | ethan_it_was_never_yours_eec05b.wav[39m[0m
+[  20% ] [90m[1m_update_scan_actions[22m | ethan_i_forgive_you_but_e71d9d.wav[39m[0m
+[  21% ] [90m[1m_update_scan_actions[22m | ethan_i_heard_3e784e.wav[39m[0m
+[  22% ] [90m[1m_update_scan_actions[22m | ethan_i_heard_you_say_1b5171.wav[39m[0m
+[  23% ] [90m[1m_update_scan_actions[22m | ethan_i_m_your_uncle_e08b30.wav[39m[0m
+[  24% ] [90m[1m_update_scan_actions[22m | ethan_i_raised_you_maya_8c4aad.wav[39m[0m
+[  25% ] [90m[1m_update_scan_actions[22m | ethan_i_really_am_i_a35fd5.wav[39m[0m
+[  26% ] [90m[1m_update_scan_actions[22m | ethan_keep_your_hands_where_68aad0.wav[39m[0m
+[  27% ] [90m[1m_update_scan_actions[22m | ethan_last_run_of_the_ac434b.wav[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | ethan_lock_it_anyway_little_47ff21.wav[39m[0m
+[  28% ] [90m[1m_update_scan_actions[22m | ethan_lock_your_door_tonight_5c984e.wav[39m[0m
+[  29% ] [90m[1m_update_scan_actions[22m | ethan_maya_2ca277.wav[39m[0m
+[  30% ] [90m[1m_update_scan_actions[22m | ethan_maya_3865ce.wav[39m[0m
+[  31% ] [90m[1m_update_scan_actions[22m | ethan_maya_what_do_you_725b97.wav[39m[0m
+[  32% ] [90m[1m_update_scan_actions[22m | ethan_new_dispatcher_better_money_b33279.wav[39m[0m
+[  33% ] [90m[1m_update_scan_actions[22m | ethan_no_b8b9f1.wav[39m[0m
+[  34% ] [90m[1m_update_scan_actions[22m | ethan_she_s_five_you_8dadd9.wav[39m[0m
+[  35% ] [90m[1m_update_scan_actions[22m | ethan_she_was_never_in_037c2e.wav[39m[0m
+[  36% ] [90m[1m_update_scan_actions[22m | ethan_so_you_chose_her_cd2f89.wav[39m[0m
+[  37% ] [90m[1m_update_scan_actions[22m | ethan_sunday_still_on_ece531.wav[39m[0m
+[  38% ] [90m[1m_update_scan_actions[22m | ethan_that_s_not_an_589008.wav[39m[0m
+[  39% ] [90m[1m_update_scan_actions[22m | ethan_then_we_bring_her_4217a4.wav[39m[0m
+[  40% ] [90m[1m_update_scan_actions[22m | ethan_then_why_he_trusts_bfbc7c.wav[39m[0m
+[  41% ] [90m[1m_update_scan_actions[22m | ethan_they_ll_be_ahead_7091e4.wav[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | ethan_they_tried_to_kill_f78923.wav[39m[0m
+[  42% ] [90m[1m_update_scan_actions[22m | ethan_the_back_lots_there_06c24b.wav[39m[0m
+[  43% ] [90m[1m_update_scan_actions[22m | ethan_the_van_on_the_3fe37b.wav[39m[0m
+[  44% ] [90m[1m_update_scan_actions[22m | ethan_this_time_it_s_0c349c.wav[39m[0m
+[  45% ] [90m[1m_update_scan_actions[22m | ethan_vale_vale_freight_d76b57.wav[39m[0m
+[  46% ] [90m[1m_update_scan_actions[22m | ethan_when_they_get_here_d17153.wav[39m[0m
+[  47% ] [90m[1m_update_scan_actions[22m | ethan_when_this_is_over_aca97b.wav[39m[0m
+[  48% ] [90m[1m_update_scan_actions[22m | ethan_whose_phone_was_that_0ed19d.wav[39m[0m
+[  49% ] [90m[1m_update_scan_actions[22m | ethan_you_eating_okay_6894ae.wav[39m[0m
+[  50% ] [90m[1m_update_scan_actions[22m | ethan_you_sound_tired_4a1af6.wav[39m[0m
+[  51% ] [90m[1m_update_scan_actions[22m | father_hello_ec6b08.wav[39m[0m
+[  52% ] [90m[1m_update_scan_actions[22m | father_hello_please_say_something_4e21da.wav[39m[0m
+[  53% ] [90m[1m_update_scan_actions[22m | father_is_that_you_aa7c97.wav[39m[0m
+[  54% ] [90m[1m_update_scan_actions[22m | lily_are_you_really_my_79148c.wav[39m[0m
+[  55% ] [90m[1m_update_scan_actions[22m | lily_can_we_go_for_80d564.wav[39m[0m
+[  56% ] [90m[1m_update_scan_actions[22m | lily_mommy_can_we_go_32fad8.wav[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | lily_uncle_ethan_you_promised_de8adb.wav[39m[0m
+[  57% ] [90m[1m_update_scan_actions[22m | man_br_zero_four_eight_43f547.wav[39m[0m
+[  58% ] [90m[1m_update_scan_actions[22m | maya_bring_her_home_and_635d38.wav[39m[0m
+[  59% ] [90m[1m_update_scan_actions[22m | maya_drive_safe_okay_d95b30.wav[39m[0m
+[  60% ] [90m[1m_update_scan_actions[22m | maya_ethan_33e2e1.wav[39m[0m
+[  61% ] [90m[1m_update_scan_actions[22m | maya_ethan_1840ad.wav[39m[0m
+[  62% ] [90m[1m_update_scan_actions[22m | maya_ethan_where_are_you_1c19d6.wav[39m[0m
+[  63% ] [90m[1m_update_scan_actions[22m | maya_good_that_s_good_d573cf.wav[39m[0m
+[  64% ] [90m[1m_update_scan_actions[22m | maya_hey_still_working_7e1fa5.wav[39m[0m
+[  65% ] [90m[1m_update_scan_actions[22m | maya_hey_you_re_out_ba3114.wav[39m[0m
+[  66% ] [90m[1m_update_scan_actions[22m | maya_he_has_her_if_7cddcd.wav[39m[0m
+[  67% ] [90m[1m_update_scan_actions[22m | maya_he_knows_i_turned_75ffc8.wav[39m[0m
+[  68% ] [90m[1m_update_scan_actions[22m | maya_he_stood_over_me_5ee2f7.wav[39m[0m
+[  69% ] [90m[1m_update_scan_actions[22m | maya_it_s_tonight_two_bd700f.wav[39m[0m
+[  70% ] [90m[1m_update_scan_actions[22m | maya_i_know_dff1f8.wav[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | maya_i_know_i_m_713659.wav[39m[0m
+[  71% ] [90m[1m_update_scan_actions[22m | maya_i_m_fine_just_60d3ed.wav[39m[0m
+[  72% ] [90m[1m_update_scan_actions[22m | maya_i_m_fine_work_b7068c.wav[39m[0m
+[  73% ] [90m[1m_update_scan_actions[22m | maya_i_m_not_asking_cab41f.wav[39m[0m
+[  74% ] [90m[1m_update_scan_actions[22m | maya_i_m_twenty_five_4f1075.wav[39m[0m
+[  75% ] [90m[1m_update_scan_actions[22m | maya_i_never_knew_how_f25408.wav[39m[0m
+[  76% ] [90m[1m_update_scan_actions[22m | maya_i_thought_about_saying_d22d0e.wav[39m[0m
+[  77% ] [90m[1m_update_scan_actions[22m | maya_i_won_t_buy_a6f236.wav[39m[0m
+[  78% ] [90m[1m_update_scan_actions[22m | maya_just_do_it_please_c82039.wav[39m[0m
+[  79% ] [90m[1m_update_scan_actions[22m | maya_lily_look_at_me_a3d49c.wav[39m[0m
+[  80% ] [90m[1m_update_scan_actions[22m | maya_maybe_i_ll_let_c51134.wav[39m[0m
+[  81% ] [90m[1m_update_scan_actions[22m | maya_not_if_you_know_f509b9.wav[39m[0m
+[  82% ] [90m[1m_update_scan_actions[22m | maya_no_b8b9f1.wav[39m[0m
+[  83% ] [90m[1m_update_scan_actions[22m | maya_she_has_to_be_41afbd.wav[39m[0m
+[  84% ] [90m[1m_update_scan_actions[22m | maya_soon_baby_soon_4a3020.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | maya_that_s_not_what_1bec8d.wav[39m[0m
+[  85% ] [90m[1m_update_scan_actions[22m | maya_then_i_ll_be_80d809.wav[39m[0m
+[  86% ] [90m[1m_update_scan_actions[22m | maya_the_airfield_s_service_435390.wav[39m[0m
+[  87% ] [90m[1m_update_scan_actions[22m | maya_the_jobs_the_routes_0c61c9.wav[39m[0m
+[  88% ] [90m[1m_update_scan_actions[22m | maya_we_have_a_daughter_b2ef4f.wav[39m[0m
+[  89% ] [90m[1m_update_scan_actions[22m | maya_we_ll_see_drive_5c6d6a.wav[39m[0m
+[  90% ] [90m[1m_update_scan_actions[22m | maya_whatever_they_want_do_aa0d8c.wav[39m[0m
+[  91% ] [90m[1m_update_scan_actions[22m | maya_when_you_have_her_689a45.wav[39m[0m
+[  92% ] [90m[1m_update_scan_actions[22m | maya_you_always_say_that_22dde3.wav[39m[0m
+[  93% ] [90m[1m_update_scan_actions[22m | maya_you_don_t_have_788eff.wav[39m[0m
+[  94% ] [90m[1m_update_scan_actions[22m | maya_you_gave_up_so_b2d94e.wav[39m[0m
+[  95% ] [90m[1m_update_scan_actions[22m | maya_you_said_she_d_882b7a.wav[39m[0m
+[  96% ] [90m[1m_update_scan_actions[22m | radio_and_police_in_blackridge_48d33b.wav[39m[0m
+[  97% ] [90m[1m_update_scan_actions[22m | radio_a_local_man_hasn_6c1237.wav[39m[0m
+[  98% ] [90m[1m_update_scan_actions[22m | radio_his_family_say_it_41e7f3.wav[39m[0m
+[92m[ DONE ][39m [1m_update_scan_actions[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (106 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   1% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   2% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   3% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   4% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   5% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   6% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   7% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   8% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   9% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  10% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  11% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  12% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  13% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  14% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  15% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  16% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  17% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  18% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  19% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  20% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  21% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  22% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  23% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  24% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  25% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  26% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  27% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  28% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  29% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  30% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  31% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  32% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  33% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  34% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  35% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  36% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  37% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  38% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  39% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  40% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  41% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  42% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  43% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  44% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  45% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  46% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  47% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  48% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  49% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  50% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  51% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  52% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  53% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  54% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  55% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  56% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  57% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  58% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  59% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  60% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  61% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  62% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  63% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  64% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  65% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  66% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  67% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  68% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  69% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  70% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  71% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  72% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  73% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  74% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  75% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  76% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  77% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  78% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  79% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  80% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  81% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  82% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  83% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  84% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  85% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  86% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  87% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  88% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  89% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  90% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  91% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  92% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  93% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  94% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  95% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  96% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  97% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[  98% ] [90m[1mreimport[22m | Preparing files to reimport...[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing pre-reimport operations...[39m[0m
+[   0% ] [90m[1mreimport[22m | maya_i_m_fine_work_b7068c.wav[39m[0m
+[   0% ] [90m[1mreimport[22m | maya_i_m_fine_just_60d3ed.wav[39m[0m
+[   1% ] [90m[1mreimport[22m | maya_i_know_i_m_713659.wav[39m[0m
+[   2% ] [90m[1mreimport[22m | maya_i_know_dff1f8.wav[39m[0m
+[   3% ] [90m[1mreimport[22m | maya_it_s_tonight_two_bd700f.wav[39m[0m
+[   4% ] [90m[1mreimport[22m | maya_he_stood_over_me_5ee2f7.wav[39m[0m
+[   5% ] [90m[1mreimport[22m | maya_he_knows_i_turned_75ffc8.wav[39m[0m
+[   6% ] [90m[1mreimport[22m | maya_he_has_her_if_7cddcd.wav[39m[0m
+[   7% ] [90m[1mreimport[22m | maya_hey_you_re_out_ba3114.wav[39m[0m
+[   8% ] [90m[1mreimport[22m | maya_hey_still_working_7e1fa5.wav[39m[0m
+[   9% ] [90m[1mreimport[22m | maya_good_that_s_good_d573cf.wav[39m[0m
+[  10% ] [90m[1mreimport[22m | maya_ethan_where_are_you_1c19d6.wav[39m[0m
+[  11% ] [90m[1mreimport[22m | maya_ethan_1840ad.wav[39m[0m
+[  12% ] [90m[1mreimport[22m | maya_ethan_33e2e1.wav[39m[0m
+[  13% ] [90m[1mreimport[22m | maya_drive_safe_okay_d95b30.wav[39m[0m
+[  14% ] [90m[1mreimport[22m | maya_bring_her_home_and_635d38.wav[39m[0m
+[  14% ] [90m[1mreimport[22m | man_br_zero_four_eight_43f547.wav[39m[0m
+[  15% ] [90m[1mreimport[22m | lily_uncle_ethan_you_promised_de8adb.wav[39m[0m
+[  16% ] [90m[1mreimport[22m | lily_mommy_can_we_go_32fad8.wav[39m[0m
+[  17% ] [90m[1mreimport[22m | lily_can_we_go_for_80d564.wav[39m[0m
+[  18% ] [90m[1mreimport[22m | lily_are_you_really_my_79148c.wav[39m[0m
+[  19% ] [90m[1mreimport[22m | father_is_that_you_aa7c97.wav[39m[0m
+[  20% ] [90m[1mreimport[22m | father_hello_please_say_something_4e21da.wav[39m[0m
+[  21% ] [90m[1mreimport[22m | father_hello_ec6b08.wav[39m[0m
+[  22% ] [90m[1mreimport[22m | ethan_you_sound_tired_4a1af6.wav[39m[0m
+[  23% ] [90m[1mreimport[22m | ethan_you_eating_okay_6894ae.wav[39m[0m
+[  24% ] [90m[1mreimport[22m | radio_his_family_say_it_41e7f3.wav[39m[0m
+[  25% ] [90m[1mreimport[22m | radio_a_local_man_hasn_6c1237.wav[39m[0m
+[  26% ] [90m[1mreimport[22m | radio_and_police_in_blackridge_48d33b.wav[39m[0m
+[  27% ] [90m[1mreimport[22m | maya_you_said_she_d_882b7a.wav[39m[0m
+[  28% ] [90m[1mreimport[22m | maya_you_gave_up_so_b2d94e.wav[39m[0m
+[  28% ] [90m[1mreimport[22m | maya_you_don_t_have_788eff.wav[39m[0m
+[  29% ] [90m[1mreimport[22m | maya_you_always_say_that_22dde3.wav[39m[0m
+[  30% ] [90m[1mreimport[22m | maya_when_you_have_her_689a45.wav[39m[0m
+[  31% ] [90m[1mreimport[22m | maya_whatever_they_want_do_aa0d8c.wav[39m[0m
+[  32% ] [90m[1mreimport[22m | maya_we_ll_see_drive_5c6d6a.wav[39m[0m
+[  33% ] [90m[1mreimport[22m | maya_we_have_a_daughter_b2ef4f.wav[39m[0m
+[  34% ] [90m[1mreimport[22m | maya_the_jobs_the_routes_0c61c9.wav[39m[0m
+[  35% ] [90m[1mreimport[22m | maya_the_airfield_s_service_435390.wav[39m[0m
+[  36% ] [90m[1mreimport[22m | maya_then_i_ll_be_80d809.wav[39m[0m
+[  37% ] [90m[1mreimport[22m | maya_that_s_not_what_1bec8d.wav[39m[0m
+[  38% ] [90m[1mreimport[22m | maya_soon_baby_soon_4a3020.wav[39m[0m
+[  39% ] [90m[1mreimport[22m | maya_she_has_to_be_41afbd.wav[39m[0m
+[  40% ] [90m[1mreimport[22m | maya_no_b8b9f1.wav[39m[0m
+[  41% ] [90m[1mreimport[22m | maya_not_if_you_know_f509b9.wav[39m[0m
+[  42% ] [90m[1mreimport[22m | maya_maybe_i_ll_let_c51134.wav[39m[0m
+[  42% ] [90m[1mreimport[22m | maya_lily_look_at_me_a3d49c.wav[39m[0m
+[  43% ] [90m[1mreimport[22m | maya_just_do_it_please_c82039.wav[39m[0m
+[  44% ] [90m[1mreimport[22m | maya_i_won_t_buy_a6f236.wav[39m[0m
+[  45% ] [90m[1mreimport[22m | maya_i_thought_about_saying_d22d0e.wav[39m[0m
+[  46% ] [90m[1mreimport[22m | maya_i_never_knew_how_f25408.wav[39m[0m
+[  47% ] [90m[1mreimport[22m | maya_i_m_twenty_five_4f1075.wav[39m[0m
+[  48% ] [90m[1mreimport[22m | maya_i_m_not_asking_cab41f.wav[39m[0m
+[  49% ] [90m[1mreimport[22m | ethan_i_m_your_uncle_e08b30.wav[39m[0m
+[  50% ] [90m[1mreimport[22m | ethan_i_heard_you_say_1b5171.wav[39m[0m
+[  51% ] [90m[1mreimport[22m | ethan_i_heard_3e784e.wav[39m[0m
+[  52% ] [90m[1mreimport[22m | ethan_i_forgive_you_but_e71d9d.wav[39m[0m
+[  53% ] [90m[1mreimport[22m | ethan_it_was_never_yours_eec05b.wav[39m[0m
+[  54% ] [90m[1mreimport[22m | ethan_it_was_me_a9d855.wav[39m[0m
+[  55% ] [90m[1mreimport[22m | ethan_it_s_over_adrian_f6b045.wav[39m[0m
+[  56% ] [90m[1mreimport[22m | ethan_is_she_with_them_8ef99a.wav[39m[0m
+[  57% ] [90m[1mreimport[22m | ethan_get_back_to_the_72de9f.wav[39m[0m
+[  57% ] [90m[1mreimport[22m | ethan_getting_gas_412243.wav[39m[0m
+[  58% ] [90m[1mreimport[22m | ethan_don_t_call_me_a766e5.wav[39m[0m
+[  59% ] [90m[1mreimport[22m | ethan_don_t_52c359.wav[39m[0m
+[  60% ] [90m[1mreimport[22m | ethan_come_by_sunday_i_83f9c5.wav[39m[0m
+[  61% ] [90m[1mreimport[22m | dock_hand_you_drive_the_hill_b1479a.wav[39m[0m
+[  62% ] [90m[1mreimport[22m | dock_hand_sorry_long_night_my_107aa5.wav[39m[0m
+[  63% ] [90m[1mreimport[22m | dock_hand_seal_log_sign_by_ae9971.wav[39m[0m
+[  64% ] [90m[1mreimport[22m | dock_hand_police_say_give_it_b55bf7.wav[39m[0m
+[  65% ] [90m[1mreimport[22m | dock_hand_my_son_hasn_t_08e2e2.wav[39m[0m
+[  66% ] [90m[1mreimport[22m | dock_hand_he_takes_the_night_3f50ec.wav[39m[0m
+[  67% ] [90m[1mreimport[22m | adrian_you_d_pick_your_760e14.wav[39m[0m
+[  68% ] [90m[1mreimport[22m | adrian_this_time_it_s_03e250.wav[39m[0m
+[  69% ] [90m[1mreimport[22m | adrian_she_s_my_daughter_92f3fd.wav[39m[0m
+[  70% ] [90m[1mreimport[22m | adrian_maya_beec9d.wav[39m[0m
+[  71% ] [90m[1mreimport[22m | adrian_eleven_years_i_built_c21ae2.wav[39m[0m
+[  71% ] [90m[1mreimport[22m | adrian_bring_him_to_berth_7a2b3f.wav[39m[0m
+[  72% ] [90m[1mreimport[22m | adrian_and_you_brought_him_adc844.wav[39m[0m
+[  73% ] [90m[1mreimport[22m | ethan_whose_phone_was_that_0ed19d.wav[39m[0m
+[  74% ] [90m[1mreimport[22m | ethan_when_this_is_over_aca97b.wav[39m[0m
+[  75% ] [90m[1mreimport[22m | ethan_when_they_get_here_d17153.wav[39m[0m
+[  76% ] [90m[1mreimport[22m | ethan_vale_vale_freight_d76b57.wav[39m[0m
+[  77% ] [90m[1mreimport[22m | ethan_this_time_it_s_0c349c.wav[39m[0m
+[  78% ] [90m[1mreimport[22m | ethan_the_van_on_the_3fe37b.wav[39m[0m
+[  79% ] [90m[1mreimport[22m | ethan_the_back_lots_there_06c24b.wav[39m[0m
+[  80% ] [90m[1mreimport[22m | ethan_they_tried_to_kill_f78923.wav[39m[0m
+[  81% ] [90m[1mreimport[22m | ethan_they_ll_be_ahead_7091e4.wav[39m[0m
+[  82% ] [90m[1mreimport[22m | ethan_then_why_he_trusts_bfbc7c.wav[39m[0m
+[  83% ] [90m[1mreimport[22m | ethan_then_we_bring_her_4217a4.wav[39m[0m
+[  84% ] [90m[1mreimport[22m | ethan_that_s_not_an_589008.wav[39m[0m
+[  85% ] [90m[1mreimport[22m | ethan_sunday_still_on_ece531.wav[39m[0m
+[  85% ] [90m[1mreimport[22m | ethan_so_you_chose_her_cd2f89.wav[39m[0m
+[  86% ] [90m[1mreimport[22m | ethan_she_was_never_in_037c2e.wav[39m[0m
+[  87% ] [90m[1mreimport[22m | ethan_she_s_five_you_8dadd9.wav[39m[0m
+[  88% ] [90m[1mreimport[22m | ethan_no_b8b9f1.wav[39m[0m
+[  89% ] [90m[1mreimport[22m | ethan_new_dispatcher_better_money_b33279.wav[39m[0m
+[  90% ] [90m[1mreimport[22m | ethan_maya_what_do_you_725b97.wav[39m[0m
+[  91% ] [90m[1mreimport[22m | ethan_maya_3865ce.wav[39m[0m
+[  92% ] [90m[1mreimport[22m | ethan_maya_2ca277.wav[39m[0m
+[  93% ] [90m[1mreimport[22m | ethan_lock_your_door_tonight_5c984e.wav[39m[0m
+[  94% ] [90m[1mreimport[22m | ethan_lock_it_anyway_little_47ff21.wav[39m[0m
+[  95% ] [90m[1mreimport[22m | ethan_last_run_of_the_ac434b.wav[39m[0m
+[  96% ] [90m[1mreimport[22m | ethan_keep_your_hands_where_68aad0.wav[39m[0m
+[  97% ] [90m[1mreimport[22m | ethan_i_really_am_i_a35fd5.wav[39m[0m
+[  98% ] [90m[1mreimport[22m | ethan_i_raised_you_maya_8c4aad.wav[39m[0m
+[  99% ] [90m[1mreimport[22m | Finalizing Asset Import...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mreimport[22m | Started (Re)Importing Assets (106 steps)[39m[0m
+[   0% ] [90m[1mreimport[22m | Executing post-reimport operations...[39m[0m
+[92m[ DONE ][39m [1mreimport[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m

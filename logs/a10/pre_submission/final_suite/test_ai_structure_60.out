@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: T1: the AI's scripts emit no mission signal and change no health (only fired_at); the escape's catch is emitted in escape.gd (true)
+PASS: T2: no guard, tree, meter or view script moves or drives Ethan (none)
+PASS: T3: the debug view only reads the guards (no write, ray or random draw)
+PASS: T4: no Godot 3 name in the AI's scripts (none)
+PASS: T5: no global random call in a guard or tree script (none)
+PASS: T6: the tree nodes and the meter know nothing of the game (nothing found)
+AI STRUCTURE RESULT: 6/6 passed; 0 failed

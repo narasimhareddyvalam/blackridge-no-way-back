@@ -1,0 +1,482 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+INPUT      3  the mouse moved to the window's bottom-right corner (1279, 799), off the menus
+FILM      4  objective: ANSWER MAYA
+INPUT     34  held: nothing
+INPUT     91  Enter (Continue from the checkpoint)
+FILM     95  continued: Last Run, stage 2, story "call", van (-28.0, 0.1, 93.0), Ethan (0.0, 0.0, 0.0)
+STATE    116  van:D
+FILM    298  prompt: T  Answer the call
+INPUT    298  T (answer Maya)
+FILM    300  subtitle: MAYA: It's tonight. Two cars from the compound, up the coastal road to the airfield.
+FILM    538  subtitle: ETHAN: Is she with them?
+FILM    682  subtitle: MAYA: She has to be. He won't let her out of his sight.
+FILM    920  subtitle: ETHAN: They'll be ahead of me.
+FILM   1084  subtitle: MAYA: Not if you know a quicker way.
+FILM   1274  subtitle: ETHAN: The back lots. There's a freight due on the port line. If I beat it over, it holds them at the crossing.
+FILM   1512  subtitle: MAYA: The airfield's service gate, off the freight track. Two, four, one, seven.
+FILM   1750  subtitle: MAYA: When you have her, bring her there. I'll be waiting.
+FILM   1988  objective: CUT THEM OFF
+INPUT   2049  Q (the lever: N)
+STATE   2050  van:N
+INPUT   2053  Q (the lever: R)
+INPUT   2054  D held, W 0.45 (back off the viewpoint's rail, the wheel right round, the nose swinging downhill)
+STATE   2054  van:R
+INPUT   2080  held: W 0.45, D
+INPUT   2235  held: S
+INPUT   2247  Q (the lever: N)
+STATE   2248  van:N
+INPUT   2249  Q (the lever: D)
+INPUT   2250  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s: out of the lay-by onto the road, downhill
+STATE   2250  van:D
+INPUT   2266  held: W, A 0.45
+INPUT   2297  held: W 0.70, A 0.35
+INPUT   2328  held: W 0.40, A 0.25
+INPUT   2359  held: W 0.25, A 0.20
+INPUT   2390  held: W 0.25, A 0.15
+INPUT   2421  held: A 0.10
+INPUT   2452  held: D
+INPUT   2483  held: D 0.80
+INPUT   2514  held: D 0.45
+INPUT   2545  held: D 0.30
+INPUT   2576  held: D 0.20
+INPUT   2607  held: D 0.15
+INPUT   2638  held: D 0.10
+INPUT   2683  W, S, A, D (analog, the road's lane 0.7 m right of its middle, a few metres ahead) at up to 14 m/s, the loop road backward to sample 2: down the switchbacks to the loop's join
+INPUT   2700  held: W, D 0.20
+INPUT   2731  held: W, D 0.10
+INPUT   2762  held: W, D 0.05
+INPUT   2793  held: W 0.65, D 0.05
+INPUT   2824  held: W 0.60, D 0.05
+INPUT   2855  held: W 0.65, D 0.05
+INPUT   2886  held: W 0.45, D 0.00
+INPUT   2917  held: nothing
+INPUT   2979  held: S 0.25
+INPUT   3010  held: A 0.00
+INPUT   3041  held: A 0.05
+INPUT   3072  held: S 0.25, A 0.05
+INPUT   3103  held: A 0.05
+INPUT   3134  held: nothing
+INPUT   3165  held: A 0.00
+INPUT   3196  held: A 0.05
+INPUT   3258  held: A 0.15
+INPUT   3289  held: A 0.20
+INPUT   3351  held: A 0.30
+INPUT   3413  held: A 0.55
+INPUT   3475  held: A 0.50
+INPUT   3506  held: A 0.75
+INPUT   3537  held: A 0.65
+INPUT   3568  held: A 0.80
+INPUT   3599  held: A 0.65
+INPUT   3630  held: W 0.25, A 0.75
+INPUT   3661  held: W 0.40, A 0.50
+INPUT   3692  held: W 0.95, A 0.30
+INPUT   3723  held: W, A 0.15
+INPUT   3754  held: W 0.35, A 0.05
+INPUT   3785  held: A 0.05
+INPUT   3940  held: W 0.25, A 0.10
+INPUT   3971  held: W 0.50, A 0.10
+INPUT   4002  held: W 0.90, A 0.15
+INPUT   4033  held: W 0.25, A 0.15
+INPUT   4064  held: A 0.05
+INPUT   4095  held: S 0.25
+INPUT   4126  held: D 0.05
+INPUT   4188  held: W 0.25, D 0.10
+INPUT   4219  held: W 0.45, D 0.10
+INPUT   4250  held: W 0.40, D 0.10
+INPUT   4281  held: S 0.30, D 0.05
+INPUT   4312  held: D 0.05
+INPUT   4343  held: S 0.30
+INPUT   4374  held: nothing
+INPUT   4498  held: D 0.10
+INPUT   4560  held: D 0.15
+INPUT   4591  held: D 0.25
+INPUT   4653  held: D 0.15
+INPUT   4684  held: D 0.40
+INPUT   4746  held: D 0.65
+INPUT   4777  held: D 0.55
+INPUT   4808  held: D 0.75
+INPUT   4839  held: D 0.65
+INPUT   4870  held: D 0.75
+INPUT   4901  held: D 0.60
+INPUT   4932  held: D 0.80
+INPUT   4963  held: W 0.25, D 0.55
+INPUT   4994  held: W 0.30, D 0.35
+INPUT   5025  held: W 0.60, D 0.30
+INPUT   5056  held: W 0.90, D 0.20
+INPUT   5087  held: W 0.70, D 0.10
+INPUT   5118  held: W 0.45, D 0.05
+INPUT   5149  held: W 0.35, D 0.05
+INPUT   5180  held: W 0.40, D 0.05
+INPUT   5211  held: W 0.45, D 0.05
+INPUT   5242  held: W 0.55, D 0.00
+INPUT   5273  held: W 0.25
+INPUT   5304  held: nothing
+INPUT   5459  held: W 0.25
+INPUT   5490  held: nothing
+INPUT   5645  held: W 0.25, A 0.00
+INPUT   5676  held: nothing
+INPUT   5738  held: S 0.45, A 0.00
+INPUT   5769  held: nothing
+INPUT   5862  held: A 0.00
+INPUT   5893  held: nothing
+INPUT   5955  held: A 0.05
+INPUT   5986  held: A 0.10
+INPUT   6017  held: A 0.15
+INPUT   6079  held: A 0.25
+INPUT   6141  held: A 0.40
+INPUT   6172  held: A 0.20
+INPUT   6203  held: A 0.25
+INPUT   6234  held: A 0.50
+INPUT   6296  held: A 0.75
+INPUT   6327  held: A 0.65
+INPUT   6358  held: A 0.60
+INPUT   6389  held: A 0.80
+INPUT   6420  held: A 0.65
+INPUT   6451  held: W 0.25, A 0.80
+INPUT   6482  held: W 0.40, A 0.50
+INPUT   6513  held: W 0.50, A 0.35
+INPUT   6544  held: W, A 0.20
+INPUT   6575  held: W, A 0.10
+INPUT   6606  held: W 0.90, A 0.05
+INPUT   6637  held: W 0.25, A 0.05
+INPUT   6668  held: nothing
+INPUT   6699  held: S 0.20
+INPUT   6730  held: nothing
+INPUT   6761  held: D 0.05
+INPUT   6823  held: S 0.25, D 0.05
+INPUT   6854  held: D 0.05
+INPUT   6885  held: S 0.25, D 0.05
+INPUT   6916  held: D 0.05
+INPUT   6947  held: S 0.25, D 0.00
+INPUT   6978  held: D 0.05
+INPUT   7040  held: D 0.00
+INPUT   7071  held: D 0.10
+INPUT   7164  held: D 0.20
+INPUT   7195  held: D 0.15
+INPUT   7226  held: D 0.30
+INPUT   7257  held: D 0.25
+INPUT   7288  held: W 0.30, D 0.30
+INPUT   7319  held: W 0.35, D 0.20
+INPUT   7350  held: W 0.95, D 0.20
+INPUT   7381  held: D 0.10
+INPUT   7412  held: D 0.05
+INPUT   7443  held: nothing
+INPUT   7474  held: A 0.00
+INPUT   7505  held: A 0.05
+INPUT   7567  held: A 0.10
+INPUT   7598  held: A 0.05
+INPUT   7629  held: A 0.10
+INPUT   7660  held: A 0.05
+INPUT   7691  held: A 0.15
+INPUT   7784  held: A 0.10
+INPUT   7815  held: W 0.25, A 0.10
+INPUT   7846  held: W 0.25, A 0.20
+INPUT   7877  held: W 0.25, A 0.15
+INPUT   7970  held: W 0.35, A 0.20
+INPUT   8001  held: W 0.35, A 0.25
+INPUT   8032  held: W 0.55, A 0.25
+INPUT   8063  held: W 0.50, A 0.15
+INPUT   8094  held: W 0.70, A 0.15
+INPUT   8125  held: W 0.90, A 0.10
+INPUT   8156  held: W, A 0.10
+INPUT   8187  held: W 0.90, A 0.05
+INPUT   8218  held: W 0.65, A 0.00
+INPUT   8249  held: W 0.50, A 0.00
+INPUT   8280  held: W 0.45
+INPUT   8311  held: W 0.40
+INPUT   8373  held: W 0.35, A 0.00
+INPUT   8404  held: W 0.25
+INPUT   8466  held: W 0.25, A 0.00
+INPUT   8497  held: W 0.25
+INPUT   8559  held: W 0.25, A 0.00
+INPUT   8590  held: W 0.25
+FILM   8593  the van knocks into something (12.1 m/s) at van (542.0, -0.2, 130.6), Ethan (542.8, 0.1, 128.3), yaw -91 deg
+INPUT   8621  held: W
+INPUT   8745  held: W, A 0.00
+FILM   8767  the loop road: at sample 2 (van (555.1, -0.2, 130.7), Ethan (556.0, 0.1, 128.4))
+INPUT   8767  W, S, A, D (analog, steering for each point in turn) at up to 12 m/s: round the loop's join
+INPUT   8776  held: W
+INPUT   8807  held: W 0.75
+INPUT   8838  held: W 0.50
+INPUT   8869  held: W 0.40, D 0.05
+INPUT   8900  held: W 0.35, D 0.10
+INPUT   8931  held: W 0.30, D 0.15
+INPUT   8962  held: W 0.25, D 0.25
+INPUT   8993  held: W 0.25, D 0.45
+INPUT   9024  held: W 0.25, D 0.25
+INPUT   9031  W, S, A, D (analog, steering for each point in turn) at up to 5 m/s: onto the east road
+INPUT   9055  held: S 0.75, D 0.65
+INPUT   9086  held: D 0.95
+INPUT   9117  held: D 0.55
+INPUT   9148  held: A 0.30
+INPUT   9179  held: A 0.40
+INPUT   9210  held: A
+INPUT   9303  held: W 0.25, A
+INPUT   9309  W, S, A, D (analog, steering for each point in turn) at up to 19 m/s: flat out east, straight over the junction
+INPUT   9334  held: W, A 0.10
+INPUT   9365  held: W, A 0.05
+INPUT   9396  held: W
+INPUT   9551  held: W, A 0.00
+INPUT   9582  held: W, D 0.05
+INPUT   9613  held: W 0.80, D 0.00
+INPUT   9644  held: W 0.60, D 0.00
+INPUT   9675  held: W 0.50
+INPUT   9706  held: W 0.45, A 0.00
+INPUT   9737  held: W 0.40
+INPUT   9830  held: W 0.40, A 0.00
+INPUT   9861  held: W 0.40
+FILM   9946  race: story race, van (770.2, -0.3, 152.8), Ethan (771.2, 0.0, 150.5)
+INPUT   9946  W, S, A, D (analog, steering for each point in turn) at up to 9 m/s: the corner into the back lots' lane
+INPUT   9954  held: S, A 0.40
+INPUT   9985  held: S 0.85, A
+INPUT  10016  held: A
+INPUT  10032  W, S, A, D (analog, steering for each point in turn) at up to 19 m/s: flat out north up the lane to the back crossing
+INPUT  10047  held: W, A 0.65
+INPUT  10078  held: W, A 0.20
+INPUT  10109  held: W, A 0.05
+INPUT  10140  held: W, A 0.00
+INPUT  10171  held: W, D 0.10
+INPUT  10202  held: W, D 0.00
+INPUT  10233  held: W 0.75
+INPUT  10264  held: W 0.60
+INPUT  10295  held: W 0.50
+INPUT  10326  held: W 0.45
+INPUT  10357  held: W 0.40
+INPUT  10419  held: W 0.40, D 0.00
+INPUT  10450  held: W 0.40
+INPUT  10605  held: W 0.40, A 0.00
+FILM  10620  over the line: story race, van (784.9, -0.1, -12.0), Ethan (782.5, 0.2, -13.0)
+FILM  10624  objective: BLOCK THE ROAD
+INPUT  10624  W, S, A, D (analog, steering for each point in turn) at up to 8 m/s: west along the freight track
+INPUT  10636  held: S
+INPUT  10667  held: S 0.90, D 0.00
+INPUT  10698  held: A 0.80
+INPUT  10729  held: A 0.40
+INPUT  10760  held: A
+INPUT  10791  held: W 0.25, A
+STATE  10807  cutscene:the_train van:D
+INPUT  10822  held: nothing
+STATE  10956  van:D
+INPUT  10977  held: A
+INPUT  11008  held: W 0.25, A 0.85
+INPUT  11039  held: W 0.25, A 0.35
+INPUT  11070  held: W 0.25, A 0.20
+INPUT  11101  held: W 0.25, A 0.15
+INPUT  11103  L (the lights, now low)
+INPUT  11107  L (the lights, now high)
+INPUT  11111  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s: round to face south, short of the works
+INPUT  11132  held: D
+INPUT  11163  held: D 0.65
+INPUT  11194  held: D 0.45
+INPUT  11225  held: A
+INPUT  11256  held: A 0.90
+INPUT  11287  held: W 0.25, A 0.60
+INPUT  11318  held: W 0.25, A 0.45
+INPUT  11349  held: A 0.85
+INPUT  11380  held: A 0.60
+INPUT  11411  held: A 0.45
+INPUT  11469  Q (the lever: N)
+STATE  11470  van:N
+INPUT  11471  Q (the lever: R)
+INPUT  11472  S, A, D (analog, the lever in R), backing north along the chute's middle
+STATE  11472  van:R
+INPUT  11473  held: nothing
+INPUT  11504  held: W 0.95, D 0.55
+INPUT  11535  held: W 0.55, D 0.40
+INPUT  11566  held: W 0.35, D 0.30
+FILM  11593  backing: van (724.9, -0.3, -33.9), Ethan (727.2, 0.0, -32.8), yaw 179 deg, -3.2 m/s
+INPUT  11597  held: W 0.25, D 0.20
+INPUT  11628  held: W 0.25, D 0.10
+INPUT  11659  held: W 0.25, D 0.05
+INPUT  11690  held: nothing
+FILM  11714  backing: van (724.7, -0.3, -41.1), Ethan (727.0, 0.0, -40.2), yaw -178 deg, -3.7 m/s
+INPUT  11752  held: W 0.25, A 0.05
+INPUT  11783  held: A 0.05
+INPUT  11814  held: W 0.25, A 0.05
+FILM  11835  backing: van (724.5, -0.3, -48.6), Ethan (726.8, 0.0, -47.5), yaw -179 deg, -3.7 m/s
+INPUT  11845  held: A 0.00
+INPUT  11907  held: W 0.25
+INPUT  11938  held: nothing
+FILM  11956  backing: van (724.4, -0.3, -56.0), Ethan (726.7, 0.0, -55.0), yaw -180 deg, -3.7 m/s
+INPUT  11969  held: W 0.25
+INPUT  12000  held: nothing
+INPUT  12062  held: W 0.25
+FILM  12077  backing: van (724.4, -0.3, -63.5), Ethan (726.7, 0.0, -62.4), yaw -180 deg, -3.7 m/s
+INPUT  12093  held: nothing
+INPUT  12124  held: W 0.25
+INPUT  12186  held: nothing
+FILM  12198  backing: van (724.3, -0.3, -71.0), Ethan (726.6, 0.0, -69.9), yaw -180 deg, -3.7 m/s
+INPUT  12217  held: W 0.25
+INPUT  12248  held: nothing
+FILM  12319  backing: van (724.3, -0.3, -78.2), Ethan (726.6, 0.0, -77.2), yaw -180 deg, -3.3 m/s
+FILM  12440  backing: van (724.3, -0.3, -83.0), Ethan (726.6, 0.0, -82.0), yaw -180 deg, -1.6 m/s
+FILM  12507  objective: WAIT
+FILM  12507  notice: Checkpoint saved
+FILM  12509  in the chute at van (724.3, -0.3, -84.5), Ethan (726.6, 0.0, -83.5), yaw -180 deg; lights off
+FILM  13210  objective: BLIND THEM
+FILM  13210  they climb out: ConvoyMan1 patrol 16m, ConvoyMan2 patrol 16m, ConvoyMan3 patrol 29m, ConvoyMan4 patrol 29m
+INPUT  13511  L (the lights, now off)
+INPUT  13517  L (the lights, now low)
+STATE  13518  cutscene:the_beams van:R
+INPUT  13638  E (out of the van: into the glare, the rifle)
+STATE  13638  van:R
+STATE  13656  clip:ExitVan
+FILM  13658  objective: FIGHT
+STATE  13658  guards clip:ExitVan
+STATE  13848  guards
+FILM  13850  prompt: E  Get in the van
+INPUT  13850  W held, Shift held (his view turned toward each point): running forward past the van's nose, beside the barrier
+INPUT  13851  right mouse held (aim)
+INPUT  13860  held: right mouse
+INPUT  14066  left mouse (fire at ConvoyMan2, 8.2 m)
+INPUT  14085  left mouse (fire at ConvoyMan4, 13.9 m)
+INPUT  14104  left mouse (fire at ConvoyMan3, 13.2 m)
+INPUT  14106  right mouse released
+INPUT  14108  held: W, Shift
+INPUT  14108  right mouse held (aim)
+INPUT  14110  right mouse released
+INPUT  14112  right mouse held (aim)
+INPUT  14114  right mouse released
+INPUT  14116  right mouse held (aim)
+INPUT  14129  left mouse (fire at ConvoyMan1, 6.1 m)
+INPUT  14130  right mouse released
+FILM  14132  objective: SEARCH THE CARS
+STATE  14132  foot
+INPUT  14170  held: nothing
+INPUT  14229  W held (his view turned toward each point): to the lead car's boot
+INPUT  14232  held: W
+FILM  14788  prompt: E  Search the car
+INPUT  14840  E (Search the car)
+STATE  14842  document
+INPUT  14852  held: nothing
+INPUT  15113  E (close the boot's page)
+STATE  15114  foot
+INPUT  15147  W held (his view turned toward each point): to the second car's boot
+INPUT  15162  held: W
+FILM  15586  prompt: E  Search the car
+INPUT  15641  E (Search the car)
+FILM  15642  objective: THE SERVICE GATE
+FILM  15642  subtitle: ETHAN: She was never in them.
+STATE  15642  document
+INPUT  15658  held: nothing
+INPUT  15913  E (close the boot's page)
+STATE  15914  foot
+STATE  15916  cutscene:the_propeller
+STATE  16064  foot
+INPUT  16153  W held (his view turned toward each point): round the second car, into the gap beside the lead car, up to the van's nose
+INPUT  16185  held: W
+FILM  17252  prompt: E  Get in the van
+INPUT  17276  E (get in the van: to the service gate)
+INPUT  17301  held: nothing
+STATE  17522  clip:EnterVan
+STATE  17664  van:R
+INPUT  17701  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s backwards: backing out of the chute, north
+INPUT  17704  held: W
+INPUT  17735  held: W 0.75
+INPUT  17766  held: W 0.45
+INPUT  17797  held: W 0.30
+INPUT  17828  held: W 0.25
+INPUT  17890  held: nothing
+INPUT  17921  held: W 0.25
+INPUT  17952  held: nothing
+INPUT  17983  held: W 0.25
+INPUT  18014  held: nothing
+INPUT  18045  held: W 0.25
+INPUT  18107  held: nothing
+INPUT  18138  held: W 0.25
+INPUT  18169  held: nothing
+INPUT  18200  held: W 0.25
+INPUT  18231  held: nothing
+INPUT  18324  held: A 0.00
+INPUT  18386  held: S
+INPUT  18388  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s: round the works' north end, east of them
+INPUT  18389  Q (the lever: N)
+STATE  18390  van:N
+INPUT  18391  Q (the lever: D)
+STATE  18392  van:D
+INPUT  18417  held: W, A
+INPUT  18448  held: W 0.65, A
+INPUT  18479  held: W 0.40, A
+INPUT  18510  held: W 0.30, A
+INPUT  18541  held: W 0.25, A
+INPUT  18603  held: A
+INPUT  18634  held: W 0.25, D
+INPUT  18665  held: D
+INPUT  18696  held: W 0.25, D 0.75
+INPUT  18727  held: W 0.25, D
+INPUT  18758  held: D
+INPUT  18789  held: W 0.25, D
+INPUT  18820  held: D 0.65
+INPUT  18851  held: W 0.25, D 0.45
+INPUT  18882  held: W 0.25, D 0.35
+INPUT  18913  held: D 0.30
+INPUT  18922  W, S, A, D (analog, steering for each point in turn) at up to 10 m/s: south past the works and the convoy, east on the freight track
+INPUT  18944  held: W, A 0.25
+INPUT  18975  held: W, A 0.10
+INPUT  19006  held: W 0.90, A 0.05
+INPUT  19037  held: W 0.60
+INPUT  19068  held: W 0.40
+INPUT  19099  held: W 0.35, A 0.00
+INPUT  19130  held: W 0.30, A 0.00
+INPUT  19161  held: W 0.25
+INPUT  19192  held: W 0.25, A 0.35
+INPUT  19223  held: W 0.25, A 0.15
+INPUT  19254  held: W 0.25, A 0.05
+INPUT  19316  held: W 0.25, A
+INPUT  19378  held: W 0.25, A 0.70
+INPUT  19409  held: W 0.25, D 0.70
+INPUT  19440  held: W 0.25, D 0.35
+INPUT  19471  held: W 0.25, D 0.10
+INPUT  19502  held: W 0.25, D 0.05
+INPUT  19533  held: W 0.25
+INPUT  19750  held: nothing
+INPUT  19781  held: W 0.25
+INPUT  19843  held: nothing
+INPUT  19874  held: W 0.25
+INPUT  20184  held: nothing
+INPUT  20215  held: W 0.25
+INPUT  20525  held: nothing
+INPUT  20556  held: W 0.25
+INPUT  20618  held: nothing
+INPUT  20649  held: W 0.25
+INPUT  20711  held: W 0.25, D 0.00
+INPUT  20742  held: W 0.25, A 0.90
+INPUT  20773  held: W 0.25, A 0.35
+INPUT  20804  held: W 0.25, A 0.15
+INPUT  20835  held: W 0.25, A
+INPUT  20897  held: W 0.25, A 0.55
+INPUT  20924  W, S, A, D (analog, steering for each point in turn) at up to 4 m/s: up to the service gate
+INPUT  20928  held: S, D 0.55
+INPUT  20959  held: D 0.70
+INPUT  20990  held: D 0.45
+INPUT  21021  held: D 0.30
+INPUT  21052  held: D 0.25
+INPUT  21083  held: D 0.30
+INPUT  21114  held: D 0.40
+FILM  21130  prompt: E  Key in Maya's code
+INPUT  21130  E (Key in Maya's code)
+FILM  21132  objective: GET INTO THE HANGAR
+FILM  21132  notice: Two, four, one, seven. The gate rolls aside.
+FILM  21132  checkpoint at stage 3: GET INTO THE HANGAR
+INPUT  21145  held: nothing
+FILM  21313  RESULT ok (355.2 s of game time)
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 84 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /private/tmp/claude-501/-Users-narasimhareddyvalam-Desktop-Blackridge-No-Way-Back/83f12f61-9234-4a52-b2a8-f9b95ec7f6dc/scratchpad/cap/last_run_t9.ogv
+10657 frames at 30 FPS (movie length: 00:05:55:07), recorded in 00:49:11 (12% of real-time speed).
+CPU render time: 26.32 seconds (average: 2.47 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 850.97 seconds (average: 79.85 ms/frame)
+--------------------------------------------------------------------------------

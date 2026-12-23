@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+Exercise 4 (O4): the order of the branches is their priority.
+PASS: E4: on the tick the guard first sees the player (true) he should be in Notice, not take a patrol step, and turn toward her. He was in 'notice', stepped 0.000 m, turned toward her: true.
+CHECK_PRIORITY RESULT: 1/1 passed; 0 failed

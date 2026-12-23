@@ -1,0 +1,170 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FILM      1  take t5 from the stage 0 save (/var/folders/lk/350whsv52zz8v6lxn231wxdh0000gn/T/tmp.XojTsLbhO6/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back/film_a10_wrong_cargo.cfg)
+STATE      2  title van:D
+INPUT      3  the mouse pointer moved to the window's bottom-right corner (1278.0, 798.0), off the menus
+FILM      4  OBJECTIVE DRIVE TO THE TRANSFER SHED / 
+INPUT    121  Enter (Continue from the checkpoint)
+STATE    146  van:D
+FILM    265  in the van at (-28.0, -0.1, 93.0) facing (0.0, 0.0, 1.0), gear D
+INPUT    265  Q (the lever: D -> next notch)
+STATE    266  van:N
+INPUT    277  Q (the lever: N -> next notch)
+STATE    278  van:R
+FILM    289  the lever in R
+INPUT    309  W held (half), the lever in R: backing out of the bay
+INPUT    478  S held to a stop (from 3.5 m/s)
+INPUT    501  Q (the lever: R -> next notch)
+STATE    502  van:N
+INPUT    511  Q (the lever: N -> next notch)
+STATE    512  van:D
+FILM    523  the lever in D
+INPUT    543  D held full right, W held (half): turning out toward the spur
+FILM    989  turned at (-41.0, -0.1, 89.2) facing (-0.31, 0.0, -0.95)
+INPUT    989  W, A and D: driving out of the depot onto the road west
+FILM   1254  on the road at (-48.1, -0.2, 72.9)
+INPUT   1254  W, A and D: up the road to the spur's turn, slowing
+FILM   1716  OBJECTIVE STOP AT THE GATE / Pull up level with the guard's window, then press E to hand the guard the run sheet.
+INPUT   1982  D held full right, W and S to keep about 1.4 m/s: the turn into the gate's lane
+FILM   2480  in the lane at (-71.5, -0.1, 66.0) heading 1.9
+INPUT   2480  W, A and D: along the booth's island to the guard's window, S to stop level with it
+FILM   2936  OBJECTIVE STOP AT THE GATE / Stop here, level with the guard's window, then press E to hand the guard the run sheet.
+FILM   3045  at the window (true, reach true, gap 0.30, x -71.59)
+INPUT   3045  E (hand the guard the run sheet)
+FILM   3046  OBJECTIVE WAIT AT THE GATE / The guard is checking the run sheet.
+FILM   3697  OBJECTIVE WAIT FOR THE BARRIER / The barrier is rising.
+FILM   3934  OBJECTIVE DRIVE THROUGH THE GATE / The barrier is up.
+FILM   3995  barrier up
+INPUT   3995  W, A and D: through the gate and round the yard to the court before bay 9, S to stop
+FILM   4209  OBJECTIVE OPEN THE REAR DOORS / They can't open once docked: stop, get out and press E at the back.
+FILM   5074  in the court at (-47.7, -0.1, 34.3) facing (0.25, 0.0, 0.97)
+INPUT   5074  S held to a stop, E (get out of the van)
+STATE   5092  clip:ExitVan
+STATE   5284  foot
+INPUT   5305  W held, the view turned to each point: to the van's rear doors
+INPUT   5534  E (open the rear doors)
+FILM   6495  OBJECTIVE BACK ONTO BAY 9 / Press Q until R lights, then back in slowly between the guides to the bumpers.
+INPUT   6525  W held, the view turned to each point: round the opened door to beside the van
+INPUT   6719  E (get in the van)
+STATE   6767  clip:EnterVan
+STATE   6908  van:D
+FILM   6939  doors open (true)
+INPUT   6939  B (tap: the driver's seat: in R the view is the van's rear camera and its guides)
+FILM   6979  view first, camera @Camera3D@27846
+INPUT   6979  Q (the lever: D -> next notch)
+STATE   6980  van:N
+INPUT   6991  Q (the lever: N -> next notch)
+STATE   6992  van:R
+FILM   7003  the lever in R
+FILM   7026  backing with the camera RearCamera
+INPUT   7026  W held lightly (the lever in R), A and D to keep between the guides, S to ease: backing onto the dock
+FILM   7888  OBJECTIVE CHOCK THE WHEEL / Get out and press E at the rear wheel on the driver's side.
+FILM   8041  backed on: docked
+INPUT   8041  B (tap: back to the view behind the van)
+FILM   8081  view third, camera ChaseCamera
+INPUT   8081  S held to a stop, E (get out of the van)
+STATE   8098  clip:ExitVan
+STATE   8290  foot
+INPUT   8311  W held, the view turned to each point: to the rear wheel
+INPUT   8398  E (chock the rear wheel)
+FILM   8401  OBJECTIVE LOAD THE PALLET / Go in by the side door and up the stair; take the pallet jack at bay 9.
+FILM   8489  chocked: true
+INPUT   8489  W held, the view turned to each point: to the shed's side door
+INPUT   8896  E (open the side door)
+INPUT   8987  W held, the view turned to each point: in by the side door and up the stair onto the dock
+FILM   9737  on the dock at (-45.32, 1.3, 13.46)
+INPUT   9737  W held, the view turned to each point: round the load to the jack's handle
+INPUT   9835  E (take the pallet jack)
+FILM   9837  OBJECTIVE ROLL THE PALLET IN / Push the jack up the ramp into the hold; E sets it down at the bulkhead.
+INPUT   9867  E (pump the handle)
+INPUT   9921  E (pump the handle)
+INPUT   9975  E (pump the handle)
+INPUT  10029  E (pump the handle)
+INPUT  10145  W held, A and D swinging the jack's steering: onto the lift's deck
+INPUT  10451  E (set the pallet down)
+INPUT  10549  E (let go of the jack)
+FILM  10551  OBJECTIVE LOWER THE LIFT / By the pendant on its deck, hold E to lower the lift with the pallet.
+FILM  10583  pallet on the lift: LOWER THE LIFT
+INPUT  10583  W held, the view on the lift's pendant
+INPUT  10641  E held 8 s at the pendant (lower the lift)
+FILM  11050  OBJECTIVE ROLL THE PALLET IN / Behind its handle E takes the jack again; W pushes the pallet into the hold.
+INPUT  11127  W held, the view turned to each point: behind the jack's handle
+INPUT  11171  E (take the pallet jack)
+FILM  11173  OBJECTIVE ROLL THE PALLET IN / Push the jack up the ramp into the hold; E sets it down at the bulkhead.
+INPUT  11203  E (pump the handle)
+INPUT  11257  E (pump the handle)
+INPUT  11311  E (pump the handle)
+INPUT  11365  E (pump the handle)
+INPUT  11419  E (pump the handle)
+INPUT  11473  E (pump the handle)
+INPUT  11527  E (pump the handle)
+INPUT  11643  W held, A and D swinging the jack's steering: into the hold to the bulkhead
+INPUT  12255  E (set the pallet down at the bulkhead)
+FILM  12328  OBJECTIVE STRAP THE LOAD / Beside the pallet in the hold, E hooks each strap to a floor ring, throws it over, hooks the far ring and ratchets it tight.
+FILM  12353  in the hold: STRAP THE LOAD
+INPUT  12353  E (Hook the strap to the floor ring)
+INPUT  12393  E (Throw the strap over the load)
+INPUT  12433  E (Hook it to the far ring)
+INPUT  12473  E (Ratchet the strap tight)
+INPUT  12513  E (Ratchet the strap tight)
+INPUT  12553  E (Ratchet the strap tight)
+INPUT  12593  E (Ratchet the strap tight)
+INPUT  12633  E (Hook the strap to the floor ring)
+INPUT  12673  E (Throw the strap over the load)
+INPUT  12713  E (Hook it to the far ring)
+INPUT  12753  E (Ratchet the strap tight)
+INPUT  12793  E (Ratchet the strap tight)
+INPUT  12833  E (Ratchet the strap tight)
+INPUT  12873  E (Ratchet the strap tight)
+FILM  12875  OBJECTIVE RAISE THE LIFT / Hold E at the pendant on the lift's deck until it is up.
+FILM  12913  strapped (14 presses): RAISE THE LIFT
+INPUT  12913  S held, A and D swinging the jack's steering: pulling the jack back out
+FILM  12960  pulling: 0.12 m, hint E  Pull the jack out first
+FILM  13080  pulling: 0.59 m, hint E  Pull the jack out first
+FILM  13200  pulling: 1.08 m, hint E  Pull the jack out first
+FILM  13320  pulling: 1.56 m, hint E  Pull the jack out first
+FILM  13440  pulling: 2.05 m, hint E  Pull the jack out first
+FILM  13560  pulling: 2.53 m, hint E  Pull the jack out first
+FILM  13680  pulling: 3.15 m, hint E  Let go of the jack
+FILM  13709  pulled back 3.34 m in 13.3 s; hint E  Let go of the jack
+INPUT  13709  E (let go of the jack)
+INPUT  13831  W held, the view on the lift's pendant
+INPUT  13869  E held 8 s at the pendant (raise the lift)
+FILM  14278  OBJECTIVE TAKE THE CHOCK OUT / Press E at the chock by the rear wheel on the driver's side.
+FILM  14355  lift up: TAKE THE CHOCK OUT
+INPUT  14355  W held, the view turned to each point: down the stair and out of the side door
+INPUT  15255  W held, the view turned to each point: to the rear wheel
+INPUT  15514  E (take the chock out)
+FILM  15517  OBJECTIVE PULL FORWARD / Drive on until the van's rear is 2.5 m from the bumpers, so the doors can close.
+INPUT  15577  W held, the view turned to each point: to the van's door
+INPUT  15652  E (get in the van)
+STATE  15664  clip:EnterVan
+STATE  15806  van:R
+INPUT  15837  Q (the lever: R -> next notch)
+STATE  15838  van:N
+INPUT  15849  Q (the lever: N -> next notch)
+STATE  15850  van:D
+FILM  15861  the lever in D
+INPUT  15881  W held (0.4), the lever in D: pulling forward off the dock
+FILM  16017  OBJECTIVE CLOSE THE REAR DOORS / Get out and press E at the back of the van.
+INPUT  16028  S held to a stop (from 2.3 m/s)
+FILM  16043  pulled forward (clearance 3.20 m)
+INPUT  16043  S held to a stop, E (get out of the van)
+STATE  16060  clip:ExitVan
+STATE  16252  foot
+INPUT  16273  W held, the view turned to each point: to the van's rear doors
+INPUT  16505  E (close the rear doors)
+FILM  17646  OBJECTIVE WAIT FOR THE SEAL / The dock hand is coming out to seal the doors; stand clear.
+FILM  17646  the dock hand's round to the seal begins (true)
+FILM  20024  OBJECTIVE CHECK THE SEAL / Press E at the doors: the bolt's and the cap's number against the run sheet's.
+FILM  21156  sealed: true; CHECK THE SEAL
+INPUT  21217  W held, the view turned to each point: to the van's rear doors
+INPUT  21315  E (check the seal)
+FILM  21316  OBJECTIVE DRIVE TO THE WAREHOUSE COMPOUND / 
+FILM  21316  the seal's log shown
+STATE  21316  document
+STATE  21750  foot
+FILM  21869  seal checked; stage 1 saved; DRIVE TO THE WAREHOUSE COMPOUND
+FILM  21869  game time 364.5 s (21869 physics frames)
+RESULT ok
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

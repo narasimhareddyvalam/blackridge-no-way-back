@@ -1,0 +1,59 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATE      2  title van:D
+FILM      3  take t3 from the save: [save]  version=2 mission="night_freight"  [drive]  stage=4 recovery=Transform3D(-0.8866749, 0, -0.4
+FILM      4  OBJECTIVE: DRIVE.
+FILM      4  STAGE: 4 fleeing
+FILM      4  MAN: struck
+FILM    151  the title: Continue offered true (Night Freight · Where the van stopped)
+INPUT    151  Enter (CONTINUE)
+FILM    176  at the wheel at (-20.0, 25.1, -50.7): DRIVE.
+STATE    176  van:D
+INPUT    265  W, A and D held as analog actions: down to the valley and along to the depot, keeping right
+INPUT   3313  S and A: slowing, then left across the road into the depot's driveway and into bay 2
+FILM   3796  SHOT: bay_two (4.0 s)
+FILM   3796  parked in bay 2 at (-28.1, -0.1, 90.9), heading 3.14 (the bay's middle -28, 93, nose in at 3.14): the mission's end plays (nothing pressed)
+STATE   3796  cutscene:bay_two ending van:D
+FILM   4038  SHOT: frozen (8.5 s)
+STATE   4038  cutscene:frozen ending van:D
+FILM   4550  (cutscene over)
+STATE   4550  ending van:D
+STATE   4668  cutscene:far ending van:D
+FILM   4669  SHOT: far (7.0 s)
+FILM   5090  SHOT: boots (6.0 s)
+STATE   5090  cutscene:boots ending van:D
+FILM   5452  SHOT: through_glass (8.0 s)
+STATE   5452  cutscene:through_glass ending van:D
+FILM   5934  SHOT: doors (5.0 s)
+STATE   5934  cutscene:doors ending van:D
+FILM   6236  SHOT: camera (5.0 s)
+STATE   6236  cutscene:camera ending van:D
+FILM   6538  SHOT: phone (7.0 s)
+STATE   6538  cutscene:phone ending van:D
+FILM   6648  SUBTITLE: MAN: BR zero four eight.
+FILM   6960  SHOT: rise (7.0 s)
+STATE   6960  cutscene:rise ending van:D
+FILM   7382  (cutscene over)
+STATE   7382  title van:D
+FILM   7383  OBJECTIVE: DRIVE TO THE TRANSFER SHED
+FILM   7383  STAGE: 0
+FILM   7383  the title screen; shots ["bay_two", "frozen", "far", "boots", "through_glass", "doors", "camera", "phone", "rise"]
+FILM   7563  the progress file the take leaves:
+[save]
+
+version=2
+mission="the_wrong_cargo"
+
+[cargo]
+
+stage=0
+opening=true
+
+FILM   7563  kept as /Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/logs/a10/films/dryrun/night_freight_t3_end.cfg
+FILM   7563  take t3 over: 7560 physics frames, 126.0 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 34 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 13 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

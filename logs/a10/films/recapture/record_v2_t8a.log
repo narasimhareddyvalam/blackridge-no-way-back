@@ -1,0 +1,5 @@
+== last_run_t8a: 00:20:11
+   exit 0 at 01:15:24; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=592.033333|nb_frames=17761
+stream|codec_type=audio|duration=592.033000|nb_frames=27753
+DONE 01:27:59

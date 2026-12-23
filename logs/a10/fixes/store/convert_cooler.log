@@ -1,0 +1,44 @@
+16:33:02 | INFO: Data are loaded, start creating Blender stuff
+16:33:02 | INFO: Blender create Mesh node Glass_lambert3_0
+16:33:02 | INFO: Blender create Mesh node Glass1_lambert3_0
+16:33:02 | INFO: Blender create Mesh node pCube1_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube5_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube8_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube9_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube10_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube13_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube15_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube17_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube18_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube23_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube38_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube39_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube40_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube41_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCube42_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCylinder5_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCylinder58_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCylinder61_lambert1_0
+16:33:02 | INFO: Blender create Mesh node pCylinder2_lambert2_0
+16:33:02 | INFO: Blender create Mesh node pCylinder3_lambert2_0
+16:33:02 | INFO: Blender create Mesh node pCylinder7_lambert2_0
+16:33:02 | INFO: Blender create Mesh node Tray2_lambert2_0
+16:33:02 | INFO: Blender create Mesh node Tray3_lambert2_0
+16:33:02 | INFO: Blender create Mesh node Tray4_lambert2_0
+16:33:02 | INFO: glTF import finished in 0.06s
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/convert_station_store.py:74: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not mat.use_nodes:
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+16:33:05 | INFO: Starting glTF 2.0 export
+16:33:05 | INFO: Extracting primitive: Glass_lambert3_0
+16:33:05 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:33:06 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:33:07 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.
+16:33:07 | INFO: Primitives created: 3
+16:33:07 | INFO: Finished glTF 2.0 export in 2.6596920490264893 s
+
+CONVERTED drinks_cooler: 2949 triangles, 0.78 x 0.86 x 2.00 m, 3 materials ['BLENDED', 'DITHERED'], 698 kB
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

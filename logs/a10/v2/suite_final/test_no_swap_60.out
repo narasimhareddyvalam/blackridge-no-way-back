@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: W7: sealed, his own van goes to the compound (DRIVE TO THE WAREHOUSE COMPOUND), and docking at door 3 saves stage 3 (3 in the file)
+PASS: W8: out of the van, HAND IN YOUR KEYS (HAND IN YOUR KEYS), and E at the hatch hands them in
+PASS: W9: with his keys handed in, E at the van does not board it ("Your keys are on the board in the office.")
+PASS: W10: WAIT IN THE DRIVERS' ROOM (WAIT IN THE DRIVERS' ROOM); in it, a coffee from the machine by the window; after the wait he sees the rifles through the window (the window's scene: ["ethan_window", "through_glass", "case_opened", "long_lens", "ethan_reacts", "reverse", "steps_back"]), the warning comes ("They saw you. Get out. Your keys are on the board in the office."), GET OUT OF THE DRIVERS' ROOM (GET OUT OF THE DRIVERS' ROOM), and the patrols hunt
+PASS: W11: caught, he is back in the drivers' room (0.0 m off), his keys still on the board, GET OUT OF THE DRIVERS' ROOM (GET OUT OF THE DRIVERS' ROOM), the van at door 3
+PASS: W13: he takes his keys (true), boards, DRIVE OUT (DRIVE OUT), the gate opens (true), and out of it stage 4 is saved (4)
+PASS: W12: a reload at stage 3 starts at HAND IN YOUR KEYS (HAND IN YOUR KEYS), the van at door 3, no patrols yet
+NO SWAP RESULT: 7/7 passed; 0 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

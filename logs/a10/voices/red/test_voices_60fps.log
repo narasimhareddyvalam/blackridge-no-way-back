@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: V1 all 81 of Ethan's and Maya's lines have a voice (missing 81: MAYA: You don't have to look after me anymore, Ethan., ETHAN: This time, it's not about looking after you. It's about being a family., ETHAN: She was never in them.)
+FAIL: V2 each of 0 voice files loads, 0.3 s or longer, its length as listed (bad: )
+FAIL: V3 the HUD has its voices (Voices node false)
+FAIL: V4 the voices pause with the game
+FAIL: V5 the calls give each line its voice's length (no line_time)
+PASS: V6 each of 31 timed lines ends before its scene's next line (too long: )
+FAIL: V7 Maya's 0 phone lines, and only those, are heard through the phone (wrong: You don't have to look a, This time, it's not abou, She was never in them.)
+VOICES RESULT: 1/7 passed; 6 failed

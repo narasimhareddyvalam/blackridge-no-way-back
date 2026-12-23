@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: V1 the body is the downloaded model (res://features/environments/harbour_flats/art/suburban/suburban.glb, the Model instanced from it false, the body's surfaces 0, at least 6), no box or cylinder mesh under the SUV (4)
+FAIL: V2 the size: no model or no Body to measure
+FAIL: V3 the lights at the model's lamps: beams false (no lamp, no lamp); tails false (no lamp, no lamp); lit the lamps glow false, unlit they do not false
+FAIL: V4 the wheels: no model or no Wheels to measure
+FAIL: V5 the collision covers the body: box [P: (-1.02, 0.0, -2.85), S: (2.04, 1.89, 5.7)], body [P: (-1.09275, 0.004205, -2.85), S: (2.186399, 1.883629, 5.7)]; holds it false, at most 0.10 m larger true, solid while shown true
+FAIL: V6 slimmed: res://features/vehicles/scripted_suv/art/escalade/escalade.glb is not there
+SUV MODEL RESULT: 0/6 passed; 6 failed

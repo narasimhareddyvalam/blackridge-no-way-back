@@ -96,11 +96,11 @@ const RADIO_LINES: Array = [
 	["RADIO", "A local man hasn't been seen since Thursday night, near the bus shelter on the Hill Road."],
 	["RADIO", "His family say it isn't like him. Anyone who drove the Hill Road that night is asked to call."],
 ]
-## Mission 2's end (C72, C73): lose them up the switchbacks, go dark at the viewpoint's pull-off
-## (Mission 1's target there), then over the pass to the crossing's shelter, where the poster is.
+## Mission 2's end (C72, C73): lose them up the switchbacks, go dark (in the forest track before
+## the viewpoint since 2026-12-20, `forest_track.gd`), then over the pass to the crossing's shelter,
+## where the poster is.
 ## The poster's words are a draft for the author (C03); the son is not named.
 const VIEWPOINT := Vector3(458.48, 43.6, -114.17)
-const VIEWPOINT_NEAR := 25.0
 const LOSING_NEAR := 70.0
 const SHELTER_NEAR := 12.0
 const POSTER := "MISSING\n\nHAVE YOU SEEN HIM?\n\nLast seen Thursday night\nnear the bus shelter " \
@@ -160,16 +160,53 @@ const SPIN_SAMPLE := 1168
 const HEALTH := 100.0
 const GLASS_DAMAGE := 20.0
 const GONE_AFTER := 12.0
-const LAYBY_SAMPLE := 404
-const LAYBY_OFF := 4.0
-## Going dark's moment (spec §6.2 step 17; rework Plan E part 2): a chasing SUV driving on faster
-## than DARK_PASSING within DARK_NEAR, not knowing where he is, as the van stands stopped and dark
-## on the lay-by: by the widened stretch (LAYBY_SAMPLES), most of LAYBY_OFF off the road's middle
-## at its nearest sample; its length, seconds.
+## Going dark (spec §6.2 step 17; the author, 2026-12-20: "let ethan drive into small pathway in
+## the forest and turn off lights so the suv wont recognise ... guide the gamer to drive to that
+## point"): the forest track off the hill road just before the viewpoint (`forest_track.gd`), GO
+## DARK asked within GO_DARK_NEAR of its mouth; on it within TRACK_REACH of its middle, and hidden
+## from the road from its HIDE_FROM on. An SUV that loses him while he isn't hidden there turns back
+## to search the road (`_search_back`), so a van stopped dark in plain sight is found.
+const ForestTrack = preload("res://features/environments/industrial_loop/forest_track.gd")
+const GO_DARK_NEAR := 90.0
+const TRACK_REACH := 2.3
+## Going dark's moment (rework Plan E part 2): a chasing SUV driving on faster than DARK_PASSING
+## within DARK_NEAR, not knowing where he is, as the van stands hidden and dark on the track.
 const DARK_NEAR := 30.0
 const DARK_PASSING := 5.0
-const LAYBY_SAMPLES := Vector2i(397, 411)
-const DARK_MOMENT := 2.5
+## The chase's shots (the author, 2026-12-20: "make sure the cars chasing ethan van should be nice
+## cut scenes, smooth and realistic cinematic shots"), each a few seconds, its camera worked out
+## again every frame so it keeps with the cars (`_tracked`), its aim easing after its subject at
+## AIM_EASE a second: the SUVs appearing behind him (the hunt: a long lens low on the verge
+## HUNT_AHEAD past where the van will be, HUNT_OUT beyond the asphalt), the first closing in beside
+## him (low by its rear wheel, riding with it, CLOSE_FROM to CLOSE_TO in its own frame, aimed
+## forward along its flank at CLOSE_LOOK and the van), and one passing the hideout (from the track
+## PASS_DEEPER past the van, low, through the trees; then, under a dip, from the road's far verge
+## at the track's mouth). Lenses, heights and lengths are Claude Code's choice.
+const AIM_EASE := 3.5
+const HUNT_MOMENT := 3.0
+const HUNT_NEAR := 45.0
+const HUNT_SPEED := 4.0
+## The van must be going along the road (not still turning out of the driveway) for the hunt.
+const HUNT_ALIGNED := 0.9
+const HUNT_AHEAD := 18.0
+const HUNT_OUT := 2.3
+const HUNT_HEIGHT := 0.7
+const HUNT_FOV := Vector2(22.0, 19.0)
+const CLOSE_MOMENT := 2.4
+const CLOSE_NEAR := 10.0
+const CLOSE_SPEED := 8.0
+const CLOSE_FROM := Vector3(-1.35, 0.7, 2.7)
+const CLOSE_TO := Vector3(-1.35, 0.62, 1.5)
+const CLOSE_LOOK := Vector3(0.0, 0.9, -10.0)
+const CLOSE_FOV := Vector2(52.0, 46.0)
+const PASS_SHOTS := Vector2(2.6, 2.4)
+const PASS_DEEPER := 4.5
+const PASS_ASIDE := 0.9
+const PASS_HEIGHT := 1.0
+const PASS_FOV := Vector2(34.0, 29.0)
+const VERGE_FOV := Vector2(26.0, 22.0)
+const VERGE_OUT := 1.6
+const VERGE_HEIGHT := 0.6
 const OUT_PAST := 6.0
 ## The cut in the compound's fence (step 6), where it steps round the container yard.
 const CUT := Vector3(138.0, 1.0, 140.0)
@@ -202,6 +239,9 @@ var pursuers: Array[Node] = []
 var chase_health := HEALTH
 var _down := false
 var _lost_for := -1.0
+## How many times the SUVs have turned back to search for him since the chase began.
+var _searches := 0
+var _track_ground := {}
 ## Mission 2's opening still to play (step 8): set only in the save Mission 1's end leaves.
 var opening_pending := false
 ## Maya's call still to come once he drives off, after the opening.
@@ -390,7 +430,7 @@ func objective_target() -> Vector3:
 		"DRIVE OUT":
 			return Vector3(compound.GATE_X, 1.5, compound.GATE_Z)
 		"LOSE THEM", "GO DARK":
-			return _layby() + Vector3.UP * 1.5
+			return _track_goal() + Vector3.UP * 1.5
 		"PULL OVER AT THE BUS STOP", "LOOK AT THE POSTER":
 			return shelter + Vector3.UP * 1.5 if shelter != Vector3.INF else Vector3.INF
 		"DRIVE TO THE WAREHOUSE COMPOUND", "STOP AT THE BOOTH":
@@ -803,9 +843,77 @@ func _losing_them() -> Array[String]:
 		if _at_shelter():
 			return ["LOOK AT THE POSTER", "Press E."]
 		return ["PULL OVER AT THE BUS STOP", ""]
-	if vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR:
-		return ["GO DARK", "Pull off onto the viewpoint's lay-by and switch your lights off (L)."]
+	if _near_the_track():
+		return ["GO DARK", _go_dark_words()]
 	return ["LOSE THEM", "West on the valley road to the Hill Road, and up the switchbacks."]
+
+
+## GO DARK's line as he goes (their words drafts for the author, C03): into the track, deep in,
+## the lights, then still.
+func _go_dark_words() -> String:
+	var along := track_along(vehicle.global_position)
+	if along < 0.0:
+		return "Into the forest track off the road ahead, deep among the trees; then your lights " \
+			+ "off (L)."
+	if along < ForestTrack.HIDE_FROM:
+		return "Deeper into the trees, out of sight of the road; then your lights off (L)."
+	if bool(vehicle.get("headlights_on")):
+		return "Your lights off (L)."
+	if absf(float(vehicle.get("speed"))) >= STOPPED:
+		return "Stop here, in the dark."
+	return "Keep still. Let them pass."
+
+
+## Near enough the forest track for GO DARK: within GO_DARK_NEAR of its mouth, on it, or by the
+## viewpoint.
+func _near_the_track() -> bool:
+	if road == null:
+		return vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR
+	var mouth := ForestTrack.point_along(road, 0.0)
+	var at := Vector2(vehicle.global_position.x, vehicle.global_position.z)
+	return at.distance_to(mouth) < GO_DARK_NEAR or track_along(vehicle.global_position) >= 0.0 \
+		or vehicle.global_position.distance_to(VIEWPOINT) < LOSING_NEAR
+
+
+## How far along the forest track `at` is (on it within TRACK_REACH of its middle, or on its turning
+## place), or -1 off it.
+func track_along(at: Vector3) -> float:
+	if road == null:
+		return -1.0
+	return ForestTrack.along(road, at, TRACK_REACH)
+
+
+## Hidden in the trees (the author's hideout): at the wheel, stopped and dark on the forest track
+## from its HIDE_FROM on, where its trees stand between him and the road.
+func hidden() -> bool:
+	return vehicle != null and bool(vehicle.get("occupied")) \
+		and not bool(vehicle.get("headlights_on")) \
+		and absf(float(vehicle.get("speed"))) < STOPPED \
+		and track_along(vehicle.global_position) >= ForestTrack.HIDE_FROM
+
+
+## Where GO DARK sends him: the track's mouth from the road, its hideout once he's on it.
+func _track_goal() -> Vector3:
+	if road == null:
+		return VIEWPOINT
+	var deep := track_along(vehicle.global_position) >= 0.0
+	return _on_track_ground(ForestTrack.HIDE_AT if deep else 0.0)
+
+
+## The point `distance` along the track, on the ground (found once by a ray).
+func _on_track_ground(distance: float) -> Vector3:
+	if _track_ground.has(distance):
+		return _track_ground[distance]
+	var flat := ForestTrack.point_along(road, distance)
+	var points: PackedVector3Array = road.points
+	var at := Vector3(flat.x, points[ForestTrack.MOUTH_SAMPLE].y, flat.y)
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 30.0, at + Vector3.DOWN * 30.0,
+		1, [(vehicle as CollisionObject3D).get_rid()])
+	var hit := vehicle.get_world_3d().direct_space_state.intersect_ray(query)
+	if not hit.is_empty():
+		at.y = (hit["position"] as Vector3).y
+		_track_ground[distance] = at
+	return at
 
 
 func _at_shelter() -> bool:
@@ -817,8 +925,7 @@ func _at_shelter() -> bool:
 func _follow_the_end() -> void:
 	if not pursuers.is_empty():
 		return
-	if not _dark and vehicle.global_position.distance_to(VIEWPOINT) < VIEWPOINT_NEAR \
-			and absf(float(vehicle.get("speed"))) < STOPPED and not bool(vehicle.get("headlights_on")):
+	if not _dark and hidden():
 		_dark = true
 
 
@@ -1005,11 +1112,10 @@ func _spin_shot(suv: Node3D) -> Dictionary:
 		"to": _view(eye, at + Vector3.UP * 0.5)}
 
 
-## A chasing SUV driving past within DARK_NEAR, not knowing where he is, as the van stands stopped
-## and dark on the viewpoint's lay-by, out of its lane (going dark's moment, spec §6.2), else null.
+## A chasing SUV driving past within DARK_NEAR, not knowing where he is, as the van stands hidden
+## and dark on the forest track (going dark's moment, spec §6.2), else null.
 func _passing_the_dark() -> Node3D:
-	if not bool(vehicle.get("occupied")) or bool(vehicle.get("headlights_on")) \
-			or absf(float(vehicle.get("speed"))) >= STOPPED or not _on_the_layby():
+	if not hidden():
 		return null
 	for chaser in pursuers:
 		if is_instance_valid(chaser) and not bool(chaser.get("out")) \
@@ -1021,36 +1127,205 @@ func _passing_the_dark() -> Node3D:
 	return null
 
 
-## Whether the van stands on the viewpoint's lay-by: its nearest road sample on the widened stretch
-## (LAYBY_SAMPLES), and it most of LAYBY_OFF off the road's middle there, on the lay-by's side.
-func _on_the_layby() -> bool:
-	if road == null:
-		return false
-	var points: PackedVector3Array = road.points
-	var at := vehicle.global_position
-	var nearest := LAYBY_SAMPLES.x - 4
-	for index in range(LAYBY_SAMPLES.x - 4, LAYBY_SAMPLES.y + 5):
-		if points[index].distance_squared_to(at) < points[nearest].distance_squared_to(at):
-			nearest = index
-	if nearest < LAYBY_SAMPLES.x or nearest > LAYBY_SAMPLES.y \
-			or points[nearest].distance_to(at) > LAYBY_OFF + 3.0:
-		return false
-	var down := Basis.looking_at(points[nearest - 1] - points[nearest + 1], Vector3.UP)
-	return -(at - points[nearest]).dot(down.x) > LAYBY_OFF - 1.0
+## Whether the director is free for a shot (none playing).
+func _free_to_cut() -> bool:
+	return not cutscene_playing.is_valid() or not bool(cutscene_playing.call())
 
 
-## "The camera drops low outside the dark van as the beams sweep over it" (spec §6.2): ahead of the
-## van down the road, from eye height to just over the ground, looking back past it to the SUV's
-## lamps coming down.
-func _dark_shot(suv: Node3D) -> Dictionary:
+## The chase's first SUV after him and near, the van driving on along the road with its way clear
+## for the hunt's shot, else null.
+func _hunter() -> Node3D:
+	if pursuers.is_empty() or not is_instance_valid(pursuers[0]):
+		return null
+	var lead: Node = pursuers[0]
+	var suv := lead.get("suv") as Node3D
+	if bool(lead.get("out")) or float(lead.get("speed")) < HUNT_SPEED or not is_instance_valid(suv) \
+			or suv.global_position.distance_to(vehicle.global_position) > HUNT_NEAR:
+		return null
+	if absf(float(vehicle.get("speed"))) < HUNT_SPEED \
+			or not bool(vehicle.call("clear_ahead", HUNT_MOMENT)):
+		return null
 	var points: PackedVector3Array = road.points
-	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
-	var at := vehicle.global_position
-	var look := at.lerp(suv.global_position, 0.35) + Vector3.UP * 1.0
-	var high := at - down.z * 7.0 - down.x * 1.0 + Vector3.UP * 1.6
-	var low := at - down.z * 6.0 - down.x * 1.0 + Vector3.UP * 0.4
-	return {"name": "the_dark", "seconds": DARK_MOMENT, "fov": Vector2(54.0, 58.0),
-		"exposure": 1.3, "gamma": 0.8, "from": _view(high, look), "to": _view(low, look)}
+	var here := _nearest_sample(vehicle.global_position)
+	var along := points[mini(here + 1, points.size() - 1)] - points[maxi(here - 1, 0)]
+	along.y = 0.0
+	var forward := -vehicle.global_basis.z
+	forward.y = 0.0
+	if absf(forward.normalized().dot(along.normalized())) < HUNT_ALIGNED:
+		return null
+	return suv
+
+
+## A chasing SUV closed up within CLOSE_NEAR of the van, both driving on, the van's way clear for
+## the shot, else null.
+func _closer() -> Node3D:
+	if absf(float(vehicle.get("speed"))) < CLOSE_SPEED \
+			or not bool(vehicle.call("clear_ahead", CLOSE_MOMENT)):
+		return null
+	for chaser in pursuers:
+		if not is_instance_valid(chaser) or bool(chaser.get("out")) or bool(chaser.get("lost")):
+			continue
+		var suv := chaser.get("suv") as Node3D
+		if is_instance_valid(suv) and float(chaser.get("speed")) > CLOSE_SPEED \
+				and suv.global_position.distance_to(vehicle.global_position) < CLOSE_NEAR:
+			return suv
+	return null
+
+
+## A shot whose camera `frame` works out again each frame from the shot's time (null keeps it
+## where it was).
+func _tracked(shot: Dictionary, frame: Callable) -> Dictionary:
+	var first: Variant = frame.call(0.0)
+	shot["from"] = first
+	shot["to"] = first
+	shot["tick"] = func(time: float) -> void:
+		var view: Variant = frame.call(time)
+		if view is Transform3D:
+			shot["from"] = view
+			shot["to"] = view
+	return shot
+
+
+## A camera moving from `eye` to `eye_to` over `seconds`, eased, its aim easing after `aim`'s point
+## (null once its subject is gone).
+func _following(eye: Vector3, eye_to: Vector3, seconds: float, aim: Callable) -> Callable:
+	var state := {"look": aim.call(), "time": 0.0}
+	return func(time: float) -> Variant:
+		var target: Variant = aim.call()
+		if target is Vector3 and state["look"] is Vector3:
+			var step := maxf(time - float(state["time"]), 0.0)
+			state["look"] = (state["look"] as Vector3).lerp(target, 1.0 - exp(-AIM_EASE * step))
+		state["time"] = time
+		if not (state["look"] is Vector3):
+			return null
+		var share := smoothstep(0.0, 1.0, clampf(time / seconds, 0.0, 1.0))
+		return _view(eye.lerp(eye_to, share), state["look"])
+
+
+## A point following `body` (`lift` over its place), or null once it's gone.
+func _aim_at(body: Node3D, lift: float) -> Callable:
+	return func() -> Variant:
+		return body.global_position + Vector3.UP * lift if is_instance_valid(body) else null
+
+
+## The road sample nearest `at` (flat).
+func _nearest_sample(at: Vector3) -> int:
+	var points: PackedVector3Array = road.points
+	var best := 0
+	for index in range(points.size()):
+		if Vector2(points[index].x - at.x, points[index].z - at.z).length_squared() \
+				< Vector2(points[best].x - at.x, points[best].z - at.z).length_squared():
+			best = index
+	return best
+
+
+## On the ground under `at` (a ray), lifted `lift`.
+func _grounded(at: Vector3, lift: float) -> Vector3:
+	var query := PhysicsRayQueryParameters3D.create(at + Vector3.UP * 20.0, at + Vector3.DOWN * 20.0,
+		1, [(vehicle as CollisionObject3D).get_rid()])
+	var hit := vehicle.get_world_3d().direct_space_state.intersect_ray(query)
+	return ((hit["position"] as Vector3) if not hit.is_empty() else at) + Vector3.UP * lift
+
+
+## "They appear" (the author's chase shots): a long lens low on the road's far verge ahead of the
+## van, past where it will be when the shot ends, its aim easing after the first SUV behind it, the
+## SUVs' lamps flaring through the rain behind the van coming on.
+func _hunt_shot(suv: Node3D) -> Dictionary:
+	var points: PackedVector3Array = road.points
+	var widths: PackedFloat32Array = road.half_widths
+	var here := _nearest_sample(vehicle.global_position)
+	var forward := -vehicle.global_basis.z
+	var down := points[maxi(here - 1, 0)] - points[mini(here + 1, points.size() - 1)]
+	var way := -1 if forward.dot(down) >= 0.0 else 1
+	var reach := absf(float(vehicle.get("speed"))) * HUNT_MOMENT + HUNT_AHEAD
+	var ahead := clampi(here + way * int(reach / ForestTrack.GhatRoad.SPACING), 1,
+		points.size() - 2)
+	var along := points[ahead + way] - points[ahead - way]
+	var right := Vector3(along.x, 0.0, along.z).normalized().cross(Vector3.UP)
+	var eye := _grounded(points[ahead] - right * (widths[ahead] + HUNT_OUT), HUNT_HEIGHT)
+	var aim := func() -> Variant:
+		if not is_instance_valid(suv):
+			return null
+		return suv.global_position.lerp(vehicle.global_position, 0.25) + Vector3.UP * 0.9
+	var shot := {"name": "the_hunt", "seconds": HUNT_MOMENT, "fov": HUNT_FOV, "exposure": 1.3,
+		"gamma": 0.8}
+	return _tracked(shot, _following(eye, eye + Vector3.UP * 0.15, HUNT_MOMENT, aim))
+
+
+## "They close in": low by the SUV's rear wheel, riding with it, drifting forward along its flank,
+## aimed past its bonnet at the van it's coming up on.
+func _closing_shot(suv: Node3D) -> Dictionary:
+	var van := vehicle
+	var frame := func(time: float) -> Variant:
+		if not is_instance_valid(suv) or not is_instance_valid(van):
+			return null
+		var share := smoothstep(0.0, 1.0, clampf(time / CLOSE_MOMENT, 0.0, 1.0))
+		var place := suv.global_transform
+		var look := (place * CLOSE_LOOK).lerp(van.global_position + Vector3.UP * 1.2, 0.4)
+		return _view(place * CLOSE_FROM.lerp(CLOSE_TO, share), look)
+	var shot := {"name": "the_closing", "seconds": CLOSE_MOMENT, "fov": CLOSE_FOV,
+		"exposure": 1.3, "gamma": 0.8}
+	return _tracked(shot, frame)
+
+
+## "They pass the hideout" (spec §6.2's beams sweeping over the dark van; the author's hideout): two
+## shots, cut under a dip. From the track PASS_DEEPER past the van, low and aside, looking back
+## past its dark nose through the trees to the SUV's lamps going by; then from the road's far verge
+## at the track's mouth, a long lens after the SUV driving on, the track dark beside it.
+func _pass_shots(suv: Node3D) -> Array:
+	var along := track_along(vehicle.global_position)
+	var deeper := ForestTrack.point_along(road, minf(along + PASS_DEEPER, ForestTrack.LENGTH))
+	var beside := ForestTrack.point_along(road, minf(along + PASS_DEEPER + 0.5,
+		ForestTrack.LENGTH)) - deeper
+	var aside := beside.normalized().orthogonal() * PASS_ASIDE
+	var eye := _grounded(Vector3(deeper.x + aside.x, vehicle.global_position.y, deeper.y
+		+ aside.y), PASS_HEIGHT)
+	var trees := {"name": "the_dark", "seconds": PASS_SHOTS.x, "fov": PASS_FOV, "exposure": 1.3,
+		"gamma": 0.8}
+	_tracked(trees, _following(eye, eye + Vector3.UP * 0.12, PASS_SHOTS.x, _aim_at(suv, 1.0)))
+	var points: PackedVector3Array = road.points
+	var widths: PackedFloat32Array = road.half_widths
+	var mouth := ForestTrack.MOUTH_SAMPLE
+	var way := points[mouth - 1] - points[mouth + 1]
+	var right := Vector3(way.x, 0.0, way.z).normalized().cross(Vector3.UP)
+	var verge := _grounded(points[mouth] - right * (widths[mouth] + VERGE_OUT), VERGE_HEIGHT)
+	var road_shot := {"name": "the_pass", "seconds": PASS_SHOTS.y, "fov": VERGE_FOV,
+		"exposure": 1.3, "gamma": 0.8}
+	_tracked(road_shot, _following(verge, verge, PASS_SHOTS.y, _aim_at(suv, 0.8)))
+	return [trees, road_shot]
+
+
+## Plays the pass's shots once (going dark's moment), the van stopped in the dark.
+func _play_pass(suv: Node3D) -> void:
+	if _moments.has("dark") or not play_cutscene.is_valid() or not _free_to_cut():
+		return
+	_moments["dark"] = true
+	play_cutscene.call(_pass_shots(suv))
+
+
+## Lost while he isn't hidden among the trees (the author, 2026-12-20: an SUV going past a van in
+## plain sight finds it): each SUV that lost him turns back to search the road, a new driver from
+## where it stands, coming back past where he is; what it sees there is its own.
+func _search_back() -> void:
+	_searches += 1
+	for index in range(pursuers.size()):
+		var chaser: Node = pursuers[index]
+		if not is_instance_valid(chaser) or bool(chaser.get("out")) or not bool(chaser.get("lost")):
+			continue
+		var suv := chaser.get("suv") as Node3D
+		chaser.get_parent().remove_child(chaser)
+		chaser.queue_free()
+		var searcher := Pursuer.new()
+		searcher.name = "Pursuer%d" % (index + 1)
+		add_child(searcher)
+		searcher.call("setup", suv, road, vehicle, suv.global_transform, CHASE_GAPS[index],
+			CHASE_GRIPS[index], CHASE_SEEDS[index] + 10 * _searches)
+		searcher.connect("fired", _hit)
+		pursuers[index] = searcher
+	for chaser in pursuers:
+		for other in pursuers:
+			if chaser != other and is_instance_valid(chaser) and is_instance_valid(other):
+				chaser.call("ignore", other.get("suv"))
 
 
 func _view(eye: Vector3, at: Vector3) -> Transform3D:
@@ -1227,6 +1502,7 @@ func retry_chase() -> void:
 ## straights and spins out at the gas station; the second (low grip) falls back on the hairpins.
 func _start_chase() -> void:
 	_end_chase()
+	_searches = 0
 	if road == null or vehicle == null:
 		return
 	for index in range(2):
@@ -1252,16 +1528,6 @@ func _waiting_at(index: int) -> Transform3D:
 	var points: PackedVector3Array = road.points
 	var basis := Basis.looking_at(points[index - 1] - points[index + 1], Vector3.UP)
 	return Transform3D(basis, points[index] + basis.x * 1.4)
-
-
-## The viewpoint's lay-by: its outer edge off the road's middle (where a van pulled off is out of
-## a passing SUV's lane), or the viewpoint itself without the road.
-func _layby() -> Vector3:
-	if road == null:
-		return VIEWPOINT
-	var points: PackedVector3Array = road.points
-	var down := Basis.looking_at(points[LAYBY_SAMPLE - 1] - points[LAYBY_SAMPLE + 1], Vector3.UP)
-	return points[LAYBY_SAMPLE] - down.x * LAYBY_OFF
 
 
 func _end_chase() -> void:
@@ -1300,10 +1566,18 @@ func _follow_chase(delta: float) -> void:
 	if not _moments.has("spin") and is_instance_valid(lead) and bool(lead.call("spinning")) \
 			and bool(vehicle.call("clear_ahead", SPIN_MOMENT)):
 		_moment("spin", _spin_shot(lead.get("suv") as Node3D))
+	if not _moments.has("hunt") and not _dark and _free_to_cut():
+		var hunter := _hunter()
+		if hunter != null:
+			_moment("hunt", _hunt_shot(hunter))
+	if not _moments.has("closing") and not _dark and _free_to_cut():
+		var closer := _closer()
+		if closer != null:
+			_moment("closing", _closing_shot(closer))
 	if not _moments.has("dark"):
 		var passing := _passing_the_dark()
 		if passing != null:
-			_moment("dark", _dark_shot(passing))
+			_play_pass(passing)
 	if _dark:
 		_lost_for += delta
 		if _lost_for >= GONE_AFTER:
@@ -1312,6 +1586,8 @@ func _follow_chase(delta: float) -> void:
 	var gone := true
 	for chaser in pursuers:
 		gone = gone and (bool(chaser.get("lost")) or bool(chaser.get("out")))
-	if gone:
+	if gone and hidden():
 		_dark = true
 		_lost_for = 0.0
+	elif gone:
+		_search_back()

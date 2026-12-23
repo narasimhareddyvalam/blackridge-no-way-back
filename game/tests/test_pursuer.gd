@@ -10,9 +10,11 @@ extends SceneTree
 ## P2 through a hairpin a low-grip SUV falls back (its gap grows by more than 15 m) while a
 ##    high-grip one keeps within 10 m of its gap.
 ## P3 lit, 40 m ahead, it sees the van; dark and moving, 40 m ahead, it doesn't, but within 20 m
-##    it does; stopped dark 6 m off its line, it drives past without seeing it, `lost_van` comes
-##    once 20 m past, and it drives on; behind a hairpin's hillside, lit, it can't see the van, yet
-##    it doesn't lose it.
+##    it does; stopped dark 6 m off its line in the open, in its beams, it sees it and doesn't lose
+##    it (changed 2026-12-20: the author, of a dark van passed by on the lay-by, "its literally
+##    going past the van and it doesnt recognise because lights are off? doesnt make sense"; deep
+##    among trees he hides, test_forest_hideout); behind a hairpin's hillside, lit, it can't see the
+##    van, yet it doesn't lose it.
 ## P4 in sight and in range it fires, each hit on the van's surface; with the same seed it fires
 ##    at the same moments; none while it can't see the van; from behind, no glass hits, and
 ##    pulling alongside on a straight it hits the cab's glass.
@@ -154,7 +156,7 @@ func _p3() -> void:
 	await _seconds(2.0)
 	var drove_on := float(passer.get("distance")) < lost_at - 5.0
 	await _seconds(1.0)
-	var once := _lost.size() == 1
+	var once := _lost.is_empty()
 	await _clear()
 	_rail_side = LANE
 	_set_rail(905.0, 1, 0.0, true)
@@ -168,11 +170,11 @@ func _p3() -> void:
 		await physics_frame
 		time += 1.0 / 60.0
 	var kept := not bool(hill.get("lost"))
-	_check(lit_far and not dark_far and dark_near and not seen_dark and once and past >= 20.0
-		and drove_on and blocked and kept, ("P3: lit 40 m ahead seen (%s); dark and moving 40 m "
-		+ "ahead seen (%s), within 20 m (%s); stopped dark 6 m off its line: seen (%s), lost once "
-		+ "(%s) %.1f m past, driving on (%s); behind the hillside unseen (%s), not lost (%s)") % [
-		lit_far, dark_far, dark_near, seen_dark, once, past, drove_on, blocked, kept])
+	_check(lit_far and not dark_far and dark_near and seen_dark and once and blocked
+		and kept, ("P3: lit 40 m ahead seen (%s); dark and moving 40 m "
+		+ "ahead seen (%s), within 20 m (%s); stopped dark 6 m off its line: seen (%s), not lost "
+		+ "(%s); behind the hillside unseen (%s), not lost (%s)") % [
+		lit_far, dark_far, dark_near, seen_dark, once, blocked, kept])
 	await _clear()
 
 

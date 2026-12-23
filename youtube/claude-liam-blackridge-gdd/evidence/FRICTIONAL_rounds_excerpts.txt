@@ -1,0 +1,33 @@
+# Exact lines of FRICTIONAL.md at 24e3a9f6 (the whole file: 78381 bytes, SHA-256 545d33023b338d991a19ef1461006da5fae5c94321ce5f4d4e1bbd43a83bca3a)
+
+## lines 604-633
+## Iterations on how it looks, sounds and feels
+
+*Recorded by Claude Code from the record, facts only; written 2026-12-19, retrospective, at the
+author's request.*
+
+This section counts the rounds in which the author looked at, played or watched the game (a still,
+a film, a comparison page, a play session), judged how it looked, sounded or felt, and asked for a
+change, chose between options or rejected something. It also counts the rounds in which Claude
+Code or a reviewer agent found such a fault itself; those are marked. It was gathered from
+`docs/AUTHOR_PROMPTS_AND_DECISIONS.md` (prompts #1 to #474), `docs/DESIGN_DECISIONS.md` (C11 to C87), `HANDOFF.md`, `docs/DEVELOPMENT_LOG.md`,
+`docs/PHASE_BRIEF.md` and the commit messages. Every quotation below was checked word for word
+against those files, and the author's spelling is kept. One round is one ask that led to a change;
+a fault Claude Code found while carrying out the author's ask is folded into that round. How the
+author felt and what the author learned are not written here: those are the author's to add.
+
+From 2026-10-30 to 2026-12-19, besides the rounds already logged above for Assignments 5, 6 and 7,
+there were 292 rounds:
+
+| Subject | Rounds |
+| :-- | --: |
+| Props and places | 57 |
+| The van and its cab | 51 |
+| The camera, cutscenes and story | 45 |
+| People and animation | 39 |
+| Light, sky and weather | 30 |
+| The play screen and menus | 23 |
+| The family home and the ending | 15 |
+| The course films and other | 15 |
+| Moving vehicles and traffic | 10 |
+| Sounds | 7 |

@@ -8,8 +8,10 @@ extends SceneTree
 ##    of anything solid; the van stays where it stopped.
 ## V4 Mission 2's chase, the van stopped on the viewpoint's lay-by with its lights on, a chasing SUV
 ##    coming down the road: no moment.
-## V3 the same with its lights off: "the_dark" plays (2.5 s), the van in its frame and clear, the
-##    SUV in its frame.
+## V3 (2026-12-20: GO DARK moved from the viewpoint's lay-by to the forest track at the author's
+##    word) the van stopped dark deep in the forest track, an SUV coming up the road past it:
+##    "the_dark" then "the_pass" play (the chase's pass, cut under a dip), the van in the first's
+##    frame and clear, the SUV in its frame.
 ## From the final review's fix pass:
 ## V10 on the way to the viewpoint (stage 1) the objective asks him to stop there (spec §6.1
 ##     step 4); its title says it since the line under it gives no directions (C88).
@@ -18,8 +20,8 @@ extends SceneTree
 ##     (once per load, not once per run of the game).
 ## V11 lit on the lay-by with the second SUV stopped at its gap behind, seeing him, then dark: no
 ##     moment while it knows where he is (no beams sweep past).
-## V13 dark 10 m along the lay-by from its marker (sample 409, 4 m out) as an SUV comes down: the
-##     moment plays.
+## V13 (2026-12-20, as V3) dark 10 m along the open lay-by (sample 409, 4 m out) as an SUV comes
+##     down: no moment (he isn't hidden; the SUV comes back and finds him, test_chase.gd X5).
 ## V1's and V3's cameras also stand outside anything solid (the final review: a ray that starts
 ## inside a body sees no hit).
 
@@ -175,18 +177,18 @@ func _dark() -> void:
 	var lit := await _at_layby(true)
 	_check(not (lit[0] as Array).has("the_dark"), ("V4: lights on at the lay-by as an SUV comes "
 		+ "down, no moment (shots %s)") % [lit[0]])
-	var dark := await _at_layby(false)
-	_check(dark[0] == ["the_dark"] and dark[1] and dark[2] and dark[3], ("V3: dark on the lay-by "
-		+ "as an SUV comes down, the moment plays (%s); the van in its frame (%s) and clear (%s), "
-		+ "the SUV in its frame (%s)") % dark)
+	var dark := await _in_track()
+	_check(dark[0] == ["the_dark", "the_pass"] and dark[1] and dark[2] and dark[3], ("V3: dark "
+		+ "deep in the forest track as an SUV comes past, the pass plays (%s); the van in its "
+		+ "first frame (%s) and clear (%s), the SUV in its frame (%s)") % dark)
 	await _open(STAGE_FOUR)
 	_cargo = _app.get("cargo") as Node
 	var plain := await _in_plain_sight()
 	_check(not plain.has("the_dark"), ("V11: dark in plain sight of the SUV stopped behind, no "
 		+ "moment (shots %s)") % [plain])
 	var along := await _at_layby(false, LAYBY + 5.0)
-	_check(along[0] == ["the_dark"], ("V13: dark 10 m along the lay-by as an SUV comes down, the "
-		+ "moment plays (%s)") % [along[0]])
+	_check(not (along[0] as Array).has("the_dark"), ("V13: dark 10 m along the open lay-by as an "
+		+ "SUV comes down, no moment (shots %s)") % [along[0]])
 
 
 ## The van stopped on the lay-by's outer edge, lights `lit`, the chase's first SUV out and the
@@ -227,6 +229,59 @@ func _at_layby(lit: bool, at: float = LAYBY) -> Array:
 		time += 1.0 / 60.0
 	await _until(func() -> bool: return not bool(_director.get("playing")), 4.0)
 	_rail = -1.0
+	return [names, van_framed, van_clear, suv_framed]
+
+
+## The van stopped dark at the forest track's hideout, nose in; 4.5 s on (the SUVs' memory of it at
+## the gate gone) the chase's second SUV comes up the road from 80 m back past the track's mouth,
+## the first out; what played, and how.
+func _in_track() -> Array:
+	_cargo.call("retry_chase")
+	await _frames(5)
+	_rail = -1.0
+	var track := _app.get_node("IndustrialLoop").get("forest_track") as Node3D
+	var line: PackedVector3Array = track.get("centre_line")
+	var hideout: Vector3 = track.get("hideout")
+	var index := 0
+	for at in range(line.size()):
+		if line[at].distance_to(hideout) < line[index].distance_to(hideout):
+			index = at
+	var ahead := line[mini(index + 1, line.size() - 1)] - line[maxi(index - 1, 0)]
+	ahead.y = 0.0
+	_van.call("recover", Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP), hideout
+		+ Vector3.UP * 0.3))
+	_van.set("headlights_on", false)
+	await _frames(270)
+	var chasers := _chasers()
+	var tail: Node = chasers[1]
+	(chasers[0] as Node).set("out", true)
+	tail.set("_joining", false)
+	tail.set("_dir", -1)
+	tail.set("distance", (int(track.get("MOUTH_SAMPLE")) + 40) * SPACING)
+	tail.set("speed", 15.0)
+	var names: Array = []
+	var van_framed := false
+	var van_clear := false
+	var suv_framed := false
+	var time := 0.0
+	while time < 16.0:
+		_cargo.set("chase_health", 100.0)
+		if bool(_director.get("playing")):
+			if names.is_empty():
+				names = _director.call("shot_names")
+				var camera := _director.get("camera") as Camera3D
+				var view := camera.global_transform
+				van_framed = _in_frame(view, camera.fov, _van.global_position + Vector3.UP)
+				van_clear = _clear(view.origin, _van.global_position + Vector3.UP, _van) \
+					and not _inside(view.origin)
+			if is_instance_valid(tail) and int(_director.get("shot")) == 0:
+				var suv := tail.get("suv") as Node3D
+				var camera := _director.get("camera") as Camera3D
+				suv_framed = suv_framed or _in_frame(camera.global_transform, camera.fov,
+					suv.global_position + Vector3.UP * 0.8)
+		await physics_frame
+		time += 1.0 / 60.0
+	await _until(func() -> bool: return not bool(_director.get("playing")), 6.0)
 	return [names, van_framed, van_clear, suv_framed]
 
 

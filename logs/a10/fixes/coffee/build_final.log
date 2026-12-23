@@ -1,0 +1,23 @@
+/Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/tools/art/build_coffee_machine.py:88: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+INFO Draco is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_draco_bridge.dylib
+INFO MeshOptimizer is available, use library at /Applications/Blender.app/Contents/Resources/5.2/scripts/addons_core/io_scene_gltf2/libbf_intern_meshopt_bridge.dylib
+16:00:46 | INFO: Starting glTF 2.0 export
+16:00:46 | INFO: Extracting primitive: CoffeeMachineCabinet
+16:00:46 | INFO: Primitives created: 7
+16:00:46 | INFO: Extracting primitive: CoffeeMachineCupBay
+16:00:46 | INFO: Primitives created: 4
+16:00:46 | INFO: Extracting primitive: CoffeeMachineGraphic
+16:00:46 | INFO: Primitives created: 6
+16:00:46 | INFO: Extracting primitive: CoffeeMachinePanel
+16:00:46 | INFO: Primitives created: 5
+16:00:46 | INFO: Extracting primitive: CoffeeMachinePayment
+16:00:46 | INFO: Primitives created: 8
+16:00:46 | INFO: Extracting primitive: CoffeeMachineSign
+16:00:46 | INFO: Primitives created: 3
+16:00:46 | INFO: Finished glTF 2.0 export in 0.06105232238769531 s
+
+COFFEE MACHINE: game/features/environments/industrial_loop/art/coffee_machine/coffee_machine.glb, 6 objects, 15857 faces, 0.540 wide x 0.650 deep x 1.830 high
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:49:19)
+
+Blender quit

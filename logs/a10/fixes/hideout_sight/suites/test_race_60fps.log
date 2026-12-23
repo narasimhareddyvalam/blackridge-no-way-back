@@ -1,0 +1,15 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R1: rang MAYA (true), answered (true); titles ANSWER MAYA then CUT THEM OFF, at first ANSWER MAYA; no SUV, no train before (true)
+PASS: R2: over the back crossing before the train (true, true), the train past behind (true); the lead's front at z -2.1 (-2 ± 1.5), the lamps flashing (true), south of the line (true); BLOCK THE ROAD; failed []
+PASS: R3: behind the train the convoy went through (["They\'re through."]); the race again from short of the junction (true, the van at x 666)
+PASS: R4: stopped on the crossing, left to the physics: ["The train."], before the train reached the van's body, the van moved 0.00 m (0.3)
+PASS: R5: following too close: ["They saw you."]; after the retry 2 convoy SUVs (2), the train in the tunnel (true), every arm up and whole (true), the bells and lamps quiet (true)
+PASS: R6: reloaded mid-race (racing true): story call, the phone ringing (true), an SUV shown (false), the train running (false), every arm up (true)
+PASS: R7: the convoy first shown with the van at x 670, where it can see them: false
+RACE RESULT: 7/7 passed; 0 failed
+WARNING: 103 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 30 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,15 @@
+run 1 exit 0
+run 2 exit 0
+run 3 exit 0
+PER MAN, 3 men: 0.0300 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0275 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0076, 0.0073, 0.0072 ms; mean 0.0073 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+PER MAN, 3 men: 0.0247 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0291 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0076, 0.0073, 0.0072 ms; mean 0.0074 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24
+PER MAN, 3 men: 0.0132 ms a frame ((thinking - frozen) / 3)
+PER MAN, 24 men: 0.0258 ms a frame ((thinking - frozen) / 24)
+DIRECT: one man's physics step, 600 steps each: 0.0075, 0.0071, 0.0071 ms; mean 0.0072 ms
+BUDGET: 0.1000 ms per man per frame (CHANGE-BRIEF.md §4.4): within at 3 men, within at 24

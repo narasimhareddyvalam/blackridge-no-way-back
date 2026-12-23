@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: P1: the video arrives on a phone held in frame (false), its screen a SubViewport shown on it (false), playing (false) for about 14 s (0.0 s)
+FAIL: P1b: in place of the text note (its page shown: true; the clip's words kept for it: true), the TEXT kept beside the phone ("Talk to the police and this goes with yo", clear of it: false)
+FAIL: P2, P3, P5: the phone's video can be checked (no phone or screen)
+FAIL: P4: the MISSING poster shows a photo (false) rendered from the man's own model (false), head and shoulders (false), on the poster beside its words (false), the words unchanged (true)
+FAIL: P4b: another page shows no photo, its words as they were (false)
+PHONE VIDEO RESULT: 0/5 passed; 5 failed
+WARNING: 26 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+exit 1

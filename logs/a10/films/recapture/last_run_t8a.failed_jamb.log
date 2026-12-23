@@ -1,0 +1,128 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: Current available space on disk is low (9.28 GiB). MovieWriter will fail during movie recording if the disk runs out of available space.
+     at: begin (servers/movie_writer/movie_writer.cpp:117)
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+INPUT      3  the mouse moved to the window's bottom-right corner (1279, 799), off the menus
+FILM      4  objective: FILL UP
+INPUT     34  held: nothing
+INPUT     91  Enter (Continue from the checkpoint)
+FILM     95  continued: Dead Freight, stage 0, story "", van (-28.0, 0.1, 93.0), Ethan (0.0, 0.0, 0.0)
+FILM    116  cutscene: Dead Freight's opening (NEXT NIGHT)
+STATE    116  cutscene:next_night van:D
+STATE    358  cutscene:rain van:D
+STATE    660  cutscene:title van:D
+FILM   1142  notice: Checkpoint saved
+FILM   1142  cutscene over: Dead Freight's opening (NEXT NIGHT)
+STATE   1142  van:D
+INPUT   1203  E (out of the van: at the pump)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1324)
+       [1] set_active (res://features/characters/driver/driver.gd:335)
+       [2] _exit_van (res://app/first_drive.gd:1311)
+       [3] _unhandled_input (res://app/first_drive.gd:1273)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1324)
+       [1] set_active (res://features/characters/driver/driver.gd:335)
+       [2] _exit_van (res://app/first_drive.gd:1311)
+       [3] _unhandled_input (res://app/first_drive.gd:1273)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+   GDScript backtrace (most recent call first):
+       [0] dismount (res://features/characters/driver/driver.gd:1324)
+       [1] set_active (res://features/characters/driver/driver.gd:335)
+       [2] _exit_van (res://app/first_drive.gd:1311)
+       [3] _unhandled_input (res://app/first_drive.gd:1273)
+STATE   1204  foot
+INPUT   1206  W held (his view turned toward each point): round the van's nose to the pump
+FILM   1208  prompt: E  Get in the van
+INPUT   1212  held: W
+FILM   1348  prompt: E  Fill up
+INPUT   1363  E (Fill up)
+FILM   1364  objective: PAY INSIDE
+FILM   1364  notice: You fill the tank. The pump clicks off.
+INPUT   1367  held: nothing
+FILM   1376  prompt: E  Get in the van
+INPUT   1453  W held (his view turned toward each point): round the islands, in through the store's door to the counter
+INPUT   1460  held: W
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+ERROR: geom->projector_count==0 - BUG!
+   at: _instance_unpair (servers/rendering/renderer_scene_cull.cpp:335)
+FILM   2425  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   2547  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   2669  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   2791  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   2913  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3035  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3157  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3279  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3401  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3523  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3645  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3767  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   3889  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   4011  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.0, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   4253  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.7) on the way to (9.6, 188.8); a side-step
+FILM   4374  walking: gave up on (7.8, 190.2), stuck at van (15.0, -0.1, 181.0), Ethan (8.1, 0.0, 188.7)
+FILM   4495  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.7) on the way to (9.6, 188.8); a side-step
+FILM   4617  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.5) on the way to (9.6, 188.8); a side-step
+FILM   4740  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.1, 0.0, 188.6) on the way to (7.5, 190.0); a side-step
+FILM   4861  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.7) on the way to (9.7, 188.7); a side-step
+FILM   4982  walking: gave up on (7.8, 190.2), stuck at van (15.0, -0.1, 181.0), Ethan (8.2, 0.0, 188.7)
+FILM   5103  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.7) on the way to (9.7, 188.7); a side-step
+FILM   5346  walking: stuck at van (15.0, -0.1, 181.0), Ethan (8.3, 0.0, 188.1) on the way to (9.7, 188.7); a side-step
+FILM   5711  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   5833  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   5955  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6077  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6199  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6321  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6443  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6565  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6687  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6809  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   6931  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7053  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7175  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7297  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7419  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7541  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7663  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7785  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   7907  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8029  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8151  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8273  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8395  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8517  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8639  walking: stuck at van (15.0, -0.1, 181.0), Ethan (7.9, 0.0, 188.7) on the way to (7.5, 190.0); a side-step
+FILM   8660  did not reach the end of: round the islands, in through the store's door to the counter (at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7))
+INPUT   8683  held: nothing
+FILM   8901  no prompt "E  Pay inside" (it reads ""), at van (15.0, -0.1, 181.0), Ethan (7.8, 0.0, 188.7)
+FILM   8901  FAILED: no pay prompt at the store's counter
+FILM   8901  RESULT FAILED: no pay prompt at the store's counter
+RESULT FAILED: no pay prompt at the store's counter
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 82 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/narasimhareddyvalam/Desktop/blackridge-capture/cap_v4/last_run_t8a.ogv
+4451 frames at 30 FPS (movie length: 00:02:28:11), recorded in 00:12:22 (19% of real-time speed).
+CPU render time: 6.20 seconds (average: 1.39 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 197.51 seconds (average: 44.37 ms/frame)
+--------------------------------------------------------------------------------

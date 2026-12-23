@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: L1: the derelict corner: 28 props (each its real size), 15 drums (4 on their sides), each on its ground (all)
+PASS: L2: every prop out of the way (3 men's walks read): all clear
+PASS: L3: solid where real (every prop stops a body); the derelict hangar's walls stop 8 of 9 rays; the fuel farm's kerb solid true
+PASS: L4: the rig over the sea (ashore false, in the channel false), 108.8 m tall, its foot 15.0 m under the sea, 337 m at most from the service gate, the hangar and the derelict corner (3 places); its top light red true at the top true, flashing 30 a minute; anchor lights white true, 64 m apart
+PASS: L5: no new light under the dressing or the rig (0 found)
+PASS: L6: the hangar office furnished (17 pieces): each inside, clear of Lily, her way, the door, the scene and its cameras
+PASS: L7: the depot: 6 props (4 drums): each on the yard, solid, out of the way
+PASS: L8: the viewpoint (bench, viewer, board): each on the ground, off the asphalt, clear of Maya and her car
+LIVELY PLACES RESULT: 8/8 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

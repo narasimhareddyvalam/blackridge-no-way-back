@@ -146,7 +146,14 @@ python3 -I tools/art/make_harbour_clips.py
 
 ## Best practices
 
-Every change follows these, on top of AGENTS.md:
+**Always follow best practices** (the author, 2026-12-20). Every change uses the established
+practice for its kind of work, and says which one it follows:
+- Godot's documentation and the official GDScript style guide for code and scenes;
+- a cited standard for anything from the real world;
+- the industry's safe patterns for saves, exports and tests;
+- the Brutalist skill's own rules for films.
+
+The rules below hold on top of AGENTS.md:
 
 - **Tests first:** write the failing check, run it and watch it fail on an assertion, then write
   the code.

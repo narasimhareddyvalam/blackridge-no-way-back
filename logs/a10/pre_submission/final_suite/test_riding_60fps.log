@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: S1: boarded, he sits in the driver's seat (his head 0.27 m from the cab's eye) and his body is drawn on its own layer
+PASS: S2: as the van drives he stays in his seat (0.000 m off it)
+PASS: S3: the cockpit's camera never draws him (#355) and the camera behind the van does
+PASS: S4: stepping out ends it: he is on foot, upright and unturned, and drawn as before
+PASS: S5: the shock after the hit (C67) shows him, and after it he stays seated, not hidden
+RIDING RESULT: 5/5 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

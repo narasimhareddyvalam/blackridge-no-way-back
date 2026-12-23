@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: H1: the forest track is 3.0 m wide and 30.0 m long, the van's box clear all along it (clear); trees within 2.5 m of its edges with at most 4.1 and 3.7 m between them along each side (8, 8 trees); 0 lamps within 40 m; from the road, at least 0 trees across every line to the hideout
+PASS: H2: built again without the track, the forest's 9476 trees off the track stand where the world's do and its 16 on the track are left out (none moved); saplings 6482 -> 6479
+FAIL: H3: the marker at the track's mouth from the gate (91.0 m) and near it (91.0 m); the route ends 91.0 and 91.0 m from it; near it LOSE THEM: "West on the valley road to the Hill Road, and up the switchbacks."
+FAIL: H4: dark deep in the track the SUV passed (true) and lost him (true) without finding him (true) or firing (false); lit there it found him (true), GO DARK staying (true); dark on the open lay-by it found him (true), GO DARK staying (false)
+FAIL: H5: the chase's shots: passing the hideout the_dark missing; the_pass missing; the SUVs appearing the_hunt missing; closing in the_closing missing
+FOREST HIDEOUT RESULT: 1/5 passed; 4 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

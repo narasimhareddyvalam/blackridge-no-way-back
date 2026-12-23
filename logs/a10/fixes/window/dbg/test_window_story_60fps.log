@@ -1,0 +1,45 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9448, 1.911397, 126.4255), (247.1142, 1.90978, 126.5733)]
+MESH Object_7_002 [P: (246.6219, 2.041453, 126.1279), S: (0.758667, 0.834701, 0.741531)] skin true skel ..
+MESH Object_9_002 [P: (246.9201, 2.791923, 126.3814), S: (0.197342, 0.228104, 0.198059)] skin true skel ..
+MESH Object_11_002 [P: (246.826, 1.864216, 126.3554), S: (0.320343, 0.212204, 0.318085)] skin true skel ..
+MESH bullet_pistolLow_0 [P: (247.3441, 2.540626, 126.168), S: (0.025864, 0.011171, 0.026505)] skin false skel 
+MESH clip_pistolLow_0 [P: (247.3155, 2.440692, 126.1572), S: (0.06546, 0.119159, 0.075638)] skin false skel 
+MESH pistol_pistolLow_0 [P: (247.3096, 2.455022, 126.0848), S: (0.141922, 0.115643, 0.150581)] skin false skel 
+MESH slide_pistolLow_0 [P: (247.3182, 2.535258, 126.0866), S: (0.129089, 0.041622, 0.13398)] skin false skel 
+MESH trigger_pistolLow_0 [P: (247.3675, 2.515424, 126.1534), S: (0.017746, 0.025325, 0.019096)] skin false skel 
+ANIM Idle pos 0.28333333333333 list ["Fall", "Idle", "Run", "Sit", "Walk"]
+SKEL pos (247.0, 1.22, 126.5) parent SyndicateMan [X: (-0.721989, 0.0, -0.691904), Y: (0.0, 1.0, 0.0), Z: (0.691904, 0.0, -0.721989), O: (247.0, 1.22, 126.5)]
+BONE2 _rootJoint pose 0.64003136634827 rest 0.64003136634827
+BONE _rootJoint (247.001, 1.860031, 126.499) scale (1.0, 1.0, 1.0)
+BONE2 mixamorig_Hips pose 1.23641756057739 rest 1.25485733032227
+BONE mixamorig_Hips (246.9797, 2.456418, 126.5023) scale (1.0, 1.0, 1.0)
+BONE2 mixamorig_LeftUpLeg pose 1.21441486358643 rest 1.23474720001221
+BONE mixamorig_LeftUpLeg (246.9368, 2.434415, 126.4666) scale (1.0, 1.0, 1.0)
+BONE2 mixamorig_LeftLeg pose 0.98721983909607 rest 1.00263550758362
+BONE2 mixamorig_LeftFoot pose 0.73001339912415 rest 0.74131563186646
+BONE2 mixamorig_LeftToeBase pose 0.68995037555695 rest 0.68023446083069
+BONE2 mixamorig_LeftShoulder pose 1.53061082839966 rest 1.55144241333008
+BONE2 mixamorig_LeftArm pose 1.51276925086975 rest 1.53748872756958
+BONE2 mixamorig_LeftForeArm pose 1.37707856178284 rest 1.46163347244263
+BONE neutral_bone (247.0, 1.22, 126.5) scale (1.0, 1.0, 1.0)
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9433, 1.904439, 126.4245), (247.1124, 1.90288, 126.5716)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9554, 1.907201, 126.4396), (247.1238, 1.905574, 126.5877)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9803, 1.911776, 126.4551), (247.1472, 1.909139, 126.6048)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9727, 1.909364, 126.4538), (247.1406, 1.907841, 126.6031)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(246.9468, 1.913966, 126.4276), (247.1171, 1.912503, 126.5753)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(247.0282, 1.907782, 126.6063), (246.9463, 1.906149, 126.397)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(247.0047, 1.913161, 126.5646), (246.9263, 1.911475, 126.3541)]
+DEBUG WindowMan1 y 1.22000002861023 ground 1.22000002861023 toes [(247.0066, 1.907289, 126.5454), (246.9281, 1.905811, 126.3355)]
+FAIL: W1: the shots ["through_glass", "long_lens", "reverse"] in order ["ethan_window", "through_glass", "case_opened", "long_lens", "ethan_reacts", "reverse", "steps_back"], under one grade (["1.25/0.82", "1.3/0.8"]), 8.0 s in all
+FAIL: W2: the men's feet on the floor in 962 samples, the worst 0.654 m off it (limit 0.05); feet hidden behind the pallet's cartons or case in the reverse: 0
+FAIL: W3: the rifle inside the long lens's frame in 72 of 73 samples
+PASS: W4: before the reverse his arm is lowered (aim [0.0, 0.0]), by its end the first man faces the window ([0.00000893750237, 0.00000361042807] deg) with his pistol raised (aim [1.0, 0.0], drawn true), the second turned ([0.00000893750237, 0.00000361042807] deg)
+PASS: W5: no camera inside geometry ([])
+WINDOW STORY RESULT: 2/5 passed; 3 failed
+WARNING: 65 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

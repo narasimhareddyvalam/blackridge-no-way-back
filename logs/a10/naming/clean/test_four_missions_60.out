@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: M1: Mission 3's start plays Dead Freight's opening (THE NEXT NIGHT | BLACKRIDGE | DEAD FREIGHT | MISSION THREE), the heading reads DEAD FREIGHT, and the save no longer asks for it
+PASS: M2: past the confrontation, the heading reads LAST RUN (LAST RUN)
+PASS: M3: the confrontation's cards name Last Run after TWO DAYS LATER (["TWO DAYS LATER BLACKRIDGE", "LAST RUN MISSION FOUR"])
+FOUR MISSIONS RESULT: 3/3 passed; 0 failed
+WARNING: 42 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

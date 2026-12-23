@@ -11,8 +11,14 @@ extends Node3D
 ## REGULAR and DIESEL, CC BY), the warning label every US column carries; eight recessed LED
 ## downlights in the canopy, cool white, lighting the forecourt as brightly as stations are
 ## (several times a street's light). Two driveways from the road, 8 m wide.
-## The store: 13 x 7 m, 4 m to its parapet, painted plaster, its storefront glass lit from inside,
-## GROCERY on its lit fascia and OPEN 24 HOURS in its window. On the sidewalk before it: a pedestal
+## The store: 13 x 7 m, 4 m to its parapet, painted plaster, GROCERY on its lit fascia and OPEN 24
+## HOURS lit in its window; a store Ethan walks into and pays in (the author, 2026-12-20: "get
+## already available assets where ethan can walk into and pay. add a new cashier character."):
+## clear storefront glass, a glazed door that swings open as he comes to it (`store_door.gd`), a
+## tiled floor under a suspended ceiling with fluorescent troffers, gondolas of snack shelves, a
+## wall of glass-door coolers, the counter with its register and the night cashier behind it
+## (Rocketbox's Female_Adult_02, `characters/cashier/`); the furniture downloaded and sized to the
+## real thing (tools/art/convert_station_store.py). On the sidewalk before it: a pedestal
 ## payphone (evan4129's scan, CC BY), a newspaper box, a bench, a bin, an outdoor ice merchandiser
 ## and a propane exchange cage of eight cylinders (Poly Haven's Propane Tank, CC0), and at the
 ## forecourt's east edge the air and water machine.
@@ -27,12 +33,15 @@ extends Node3D
 const Build = preload("res://shared/components/mesh_builder.gd")
 const SIGNS = preload("art/town/town_signs.png")
 const CAGE_MESH = preload("art/town/cage_mesh.png")
-const INTERIOR = preload("art/town/store_interior.png")
 const PUMP = preload("art/town/gas_pump.glb")
 const PAYPHONE = preload("art/town/payphone.glb")
 const SEDAN = preload("art/town/sedan.glb")
 const PlaceSound = preload("res://features/audio/life/place_sound.gd")
 const Worker = preload("res://features/characters/worker/worker.gd")
+const StoreDoor = preload("store_door.gd")
+const Cashier = preload("res://features/characters/cashier/cashier.gd")
+const CASHIER_MODEL = preload("res://features/characters/cashier/cashier.glb")
+const STORE_ART := "res://features/environments/industrial_loop/art/store/%s/%s.glb"
 const CUSTOMER = preload("res://features/characters/customer/customer.glb")
 ## The man fuelling his car (rework Plan E part 4; spec §9.4): his sedan on the north island's
 ## outer side (the town's north is smaller z) at the first pump, off the lane between the islands
@@ -75,6 +84,46 @@ const SIDEWALK := Rect2(-2.0, 187.6, 55.0, 1.4)
 const KERB := 0.15
 const STORE := Rect2(-2.0, 189.0, 13.0, 7.0)
 const STORE_HIGH := 4.0
+## The store inside, in the town's frame: its walls 0.2 m thick; the ceiling 2.9 m over the floor;
+## the storefront glass from 0.5 to 2.4 m up between x -1.6 and 6.6, in four panes; the door's
+## opening 1.0 m wide and 2.13 m (7 ft) high, its leaf 36 in, as a storefront door is hung (the
+## 2010 ADA Standards' section 404.2.3 asks 32 in clear at least); the sensor's reach either side
+## of the doorway, feeling Ethan's layer.
+const WALL := 0.2
+const CEILING := 2.9
+const SILL := 0.5
+const WINDOW_HEAD := 2.4
+const WINDOWS := Vector2(-1.6, 6.6)
+const MULLIONS := 4
+const DOOR_SPAN := Vector2(7.0, 8.0)
+const DOOR_HIGH := 2.13
+## The doorway's middle on the store's floor.
+const DOOR_AT := Vector3(7.5, 0.25, 189.1)
+const DOOR_REACH := Vector3(2.6, 2.4, 3.6)
+const DOOR_FEELS := 4
+## The furniture's places (Claude Code's layout, the aisles at least 36 in, ADA 403.5.1): two
+## gondola runs of three back-to-back shelves, the west wall's three shelves, the two shelves
+## behind the counter, eight coolers along the back wall; the counter across the store's east end
+## facing the door, the cashier behind it and the customer's side where Ethan pays
+## (`last_run.gd`'s COUNTER_AT).
+const GONDOLA_X: Array[float] = [0.8, 1.99, 3.18]
+const GONDOLA_Z: Array[float] = [191.35, 193.45]
+const WALL_SHELF_Z: Array[float] = [190.4, 191.59, 192.78]
+const BACK_SHELF_X: Array[float] = [9.0, 10.19]
+const COOLERS_X: Array[float] = [-1.0, -0.22, 0.56, 1.34, 2.12, 2.9, 3.68, 4.46]
+const SHELF_DEEP := 0.44
+const COOLER_DEEP := 0.86
+const COUNTER := Vector3(9.6, 0.0, 192.2)
+const CASHIER_AT := Vector3(9.6, 0.0, 193.0)
+const CASHIER_GROUP := &"station_cashier"
+const TROFFERS_X: Array[float] = [0.4, 3.6, 6.8, 9.6]
+const TROFFERS_Z: Array[float] = [190.6, 192.5, 194.4]
+const TROFFER_COLOUR := Color(1.0, 0.97, 0.9)
+const STORE_LIGHT := Vector3(6.0, 2.6, 192.5)
+const FLOOR_TILE := Color(0.66, 0.64, 0.6)
+const ALUMINIUM := Color(0.18, 0.17, 0.16)
+## The inside drawn within this of the camera.
+const INSIDE_DRAWN := 70.0
 const SHOPS: Array[Rect2] = [Rect2(32.0, 189.0, 7.0, 7.0), Rect2(39.0, 189.0, 7.0, 7.0),
 	Rect2(46.0, 189.0, 7.0, 7.0)]
 const SHOP_HIGH := 4.6
@@ -104,6 +153,11 @@ const LINE_WHITE := Color(0.82, 0.82, 0.8)
 const INSIDE_GLOW := Color(1.0, 0.92, 0.78)
 const SECURITY_COLOUR := Color(1.0, 0.8, 0.55)
 
+## The store's furniture by name (SnackShelf, DrinksCooler, Counter, Register), its door and its
+## cashier; the tests read them.
+var store_props := {}
+var store_door: Node3D
+var cashier: Node3D
 var _terrain: Node3D
 var _concrete := Build.material(Color(0.4, 0.4, 0.39), 0.85)
 var _asphalt := Build.material(Color(0.12, 0.12, 0.13), 0.55)
@@ -265,40 +319,16 @@ func _islands() -> void:
 
 
 func _store() -> void:
-	var ground := _height(STORE.get_center().x, STORE.get_center().y) + KERB
-	var store := _solid_box("Store", Vector3(STORE.get_center().x, ground, STORE.get_center().y),
-		Vector3(STORE.size.x, STORE_HIGH, STORE.size.y), _textured(PLASTER, 2.0, Color.WHITE))
-	var front := -STORE.size.y / 2.0 - 0.01
-	var middle := 0.0
-	var foot := -STORE_HIGH / 2.0
-	var inside := StandardMaterial3D.new()
-	inside.albedo_color = Color(0.05, 0.05, 0.06)
-	inside.roughness = 0.08
-	inside.metallic_specular = 0.6
-	inside.emission_enabled = true
-	inside.emission_texture = INTERIOR
-	inside.emission_energy_multiplier = 0.55
-	var windows := Build.box(store, Vector3(middle - 1.6, foot + 1.55, front),
-		Vector3(8.6, 2.1, 0.02), inside)
-	windows.name = "StoreWindow"
-	for mullion in range(5):
-		Build.box(windows, Vector3(-4.3 + mullion * 2.15, 0.0, -0.01), Vector3(0.08, 2.1, 0.02),
-			Build.material(Color(0.1, 0.1, 0.1), 0.4))
-	Build.box(store, Vector3(middle + 4.4, foot + 1.1, front),
-		Vector3(1.2, 2.2, 0.02), inside).name = "StoreDoor"
-	var fascia := _sign(store, "grocery", Vector3(middle, foot + 3.2, front - 0.02),
-		Vector2(5.0, 0.8), PI, 1.2)
-	fascia.name = "StoreFascia"
-	_sign(store, "open", Vector3(middle - 4.2, foot + 2.2, front - 0.03),
-		Vector2(1.0, 0.5), PI, 1.6)
-	var spill := OmniLight3D.new()
-	spill.name = "StoreSpill"
-	spill.position = Vector3(middle - 1.0, foot + 2.0, front - 1.0)
-	spill.light_color = INSIDE_GLOW
-	spill.light_energy = 1.2
-	spill.omni_range = 7.0
-	spill.shadow_enabled = false
-	store.add_child(spill)
+	var ground := _height(STORE.get_center().x, STORE.get_center().y)
+	var floor_at := ground + KERB
+	var store := Node3D.new()
+	store.name = "Store"
+	add_child(store)
+	_shell(store, ground, floor_at)
+	_shopfront(store, floor_at)
+	_front_door(store, floor_at)
+	_ceiling(store, floor_at)
+	_furnish(store, floor_at)
 	var box := (load(LOOP_MODELS % ["green_utility_box", "green_utility_box"]) as PackedScene) \
 		.instantiate() as Node3D
 	box.name = "UtilityBox"
@@ -306,6 +336,235 @@ func _store() -> void:
 	box.global_transform = Transform3D(Basis(Vector3.UP, PI / 2.0),
 		Vector3(STORE.position.x - 0.5, _height(STORE.position.x - 0.5, 192.0), 192.0))
 	_body(box, "UtilityBoxBody", Vector3(0.43, 1.12, 0.92), Vector3.UP * 0.56)
+
+
+## The store's floor slab, walls and roof, solid: its front wall around the windows and the door.
+func _shell(store: Node3D, ground: float, floor_at: float) -> void:
+	var top := floor_at + STORE_HIGH
+	var tall := top - floor_at
+	var middle := STORE.get_center()
+	var plaster := _textured(PLASTER, 2.0, Color.WHITE)
+	_part(store, "StoreSlab", Vector3(middle.x, (ground + floor_at) / 2.0, middle.y),
+		Vector3(STORE.size.x, KERB, STORE.size.y), _concrete)
+	Build.box(store, Vector3(middle.x, floor_at + 0.004, middle.y), Vector3(STORE.size.x - WALL
+		* 2.0, 0.008, STORE.size.y - WALL * 2.0), Build.material(FLOOR_TILE, 0.3)) \
+		.name = "StoreFloor"
+	var front := STORE.position.y + WALL / 2.0
+	var walls := [["StoreWallWest", Vector3(STORE.position.x + WALL / 2.0, 0.0, middle.y),
+		Vector3(WALL, tall, STORE.size.y)], ["StoreWallEast", Vector3(STORE.end.x - WALL / 2.0,
+		0.0, middle.y), Vector3(WALL, tall, STORE.size.y)], ["StoreWallBack", Vector3(middle.x,
+		0.0, STORE.end.y - WALL / 2.0), Vector3(STORE.size.x, tall, WALL)]]
+	var piers: Array[Vector2] = [Vector2(STORE.position.x, WINDOWS.x),
+		Vector2(WINDOWS.y, DOOR_SPAN.x), Vector2(DOOR_SPAN.y, STORE.end.x)]
+	for index in range(piers.size()):
+		var span := piers[index]
+		walls.append(["StoreFront%d" % (index + 1), Vector3((span.x + span.y) / 2.0, 0.0, front),
+			Vector3(span.y - span.x, tall, WALL)])
+	var under := SILL
+	var over := tall - WINDOW_HEAD
+	var lintel := tall - DOOR_HIGH
+	for wall: Array in walls:
+		var at: Vector3 = wall[1]
+		_part(store, String(wall[0]), Vector3(at.x, floor_at + tall / 2.0, at.z), wall[2],
+			plaster)
+	var glazed := (WINDOWS.x + WINDOWS.y) / 2.0
+	_part(store, "StoreSill", Vector3(glazed, floor_at + under / 2.0, front), Vector3(WINDOWS.y
+		- WINDOWS.x, under, WALL), plaster)
+	_part(store, "StoreHead", Vector3(glazed, top - over / 2.0, front), Vector3(WINDOWS.y
+		- WINDOWS.x, over, WALL), plaster)
+	_part(store, "StoreLintel", Vector3((DOOR_SPAN.x + DOOR_SPAN.y) / 2.0, top - lintel / 2.0,
+		front), Vector3(DOOR_SPAN.y - DOOR_SPAN.x, lintel, WALL), plaster)
+	_part(store, "StoreRoof", Vector3(middle.x, top - 0.1, middle.y), Vector3(STORE.size.x, 0.2,
+		STORE.size.y), _concrete)
+
+
+## The storefront: four panes of clear glass between dark bronze mullions, solid; OPEN 24 HOURS
+## lit inside the glass, GROCERY lit on the fascia above.
+func _shopfront(store: Node3D, floor_at: float) -> void:
+	var front := STORE.position.y + WALL / 2.0
+	var windows := Node3D.new()
+	windows.name = "StoreWindow"
+	store.add_child(windows)
+	var high := WINDOW_HEAD - SILL
+	var across := WINDOWS.y - WINDOWS.x
+	var centre := Vector3((WINDOWS.x + WINDOWS.y) / 2.0, floor_at + SILL + high / 2.0, front)
+	Build.instance(windows, centre, _pane(Vector2(across, high)), _glass()).name = "Glass"
+	var body := StaticBody3D.new()
+	body.name = "StoreWindowBody"
+	var shape := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(across, high, 0.06)
+	shape.shape = slab
+	shape.position = centre
+	body.add_child(shape)
+	windows.add_child(body)
+	var bronze := Build.material(ALUMINIUM, 0.35)
+	for index in range(MULLIONS + 1):
+		var x := WINDOWS.x + across * index / MULLIONS
+		Build.box(windows, Vector3(x, centre.y, front), Vector3(0.06, high, 0.12), bronze)
+	for y in [floor_at + SILL, floor_at + WINDOW_HEAD]:
+		Build.box(windows, Vector3(centre.x, y, front), Vector3(across, 0.06, 0.12), bronze)
+	_sign(windows, "open", Vector3(WINDOWS.x + 1.2, floor_at + 1.9, front + 0.12),
+		Vector2(1.0, 0.5), PI, 1.6)
+	var fascia := _sign(store, "grocery", Vector3(STORE.get_center().x, floor_at + 3.35,
+		STORE.position.y - 0.02), Vector2(5.0, 0.8), PI, 1.2)
+	fascia.name = "StoreFascia"
+
+
+## The front door: its bronze frame, and the glazed leaf on its hinge with the door's closer
+## (`store_door.gd`), the sensor that feels someone coming to it, and its body while shut.
+func _front_door(store: Node3D, floor_at: float) -> void:
+	var front := STORE.position.y + WALL / 2.0
+	var bronze := Build.material(ALUMINIUM, 0.35)
+	var wide := DOOR_SPAN.y - DOOR_SPAN.x
+	for x in [DOOR_SPAN.x + 0.025, DOOR_SPAN.y - 0.025]:
+		Build.box(store, Vector3(x, floor_at + DOOR_HIGH / 2.0, front), Vector3(0.05, DOOR_HIGH,
+			0.14), bronze)
+	Build.box(store, Vector3(DOOR_SPAN.x + wide / 2.0, floor_at + DOOR_HIGH - 0.025, front),
+		Vector3(wide, 0.05, 0.14), bronze)
+	var door := StoreDoor.new()
+	door.name = "StoreDoor"
+	store.add_child(door)
+	door.position = Vector3(DOOR_SPAN.x + 0.05, floor_at, front - 0.03)
+	var leaf := Node3D.new()
+	leaf.name = "Leaf"
+	door.add_child(leaf)
+	var span := wide - 0.1
+	var tall := DOOR_HIGH - 0.06
+	for x in [0.03, span - 0.03]:
+		Build.box(leaf, Vector3(x, tall / 2.0, 0.0), Vector3(0.06, tall, 0.045), bronze)
+	for y in [0.06, tall - 0.06]:
+		Build.box(leaf, Vector3(span / 2.0, y, 0.0), Vector3(span, 0.12 if y < 0.5 else 0.08,
+			0.045), bronze)
+	Build.instance(leaf, Vector3(span / 2.0, tall / 2.0, 0.0), _pane(Vector2(span - 0.12,
+		tall - 0.2)), _glass()).name = "Glass"
+	Build.box(leaf, Vector3(span / 2.0, 1.0, -0.05), Vector3(span - 0.2, 0.035, 0.035),
+		Build.material(Color(0.7, 0.71, 0.72), 0.25))
+	var body := StaticBody3D.new()
+	body.name = "StoreDoorBody"
+	var shape := CollisionShape3D.new()
+	var slab := BoxShape3D.new()
+	slab.size = Vector3(span, tall, 0.06)
+	shape.shape = slab
+	shape.position = Vector3(span / 2.0, tall / 2.0, 0.0)
+	body.add_child(shape)
+	leaf.add_child(body)
+	var sensor := Area3D.new()
+	sensor.name = "Sensor"
+	sensor.collision_layer = 0
+	sensor.collision_mask = DOOR_FEELS
+	sensor.monitorable = false
+	var feel := CollisionShape3D.new()
+	var reach := BoxShape3D.new()
+	reach.size = DOOR_REACH
+	feel.shape = reach
+	sensor.add_child(feel)
+	door.add_child(sensor)
+	sensor.position = Vector3(wide / 2.0, DOOR_REACH.y / 2.0, 0.0)
+	door.call("setup", leaf, shape, sensor)
+	store_door = door
+
+
+## The suspended ceiling, its lay-in fluorescent troffers glowing (lit by emission), and the
+## store's one light (the town's light count as it was).
+func _ceiling(store: Node3D, floor_at: float) -> void:
+	var middle := STORE.get_center()
+	Build.box(store, Vector3(middle.x, floor_at + CEILING + 0.01, middle.y), Vector3(STORE.size.x
+		- WALL * 2.0, 0.02, STORE.size.y - WALL * 2.0), Build.material(Color(0.84, 0.84, 0.82),
+		0.9)).name = "StoreCeiling"
+	var panel := Build.luminous(TROFFER_COLOUR, 1.4)
+	for x in TROFFERS_X:
+		for z in TROFFERS_Z:
+			var troffer := Build.box(store, Vector3(x, floor_at + CEILING - 0.006, z),
+				Vector3(0.6, 0.012, 1.2), panel)
+			troffer.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var light := OmniLight3D.new()
+	light.name = "StoreLight"
+	light.position = Vector3(STORE_LIGHT.x, floor_at + STORE_LIGHT.y, STORE_LIGHT.z)
+	light.light_color = INSIDE_GLOW
+	light.light_energy = 1.6
+	light.omni_range = 9.0
+	light.shadow_enabled = false
+	store.add_child(light)
+
+
+## The store's furniture, downloaded models at their real sizes
+## (tools/art/convert_station_store.py): two gondola runs of snack shelves back to back and three
+## more along the west wall, eight glass-door coolers along the back wall, two shelves behind the
+## counter, the counter with its register, and the cashier behind it.
+func _furnish(store: Node3D, floor_at: float) -> void:
+	var shelf := load(STORE_ART % ["snack_shelf", "snack_shelf"]) as PackedScene
+	var cooler := load(STORE_ART % ["drinks_cooler", "drinks_cooler"]) as PackedScene
+	var count := 0
+	for z in GONDOLA_Z:
+		for x in GONDOLA_X:
+			for side in [-1.0, 1.0]:
+				count += 1
+				_place(store, shelf, "SnackShelf%d" % count, Vector3(x, floor_at, z + side
+					* SHELF_DEEP / 2.0), -side * PI / 2.0)
+	for z in WALL_SHELF_Z:
+		count += 1
+		_place(store, shelf, "SnackShelf%d" % count, Vector3(STORE.position.x + WALL
+			+ SHELF_DEEP / 2.0, floor_at, z), 0.0)
+	for x in BACK_SHELF_X:
+		count += 1
+		_place(store, shelf, "SnackShelf%d" % count, Vector3(x, floor_at, STORE.end.y - WALL
+			- SHELF_DEEP / 2.0), PI / 2.0)
+	for index in range(COOLERS_X.size()):
+		_place(store, cooler, "DrinksCooler%d" % (index + 1), Vector3(COOLERS_X[index], floor_at,
+			STORE.end.y - WALL - COOLER_DEEP / 2.0), 0.0)
+	var counter := _place(store, load(STORE_ART % ["shop_counter", "shop_counter"]) as PackedScene,
+		"Counter", Vector3(COUNTER.x, floor_at, COUNTER.z), PI)
+	var top: float = (_extent(counter)["size"] as Vector3).y
+	_place(store, load(STORE_ART % ["cash_register", "cash_register"]) as PackedScene, "Register",
+		Vector3(COUNTER.x, floor_at + top, COUNTER.z + 0.1), PI)
+	var woman := Cashier.new()
+	woman.name = "Cashier"
+	store.add_child(woman)
+	woman.setup(CASHIER_MODEL, Transform3D(Basis(Vector3.UP, PI), to_global(Vector3(CASHIER_AT.x,
+		floor_at, CASHIER_AT.z))), 5203)
+	woman.add_to_group(CASHIER_GROUP)
+	for mesh: GeometryInstance3D in woman.find_children("*", "GeometryInstance3D", true, false):
+		mesh.visibility_range_end = INSIDE_DRAWN
+	cashier = woman
+
+
+func _place(store: Node3D, scene: PackedScene, label: String, at: Vector3,
+		yaw: float) -> Node3D:
+	var model := scene.instantiate() as Node3D
+	model.name = label
+	store.add_child(model)
+	model.global_transform = Transform3D(Basis(Vector3.UP, yaw), to_global(at))
+	var size := _extent(model)
+	_body(model, label + "Body", size["size"], size["centre"])
+	for mesh: GeometryInstance3D in model.find_children("*", "GeometryInstance3D", true, false):
+		mesh.visibility_range_end = INSIDE_DRAWN
+	store_props[label] = model
+	return model
+
+
+func _part(parent: Node3D, label: String, centre: Vector3, size: Vector3,
+		surface: Material) -> MeshInstance3D:
+	var mesh := Build.box(parent, centre, size, surface)
+	mesh.name = label
+	_body(mesh, label + "Body", size, Vector3.ZERO)
+	return mesh
+
+
+func _pane(size: Vector2) -> QuadMesh:
+	var quad := QuadMesh.new()
+	quad.size = size
+	return quad
+
+
+func _glass() -> StandardMaterial3D:
+	var glass := StandardMaterial3D.new()
+	glass.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	glass.albedo_color = Color(0.55, 0.62, 0.66, 0.16)
+	glass.roughness = 0.05
+	glass.metallic_specular = 0.8
+	glass.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return glass
 
 
 func _street_furniture() -> void:

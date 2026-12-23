@@ -1,0 +1,6 @@
+first_drive_regression.gd:60:0
+test_ai_debug.gd:60:0
+test_ai_pins.gd:60:0
+test_ai_structure.gd:60:0
+test_animation_pins.gd:60:0
+test_animation_structure.gd:60:0

@@ -1,0 +1,22 @@
+test_chase exit=1 CHASE RESULT: 11/11 passed; 0 failed
+test_moments_dark exit=0 MOMENTS DARK RESULT: 8/8 passed; 0 failed
+test_getaway exit=0 GETAWAY RESULT: 5/5 passed; 0 failed
+test_poster_end exit=0 POSTER END RESULT: 3/3 passed; 0 failed
+test_mission_two exit=0 MISSION TWO RESULT: 61/61 passed; 0 failed
+test_race exit=0 RACE RESULT: 7/7 passed; 0 failed
+test_guidance exit=0 GUIDANCE RESULT: 12/12 passed; 0 failed
+test_map_route exit=0 MAP ROUTE RESULT: 3/3 passed; 0 failed
+test_place_machines exit=0 PLACE MACHINES RESULT: 5/5 passed; 0 failed
+test_hit_replay exit=0 HIT REPLAY RESULT: 15/15 passed; 0 failed
+test_opening exit=0 OPENING RESULT: 7/7 passed; 0 failed
+test_crossing exit=0 CROSSING RESULT: 13/13 passed; 0 failed
+test_deer exit=0 DEER RESULT: 6/6 passed; 0 failed
+test_town exit=0 TOWN RESULT: 9/9 passed; 0 failed
+test_trees_off_roads exit=0 TREES OFF ROADS RESULT: 2/2 passed; 0 failed
+test_roadside_trees exit=1 ROADSIDE TREES RESULT: 7/8 passed; 1 failed
+test_roadside exit=0 ROADSIDE RESULT: 4/4 passed; 0 failed
+DONE
+test_roadside_trees exit=0 ROADSIDE TREES RESULT: 8/8 passed; 0 failed
+test_forest_hideout exit=0 FOREST HIDEOUT RESULT: 5/5 passed; 0 failed
+test_chase exit=0 CHASE RESULT: 11/11 passed; 0 failed
+DONE

@@ -58,6 +58,13 @@ const ROOM_DOOR := Vector3(237.2, DOCK_FLOOR, 126.0)
 const ROOM_WINDOW := Vector3(238.3, DOCK_FLOOR, 129.4)
 const ROOM_WINDOW_SPAN := Vector2(128.2, 130.6)
 const ROOM_HIGH := 2.7
+## The coffee machine by the window, made for the game (`tools/art/build_coffee_machine.py`, after
+## Necta's Kikko Max Classic, 1830 mm high, 540 wide, 650 deep): its size as it stands, deep (x,
+## its front toward the room) by high by wide, and its back's gap off the east wall.
+const COFFEE_MACHINE = preload(
+	"res://features/environments/industrial_loop/art/coffee_machine/coffee_machine.glb")
+const COFFEE_MACHINE_SIZE := Vector3(0.65, 1.83, 0.54)
+const COFFEE_MACHINE_OFF_WALL := 0.01
 ## The office block (x, z), its upper floor's slab and ceiling, the corridor's walls (z) and the
 ## partition between the manager's office and the break room (x).
 const BLOCK := Rect2(232.484, 108.7, 12.016, 9.0)
@@ -231,13 +238,15 @@ func _drivers_room() -> void:
 	_solid_box(Vector3((WEST_IN + DRIVERS_ROOM.end.x) / 2.0, top + 0.04, (DRIVERS_ROOM.position.y
 		+ NORTH_IN) / 2.0), Vector3(DRIVERS_ROOM.end.x - WEST_IN, 0.08, NORTH_IN
 		- DRIVERS_ROOM.position.y), _board, "DriversRoomCeiling")
-	var machine := Vector3(DRIVERS_ROOM.end.x - PARTITION - 0.27, DOCK_FLOOR, 127.67)
+	var machine := Vector3(DRIVERS_ROOM.end.x - PARTITION - COFFEE_MACHINE_OFF_WALL
+		- COFFEE_MACHINE_SIZE.x / 2.0, DOCK_FLOOR, 127.67)
 	_coffee_at = machine + Vector3.UP * 1.0
-	_solid_box(machine + Vector3.UP * 0.85, Vector3(0.5, 1.7, 0.55), _dark, "CoffeeMachine")
-	Build.box(self, machine + Vector3(-0.26, 1.25, 0.0), Vector3(0.01, 0.3, 0.36),
-		Build.luminous(Color(0.95, 0.55, 0.2), 1.2)).name = "CoffeeMachinePanel"
-	Build.box(self, machine + Vector3(-0.27, 0.72, 0.0), Vector3(0.04, 0.02, 0.2),
-		_metal).name = "CoffeeMachineDrip"
+	var coffee_machine := COFFEE_MACHINE.instantiate() as Node3D
+	coffee_machine.name = "CoffeeMachine"
+	add_child(coffee_machine)
+	coffee_machine.transform = Transform3D(Basis(Vector3.UP, -PI / 2.0), machine)
+	_solid_box(machine + Vector3.UP * COFFEE_MACHINE_SIZE.y / 2.0, COFFEE_MACHINE_SIZE, null,
+		"CoffeeMachine")
 	Build.box(self, Vector3(WEST_IN + 0.04, DOCK_FLOOR + 1.75, 128.7), Vector3(0.05, 0.62,
 		1.05), _dark).name = "Television"
 	Build.box(self, Vector3(WEST_IN + 0.07, DOCK_FLOOR + 1.75, 128.7), Vector3(0.005, 0.56,

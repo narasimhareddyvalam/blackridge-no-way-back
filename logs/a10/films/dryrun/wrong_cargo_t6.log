@@ -1,0 +1,499 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FILM      1  take t6 from the stage 1 save (/var/folders/lk/350whsv52zz8v6lxn231wxdh0000gn/T/tmp.dCRmPzOhlF/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back/film_a10_wrong_cargo.cfg)
+STATE      2  title van:D
+INPUT      3  the mouse pointer moved to the window's bottom-right corner (1278.0, 798.0), off the menus
+FILM      4  OBJECTIVE DRIVE TO THE WAREHOUSE COMPOUND / 
+INPUT    121  Enter (Continue from the checkpoint)
+STATE    146  van:D
+FILM    265  loaded and sealed at the shed, at (-47.7, -0.1, 26.1) facing (0.0, 0.0, 1.0); DRIVE TO THE WAREHOUSE COMPOUND
+INPUT    265  W, A and D: out of the shed's yard by its exit lane, under the barrier
+INPUT   1529  W, A and D: west, north and east along the valley road to the compound
+FILM   1800  road: sample 1069 at (-86.1, -0.2, 79.0), 4.4 m/s, van health 100, chase health 100;
+FILM   2100  road: sample 1080 at (-101.6, -0.2, 95.0), 4.6 m/s, van health 100, chase health 100;
+FILM   2400  road: sample 1091 at (-108.0, -0.2, 116.9), 4.5 m/s, van health 100, chase health 100;
+FILM   2700  road: sample 1102 at (-104.5, -0.2, 138.4), 4.4 m/s, van health 100, chase health 100;
+FILM   3000  road: sample 1113 at (-92.0, -0.2, 156.2), 4.6 m/s, van health 100, chase health 100;
+FILM   3300  road: sample 1128 at (-64.9, -0.2, 167.9), 9.0 m/s, van health 100, chase health 100;
+FILM   3600  road: sample 1158 at (-4.9, -0.2, 169.7), 12.8 m/s, van health 100, chase health 100;
+FILM   3900  road: sample 1191 at (60.2, -0.2, 171.3), 13.0 m/s, van health 100, chase health 100;
+FILM   4200  road: sample 1223 at (124.1, -0.2, 172.9), 12.7 m/s, van health 100, chase health 100;
+FILM   4427  OBJECTIVE STOP AT THE BOOTH / Pull up level with the guard's window, then press E to hand the guard the run sheet.
+FILM   4450  at the compound's turn at (177.5, -0.2, 173.0); the booth's line x 199.45
+INPUT   4450  W, A and D: east along the road to the driveway, slowing
+INPUT   4706  A held full, W to keep 2 m/s: the left turn into the compound's driveway
+FILM   5021  turned into the driveway at x 199.60 z 167.21 (the line 199.45)
+INPUT   5021  W and S, A and D to hold the van on the booth's line: up to the guard's window, S to stop level with it
+FILM   5021  booth: x 199.60 z 167.21 heading 0.097 gap 16.15
+FILM   5051  booth: x 199.65 z 166.31 heading 0.028 gap 15.28
+FILM   5081  booth: x 199.66 z 165.50 heading 0.014 gap 14.47
+FILM   5111  booth: x 199.67 z 164.74 heading 0.003 gap 13.72
+FILM   5141  booth: x 199.67 z 163.99 heading -0.005 gap 12.98
+FILM   5171  booth: x 199.66 z 163.24 heading -0.011 gap 12.23
+FILM   5201  booth: x 199.65 z 162.49 heading -0.015 gap 11.48
+FILM   5231  booth: x 199.64 z 161.74 heading -0.018 gap 10.73
+FILM   5261  booth: x 199.63 z 160.99 heading -0.019 gap 9.98
+FILM   5291  booth: x 199.61 z 160.24 heading -0.019 gap 9.23
+FILM   5321  booth: x 199.60 z 159.49 heading -0.019 gap 8.48
+FILM   5351  booth: x 199.58 z 158.74 heading -0.019 gap 7.73
+FILM   5381  booth: x 199.57 z 157.99 heading -0.019 gap 6.98
+FILM   5411  booth: x 199.56 z 157.24 heading -0.019 gap 6.23
+FILM   5441  booth: x 199.54 z 156.49 heading -0.019 gap 5.48
+FILM   5471  booth: x 199.53 z 155.74 heading -0.019 gap 4.73
+FILM   5501  booth: x 199.51 z 154.99 heading -0.017 gap 3.98
+FILM   5531  booth: x 199.50 z 154.25 heading -0.016 gap 3.24
+FILM   5561  booth: x 199.49 z 153.58 heading -0.014 gap 2.57
+FILM   5591  booth: x 199.48 z 153.00 heading -0.013 gap 1.98
+FILM   5621  booth: x 199.48 z 152.49 heading -0.012 gap 1.48
+FILM   5651  booth: x 199.47 z 152.06 heading -0.011 gap 1.05
+FILM   5681  booth: x 199.47 z 151.71 heading -0.011 gap 0.70
+FILM   5711  booth: x 199.46 z 151.44 heading -0.010 gap 0.42
+FILM   5714  OBJECTIVE STOP AT THE BOOTH / Pull in closer to the booth: the guard can't reach your window from there.
+FILM   5724  OBJECTIVE STOP AT THE BOOTH / Stop here, level with the guard's window, then press E to hand the guard the run sheet.
+FILM   5741  booth: x 199.46 z 151.24 heading -0.010 gap 0.22
+FILM   5764  creeping to the window ended at (199.5, -0.1, 151.1) facing (-0.01, 0.0, -1.0), 0.00 m/s, against ["/root/FirstDrive/IndustrialLoop/HillTerrain/HillCollision at (199.4, 0.0, 148.6)"]
+FILM   5825  at the booth (true, gap 0.11); the radio's appeal heard on the way: true; STOP AT THE BOOTH
+INPUT   5825  E (hand the guard the run sheet)
+FILM   5826  OBJECTIVE WAIT AT THE GATE / The guard is checking the run sheet.
+FILM   6477  OBJECTIVE WAIT FOR THE GATE / The gate is sliding open.
+FILM   7076  OBJECTIVE DRIVE IN / The guard says door 3, the east warehouse.
+FILM   7137  the gate open; DRIVE IN
+INPUT   7137  W, A and D: in through the gate and across the yard past door 3, S to stop
+FILM   7322  OBJECTIVE CUT THE SEAL / The guard logged its number at the gate: stop, get out and press E at the back.
+FILM   8250  past door 3 at (254.3, -0.1, 141.5) facing (1.0, 0.0, 0.01); CUT THE SEAL
+INPUT   8250  S held to a stop, E (get out of the van)
+STATE   8268  clip:ExitVan
+STATE   8460  foot
+INPUT   8481  W held, the view turned to each point: to the van's rear doors
+INPUT   8710  E (cut the seal)
+FILM   8713  OBJECTIVE OPEN THE REAR DOORS / They can't open once docked: stop, get out and press E at the back.
+INPUT   8801  E (open the rear doors)
+FILM   9761  OBJECTIVE BACK ONTO DOOR 3 / The east warehouse's open door: press Q until R lights, then back in slowly between the guides to the bumpers.
+INPUT   9791  W held, the view turned to each point: round the opened door to beside the van
+INPUT   9985  E (get in the van)
+STATE  10033  clip:EnterVan
+STATE  10174  van:D
+FILM  10205  door 3's line x 248.00, bumpers z 131.63; BACK ONTO DOOR 3
+INPUT  10205  Q (the lever: D -> next notch)
+STATE  10206  van:N
+INPUT  10217  Q (the lever: N -> next notch)
+STATE  10218  van:R
+FILM  10229  the lever in R
+INPUT  10249  W held (the lever in R), A held full: backing round to face out from door 3
+INPUT  10712  S held to a stop (from 1.0 m/s)
+INPUT  10718  S held to a stop (from 0.1 m/s)
+INPUT  10718  Q (the lever: R -> next notch)
+STATE  10720  van:N
+INPUT  10729  Q (the lever: N -> next notch)
+STATE  10730  van:D
+FILM  10741  the lever in D
+INPUT  10761  W, A and D: forward to straighten in line with door 3
+INPUT  11037  S held to a stop (from 1.3 m/s)
+FILM  11045  lined up at (249.0, -0.1, 142.5) facing (-0.04, 0.0, 1.0)
+INPUT  11045  B (tap: the driver's seat: in R the view is the van's rear camera and its guides)
+FILM  11083  view first, camera @Camera3D@27846
+INPUT  11083  Q (the lever: D -> next notch)
+STATE  11084  van:N
+INPUT  11095  Q (the lever: N -> next notch)
+STATE  11096  van:R
+FILM  11107  the lever in R
+FILM  11130  backing with the camera RearCamera
+INPUT  11130  W held lightly (the lever in R), A and D to keep between the guides, S to ease: backing onto the dock
+FILM  11769  OBJECTIVE HAND IN YOUR KEYS / Get out (E) and take them to the dock office's hatch beside door 3.
+FILM  11949  at door 3: docked; stage 3; HAND IN YOUR KEYS / Get out (E) and take them to the dock office's hatch beside door 3.
+INPUT  11949  B (tap: back to the view behind the van)
+FILM  11989  view third, camera ChaseCamera
+INPUT  12079  S held to a stop, E (get out of the van)
+STATE  12096  clip:ExitVan
+FILM  12097  OBJECTIVE HAND IN YOUR KEYS / At the dock office's hatch beside door 3, as drivers do: E.
+STATE  12288  foot
+FILM  12309  out of the van at (250.56, 0.0, 135.27)
+INPUT  12309  W held, the view turned to each point: round the van's front to the dock office's hatch
+INPUT  12747  E (hand in your keys)
+FILM  12748  OBJECTIVE WAIT IN THE DRIVERS' ROOM / Through the man door at the warehouse's west corner: up its steps, E.
+INPUT  12809  W held, the view turned to each point: along the dock face and up the man door's steps
+INPUT  13205  E (open the man door)
+INPUT  13277  W held, the view turned to each point: through the man door into the drivers' room, to the coffee machine
+FILM  13316  OBJECTIVE WAIT IN THE DRIVERS' ROOM / Get a coffee from the machine by the window: E.
+INPUT  13481  E (get a coffee)
+FILM  13482  OBJECTIVE WAIT IN THE DRIVERS' ROOM / Your coffee in hand, by the window.
+STATE  13842  cutscene:through_glass
+FILM  13843  the window's scene: true
+STATE  14024  cutscene:long_lens
+STATE  14144  cutscene:reverse
+STATE  14326  foot
+FILM  14327  OBJECTIVE GET OUT OF THE DRIVERS' ROOM / Before they reach the door.
+FILM  14327  the escape begins at (237.6, 1.22, 129.6); GET OUT OF THE DRIVERS' ROOM
+INPUT  14327  F3 (the guards' debug view)
+FILM  14328  guard PatrolGuard1: patrol (meter 0.00) at (234.6, 0.0, 133.4), 5.0 m from Ethan
+FILM  14328  guard PatrolGuard2: patrol (meter 0.00) at (233.4, 0.0, 134.6), 6.6 m from Ethan
+FILM  14328  guard PatrolGuard3: patrol (meter 0.00) at (200.0, 0.0, 142.0), 39.6 m from Ethan
+FILM  14328  guard ValesMan1: patrol (meter 0.00) at (247.0, 1.2, 126.5), 9.9 m from Ethan
+FILM  14328  guard ValesMan2: patrol (meter 0.00) at (249.3, 1.2, 126.6), 12.1 m from Ethan
+FILM  14328  guard ValesMan3: patrol (meter 0.00) at (251.2, 1.2, 120.1), 16.6 m from Ethan
+FILM  14328  guard ValesMan4: patrol (meter 0.00) at (233.6, 4.6, 116.8), 13.8 m from Ethan
+STATE  14328  guards
+FILM  14329  debug view shown: true
+FILM  14329  FIRST TRY: straight out of the room, down the floor and up the stair
+INPUT  14329  W held + Shift, the view turned to each point: out of the drivers' room
+FILM  14331  guard PatrolGuard1: investigate (meter 0.30) at (234.7, 0.0, 133.4), 5.0 m from Ethan
+FILM  14340  snap Ethan (237.62, 1.22, 128.86) health 100.0; 1=investigate 0.2@(234.7, 133.4) 2=patrol 0.0@(233.7, 134.7) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  14370  snap Ethan (237.25, 1.22, 126.68) health 100.0; 1=investigate 0.2@(234.7, 133.4) 2=patrol 0.0@(234.4, 134.8) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  14372  guard PatrolGuard1: investigate (meter 0.12) at (234.7, 0.0, 133.4), 7.5 m from Ethan
+FILM  14378  OBJECTIVE GET UPSTAIRS TO THE OFFICE / Through the racking and up the stairs. Ctrl crouches; E behind a man takes him down.
+FILM  14380  guard ValesMan1: alert (meter 0.03) at (247.0, 1.2, 126.5), 9.7 m from Ethan
+FILM  14380  guard ValesMan2: alert (meter 0.03) at (249.3, 1.2, 126.6), 12.0 m from Ethan
+FILM  14384  guard ValesMan1: alert (meter 0.12) at (247.0, 1.2, 126.5), 9.8 m from Ethan
+FILM  14384  guard ValesMan2: alert (meter 0.12) at (249.3, 1.2, 126.6), 12.1 m from Ethan
+FILM  14394  guard ValesMan1: alert (meter 0.38) at (247.0, 1.2, 126.5), 9.8 m from Ethan
+FILM  14394  guard ValesMan2: alert (meter 0.38) at (249.3, 1.2, 126.6), 12.1 m from Ethan
+FILM  14400  snap Ethan (237.29, 1.22, 124.86) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(235.1, 134.9) 3=patrol 0.0@(200.0, 142.0) 1=alert 0.5@(247.0, 126.5) 2=alert 0.5@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  14402  guard ValesMan1: attack (meter 0.51) at (247.0, 1.2, 126.5), 9.8 m from Ethan
+FILM  14402  guard ValesMan2: attack (meter 0.51) at (249.3, 1.2, 126.6), 12.1 m from Ethan
+INPUT  14406  W held + Shift, the view turned to each point: down the floor to the stair's foot
+FILM  14409  guard ValesMan1: attack (meter 0.64) at (247.0, 1.2, 126.5), 9.9 m from Ethan
+FILM  14409  guard ValesMan2: attack (meter 0.64) at (249.3, 1.2, 126.6), 12.1 m from Ethan
+FILM  14419  guard ValesMan1: attack (meter 0.89) at (247.0, 1.2, 126.5), 10.0 m from Ethan
+FILM  14419  guard ValesMan2: attack (meter 0.89) at (249.3, 1.2, 126.6), 12.2 m from Ethan
+FILM  14428  guard ValesMan4: alert (meter 0.03) at (233.6, 4.6, 116.8), 8.2 m from Ethan
+FILM  14430  snap Ethan (237.39, 1.22, 123.13) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(235.8, 135.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 1.0@(247.0, 126.5) 2=attack 1.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=alert 0.0@(233.6, 116.8)
+FILM  14432  guard ValesMan4: alert (meter 0.12) at (233.6, 4.6, 116.8), 8.0 m from Ethan
+FILM  14441  guard ValesMan4: chase (meter 0.32) at (233.7, 4.6, 116.8), 7.5 m from Ethan
+FILM  14447  guard ValesMan2: attack (meter 0.87) at (249.3, 1.2, 126.6), 12.8 m from Ethan
+FILM  14451  guard ValesMan1: attack (meter 0.87) at (247.0, 1.2, 126.5), 10.7 m from Ethan
+FILM  14460  snap Ethan (237.52, 1.22, 120.86) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(236.5, 135.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.8@(247.0, 126.5) 2=attack 0.8@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.2@(234.8, 116.8)
+FILM  14464  guard ValesMan4: chase (meter 0.12) at (235.0, 4.6, 116.9), 5.6 m from Ethan
+FILM  14477  guard ValesMan2: attack (meter 0.62) at (249.3, 1.2, 126.6), 13.7 m from Ethan
+FILM  14481  guard ValesMan1: attack (meter 0.62) at (247.0, 1.2, 126.5), 11.8 m from Ethan
+FILM  14490  snap Ethan (238.02, 1.22, 118.83) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(237.1, 135.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.5@(247.0, 126.5) 2=attack 0.5@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.0@(236.6, 116.9)
+FILM  14507  guard ValesMan2: attack (meter 0.37) at (249.3, 1.2, 126.6), 13.8 m from Ethan
+FILM  14511  guard ValesMan1: attack (meter 0.37) at (247.0, 1.2, 126.5), 11.9 m from Ethan
+FILM  14520  snap Ethan (238.2, 1.24, 118.44) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(237.8, 135.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.2@(247.0, 126.5) 2=attack 0.2@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.0@(238.4, 117.0)
+FILM  14537  guard ValesMan2: attack (meter 0.12) at (249.3, 1.2, 126.6), 13.7 m from Ethan
+FILM  14541  guard ValesMan1: attack (meter 0.12) at (247.0, 1.2, 126.5), 11.9 m from Ethan
+FILM  14550  snap Ethan (238.32, 1.3, 118.4) health 100.0; 1=investigate 0.0@(234.7, 133.4) 2=patrol 0.0@(238.5, 135.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.0@(240.2, 117.1)
+INPUT  14557  W held, the view turned to each point: up the office stair
+FILM  14572  guard PatrolGuard1: patrol (meter 0.00) at (234.7, 0.0, 133.4), 15.5 m from Ethan
+FILM  14580  snap Ethan (238.45, 1.39, 118.39) health 100.0; 1=patrol 0.0@(234.9, 133.5) 2=patrol 0.0@(239.2, 135.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.0@(242.0, 117.1)
+FILM  14610  snap Ethan (238.62, 1.51, 118.39) health 100.0; 1=patrol 0.0@(235.5, 133.6) 2=patrol 0.0@(239.9, 135.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=chase 0.0@(243.6, 117.4)
+FILM  14635  guard ValesMan4: alert (meter 0.02) at (242.7, 4.3, 118.0), 4.8 m from Ethan
+FILM  14640  snap Ethan (238.8, 1.63, 118.38) health 100.0; 1=patrol 0.0@(236.2, 133.7) 2=patrol 0.0@(240.6, 135.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(251.5, 120.1) 4=alert 0.0@(242.7, 118.0)
+FILM  14641  guard ValesMan4: alert (meter 0.14) at (242.7, 4.3, 118.0), 4.7 m from Ethan
+FILM  14653  guard ValesMan4: alert (meter 0.39) at (242.7, 4.3, 118.0), 4.6 m from Ethan
+FILM  14659  guard ValesMan4: attack (meter 0.51) at (242.7, 4.3, 118.0), 4.6 m from Ethan
+FILM  14665  guard ValesMan4: attack (meter 0.64) at (242.7, 4.3, 118.0), 4.5 m from Ethan
+FILM  14670  snap Ethan (238.98, 1.76, 118.38) health 100.0; 1=patrol 0.0@(236.9, 133.9) 2=patrol 0.0@(241.3, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(252.2, 120.1) 4=attack 0.8@(242.7, 118.0)
+FILM  14677  guard ValesMan4: attack (meter 0.89) at (242.7, 4.3, 118.0), 4.5 m from Ethan
+FILM  14700  snap Ethan (239.16, 1.89, 118.37) health 100.0; 1=patrol 0.0@(237.6, 134.0) 2=patrol 0.0@(242.0, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(252.9, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14730  snap Ethan (239.33, 2.01, 118.37) health 80.0; 1=patrol 0.0@(238.3, 134.1) 2=patrol 0.0@(242.6, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(253.6, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14760  snap Ethan (239.51, 2.14, 118.36) health 80.0; 1=patrol 0.0@(239.0, 134.3) 2=patrol 0.0@(242.9, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(254.3, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14790  snap Ethan (239.69, 2.27, 118.36) health 60.0; 1=patrol 0.0@(239.7, 134.4) 2=patrol 0.0@(242.9, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(255.0, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14820  snap Ethan (239.86, 2.39, 118.35) health 60.0; 1=patrol 0.0@(240.3, 134.6) 2=patrol 0.0@(242.6, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(255.7, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14850  snap Ethan (240.04, 2.52, 118.35) health 40.0; 1=patrol 0.0@(241.0, 134.7) 2=patrol 0.0@(241.9, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(256.4, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14880  snap Ethan (240.22, 2.64, 118.34) health 40.0; 1=patrol 0.0@(241.7, 134.8) 2=patrol 0.0@(241.2, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(257.1, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14910  snap Ethan (240.39, 2.77, 118.34) health 40.0; 1=patrol 0.0@(242.4, 135.0) 2=patrol 0.0@(240.5, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(257.8, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14940  snap Ethan (240.57, 2.9, 118.33) health 40.0; 1=patrol 0.0@(243.1, 135.1) 2=patrol 0.0@(239.8, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(258.5, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  14970  snap Ethan (240.75, 3.02, 118.33) health 40.0; 1=patrol 0.0@(243.8, 135.3) 2=patrol 0.0@(239.1, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(259.2, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  15000  snap Ethan (240.92, 3.15, 118.32) health 40.0; 1=patrol 0.0@(244.5, 135.4) 2=patrol 0.0@(238.4, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(259.9, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  15030  snap Ethan (241.1, 3.27, 118.32) health 40.0; 1=patrol 0.0@(245.1, 135.5) 2=patrol 0.0@(237.7, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(260.6, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  15060  snap Ethan (241.27, 3.4, 118.31) health 20.0; 1=patrol 0.0@(245.3, 135.6) 2=patrol 0.0@(237.0, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(261.3, 120.1) 4=attack 1.0@(242.7, 118.0)
+FILM  15090  snap Ethan (241.45, 3.53, 118.31) health 20.0; 1=patrol 0.0@(245.1, 135.9) 2=patrol 0.0@(236.3, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(262.0, 120.1) 4=attack 1.0@(242.7, 118.0)
+INPUT  15109  W held, the view turned to each point: through the landing's door into the corridor
+FILM  15120  snap Ethan (241.49, 3.56, 118.31) health 0.0; 1=patrol 0.0@(244.7, 136.5) 2=patrol 0.0@(235.6, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(247.0, 126.5) 2=attack 0.0@(249.3, 126.6) 3=patrol 0.0@(262.1, 120.1) 4=attack 1.0@(242.7, 118.0)
+INPUT  15122  W held + Shift, the view turned to each point: west along the corridor
+FILM  15128  guard ValesMan1: patrol (meter 0.00) at (247.0, 1.2, 126.5), 11.8 m from Ethan
+FILM  15128  guard ValesMan2: patrol (meter 0.00) at (249.3, 1.2, 126.6), 14.0 m from Ethan
+FILM  15128  guard ValesMan4: patrol (meter 0.00) at (233.6, 4.6, 116.8), 12.4 m from Ethan
+FILM  15129  OBJECTIVE GET OUT OF THE DRIVERS' ROOM / Before they reach the door.
+FILM  15135  CAUGHT (1): the screen fades
+FILM  15150  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(235.1, 133.5) 2=patrol 0.0@(233.9, 134.7) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15180  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(235.8, 133.6) 2=patrol 0.0@(234.6, 134.8) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15210  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(236.5, 133.8) 2=patrol 0.0@(235.3, 135.0) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15240  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(237.2, 133.9) 2=patrol 0.0@(236.0, 135.1) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15270  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(237.8, 134.1) 2=patrol 0.0@(236.7, 135.2) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(247.0, 126.5) 2=patrol 0.0@(249.3, 126.6) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15283  back in the drivers' room at (235.4, 1.22, 128.6); GET OUT OF THE DRIVERS' ROOM; keys taken false
+FILM  15283  SECOND TRY: along the room's side of the floor and up to the stair's middle
+INPUT  15283  still in the room, the view on its window: the pallet's two coming for its door
+FILM  15300  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(238.5, 134.2) 2=patrol 0.0@(237.3, 135.3) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(246.5, 126.4) 2=patrol 0.0@(248.8, 126.5) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15330  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(239.2, 134.3) 2=patrol 0.0@(238.0, 135.5) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(245.8, 126.3) 2=patrol 0.0@(248.1, 126.4) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15360  snap Ethan (235.4, 1.22, 128.6) health 100.0; 1=patrol 0.0@(239.9, 134.5) 2=patrol 0.0@(238.7, 135.6) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(245.1, 126.3) 2=patrol 0.0@(247.4, 126.3) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15388  the pallet's two at (244.5, 1.2, 126.2) and (246.8, 1.2, 126.2); out
+INPUT  15388  W held + Shift, the view turned to each point: out of the drivers' room along its side of the floor, and up to the stair's middle
+FILM  15390  snap Ethan (235.47, 1.22, 128.58) health 100.0; 1=patrol 0.0@(240.6, 134.6) 2=patrol 0.0@(239.4, 135.7) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(244.4, 126.2) 2=patrol 0.0@(246.7, 126.2) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15420  snap Ethan (237.18, 1.22, 127.13) health 100.0; 1=patrol 0.0@(241.3, 134.8) 2=patrol 0.0@(240.1, 135.9) 3=patrol 0.0@(200.0, 142.0) 1=patrol 0.0@(243.7, 126.1) 2=patrol 0.0@(246.0, 126.1) 3=patrol 0.0@(251.2, 120.1) 4=patrol 0.0@(233.6, 116.8)
+FILM  15434  OBJECTIVE GET UPSTAIRS TO THE OFFICE / Through the racking and up the stairs. Ctrl crouches; E behind a man takes him down.
+FILM  15436  guard ValesMan1: alert (meter 0.03) at (243.4, 1.2, 126.0), 6.2 m from Ethan
+FILM  15436  guard ValesMan2: alert (meter 0.03) at (245.7, 1.2, 126.0), 8.5 m from Ethan
+FILM  15440  guard ValesMan1: alert (meter 0.12) at (243.4, 1.2, 126.0), 6.2 m from Ethan
+FILM  15440  guard ValesMan2: alert (meter 0.12) at (245.7, 1.2, 126.0), 8.5 m from Ethan
+FILM  15450  guard ValesMan1: alert (meter 0.38) at (243.4, 1.2, 126.0), 6.5 m from Ethan
+FILM  15450  guard ValesMan2: alert (meter 0.38) at (245.7, 1.2, 126.0), 8.7 m from Ethan
+FILM  15450  snap Ethan (237.03, 1.22, 124.89) health 100.0; 1=patrol 0.0@(242.0, 134.9) 2=patrol 0.0@(240.8, 136.0) 3=patrol 0.0@(200.0, 142.0) 1=alert 0.5@(243.4, 126.0) 2=alert 0.5@(245.7, 126.0) 3=patrol 0.0@(251.6, 120.1) 4=patrol 0.0@(234.0, 116.8)
+FILM  15455  guard ValesMan1: attack (meter 0.50) at (243.4, 1.2, 126.0), 6.6 m from Ethan
+FILM  15455  guard ValesMan2: attack (meter 0.50) at (245.7, 1.2, 126.0), 8.9 m from Ethan
+FILM  15460  guard ValesMan1: attack (meter 0.63) at (243.4, 1.2, 126.0), 6.8 m from Ethan
+FILM  15460  guard ValesMan2: attack (meter 0.63) at (245.7, 1.2, 126.0), 9.1 m from Ethan
+FILM  15470  guard ValesMan1: attack (meter 0.88) at (243.4, 1.2, 126.0), 7.3 m from Ethan
+FILM  15470  guard ValesMan2: attack (meter 0.88) at (245.7, 1.2, 126.0), 9.5 m from Ethan
+FILM  15480  snap Ethan (236.39, 1.22, 122.71) health 100.0; 1=patrol 0.0@(242.6, 135.0) 2=patrol 0.0@(241.5, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 1.0@(243.4, 126.0) 2=attack 1.0@(245.7, 126.0) 3=patrol 0.0@(252.3, 120.1) 4=patrol 0.0@(234.7, 116.8)
+FILM  15501  guard ValesMan2: attack (meter 0.87) at (245.7, 1.2, 126.0), 10.4 m from Ethan
+FILM  15510  snap Ethan (236.63, 1.22, 120.48) health 100.0; 1=patrol 0.0@(243.3, 135.2) 2=patrol 0.0@(242.2, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 1.0@(243.4, 126.0) 2=attack 0.8@(245.7, 126.0) 3=patrol 0.0@(253.0, 120.1) 4=patrol 0.0@(235.4, 116.8)
+FILM  15516  guard ValesMan1: attack (meter 0.87) at (243.4, 1.2, 126.0), 8.8 m from Ethan
+FILM  15531  guard ValesMan2: attack (meter 0.62) at (245.7, 1.2, 126.0), 10.5 m from Ethan
+FILM  15540  snap Ethan (238.02, 1.22, 118.76) health 100.0; 1=patrol 0.0@(244.0, 135.3) 2=patrol 0.0@(242.8, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.8@(243.4, 126.0) 2=attack 0.5@(245.7, 126.0) 3=patrol 0.0@(253.7, 120.1) 4=patrol 0.0@(236.1, 116.8)
+FILM  15546  guard ValesMan1: attack (meter 0.62) at (243.4, 1.2, 126.0), 9.2 m from Ethan
+FILM  15561  guard ValesMan2: attack (meter 0.37) at (245.7, 1.2, 126.0), 10.7 m from Ethan
+FILM  15570  snap Ethan (238.21, 1.24, 118.44) health 100.0; 1=patrol 0.0@(244.7, 135.5) 2=patrol 0.0@(242.9, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.5@(243.4, 126.0) 2=attack 0.2@(245.7, 126.0) 3=patrol 0.0@(254.4, 120.1) 4=patrol 0.0@(236.8, 116.8)
+FILM  15576  guard ValesMan1: attack (meter 0.37) at (243.4, 1.2, 126.0), 9.2 m from Ethan
+FILM  15591  guard ValesMan2: attack (meter 0.12) at (245.7, 1.2, 126.0), 10.6 m from Ethan
+FILM  15600  snap Ethan (238.35, 1.32, 118.42) health 100.0; 1=patrol 0.0@(245.3, 135.6) 2=patrol 0.0@(242.9, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.2@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.1, 120.1) 4=patrol 0.0@(237.5, 116.8)
+FILM  15606  guard ValesMan1: attack (meter 0.12) at (243.4, 1.2, 126.0), 9.1 m from Ethan
+FILM  15630  snap Ethan (238.64, 1.52, 118.39) health 100.0; 1=patrol 0.0@(245.3, 135.6) 2=patrol 0.0@(242.4, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.8, 120.1) 4=patrol 0.0@(238.2, 116.8)
+FILM  15660  snap Ethan (239.1, 1.85, 118.35) health 100.0; 1=patrol 0.0@(244.9, 136.1) 2=patrol 0.0@(241.7, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.5, 120.1) 4=patrol 0.0@(238.9, 116.8)
+FILM  15690  snap Ethan (239.57, 2.18, 118.3) health 100.0; 1=patrol 0.0@(244.6, 136.7) 2=patrol 0.0@(241.0, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.2, 120.1) 4=patrol 0.0@(239.6, 116.8)
+FILM  15720  snap Ethan (239.74, 2.3, 118.29) health 100.0; 1=patrol 0.0@(244.2, 137.3) 2=patrol 0.0@(240.3, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.9, 120.1) 4=patrol 0.0@(240.3, 116.8)
+FILM  15750  snap Ethan (239.92, 2.43, 118.27) health 100.0; 1=patrol 0.0@(243.9, 137.9) 2=patrol 0.0@(239.6, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.6, 120.1) 4=patrol 0.0@(241.0, 116.8)
+FILM  15780  snap Ethan (240.09, 2.56, 118.26) health 100.0; 1=patrol 0.0@(243.5, 138.5) 2=patrol 0.0@(238.9, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.3, 120.1) 4=patrol 0.0@(241.7, 116.8)
+FILM  15810  snap Ethan (240.21, 2.64, 118.25) health 100.0; 1=patrol 0.0@(243.1, 139.1) 2=patrol 0.0@(238.2, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.0, 120.1) 4=patrol 0.0@(242.4, 116.8)
+INPUT  15811  C held: down low on the stair, behind its rail
+INPUT  15811  W held + C, the view turned to each point: low (C held) up the stair to its top treads, under the corridor windows' sight
+FILM  15840  snap Ethan (240.37, 2.75, 118.24) health 100.0; 1=patrol 0.0@(242.8, 139.7) 2=patrol 0.0@(237.5, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.7, 120.1) 4=patrol 0.0@(242.7, 116.8)
+FILM  15870  snap Ethan (240.55, 2.88, 118.24) health 100.0; 1=patrol 0.0@(242.4, 140.3) 2=patrol 0.0@(236.8, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.4, 120.1) 4=patrol 0.0@(242.7, 116.8)
+FILM  15900  snap Ethan (240.72, 3.01, 118.24) health 100.0; 1=patrol 0.0@(242.1, 140.9) 2=patrol 0.0@(236.1, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.1, 120.1) 4=patrol 0.0@(242.7, 116.8)
+FILM  15930  snap Ethan (240.9, 3.13, 118.24) health 100.0; 1=patrol 0.0@(241.6, 140.9) 2=patrol 0.0@(235.4, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.8, 120.1) 4=patrol 0.0@(242.7, 116.8)
+FILM  15960  snap Ethan (241.08, 3.26, 118.24) health 100.0; 1=patrol 0.0@(240.9, 140.9) 2=patrol 0.0@(234.7, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.5, 120.1) 4=patrol 0.0@(242.7, 116.8)
+FILM  15990  snap Ethan (241.25, 3.38, 118.23) health 100.0; 1=patrol 0.0@(240.2, 140.9) 2=patrol 0.0@(234.0, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.2, 120.1) 4=patrol 0.0@(242.3, 116.8)
+FILM  16020  snap Ethan (241.43, 3.51, 118.23) health 100.0; 1=patrol 0.0@(239.5, 140.9) 2=patrol 0.0@(233.3, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.9, 120.1) 4=patrol 0.0@(241.6, 116.8)
+FILM  16050  snap Ethan (241.61, 3.64, 118.23) health 100.0; 1=patrol 0.0@(238.8, 140.9) 2=patrol 0.0@(232.6, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.6, 120.1) 4=patrol 0.0@(240.9, 116.8)
+FILM  16080  snap Ethan (241.78, 3.76, 118.23) health 100.0; 1=patrol 0.0@(238.1, 140.9) 2=patrol 0.0@(231.9, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(240.2, 116.8)
+FILM  16110  snap Ethan (241.96, 3.89, 118.23) health 100.0; 1=patrol 0.0@(237.4, 140.9) 2=patrol 0.0@(231.2, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(239.5, 116.8)
+FILM  16140  snap Ethan (242.14, 4.02, 118.23) health 100.0; 1=patrol 0.0@(236.7, 140.9) 2=patrol 0.0@(230.5, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(238.8, 116.8)
+FILM  16170  snap Ethan (242.31, 4.14, 118.22) health 100.0; 1=patrol 0.0@(236.0, 140.9) 2=patrol 0.0@(229.8, 136.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(238.1, 116.8)
+FILM  16197  low at the stair's top at (242.4, 4.2, 118.22); the corridor man at (237.5, 4.6, 116.8) (patrol)
+INPUT  16197  C held, still: waiting for the corridor man to walk west past the landing's door
+FILM  16200  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(235.3, 140.9) 2=patrol 0.0@(229.1, 136.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(237.4, 116.8)
+FILM  16230  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(234.6, 140.9) 2=patrol 0.0@(228.4, 136.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.1) 4=patrol 0.0@(236.7, 116.8)
+FILM  16260  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(233.9, 140.9) 2=patrol 0.0@(227.7, 136.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 119.4) 4=patrol 0.0@(236.0, 116.8)
+FILM  16290  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(233.2, 140.9) 2=patrol 0.0@(227.0, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 118.7) 4=patrol 0.0@(235.3, 116.8)
+FILM  16320  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(232.5, 140.9) 2=patrol 0.0@(226.3, 136.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 118.0) 4=patrol 0.0@(234.6, 116.8)
+FILM  16350  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(231.8, 140.9) 2=patrol 0.0@(225.6, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 117.3) 4=patrol 0.0@(233.9, 116.8)
+FILM  16380  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(231.1, 140.9) 2=patrol 0.0@(224.9, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 116.6) 4=patrol 0.0@(233.9, 116.8)
+FILM  16410  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(230.4, 140.9) 2=patrol 0.0@(224.2, 136.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 115.9) 4=patrol 0.0@(233.9, 116.8)
+FILM  16440  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(229.7, 140.9) 2=patrol 0.0@(223.5, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.2) 4=patrol 0.0@(233.9, 116.8)
+FILM  16470  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(229.0, 140.9) 2=patrol 0.0@(222.8, 136.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=patrol 0.0@(233.9, 116.8)
+FILM  16500  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(228.3, 140.9) 2=patrol 0.0@(222.1, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=patrol 0.0@(233.9, 116.8)
+FILM  16530  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(227.6, 140.9) 2=patrol 0.0@(221.4, 136.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=patrol 0.0@(234.5, 116.8)
+FILM  16560  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(226.9, 140.9) 2=patrol 0.0@(220.7, 136.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=patrol 0.0@(235.2, 116.8)
+FILM  16590  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(226.2, 140.9) 2=patrol 0.0@(220.0, 136.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=patrol 0.0@(235.9, 116.8)
+FILM  16620  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(225.5, 140.9) 2=patrol 0.0@(219.3, 136.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.1, 115.0) 4=patrol 0.0@(236.6, 116.8)
+FILM  16650  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(224.8, 140.9) 2=patrol 0.0@(218.6, 136.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.4, 115.0) 4=patrol 0.0@(237.3, 116.8)
+FILM  16680  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(224.1, 140.9) 2=patrol 0.0@(217.9, 136.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.7, 115.0) 4=patrol 0.0@(238.0, 116.8)
+FILM  16710  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(223.4, 140.9) 2=patrol 0.0@(217.2, 136.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.0, 114.9) 4=patrol 0.0@(238.7, 116.8)
+FILM  16740  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(222.7, 141.0) 2=patrol 0.0@(216.5, 136.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.3, 114.9) 4=patrol 0.0@(239.4, 116.8)
+FILM  16770  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(222.0, 141.0) 2=patrol 0.0@(215.8, 136.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.6, 114.9) 4=patrol 0.0@(240.1, 116.8)
+FILM  16800  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(221.3, 141.0) 2=patrol 0.0@(215.1, 136.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.9, 114.9) 4=patrol 0.0@(240.8, 116.8)
+FILM  16830  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(220.6, 141.0) 2=patrol 0.0@(214.4, 136.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.2, 114.9) 4=patrol 0.0@(241.5, 116.8)
+FILM  16860  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(219.9, 141.0) 2=patrol 0.0@(213.7, 136.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.5, 114.9) 4=patrol 0.0@(242.2, 116.8)
+FILM  16890  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(219.2, 141.0) 2=patrol 0.0@(213.0, 136.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.8, 114.9) 4=patrol 0.0@(242.7, 116.8)
+FILM  16920  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(218.5, 141.0) 2=patrol 0.0@(212.3, 137.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.1, 114.9) 4=patrol 0.0@(242.7, 116.8)
+FILM  16950  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(217.8, 141.0) 2=patrol 0.0@(211.6, 137.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.4, 114.8) 4=patrol 0.0@(242.7, 116.8)
+FILM  16980  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(217.1, 141.0) 2=patrol 0.0@(210.9, 137.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.7, 114.8) 4=patrol 0.0@(242.7, 116.8)
+FILM  17010  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(216.4, 141.0) 2=patrol 0.0@(210.2, 137.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.0, 114.8) 4=patrol 0.0@(242.7, 116.8)
+FILM  17040  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(215.7, 141.0) 2=patrol 0.0@(209.5, 137.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.3, 114.8) 4=patrol 0.0@(242.6, 116.8)
+FILM  17070  snap Ethan (242.4, 4.2, 118.22) health 100.0; 1=patrol 0.0@(215.0, 141.0) 2=patrol 0.0@(208.8, 137.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.6, 114.8) 4=patrol 0.0@(241.9, 116.8)
+FILM  17077  the corridor man walks west at (241.8, 4.6, 116.8) (patrol, meter 0.00) after 15 s; up and after him
+INPUT  17077  C let go
+INPUT  17077  W held, the view turned to each point: up the last treads behind him and through the landing's door
+FILM  17100  snap Ethan (242.54, 4.3, 118.2) health 100.0; 1=patrol 0.0@(214.3, 141.0) 2=patrol 0.0@(208.1, 137.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.9, 114.8) 4=patrol 0.0@(241.2, 116.8)
+FILM  17104  OBJECTIVE TAKE YOUR KEYS / The key cabinet in the manager's office.
+FILM  17130  snap Ethan (242.74, 4.45, 118.21) health 100.0; 1=patrol 0.0@(213.6, 141.0) 2=patrol 0.0@(207.4, 137.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.2, 114.8) 4=patrol 0.0@(240.5, 116.8)
+FILM  17160  snap Ethan (242.92, 4.57, 118.22) health 100.0; 1=patrol 0.0@(212.9, 141.0) 2=patrol 0.0@(206.8, 137.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.5, 114.7) 4=patrol 0.0@(239.8, 116.8)
+FILM  17190  snap Ethan (243.09, 4.62, 118.23) health 100.0; 1=patrol 0.0@(212.2, 141.0) 2=patrol 0.0@(206.1, 137.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.8, 114.7) 4=patrol 0.0@(239.1, 116.8)
+FILM  17220  snap Ethan (243.27, 4.62, 118.23) health 100.0; 1=patrol 0.0@(211.5, 141.0) 2=patrol 0.0@(205.4, 137.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.1, 114.7) 4=patrol 0.0@(238.4, 116.8)
+FILM  17250  snap Ethan (243.39, 4.62, 118.1) health 100.0; 1=patrol 0.0@(210.8, 141.0) 2=patrol 0.0@(204.7, 137.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(237.7, 116.8)
+FILM  17280  snap Ethan (243.47, 4.62, 117.99) health 100.0; 1=patrol 0.0@(210.1, 141.0) 2=patrol 0.0@(204.0, 137.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(237.0, 116.8)
+FILM  17310  snap Ethan (243.58, 4.62, 117.94) health 100.0; 1=patrol 0.0@(209.4, 141.0) 2=patrol 0.0@(203.3, 137.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(236.3, 116.8)
+FILM  17340  snap Ethan (243.74, 4.62, 117.16) health 100.0; 1=patrol 0.0@(208.7, 141.0) 2=patrol 0.0@(202.6, 137.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(235.6, 116.8)
+FILM  17356  in the corridor at (243.7, 4.62, 117.06); the corridor man at (235.3, 4.6, 116.8) (patrol, meter 0.00); strength 100
+INPUT  17356  W held + Shift: after him along the corridor, behind him; E when he can be taken
+FILM  17370  snap Ethan (242.68, 4.62, 116.88) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(201.9, 137.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(234.9, 116.8)
+FILM  17400  snap Ethan (240.41, 4.62, 116.85) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(201.2, 137.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=patrol 0.0@(234.2, 116.8)
+FILM  17430  snap Ethan (238.14, 4.62, 116.83) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(200.5, 137.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.2, 114.7) 4=patrol 0.0@(233.9, 116.8)
+FILM  17460  snap Ethan (236.07, 4.62, 116.81) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(199.8, 137.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.9, 114.7) 4=patrol 0.0@(233.9, 116.8)
+FILM  17490  snap Ethan (235.21, 4.62, 116.81) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(199.1, 137.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.6, 114.7) 4=patrol 0.0@(233.9, 116.8)
+INPUT  17492  E (take him down)
+FILM  17494  guard ValesMan4: down (meter 0.00) at (233.9, 4.6, 116.8), 1.3 m from Ethan
+STATE  17494  cutscene:takedown clip:PushStop
+FILM  17520  snap Ethan (235.16, 4.62, 116.81) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(198.4, 137.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17550  snap Ethan (235.16, 4.62, 116.81) health 100.0; 1=patrol 0.0@(208.2, 141.0) 2=patrol 0.0@(197.7, 137.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.0, 114.7) 4=down 0.0@(233.9, 116.8)
+STATE  17556  clip:PushStop
+STATE  17558  guards clip:PushStop
+FILM  17580  snap Ethan (235.16, 4.62, 116.81) health 100.0; 1=patrol 0.0@(208.9, 141.0) 2=patrol 0.0@(197.0, 137.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.7, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17583  the corridor man: down (knocked out true)
+INPUT  17583  W held, the view turned to each point: into the manager's office to the key cabinet
+FILM  17610  snap Ethan (235.16, 4.62, 116.81) health 100.0; 1=patrol 0.0@(209.6, 141.0) 2=patrol 0.0@(196.3, 138.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.4, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17640  snap Ethan (235.16, 4.62, 116.81) health 100.0; 1=patrol 0.0@(210.3, 141.0) 2=patrol 0.0@(195.6, 138.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.1, 114.7) 4=down 0.0@(233.9, 116.8)
+STATE  17652  guards
+FILM  17670  snap Ethan (235.63, 4.62, 116.83) health 100.0; 1=patrol 0.0@(211.0, 141.0) 2=patrol 0.0@(194.9, 138.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17700  snap Ethan (235.96, 4.62, 116.17) health 100.0; 1=patrol 0.0@(211.7, 141.0) 2=patrol 0.0@(194.2, 138.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17730  snap Ethan (235.85, 4.62, 115.45) health 100.0; 1=patrol 0.0@(212.4, 141.0) 2=patrol 0.0@(193.5, 138.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.2, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17760  snap Ethan (235.0, 4.62, 115.33) health 100.0; 1=patrol 0.0@(213.1, 141.0) 2=patrol 0.0@(192.8, 138.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.9, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17790  snap Ethan (234.27, 4.62, 115.24) health 100.0; 1=patrol 0.0@(213.8, 141.0) 2=patrol 0.0@(192.1, 138.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.6, 114.7) 4=down 0.0@(233.9, 116.8)
+INPUT  17798  E (take your keys)
+FILM  17800  OBJECTIVE GET DOWN TO YOUR VAN / The fire escape, then door 3. Keep clear of the yard's torches.
+FILM  17820  snap Ethan (234.27, 4.62, 115.24) health 100.0; 1=patrol 0.0@(214.5, 141.0) 2=patrol 0.0@(191.4, 138.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.3, 114.7) 4=down 0.0@(233.9, 116.8)
+INPUT  17837  W held, the view turned to each point: to the fire door
+FILM  17850  snap Ethan (234.14, 4.62, 114.93) health 100.0; 1=patrol 0.0@(215.2, 141.0) 2=patrol 0.0@(190.7, 138.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.0, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17880  snap Ethan (233.94, 4.62, 114.1) health 100.0; 1=patrol 0.0@(215.9, 141.0) 2=patrol 0.0@(190.0, 138.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.7, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17910  snap Ethan (233.74, 4.62, 113.27) health 100.0; 1=patrol 0.0@(216.6, 141.0) 2=patrol 0.0@(189.3, 138.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.4, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17940  snap Ethan (233.54, 4.62, 112.44) health 100.0; 1=patrol 0.0@(217.3, 141.0) 2=patrol 0.0@(188.6, 138.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.1, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  17970  snap Ethan (233.35, 4.62, 111.62) health 100.0; 1=patrol 0.0@(218.0, 141.0) 2=patrol 0.0@(187.9, 138.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.8, 114.7) 4=down 0.0@(233.9, 116.8)
+INPUT  17994  E (open the fire door)
+FILM  18000  snap Ethan (233.27, 4.62, 111.28) health 100.0; 1=patrol 0.0@(218.7, 141.0) 2=patrol 0.0@(187.2, 138.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18030  snap Ethan (233.27, 4.62, 111.28) health 100.0; 1=patrol 0.0@(219.4, 141.0) 2=patrol 0.0@(186.5, 138.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.2, 114.7) 4=down 0.0@(233.9, 116.8)
+INPUT  18057  W held, the view turned to each point: out and down the fire escape
+FILM  18060  snap Ethan (233.23, 4.62, 111.24) health 100.0; 1=patrol 0.0@(220.1, 141.0) 2=patrol 0.0@(185.8, 138.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18090  snap Ethan (232.39, 4.62, 111.12) health 100.0; 1=patrol 0.0@(220.8, 141.0) 2=patrol 0.0@(185.1, 138.6) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18120  snap Ethan (231.59, 4.62, 111.12) health 100.0; 1=patrol 0.0@(221.5, 141.0) 2=patrol 0.0@(184.4, 138.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18150  snap Ethan (231.56, 4.62, 111.77) health 100.0; 1=patrol 0.0@(222.2, 141.0) 2=patrol 0.0@(183.7, 138.7) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18180  snap Ethan (231.56, 4.61, 111.99) health 100.0; 1=patrol 0.0@(222.9, 141.0) 2=patrol 0.0@(183.0, 138.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  18210  snap Ethan (231.55, 4.46, 112.22) health 100.0; 1=patrol 0.0@(223.6, 141.0) 2=patrol 0.0@(182.3, 138.8) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 115.3) 4=down 0.0@(233.9, 116.8)
+FILM  18240  snap Ethan (231.55, 4.28, 112.48) health 100.0; 1=patrol 0.0@(224.3, 141.0) 2=patrol 0.0@(181.6, 138.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 116.0) 4=down 0.0@(233.9, 116.8)
+FILM  18270  snap Ethan (231.54, 4.09, 112.74) health 100.0; 1=patrol 0.0@(225.0, 141.0) 2=patrol 0.0@(180.9, 138.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 116.7) 4=down 0.0@(233.9, 116.8)
+FILM  18300  snap Ethan (231.54, 3.9, 113.01) health 100.0; 1=patrol 0.0@(225.7, 141.0) 2=patrol 0.0@(180.2, 138.9) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 117.4) 4=down 0.0@(233.9, 116.8)
+FILM  18330  snap Ethan (231.53, 3.71, 113.28) health 100.0; 1=patrol 0.0@(226.4, 141.0) 2=patrol 0.0@(179.5, 139.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 118.1) 4=down 0.0@(233.9, 116.8)
+FILM  18360  snap Ethan (231.53, 3.51, 113.55) health 100.0; 1=patrol 0.0@(227.1, 141.0) 2=patrol 0.0@(178.8, 139.0) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 118.8) 4=down 0.0@(233.9, 116.8)
+FILM  18390  snap Ethan (231.52, 3.32, 113.82) health 100.0; 1=patrol 0.0@(227.8, 141.0) 2=patrol 0.0@(178.1, 139.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.5) 4=down 0.0@(233.9, 116.8)
+FILM  18420  snap Ethan (231.52, 3.12, 114.1) health 100.0; 1=patrol 0.0@(228.5, 141.0) 2=patrol 0.0@(177.4, 139.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18450  snap Ethan (231.51, 2.93, 114.37) health 100.0; 1=patrol 0.0@(229.2, 141.0) 2=patrol 0.0@(176.7, 139.1) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18480  snap Ethan (231.51, 2.73, 114.64) health 100.0; 1=patrol 0.0@(229.9, 141.0) 2=patrol 0.0@(176.0, 139.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18510  snap Ethan (231.51, 2.53, 114.92) health 100.0; 1=patrol 0.0@(230.6, 141.0) 2=patrol 0.0@(175.3, 139.2) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18540  snap Ethan (231.5, 2.34, 115.2) health 100.0; 1=patrol 0.0@(231.3, 141.0) 2=patrol 0.0@(174.6, 139.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18570  snap Ethan (231.5, 2.22, 115.47) health 100.0; 1=patrol 0.0@(232.0, 141.0) 2=patrol 0.0@(173.9, 139.3) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.2, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18600  snap Ethan (231.49, 2.22, 115.75) health 100.0; 1=patrol 0.0@(232.7, 141.0) 2=patrol 0.0@(173.2, 139.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.5, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18630  snap Ethan (231.48, 2.22, 116.14) health 100.0; 1=patrol 0.0@(233.4, 141.0) 2=patrol 0.0@(172.5, 139.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.8, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18660  snap Ethan (231.48, 2.19, 116.6) health 100.0; 1=patrol 0.0@(234.1, 141.0) 2=patrol 0.0@(171.8, 139.4) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.1, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18690  snap Ethan (231.47, 1.99, 116.89) health 100.0; 1=patrol 0.0@(234.8, 141.0) 2=patrol 0.0@(171.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.4, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18720  snap Ethan (231.47, 1.78, 117.19) health 100.0; 1=patrol 0.0@(235.5, 141.0) 2=patrol 0.0@(170.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.7, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18750  snap Ethan (231.46, 1.58, 117.47) health 100.0; 1=patrol 0.0@(236.2, 141.0) 2=patrol 0.0@(169.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.0, 119.8) 4=down 0.0@(233.9, 116.8)
+FILM  18780  snap Ethan (231.46, 1.39, 117.75) health 100.0; 1=patrol 0.0@(236.9, 141.0) 2=patrol 0.0@(169.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.3, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18810  snap Ethan (231.45, 1.19, 118.02) health 100.0; 1=patrol 0.0@(237.6, 141.0) 2=patrol 0.0@(168.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.6, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18840  snap Ethan (231.45, 0.99, 118.29) health 100.0; 1=patrol 0.0@(238.3, 141.0) 2=patrol 0.0@(167.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.9, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18870  snap Ethan (231.44, 0.8, 118.57) health 100.0; 1=patrol 0.0@(239.0, 141.0) 2=patrol 0.0@(166.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.2, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18900  snap Ethan (231.44, 0.6, 118.84) health 100.0; 1=patrol 0.0@(239.7, 141.0) 2=patrol 0.0@(166.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.5, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18930  snap Ethan (231.43, 0.4, 119.12) health 100.0; 1=patrol 0.0@(240.4, 141.0) 2=patrol 0.0@(165.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.8, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18960  snap Ethan (231.43, 0.21, 119.39) health 100.0; 1=patrol 0.0@(241.1, 141.0) 2=patrol 0.0@(164.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.1, 119.9) 4=down 0.0@(233.9, 116.8)
+FILM  18990  snap Ethan (231.42, 0.05, 119.67) health 100.0; 1=patrol 0.0@(241.8, 141.0) 2=patrol 0.0@(164.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.4, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19020  snap Ethan (231.42, 0.0, 119.94) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(163.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.7, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19050  snap Ethan (231.41, 0.0, 120.23) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(162.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.0, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19080  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(162.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19083  at the fire escape's foot: (231.4, 0.0, 120.72); GET DOWN TO YOUR VAN
+INPUT  19083  still at the fire escape's foot, the view on the yard: waiting for the patrol on the north strip to walk away west
+FILM  19110  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(161.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.6, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19140  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(160.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.9, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19170  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(241.9, 141.0) 2=patrol 0.0@(159.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.2, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19200  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(241.3, 141.0) 2=patrol 0.0@(159.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19230  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(240.6, 141.0) 2=patrol 0.0@(158.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19260  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(239.9, 141.0) 2=patrol 0.0@(157.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19290  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(239.2, 141.0) 2=patrol 0.0@(157.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19320  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(238.5, 141.0) 2=patrol 0.0@(156.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19350  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(237.8, 141.0) 2=patrol 0.0@(155.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19380  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(237.1, 141.0) 2=patrol 0.0@(155.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.1, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19410  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(236.4, 141.0) 2=patrol 0.0@(154.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.8, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19440  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(235.7, 141.0) 2=patrol 0.0@(153.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19470  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(235.0, 141.0) 2=patrol 0.0@(153.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.2, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19500  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(234.3, 141.0) 2=patrol 0.0@(152.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.9, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19530  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(233.6, 141.0) 2=patrol 0.0@(151.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.6, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19560  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(232.9, 141.0) 2=patrol 0.0@(150.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19590  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(232.2, 141.0) 2=patrol 0.0@(150.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.0, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19620  snap Ethan (231.4, 0.0, 120.72) health 100.0; 1=patrol 0.0@(231.5, 141.0) 2=patrol 0.0@(149.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.7, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19640  the strip's patrol walks west at (231.0, 0.0, 141.0), the other at (149.0, 0.0, 139.5); across the yard after 9 s
+INPUT  19640  W held + Shift, the view turned to each point: along the warehouse's west wall and the dock face to the van's front
+FILM  19650  snap Ethan (231.45, 0.0, 121.4) health 100.0; 1=patrol 0.0@(230.8, 141.0) 2=patrol 0.0@(148.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.4, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19680  snap Ethan (231.39, 0.0, 123.66) health 100.0; 1=patrol 0.0@(230.1, 141.0) 2=patrol 0.0@(148.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.1, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19710  snap Ethan (231.37, 0.0, 125.93) health 100.0; 1=patrol 0.0@(229.4, 141.0) 2=patrol 0.0@(147.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.8, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19740  snap Ethan (231.34, 0.0, 128.2) health 100.0; 1=patrol 0.0@(228.7, 141.0) 2=patrol 0.0@(146.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.5, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19770  snap Ethan (231.31, 0.0, 130.47) health 100.0; 1=patrol 0.0@(228.0, 141.0) 2=patrol 0.0@(146.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.2, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19800  snap Ethan (232.11, 0.0, 132.54) health 100.0; 1=patrol 0.0@(227.3, 141.0) 2=patrol 0.0@(145.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.9, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19830  snap Ethan (233.99, 0.0, 133.34) health 100.0; 1=patrol 0.0@(226.6, 141.0) 2=patrol 0.0@(144.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.6, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19860  snap Ethan (236.26, 0.0, 133.39) health 100.0; 1=patrol 0.0@(225.9, 141.0) 2=patrol 0.0@(143.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19890  snap Ethan (238.52, 0.0, 133.44) health 100.0; 1=patrol 0.0@(225.2, 141.0) 2=patrol 0.0@(143.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.0, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19920  snap Ethan (240.79, 0.0, 133.49) health 100.0; 1=patrol 0.0@(224.5, 141.0) 2=patrol 0.0@(142.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.7, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19950  snap Ethan (242.68, 0.0, 133.53) health 100.0; 1=patrol 0.0@(223.8, 141.0) 2=patrol 0.0@(141.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.4, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  19980  snap Ethan (243.53, 0.0, 133.55) health 100.0; 1=patrol 0.0@(223.1, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.1, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  20010  snap Ethan (244.38, 0.0, 133.57) health 100.0; 1=patrol 0.0@(222.4, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  20040  snap Ethan (245.24, 0.0, 133.59) health 100.0; 1=patrol 0.0@(221.7, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  20070  snap Ethan (245.69, 0.0, 134.09) health 100.0; 1=patrol 0.0@(221.0, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  20100  snap Ethan (245.78, 0.0, 135.23) health 100.0; 1=patrol 0.0@(220.3, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.0) 4=down 0.0@(233.9, 116.8)
+INPUT  20125  E (get in the van: the game walks him round its front to the door)
+FILM  20130  snap Ethan (245.88, 0.0, 136.32) health 100.0; 1=patrol 0.0@(219.6, 141.0) 2=patrol 0.0@(141.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 120.0) 4=down 0.0@(233.9, 116.8)
+FILM  20160  snap Ethan (245.99, 0.0, 137.16) health 100.0; 1=patrol 0.0@(218.9, 141.0) 2=patrol 0.0@(142.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 119.6) 4=down 0.0@(233.9, 116.8)
+FILM  20190  snap Ethan (246.18, 0.0, 137.92) health 100.0; 1=patrol 0.0@(218.2, 141.0) 2=patrol 0.0@(142.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 118.9) 4=down 0.0@(233.9, 116.8)
+FILM  20220  snap Ethan (247.03, 0.0, 137.93) health 100.0; 1=patrol 0.0@(217.5, 141.0) 2=patrol 0.0@(143.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.4, 118.2) 4=down 0.0@(233.9, 116.8)
+FILM  20250  snap Ethan (247.88, 0.0, 137.94) health 100.0; 1=patrol 0.0@(216.8, 141.0) 2=patrol 0.0@(144.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 117.5) 4=down 0.0@(233.9, 116.8)
+FILM  20280  snap Ethan (248.74, 0.0, 137.96) health 100.0; 1=patrol 0.0@(216.1, 141.0) 2=patrol 0.0@(145.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 116.8) 4=down 0.0@(233.9, 116.8)
+FILM  20310  snap Ethan (249.59, 0.0, 137.97) health 100.0; 1=patrol 0.0@(215.4, 141.0) 2=patrol 0.0@(145.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.5, 116.1) 4=down 0.0@(233.9, 116.8)
+FILM  20340  snap Ethan (249.88, 0.0, 137.37) health 100.0; 1=patrol 0.0@(214.7, 141.0) 2=patrol 0.0@(146.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.4) 4=down 0.0@(233.9, 116.8)
+FILM  20370  snap Ethan (249.94, 0.0, 136.52) health 100.0; 1=patrol 0.0@(214.0, 141.0) 2=patrol 0.0@(147.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20400  snap Ethan (249.99, 0.0, 135.67) health 100.0; 1=patrol 0.0@(213.3, 141.0) 2=patrol 0.0@(147.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=down 0.0@(233.9, 116.8)
+STATE  20417  guards clip:EnterVan
+FILM  20430  snap Ethan (250.02, 0.0, 135.18) health 100.0; 1=patrol 0.0@(212.6, 141.0) 2=patrol 0.0@(148.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20460  snap Ethan (250.02, 0.0, 135.18) health 100.0; 1=patrol 0.0@(211.9, 141.0) 2=patrol 0.0@(149.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20490  snap Ethan (250.02, 0.0, 135.18) health 100.0; 1=patrol 0.0@(211.2, 141.0) 2=patrol 0.0@(149.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.6, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20520  snap Ethan (250.02, 0.0, 135.18) health 100.0; 1=patrol 0.0@(210.5, 141.0) 2=patrol 0.0@(150.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(266.3, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20550  snap Ethan (250.02, 0.0, 135.18) health 100.0; 1=patrol 0.0@(209.8, 141.0) 2=patrol 0.0@(151.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(265.6, 115.0) 4=down 0.0@(233.9, 116.8)
+STATE  20558  guards van:D
+FILM  20559  OBJECTIVE DRIVE OUT / The gate's opening.
+STATE  20560  van:D
+FILM  20580  snap Ethan (250.29, 0.12, 135.64) health 100.0; 1=patrol 0.0@(209.1, 141.0) 2=patrol 0.0@(152.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.9, 115.0) 4=down 0.0@(233.9, 116.8)
+FILM  20589  in the van: true; DRIVE OUT
+INPUT  20589  F3 (the guards' debug view off, leaving)
+INPUT  20593  W, A and D: across the yard and out through the opening gate
+FILM  20610  snap Ethan (250.29, 0.12, 135.75) health 100.0; 1=patrol 0.0@(208.4, 141.0) 2=patrol 0.0@(152.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(264.2, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20640  snap Ethan (250.13, 0.12, 136.73) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(153.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(263.5, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20670  snap Ethan (249.49, 0.12, 138.57) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(154.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.8, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20700  snap Ethan (248.01, 0.12, 140.82) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(154.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(262.1, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20730  snap Ethan (245.6, 0.12, 142.78) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(155.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(261.4, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20760  snap Ethan (242.46, 0.12, 143.92) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(156.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.7, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20790  snap Ethan (239.25, 0.12, 144.13) health 100.0; 1=patrol 0.0@(208.1, 141.0) 2=patrol 0.0@(156.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(260.0, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20820  snap Ethan (236.26, 0.12, 143.91) health 100.0; 1=patrol 0.0@(208.6, 141.0) 2=patrol 0.0@(157.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(259.3, 114.9) 4=down 0.0@(233.9, 116.8)
+FILM  20850  snap Ethan (233.36, 0.12, 143.5) health 100.0; 1=patrol 0.0@(209.3, 141.0) 2=patrol 0.0@(158.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(258.6, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  20880  snap Ethan (230.49, 0.12, 143.01) health 100.0; 1=patrol 0.0@(210.0, 141.0) 2=patrol 0.0@(159.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.9, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  20910  snap Ethan (227.66, 0.12, 142.48) health 100.0; 1=patrol 0.0@(210.7, 141.0) 2=patrol 0.0@(159.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(257.2, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  20940  snap Ethan (224.85, 0.12, 141.94) health 100.0; 1=patrol 0.0@(211.4, 141.0) 2=patrol 0.0@(160.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(256.5, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  20970  snap Ethan (222.05, 0.12, 141.39) health 100.0; 1=patrol 0.0@(212.1, 141.0) 2=patrol 0.0@(161.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.8, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  21000  snap Ethan (219.24, 0.12, 140.83) health 100.0; 1=patrol 0.0@(212.8, 141.0) 2=patrol 0.0@(161.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(255.1, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  21030  snap Ethan (216.58, 0.12, 140.41) health 100.0; 1=patrol 0.0@(213.5, 141.0) 2=patrol 0.0@(162.5, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(254.4, 114.8) 4=down 0.0@(233.9, 116.8)
+FILM  21060  snap Ethan (213.94, 0.12, 140.29) health 100.0; 1=patrol 0.0@(214.2, 141.0) 2=patrol 0.0@(163.2, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.7, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21090  snap Ethan (211.22, 0.12, 140.32) health 100.0; 1=patrol 0.0@(214.9, 141.0) 2=patrol 0.0@(163.9, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(253.0, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21120  snap Ethan (208.59, 0.12, 140.52) health 100.0; 1=patrol 0.0@(215.6, 141.0) 2=patrol 0.0@(164.6, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(252.3, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21150  snap Ethan (206.39, 0.12, 141.29) health 100.0; 1=patrol 0.0@(216.3, 141.0) 2=patrol 0.0@(165.3, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.6, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21180  snap Ethan (204.45, 0.12, 142.47) health 100.0; 1=patrol 0.0@(217.0, 141.0) 2=patrol 0.0@(166.0, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21210  snap Ethan (203.33, 0.12, 144.13) health 100.0; 1=patrol 0.0@(217.7, 141.0) 2=patrol 0.0@(166.7, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21240  snap Ethan (202.84, 0.12, 146.14) health 100.0; 1=patrol 0.0@(218.4, 141.0) 2=patrol 0.0@(167.4, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=down 0.0@(233.9, 116.8)
+STATE  21245  cutscene:the_gate van:D
+FILM  21270  snap Ethan (202.3, 0.12, 148.84) health 100.0; 1=patrol 0.0@(219.1, 141.0) 2=patrol 0.0@(168.1, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21300  snap Ethan (201.72, 0.12, 151.63) health 100.0; 1=patrol 0.0@(219.8, 141.0) 2=patrol 0.0@(168.8, 139.5) 3=patrol 0.0@(200.0, 142.0) 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.5, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21320  OBJECTIVE LOSE THEM / West on the valley road to the Hill Road, and up the switchbacks.
+FILM  21330  snap Ethan (201.13, 0.12, 154.42) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21360  snap Ethan (200.54, 0.12, 157.21) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+STATE  21364  van:D
+STATE  21366  guards van:D
+FILM  21390  snap Ethan (200.26, 0.12, 159.71) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+INPUT  21396  S held to a stop
+INPUT  21396  S held to a stop (from 5.7 m/s)
+FILM  21420  snap Ethan (200.57, 0.12, 161.32) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21450  snap Ethan (200.6, 0.12, 161.56) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21480  snap Ethan (200.61, 0.12, 161.57) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21510  snap Ethan (200.61, 0.12, 161.57) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21540  snap Ethan (200.61, 0.12, 161.57) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21570  snap Ethan (200.61, 0.12, 161.57) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21600  snap Ethan (200.61, 0.12, 161.57) health 100.0; 1=attack 0.0@(243.4, 126.0) 2=attack 0.0@(245.7, 126.0) 3=patrol 0.0@(251.8, 114.7) 4=down 0.0@(233.9, 116.8)
+FILM  21613  out of the gate at (198.2, -0.1, 160.9): stage 4; LOSE THEM
+FILM  21613  game time 360.2 s (21613 physics frames)
+RESULT ok
+WARNING: 98 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 29 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

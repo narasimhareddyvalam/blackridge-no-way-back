@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: A1: with Lily aboard an SUV came after the van (true), lit on high beams (true), within 35 m (true), at least 12.1 m bumper to bumper
+PASS: A2: at the gate the SUV stopped (true), lit (true), Adrian from its driver's door (true), the SUV behind him from Ethan (true)
+PASS: A4: the van stopped where the rail ended (the gate scene: true): Adrian at most 0.00 m above the ground
+PASS: A5: the van stopped where the rail ended (the gate scene: true): Adrian at most 0.00 m above the ground
+PASS: A5: past the gate, the SUV turned at most 0.9° in a tick (4), moving, its body at least inf m from Adrian (0.5)
+PASS: A6: Adrian out only once his SUV had stopped (out early: false)
+PASS: A7: the gate scene skipped: at the standoff the SUV stopped (true), 0.00 m from its stop (0.3), lit
+PASS: A3: back to the title and Continue: no SUV of Adrian's left (<null>)
+ADRIANS SUV RESULT: 8/8 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+REAL SAVE FOLDER CHANGED: /Users/narasimhareddyvalam/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back

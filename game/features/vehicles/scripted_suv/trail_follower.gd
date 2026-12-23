@@ -23,9 +23,10 @@ const CLOSE_RATE := 0.8
 const TURN_RATE := 1.6
 const TURNING_SPEED := 4.0
 const TURNING := deg_to_rad(25.0)
-## The bodies (m): its half length and width; the van's front and rear from its origin, and its half
-## width; the gap it keeps; how near a van beside or behind it (not within AHEAD of its way) is
-## near enough that it moves no nearer.
+## The bodies (m): its half length and width (a 2015 Suburban's, kept since the Escalade took its
+## place, 2026-12-20: its 5.382 m body sits 0.16 m inside each end, and the missions' tests read
+## 2.85); the van's front and rear from its origin, and its half width; the gap it keeps; how near
+## a van beside or behind it (not within AHEAD of its way) is near enough that it moves no nearer.
 const HALF_LENGTH := 2.85
 const HALF_WIDTH := 1.02
 const VAN_FRONT := 2.52

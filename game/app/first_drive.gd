@@ -90,6 +90,34 @@ const IMPACT_SPEED := 9.0
 const ENDING_HOLD := 9.0
 const ENDING_FADE := 3.0
 const ENDING_BLACK := 2.0
+## His panic in bay 2, in "frozen" (the author, 2026-12-20: "make sure ethan face looks terrfied
+## and like hes getting anxeity attack"; his face can't move, so his body shows it, driver.gd's
+## panic()): close on him through the wet glass, from PANIC_FROM looking at PANIC_LOOK (his face to
+## his hands on the wheel) in to PANIC_TO looking at PANIC_FACE, in the van's space, the lens
+## narrowing; a hard cold key on his face from the front right and above (the yard's floodlights
+## through the glass), the dash's glow dimmer; then a fade to black over PANIC_FADE.
+const PANIC_FROM := Vector3(-0.92, 1.76, -2.22)
+const PANIC_LOOK := Vector3(-0.45, 1.52, -0.95)
+const PANIC_TO := Vector3(-0.82, 1.76, -2.02)
+const PANIC_FACE := Vector3(-0.45, 1.69, -0.98)
+const PANIC_LENS := Vector2(40.0, 24.0)
+const PANIC_KEY := Vector3(-0.2, 1.92, -1.25)
+const PANIC_KEY_COLOUR := Color(0.86, 0.92, 1.0)
+const PANIC_KEY_ENERGY := 2.4
+const PANIC_KEY_RANGE := 1.2
+const PANIC_GLOW_ENERGY := 0.7
+const PANIC_FADE := 1.5
+## Then the depot yard in the rain under its lamps (the author, 2026-12-20, of the black after
+## "frozen": "add some other shot in that gap"): from the van's front left, rising and drawing back
+## over the yard (in the van's space), short of the building that faces the bay with its
+## floodlights, about 19.6 m off; the lens widening, YARD_SECONDS long and fading to black over
+## YARD_FADE; then a beat of black, CLEANUP_BLACK, before the crossing's first shot.
+const YARD_FROM := Vector3(-7.0, 4.0, -11.0)
+const YARD_TO := Vector3(-9.0, 9.5, -17.5)
+const YARD_LENS := Vector2(40.0, 46.0)
+const YARD_SECONDS := 5.0
+const YARD_FADE := 0.5
+const CLEANUP_BLACK := 0.2
 const TITLE_FADE_OUT := 0.35
 const TITLE_FADE_IN := 0.8
 const DAY := 86400
@@ -626,21 +654,28 @@ func _play_cleanup() -> void:
 		lying.visible = false
 
 
-## Held in bay 2 after the hit: the van in the rain, then Ethan at the wheel through the cracked
-## glass, the shock's own framing held longer and still, as he doesn't get out.
+## Held in bay 2 after the hit: the van in the rain; then close on Ethan at the wheel through the
+## cracked glass, his panic attack (driver.gd's panic(), asked as the shot plays) under a hard key,
+## as he doesn't get out; then the depot yard from above, the van small in the rain, before the
+## crossing.
 func _bay_two_shots() -> Array:
-	var eye := _cab_eye()
-	var at := eye + Vector3.DOWN * SHOCK_LOOK_DROP
 	var middle := van.to_global(Vector3(0.0, 1.4, 0.0))
 	return [{"name": "bay_two", "seconds": BAY_SECONDS.x, "fov": Vector2(40.0, 38.0),
 			"exposure": 1.3, "gamma": 0.8, "from": _shock_view(van.to_global(BAY_WIDE_FROM), middle),
 			"to": _shock_view(van.to_global(BAY_WIDE_TO), middle)},
-		{"name": "frozen", "seconds": BAY_SECONDS.y + ENDING_FADE, "out": ENDING_FADE,
-			"fov": Vector2(35.0, 33.0),
-			"from": _shock_view(van.to_global(SHOCK_FROM), at),
-			"to": _shock_view(van.to_global(SHOCK_TO), at),
-			"lights": [{"colour": Color(0.62, 0.74, 1.0), "energy": 1.4, "range": 1.4,
-				"at": van.to_global(SHOCK_GLOW)}]}]
+		{"name": "frozen", "seconds": BAY_SECONDS.y + PANIC_FADE, "out": PANIC_FADE,
+			"fov": PANIC_LENS,
+			"from": _shock_view(van.to_global(PANIC_FROM), van.to_global(PANIC_LOOK)),
+			"to": _shock_view(van.to_global(PANIC_TO), van.to_global(PANIC_FACE)),
+			"tick": func(_time: float) -> void: driver.call("panic"),
+			"lights": [{"colour": PANIC_KEY_COLOUR, "energy": PANIC_KEY_ENERGY,
+				"range": PANIC_KEY_RANGE, "at": van.to_global(PANIC_KEY)},
+				{"colour": Color(0.62, 0.74, 1.0), "energy": PANIC_GLOW_ENERGY, "range": 1.4,
+				"at": van.to_global(SHOCK_GLOW)}]},
+		{"name": "yard", "seconds": YARD_SECONDS, "out": YARD_FADE, "fov": YARD_LENS,
+			"exposure": 1.3, "gamma": 0.8,
+			"from": _shock_view(van.to_global(YARD_FROM), middle),
+			"to": _shock_view(van.to_global(YARD_TO), middle)}]
 
 
 func _shock_view(eye: Vector3, at: Vector3) -> Transform3D:
@@ -695,6 +730,7 @@ func _drive_completed() -> void:
 		if token != _ending_token:
 			return
 		hud.cover()
+		driver.call("end_seated")
 	else:
 		await get_tree().create_timer(ENDING_HOLD, false).timeout
 		if token != _ending_token:
@@ -702,8 +738,9 @@ func _drive_completed() -> void:
 		await hud.fade(1.0, ENDING_FADE).finished
 	if token != _ending_token:
 		return
-	_audio.fade_out(ENDING_BLACK)
-	await get_tree().create_timer(ENDING_BLACK, false).timeout
+	var black := CLEANUP_BLACK if after_the_hit else ENDING_BLACK
+	_audio.fade_out(black)
+	await get_tree().create_timer(black, false).timeout
 	await get_tree().physics_frame
 	if token != _ending_token:
 		return

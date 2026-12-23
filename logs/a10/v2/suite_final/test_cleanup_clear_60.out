@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: C1: the through-glass shot is the shelter camera's night view at 27 places (faults 0: []); set on the camera filming it and taken off when the scene is freed (none; true); the world's environment as built (true)
+PASS: C2: the men and the tarp inside the shelter camera's frame, seen from its lens, nothing between (0 faults: [])
+PASS: C3: every shot's subject framed as it starts and ends, its camera in the open, the line to it clear of solids and crowns (0 faults: [])
+PASS: C4: no shot unlit: each through its own camera environment, the doors lit by the tail lamps, the phone's glow on his jaw (0 faults: [])
+PASS: C5: the tarp held up at the men's hands, coming down, then lying over him (0 faults: [])
+CLEANUP CLEAR RESULT: 5/5 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

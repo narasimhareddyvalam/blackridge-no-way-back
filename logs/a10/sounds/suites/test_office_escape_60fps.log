@@ -1,0 +1,21 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: O0: before the warning the pallet's two men at work by it, their idle clip going on, not frozen (true), the crew not seeing nor hunting Ethan in the room (true)
+PASS: O1: HAND IN YOUR KEYS; E at the hatch, WAIT IN THE DRIVERS' ROOM; up the man door's stair E offered "Open the door", the door open (true); in the room (true), E at the machine offered "Get a coffee"
+PASS: O1: the window's scene (["through_glass", "long_lens", "reverse"]), the text ("They saw you. Get out. Your keys are on the board in the office."), GET OUT OF THE DRIVERS' ROOM, the pallet's two men coming to the room's door (9.9 m off, then 7.5 m)
+PASS: O4: still in the room as they reached its door, caught (true); again in the room (true), the keys in the cabinet, GET OUT OF THE DRIVERS' ROOM, the men back at the pallet (9.9 m off) and coming again (2.1 m closer)
+PASS: O8: both pallet men knocked out at the room's door, Ethan in the room (true): caught by them false
+PASS: O2: out of the room, GET UPSTAIRS TO THE OFFICE; up the stair (feet 4.62 m), TAKE YOUR KEYS
+PASS: O5: on the landing, seen through the corridor's window: its man attack, his meter 1.00, 1 shot(s)
+PASS: O9: in the corridor behind the cabinet's wall, E offers "", not the keys
+PASS: O10: the keys taken, inside by door 3: the prompt "", E boarded false, the marker 18.9 m from the van ((238.6, 2.42, 118.22))
+PASS: O3: E at the cabinet ("Take your keys") takes the keys (true): GET DOWN TO YOUR VAN; E at the fire door ("Open the fire door") opens it (true); down the fire escape to the yard (231.4, 120.7, feet 0.00 m)
+PASS: O6: caught in the yard, again in the drivers' room (true), the keys back in the cabinet (taken: false), the fire door shut (open: false), GET OUT OF THE DRIVERS' ROOM
+PASS: O3: the keys again (true), boards, DRIVE OUT, the gate open (true), out of it stage 4 saved
+PASS: O7: a reload at stage 3: HAND IN YOUR KEYS, the van at door 3, the crew hunting him false, the man door open false
+OFFICE ESCAPE RESULT: 13/13 passed; 0 failed
+WARNING: 44 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

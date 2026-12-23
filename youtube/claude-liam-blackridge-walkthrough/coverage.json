@@ -1,0 +1,747 @@
+{
+ "schema_version": 1,
+ "game": {
+  "name": "Blackridge: No Way Back",
+  "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+  "build_id_is": "SHA-256 of `git ls-tree -r f0c5fd6fb1f1352895c6ceb9d96575c46320ae9e game teach` (version 2's working tree as a tree object); takes recorded on c2b4f3f1 name its build, 23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+  "revision": "f0c5fd6fb1f1352895c6ceb9d96575c46320ae9e"
+ },
+ "observations_by": "Claude Code's reading of the takes' frames and log lines (INPUT, FILM, STATE), 2026-12-20 (not the author's observation)",
+ "scope": "The whole game as a player meets it, from launch to Quit: the front door, the four missions and the ending, the van, the earlier layers in context (Assignment 5's shaders, Assignment 6's particles, Assignment 7's clips, Assignment 9's guards), persistence across a restart, a failure and its retry, completion.",
+ "captures": {
+  "last_run_t10": {
+   "path": "capture/last_run_t10.mp4",
+   "sha256": "21e78b3189ec6fd3c9526643dc261c0bf0e977ec9b2fb055abd47ec87555b620",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/last_run_t10.log",
+   "player": "tools/captures/film_a10_last_run.gd -- t10",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "last_run_t8a": {
+   "path": "capture/last_run_t8a.mp4",
+   "sha256": "c2b5cbc710954e229f3c4d61af643c89d910062383a25e53b9762b12a591706c",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/last_run_t8a.log",
+   "player": "tools/captures/film_a10_last_run.gd -- t8a",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "last_run_t8b": {
+   "path": "capture/last_run_t8b.mp4",
+   "sha256": "99e025f85797d042d904712a660df634f74cfc4fac728d455f5cb0ac79817ff1",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/last_run_t8b.log",
+   "player": "tools/captures/film_a10_last_run.gd -- t8b",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "last_run_t9": {
+   "path": "capture/last_run_t9.mp4",
+   "sha256": "d3391d0ecc36637bc8ed637f6626a1c71726603bedaab292fe4d199e5e7aaa19",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/last_run_t9.log",
+   "player": "tools/captures/film_a10_last_run.gd -- t9",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "night_freight_t1": {
+   "path": "capture/night_freight_t1.mp4",
+   "sha256": "010dea59302afc889c5e608da02073b8eca5aa982612e9ce9d551c974ff2484e",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/night_freight_t1.log",
+   "player": "tools/captures/film_a10_night_freight.gd -- t1",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "night_freight_t1b": {
+   "path": "capture/night_freight_t1b.mp4",
+   "sha256": "60784c68ec64c35b69646b4c916c24a6c4922bd44af7b3191d845c31d7a414ff",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/night_freight_t1b.log",
+   "player": "tools/captures/film_a10_night_freight.gd -- t1b",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "night_freight_t2": {
+   "path": "capture/night_freight_t2.mp4",
+   "sha256": "b0b79647be6ef4c7e20c21ad223374cf632489d295d2c4c015c61ac365aba16c",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/night_freight_t2.log",
+   "player": "tools/captures/film_a10_night_freight.gd -- t2",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "night_freight_t3": {
+   "path": "capture/night_freight_t3.mp4",
+   "sha256": "32f9728113df6ff9ba4095c715b644421ad2eadfebda5475f071749b9066852f",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/night_freight_t3.log",
+   "player": "tools/captures/film_a10_night_freight.gd -- t3",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "night_freight_t4": {
+   "path": "capture/night_freight_t4.mp4",
+   "sha256": "104970ad50b586b8c6695186a68e19c27b9dd074341d7e49ad39014c7b0f621d",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/night_freight_t4.log",
+   "player": "tools/captures/film_a10_night_freight.gd -- t4",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "wrong_cargo_t5": {
+   "path": "capture/wrong_cargo_t5.mp4",
+   "sha256": "1a17c203a7ac7bca275877ed5b2dc685b00e1a370c72f2208b71f777702cce64",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/wrong_cargo_t5.log",
+   "player": "tools/captures/film_a10_wrong_cargo.gd -- t5",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "wrong_cargo_t6a": {
+   "path": "capture/wrong_cargo_t6a.mp4",
+   "sha256": "2dd9d961c5aca47c4f42f04c35e344f380238b01525278cb733b141a354c6fc9",
+   "build_id": "23f7274b5f933a0c4e0facc51f4d0a5b96aa026f768544e58fc6835800c30c83",
+   "method": "scripted-input",
+   "input_log": "capture/logs/wrong_cargo_t6a.log",
+   "player": "tools/captures/film_a10_wrong_cargo.gd -- t6a",
+   "recorded": "2026-12-19/20, on c2b4f3f1, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "wrong_cargo_t6b": {
+   "path": "capture/wrong_cargo_t6b.mp4",
+   "sha256": "2676fb7746868780c92d5f62f2c6c20cf926c1e2adf36b6773aa2c57b3f1eb48",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/wrong_cargo_t6b.log",
+   "player": "tools/captures/film_a10_wrong_cargo.gd -- t6b",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  },
+  "wrong_cargo_t7": {
+   "path": "capture/wrong_cargo_t7.mp4",
+   "sha256": "1c118acd7edb9e1ac2c3c4a28b58a298896f8c132705d5e441bc12425209ea2a",
+   "build_id": "df72c755ba5d274a18037cb338f2839efdab492a4e984e53a7a013043567c7ea",
+   "method": "scripted-input",
+   "input_log": "capture/logs/wrong_cargo_t7.log",
+   "player": "tools/captures/film_a10_wrong_cargo.gd -- t7",
+   "recorded": "2026-12-20/21, on version 2's working tree, Godot 4.7.2 Movie Maker at 30 fps, the game fullscreen at its native 3420x2148 on this Mac (no 3840x2160 window fits its display), padded unscaled to 3840x2160 (capture/CAPTURE.md); scripted input through the real controls"
+  }
+ },
+ "features": [
+  {
+   "id": "front-door-title",
+   "layer": "A10 front door",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B02",
+     "start_s": 0.5,
+     "action_s": 4.32,
+     "end_s": 14.9,
+     "observation": "The title, its focus on the first button, used by keyboard alone: down to Settings, the master volume moved with the arrows, the Controls tab, Esc back, Enter on New game.",
+     "riff": "Everything here works from the keyboard alone."
+    }
+   ]
+  },
+  {
+   "id": "opening-cutscene",
+   "layer": "A10 cinematics",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B03",
+     "start_s": 14.97,
+     "action_s": 19.0,
+     "end_s": 64.2,
+     "observation": "The opening's eight shots in order: the studio card, the lamp in the water, the hill road, the crossing, the empty shelter, Ethan, the van, the title.",
+     "riff": "The opening plays in full, untouched."
+    }
+   ]
+  },
+  {
+   "id": "run-sheet-document",
+   "layer": "A10 missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B04",
+     "start_s": 64.5,
+     "action_s": 65.72,
+     "end_s": 70.0,
+     "observation": "E at the clipboard: the night's run sheet shown as a document (driver E. Cole, van BR 048), E again to put it away.",
+     "riff": "He signs the night's run sheet."
+    }
+   ]
+  },
+  {
+   "id": "enter-van-clip",
+   "layer": "A7 animation (EnterVan)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B04",
+     "start_s": 79.0,
+     "action_s": 81.32,
+     "end_s": 83.7,
+     "observation": "E by the van: Ethan climbs into the cab by the EnterVan clip (STATE clip:EnterVan), then the van's seat.",
+     "riff": "That climb is Assignment 7's clip on his rig."
+    }
+   ]
+  },
+  {
+   "id": "drive-third-person-dial",
+   "layer": "A10 driving and HUD (C90)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B05",
+     "start_s": 86.4,
+     "action_s": 88.0,
+     "end_s": 95.0,
+     "observation": "W, A and D as analog actions: the van out of the yard onto the hill road in the view behind it, dial G at the lower right reading the speed, D lit.",
+     "riff": "Out onto the hill road behind the van."
+    }
+   ]
+  },
+  {
+   "id": "exhaust-vapour",
+   "layer": "A6 particles (B2)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B05",
+     "start_s": 86.4,
+     "action_s": 87.0,
+     "end_s": 94.5,
+     "observation": "Behind the van, its exhaust's vapour rising with the throttle.",
+     "riff": "The exhaust's vapour follows the throttle."
+    }
+   ]
+  },
+  {
+   "id": "road-life-doe",
+   "layer": "A10 world",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B05",
+     "start_s": 94.0,
+     "action_s": 95.22,
+     "end_s": 100.6,
+     "observation": "A doe steps into the headlights 39 m ahead, freezes and bounds away as the van slows.",
+     "riff": "A doe steps into the lights."
+    }
+   ]
+  },
+  {
+   "id": "cockpit-view",
+   "layer": "A10 camera (C71)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 102.0,
+     "action_s": 102.28,
+     "end_s": 103.7,
+     "observation": "B: the view becomes the driver's seat, the instrument cluster, the dash screen and the windshield in front.",
+     "riff": "B for the driver's seat."
+    }
+   ]
+  },
+  {
+   "id": "wiper-flick",
+   "layer": "A6 particles (A1)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 103.5,
+     "action_s": 104.45,
+     "end_s": 106.4,
+     "observation": "V: the wipers at fast; at each top turn of the driver's blade, water thrown off it (the log counts 61 flicks in the driver's seat).",
+     "riff": "Each stroke flicks water off the blade."
+    }
+   ]
+  },
+  {
+   "id": "night-dimming-shader",
+   "layer": "A5 shader (night_cluster)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 106.2,
+     "action_s": 108.38,
+     "end_s": 111.3,
+     "observation": "L to high, L to off: the instrument cluster brightens with the lights off; L to low: it fades back to a warm amber.",
+     "riff": "The dashboard fades to amber with the lights: the author's hand-written shader."
+    }
+   ]
+  },
+  {
+   "id": "foggy-windshield-shader",
+   "layer": "A5 shader (foggy_windshield)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 111.3,
+     "action_s": 113.0,
+     "end_s": 117.3,
+     "observation": "The windshield seen from the driver's seat with its fog overlay at the glass's edges, rain and wipers over it.",
+     "riff": "The fog on the glass is the author's hand-written shader too."
+    }
+   ]
+  },
+  {
+   "id": "phone-ring-sprite",
+   "layer": "A7 animation (Ring)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 117.0,
+     "action_s": 117.4,
+     "end_s": 120.4,
+     "observation": "The dash screen's ringing phone, its sprite clip cycling while Maya's call rings, the prompt T Answer the call.",
+     "riff": "The phone rings on the dash."
+    }
+   ]
+  },
+  {
+   "id": "maya-call",
+   "layer": "A10 story",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B06",
+     "start_s": 117.0,
+     "action_s": 120.42,
+     "end_s": 120.49,
+     "observation": "The phone rings on the dash; T answers and Maya's call connects.",
+     "riff": "And the phone rings on the dash."
+    }
+   ]
+  },
+  {
+   "id": "roof-spill",
+   "layer": "A6 particles (A2)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B08",
+     "start_s": 149.9,
+     "action_s": 150.03,
+     "end_s": 154.0,
+     "observation": "S held fully from 38 km/h: the van stops and the roof's water pours onto the windshield.",
+     "riff": "A hard stop spills the roof's water down the glass."
+    }
+   ]
+  },
+  {
+   "id": "pause-and-controls",
+   "layer": "A10 front door",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1",
+     "beat_id": "B08",
+     "start_s": 157.0,
+     "action_s": 157.1,
+     "end_s": 167.5,
+     "observation": "Esc: the pause menu; Settings, the Controls tab with every key named; Esc back; Enter on Resume.",
+     "riff": "Esc pauses; the page of controls names every key."
+    }
+   ]
+  },
+  {
+   "id": "checkpoint-viewpoint",
+   "layer": "A10 saving and missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t1b",
+     "beat_id": "B09",
+     "start_s": 50.0,
+     "action_s": 52.43,
+     "end_s": 60.1,
+     "observation": "Pulled onto the viewpoint's bend: Checkpoint saved, then the valley's moment.",
+     "riff": "A checkpoint, and the valley below."
+    }
+   ]
+  },
+  {
+   "id": "the-crossing",
+   "layer": "A10 story (C79)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t2",
+     "beat_id": "B10",
+     "start_s": 44.0,
+     "action_s": 59.62,
+     "end_s": 61.3,
+     "observation": "Down to the crossing at about 40 km/h, the oncoming van past; a man steps out; S held while the game locks the wheels; the hit at 34.9 km/h.",
+     "riff": "Then a man steps out."
+    }
+   ]
+  },
+  {
+   "id": "shelter-camera",
+   "layer": "A10 cinematics (C79)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t2",
+     "beat_id": "B10",
+     "start_s": 61.0,
+     "action_s": 61.35,
+     "end_s": 65.6,
+     "observation": "The bus shelter's camera replays the moment.",
+     "riff": "Someone's camera saw it."
+    }
+   ]
+  },
+  {
+   "id": "shock-clip",
+   "layer": "A7 animation (Shock)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t2",
+     "beat_id": "B10",
+     "start_s": 65.5,
+     "action_s": 65.67,
+     "end_s": 69.2,
+     "observation": "Ethan's shock after the hit (the shock shot).",
+     "riff": "His shock is Assignment 7's clip."
+    }
+   ]
+  },
+  {
+   "id": "gear-lever-neutral",
+   "layer": "A10 van (C92)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t2",
+     "beat_id": "B11",
+     "start_s": 70.21,
+     "action_s": 70.23,
+     "end_s": 75.0,
+     "observation": "Q, Q: the dial's letters go D, N, R; the van backs up; Q, Q back to D.",
+     "riff": "Q moves the lever a notch at a time: N, then R."
+    }
+   ]
+  },
+  {
+   "id": "mission-one-end",
+   "layer": "A10 cinematics",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t3",
+     "beat_id": "B12",
+     "start_s": 63.0,
+     "action_s": 79.59,
+     "end_s": 124.77,
+     "observation": "Parked in bay 2: bay two, frozen; then someone watching, boots, through the glass, the camera, the phone, rise.",
+     "riff": "Someone was watching."
+    }
+   ]
+  },
+  {
+   "id": "save-survives-restart",
+   "layer": "A10 persistence",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "night_freight_t4",
+     "beat_id": "B13",
+     "start_s": 2.6,
+     "action_s": 6.05,
+     "end_s": 9.0,
+     "observation": "A fresh launch with Mission 1's end save: the title offers Continue (The Wrong Cargo, the freight depot, saved today); Enter; Mission 2's opening.",
+     "riff": "The save survived the restart."
+    }
+   ]
+  },
+  {
+   "id": "shed-booth",
+   "layer": "A10 missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t5",
+     "beat_id": "B14",
+     "start_s": 44.5,
+     "action_s": 50.8,
+     "end_s": 66.0,
+     "observation": "Level with the guard's window, E hands him the run sheet; he checks it; the barrier rises.",
+     "riff": "E hands him the run sheet."
+    }
+   ]
+  },
+  {
+   "id": "rear-camera-docking",
+   "layer": "A10 van",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t5",
+     "beat_id": "B15",
+     "start_s": 115.5,
+     "action_s": 116.5,
+     "end_s": 134.0,
+     "observation": "B, then Q until R lights: in the driver's seat the view becomes the rear camera with its parking guides; backed onto bay 9, docked.",
+     "riff": "Reverse turns the view into the van's rear camera."
+    }
+   ]
+  },
+  {
+   "id": "loading-chain",
+   "layer": "A10 missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t5",
+     "beat_id": "B16",
+     "start_s": 140.0,
+     "action_s": 163.9,
+     "end_s": 165.0,
+     "observation": "The chock, the side door, the stair, E on the pallet jack and its handle pumped.",
+     "riff": "The work, a key at a time."
+    }
+   ]
+  },
+  {
+   "id": "patrol-guards-ai",
+   "layer": "A9 behaviour tree (patrol guards)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t6b",
+     "beat_id": "B19B",
+     "start_s": 51.0,
+     "action_s": 51.9,
+     "end_s": 64.4,
+     "observation": "Over each guard, his suspicion as an eye in a ring (C95), filling as he sees Ethan; the patrol guard turns to investigate, and the Vales men go alert and then attack, each decided by his behaviour tree.",
+     "riff": "F3 shows each guard's tree."
+    }
+   ]
+  },
+  {
+   "id": "failure-and-retry",
+   "layer": "A10 missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t6b",
+     "beat_id": "B19B",
+     "start_s": 59.0,
+     "action_s": 64.5,
+     "end_s": 64.6,
+     "observation": "Straight out of the drivers' room he is caught; the escape returns to its checkpoint in the drivers' room.",
+     "riff": "Caught, and the escape starts again."
+    }
+   ]
+  },
+  {
+   "id": "takedown",
+   "layer": "A10 stealth (spec 9.2)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t6b",
+     "beat_id": "B20B",
+     "start_s": 103.2,
+     "action_s": 103.8,
+     "end_s": 106.63,
+     "observation": "Behind the corridor man, the prompt E Take him down; E: the takedown.",
+     "riff": "He takes the corridor man down from behind."
+    }
+   ]
+  },
+  {
+   "id": "pursuers",
+   "layer": "A10 missions (C71)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t7",
+     "beat_id": "B22",
+     "start_s": 255.3,
+     "action_s": 262.2,
+     "end_s": 269.3,
+     "observation": "Two SUVs behind the van; the first spins out at the gas station.",
+     "riff": "The first spins out at the gas station."
+    }
+   ]
+  },
+  {
+   "id": "go-dark",
+   "layer": "A10 missions",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "wrong_cargo_t7",
+     "beat_id": "B23",
+     "start_s": 474.0,
+     "action_s": 477.6,
+     "end_s": 484.0,
+     "observation": "Off the road into the forest track, deep among the trees (C103); L until the lights are off, the van stopped in the dark; the second SUV searches, then passes on the road and loses him (the_dark, the_pass).",
+     "riff": "Lights off, keep still, and the second SUV passes by."
+    }
+   ]
+  },
+  {
+   "id": "armed-men-ai",
+   "layer": "A9 behaviour tree (armed men)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t8a",
+     "beat_id": "B28",
+     "start_s": 499.6,
+     "action_s": 503.1,
+     "end_s": 516.9,
+     "observation": "On foot at the wharf: Adrian's men patrol, then alert, chase and attack, each decided by his behaviour tree; the meters' strip shows how sure they are.",
+     "riff": "Each decided by his behaviour tree."
+    }
+   ]
+  },
+  {
+   "id": "rifle-fight",
+   "layer": "A10 combat (C68)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t8a",
+     "beat_id": "B28B",
+     "start_s": 518.6,
+     "action_s": 526.3,
+     "end_s": 533.6,
+     "observation": "The M16 aimed with the right mouse button and fired with the left; the leader goes down.",
+     "riff": "Right mouse to aim, left to fire."
+    }
+   ]
+  },
+  {
+   "id": "meters-strip",
+   "layer": "A10 HUD (C91)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t8a",
+     "beat_id": "B28",
+     "start_s": 500.1,
+     "action_s": 503.6,
+     "end_s": 513.6,
+     "observation": "On foot with Adrian's men about: the meters' strip at the top right, the heart, the eye and the bolt.",
+     "riff": "The meters show on foot while guards are about."
+    }
+   ]
+  },
+  {
+   "id": "roadblock-beams",
+   "layer": "A10 missions (C78-C80)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t9",
+     "beat_id": "B33B",
+     "start_s": 220.0,
+     "action_s": 225.2,
+     "end_s": 228.9,
+     "observation": "Backed into the roadworks' chute in the dark; L, L: the high beams as the men climb out.",
+     "riff": "High beams, and they're blinded."
+    }
+   ]
+  },
+  {
+   "id": "hangar-ai",
+   "layer": "A9 behaviour tree (armed men)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t10",
+     "beat_id": "B35",
+     "start_s": 6.0,
+     "action_s": 11.4,
+     "end_s": 34.5,
+     "observation": "On foot through the airfield's gate with F3: three of Adrian's men alert, chase and attack.",
+     "riff": "Three of Adrian's men decide by their trees."
+    }
+   ]
+  },
+  {
+   "id": "completion",
+   "layer": "A10 story (the ending)",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t10",
+     "beat_id": "B40",
+     "start_s": 300.0,
+     "action_s": 307.2,
+     "end_s": 315.6,
+     "observation": "The watcher, the cut to absolute black, the title BLACKRIDGE: NO WAY BACK, then the title screen.",
+     "riff": "The ending, to the title."
+    }
+   ]
+  },
+  {
+   "id": "quit-by-keyboard",
+   "layer": "A10 front door",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t10",
+     "beat_id": "B40",
+     "start_s": 315.8,
+     "action_s": 322.7,
+     "end_s": 322.79,
+     "observation": "On the title after the ending: Down four times to Quit, Enter; the game closes.",
+     "riff": "And Quit, by keyboard."
+    }
+   ]
+  },
+  {
+   "id": "voices",
+   "layer": "A8 pitch",
+   "status": "implemented",
+   "evidence": [
+    {
+     "capture": "last_run_t8a",
+     "beat_id": "B26B",
+     "start_s": 63.0,
+     "action_s": 65.63,
+     "end_s": 71.7,
+     "observation": "The payphone: the father's lines spoken in his voice as each subtitle shows (C94; the voices generated with ElevenLabs, game/features/audio/voices/).",
+     "riff": "Then the payphone: he calls the number on the poster."
+    }
+   ]
+  },
+  {
+   "id": "hint-experiment",
+   "layer": "A5 shader (hint_experiment)",
+   "status": "planned",
+   "evidence": [],
+   "reason": "An Assignment 5 experiment scene, not part of the game; the export leaves experiments/ out."
+  }
+ ]
+}

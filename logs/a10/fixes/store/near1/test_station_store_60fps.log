@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: T2: the store's furniture downloaded, real-sized and solid: { "SnackShelf": 17, "DrinksCooler": 8, "Counter": 1, "Register": 1 } (each within 10% of the real thing)
+PASS: T3: the door shut (0 degrees) and solid (true), open as he comes (95); W takes him in (true, at (7.500007, 0.150833, 192.0612)); a body his size from the door to the counter meets nothing (true); the walls and windows stop him (true)
+PASS: T4: the cashier (res://features/characters/cashier/cashier.glb): Idle playing true, Take ready true; behind the counter from the customer true, facing him true, inside the store true
+PASS: T5: PAY INSIDE (PAY INSIDE); outside the front E offers nothing (""); the counter inside the store (true), walked to (true), E there "Pay inside": the threat (true) and the video (true), she takes the money (true), then CALL THE NUMBER ON THE POSTER
+PASS: T6: out of the way (28 things): each inside the walls, the door's swing clear, nothing by the marks or the van's way
+PASS: T7: the town's lights 12 (as before: 12), 0 casting shadows; the world's shadow casters 55 (as before: 55)
+STATION STORE RESULT: 6/6 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

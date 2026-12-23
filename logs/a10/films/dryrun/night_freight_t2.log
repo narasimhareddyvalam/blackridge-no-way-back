@@ -1,0 +1,67 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATE      2  title van:D
+FILM      3  take t2 from the save: [save] version=2 mission="night_freight"  [drive] stage=3 
+FILM      4  OBJECTIVE: DRIVE DOWN THE DESCENT
+FILM      4  STAGE: 3
+FILM    151  the title: Continue offered true (Night Freight · The pass)
+INPUT    151  Enter (CONTINUE)
+FILM    176  at the wheel at (164.3, 64.5, -206.8): DRIVE DOWN THE DESCENT
+STATE    176  van:D
+INPUT    265  W, A and D held as analog actions: down from the pass toward the crossing, keeping right, about 40 km/h
+FILM    554  HELP: Press B to switch between the view behind the van and the driver's seat.
+FILM   1114  HELP: Press ESC at any time to pause and see the controls.
+FILM   2746  MAN: waiting at the kerb
+FILM   2752  ONCOMING: the oncoming van coming up the road, its high beams on
+FILM   3407  ONCOMING: the oncoming van past, on the left
+FILM   3539  MAN: on the crossing
+INPUT   3539  S held: braking as a man steps out into the lights (the game locks the wheels)
+FILM   3577  MAN: struck
+FILM   3577  THE HIT at 34.9 km/h; the game holds the van
+STATE   3680  cutscene:shelter_camera van:D
+FILM   3681  SHOT: shelter_camera (4.3 s)
+FILM   3940  SHOT: shock (3.5 s)
+STATE   3940  cutscene:shock van:D
+FILM   4152  (cutscene over)
+STATE   4152  van:D
+FILM   4153  OBJECTIVE: DRIVE.
+FILM   4153  STAGE: 3 fleeing
+FILM   4153  given back: DRIVE.; shots ["shelter_camera", "shock"]
+FILM   4213  the man lies 1.3 m ahead of the bumper, 0.2 to 0.8 m across (van space)
+INPUT   4213  Q, Q (the lever D, N, R), then W held: backing away from him
+STATE   4214  van:N
+STATE   4218  van:R
+INPUT   4540  S held to a stop, then Q, Q (R, N, D)
+STATE   4554  van:N
+FILM   4556  backed off (true): now 6.7 m ahead
+INPUT   4556  W, A and D held: round him on the road's other side, then back into the lane
+STATE   4556  van:D
+FILM   4941  round him: the van's side passed 1.38 m from him at the nearest
+INPUT   4941  W, A and D held: on down the descent, keeping right
+FILM   5446  NOTICE: Checkpoint saved
+FILM   5446  STAGE: 4 fleeing
+FILM   5903  the progress file the take leaves:
+[save]
+
+version=2
+mission="night_freight"
+
+[drive]
+
+stage=4
+recovery=Transform3D(-0.8866749, 0, -0.46239334, 0, 1, 0, 0.46239334, 0, -0.8866749, -20.05, 25.08, -50.67)
+body=Array[Transform3D]([Transform3D(-0.11990085, -0.8563166, 0.5023402, 0.0072113625, 0.5052259, 0.86295706, -0.99275976, 0.10709182, -0.054401804, 50.30447, 31.599966, -80.26718), Transform3D(0.36207214, -0.8755644, -0.31982923, 0.22498842, -0.25087842, 0.9415096, -0.90459055, -0.4128522, 0.10615575, 50.03586, 31.590166, -80.33947), Transform3D(-0.08859227, -0.41346446, -0.90620005, -0.03094977, -0.90819544, 0.41740057, -0.99558705, 0.06502515, 0.067662455, 49.711082, 31.607523, -80.41874), Transform3D(-0.72709256, 0.6767252, 0.11566963, -0.6790855, -0.6841572, -0.26602983, -0.10089288, -0.27197787, 0.95699984, 50.08652, 31.589176, -80.59587), Transform3D(0.111030996, 0.98965013, -0.09091112, -0.96873933, 0.0873554, -0.23219195, -0.22184719, 0.11384969, 0.96841216, 50.286514, 31.514088, -80.61694), Transform3D(0.4581738, 0.85943663, 0.2268159, 0.76655746, -0.25287372, -0.590292, -0.44996276, 0.4443237, -0.7746677, 49.94948, 31.517494, -80.15143), Transform3D(0.012793387, 0.9853485, 0.17007264, 0.8098347, 0.0895567, -0.57978225, -0.58651865, 0.1451481, -0.7968237, 50.171974, 31.497478, -80.07901), Transform3D(0.0658747, 0.99207777, -0.10696846, 0.51860535, 0.05754504, 0.8530751, 0.8524723, -0.11167048, -0.51070607, 50.55162, 31.5812, -80.39434), Transform3D(0.038113493, 0.99550337, -0.0867209, 0.5274298, 0.05366994, 0.84790176, 0.8487433, -0.07805568, -0.52301264, 50.96005, 31.604212, -80.43352), Transform3D(0.35798967, 0.9112695, -0.20354702, 0.3959418, 0.049271863, 0.9169528, 0.8456202, -0.4088524, -0.34317082, 50.55759, 31.578112, -80.26305), Transform3D(0.38376543, 0.9020415, -0.19759886, 0.3876549, 0.036842503, 0.921068, 0.83812165, -0.43007421, -0.3355419, 50.93086, 31.59616, -80.435265)])
+crack={
+"amount": 1.0,
+"point": Vector2(0.50000006, -0.42),
+"seed": 76.56355361938472
+}
+
+FILM   5903  kept as /Users/narasimhareddyvalam/Desktop/Blackridge_No_Way_Back/logs/a10/films/dryrun/night_freight_t2_descent.cfg
+FILM   5903  take t2 over: 5900 physics frames, 98.3 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 50 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 17 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

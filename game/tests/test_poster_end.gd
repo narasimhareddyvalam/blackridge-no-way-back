@@ -1,9 +1,11 @@
 extends SceneTree
 ## Rework Plan B, Part 1, task 5 (C72, C73; docs/superpowers/plans/
 ## 2026-12-16-rework-b1-missions-one-two.md): Mission 2's end. Out of the compound (stage 4), the
-## objectives run LOSE THEM, then GO DARK at the viewpoint until his lights are off, then PULL OVER
-## AT THE BUS STOP; at the crossing's shelter, stopped, E shows the MISSING poster with his
-## father's number, and reading it ends the mission, Last Run's start saved.
+## objectives run LOSE THEM, then GO DARK in the forest track before the viewpoint until his lights
+## are off (2026-12-20: GO DARK moved from the viewpoint's lay-by to the forest track at the
+## author's word), then PULL OVER AT THE BUS STOP; at the crossing's shelter, stopped, E shows the
+## MISSING poster with his father's number, and reading it ends the mission, Last Run's start
+## saved.
 
 const STAGE_FOUR := "[save]\nversion=2\nmission=\"the_wrong_cargo\"\n\n[cargo]\nstage=4\n"
 const VIEWPOINT := Vector3(458.48, 43.6, -114.17)
@@ -59,7 +61,7 @@ func _objective() -> String:
 
 func _check_dark() -> void:
 	var first := _objective()
-	_van.call("recover", _at_the_viewpoint())
+	_van.call("recover", _in_the_track())
 	_van.set("headlights_on", true)
 	await _seconds(0.5)
 	var at_view := _objective()
@@ -68,11 +70,11 @@ func _check_dark() -> void:
 		await _press("headlights")
 		presses += 1
 		await _seconds(0.2)
-	await _seconds(0.5)
+	await _seconds(4.5)
 	await _chase_past()
 	var after := _objective()
 	_check(first == "LOSE THEM" and at_view == "GO DARK" and after == "PULL OVER AT THE BUS STOP",
-		"W14: out of the compound, LOSE THEM (%s), at the viewpoint GO DARK (%s), and with the " % [
+		"W14: out of the compound, LOSE THEM (%s), in the forest track GO DARK (%s), and with the " % [
 		first, at_view] + "lights off PULL OVER AT THE BUS STOP (%s)" % after)
 
 
@@ -171,7 +173,9 @@ func _chase_past() -> void:
 		var tail := chasers[1] as Node
 		tail.set("_joining", false)
 		tail.set("_dir", -1)
-		tail.set("distance", 444.0 * 2.0)
+		var mouth: int = (_app.get_node("IndustrialLoop").get("forest_track") as Node3D).get(
+			"MOUTH_SAMPLE")
+		tail.set("distance", (mouth + 40) * 2.0)
 		tail.set("speed", 15.0)
 	var time := 0.0
 	while time < 25.0 and _objective() != "PULL OVER AT THE BUS STOP":
@@ -179,10 +183,17 @@ func _chase_past() -> void:
 		time += 1.0 / 60.0
 
 
-## The van stopped on the viewpoint's widened bend, 4 m off the road's middle (out of a passing
-## SUV's lane), facing down the road.
-func _at_the_viewpoint() -> Transform3D:
-	var points: PackedVector3Array = (_app.get_node("IndustrialLoop").get("road") as RefCounted) \
-		.points
-	var basis := Basis.looking_at(points[403] - points[405], Vector3.UP)
-	return Transform3D(basis, points[404] - basis.x * 4.0 + Vector3.UP * 0.1)
+## The van stopped at the forest track's hideout, nose in along the track (the SUVs' 4 s memory
+## of it at the gate fades before one is sent past).
+func _in_the_track() -> Transform3D:
+	var track := _app.get_node("IndustrialLoop").get("forest_track") as Node3D
+	var line: PackedVector3Array = track.get("centre_line")
+	var hideout: Vector3 = track.get("hideout")
+	var index := 0
+	for at in range(line.size()):
+		if line[at].distance_to(hideout) < line[index].distance_to(hideout):
+			index = at
+	var ahead := line[mini(index + 1, line.size() - 1)] - line[maxi(index - 1, 0)]
+	ahead.y = 0.0
+	return Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP), hideout
+		+ Vector3.UP * 0.3)

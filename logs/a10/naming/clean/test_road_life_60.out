@@ -1,0 +1,12 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: L1: the road's farms and things, by kind { "Farmhouse": 2, "Drive": 2, "Mailbox": 2, "Barn": 2, "Silo": 1, "Bale": 26, "Field": 4, "Sign": 5, "Hills": 1 }; short []; off the ground []; on the road []; signs or mailboxes too far from it []
+PASS: L2: 6 places kept clear, 229 tall things along the road, inside one []
+PASS: L6: waiting 15 s on the town street (the van at x -4), 0 cars came the other way
+PASS: L7: 256 things standing beside the street and the road, each beyond the van's reach (4.2 m from the middle); within it []
+PASS: L7: driven at the watcher's sedan the van stopped short of it (touched false; 6.0 m between their middles)
+PASS: L3: a car met the van in its lane and stopped true, 11.4 m ahead of it (gap 6.0 m wanted); the van held short of it under W true; S backed it 3.5 m; steered back into its lane the way cleared and the car went on true (5.7 s)
+PASS: L5: head on at 16 m/s against a car at its cruise, they never overlapped (deepest 0.00 m)
+PASS: L4: 4 vehicles passed the van the other way ["Car6", "Car7", "Car8", "Car9"]; out of their lane []; at odd speeds []; unheard []; touching the van []; the drive's world listens in 3D true; their engines loop true and carry as far as they come from true
+PASS: L6: no car ran through a parked car along the drive ([])
+ROAD LIFE RESULT: 9/9 passed; 0 failed

@@ -605,10 +605,17 @@ func _credits_text() -> String:
 		+ "(Sketchfab: qsardor57913), licensed CC BY 4.0: the patrol guards, given the walk and idle "
 		+ "of Ethan's own Mixamo clips.")
 	_section(lines, "THE HARBOUR", "\"Harbor crane\" by TGVMisterH, licensed CC BY 4.0: the "
-		+ "terminal's mobile harbour crane at berth 2, its own glow removed. \"Chevrolet Suburban "
-		+ "2015-Unmarked\" by David_Holiday, licensed CC BY 4.0: the black SUVs, repainted. "
-		+ "\"Pilatus PC 12/47\" by helijah, licensed CC BY 4.0: the plane at the airfield, "
-		+ "repainted. Blackridge is not affiliated with Chevrolet, Liebherr or Pilatus.")
+		+ "terminal's mobile harbour crane at berth 2, its own glow removed. \"2021 Cadillac "
+		+ "Escalade\" by David_Holiday, licensed CC BY 4.0: Adrian's black SUVs, repainted. "
+		+ "\"Chevrolet Suburban 2015-Unmarked\" by David_Holiday, licensed CC BY 4.0: a "
+		+ "neighbour's SUV at the family home. \"Pilatus PC 12/47\" by helijah, licensed CC BY "
+		+ "4.0: the plane at the airfield, repainted. Blackridge is not affiliated with Cadillac, "
+		+ "Chevrolet, Liebherr or Pilatus.")
+	_section(lines, "THE STORE AT THE GAS STATION", "\"Snack Aisle Shelf 3D Model\" by "
+		+ "qanitaarif0207, \"Commercial Fridge\" by foon., \"Counter\" by gorzi90 and \"Cash "
+		+ "Register\" by wasabicats, licensed CC BY 4.0: the store's shelves, coolers, counter and "
+		+ "register, each resized and slimmed. The cashier is Female_Adult_02 from the Microsoft "
+		+ "Rocketbox avatar library (MIT).")
 	_section(lines, "THE AIRFIELD'S OLD CORNER AND THE RIG", "\"Oil Rig - Low Poly\" by Benkos: "
 		+ "the rig moored in the harbour. \"Piaggio P-166 Portofino wrecked Airplane\" by "
 		+ "robertmasiboda: the old plane's wreck in the hangar. \"Rusted Tank storage\" and "

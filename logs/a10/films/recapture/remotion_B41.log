@@ -1,0 +1,4 @@
+[remotion] 4.0.550 (latest)
+[remotion] B41: ok: ClaudeVerdictArtifact -> media/B41.mp4
+[remotion] stamped provenance in beat_sheet.json + updated consumers.json
+[remotion] done — run `bash scripts/run.sh <REEL>` to compile the cut

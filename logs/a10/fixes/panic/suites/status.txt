@@ -1,0 +1,14 @@
+test_bay_two_end.gd exit 0
+test_cleanup.gd exit 0
+test_four_missions.gd exit 0
+test_shock_state.gd exit 0
+test_place_machines.gd exit 0
+test_quit_mid_cutscene.gd exit 0
+test_animation_realism.gd exit 0
+test_animation_structure.gd exit 0
+test_shock_readback.gd exit 0
+test_animation_pins.gd exit 0
+test_shock_pins.gd exit 0
+test_more_sounds.gd exit 0
+test_cleanup_glass.gd exit 1
+test_animation_edges.gd exit 0

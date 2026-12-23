@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: R1: stage 4: Lily in the office (true), no man about (0), the van at the service gate (14.0 m), Maya there (true), FIND LILY (FIND LILY)
+PASS: R5: pausing the retreat freezes both Maya and Lily
+PASS: R6: Maya reaches the retreat before Adrian draws, Lily already in her car (C74: by a cut, no walk), Maya turned to it (0 degrees off; the Plan B review's I7); Ethan waits
+PASS: R4: at Maya the scene plays (true), Adrian comes (true), the standoff (true), he draws (true), Ethan's one round (1), black (true), he is down (true), Lily with Maya (true), home (home)
+RESCUE RESULT: 4/4 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

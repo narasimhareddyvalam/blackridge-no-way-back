@@ -1,0 +1,9 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: H1: the world has a forest track with its centre line (none)
+FAIL: H2: the world records the forest's plots and the track's (none)
+FAIL: H3: no track to lead to
+FAIL: H4: no track to hide in
+FAIL: H5: no track to pass
+FOREST HIDEOUT RESULT: 0/5 passed; 5 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

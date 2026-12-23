@@ -1,0 +1,29 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+STATE      2  title van:D
+FILM      3  take t4 from the save: [save]  version=2 mission="the_wrong_cargo"  [cargo]  stage=0 opening=true 
+FILM      4  OBJECTIVE: DRIVE TO THE TRANSFER SHED
+FILM      4  STAGE: 0
+FILM    363  the title: Continue offered true (The Wrong Cargo · The freight depot; Saved today, 01:12)
+INPUT    363  Enter (CONTINUE)
+FILM    388  SHOT: days_later (4.0 s)
+FILM    388  CARD: DAYS LATER
+FILM    388  CARD: BLACKRIDGE FREIGHT DEPOT
+FILM    388  CARD: THE WRONG CARGO
+FILM    388  CARD: MISSION TWO
+FILM    388  Mission 2's opening plays (nothing pressed)
+STATE    388  cutscene:days_later van:D
+FILM    630  SHOT: depot (6.0 s)
+STATE    630  cutscene:depot van:D
+FILM    992  SHOT: new_glass (5.0 s)
+STATE    992  cutscene:new_glass van:D
+FILM   1294  SHOT: title (8.0 s)
+STATE   1294  cutscene:title van:D
+FILM   1776  TEXT: BR 048: transfer tonight. Load at the transfer shed, bay 9; your run sheet is in the cab. Sealed consignment: do not open, do not inspect. Rate as agreed.
+FILM   1776  NOTICE: Checkpoint saved
+FILM   1776  (cutscene over)
+STATE   1776  van:D
+FILM   2017  after the opening: DRIVE TO THE TRANSFER SHED; shots ["days_later", "depot", "new_glass", "title"]
+FILM   2017  take t4 over: 2014 physics frames, 33.6 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

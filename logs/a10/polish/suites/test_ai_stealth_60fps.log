@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: R6: Ethan walks into his cone (unseen before: true); on the tick he is first seen (54) the guard is in Notice (notice), stands still (true) and turns toward him (true)
+PASS: S1: after 0.3 s more in sight the meter is 0.32 (past 0.3, short of 1.0)
+PASS: R16: while he notices, the answers the debug view shows agree: in 18 finished Sequences, every child ticked shows SUCCESS (true)
+PASS: R8: Ethan out of sight, within one tick the guard is in Investigate (investigate), heading for where he last saw him (true), and walks there (true, 6.8 s)
+PASS: R9: there he looks left and right (-62° to 58°, a 120° swing; 60° each way), standing (true), for 4.02 s (4 s)
+PASS: R9: then he walks back to his post (7.9 s) and is on his round again (patrol)
+PASS: R10: walking 4 m behind him, he hears nothing: he stays on his round (patrol)
+PASS: R10: running 4 m behind him (running from tick 0), he hears it by tick 0 (investigate) and has somewhere to look where Ethan ran (true)
+PASS: R7: no catch through S1-S4: the meter never full and never within 1.5 m (caught 0 times)
+AI STEALTH RESULT: 9/9 passed; 0 failed
+WARNING: 51 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 13 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

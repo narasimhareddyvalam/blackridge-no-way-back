@@ -1,0 +1,41 @@
+# Exact lines of GDD.md at 24e3a9f6 (the whole file: 27424 bytes, SHA-256 09132c9f2d80dd0afca18ee911ded2c97c16d1186596c2f9d02a20450d3064dc)
+
+## lines 16-26
+## Status labels
+
+| Label | Meaning |
+| --- | --- |
+| **tested** | Built, and an automated check passes on it in the final suite (183 runs of 181 suites, 3,264 of 3,264 checks, at `c2b4f3f1`, `logs/a10/night/suite`; the checks it names are in `game/tests/` or `tools/tests/`). A test shows what it measures, not that the feature is fun. |
+| **implemented** | Built and seen running (the playthrough bot, a capture or a log), with no automated check pinning it. |
+| **proposed** | Designed, not built. |
+| **human decision pending** | Only the author can settle it: how it looks, sounds or feels, whether it is fair, or a choice not yet made. What is pending is named. |
+
+A feature can be **tested** and still have a human decision pending, for example how it looks; the
+row says both. IDs are stable: F for features, M for missions, S for systems, A for art and audio.
+
+## lines 42-48
+| Pillar (October 19) | Where it stands |
+| --- | --- |
+| A believable industrial-town atmosphere | **tested** in parts (rain, wet ground, lamps, fog, places: `test_wet_ground`, `test_rain_physics`, `test_town`, `test_place_sounds`); how it looks is a **human decision pending** |
+| Satisfying cockpit driving | **tested** (`test_cockpit`, `test_wipers`, `test_mirrors`, `test_collision`); the feel is a **human decision pending** |
+| Narrative tension and emotional stakes | **implemented** (four missions, cutscenes, phone calls; `test_four_missions`); whether it lands is a **human decision pending** |
+| A small number of polished missions | **tested**: four missions played end to end by the playthrough bot (`game/tests/playthrough.gd`, reaches the title) |
+| Technically achievable systems | **tested**: 181 suites (183 runs), an export that builds and runs (`logs/a10/night/export`) |
+
+## lines 148-148
+| F9.16 | Jump (planned on October 19) | **proposed**, then left out: nothing in the four missions needs it |
+
+## lines 161-161
+| F10.6 | The van's health (C88): 100 at the start, a crash takes 4 for each m/s of its impact above 2 m/s, at 0 the van limps at 20 km/h until recovered (C89); shown in dial G's gap with the heart beside its per cent (C90) | **tested** (`test_van_health` V3-V5, `test_hud_polish` P4) |
+
+## lines 198-198
+| F13.1 | Smooth driving in rain | Every drive; the ghat road; the epilogue | **implemented**; feel: **human decision pending** |
+
+## lines 240-240
+| S16.6 | Frame budget on the author's Mac (an M4 MacBook Air) | **tested** on the CPU (`PERFORMANCE.md`); measured in the game's window on battery: 67.6 FPS over a 10-minute drive, 24 of 600 seconds below 45 (P9 nearly, not as worded; not on power) |
+
+## lines 259-262
+Every decision since October 19 is in `docs/DESIGN_DECISIONS.md` (C01 to C93). Still open, all the
+author's: the final read of every line (F6.6), voices (F6.7), how the game looks and sounds
+(A14.8, A15.4), whether it is fair and fun (F7.7, F13), and the human checks the final project
+asks for (persistence by hand F12.6, play against the guards, the exported build).

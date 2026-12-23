@@ -1,0 +1,7 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+Exercise 3 (O3): walking until he gets there (RUNNING, then SUCCESS).
+FAIL: E3: Finish Exercise 1 first: after 1 s the guard's tree has not chosen a branch (he is 'idle'), so the Selector and Sequence in bt/ are not done yet. Exercise 3 needs them.
+CHECK_WALK RESULT: 0/1 passed; 1 failed

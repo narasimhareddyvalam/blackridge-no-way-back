@@ -11,14 +11,19 @@ extends SceneTree
 ## X4 driven west, the first SUV spins out at the gas station and is out; the second falls back on
 ##    the Hill Road's hairpins. (Health is topped up on this run, as cost_ai.gd does, so a death
 ##    doesn't start the chase again.)
-## X5 at the viewpoint, stopped, lights off, out of its sight: the second SUV passes, high beams
-##    on, they lose him, and PULL OVER AT THE BUS STOP follows; lights on, it stops behind him
-##    and fires, and GO DARK stays.
+## X5 (2026-12-20: GO DARK moved from the viewpoint's lay-by to the forest track at the author's
+##    word) deep in the forest track, stopped, lights off, out of its sight: the second SUV
+##    passes, high beams on, they lose him, and PULL OVER AT THE BUS STOP follows; lights on
+##    there, it finds him, and GO DARK stays; stopped dark on the viewpoint's open lay-by, it finds
+##    him (since 2026-12-20 in its beams as it comes, not only on coming back: the author, of the
+##    old lay-by, "its literally going past the van and it doesnt recognise because lights are
+##    off? doesnt make sense"), and GO DARK stays.
 ## X6 the title and Continue at stage 4 leave no SUV behind and start one chase from the gate.
 ## X7 with the poster read, the chase's SUVs are gone.
 ## (Plan C part 3's final review:)
 ## X5 also: stopped dark in the road's middle at the viewpoint, the SUV stops behind without
-##    touching him and finds him, GO DARK staying; the GO DARK marker stands on the lay-by's edge.
+##    touching him and finds him, GO DARK staying; the GO DARK marker stands at the forest track's
+##    mouth (2026-12-20, as above).
 ## X8 driven out of the gate in the lane a van really uses (x 201), then west: both SUVs chase it
 ##    west, not lost, not spun out before the gas station.
 ## X9 holes on the van before the title are gone after Continue (and a windshield hit stars it
@@ -182,26 +187,71 @@ func _x4() -> void:
 
 
 func _x5() -> void:
-	var dark := await _at_viewpoint(false)
-	var lit := await _at_viewpoint(true)
+	var track := _app.get_node("IndustrialLoop").get("forest_track") as Node3D
+	var dark := await _hidden_in_track(track, false)
+	var lit := await _hidden_in_track(track, true)
+	var open := await _at_viewpoint(false)
 	var middle := await _at_viewpoint(false, 0.0)
 	var marker: Vector3 = _cargo.call("objective_target")
-	var points: PackedVector3Array = _road.points
-	var down := Basis.looking_at(points[403] - points[405], Vector3.UP)
-	var layby := points[404] - down.x * 4.0
-	var on_edge := Vector2(marker.x - layby.x, marker.z - layby.z).length() < 1.5
-	_check(dark[0] and dark[1] and lit[0] and lit[1] and middle[0] and middle[1] and on_edge, (
-		"X5: stopped dark on the viewpoint's lay-by the SUV passed on high beams (%s) and PULL "
-		+ "OVER followed (%s); lit, it stopped behind and fired (%s), GO DARK staying (%s); dark "
-		+ "in the road's middle it stopped short and found him (%s), GO DARK staying (%s); the "
-		+ "marker on the lay-by (%s)") % [dark[0], dark[1], lit[0], lit[1], middle[0], middle[1],
-		on_edge])
+	var mouth: Vector3 = track.get("mouth")
+	var on_mouth := Vector2(marker.x - mouth.x, marker.z - mouth.z).length() < 1.5
+	_check(dark[0] and dark[1] and lit[0] and lit[1] and open[0] and open[1] and middle[0]
+		and middle[1] and on_mouth, ("X5: stopped dark deep in the forest track the SUV passed on "
+		+ "high beams (%s) and PULL OVER followed (%s); lit there it found him (%s), GO DARK "
+		+ "staying (%s); dark on the open lay-by it found him (%s), GO DARK staying "
+		+ "(%s); dark in the road's middle it stopped short and found him (%s), GO DARK staying "
+		+ "(%s); the marker at the track's mouth (%s)") % [dark[0], dark[1], lit[0], lit[1], open[0],
+		open[1], middle[0], middle[1], on_mouth])
+
+
+## The van stopped at the forest track's hideout, nose in, lights `lit`; 4.5 s on (the SUVs' memory
+## of it at the gate gone) the second SUV comes up the road from 80 m back past the track's mouth,
+## the first out; [passed on high beams (dark) or found him (lit), the objective right].
+func _hidden_in_track(track: Node3D, lit: bool) -> Array:
+	_cargo.call("retry_chase")
+	await _frames(5)
+	_rail = -1.0
+	var line: PackedVector3Array = track.get("centre_line")
+	var hideout: Vector3 = track.get("hideout")
+	var index := 0
+	for at in range(line.size()):
+		if line[at].distance_to(hideout) < line[index].distance_to(hideout):
+			index = at
+	var ahead := line[mini(index + 1, line.size() - 1)] - line[maxi(index - 1, 0)]
+	ahead.y = 0.0
+	_van.call("recover", Transform3D(Basis.looking_at(ahead.normalized(), Vector3.UP), hideout
+		+ Vector3.UP * 0.3))
+	_van.set("headlights_on", lit)
+	await _seconds(4.5)
+	var lead: Node = _chasers()[0]
+	var tail: Node = _chasers()[1]
+	var mouth: int = track.get("MOUTH_SAMPLE")
+	lead.set("out", true)
+	tail.set("_joining", false)
+	tail.set("_dir", -1)
+	tail.set("distance", (mouth + 40) * SPACING)
+	tail.set("speed", 15.0)
+	var passed := false
+	var high := false
+	var found := false
+	var time := 0.0
+	while time < 22.0 and is_instance_valid(tail):
+		var suv := tail.get("suv") as Node3D
+		passed = passed or float(tail.get("distance")) < (mouth - 20) * SPACING
+		high = high or bool(suv.get("high_beams"))
+		found = found or bool(tail.call("knows"))
+		await physics_frame
+		time += 1.0 / 60.0
+	_rail_side = LANE
+	if lit:
+		return [found, _objective() == "GO DARK"]
+	return [passed and high and not found, _objective() == "PULL OVER AT THE BUS STOP"]
 
 
 ## The van stopped at the viewpoint, `side` m right of the road's middle (its lay-by's outer edge
 ## by default), lights `lit`, the chase's second SUV 80 m back up the road coming down, the first
-## out; [passed (dark on the lay-by) or stopped short and fired (lit, or in the road), the
-## objective right].
+## out; [passed and, turned back, found him (dark on the open lay-by, 2026-12-20) or stopped
+## short and fired (lit, or in the road), the objective right].
 func _at_viewpoint(lit: bool, side: float = -4.0) -> Array:
 	_cargo.call("retry_chase")
 	await _frames(5)
@@ -220,18 +270,25 @@ func _at_viewpoint(lit: bool, side: float = -4.0) -> Array:
 	var passed := false
 	var high := false
 	var least := INF
+	var found := false
+	var open := not lit and side <= -3.0
 	var time := 0.0
-	while time < 20.0 and is_instance_valid(tail):
-		var suv := tail.get("suv") as Node3D
-		passed = passed or float(tail.get("distance")) < 404.0 * SPACING - 10.0
-		high = high or bool(suv.get("high_beams"))
-		least = minf(least, suv.global_position.distance_to(_van.global_position) - 2.85 - 3.01)
+	while time < (40.0 if open else 20.0) and (open or is_instance_valid(tail)):
+		if is_instance_valid(tail):
+			var suv := tail.get("suv") as Node3D
+			passed = passed or float(tail.get("distance")) < 404.0 * SPACING - 10.0
+			high = high or bool(suv.get("high_beams"))
+			least = minf(least, suv.global_position.distance_to(_van.global_position) - 2.85 - 3.01)
+		if passed or open:
+			for chaser in _chasers():
+				found = found or (chaser != lead and bool(chaser.call("knows")))
+		_cargo.set("chase_health", 100.0)
 		await physics_frame
 		time += 1.0 / 60.0
 	_rail_side = LANE
-	if lit or side > -3.0:
+	if not open:
 		return [fired[0] and not passed and least >= 1.0, _objective() == "GO DARK"]
-	return [passed and high, _objective() == "PULL OVER AT THE BUS STOP"]
+	return [found, _objective() == "GO DARK"]
 
 
 func _x6() -> void:

@@ -1,0 +1,11 @@
+test_hud_polish exit 0
+test_ai_debug exit 0
+test_menus exit 0
+test_ai_stealth exit 0
+test_escape exit 0
+test_hangar exit 0
+test_takedown exit 0
+test_wharf_fight exit 0
+test_office_escape exit 0
+test_crouch_strength exit 0
+done

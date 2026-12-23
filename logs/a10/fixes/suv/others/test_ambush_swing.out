@@ -1,0 +1,6 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: S1: both SUVs' swings keep clear of the containers (hits: [])
+AMBUSH SWING RESULT: 1/1 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+REAL SAVE FOLDER CHANGED: /Users/narasimhareddyvalam/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back

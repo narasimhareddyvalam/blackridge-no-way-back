@@ -1,0 +1,5 @@
+# Derived from logs/a10/night/export/pack_listing.txt (unzip -l of builds/pack/blackridge_pack.zip, exported at 318b6eb7)
+# the whole listing: 271146 bytes, SHA-256 065207e706f13e173496b983dc067398ec5a9def82c0bc1696fc1eb3c4bed025; not copied, the disk being tight
+listing's last line: 1097528592                     2488 files
+file rows read: 2488
+entries matching tests/, experiments/, previews/, visual_benchmark, .md, .py, .blend or export_credentials: 0

@@ -14,8 +14,11 @@ const QUAY_EDGE_X := 1000.0
 ## Less the 72 trees whose boughs reached over the road (#469), left out after their draws; every
 ## other tree in place (`test_roadside_trees.gd` T8: the other colliders compared one by one). Less
 ## the 2 trees on the bus shelter's new place past the crossing (C79), left out the same way.
-const TREES := 55142
-const TREE_SUM := Vector3(50784492.0, 0.0, -1458884.0)
+## Less the 79 trees and saplings on the forest track (C103, 2026-12-20, GO DARK moved into the
+## forest at the author's word), left out the same way through `cleared_after`; every other tree
+## stays where it was (`test_forest_hideout.gd` H2, tree by tree).
+const TREES := 55063
+const TREE_SUM := Vector3(50663928.0, 0.0, -1395368.0)
 const LAMP_EVERY := 45.0
 ## The roadworks' lane closure on the coastal road (rework Plan C part 4, spec §6.4 step 6: "Block
 ## the road (the narrow stretch)"): its barriers stand on the road by design, so H2 leaves z -46 to

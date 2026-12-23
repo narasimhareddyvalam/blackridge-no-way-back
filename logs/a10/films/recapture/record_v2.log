@@ -1,0 +1,25 @@
+== night_freight_t1: 21:42:05
+   exit 0 at 22:01:13; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=198.266667|nb_frames=5948
+stream|codec_type=audio|duration=198.266000|nb_frames=9295
+== night_freight_t2: 22:05:22
+   exit 0 at 22:15:12; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=98.400000|nb_frames=2952
+stream|codec_type=audio|duration=98.400000|nb_frames=4614
+== night_freight_t3: 22:17:38
+   exit 0 at 22:30:15; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=127.833333|nb_frames=3835
+stream|codec_type=audio|duration=127.833000|nb_frames=5994
+== wrong_cargo_t6b: 22:33:08
+   exit 0 at 22:48:47; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=172.433333|nb_frames=5173
+stream|codec_type=audio|duration=172.433000|nb_frames=8084
+== wrong_cargo_t7: 22:52:13
+   exit 0 at 23:50:03; RESULT ok
+stream|codec_type=video|width=3420|height=2148|duration=627.300000|nb_frames=18819
+stream|codec_type=audio|duration=627.300000|nb_frames=29406
+== last_run_t8a: 00:02:28
+   exit 1 at 00:14:51; RESULT FAILED: no pay prompt at the store's counter
+stream|codec_type=video|width=3420|height=2148|duration=148.366667|nb_frames=4451
+stream|codec_type=audio|duration=148.366000|nb_frames=6956
+DONE 00:17:38

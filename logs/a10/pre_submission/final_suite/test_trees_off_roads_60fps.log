@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: T1: no standing tree on a road the van drives (15974 trees, 1514 road segments): none on the asphalt
+PASS: T2: no stump, fallen trunk or pile of branches on those roads (2536 pieces): none on the asphalt
+TREES OFF ROADS RESULT: 2/2 passed; 0 failed
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

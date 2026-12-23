@@ -1,0 +1,83 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+WARNING: 'res://features/characters/cashier/cashier.glb': In external resource #0, invalid UID: 'uid://11pct7x4xg5c' - using text path instead: 'res://features/characters/cashier/cashier_f002_body_color.webp'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_poster_end.gd:41)
+WARNING: 'res://features/characters/cashier/cashier.glb': In external resource #1, invalid UID: 'uid://dtgxqcmp7rb8q' - using text path instead: 'res://features/characters/cashier/cashier_f002_body_normal.webp'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_poster_end.gd:41)
+WARNING: 'res://features/characters/cashier/cashier.glb': In external resource #2, invalid UID: 'uid://0bpk7xrq2wh6' - using text path instead: 'res://features/characters/cashier/cashier_f002_head_color.webp'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_poster_end.gd:41)
+WARNING: 'res://features/characters/cashier/cashier.glb': In external resource #3, invalid UID: 'uid://cirylin1ro8m6' - using text path instead: 'res://features/characters/cashier/cashier_f002_head_normal.webp'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_poster_end.gd:41)
+WARNING: 'res://features/characters/cashier/cashier.glb': In external resource #4, invalid UID: 'uid://cp51leitntdao' - using text path instead: 'res://features/characters/cashier/cashier_f002_opacity_color.webp'.
+     at: open (core/io/resource_format_binary.cpp:1025)
+     GDScript backtrace (most recent call first):
+         [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Resource file not found: res://features/characters/cashier/cashier_f002_body_color.webp (expected type: Texture2D)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Resource file not found: res://features/characters/cashier/cashier_f002_body_normal.webp (expected type: Texture2D)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Resource file not found: res://features/characters/cashier/cashier_f002_head_color.webp (expected type: Texture2D)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Resource file not found: res://features/characters/cashier/cashier_f002_head_normal.webp (expected type: Texture2D)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Resource file not found: res://features/characters/cashier/cashier_f002_opacity_color.webp (expected type: Texture2D)
+   at: _load (core/io/resource_loader.cpp:325)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Can't load dependency: 'res://features/characters/cashier/cashier_f002_body_color.webp'.
+   at: parse_variant (core/io/resource_format_binary.cpp:444)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Failed loading resource: res://.godot/imported/cashier.glb-b62d388c3ef8afcd6068466247cd6123.scn.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Failed loading resource: res://features/characters/cashier/cashier.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+SCRIPT ERROR: Parse Error: Could not preload resource file "res://features/characters/cashier/cashier.glb".
+          at: GDScript::reload (res://features/environments/industrial_loop/town_station.gd:43)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_poster_end.gd:41)
+SCRIPT ERROR: Compile Error: Failed to compile depended scripts.
+          at: GDScript::reload (res://features/environments/industrial_loop/industrial_loop.gd:0)
+          GDScript backtrace (most recent call first):
+              [0] _run (res://tests/test_poster_end.gd:41)
+ERROR: Failed to load script "res://features/environments/industrial_loop/industrial_loop.gd" with error "Compilation failed".
+   at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+   GDScript backtrace (most recent call first):
+       [0] _run (res://tests/test_poster_end.gd:41)
+SCRIPT ERROR: Invalid call. Nonexistent function 'new' in base 'GDScript'.
+          at: _town (res://features/environments/industrial_loop/industrial_loop.gd:1125)
+          GDScript backtrace (most recent call first):
+              [0] _town (res://features/environments/industrial_loop/industrial_loop.gd:1125)
+              [1] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [2] _run (res://tests/test_poster_end.gd:43)
+PASS: W14: out of the compound, LOSE THEM (LOSE THEM), in the forest track GO DARK (GO DARK), and with the lights off PULL OVER AT THE BUS STOP (PULL OVER AT THE BUS STOP)
+PASS: W15: at the shelter at speed nothing happens (PULL OVER AT THE BUS STOP); stopped, LOOK AT THE POSTER, and E shows the MISSING poster with his father's number (MISSING |  | HAVE YOU SEEN HIM? |  | Last seen Thursday night | near the bus shelter on the Hill Road. |  | He takes the); shelter (52.69354, 31.63314, -83.9646), van 4.5 m from it, speed 0.00, stopped asked LOOK AT THE POSTER
+PASS: W16: reading it ends the mission (true), Last Run's start saved (last_run)
+POSTER END RESULT: 3/3 passed; 0 failed
+WARNING: 91 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 27 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

@@ -1,0 +1,50 @@
+test_adrians_suv exit 0 :: ADRIANS SUV RESULT: 8/8 passed; 0 failed
+test_ai_combat exit 0 :: AI COMBAT RESULT: 5/5 passed; 0 failed
+test_ai_determinism exit 0 :: AI DETERMINISM RESULT: 6/6 passed; 0 failed
+test_ai_meter exit 0 :: AI METER RESULT: 8/8 passed; 0 failed
+test_ai_pins exit 0 :: AI PINS RESULT: 7/7 passed; 0 failed
+test_ai_priority exit 0 :: AI PRIORITY RESULT: 2/2 passed; 0 failed
+test_ambush_swing exit 0 :: AMBUSH SWING RESULT: 1/1 passed; 0 failed
+test_decoy exit 0 :: DECOY RESULT: 6/6 passed; 0 failed
+test_ending exit 0 :: ENDING RESULT: 6/6 passed; 0 failed
+test_ending_call exit 0 :: ENDING CALL RESULT: 4/4 passed; 0 failed
+test_epilogue_drive exit 0 :: EPILOGUE DRIVE RESULT: 6/6 passed; 0 failed
+test_epilogue_home exit 0 :: EPILOGUE HOME RESULT: 4/4 passed; 0 failed
+test_eye_shots exit 0 :: EYE SHOTS RESULT: 2/2 passed; 0 failed
+test_four_missions exit 0 :: FOUR MISSIONS RESULT: 3/3 passed; 0 failed
+test_getaway exit 0 :: GETAWAY RESULT: 5/5 passed; 0 failed
+test_hangar exit 0 :: HANGAR RESULT: 9/9 passed; 0 failed
+test_lily_rescue exit 0 :: LILY RESCUE RESULT: 5/5 passed; 0 failed
+test_lily_walk exit 0 :: LILY WALK RESULT: 5/5 passed; 0 failed
+test_lively_places exit 0 :: LIVELY PLACES RESULT: 8/8 passed; 0 failed
+test_made_props exit 0 :: MADE PROPS RESULT: 8/8 passed; 0 failed
+test_memo exit 0 :: MEMO RESULT: 6/6 passed; 0 failed
+test_moments_fights exit 0 :: MOMENTS FIGHTS RESULT: 6/6 passed; 0 failed
+test_moments_last_run exit 0 :: MOMENTS LAST RUN RESULT: 4/4 passed; 0 failed
+test_moments_missions exit 0 :: MOMENTS MISSIONS RESULT: 7/7 passed; 0 failed
+test_more_sounds exit 0 :: MORE SOUNDS RESULT: 11/11 passed; 0 failed
+test_office_scene exit 0 :: OFFICE SCENE RESULT: 8/8 passed; 0 failed
+test_place_machines exit 0 :: PLACE MACHINES RESULT: 5/5 passed; 0 failed
+test_place_sounds exit 0 :: PLACE SOUNDS RESULT: 6/6 passed; 0 failed
+test_poster_end exit 0 :: POSTER END RESULT: 3/3 passed; 0 failed
+test_proof exit 0 :: PROOF RESULT: 6/6 passed; 0 failed
+test_race exit 0 :: RACE RESULT: 7/7 passed; 0 failed
+test_reload_edges exit 0 :: RELOAD EDGES RESULT: 21/21 passed; 0 failed
+test_reload_pins exit 0 :: RELOAD PINS RESULT: 3/3 passed; 0 failed
+test_rescue exit 0 :: RESCUE RESULT: 4/4 passed; 0 failed
+test_rifle_left_behind exit 0 :: RIFLE LEFT BEHIND RESULT: 2/2 passed; 0 failed
+test_road_life exit 0 :: ROAD LIFE RESULT: 9/9 passed; 0 failed
+test_roadblock exit 0 :: ROADBLOCK RESULT: 8/8 passed; 0 failed
+test_save_rules exit 0 :: SAVE RULES RESULT: 29/29 passed; 0 failed
+test_scene_lines exit 0 :: SCENE LINES RESULT: 2/2 passed; 0 failed
+test_session_reload exit 0 :: SESSION RELOAD RESULT: 3/3 passed; 0 failed
+test_standoff exit 0 :: STANDOFF RESULT: 4/4 passed; 0 failed
+test_stealth_marks exit 0 :: STEALTH MARKS RESULT: 10/10 passed; 0 failed
+test_story_fixes exit 0 :: STORY FIXES RESULT: 5/5 passed; 0 failed
+test_takedown exit 0 :: TAKEDOWN RESULT: 4/4 passed; 0 failed
+test_town_textures exit 0 :: TOWN TEXTURES RESULT: 2/2 passed; 0 failed
+test_two_days_later exit 0 :: TWO DAYS LATER RESULT: 2/2 passed; 0 failed
+test_waterfront exit 0 :: WATERFRONT RESULT: 8/8 passed; 0 failed
+test_wharf_fight exit 0 :: WHARF FIGHT RESULT: 8/8 passed; 0 failed
+test_worker_models exit 0 :: WORKER MODELS RESULT: 4/4 passed; 0 failed
+test_workers exit 0 :: WORKERS RESULT: 10/10 passed; 0 failed

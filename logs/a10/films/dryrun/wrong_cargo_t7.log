@@ -1,0 +1,161 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FILM      1  take t7 from the stage 4 save (/var/folders/lk/350whsv52zz8v6lxn231wxdh0000gn/T/tmp.NQxhtzDTlM/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back/film_a10_wrong_cargo.cfg)
+STATE      2  title van:D
+INPUT      3  the mouse pointer moved to the window's bottom-right corner (1278.0, 798.0), off the menus
+FILM      4  OBJECTIVE LOSE THEM / West on the valley road to the Hill Road, and up the switchbacks.
+INPUT    121  Enter (Continue from the checkpoint)
+STATE    146  van:D
+STATE    148  guards van:D
+FILM    265  out of the compound at (198.7, -0.1, 160.0) facing (0.0, 0.0, 1.0); LOSE THEM
+INPUT    265  W, A and D: down the driveway and right onto the valley road, west
+FILM    266  chase: Pursuer1 knows at (213.8, 0.0, 170.1), 18 m from the van; health 100
+FILM    266  chase: Pursuer2 knows at (227.7, 0.0, 169.8), 31 m from the van; health 100
+INPUT    534  W, A and D: west on the valley road to the Hill Road and up its switchbacks
+FILM    600  road: sample 1251 at (180.0, -0.2, 170.5), 8.5 m/s, van health 100, chase health 100; Pursuer1 16 m off (8.5 m/s, sees true, knows true, lost false) Pursuer2 28 m off (8.5 m/s, sees true, knows true, lost false)
+FILM    900  road: sample 1216 at (110.2, -0.2, 171.1), 17.2 m/s, van health 100, chase health 100; Pursuer1 22 m off (15.8 m/s, sees true, knows true, lost false) Pursuer2 40 m off (14.3 m/s, sees true, knows true, lost false)
+FILM   1200  road: sample 1172 at (22.4, -0.2, 168.9), 17.6 m/s, van health 100, chase health 100; Pursuer1 25 m off (17.5 m/s, sees true, knows true, lost false) Pursuer2 48 m off (17.1 m/s, sees true, knows true, lost false)
+STATE   1313  cutscene:the_spin van:D
+STATE   1432  van:D
+FILM   1434  chase: Pursuer1 out at (-2.9, -0.1, 163.8), 43 m from the van; health 100
+STATE   1434  guards van:D
+FILM   1500  road: sample 1131 at (-58.6, -0.2, 166.8), 7.4 m/s, van health 100, chase health 100; Pursuer2 35 m off (19.4 m/s, sees true, knows true, lost false)
+FILM   1800  road: sample 1115 at (-88.0, -0.2, 158.0), 6.1 m/s, van health 100, chase health 100; Pursuer2 27 m off (6.1 m/s, sees true, knows true, lost false)
+FILM   2100  road: sample 1099 at (-105.4, -0.2, 132.7), 6.4 m/s, van health 100, chase health 100; Pursuer2 27 m off (6.5 m/s, sees true, knows true, lost false)
+FILM   2400  road: sample 1084 at (-103.9, -0.2, 102.3), 5.9 m/s, van health 100, chase health 100; Pursuer2 27 m off (6.0 m/s, sees true, knows true, lost false)
+FILM   2700  road: sample 1068 at (-85.1, -0.2, 79.4), 6.9 m/s, van health 100, chase health 100; Pursuer2 27 m off (7.2 m/s, sees true, knows true, lost false)
+FILM   3000  road: sample 1038 at (-26.5, -0.2, 71.0), 15.5 m/s, van health 100, chase health 100; Pursuer2 28 m off (16.0 m/s, sees true, knows true, lost false)
+FILM   3300  road: sample 1015 at (19.9, -0.2, 66.4), 8.0 m/s, van health 100, chase health 100; Pursuer2 28 m off (8.0 m/s, sees true, knows true, lost false)
+FILM   3600  road: sample 987 at (66.9, 0.5, 40.3), 11.4 m/s, van health 100, chase health 100; Pursuer2 27 m off (11.3 m/s, sees true, knows true, lost false)
+FILM   3900  road: sample 968 at (102.1, 3.8, 25.1), 5.1 m/s, van health 100, chase health 100; Pursuer2 28 m off (5.0 m/s, sees true, knows true, lost false)
+FILM   4200  road: sample 955 at (126.8, 6.2, 18.9), 4.1 m/s, van health 100, chase health 100; Pursuer2 28 m off (4.2 m/s, sees true, knows true, lost false)
+FILM   4500  road: sample 947 at (144.1, 7.6, 18.2), 3.5 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.5 m/s, sees true, knows true, lost false)
+FILM   4800  road: sample 938 at (160.2, 8.5, 12.6), 3.7 m/s, van health 100, chase health 100; Pursuer2 27 m off (3.7 m/s, sees true, knows true, lost false)
+FILM   5100  road: sample 928 at (159.9, 9.3, -4.8), 3.7 m/s, van health 100, chase health 100; Pursuer2 24 m off (3.8 m/s, sees true, knows true, lost false)
+FILM   5400  road: sample 913 at (134.3, 11.2, -16.8), 7.8 m/s, van health 100, chase health 100; Pursuer2 28 m off (7.7 m/s, sees true, knows true, lost false)
+FILM   5700  road: sample 892 at (91.0, 15.4, -23.8), 9.8 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.7 m/s, sees true, knows true, lost false)
+FILM   6000  road: sample 869 at (46.7, 19.6, -29.5), 9.2 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.0 m/s, sees true, knows true, lost false)
+FILM   6300  road: sample 852 at (12.5, 22.8, -35.6), 3.9 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.8 m/s, sees true, knows true, lost false)
+FILM   6600  road: sample 843 at (-4.7, 24.0, -39.3), 3.6 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.6 m/s, sees true, knows true, lost false)
+FILM   6900  road: sample 834 at (-18.3, 24.9, -50.2), 3.8 m/s, van health 100, chase health 100; Pursuer2 26 m off (3.8 m/s, sees true, knows true, lost false)
+FILM   7200  road: sample 822 at (-8.7, 26.1, -65.5), 7.0 m/s, van health 100, chase health 100; Pursuer2 20 m off (6.1 m/s, sees true, knows true, lost false)
+FILM   7500  road: sample 801 at (30.9, 29.7, -74.2), 8.1 m/s, van health 100, chase health 100; Pursuer2 28 m off (8.3 m/s, sees true, knows true, lost false)
+FILM   7800  road: sample 781 at (71.0, 33.5, -79.3), 7.2 m/s, van health 100, chase health 100; Pursuer2 28 m off (7.0 m/s, sees true, knows true, lost false)
+FILM   8100  road: sample 763 at (106.2, 36.9, -86.5), 5.4 m/s, van health 100, chase health 100; Pursuer2 28 m off (5.3 m/s, sees true, knows true, lost false)
+FILM   8400  road: sample 751 at (131.0, 39.2, -90.2), 3.6 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.5 m/s, sees true, knows true, lost false)
+FILM   8700  road: sample 742 at (148.3, 40.4, -89.7), 3.6 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.5 m/s, sees true, knows true, lost false)
+FILM   9000  road: sample 732 at (162.0, 41.1, -100.1), 3.8 m/s, van health 100, chase health 100; Pursuer2 25 m off (4.1 m/s, sees true, knows true, lost false)
+FILM   9300  road: sample 722 at (156.2, 42.0, -116.8), 4.5 m/s, van health 100, chase health 100; Pursuer2 25 m off (4.6 m/s, sees true, knows true, lost false)
+FILM   9600  road: sample 702 at (116.6, 45.3, -127.7), 10.2 m/s, van health 100, chase health 100; Pursuer2 28 m off (10.5 m/s, sees true, knows true, lost false)
+FILM   9900  road: sample 678 at (70.2, 49.8, -136.9), 9.1 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.0 m/s, sees true, knows true, lost false)
+FILM  10200  road: sample 663 at (40.1, 52.6, -143.7), 3.7 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.6 m/s, sees true, knows true, lost false)
+FILM  10500  road: sample 654 at (23.4, 53.7, -149.1), 3.6 m/s, van health 100, chase health 100; Pursuer2 28 m off (3.6 m/s, sees true, knows true, lost false)
+FILM  10800  road: sample 644 at (11.8, 54.5, -162.2), 3.7 m/s, van health 100, chase health 100; Pursuer2 25 m off (4.3 m/s, sees true, knows true, lost false)
+FILM  11100  road: sample 631 at (28.4, 56.0, -177.4), 8.1 m/s, van health 100, chase health 100; Pursuer2 24 m off (6.6 m/s, sees true, knows true, lost false)
+FILM  11400  road: sample 607 at (73.1, 60.3, -190.4), 9.4 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.3 m/s, sees true, knows true, lost false)
+FILM  11700  road: sample 587 at (113.5, 63.1, -200.1), 9.3 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.3 m/s, sees true, knows true, lost false)
+FILM  12000  road: sample 567 at (152.7, 64.2, -205.5), 6.0 m/s, van health 100, chase health 100; Pursuer2 28 m off (6.0 m/s, sees true, knows true, lost false)
+FILM  12300  road: sample 550 at (185.9, 64.0, -202.3), 9.1 m/s, van health 100, chase health 100; Pursuer2 27 m off (9.1 m/s, sees true, knows true, lost false)
+FILM  12600  road: sample 525 at (232.7, 62.1, -188.0), 8.2 m/s, van health 100, chase health 100; Pursuer2 28 m off (8.1 m/s, sees true, knows true, lost false)
+FILM  12900  road: sample 503 at (273.9, 58.8, -172.3), 10.8 m/s, van health 100, chase health 100; Pursuer2 28 m off (10.9 m/s, sees true, knows true, lost false)
+FILM  13200  road: sample 479 at (317.5, 54.8, -151.5), 9.6 m/s, van health 100, chase health 100; Pursuer2 28 m off (9.6 m/s, sees true, knows true, lost false)
+FILM  13500  road: sample 458 at (357.6, 51.3, -139.3), 8.9 m/s, van health 100, chase health 100; Pursuer2 28 m off (8.8 m/s, sees true, knows true, lost false)
+FILM  13706  OBJECTIVE GO DARK / Pull off onto the viewpoint's lay-by and switch your lights off (L).
+FILM  13761  near the viewpoint at (400.7, 47.7, -135.0) (sample 436), health 100; GO DARK
+INPUT  13761  W, A and D: over to the road's left side, out of the SUV's lane, before the lay-by
+INPUT  14017  W, A and D: onto the viewpoint's lay-by at about 5 m/s; L while rolling; S hard to stop
+FILM  14267  lights off 13.0 m short of the stop, 5.6 m/s; Pursuer2 29 m off (5.5 m/s, sees true, knows true, lost false)
+INPUT  14267  L (the headlights: low -> next), still rolling
+INPUT  14268  L (the headlights: high -> next), still rolling
+INPUT  14373  S held hard: stopped on the lay-by
+INPUT  14373  S held to a stop (from 5.3 m/s)
+FILM  14409  stopped 2.4 s after the lights went off, 1.8 m from the spot; Pursuer2 28 m off (0.0 m/s, sees false, knows true, lost false)
+FILM  14439  on the lay-by: true at (460.3, 43.6, -118.8) (sample 406); GO DARK; Pursuer2 28 m off (-0.3 m/s, sees false, knows true, lost false)
+FILM  14439  dark on the lay-by (on it: true); GO DARK
+FILM  14511  chase: Pursuer2 searching at (433.9, 44.9, -129.5), 29 m from the van; health 100
+STATE  14572  cutscene:the_dark van:D
+STATE  14722  van:D
+STATE  14724  guards van:D
+FILM  14931  chase: Pursuer2 lost at (449.9, 43.0, -101.9), 20 m from the van; health 100
+STATE  14932  van:D
+FILM  14933  OBJECTIVE PULL OVER AT THE BUS STOP / 
+FILM  14933  the chase lost him: true; PULL OVER AT THE BUS STOP
+INPUT  15113  W held (the lever in D), D held full: turning round on the lay-by
+INPUT  15594  S held to a stop (from 1.4 m/s)
+FILM  15603  turning round: move 1 ends at (458.9, 43.4, -109.4) facing (-0.84, 0.0, 0.54)
+INPUT  15603  S held to a stop (from 0.1 m/s)
+INPUT  15603  Q (the lever: D -> next notch)
+STATE  15604  van:N
+INPUT  15613  Q (the lever: N -> next notch)
+STATE  15614  van:R
+FILM  15625  the lever in R
+INPUT  15645  W held (the lever in R), A held full: turning round on the lay-by
+INPUT  15764  S held to a stop (from 1.4 m/s)
+FILM  15773  turning round: move 2 ends at (460.7, 43.4, -110.2) facing (-0.97, 0.0, 0.25)
+INPUT  15773  Q (the lever: R -> next notch)
+STATE  15774  van:N
+INPUT  15783  Q (the lever: N -> next notch)
+STATE  15784  van:D
+FILM  15795  the lever in D
+INPUT  15815  W held (the lever in D), D held full: turning round on the lay-by
+INPUT  16041  S held to a stop (from 1.4 m/s)
+FILM  16050  turning round: move 3 ends at (456.3, 43.4, -110.6) facing (-0.89, 0.0, -0.45)
+INPUT  16050  Q (the lever: D -> next notch)
+STATE  16052  van:N
+INPUT  16061  Q (the lever: N -> next notch)
+STATE  16062  van:R
+FILM  16073  the lever in R
+INPUT  16093  W held (the lever in R), A held full: turning round on the lay-by
+INPUT  16355  S held to a stop (from 1.4 m/s)
+FILM  16364  turning round: move 4 ends at (459.7, 43.3, -106.1) facing (-0.19, 0.0, -0.98)
+INPUT  16364  S held to a stop (from 0.1 m/s)
+INPUT  16364  Q (the lever: R -> next notch)
+STATE  16366  van:N
+INPUT  16375  Q (the lever: N -> next notch)
+STATE  16376  van:D
+FILM  16387  the lever in D
+INPUT  16407  W held (the lever in D), D held full: turning round on the lay-by
+INPUT  16546  S held to a stop (from 1.4 m/s)
+FILM  16555  turning round: move 5 ends at (459.7, 43.4, -108.4) facing (0.18, 0.0, -0.98)
+FILM  16555  turned round at (459.7, 43.4, -108.4) facing (0.18, 0.0, -0.98) (5 moves)
+INPUT  16555  L (the headlights back on, low)
+INPUT  16556  W, A and D: back over the pass and down to the crossing
+FILM  16800  road: sample 407 at (456.2, 43.7, -119.3), 3.8 m/s, van health 100, chase health 100;
+FILM  17100  road: sample 419 at (435.2, 44.9, -131.2), 7.0 m/s, van health 100, chase health 100;
+FILM  17400  road: sample 439 at (394.9, 48.1, -137.3), 9.2 m/s, van health 100, chase health 100;
+FILM  17700  road: sample 457 at (360.3, 51.0, -140.2), 6.5 m/s, van health 100, chase health 100;
+FILM  18000  road: sample 475 at (325.1, 54.1, -150.4), 7.7 m/s, van health 100, chase health 100;
+FILM  18300  road: sample 496 at (287.6, 57.6, -167.4), 8.5 m/s, van health 100, chase health 100;
+FILM  18600  road: sample 513 at (256.0, 60.4, -182.6), 7.8 m/s, van health 100, chase health 100;
+FILM  18900  road: sample 536 at (213.2, 63.1, -195.6), 9.0 m/s, van health 100, chase health 100;
+FILM  19200  road: sample 553 at (181.0, 64.1, -205.1), 5.7 m/s, van health 100, chase health 100;
+FILM  19500  road: sample 571 at (143.8, 64.1, -206.0), 10.0 m/s, van health 100, chase health 100;
+FILM  19800  road: sample 595 at (97.3, 62.3, -198.6), 10.4 m/s, van health 100, chase health 100;
+FILM  20100  road: sample 621 at (47.2, 57.8, -185.1), 6.1 m/s, van health 100, chase health 100;
+FILM  20400  road: sample 634 at (22.3, 55.6, -176.3), 5.3 m/s, van health 100, chase health 100;
+FILM  20700  road: sample 648 at (13.7, 54.2, -156.0), 5.1 m/s, van health 100, chase health 100;
+FILM  21000  road: sample 667 at (47.3, 52.0, -140.5), 10.3 m/s, van health 100, chase health 100;
+FILM  21300  road: sample 694 at (101.4, 46.8, -128.5), 11.8 m/s, van health 100, chase health 100;
+FILM  21600  road: sample 713 at (137.6, 43.3, -122.1), 5.2 m/s, van health 100, chase health 100;
+FILM  21900  road: sample 726 at (160.5, 41.6, -111.3), 5.2 m/s, van health 100, chase health 100;
+FILM  22200  road: sample 741 at (150.6, 40.5, -91.4), 7.4 m/s, van health 100, chase health 100;
+FILM  22500  road: sample 760 at (112.7, 37.6, -89.4), 10.2 m/s, van health 100, chase health 100;
+INPUT  22703  W, A and D, S to stop: to the bus stop at the crossing
+FILM  23016  OBJECTIVE LOOK AT THE POSTER / Press E.
+INPUT  23019  Space held (the handbrake: stopped on the hill)
+FILM  23079  at the shelter: (54.9, 32.0, -79.6), 4.9 m from it; LOOK AT THE POSTER
+INPUT  23079  E (look at the poster)
+FILM  23080  OBJECTIVE  / 
+STATE  23080  ending document van:D
+FILM  23082  the poster shown
+STATE  23442  ending van:D
+STATE  23922  title van:D
+FILM  23923  OBJECTIVE FILL UP / The pump beside the van: get out and press E.
+FILM  23923  the title screen: true
+FILM  24163  game time 402.7 s (24163 physics frames)
+RESULT ok
+WARNING: 35 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 12 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

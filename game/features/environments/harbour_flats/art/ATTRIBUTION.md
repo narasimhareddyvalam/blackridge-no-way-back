@@ -14,8 +14,9 @@ on 2026-11-21, at the author's word to finish Mission 3 (#359); the raw files ar
   ("THE HARBOUR").
 - `suburban/suburban.glb`: "Chevrolet Suburban 2015-Unmarked" by David_Holiday,
   https://sketchfab.com/3d-models/b01950cf99aa48c1ba2ebd0addc8a9d4, licensed CC BY 4.0. Changed:
-  repainted black, scaled to a Suburban's 5.7 m; the convoy's and the ambush's SUVs
-  (`scripted_suv.gd`). Credited there. Blackridge is not affiliated with Chevrolet.
+  repainted black, scaled to a Suburban's 5.7 m; since 2026-12-20 a neighbour's SUV at the
+  family home (`home_dressing.gd`), Adrian's SUVs being the Escalade (`vehicles/scripted_suv/art/`).
+  Credited on the game's Credits page. Blackridge is not affiliated with Chevrolet.
 - `pc12/pc12.glb`: "Pilatus PC 12/47" by helijah,
   https://sketchfab.com/3d-models/d8ab7be8b9794910930e7919d0bf3f5a, licensed CC BY 4.0. Changed:
   repainted white as a private charter's, scaled to the real 16.28 m span, textures halved to

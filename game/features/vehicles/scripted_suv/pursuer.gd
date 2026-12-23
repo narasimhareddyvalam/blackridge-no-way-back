@@ -33,9 +33,11 @@ const LOOK_AHEAD := 24.0
 ## Its lane off the road's middle (right of its way), and how fast it changes lanes.
 const LANE := 1.4
 const LANE_RATE := 3.0
-## The bodies (m): its half length and width (a 2015 Suburban's); the van's box ahead of and behind
-## its middle, and its half width; nearer than PASSING side to side they can't pass (it's in its
-## lane); the gap it keeps bumper to bumper; how hard it closes on its place.
+## The bodies (m): its half length and width (a 2015 Suburban's, kept since the Escalade took its
+## place, 2026-12-20: its 5.382 m body sits 0.16 m inside each end, and the missions' tests read
+## 2.85); the van's box ahead of and behind its middle, and its half width; nearer than PASSING
+## side to side they can't pass (it's in its lane); the gap it keeps bumper to bumper; how hard it
+## closes on its place.
 const HALF_LENGTH := 2.85
 const HALF_WIDTH := 1.02
 const VAN_FRONT := 2.52
@@ -49,6 +51,10 @@ const CLOSE_RATE := 0.8
 const SIGHT_LIT := 80.0
 const SIGHT_GLOW := 30.0
 const SIGHT_DARK := 25.0
+## A dark van stopped off the road is seen within its beams' reach when inside this half angle
+## (degrees) of the SUV's heading, its low beams' spread (Claude Code's choice, 2026-12-20: the
+## forest track); deep among the trees it stays hidden (they block the line).
+const BEAM_HALF_ANGLE := 25.0
 const SIGHT_STOPPED := 4.0
 const BEAM_REACH := 30.0
 const MOVING := 1.0
@@ -201,6 +207,10 @@ func sees() -> bool:
 		return true
 	var ahead := (_van_at - distance) * _dir
 	var in_beams := ahead > 0.0 and ahead < BEAM_REACH + HALF_LENGTH and _in_its_lane()
+	if not lit and far <= BEAM_REACH:
+		var heading := -suv.global_transform.basis.z
+		var spread := heading.dot((aim - eye).normalized())
+		in_beams = in_beams or spread >= cos(deg_to_rad(BEAM_HALF_ANGLE))
 	var reach := SIGHT_LIT
 	if not lit:
 		reach = SIGHT_DARK if _van_speed > MOVING else SIGHT_STOPPED

@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: D1: Mission 3 starts at the gas station's pumps (2.6 m from the pump), FILL UP (FILL UP)
+PASS: D2: E at the pump fills up, PAY INSIDE (PAY INSIDE)
+PASS: D3: paying, the dispatcher's number sends the threat ("Talk to the police and this goes with you. One last pickup: berth 2, 01:40. Do it and it disappears.") and the video (VIDEO  ·  0:14 |  | A bus shelter's camera, Thursday, 23:52. Rain. |  | A van co)
+PASS: D4: CALL THE NUMBER ON THE POSTER (CALL THE NUMBER ON THE POSTER), and at the payphone the father answers ("FATHER: ...Is that you?")
+PASS: D5: a pause during the call holds it ("FATHER: ...Is that you?")
+PASS: D6: then Maya calls (true) and DRIVE TO THE WATERFRONT (DRIVE TO THE WATERFRONT); a reload starts again at FILL UP (FILL UP)
+GAS STATION RESULT: 6/6 passed; 0 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.
+REAL SAVE FOLDER CHANGED: /Users/narasimhareddyvalam/Library/Application Support/Godot/app_userdata/Blackridge- No Way Back

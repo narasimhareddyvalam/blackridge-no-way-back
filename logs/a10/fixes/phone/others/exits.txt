@@ -1,0 +1,13 @@
+test_hud_polish.gd exit 1
+test_menus.gd exit 1
+test_four_missions.gd exit 1
+test_hit_replay.gd exit 1
+test_memo.gd exit 1
+test_place_machines.gd exit 1
+test_gas_station.gd exit 1
+test_poster_end.gd exit 1
+test_ai_combat.gd exit 0
+test_ai_determinism.gd exit 0
+test_ai_meter.gd exit 0
+test_ai_priority.gd exit 0
+test_ambush_swing.gd exit 0

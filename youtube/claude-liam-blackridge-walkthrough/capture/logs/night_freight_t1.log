@@ -1,0 +1,156 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+FILM      3  take t1 from no save (a new game)
+FILM      4  OBJECTIVE: DRIVE TO THE SWITCHBACKS
+FILM      4  STAGE: 0
+FILM    121  the title: Continue offered false; the focus on NewGame
+INPUT    121  Down
+FILM    167  the focus on TitleSettings
+INPUT    167  Down
+FILM    213  the focus on Credits
+INPUT    213  Up
+FILM    259  the focus on TitleSettings
+INPUT    259  Enter (SETTINGS)
+FILM    333  the menu: settings; the focus on Master, the Master volume at 71
+INPUT    333  Left (the Master volume)
+FILM    369  the Master volume at 66
+INPUT    369  Left (the Master volume)
+FILM    405  the Master volume at 61
+INPUT    405  Right (the Master volume)
+FILM    441  the Master volume at 66
+INPUT    441  Right (the Master volume)
+FILM    477  the Master volume at 71
+INPUT    477  Up (the AUDIO tab)
+INPUT    523  Right (the CONTROLS tab: the keys and their names)
+FILM    545  the focus on ControlsTab; the controls shown true
+INPUT    757  Esc (back to the title)
+FILM    821  the menu: title; the focus on TitleSettings
+INPUT    821  Up (NEW GAME)
+FILM    873  the focus on NewGame
+INPUT    873  Enter (NEW GAME)
+FILM    898  OBJECTIVE: SIGN THE RUN SHEET | Take the run sheet from the clipboard by the office door.
+FILM    898  SHOT: studio (4.0 s)
+FILM    898  CARD: NRVALAM WORKS
+FILM    898  CARD: PRESENTS
+FILM    898  CARD: BLACKRIDGE
+FILM    898  CARD: 23:41
+FILM    898  CARD: NIGHT FREIGHT
+FILM    898  CARD: MISSION ONE
+FILM    898  the opening plays (nothing pressed while it plays)
+STATE    898  cutscene:studio
+FILM    912  PROMPT: E  Sign the run sheet
+FILM   1140  SHOT: lamp_in_the_water (7.0 s)
+STATE   1140  cutscene:lamp_in_the_water
+FILM   1562  SHOT: hill_road (7.0 s)
+STATE   1562  cutscene:hill_road
+FILM   1984  SHOT: crossing (6.0 s)
+STATE   1984  cutscene:crossing
+FILM   2346  SHOT: empty_shelter (6.0 s)
+STATE   2346  cutscene:empty_shelter
+FILM   2708  SHOT: ethan (6.0 s)
+STATE   2708  cutscene:ethan
+FILM   3070  SHOT: van_waits (5.0 s)
+STATE   3070  cutscene:van_waits
+FILM   3372  SHOT: title (8.0 s)
+STATE   3372  cutscene:title
+FILM   3854  (cutscene over)
+FILM   3854  the opening over; shots ["studio", "lamp_in_the_water", "hill_road", "crossing", "empty_shelter", "ethan", "van_waits", "title"]
+STATE   3854  foot
+FILM   3943  Ethan at the office door, 0.00 m from the clipboard; the prompt: E  Sign the run sheet
+INPUT   3943  E (sign the run sheet)
+FILM   3944  DOCUMENT: BLACKRIDGE FREIGHT DEPOT / RUN SHEET - NIGHT /  / Driver ......... E. COLE / Van ............ BR 048 / Pick-up ........ Lumber yard, Hill Road / Load ........... 2 pallets, sawn timber / Deliver to ..... Freight depot, bay 2 / Route .......... Over the pass /                  (valley road closed) /  / Signed .........
+STATE   3944  document
+FILM   4016  OBJECTIVE: GET IN THE VAN | Walk to the driver's door, on the left, and press E.
+FILM   4016  DOCUMENT: BLACKRIDGE FREIGHT DEPOT / RUN SHEET - NIGHT /  / Driver ......... E. COLE / Van ............ BR 048 / Pick-up ........ Lumber yard, Hill Road / Load ........... 2 pallets, sawn timber / Deliver to ..... Freight depot, bay 2 / Route .......... Over the pass /                  (valley road closed) /  / Signed ......... E. Cole
+INPUT   4197  E (put the signed run sheet away)
+STATE   4198  foot
+INPUT   4261  W held, the view turned toward the van's driver's door: across the yard to the van
+FILM   4748  PROMPT: E  Get in the van
+FILM   4794  by the van, 3.7 m from it; the prompt: E  Get in the van
+INPUT   4794  E (get in the van)
+STATE   4879  clip:EnterVan
+FILM   5020  OBJECTIVE: DRIVE TO THE SWITCHBACKS
+STATE   5020  van:D
+FILM   5058  in the van, the engine on: DRIVE TO THE SWITCHBACKS
+INPUT   5177  W, A and D held as analog actions: out of the yard onto the hill road behind the van, keeping right, about 45 km/h, slower in the bends
+FILM   5462  HELP: Press B to switch between the view behind the van and the driver's seat.
+FILM   5713  DEER: the doe stepping
+INPUT   5713  S pressed: a doe walks out into the lights (39 m ahead)
+FILM   5805  DEER: the doe frozen
+FILM   5877  DEER: the doe bounding
+FILM   6022  HELP: Press ESC at any time to pause and see the controls.
+FILM   6036  DEER: the doe gone
+INPUT   6137  B (a tap: the driver's seat, the cockpit view)
+FILM   6139  the view: first
+INPUT   6227  V (the wipers)
+FILM   6267  the wipers at setting 2 (0 off, 1 slow, 2 fast)
+INPUT   6387  L (the headlights)
+FILM   6445  the headlights high
+INPUT   6445  L (the headlights)
+FILM   6503  the headlights off
+INPUT   6653  L (the headlights)
+FILM   6675  the headlights low
+FILM   7044  PROMPT: T  Answer the call
+INPUT   7225  T (answer Maya's call)
+FILM   7225  the call connected
+FILM   7226  SUBTITLE: MAYA: Hey. Still working?
+FILM   7376  SUBTITLE: ETHAN: Last run of the night. Almost done.
+FILM   7584  SUBTITLE: MAYA: You always say that.
+FILM   7738  SUBTITLE: ETHAN: You eating okay?
+FILM   7878  SUBTITLE: MAYA: Ethan.
+FILM   7982  SUBTITLE: ETHAN: That's not an answer.
+FILM   8140  SUBTITLE: MAYA: I'm fine. Work's just busy.
+FILM   8320  SUBTITLE: ETHAN: Come by Sunday. I'll cook.
+FILM   8496  SUBTITLE: MAYA: Maybe. I'll let you know.
+FILM   8668  SUBTITLE: ETHAN: Lock your door tonight.
+FILM   8832  SUBTITLE: MAYA: I'm twenty-five.
+FILM   8972  SUBTITLE: ETHAN: Lock it anyway, little sister.
+INPUT   9002  S held fully: a hard stop on the straight (road sample 186) from 38 km/h
+FILM   9113  stopped from 38 km/h; the roof's water spilled onto the glass: true
+FILM   9162  SUBTITLE: MAYA: Drive safe, okay?
+INPUT   9185  W, A and D held: on up the hill road, keeping right
+FILM   9305  the call ended
+INPUT   9426  Esc (pause)
+FILM   9499  paused true; the menu: pause; the focus on Resume
+INPUT   9499  Down
+INPUT   9539  Down
+FILM   9579  the focus on PauseSettings
+INPUT   9579  Enter (SETTINGS)
+INPUT   9643  Up (the AUDIO tab)
+INPUT   9683  Right (the CONTROLS tab: the keys and their names)
+FILM   9705  the menu: settings; the focus on ControlsTab; the controls shown true
+INPUT   9917  Esc (back to the pause menu)
+FILM   9981  the menu: pause; the focus on PauseSettings
+INPUT   9981  Up
+INPUT  10015  Up
+FILM  10049  the focus on Resume
+INPUT  10049  Enter (RESUME)
+FILM  10053  resumed: paused false
+FILM  10101  the wipers' flick threw its spray 61 times while in the driver's seat
+INPUT  10101  B (a tap: back to the view behind the van)
+FILM  10105  the view: third
+INPUT  10105  W, A and D held: on up to the switchbacks
+FILM  11214  OBJECTIVE: STOP AT THE VIEWPOINT
+FILM  11214  NOTICE: Checkpoint saved
+FILM  11214  STAGE: 1
+FILM  11539  past the switchbacks' checkpoint: STOP AT THE VIEWPOINT
+FILM  11895  take t1 over: 11892 physics frames, 198.2 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 82 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 22 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/narasimhareddyvalam/Desktop/blackridge-capture/cap_v4/night_freight_t1.ogv
+5948 frames at 30 FPS (movie length: 00:03:18:08), recorded in 00:19:07 (17% of real-time speed).
+CPU render time: 8.11 seconds (average: 1.36 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 291.98 seconds (average: 49.09 ms/frame)
+--------------------------------------------------------------------------------

@@ -41,6 +41,7 @@ const Scenes = preload("story_scenes.gd")
 const Convoy = preload("convoy.gd")
 const FreightTrain = preload("res://features/vehicles/freight_train/freight_train.gd")
 const Roadblock = preload("roadblock.gd")
+const WaterfrontReason = preload("waterfront_reason.gd")
 const Encounter = preload("hangar_encounter.gd")
 const Lily = preload("res://features/characters/lily/lily.gd")
 const OfficeScene = preload("office_scene.gd")
@@ -165,15 +166,16 @@ const NEXT: Array[String] = ["The waterfront", "The viewpoint", "The airfield", 
 	"Home"]
 const START := Transform3D(Basis(Vector3.UP, PI), Vector3(-28.0, 0.1, 93.0))
 ## Dead Freight's opening at the 24-hour gas station (C74; `town_station.gd`): the van in the lane
-## between the islands, facing east; the pump by its driver's door; the store's door, where he
-## pays; the payphone on the sidewalk. Words are drafts for the author (C03); neither the son nor
-## the father is named.
+## between the islands, facing east; the pump by its driver's door; the store's counter, inside,
+## where he pays the cashier (the author, 2026-12-20: "where ethan can walk into and pay"); the
+## payphone on the sidewalk. Words are drafts for the author (C03); neither the son nor the father
+## is named.
 const STATION_START := Transform3D(Basis(Vector3.UP, -PI / 2.0), Vector3(15.0, 0.1, 181.0))
 ## Where Last Run opens, TWO DAYS LATER (spec §6.4: the gas station's lot before dawn, Ethan has
 ## been sleeping in the van): nose-in at the east end of the parking before the closed shops.
 const TRUCK_LOT := Transform3D(Basis(Vector3.UP, PI), Vector3(50.9, 0.1, 184.6))
 const PUMP_AT := Vector3(17.4, 0.1, 179.95)
-const COUNTER_AT := Vector3(4.5, 0.25, 188.3)
+const COUNTER_AT := Vector3(9.6, 0.25, 191.3)
 const PAYPHONE_AT := Vector3(-1.2, 0.25, 187.85)
 const SPOT_NEAR := 1.8
 const DISPATCHER := "NORTHLINE DISPATCH · K. MARSH"
@@ -302,6 +304,8 @@ var opening_pending := false
 ## "listening", then "drive".
 var station_step := "drive"
 var _listen_left := -1.0
+var _reason: WaterfrontReason
+var _reason_seen := false
 ## The ending's call and the gun put down (C74).
 var _call_left := -1.0
 ## The hangar office as Lily is found in it (rework Plan D part 2, `office_scene.gd`), from stage 4
@@ -349,6 +353,9 @@ func configure(van: CharacterBody3D, config: ConfigFile) -> void:
 	recovery_pose = AWAY_POSE if stage == 1 else STATION_START
 	station_step = "fill" if stage == 0 else "drive"
 	_listen_left = -1.0
+	if _reason != null:
+		_reason.clear()
+		_reason = null
 	_call_left = -1.0
 	_called = false
 	_gun_down = false
@@ -1450,6 +1457,9 @@ func do_foot_action(at: Vector3) -> String:
 			return "You fill the tank. The pump clicks off."
 		"Pay inside":
 			station_step = "call"
+			var cashier := get_tree().get_first_node_in_group(&"station_cashier")
+			if cashier != null:
+				cashier.call("serve")
 			text_received.emit(DISPATCHER, DISPATCH_TEXT)
 			paper_shown.emit(VIDEO)
 			_update_objective()
@@ -1619,21 +1629,44 @@ func _at_the_station() -> Array[String]:
 		"fill":
 			return ["FILL UP", "The pump beside the van: get out and press E."]
 		"pay":
-			return ["PAY INSIDE", "The store across the forecourt: E at its door."]
+			return ["PAY INSIDE", "Walk into the store across the forecourt: E at the counter."]
 		"call":
 			return ["CALL THE NUMBER ON THE POSTER", "The payphone on the sidewalk by the store."]
 	return ["", ""]
 
 
-## After the father's line ends, Maya calls and the drive begins (C74).
+## After the father's line ends, the cutscene of why (`waterfront_reason.gd`) plays, then Maya
+## calls and the drive begins (C74).
 func _follow_station(delta: float) -> void:
+	if station_step == "reason":
+		_reason_seen = _reason_seen or bool(cutscene_playing.call())
+		if _reason_seen and not bool(cutscene_playing.call()):
+			_start_the_drive()
+		return
 	if station_step != "listening":
 		return
 	_listen_left -= delta
 	if _listen_left <= 0.0:
-		station_step = "drive"
-		call_now.emit(MAYA_PLEASE)
+		if not play_cutscene.is_valid() or not cutscene_playing.is_valid() or waterfront == null:
+			_start_the_drive()
+			return
+		station_step = "reason"
+		_reason_seen = false
+		_reason = WaterfrontReason.new()
+		var facing := Vector3(sin(float(driver.call("facing_yaw"))), 0.0,
+			cos(float(driver.call("facing_yaw"))))
+		play_cutscene.call(_reason.shots(DISPATCHER, DISPATCH_TEXT, vehicle, driver, facing,
+			waterfront.get("gate"), waterfront.get("berth"), self))
 		_update_objective()
+
+
+func _start_the_drive() -> void:
+	if _reason != null:
+		_reason.clear()
+		_reason = null
+	station_step = "drive"
+	call_now.emit(MAYA_PLEASE)
+	_update_objective()
 
 
 

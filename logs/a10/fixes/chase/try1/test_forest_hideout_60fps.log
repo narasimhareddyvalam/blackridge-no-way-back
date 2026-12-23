@@ -1,0 +1,113 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Failed loading resource: res://features/environments/industrial_loop/art/store/drinks_cooler/drinks_cooler.glb.
+   at: _load (core/io/resource_loader.cpp:317)
+   GDScript backtrace (most recent call first):
+       [0] _furnish (res://features/environments/industrial_loop/town_station.gd:497)
+       [1] _store (res://features/environments/industrial_loop/town_station.gd:331)
+       [2] build (res://features/environments/industrial_loop/town_station.gd:172)
+       [3] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+       [4] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+       [5] _open (res://tests/test_forest_hideout.gd:98)
+       [6] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+SCRIPT ERROR: Cannot call method 'instantiate' on a null value.
+          at: _place (res://features/environments/industrial_loop/town_station.gd:534)
+          GDScript backtrace (most recent call first):
+              [0] _place (res://features/environments/industrial_loop/town_station.gd:534)
+              [1] _furnish (res://features/environments/industrial_loop/town_station.gd:514)
+              [2] _store (res://features/environments/industrial_loop/town_station.gd:331)
+              [3] build (res://features/environments/industrial_loop/town_station.gd:172)
+              [4] _town (res://features/environments/industrial_loop/industrial_loop.gd:1128)
+              [5] _ready (res://features/environments/industrial_loop/industrial_loop.gd:224)
+              [6] _open (res://tests/test_forest_hideout.gd:98)
+              [7] _run (res://tests/test_forest_hideout.gd:73)
+PASS: H1: the forest track is 3.0 m wide and 30.0 m long, the van's box clear all along it (clear); trees within 2.5 m of its edges with at most 4.0 and 4.5 m between them along each side (8, 9 trees); 0 lamps within 40 m; from the road, at least 2 trees across every line to the hideout
+PASS: H2: built again without the track, the forest's 9473 trees off the track stand where the world's do and its 19 on the track are left out (none moved); saplings 6482 -> 6480
+PASS: H3: the marker at the track's mouth from the gate (0.0 m) and near it (0.0 m); the route ends 0.0 and 0.0 m from it; near it GO DARK: "Into the forest track off the road ahead, deep among the trees; then your lights off (L)."
+PASS: H4: dark deep in the track the SUV passed (true) and lost him (true) without finding him (false) or firing (false); lit there it found him (true), GO DARK staying (true); dark on the open lay-by it found him (true), GO DARK staying (true)
+FAIL: H5: the chase's shots: passing the hideout the_dark missing; the_pass missing; the SUVs appearing the_hunt 3.0 s, an SUV framed 180 of 180 frames, 0 inside or under; closing in the_closing missing
+FOREST HIDEOUT RESULT: 4/5 passed; 1 failed
+WARNING: 2 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: Pages in use exist at exit in PagedAllocator: N12VariantPools12BucketMediumE
+   at: ~PagedAllocator (./core/templates/paged_allocator.h:170)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

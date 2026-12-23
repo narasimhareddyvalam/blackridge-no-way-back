@@ -1,0 +1,4 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: T1: went 52.2 m in 4 s (52 ± 1), cars at most 0.000 m off the rails, drawn only within 30 m of the portal (true: 2 shown, 11 not)
+PASS: T3: the van driven north into a passing car's side: its middle never past the line's (furthest z -6.03, the line's -10.0)

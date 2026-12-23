@@ -9,6 +9,8 @@ const SaveFile = preload("res://shared/save/save_file.gd")
 const SETTINGS_VERSION := 1
 const VanGuide = preload("van_guide.gd")
 const FrontMenu = preload("res://features/ui/menus/front_menu.gd")
+const PhoneVideo = preload("res://features/ui/phone_video/phone_video.gd")
+const PosterPhoto = preload("res://features/ui/poster_photo/poster_photo.gd")
 const MissionMap = preload("mission_map.gd")
 const ObjectiveMarker = preload("objective_marker.gd")
 const SeenMarks = preload("seen_marks.gd")
@@ -16,6 +18,7 @@ const HealthIcon = preload("health_icon.gd")
 const VanGauge = preload("van_gauge.gd")
 const MeterIcon = preload("meter_icon.gd")
 const MeterSegments = preload("meter_segments.gd")
+const VoicePlayer = preload("res://features/audio/voices/voice_player.gd")
 ## The HUD's lettering, Barlow Condensed SemiBold (SIL Open Font License 1.1, `fonts/OFL.txt`).
 const LETTERING = preload("fonts/barlow_condensed_semibold.ttf")
 ## The objective beside the mission map (#356): its left edge clear of the map, its foot level
@@ -71,6 +74,9 @@ var settings_path: String = ""
 var van_guide := VanGuide.new()
 var mission_map := MissionMap.new()
 var objective_marker := ObjectiveMarker.new()
+## The dispatcher's video on Ethan's phone in place of its note, and the MISSING poster's photo.
+var phone_video := PhoneVideo.new()
+var poster_photo := PosterPhoto.new()
 ## Over each guard who sees Ethan, how near he is to being caught (#358).
 var seen_marks := SeenMarks.new()
 ## Where the objective sends the player (#358), or Vector3.INF; `set_target` gives it.
@@ -133,10 +139,14 @@ var _sliders: Dictionary = {}
 var _defaults: Dictionary = {}
 var _settings: SaveFile
 var _settings_changed: bool = false
+var _voices: Node
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_voices = VoicePlayer.new()
+	_voices.name = "Voices"
+	add_child(_voices)
 	var root := Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -331,6 +341,7 @@ func show_text_message(sender: String, words: String) -> void:
 func clear_text_message() -> void:
 	_text_words.text = ""
 	_text_timer = 0.0
+	phone_video.stop()
 	_refresh_overlays()
 
 
@@ -421,8 +432,14 @@ func _build_document(root: Control) -> void:
 	_sheet.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_sheet.custom_minimum_size = Vector2(470, 0)
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_document.add_child(_sheet)
+	var page := HBoxContainer.new()
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	page.add_theme_constant_override("separation", 24)
+	_document.add_child(page)
+	page.add_child(poster_photo)
+	page.add_child(_sheet)
 	_document.visible = false
+	root.add_child(phone_video)
 
 
 func _audio_slider(bus: String) -> void:
@@ -576,6 +593,7 @@ func _refresh_overlays() -> void:
 	objective_marker.visible = shown
 	seen_marks.visible = shown
 	_text_card.visible = shown and _text_timer > 0.0
+	phone_video.shown = shown
 	_notice.visible = shown
 	mission_map.visible = shown
 	_backing.visible = shown
@@ -867,7 +885,9 @@ func ammo_text() -> String:
 	return _ammo.text if _combat.visible else ""
 
 
+## Shows a line and speaks it in its speaker's voice when it has one (C94).
 func show_subtitle(speaker: String, words: String) -> void:
+	_voices.call("say", speaker, words)
 	_speaker.text = speaker
 	_words.text = words
 	_subtitles.visible = true
@@ -901,7 +921,8 @@ func show_document(words: String) -> void:
 	_sheet.add_text(words)
 	_sheet.pop()
 	_sheet.pop()
-	_document.visible = true
+	poster_photo.show_for(words)
+	_document.visible = not phone_video.play_note(words, get_parent())
 
 
 func sign_document(signature: String) -> void:
@@ -920,8 +941,9 @@ func document_visible() -> bool:
 	return _document.visible
 
 
+## The page's words while it shows, else the words of the video playing in its place, else "".
 func document_text() -> String:
-	return _sheet.get_parsed_text() if _document.visible else ""
+	return _sheet.get_parsed_text() if _document.visible else phone_video.description()
 
 
 func set_cinematic(value: bool) -> void:

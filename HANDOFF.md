@@ -1,5 +1,189 @@
 # HANDOFF.md
 
+## For Codex: finish the final project's submission (written 2026-12-20, about 17:10 EST, by Claude Code)
+
+**Deadline: Assignment 10, 2026-12-20, 23:59 EST.** Read CLAUDE.md, AGENTS.md and CHANGE-BRIEF.md
+first. Commit messages end "(agent)" with no co-author trailer. Never commit to `main` directly:
+only through the pull request the author approves. Never touch `game/shaders/`, `teach/`,
+FRICTIONAL.md's reflections or SUBMISSION.md's statements (the author's words). Ask the author
+before any windowed Godot run, any push you weren't told to make, or deleting anything.
+
+### There are two versions
+
+**Version 1 is the one to submit first, and it is safe.** It is the backup pair: the two films
+already rendered, and the game they show.
+- The game: `game/` and `teach/` unchanged since `318b6eb7` (`git diff 318b6eb7 24e3a9f6 -- game
+  teach` is empty). Its export: `Blackridge.zip`, SHA-256
+  `ad9fc79d8fa58c6514cc8e4da083e076aeef212a36834dc2fffabd655feedf72`.
+- The films, in `~/Desktop/finalProjectVE/`:
+  - `claude-liam-blackridge-walkthrough.mp4` (22:32), SHA-256
+    `9871c1450a3e26eb37873d31215fabd22447e4d7c5e5486b827424390b272019`;
+  - `claude-liam-blackridge-gdd.mp4` (7:50), SHA-256
+    `f68962292797361f502eacd9a86d286b15164b66a55e64c353d4d5cb5f548abe`.
+- It is prepared in a separate worktree, `../blackridge-submit`, on branch `a10-submit`, made from
+  `24e3a9f6`. Uncommitted there, ready to commit:
+  - README.md's film table and SUBMISSION.md's film fields and revision line (filenames,
+    SHA-256s, "shown: 318b6eb7");
+  - both film folders' records (`youtube/claude-liam-blackridge-*`, media excluded by their
+    `.gitignore`);
+  - `tools/captures/film_a10_*.gd` and `film_labels.gd`;
+  - a note in each film's BUILD-LOG on the files edited after its render.
+
+**Version 1, the steps left:**
+1. The author uploads both films to OneDrive (`Documents/Blackridge_No_Way_Back/Assignment_10`)
+   and gives the two links. Replace `LINK_WALK` and `LINK_GDD` in the worktree's README.md and
+   SUBMISSION.md. Check each link opens in a private window.
+2. In `../blackridge-submit`:
+   - Run `python3 -I tools/tests/check_names.py | tail -1` and `check_assets.py`.
+   - Commit, for example "Films linked: README and SUBMISSION name both films, their SHA-256s and
+     OneDrive links, the game source shown (318b6eb7, unchanged at a10); the film folders' records
+     committed (agent)".
+3. Tag `a10` on that commit. Push the branch and the tag (the author asked to submit). Open the PR
+   `a10-submit` into `main` with `gh pr create`, ending its body with the attribution line in the
+   system reminder. The author approves the merge.
+4. Clean clone of `a10` in an empty folder (outside the repo):
+   - `--import` for `game/`, `teach/solution` and `teach/starter`;
+   - `git status --short` must stay empty;
+   - then `LOG_DIR=... scripts/run-all-tests.sh --workers 3` with its own `SCRATCH=`.
+   - It was green on the same game source at `50d18a33` (`logs/a10/night/clean_clone/`).
+   - Record the result in the worktree's TEST-REPORT and HANDOFF in a follow-up commit; that
+     commit must not touch `game/` or `teach/`.
+5. Canvas: the `a10` commit SHA (from `git rev-list -n1 a10`), both film links, SUBMISSION.md,
+   and a source ZIP of the tag: `git archive --format=zip -o ../blackridge-a10.zip a10`.
+6. After OneDrive is confirmed, the local film copies may be deleted only on the author's word.
+
+### Version 2 (after version 1 is in): the author's corrections, in the main working tree
+
+Everything below is uncommitted on `develop` in this working tree. The full list of the author's
+28 corrections, in their words, is `logs/a10/corrections/LEDGER.md`.
+
+**Done, each with its own test green** (logs in `logs/a10/fixes/<topic>/` and `logs/a10/voices/`):
+
+| Fix | Decision | Test | Notes |
+| --- | --- | --- | --- |
+| Every spoken line voiced (105 lines, 8 speakers) | C94 | `test_voices` 7/7 | `tools/make_voices_elevenlabs.py`, `tools/voices/list_lines.gd`, `game/features/audio/voices/` |
+| Stealth icons over guards | C95 | `test_stealth_marks` 10/10 | |
+| Oncoming van's glare | C96 | `test_oncoming_glare` 11/11 | |
+| Panic attack at bay 2, and the yard shot | C97 | `test_bay_two_panic` 6/6 | |
+| Coffee vending machine | C98 | `test_coffee_machine` 7/7 | |
+| Clean-up on the shelter camera's night view | C99 | `test_cleanup_clear` 5/5 | `test_cleanup_glass` changed, its reason stated |
+| Window scene in story order | C100 | `test_window_story` 6/6 | `test_window_scene` changed, its reason stated |
+| Why berth 2 (cutscene) | C101 | `test_waterfront_reason` 4/4 | The playthrough reached the title with it |
+| The chase SUVs as a downloaded 2021 Escalade | none yet | `test_suv_model` 6/6 | Credits not yet updated (see below) |
+
+Fix notes:
+- Ethan's model has no face rig, so the panic is shown through his body and the shot.
+- The ElevenLabs API reported the key's account as free tier (library voices refused), so only
+  premade voices were used. Lily is Jessica, raised in pitch. Check the licence wording before
+  claiming a commercial licence for the voices.
+
+**Started by helper agents, state unknown when this was written.** Read their files, and finish
+them or revert them before any suite run:
+- the forest hideout for GO DARK and the chase cutscenes: `the_wrong_cargo.gd` and
+  `industrial_loop/forest_track.gd`. At one point `forest_track.gd` did not parse, which breaks
+  every suite that loads the world.
+- the walk-in store with a cashier: `town_station.gd`, `last_run.gd`, `industrial_loop/art/store/`.
+  `drinks_cooler.glb` failed to import.
+- the phone video and the poster photo: `last_run.gd`, a new `game/features/ui/phone_video/`.
+
+**Not started:** blood and hit reactions, the gas station dimmed, every vehicle's wheels turning,
+the Mixamo takedown (needs the author's login).
+
+**Records already written for version 2, so valid only once version 2 is submitted:**
+- in this tree: GDD.md (no "pending", four missions, C94-C101 rows), README.md and TEST-REPORT.md
+  (voices delivered, the author's approval quoted), docs/DESIGN_DECISIONS.md (C94-C101), ASSETS.md,
+  CLAUDE.md's best-practices lines;
+- the films: Film 2's `build/make_reel.py`, with 64 wording changes and no "pending";
+  `build/count_status.py`.
+
+**Version 2's films, if there is time:**
+- Recording copy: `../blackridge-capture/cap_v3/`, with `record.sh`. It is HEAD plus the finished
+  fixes. Rebuild it after any later fix.
+- The takes to re-record are `night_freight:t1 night_freight:t2 night_freight:t3 wrong_cargo:t6b`,
+  then t7 and t8a if the hideout and store land.
+- `record.sh` keeps each old take and log as `.v1`.
+- Run it on a quiet machine. The first try died with a Metal "timeout waiting for fence" while the
+  full suite and four agents ran, and the laptop had to be restarted.
+- At 4K the game records at about one sixth of real time.
+- Then:
+  - `build/retime_cuts.py <takes> --write` moves the cut points by matching log events;
+  - `build/edit.py <beats>`;
+  - `build/voice_overlay.py <beats>` lays voices into beats from old takes; it is already done for
+    B29 to B32;
+  - `build/make_sheet.py`;
+  - Kokoro for the changed narration (B12, B19B, B41);
+  - `remotion_scenes.py --only B41`, `build/mix.py`, `seed_clips.py`, then `./art final`;
+  - see the reel's BUILD-PROMPT.md.
+- A new beat, B16B (pushing the pallet), is in cuts.json and RIFF.md.
+- Film 2 needs its numbers updated after the final suite, export and clean clone, then a render.
+
+**Before version 2 can be submitted:**
+- the full suite, the playthrough, a new export and SHA, a new clean clone;
+- the in-game credits for the Escalade (`front_menu.gd` about 608) and
+  `harbour_flats/art/ATTRIBUTION.md` line 17;
+- a decision row for the SUVs;
+- the men's model floats 0.64 m above its origin in scenes other than the window (unchecked).
+
+**The author's checklist** (https://claude.ai/artifact/F1UxvSmSy2QtqbwAabgJV6, collection
+"checks"): three items hold the author's chat words. The rest need one line each in the author's
+own words. Never write them for the author.
+
+
+**Continued 2026-12-20, night to morning: the two films' captures and edit (not yet rendered).**
+
+- **What:** Film 1, the long walkthrough ("Blackridge: No Way Back, Played", 22:32.1, 50 beats,
+  45 of them gameplay) and Film 2, the short GDD film ("Why Blackridge Is Made This Way", 7:50,
+  26 beats). Thirteen scripted-input takes of `c2b4f3f1` recorded with Movie Maker fullscreen at
+  the native 3420x2148 (the display at More Space), padded unscaled to 3840x2160
+  (`captures/a10/takes4k/`, ignored by Git; hashes in `capture/logs/pad_takes.log`); the 45
+  beats cut frame-exactly with their corner labels; the master track (Liam over the game's own
+  sound); Film 2's 25 stills and 4 composites cut at native size.
+- **Files** (all uncommitted; the films' commit waits for the author's OK):
+  `youtube/claude-liam-blackridge-walkthrough/` (SCRIPT, RIFF, FACTCHECK, PROMPTS, BUILD-PROMPT,
+  SHOTLIST, `capture/CAPTURE.md`, `capture/scripts/run_captures.sh` and `pad_takes.sh`,
+  `capture/logs/*.log`, `build/edit.py`, `make_sheet.py`, `mix.py`, `coverage.py`,
+  `seed_clips.py`, `qc_preview.py`, `make_shotlist.py`, `cuts.json`, `features.json`,
+  `beat_sheet.json`, `coverage.json`); `youtube/claude-liam-blackridge-gdd/` (its paperwork,
+  `build/make_reel.py`, `build/cut_stills.py`, `evidence/`); `tools/captures/film_labels.gd`,
+  `film_a10_night_freight.gd`, `film_a10_wrong_cargo.gd`, `film_a10_last_run.gd`, `film_kit.gd`.
+- **Checked:** every take's log equals its headless dry run (`logs/a10/films/dryrun/`) but for the
+  save's path and time, `RESULT ok`, no script, shader or loading error; the capture copy of
+  `game/` equals `game/` at `c2b4f3f1` but for its `override.cfg`; `./art godot-waikthrough
+  --check`: PASS (37 implemented features with 37 evidence intervals, 2 planned, 13 captures at
+  3840x2160); Brutalist's final frame check on the cut beats (`build/qc_preview.py`): 100 frames,
+  0 blocker, 0 major; `bookend_check.py` PASS and `beat_lint.py` clean for both films;
+  `./art godot-gdd --check` PASS (22 sections, 12 excerpts, 33 evidence files); Film 1's master
+  1352.067 s, -20.4 LUFS integrated, true peak -1.5 dBTP.
+- **Fixed in the edit:** gameplay beats declare themselves edge-to-edge footage with the corner
+  label as their text (`qc` in `beat_sheet.json`; Brutalist's frame check is made for title
+  cards); the clip cache is hard-linked to the cut beats (`seed_clips.py`: no second 4K copy);
+  the outro's handle; a one-frame wrong label at B03's start; the chase's meter labelled AI
+  (the SUVs are scripted; `edit.py` labels a meter in the van as gameplay); B40 cut 0.1 s past its
+  take; B13, B25, B32 and B35 now start after the title's fade and its green band; B24 trimmed to
+  1.5 s of its fade to black; t4 recorded again with the title held 6 s (the first kept as
+  `night_freight_t4.first`); Film 2's guard stills show Vale's men (no patrol guard is on screen
+  with F3 on in any take), its reload is the hangar's, its "made" and "livelier" frames are the
+  cones and the moored rig, each label saying so.
+- **Found while filming** (not fixed, `capture/CAPTURE.md`): armed men stand inside solid things
+  and never end an attack; the hill road's verge; going dark only while rolling; the patrol guards
+  hear Ethan in the drivers' room; "Ctrl crouches" against the hint's "Hold C"; the van passes
+  through the struck man; a green band across the title for about 2 s on a fresh launch when it
+  offers Continue (in Movie Maker; on a screen not established).
+- **Waiting on the author:** both narrations (`RIFF.md` in each reel) before any render; OK to
+  copy Film 2's stills into Brutalist's `runtime/remotion/public/blackridge-gdd/`; about 2 GB of
+  disk (6.6 GB free; candidates are the author's call: `builds/pack/blackridge_pack.zip` 794 MB,
+  the A9, A5, A7 and A6 reels' `clips/` render caches 398, 251, 255 and 239 MB); whether to
+  upgrade Remotion (4.0.535 to 4.0.550) before Film 2's scenes; the Ctrl text (recommended: leave,
+  it is disclosed; a game change makes every take stale); the FRICTIONAL drafts.
+- **Next:** Film 2's scenes (`remotion_scenes.py`), its final; Film 1's final
+  (`./art final <reel> --height 2160 --fps 30 --audio <reel>/build/master.wav --out
+  <reel>/exports/landscape`); the checks again; each film's SHA-256 into SUBMISSION's film fields;
+  the films' commit, the PR to `main`, the tag `a10`.
+- **Unverified:** how the films look and sound (nothing is rendered yet); Brutalist's frame gate
+  on the real finals; the takes' corner labels beyond the sampled frames and contact sheets.
+- The display is still at More Space and `caffeinate` runs; set the display back to Default after
+  the renders.
+
 **Continued 2026-12-19, late evening: dial G, the meters' strip, the van's neutral (C90 to C92).**
 
 - **What** (the author, each look chosen from designs drawn on a canvas first): the corner's speed

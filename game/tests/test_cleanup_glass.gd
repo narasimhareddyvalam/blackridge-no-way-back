@@ -4,9 +4,13 @@ extends SceneTree
 ## glass) with the shelter past the crossing, for him lying anywhere a hit leaves him: from 4 m to
 ## 36 m past the crossing (ALONG, road samples) and across the road (ACROSS). Each place staged
 ## as the app stages the scene (crossing_cleanup.gd's stage()):
-## G1 from the shot's eye, as it starts and as it rises, he is seen through the shelter's glass,
-##    and the lines to him and to both men's heads cross none of its other parts (every shelter
-##    mesh not of glass, read here).
+## G1 the shot is seen from the shelter camera's lens (within 0.6 m of it), and from there, as it
+##    starts and as it ends, the lines to him and to both men's heads cross no part of the shelter,
+##    neither its glass nor any other (every shelter mesh, read here).
+## Changed 2026-12-20 (the author: "make it clear visible like a night vision camera of what they
+## are doing"): the shot is now the shelter camera's own night view from its lens on the shelter's
+## roof corner, so it no longer looks through the glass from behind the shelter; G1 asked for glass
+## between, and now asks for the camera's lens and nothing of the shelter between.
 
 const Cleanup = preload("res://features/missions/night_freight/crossing_cleanup.gd")
 const ALONG: Array[int] = [2, 4, 6, 8, 10, 12, 14, 16, 18]
@@ -84,18 +88,22 @@ func _run() -> void:
 				lying.at - across * Cleanup.BESIDE + Vector3.UP * HEAD,
 				lying.at + across * Cleanup.BESIDE + Vector3.UP * HEAD]
 			var place := "%d m past, %+.0f m across" % [step * 2, side]
+			var lens: Vector3 = crossing.call("camera_point")
 			for view: Transform3D in [shot["from"], shot["to"]]:
-				if _crossed(panes, view.origin, targets[0]) == null:
-					blocked.append("%s: no glass between" % place)
+				if view.origin.distance_to(lens) > 0.6:
+					blocked.append("%s: %.2f m from the shelter camera" % [place,
+						view.origin.distance_to(lens)])
 				for target in targets:
+					if _crossed(panes, view.origin, target) != null:
+						blocked.append("%s: its glass across" % place)
 					var part := _crossed(solid, view.origin, target)
 					if part != null:
 						blocked.append("%s: a part %s across" % [place, part.get_aabb().size])
 			places += 1
 			cleanup.free()
 	_check(places == ALONG.size() * ACROSS.size() and blocked.is_empty(), ("G1: the through-glass "
-		+ "shot sees him through the shelter's glass and him and both men clear of its other "
-		+ "parts at %d places (%d blocked views: %s)") % [places, blocked.size(),
+		+ "shot is seen from the shelter camera's lens, him and both men clear of every part of "
+		+ "the shelter at %d places (%d blocked views: %s)") % [places, blocked.size(),
 		blocked.slice(0, 8)])
 	app.queue_free()
 	_finish()

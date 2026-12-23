@@ -1,0 +1,30 @@
+# Exact lines of FRICTIONAL.md at 24e3a9f6 (the whole file: 78381 bytes, SHA-256 545d33023b338d991a19ef1461006da5fae5c94321ce5f4d4e1bbd43a83bca3a)
+
+## lines 503-529
+## 2026-12-14 to 2026-12-15 — Story and camera rework (retrospective, written 2026-12-19)
+
+- **Tried / expected:** After the loading-pallet sequence, I felt that the story progression
+  was not connected strongly enough to what came before. I wanted the next part of the game to
+  feel like a continuation of the same story, not a sequence of unrelated gameplay tasks. I
+  also wanted the camera and presentation to support emotional moments without taking control
+  away from the player unnecessarily.
+- **What happened:** I considered the professor's feedback about the camera and reviewed
+  alternative story directions. I chose to keep the original story direction and develop it
+  one mission at a time, rather than replace it with a completely different story. The design
+  established four missions and clarified the roles of the pedestrian and the father.
+- **Checked or changed in response:** I reviewed the story and camera proposal before it was
+  treated as the implementation plan. I chose option C: preserve the original story, develop it
+  mission by mission, and use third-person presentation by default. I retained the pedestrian
+  and the father as important story elements and reviewed the resulting design before
+  implementation proceeded.
+- **Learned / still unresolved:** Story continuity and camera language need to be considered
+  together. A camera change should support what the player needs to understand or feel at that
+  moment; it should not be added only to make a scene look more cinematic. The design is a
+  controlled direction for implementation, not evidence that every scene has passed a final
+  playtest.
+- **Human vs AI:** Claude Code proposed approaches and prepared the design for my approval. I
+  chose the original-story direction, option C, third-person as the default camera, and the
+  pedestrian/father story elements. I reviewed and directed the final design.
+- **Trace:** C71–C77; `8cc458c`
+  (`docs/superpowers/specs/2026-12-15-story-camera-cinematics-design.md`);
+  `14a0f92`.

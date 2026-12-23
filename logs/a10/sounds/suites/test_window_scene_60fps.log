@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: W0: before the scene his pallet stands closed at the bay (true), the van's load hidden (true), the pallet's two facing it (true)
+PASS: W8: in the reverse Ethan's head clear of the load (true); the long lens with no man in frame (true); through the glass the cup in frame (true) and clear of the pane (true), the rifles showing over the case's side (true)
+PASS: W1: after the wait the window's scene plays (true): shots ["through_glass", "long_lens", "reverse"]; Ethan at the window (true, 237.6, 129.6); the crew's men out of sight (true); no caption ("")
+PASS: W2: played through: his pallet opened at door 3's bay (true) with 3 rifles, the van unloaded (true); the text ("They saw you. Get out. Your keys are on the board in the office."), GET OUT OF THE DRIVERS' ROOM, the crew hunting him (true)
+PASS: W4: caught after it, back in the drivers' room (true), the scene not played again (played: false), the pallet still opened (true), GET OUT OF THE DRIVERS' ROOM
+PASS: W5: a stage 3 reload: no opened pallet (true), his pallet in the van (true), HAND IN YOUR KEYS
+PASS: W3: skipped by E: his pallet opened at door 3's bay (true) with 3 rifles, the van unloaded (true); the text ("They saw you. Get out. Your keys are on the board in the office."), GET OUT OF THE DRIVERS' ROOM, the crew hunting him (true)
+PASS: W7: R during the scene does nothing: still playing (true), Ethan at the window (true), in the van false
+PASS: W6: skipped during the lift, the rifles all at rest in the foam (heights [0.2419999986887, 0.2419999986887, 0.2419999986887])
+WINDOW SCENE RESULT: 9/9 passed; 0 failed
+WARNING: 27 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 10 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

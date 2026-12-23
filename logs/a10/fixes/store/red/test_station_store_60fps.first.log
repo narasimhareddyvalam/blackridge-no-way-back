@@ -1,0 +1,10 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+FAIL: T2: the store's furniture downloaded, real-sized and solid: {  } (0 SnackShelf (at least 6); 0 DrinksCooler (at least 3); 0 Counter (at least 1); 0 Register (at least 1))
+FAIL: T3: the store's door (none: true, its place <null>)
+FAIL: T4: a cashier behind the counter (cashier false, counter false)
+FAIL: T5: PAY INSIDE (PAY INSIDE); outside the front E offers nothing ("Pay inside"); the counter inside the store (false), walked to (false), E there "": the threat (false) and the video (false), she takes the money (false), then PAY INSIDE
+FAIL: T6: out of the way (0 things): each inside the walls, the door's swing clear, nothing by the marks or the van's way
+FAIL: T7: the town's lights 12 (as before: 9), 0 casting shadows; the world's shadow casters 55 (as before: 55)
+STATION STORE RESULT: 0/6 passed; 6 failed
+ERROR: 9 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

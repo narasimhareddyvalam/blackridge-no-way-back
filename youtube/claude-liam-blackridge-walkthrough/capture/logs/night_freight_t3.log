@@ -1,0 +1,72 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Movie Maker mode enabled, recording movie in 3420×2148 @ 30 FPS...
+WARNING: MetalFX temporal upscaling does not support 3D MSAA. Disabling 3D MSAA internally.
+     at: _configure_3d_render_buffers (servers/rendering/renderer_viewport.cpp:196)
+STATE      2  title van:D
+FILM      3  take t3 from the save: [save]  version=2 mission="night_freight"  [drive]  stage=4 recovery=Transform3D(-0.8866749, 0, -0.4
+FILM      4  OBJECTIVE: DRIVE.
+FILM      4  STAGE: 4 fleeing
+FILM      4  MAN: struck
+FILM    151  the title: Continue offered true (Night Freight · Where the van stopped)
+INPUT    151  Enter (CONTINUE)
+FILM    176  at the wheel at (-20.0, 25.1, -50.7): DRIVE.
+STATE    176  van:D
+INPUT    265  W, A and D held as analog actions: down to the valley and along to the depot, keeping right
+INPUT   3313  S and A: slowing, then left across the road into the depot's driveway and into bay 2
+FILM   3796  SHOT: bay_two (4.0 s)
+FILM   3796  parked in bay 2 at (-28.1, -0.1, 90.9), heading 3.14 (the bay's middle -28, 93, nose in at 3.14): the mission's end plays (nothing pressed)
+STATE   3796  cutscene:bay_two ending van:D
+FILM   4038  SHOT: frozen (7.0 s)
+STATE   4038  cutscene:frozen ending van:D
+FILM   4460  SHOT: yard (5.0 s)
+STATE   4460  cutscene:yard ending van:D
+FILM   4762  (cutscene over)
+STATE   4762  ending van:D
+STATE   4774  cutscene:far ending van:D
+FILM   4775  SHOT: far (7.0 s)
+FILM   5196  SHOT: boots (6.0 s)
+STATE   5196  cutscene:boots ending van:D
+FILM   5558  SHOT: through_glass (8.0 s)
+STATE   5558  cutscene:through_glass ending van:D
+FILM   6040  SHOT: doors (5.0 s)
+STATE   6040  cutscene:doors ending van:D
+FILM   6342  SHOT: camera (5.0 s)
+STATE   6342  cutscene:camera ending van:D
+FILM   6644  SHOT: phone (7.0 s)
+STATE   6644  cutscene:phone ending van:D
+FILM   6754  SUBTITLE: MAN: BR zero four eight.
+FILM   7066  SHOT: rise (7.0 s)
+STATE   7066  cutscene:rise ending van:D
+FILM   7488  (cutscene over)
+STATE   7488  title van:D
+FILM   7489  OBJECTIVE: DRIVE TO THE TRANSFER SHED
+FILM   7489  STAGE: 0
+FILM   7489  the title screen; shots ["bay_two", "frozen", "yard", "far", "boots", "through_glass", "doors", "camera", "phone", "rise"]
+FILM   7669  the progress file the take leaves:
+[save]
+
+version=2
+mission="the_wrong_cargo"
+
+[cargo]
+
+stage=0
+opening=true
+
+FILM   7669  take t3 over: 7666 physics frames, 127.8 s of game time; the van bumped 0 times, its health 100
+RESULT ok
+WARNING: 7 RIDs of type "Texture" were leaked.
+   at: finalize (servers/rendering/rendering_device.cpp:8900)
+WARNING: 78 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 21 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+--------------------------------------------------------------------------------
+Done recording movie at path: /Users/narasimhareddyvalam/Desktop/blackridge-capture/cap_v4/night_freight_t3.ogv
+3835 frames at 30 FPS (movie length: 00:02:07:25), recorded in 00:12:37 (16% of real-time speed).
+CPU render time: 6.19 seconds (average: 1.61 ms/frame)
+GPU render time: 0.00 seconds (average: 0.00 ms/frame)
+Encoding time: 214.48 seconds (average: 55.93 ms/frame)
+--------------------------------------------------------------------------------

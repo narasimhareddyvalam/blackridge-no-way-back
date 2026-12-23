@@ -37,8 +37,12 @@ const MOST_TRIANGLES := 30000
 ## Less the 2 trees on the bus shelter's new place past the crossing (C79), left out the same way:
 ## the 9,492 other colliders kept theirs (compared one by one), the centroid moving 0.04 m east and
 ## 0.01 m south, as two colliders near x 52, z -86 predict.
-const BASELINE := {"trees": 11477, "saplings": 6482, "colliders": 9492}
-const CENTROID := Vector3(245.9729, 33.28955, -29.38662)
+## Less the 19 trees and 2 saplings on Mission 2's forest track (2026-12-20, GO DARK's hideout at
+## the author's word, `forest_track.gd`), left out the same way: `test_forest_hideout.gd` H2 proves
+## every other tree in place; the centroid moving 0.28 m west and 0.18 m south, as 19 colliders
+## near x 383, z -124 predict.
+const BASELINE := {"trees": 11458, "saplings": 6480, "colliders": 9473}
+const CENTROID := Vector3(245.6971, 33.25409, -29.20472)
 const TRUNK_MATCH := 0.15
 
 var _checks: int = 0

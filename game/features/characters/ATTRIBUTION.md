@@ -35,6 +35,10 @@ author's request:
 - **Pushing and Push Stop (2026-11-12):** Pushing plays in place like the walk; Push Stop's
   forward travel is taken out at every sixth frame, and the game moves Ethan by the same
   amounts. His hands are held to the pallet jack's handle in the game, not in the clips.
+- **Panic (2026-12-20):** `game/animations/ethan_panic.tres`, keyed by
+  `tools/art/make_panic_clip.py` over the seated pose the shock starts from (the last frame of
+  Entering Car): his fast breaths, his head's dip and shake, and his hands' tremble at the wheel.
+  The base pose stays under Mixamo's terms; the keys are this game's.
 
 The source downloads are described in `source_assets/mixamo/README.md`.
 
@@ -285,3 +289,25 @@ Claude Code converted it with `tools/art/convert_deer.py` on 2026-12-17, at the 
   bone, RigRoot_01, and the game moves her by it.
 - **Textures:** written as WebP, compressed for the GPU in Godot.
 - **In the game:** `deer/deer.gd`, placed by Mission 1 (`night_freight/first_drive.gd`).
+
+## The gas station's cashier (2026-12-20)
+
+`cashier/cashier.glb`, with the textures Godot extracts next to it, is made from the Microsoft
+Rocketbox avatar library, at the author's word ("add a new cashier character", 2026-12-20). She is
+the avatar once converted as the station's clerk and removed unplaced on 2026-12-18, now placed
+behind the store's counter.
+
+- **Source:** https://github.com/microsoft/Microsoft-Rocketbox: the avatar
+  `Assets/Avatars/Adults/Female_Adult_02` and the animations
+  `Assets/Animations/all_animations_max_motextr_static/f_idle_breathe_01.max.fbx` (her idle) and
+  `m_documents_take.max.fbx` (taking his money, as the dock worker takes a document), downloaded
+  earlier (`source_assets/rocketbox/README.md`).
+- **Licence:** MIT, copyright (c) 2020 Microsoft (`source_assets/rocketbox/LICENSE.md`); the
+  in-game credits carry the notice.
+
+### Changes
+
+Claude Code converted her with `tools/art/convert_station_store.py`, which runs
+`convert_rocketbox.py`'s own steps with her job: 8,940 triangles, 80 bones; the clips Idle-loop
+(looping, as Idle) and Take (once); normal maps kept; textures halved to 1024 pixels as WebP. In the
+game `cashier.gd` plays them: Idle, and Take when Ethan pays at the counter.

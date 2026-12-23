@@ -19,6 +19,7 @@ test_animation_structure.gd:60
 test_back_lots.gd:60
 test_bay_nine.gd:60
 test_bay_two_end.gd:60
+test_bay_two_panic.gd:60
 test_booths.gd:60
 test_bullet_holes.gd:60
 test_cargo_opening.gd:60
@@ -26,6 +27,7 @@ test_chase.gd:60
 test_chase_walls.gd:60
 test_cleanup.gd:60
 test_cockpit.gd:60
+test_coffee_machine.gd:60
 test_collision.gd:60
 test_compound.gd:60
 test_container_yard.gd:60
@@ -94,10 +96,12 @@ test_office_block.gd:60
 test_office_escape.gd:60
 test_office_scene.gd:60
 test_on_foot.gd:60
+test_oncoming_glare.gd:60
 test_oncoming_van.gd:60
 test_opening.gd:60
 test_pallet_jack.gd:60
 test_pc12.gd:60
+test_phone_video.gd:60
 test_place_machines.gd:60
 test_place_sounds.gd:60
 test_port_line.gd:60
@@ -141,6 +145,8 @@ test_shock_readback.gd:60
 test_shock_state.gd:60
 test_stair.gd:60
 test_standoff.gd:60
+test_station_store.gd:60
+test_stealth_marks.gd:60
 test_story_fixes.gd:60
 test_suv_place.gd:60
 test_tail_lamps.gd:60
@@ -157,6 +163,7 @@ test_waterfront.gd:60
 test_wet_ground.gd:60
 test_wharf_fight.gd:60
 test_window_scene.gd:60
+test_window_story.gd:60
 test_windshield_water.gd:60
 test_wiper_flick_config.gd:60
 test_wiper_flick_state.gd:60
@@ -181,3 +188,7 @@ test_lively_places.gd:60
 test_van_health.gd:60
 test_trees_off_roads.gd:60
 test_neutral_gear.gd:60
+test_waterfront_reason.gd:60
+test_cleanup_clear.gd:60
+test_suv_model.gd:60
+test_forest_hideout.gd:60

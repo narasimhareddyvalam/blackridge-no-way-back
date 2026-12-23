@@ -12,6 +12,10 @@ const HandGrip = preload("res://features/characters/driver/hand_grip.gd")
 const AimArms = preload("res://features/weapons/pistol/aim_arms.gd")
 const RifleCarry = preload("res://features/characters/driver/rifle_carry.gd")
 const SHOCK = preload("res://animations/ethan_shock.tres")
+## His panic at the wheel after the hit (the author, 2026-12-20), from the seat's own pose: written
+## by `tools/art/make_panic_clip.py`.
+const PANIC = preload("res://animations/ethan_panic.tres")
+const PANIC_CLIP := "panic/Panic"
 ## The shock (C67): the grip phase his hands take to close on the wheel, and how far his wrist sits
 ## from where his palm holds the rim.
 const SHOCK_GRIP := 11.0 / 30.0
@@ -289,6 +293,7 @@ func _ready() -> void:
 	_gait = PushGait.new(_player)
 	_steps = StairSteps.new()
 	_player.add_animation_library("shock", SHOCK)
+	_player.add_animation_library("panic", PANIC)
 	_rifle = RifleCarry.new()
 	_rifle.name = "RifleCarry"
 	add_child(_rifle)
@@ -1263,6 +1268,17 @@ func end_seated() -> void:
 	_hold.active = false
 	_player.play("Idle")
 	visible = active
+
+
+## Seated at the wheel (ride), his panic attack after the hit, in bay 2 (the author, 2026-12-20:
+## "make sure ethan face looks terrfied and like hes getting anxeity attack"): Panic from his
+## seated pose, looping, his hands held to the wheel's rim as they are; asked again while it plays,
+## it goes on. end_seated() stills him again.
+func panic() -> void:
+	if not riding or _player.current_animation == PANIC_CLIP:
+		return
+	_player.play(PANIC_CLIP)
+	_player.seek(0.0, true)
 
 
 ## Seated at the wheel while he drives (C75): placed and holding the wheel as for the shock

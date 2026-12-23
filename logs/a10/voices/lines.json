@@ -1,0 +1,514 @@
+[
+	{
+		"at": 8.0,
+		"shown": 3.2,
+		"slot": 3.8,
+		"source": "res://features/missions/last_run/epilogue.gd:LINES",
+		"speaker": "MAYA",
+		"words": "You don't have to look after me anymore, Ethan."
+	},
+	{
+		"at": 11.8,
+		"shown": 4.2,
+		"source": "res://features/missions/last_run/epilogue.gd:LINES",
+		"speaker": "ETHAN",
+		"words": "This time, it's not about looking after you. It's about being a family."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:DECOY_LINES",
+		"speaker": "ETHAN",
+		"words": "She was never in them."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "MAYA",
+		"words": "It's tonight. Two cars from the compound, up the coastal road to the airfield."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "ETHAN",
+		"words": "Is she with them?"
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "MAYA",
+		"words": "She has to be. He won't let her out of his sight."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "ETHAN",
+		"words": "They'll be ahead of me."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "MAYA",
+		"words": "Not if you know a quicker way."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "ETHAN",
+		"words": "The back lots. There's a freight due on the port line. If I beat it over, it holds them at the crossing."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "MAYA",
+		"words": "The airfield's service gate, off the freight track. Two, four, one, seven."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_ROUTE",
+		"speaker": "MAYA",
+		"words": "When you have her, bring her there. I'll be waiting."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:CALL_LINES",
+		"speaker": "ETHAN",
+		"words": "The van on the hill road. Thursday night."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:CALL_LINES",
+		"speaker": "ETHAN",
+		"words": "It was me."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:WHEEL_LINES",
+		"speaker": "ETHAN",
+		"words": "I really am. I used to drive your mom to school in a truck like this."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:WHEEL_LINES",
+		"speaker": "ETHAN",
+		"words": "When this is over. I promise."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_PLEASE",
+		"speaker": "MAYA",
+		"words": "Ethan? Where are you?"
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_PLEASE",
+		"speaker": "ETHAN",
+		"words": "Getting gas."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_PLEASE",
+		"speaker": "MAYA",
+		"words": "Whatever they want, do it. Please."
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_PLEASE",
+		"speaker": "ETHAN",
+		"words": "Maya. What do you know?"
+	},
+	{
+		"source": "res://features/missions/last_run/last_run.gd:MAYA_PLEASE",
+		"speaker": "MAYA",
+		"words": "Just do it. Please."
+	},
+	{
+		"at": 2.0,
+		"shown": 3.6,
+		"slot": 4.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "Whose phone was that, Maya? Your number's in it."
+	},
+	{
+		"at": 6.0,
+		"shown": 3.0,
+		"slot": 3.5,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "MAYA",
+		"words": "The jobs. The routes. They came through me."
+	},
+	{
+		"at": 9.5,
+		"shown": 2.5,
+		"slot": 3.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "They tried to kill me tonight."
+	},
+	{
+		"at": 12.5,
+		"shown": 3.4,
+		"slot": 3.9,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "MAYA",
+		"words": "I know. I'm married, Ethan. To Adrian Vale."
+	},
+	{
+		"at": 16.4,
+		"shown": 2.0,
+		"slot": 2.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "Vale. Vale Freight."
+	},
+	{
+		"at": 18.8,
+		"shown": 3.0,
+		"slot": 3.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "MAYA",
+		"words": "We have a daughter. Lily. She's five."
+	},
+	{
+		"at": 22.2,
+		"shown": 3.0,
+		"slot": 3.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "She's five? You've had a daughter for five years?"
+	},
+	{
+		"at": 25.6,
+		"shown": 3.2,
+		"slot": 3.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "MAYA",
+		"words": "He has her. If I don't do what he says..."
+	},
+	{
+		"at": 29.2,
+		"shown": 2.6,
+		"slot": 3.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "So you chose. Her over me."
+	},
+	{
+		"at": 32.2,
+		"shown": 3.6,
+		"slot": 4.2,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "MAYA",
+		"words": "That's not what this is. Please. Listen to it. Then decide."
+	},
+	{
+		"at": 36.4,
+		"shown": 2.4,
+		"slot": 2.8,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "I raised you, Maya."
+	},
+	{
+		"at": 39.2,
+		"shown": 2.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:CONFRONTATION_LINES",
+		"speaker": "ETHAN",
+		"words": "Don't call me."
+	},
+	{
+		"at": 2.0,
+		"shown": 2.8,
+		"slot": 3.2,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "I'm not asking you to forgive me."
+	},
+	{
+		"at": 5.2,
+		"shown": 3.4,
+		"slot": 3.8,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "I thought about saying yes. I need you to know that."
+	},
+	{
+		"at": 9.0,
+		"shown": 1.6,
+		"slot": 2.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "ETHAN",
+		"words": "I heard."
+	},
+	{
+		"at": 11.0,
+		"shown": 2.4,
+		"slot": 2.8,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "ETHAN",
+		"words": "I heard you say no, too."
+	},
+	{
+		"at": 13.8,
+		"shown": 3.0,
+		"slot": 3.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "ETHAN",
+		"words": "Then why 'He trusts me'? That was your number."
+	},
+	{
+		"at": 17.2,
+		"shown": 5.0,
+		"slot": 5.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "He stood over me while I typed it. If I didn't, Lily would pay. So I sent you in. And I cut the lights."
+	},
+	{
+		"at": 22.6,
+		"shown": 3.6,
+		"slot": 4.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "ETHAN",
+		"words": "I forgive you. But I can't just trust you like I did."
+	},
+	{
+		"at": 26.6,
+		"shown": 1.6,
+		"slot": 2.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "I know."
+	},
+	{
+		"at": 28.6,
+		"shown": 4.0,
+		"slot": 4.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "He knows I turned. He's taking Lily tonight. A private plane, from the airfield."
+	},
+	{
+		"at": 33.2,
+		"shown": 2.4,
+		"slot": 2.8,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "ETHAN",
+		"words": "Then we bring her home."
+	},
+	{
+		"at": 36.0,
+		"shown": 3.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:RECONCILIATION_LINES",
+		"speaker": "MAYA",
+		"words": "Bring her home. And come home yourself."
+	},
+	{
+		"at": 1.0,
+		"shown": 1.4,
+		"slot": 12.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:GATE_LINES",
+		"speaker": "MAYA",
+		"words": "Ethan."
+	},
+	{
+		"at": 13.6,
+		"shown": 3.0,
+		"slot": 3.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:GATE_LINES",
+		"speaker": "ETHAN",
+		"words": "Get back to the car. Don't let her look."
+	},
+	{
+		"at": 17.0,
+		"shown": 2.8,
+		"slot": 3.2,
+		"source": "res://features/missions/last_run/story_scenes.gd:GATE_LINES",
+		"speaker": "MAYA",
+		"words": "Lily. Look at me. Only at me."
+	},
+	{
+		"at": 20.2,
+		"shown": 2.8,
+		"slot": 3.2,
+		"source": "res://features/missions/last_run/story_scenes.gd:GATE_LINES",
+		"speaker": "ETHAN",
+		"words": "It's over, Adrian. Let them go home."
+	},
+	{
+		"at": 23.4,
+		"shown": 2.4,
+		"source": "res://features/missions/last_run/story_scenes.gd:GATE_LINES",
+		"speaker": "ETHAN",
+		"words": "Keep your hands where I can see them."
+	},
+	{
+		"at": 4.0,
+		"shown": 0.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:STANDOFF_LINES",
+		"speaker": "ETHAN",
+		"words": "Don't!"
+	},
+	{
+		"at": 2.4,
+		"shown": 1.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:FALL_LINES",
+		"speaker": "MAYA",
+		"words": "Ethan..."
+	},
+	{
+		"at": 4.4,
+		"shown": 2.0,
+		"slot": 3.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "MAYA",
+		"words": "Soon, baby. Soon."
+	},
+	{
+		"at": 7.4,
+		"shown": 3.2,
+		"slot": 3.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "MAYA",
+		"words": "You gave up so much for me, Ethan. All those years."
+	},
+	{
+		"at": 11.0,
+		"shown": 3.2,
+		"slot": 3.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "MAYA",
+		"words": "I never knew how to carry that. So I hid from it."
+	},
+	{
+		"at": 14.6,
+		"shown": 2.4,
+		"slot": 3.0,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "ETHAN",
+		"words": "It was never yours to carry."
+	},
+	{
+		"at": 17.6,
+		"shown": 3.6,
+		"slot": 4.2,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "ETHAN",
+		"words": "When they get here, I'm telling them everything. The hill road too."
+	},
+	{
+		"at": 21.8,
+		"shown": 2.6,
+		"source": "res://features/missions/last_run/story_scenes.gd:REUNION_LINES",
+		"speaker": "MAYA",
+		"words": "Then I'll be right there with you."
+	},
+	{
+		"source": "res://features/missions/last_run/story_scenes.gd:MEMO_LINES",
+		"speaker": "MAYA",
+		"words": "You said she'd come home last time."
+	},
+	{
+		"source": "res://features/missions/last_run/story_scenes.gd:MEMO_LINES",
+		"speaker": "MAYA",
+		"words": "No."
+	},
+	{
+		"source": "res://features/missions/last_run/story_scenes.gd:MEMO_LINES",
+		"speaker": "MAYA",
+		"words": "I won't buy her life with his. And I won't leave her with you."
+	},
+	{
+		"source": "res://features/missions/last_run/story_scenes.gd:MEMO_REACTION",
+		"speaker": "ETHAN",
+		"words": "...Maya."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "Hey. Still working?"
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "Last run of the night. Almost done."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "You always say that."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "You eating okay?"
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "Ethan."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "That's not an answer."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "I'm fine. Work's just busy."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "Come by Sunday. I'll cook."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "Maybe. I'll let you know."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "Lock your door tonight."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "I'm twenty-five."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "ETHAN",
+		"words": "Lock it anyway, little sister."
+	},
+	{
+		"source": "res://features/missions/night_freight/first_drive.gd:MAYA_CALL",
+		"speaker": "MAYA",
+		"words": "Drive safe, okay?"
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "MAYA",
+		"words": "Hey. You're out again?"
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "ETHAN",
+		"words": "New dispatcher. Better money."
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "MAYA",
+		"words": "Good. That's good, Ethan. Keep at it."
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "ETHAN",
+		"words": "You sound tired."
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "MAYA",
+		"words": "I'm fine. Just take the work. Don't think about it too much."
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "ETHAN",
+		"words": "Sunday still on?"
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:MAYA_CHECK_IN",
+		"speaker": "MAYA",
+		"words": "We'll see. Drive safe."
+	},
+	{
+		"source": "res://features/missions/the_wrong_cargo/the_wrong_cargo.gd:FATHER_LINES",
+		"speaker": "ETHAN",
+		"words": "No."
+	}
+]

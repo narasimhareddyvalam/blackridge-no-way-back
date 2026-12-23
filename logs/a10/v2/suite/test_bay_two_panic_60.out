@@ -1,0 +1,14 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PASS: P1: Panic on his rig: tracks resolve [], step 0.03333, loop mode 1, 240 frames; from his seated pose (Shock's first frame, every track) yes
+PASS: P1: fast, shallow breaths, 7 gaps between them ["0.97", "1.00", "1.00", "0.93", "0.97", "0.97", "0.90"] s (each 0.8 to 1.2, 6 or more breaths); his shoulders lift 9.3 degrees (4.0 or more), his chest 3.2 (1.5 or more)
+PASS: P1: his head dips 27 degrees toward the wheel (12 or more) and shakes, 15 then -15 degrees (5 or more each way); his hands tremble: ["yes (2.9 deg a frame, 30 reversals)", "yes (2.9 deg a frame, 29 reversals)"]
+PASS: P2: in "frozen" his own player on panic/Panic in 385 of 385 frames, running (0.58 to 6.98 s), seated (true), his wrists within 0.000 m of the rim (under 0.03); the app asks driver.gd (true); the game scripts naming the clip ["res://features/characters/driver/driver.gd"]
+PASS: P3: the shot's camera at most 1.43 m from his head (1.5), his head in front of it (true) and in the middle of the frame (yes); a key of 2.1 or more within 1.0 m of his head (true), none casting shadows (true), gone at the crossing (true)
+PASS: P4: the shots ["bay_two", "frozen", "yard", "far"]; in "yard" the van seen (true), nothing solid between (true), the man on the road not in it (true), no words (true); the crossing shown (true), the longest black from "frozen" 0.25 s (0.5 at most)
+BAY TWO PANIC RESULT: 6/6 passed; 0 failed
+WARNING: 82 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 28 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 8 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

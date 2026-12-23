@@ -1,0 +1,8 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1035)
+PASS: R1: a route of 42 points from 0.0 m off the player to 0.0 m off the objective, 0 points off the roads, down the branch false, 336 m long; drawn true, labelled "336 m"
+PASS: R2: moved on, the route starts 0.0 m off him again and is shorter (206 m) true
+PASS: R3: with no objective, no route (true)
+MAP ROUTE RESULT: 3/3 passed; 0 failed
